@@ -129,7 +129,6 @@ function detailOf(
       Object.entries(instance.configuration).filter(([key]) => !secretKeys.has(key)),
     ),
     secretsSet: [...secretKeys].filter((key) => (instance.configuration[key] ?? "") !== ""),
-    linkedCategoryId: instance.linkedCategoryId,
     catalogBases: [...(instance.catalogBases ?? [])],
     requestLimit: instance.requestLimit ?? null,
     triggers: [...instance.triggers],
@@ -335,13 +334,6 @@ function draftRefusal(
     };
   }
 
-  const isKnownCategory =
-    draft.linkedCategoryId === null ||
-    database.categories.some((category) => category.id === draft.linkedCategoryId);
-  if (!isKnownCategory) {
-    return { status: 422, message: "No such category", code: "plugin.no_such_category" };
-  }
-
   const patternProblem =
     implementation.name === patternImplementationName
       ? patternRefusal(draft.configuration, existing?.id ?? null)
@@ -388,7 +380,6 @@ export function createInstance(
     version: version.version,
     isEnabled: true,
     configuration: configuration.value,
-    linkedCategoryId: draft.linkedCategoryId,
     catalogBases: basesFor(implementation.kind, draft.catalogBases ?? []),
     requestLimit: draft.requestLimit ?? null,
     // Every trigger it accepts but a schedule, which is made on Schedules.
@@ -437,7 +428,6 @@ export function saveInstance(
     name: draft.names.en ?? draft.names.cs ?? "",
     names: draft.names,
     configuration: configuration.value,
-    linkedCategoryId: draft.linkedCategoryId,
     catalogBases: basesFor(kindOf(instance), draft.catalogBases ?? instance.catalogBases ?? []),
     // PLG-api-session: left out, it keeps its own.
     requestLimit:

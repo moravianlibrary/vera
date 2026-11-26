@@ -127,8 +127,6 @@ export const pluginInstanceDetailSchema = z.object({
   // Without the secrets, which are never sent back: only whether each is set.
   configuration: z.record(z.string(), z.string()),
   secretsSet: z.array(z.string()),
-  // The category subtree it serves; null for all of them.
-  linkedCategoryId: z.uuid().nullable(),
   // PLG-bases: the catalog bases whose records it reads; none for every record.
   catalogBases: z.array(catalogBaseSchema),
   // PLG-api-session; null for VERA's default.
@@ -189,7 +187,6 @@ export type PluginIndex = z.infer<typeof pluginIndexSchema>;
 export const instanceDraftSchema = z.object({
   names: namesSchema,
   configuration: z.record(z.string(), z.string()),
-  linkedCategoryId: id.nullable(),
   // PLG-bases; left out, a new instance reads every base and a saved one keeps its own.
   catalogBases: z.array(catalogBaseSchema).optional(),
   // PLG-api-session; null for VERA's default; left out, a saved one keeps its own.

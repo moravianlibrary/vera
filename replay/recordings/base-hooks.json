@@ -1538,7 +1538,6 @@
             "secretsSet": [
               "secret"
             ],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -1621,7 +1620,6 @@
             "secretsSet": [
               "secret"
             ],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -1680,7 +1678,6 @@
               "format": "csv"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -1741,7 +1738,6 @@
               "format": "csv"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [

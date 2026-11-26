@@ -15,7 +15,6 @@
           "model": "periodical-v3",
           "min_confidence": "0.6"
         },
-        "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
         "triggers": ["OnRecordChange"],
         "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",
@@ -37,7 +36,6 @@
           "model": "monograph-v1",
           "min_confidence": "0.75"
         },
-        "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
         "triggers": ["OnIngest"],
         "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",

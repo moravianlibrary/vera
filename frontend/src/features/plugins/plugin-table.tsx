@@ -128,7 +128,6 @@ function LastRun({ instance, asOf }: { instance: PluginInstanceDetail; asOf: str
 interface ColumnsOptions {
   asOf: string;
   implementationOf: (instance: PluginInstanceDetail) => PluginImplementation | undefined;
-  categoryOf: (categoryId: string) => string;
   // A request custody's name; undefined once it is deleted.
   custodyOf: (custodyId: string) => string | undefined;
 }
@@ -161,7 +160,6 @@ function CustodyLine({
 export function instanceColumns({
   asOf,
   implementationOf,
-  categoryOf,
   custodyOf,
 }: ColumnsOptions): PerTier<readonly ColumnDefinition<PluginInstanceDetail>[]> {
   // Indented under its implementation; narrow, with the implementation's name under it.
@@ -204,19 +202,6 @@ export function instanceColumns({
       </span>
     ),
   };
-  const linked: ColumnDefinition<PluginInstanceDetail> = {
-    key: "linked",
-    header: i18n.t("plugins:pluginTable.linkedTo"),
-    track: "max-content",
-    cell: (instance) =>
-      instance.linkedCategoryId === null ? (
-        <span className="whitespace-nowrap text-muted-foreground">
-          {i18n.t("plugins:pluginTable.allCategories")}
-        </span>
-      ) : (
-        <span className="whitespace-nowrap">{categoryOf(instance.linkedCategoryId)}</span>
-      ),
-  };
   const runs: ColumnDefinition<PluginInstanceDetail> = {
     key: "runs",
     header: i18n.t("plugins:pluginTable.runs"),
@@ -236,7 +221,7 @@ export function instanceColumns({
     cell: (instance) => <InstanceStateBadge instance={instance} />,
   };
   return {
-    large: [nameColumn(false, "pl-8"), configuration, linked, runs, last, state],
+    large: [nameColumn(false, "pl-8"), configuration, runs, last, state],
     notebook: [nameColumn(false, "pl-8"), configuration, runs, last, state],
     small: [nameColumn(true, "pl-8"), runs, state],
     phone: [nameColumn(true, "pl-4"), state],

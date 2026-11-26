@@ -39,7 +39,7 @@ import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { createPluginInstance, savePluginInstance } from "@/api/plugins";
-import { categoryLabelOf, Field } from "@/components/classification-fields";
+import { Field } from "@/components/classification-fields";
 import { FormDialog } from "@/components/dialogs/form-dialog";
 import { NamesField } from "@/components/fields/names-field";
 import { FieldError } from "@/components/iteration-dialogs";
@@ -57,13 +57,8 @@ import type { PluginNotice } from "@/features/plugins/plugin-acts";
 import { entryPointText } from "@/features/plugins/plugin-words";
 import { pluginInvalidations } from "@/features/plugins/use-plugins-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
-import {
-  useCategoriesQuery,
-  useRequestCustodiesQuery,
-  useRolesQuery,
-} from "@/hooks/use-reference-query";
+import { useRequestCustodiesQuery, useRolesQuery } from "@/hooks/use-reference-query";
 
-const allCategories = "all";
 const noRole = "none";
 
 // PLG-bases: the bases as typed, each once.
@@ -96,7 +91,6 @@ interface NamedRole {
 interface InstanceForm {
   names: Names;
   configuration: Record<string, string>;
-  linkedCategoryId: string;
   // PLG-bases: separated by spaces or commas; empty for every record.
   catalogBases: string;
   // PLG-api-session: both empty for VERA's default.
@@ -161,7 +155,6 @@ function formSchemaOf(
           t("instanceEditor.validationName"),
         ),
       configuration: z.record(z.string(), z.string()),
-      linkedCategoryId: z.string(),
       catalogBases: z
         .string()
         .refine(
@@ -314,7 +307,6 @@ export function InstanceEditorDialog({
   const language = i18n.resolvedLanguage?.startsWith("cs") ? "cs" : "en";
   const id = useId();
   const { data: roles = [] } = useRolesQuery();
-  const { data: categories = [] } = useCategoriesQuery();
   const isCustody = implementation.kind === "Custody";
   const { data: custodies = [] } = useRequestCustodiesQuery({ isEnabled: isCustody });
   // ACCESS-fallback: it holds only what no rule placed, so no rule picks it.
@@ -374,7 +366,6 @@ export function InstanceEditorDialog({
         configuration: Object.fromEntries(
           version.configFields.map((field) => [field.key, configured.get(field.key) ?? ""]),
         ),
-        linkedCategoryId: instance?.linkedCategoryId ?? allCategories,
         catalogBases: (instance?.catalogBases ?? []).join(" "),
         limitRequests: instance?.requestLimit ? String(instance.requestLimit.requests) : "",
         limitMinutes: instance?.requestLimit ? String(instance.requestLimit.minutes) : "",
@@ -413,8 +404,6 @@ export function InstanceEditorDialog({
               ([key, value]) => !(secrets.has(key) && value.trim() === ""),
             ),
           ),
-          linkedCategoryId:
-            values.linkedCategoryId === allCategories ? null : values.linkedCategoryId,
           ...(readsBases ? { catalogBases: basesOf(values.catalogBases) } : {}),
           requestLimit: requestLimitOf(values) ?? null,
           settings: settingsOf(implementation.kind, values, roles, language),
@@ -487,30 +476,6 @@ export function InstanceEditorDialog({
               })}
             </fieldset>
           )}
-
-          <Field id={`${id}-linked`} label={t("instanceEditor.linkedTo")}>
-            <Controller
-              control={form.control}
-              name="linkedCategoryId"
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger id={`${id}-linked`} className="w-full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value={allCategories}>
-                      {t("instanceEditor.allCategories")}
-                    </SelectItem>
-                    {categories.map((category) => (
-                      <SelectItem key={category.id} value={category.id}>
-                        {categoryLabelOf(categories, category.id)}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
-          </Field>
 
           {readsBases && (
             <div className="grid gap-1.5">

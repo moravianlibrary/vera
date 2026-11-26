@@ -10849,7 +10849,6 @@
               "match": "catalog"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -10909,7 +10908,6 @@
               "match": "catalog"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [

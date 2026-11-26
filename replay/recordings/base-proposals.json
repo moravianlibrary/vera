@@ -8510,7 +8510,6 @@
               "beep": "on"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [

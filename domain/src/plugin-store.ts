@@ -45,7 +45,6 @@ export interface StoredPluginInstance {
   readonly isEnabled: boolean;
   // With the secrets, which the server never sends back.
   readonly configuration: Readonly<Record<string, string>>;
-  readonly linkedCategoryId: string | null;
   // PLG-bases; absent or empty for every base.
   readonly catalogBases?: readonly string[];
   // PLG-api-session; absent or null for VERA's default.

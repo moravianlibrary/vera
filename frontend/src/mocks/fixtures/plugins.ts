@@ -650,7 +650,6 @@ interface InstanceSource {
   readonly name: string;
   readonly implementationId: string;
   readonly configuration: Readonly<Record<string, string>>;
-  readonly linkedCategoryId?: string | null;
   readonly triggers: readonly PluginTrigger[];
   readonly settings?: InstanceSettings;
   readonly createdBy?: string;
@@ -668,7 +667,6 @@ function instance(source: InstanceSource): StoredPluginInstance {
     names: { cs: instanceCzechNames[source.name] ?? source.name, en: source.name },
     version: implementationOf?.versions[0]?.version ?? "1.0.0",
     isEnabled: true,
-    linkedCategoryId: source.linkedCategoryId ?? null,
     settings: source.settings ?? null,
     createdBy: source.createdBy ?? "00000001-0000-7000-8000-000000000003",
     isDeleted: false,
@@ -817,7 +815,6 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "Periodicals model",
     implementationId: "cz.mzk.vera.page-count-predictor",
     configuration: { model: "periodical-v3", min_confidence: "0.6" },
-    linkedCategoryId: "00000005-0000-7000-8000-000000000002",
     triggers: ["OnIngest"],
     createdBy: "00000001-0000-7000-8000-000000000002",
     createdAt: "2026-03-03",
@@ -828,7 +825,6 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "Monographs model",
     implementationId: "cz.mzk.vera.page-count-predictor",
     configuration: { model: "monograph-v1", min_confidence: "0.75" },
-    linkedCategoryId: "00000005-0000-7000-8000-000000000001",
     triggers: ["OnIngest"],
     createdBy: "00000001-0000-7000-8000-000000000002",
     createdAt: "2026-03-03",
@@ -839,7 +835,6 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "Moravian periodicals",
     implementationId: "cz.mzk.vera.issnharvester",
     configuration: { region: "CZ-64", since: "1850", max: "50/run" },
-    linkedCategoryId: "00000005-0000-7000-8000-000000000021",
     triggers: [],
     createdBy: "00000001-0000-7000-8000-000000000002",
     createdAt: "2026-04-11",

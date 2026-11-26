@@ -13474,7 +13474,6 @@
         "lastRunAt": null,
         "version": "2.4.1",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13498,7 +13497,6 @@
         "lastRunAt": "2026-06-25T08:30:00.000Z",
         "version": "2.4.1",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13521,7 +13519,6 @@
         "lastRunAt": "2026-06-07T08:30:00.000Z",
         "version": "2.4.1",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13543,7 +13540,6 @@
         "lastRunAt": null,
         "version": "1.8.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13565,7 +13561,6 @@
         "lastRunAt": null,
         "version": "1.2.3",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13582,7 +13577,6 @@
           "model": "periodical-v3",
           "min_confidence": "0.6"
         },
-        "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
         "triggers": ["OnIngest"],
         "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",
@@ -13604,7 +13598,6 @@
           "model": "monograph-v1",
           "min_confidence": "0.75"
         },
-        "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
         "triggers": ["OnIngest"],
         "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",
@@ -13627,7 +13620,6 @@
           "since": "1850",
           "max": "50/run"
         },
-        "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
         "triggers": [],
         "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-04-11",
@@ -13655,7 +13647,6 @@
         "lastRunAt": "2026-06-25T00:00:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13677,7 +13668,6 @@
         "lastRunAt": null,
         "version": "3.1.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13698,7 +13688,6 @@
         "lastRunAt": "2026-06-25T08:38:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13721,7 +13710,6 @@
         "lastRunAt": "2026-06-21T09:02:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13746,7 +13734,6 @@
         "lastRunAt": "2026-06-25T08:20:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -13770,7 +13757,6 @@
         "lastRunAt": "2026-06-25T08:20:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -13794,7 +13780,6 @@
         "lastRunAt": "2026-06-25T08:20:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -13815,7 +13800,6 @@
         "lastRunAt": "2026-06-25T05:40:00.000Z",
         "version": "0.8.1",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13838,7 +13822,6 @@
         "lastRunAt": "2026-06-23T08:40:00.000Z",
         "version": "0.3.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13860,7 +13843,6 @@
         "lastRunAt": null,
         "version": "1.2.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13882,7 +13864,6 @@
         "lastRunAt": "2026-06-22T08:15:00.000Z",
         "version": "0.4.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -13927,7 +13908,6 @@
         "lastRunAt": "2026-06-25T08:36:00.000Z",
         "version": "2.2.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -13958,7 +13938,6 @@
         "lastRunAt": "2026-06-25T06:40:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14038,7 +14017,6 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14063,7 +14041,6 @@
         "lastRunAt": null,
         "version": "0.5.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14088,7 +14065,6 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14111,7 +14087,6 @@
         "lastRunAt": "2026-06-25T08:20:00.000Z",
         "version": "1.1.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14135,7 +14110,6 @@
         "lastRunAt": "2026-06-25T08:20:00.000Z",
         "version": "0.6.2",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14158,7 +14132,6 @@
         "lastRunAt": "2026-06-14T07:12:00.000Z",
         "version": "1.0.3",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14181,7 +14154,6 @@
         "lastRunAt": "2026-06-20T11:45:00.000Z",
         "version": "2.0.1",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14206,7 +14178,6 @@
         "lastRunAt": "2026-05-20T05:00:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "isDeleted": false
       },
@@ -14230,7 +14201,6 @@
         "lastRunAt": "2026-06-24T13:10:00.000Z",
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14250,7 +14220,6 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14271,7 +14240,6 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
@@ -14301,7 +14269,6 @@
         "isPredefined": true,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14330,7 +14297,6 @@
         "isPredefined": true,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14360,7 +14326,6 @@
         "isPredefined": true,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14390,7 +14355,6 @@
         "isPredefined": true,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14419,7 +14383,6 @@
         "isPredefined": true,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14443,7 +14406,6 @@
         "lastRunAt": "2026-06-24T13:10:00.000Z",
         "version": "1.1.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
@@ -14463,7 +14425,6 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "linkedCategoryId": null,
         "settings": null,
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false

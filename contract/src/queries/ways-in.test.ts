@@ -17,7 +17,6 @@ function instance(
     version: "1",
     isEnabled: true,
     configuration,
-    linkedCategoryId: null,
     triggers: [],
     settings: { kind: "Identifier", order },
     createdBy: "00000001-0000-7000-8000-000000000001",

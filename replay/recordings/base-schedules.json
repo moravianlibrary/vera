@@ -3499,7 +3499,7 @@
           "status": 200,
           "capture": "$NEW_SCHEDULE",
           "body": {
-            "id": "019efdef-9f01-7079-8e5d-2388df287639",
+            "id": "019efdef-9f00-72ae-86c5-4ea24d701456",
             "name": "RDCZ — nightly check",
             "names": {
               "en": "RDCZ — nightly check"
@@ -3902,7 +3902,7 @@
                 }
               },
               {
-                "id": "019efdef-9f01-7079-8e5d-2388df287639",
+                "id": "019efdef-9f00-72ae-86c5-4ea24d701456",
                 "name": "RDCZ — nightly check",
                 "names": {
                   "en": "RDCZ — nightly check"
@@ -3982,7 +3982,7 @@
           "path": "/api/schedules/$NEW_SCHEDULE",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-7079-8e5d-2388df287639",
+            "id": "019efdef-9f00-72ae-86c5-4ea24d701456",
             "name": "RDCZ — weekly check",
             "names": {
               "en": "RDCZ — weekly check"
@@ -4386,7 +4386,7 @@
                 }
               },
               {
-                "id": "019efdef-9f01-7079-8e5d-2388df287639",
+                "id": "019efdef-9f00-72ae-86c5-4ea24d701456",
                 "name": "RDCZ — weekly check",
                 "names": {
                   "en": "RDCZ — weekly check"
@@ -5509,7 +5509,7 @@
           "path": "/api/schedules/00000012-0000-7000-8000-000000000003/run",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-707a-8e5d-2388df287639",
+            "id": "019efdef-9f00-72af-86c5-4ea24d701456",
             "number": "T-9917",
             "what": "RDCZ — aktualizace registru",
             "source": {
@@ -5559,7 +5559,7 @@
             "asOf": "2026-06-25T08:40:00.000Z",
             "running": [
               {
-                "id": "019efdef-9f01-707a-8e5d-2388df287639",
+                "id": "019efdef-9f00-72af-86c5-4ea24d701456",
                 "number": "T-9917",
                 "what": "RDCZ — aktualizace registru",
                 "source": {

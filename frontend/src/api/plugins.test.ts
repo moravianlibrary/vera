@@ -183,7 +183,6 @@ describe("an instance", () => {
         implementationId: "cz.mzk.vera.aleph-catalog-adapter",
         names: { cs: "Katalog MZK", en: "MZK catalog" },
         configuration,
-        linkedCategoryId: null,
         settings: null,
       });
       expect(created).toMatchObject({
@@ -193,7 +192,6 @@ describe("an instance", () => {
       const saved = await savePluginInstance(created.id, {
         names: { cs: "Katalog MZK nový", en: "MZK catalog" },
         configuration,
-        linkedCategoryId: null,
         settings: null,
       });
       expect(saved.names).toEqual({ cs: "Katalog MZK nový", en: "MZK catalog" });
@@ -208,7 +206,6 @@ describe("an instance", () => {
       implementationId: "cz.mzk.vera.aleph-catalog-adapter",
       names: { cs: "Místní Aleph", en: "Local Aleph" },
       configuration,
-      linkedCategoryId: null,
       settings: null,
     });
     try {
@@ -218,7 +215,6 @@ describe("an instance", () => {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Jiný Aleph", en: "Local Aleph" },
             configuration,
-            linkedCategoryId: null,
             settings: null,
           }),
         ),
@@ -229,7 +225,6 @@ describe("an instance", () => {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Místní Aleph", en: "Another Aleph" },
             configuration,
-            linkedCategoryId: null,
             settings: null,
           }),
         ),
@@ -238,7 +233,6 @@ describe("an instance", () => {
         implementationId: "cz.mzk.vera.aleph-catalog-adapter",
         names: { cs: "Local Aleph", en: "Aleph elsewhere" },
         configuration,
-        linkedCategoryId: null,
         settings: null,
       });
       expect(crossLanguage.names.cs).toBe("Local Aleph");
@@ -254,7 +248,6 @@ describe("an instance", () => {
       implementationId: "cz.mzk.vera.aleph-catalog-adapter",
       names: { en: "SVKOS Aleph", cs: "SVKOS Aleph" },
       configuration: { base_url: "aleph.svkos.cz" },
-      linkedCategoryId: null,
       settings: null,
     };
 
@@ -293,7 +286,6 @@ describe("an instance", () => {
           implementationId: "cz.mzk.vera.aleph-catalog-adapter",
           names: { en: "Elsewhere", cs: "Elsewhere" },
           configuration,
-          linkedCategoryId: null,
           settings: null,
         }),
       ),
@@ -305,7 +297,6 @@ describe("an instance", () => {
     const draft = (custodyId: string) => ({
       names: { en: "Moravica project", cs: "Projekt Moravica" },
       configuration: { expr: '.request.project == "Moravica"' },
-      linkedCategoryId: null,
       settings: { kind: "Custody" as const, custodyId },
     });
 
@@ -354,7 +345,6 @@ describe("an instance", () => {
     const draft = {
       names: copyright?.names ?? { en: "Czech copyright" },
       configuration: copyright?.configuration ?? {},
-      linkedCategoryId: null,
       settings: null,
     };
     const saved = await savePluginInstance("00000010-0000-7000-8000-000000000028", {
@@ -369,7 +359,6 @@ describe("an instance", () => {
     const slack = await savePluginInstance("00000010-0000-7000-8000-000000000018", {
       names: { en: "MZK Slack bot", cs: "MZK Slack bot" },
       configuration: { workspace: "mzk", bot: "vera-bot" },
-      linkedCategoryId: null,
       catalogBases: ["MZK01"],
       settings: null,
     });
@@ -383,7 +372,6 @@ describe("an instance", () => {
     const draft = {
       names: copyright?.names ?? { en: "Czech copyright" },
       configuration: copyright?.configuration ?? {},
-      linkedCategoryId: null,
       settings: null,
     };
     expect(copyright?.requestLimit).toBeNull();
@@ -413,7 +401,6 @@ describe("an instance", () => {
     const saved = await savePluginInstance("00000010-0000-7000-8000-000000000018", {
       names: { en: "MZK Slack bot", cs: "MZK Slack bot" },
       configuration: { workspace: "mzk", bot: "vera-bot" },
-      linkedCategoryId: null,
       settings: null,
     });
 
@@ -427,7 +414,6 @@ describe("an instance", () => {
     const draft = {
       names: keycloak?.names ?? { en: "MZK Keycloak", cs: "MZK Keycloak" },
       configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
-      linkedCategoryId: null,
       settings: keycloak?.settings ?? null,
     };
 
@@ -468,7 +454,6 @@ describe("an instance's policy (PLG-upgrade)", () => {
     const draft = {
       names: rdcz.names,
       configuration: rdcz.configuration,
-      linkedCategoryId: null,
       settings: null,
     };
     const saved = await savePluginInstance("00000010-0000-7000-8000-000000000005", {
@@ -499,7 +484,6 @@ describe("an instance's policy (PLG-upgrade)", () => {
     const saved = await savePluginInstance("00000010-0000-7000-8000-000000000008", {
       names: harvester.names,
       configuration: harvester.configuration,
-      linkedCategoryId: harvester.linkedCategoryId,
       settings: null,
       policy: { ...harvester.policy, agent: { name: "Moravian sweep", entryPoint: "additions" } },
     });
@@ -593,7 +577,6 @@ describe("identifier types (DOC-identifiers)", () => {
       checksum: "isbn13",
       ...configuration,
     },
-    linkedCategoryId: null,
     settings: { kind: "Identifier" as const, order: 3 },
   });
 
@@ -814,7 +797,6 @@ describe("uploading a package", () => {
           implementationId: registry.id,
           names: { en: "MZK Kramerius 7", cs: "MZK Kramerius 7" },
           configuration: { base_url: "k7.mzk.cz", link: "content" },
-          linkedCategoryId: null,
           settings: null,
         }),
       ),

@@ -87,7 +87,7 @@ of its own accord ([DOC-property-filter](../model/documents.md#doc-property-filt
 | Projects, rejected | large, notebook: Project · Period · Reason · Decided<br>small, phone: Project · Reason |
 | Tasks, finished runs | large: What · Plugin · Trigger · Started · Took · State · Result<br>notebook: What · Trigger · Started · Took · Result<br>small, phone: What · Result |
 | Schedules | large: What · Plugin · Runs · If still running · Last run · Next<br>notebook: What · Runs · Last run · Next<br>small, phone: What · Next |
-| Plugins, instances | large: Instance · Configuration · Linked to · Runs · Last run<br>notebook: Instance · Configuration · Runs · Last run<br>small: Instance · Runs<br>phone: Instance |
+| Plugins, instances | large, notebook: Instance · Configuration · Runs · Last run<br>small: Instance · Runs<br>phone: Instance |
 | Properties | Property · Type · About · Visibility · Entered; a card per row when the list is narrow |
 | Hooks | Hook · Fires on · 7 days · State; a card per row when the list is narrow |
 <!-- /generated:page-columns -->

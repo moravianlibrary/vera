@@ -94,7 +94,6 @@ const storedPluginInstance = z.strictObject({
   version: z.string().optional(),
   isEnabled: z.boolean(),
   configuration: z.record(z.string(), z.string()),
-  linkedCategoryId: id.nullable().optional(),
   // PLG-bases; absent for every base.
   catalogBases: z.array(z.string()).optional(),
   // PLG-api-session; absent for VERA's default.

@@ -1,7 +1,6 @@
 package cz.mzk.vera.plugins;
 
 import cz.mzk.vera.ids.Ids;
-import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
@@ -122,7 +121,6 @@ public class PluginCommands {
                 .set(PLUGIN_INSTANCES.CONFIGURATION, JSONB.valueOf(json.writeValueAsString(configuration.value())))
                 .set(PLUGIN_INSTANCES.SETTINGS, nullableJson(body.path("settings")))
                 .set(PLUGIN_INSTANCES.POLICY, JSONB.valueOf(json.writeValueAsString(policy)))
-                .set(PLUGIN_INSTANCES.LINKED_CATEGORY_ID, nullableString(body.path("linkedCategoryId")))
                 .set(PLUGIN_INSTANCES.CATALOG_BASES, JSONB.valueOf(json.writeValueAsString(
                         catalogBases(implementation, body, List.of()))))
                 .set(PLUGIN_INSTANCES.REQUEST_LIMIT, requestLimit(body.path("requestLimit")))
@@ -172,8 +170,6 @@ public class PluginCommands {
         JsonNode oldSettings = instance.get(PLUGIN_INSTANCES.SETTINGS) == null ? json.nullNode()
                 : json.readTree(instance.get(PLUGIN_INSTANCES.SETTINGS).data());
         JsonNode newSettings = body.path("settings");
-        String oldCategory = instance.get(PLUGIN_INSTANCES.LINKED_CATEGORY_ID);
-        String newCategory = nullableString(body.path("linkedCategoryId"));
         List<String> oldBases = stringList(json.readTree(instance.get(PLUGIN_INSTANCES.CATALOG_BASES).data()));
         List<String> newBases = catalogBases(implementation, body, oldBases);
         JsonNode oldLimit = instance.get(PLUGIN_INSTANCES.REQUEST_LIMIT) == null ? json.nullNode()
@@ -196,9 +192,6 @@ public class PluginCommands {
             changes.add(EventChanges.change("secrets", secretSet(oldConfiguration, version),
                     secretSet(configuration.value(), version)));
         }
-        if (!Objects.equals(oldCategory, newCategory)) {
-            changes.add(EventChanges.change("linkedCategoryId", oldCategory, newCategory));
-        }
         if (!oldBases.equals(newBases)) {
             changes.add(EventChanges.change("catalogBases", oldBases, newBases));
         }
@@ -220,7 +213,6 @@ public class PluginCommands {
                         JSONB.valueOf(json.writeValueAsString(configuration.value())))
                 .set(PLUGIN_INSTANCES.SETTINGS, nullableJson(newSettings))
                 .set(PLUGIN_INSTANCES.POLICY, JSONB.valueOf(json.writeValueAsString(policy)))
-                .set(PLUGIN_INSTANCES.LINKED_CATEGORY_ID, newCategory)
                 .set(PLUGIN_INSTANCES.CATALOG_BASES, JSONB.valueOf(json.writeValueAsString(newBases)))
                 .set(PLUGIN_INSTANCES.REQUEST_LIMIT, requestLimit(newLimit))
                 .where(PLUGIN_INSTANCES.ID.eq(id))
@@ -367,11 +359,6 @@ public class PluginCommands {
         if (dsl.fetchExists(query)) {
             return ActResult.refused(409, "Another instance of it has that name", "plugin.name_taken");
         }
-        String categoryId = nullableString(body.path("linkedCategoryId"));
-        if (categoryId != null && !dsl.fetchExists(dsl.selectOne().from(CATEGORIES)
-                .where(CATEGORIES.ID.eq(categoryId)))) {
-            return ActResult.refused(422, "No such category", "plugin.no_such_category");
-        }
         JsonNode settings = body.path("settings");
         String kind = implementation.get(PLUGIN_IMPLEMENTATIONS.KIND);
         boolean needsSettings = SETTINGS_KINDS.contains(kind);
@@ -477,7 +464,6 @@ public class PluginCommands {
         changes.add(EventChanges.change("version", null, version.path("version").asString()));
         changes.add(EventChanges.change("configuration", null, sanitizedConfiguration(configuration, version)));
         changes.add(EventChanges.change("secrets", List.of(), secretSet(configuration, version)));
-        changes.add(EventChanges.change("linkedCategoryId", null, nullableString(body.path("linkedCategoryId"))));
         changes.add(EventChanges.change("catalogBases", null, values(body.path("catalogBases"))));
         changes.add(EventChanges.change("requestLimit", null, values(body.path("requestLimit"))));
         changes.add(EventChanges.change("settings", null, values(body.path("settings"))));

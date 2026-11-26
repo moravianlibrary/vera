@@ -331,7 +331,6 @@ function PluginTable({
         columns: instanceColumns({
           asOf: index.asOf,
           implementationOf,
-          categoryOf: labels.categories,
           custodyOf,
         }),
         groupBy: groups,

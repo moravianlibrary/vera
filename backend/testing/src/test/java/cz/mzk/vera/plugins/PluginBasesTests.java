@@ -93,7 +93,6 @@ class PluginBasesTests {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("names", Map.of("cs", "Česká autorská práva", "en", "Czech copyright"));
         body.put("configuration", Map.of("years", "70", "authority", "NKC", "unknown_after", "1900"));
-        body.put("linkedCategoryId", null);
         body.put("catalogBases", List.of("MZK01", "MZK03", "MZK01"));
         body.put("settings", null);
         client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000028").header("Cookie", cookie)

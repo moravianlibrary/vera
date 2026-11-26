@@ -234,7 +234,6 @@ class PluginTests {
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("names", Map.of("cs", "Projekt Moravica", "en", "Moravica project"));
         body.put("configuration", Map.of("expr", ".request.project == \"Moravica\""));
-        body.put("linkedCategoryId", null);
         body.put("settings", Map.of("kind", "Custody", "custodyId", "00000004-0000-7000-8000-000000000003"));
         client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk();

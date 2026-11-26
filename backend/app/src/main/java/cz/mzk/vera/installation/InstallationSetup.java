@@ -241,7 +241,6 @@ public class InstallationSetup implements ApplicationRunner {
                         .set(PLUGIN_INSTANCES.CONFIGURATION, JSONB.valueOf(instance.path("configuration").toString()))
                         .set(PLUGIN_INSTANCES.SETTINGS, JSONB.valueOf(instance.path("settings").toString()))
                         .set(PLUGIN_INSTANCES.VERSION, version).set(PLUGIN_INSTANCES.POLICY, (JSONB) null)
-                        .set(PLUGIN_INSTANCES.LINKED_CATEGORY_ID, (String) null)
                         .set(PLUGIN_INSTANCES.IS_PREDEFINED, true).set(PLUGIN_INSTANCES.CREATED_BY, (String) null)
                         .set(PLUGIN_INSTANCES.TRIGGERS, JSONB.valueOf(instance.path("triggers").toString()))
                         .set(PLUGIN_INSTANCES.IS_ENABLED, instance.path("isEnabled").asBoolean())

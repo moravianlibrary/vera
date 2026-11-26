@@ -13821,7 +13821,7 @@
           "path": "/api/tasks/00000013-0000-7000-8000-000000009897/rerun",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-707b-8e5d-2388df287639",
+            "id": "019efdef-9f00-72b0-86c5-4ea24d701456",
             "number": "T-9917",
             "what": "Ingest batch B-0138 — 1 item",
             "source": {
@@ -13871,7 +13871,7 @@
             "asOf": "2026-06-25T08:40:00.000Z",
             "running": [
               {
-                "id": "019efdef-9f01-707b-8e5d-2388df287639",
+                "id": "019efdef-9f00-72b0-86c5-4ea24d701456",
                 "number": "T-9917",
                 "what": "Ingest batch B-0138 — 1 item",
                 "source": {

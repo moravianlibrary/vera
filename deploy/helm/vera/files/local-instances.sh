@@ -27,7 +27,6 @@ jq -n --arg impl "$oidc_id" --arg secret "$OIDC_CLIENT_SECRET" --arg issuer "$KE
   implementationId: $impl,
   names: {en: "MZK Keycloak (local)", cs: "MZK Keycloak (lokální)"},
   configuration: {issuer: $issuer, client: "vera", client_secret: $secret, groups_claim: "groups"},
-  linkedCategoryId: null,
   settings: {kind: "Identity", label: "Log in with MZK account", order: 2,
     userIdClaim: "preferred_username", defaultRoleId: null, matchByEmail: false,
     mappings: [
@@ -41,8 +40,7 @@ mail=$(curl -fsS -H @/tmp/cookie "${api}/plugins" \
   | jq -c '.instances[] | select(.id == "ff000010-0000-7000-8000-de3bf745b4bf")')
 test -n "$mail"
 printf '%s' "$mail" | jq -c --arg host "$MAILPIT_HOST" \
-  '{names, configuration: (.configuration + {host: $host, port: "1025", from: "vera@localhost", tls: "none"}),
-    linkedCategoryId, settings}' > /tmp/mail.json
+  '{names, configuration: (.configuration + {host: $host, port: "1025", from: "vera@localhost", tls: "none"}), settings}' > /tmp/mail.json
 curl -fsS -H @/tmp/cookie -H 'content-type: application/json' -X PUT -d @/tmp/mail.json \
   "${api}/plugin-instances/ff000010-0000-7000-8000-de3bf745b4bf" -o /dev/null
 curl -fsS -H @/tmp/cookie -H 'content-type: application/json' -X POST -d '{}' \

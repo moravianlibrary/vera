@@ -1837,7 +1837,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -1979,7 +1978,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2054,7 +2052,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2128,7 +2125,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2234,7 +2230,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2355,7 +2350,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2399,7 +2393,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2444,7 +2437,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -2514,7 +2506,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -2554,7 +2545,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2662,7 +2652,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2702,7 +2691,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2741,7 +2729,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2782,7 +2769,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2824,7 +2810,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2866,7 +2851,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2906,7 +2890,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2945,7 +2928,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -2998,7 +2980,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3039,7 +3020,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3100,7 +3080,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3149,7 +3128,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3198,7 +3176,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3244,7 +3221,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3286,7 +3262,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3328,7 +3303,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3372,7 +3346,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3414,7 +3387,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3461,7 +3433,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3513,7 +3484,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3565,7 +3535,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3609,7 +3578,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3650,7 +3618,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3688,7 +3655,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3731,7 +3697,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3776,7 +3741,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3822,7 +3786,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3868,7 +3831,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3913,7 +3875,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3954,7 +3915,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -3995,7 +3955,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -5858,7 +5817,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6000,7 +5958,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6075,7 +6032,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6149,7 +6105,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6255,7 +6210,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6376,7 +6330,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6420,7 +6373,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6465,7 +6417,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -6535,7 +6486,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -6575,7 +6525,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6683,7 +6632,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6723,7 +6671,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6762,7 +6709,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6803,7 +6749,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6845,7 +6790,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6887,7 +6831,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6927,7 +6870,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -6966,7 +6908,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7019,7 +6960,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7060,7 +7000,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7121,7 +7060,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7170,7 +7108,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7219,7 +7156,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7265,7 +7201,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7307,7 +7242,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7349,7 +7283,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7393,7 +7326,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7435,7 +7367,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7482,7 +7413,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7534,7 +7464,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7586,7 +7515,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7630,7 +7558,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7671,7 +7598,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7709,7 +7635,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7752,7 +7677,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7797,7 +7721,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7843,7 +7766,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7889,7 +7811,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7934,7 +7855,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -7975,7 +7895,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -8016,7 +7935,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -11324,7 +11242,6 @@
               "max": "50/run"
             },
             "secretsSet": [],
-            "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [],
@@ -11414,7 +11331,7 @@
           "path": "/api/plugin-instances",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-7019-8e5d-2388df287639",
+            "id": "019efdef-9f00-724d-86c5-4ea24d701456",
             "name": "SVKOS Aleph",
             "names": {
               "cs": "SVKOS Aleph",
@@ -11430,7 +11347,6 @@
               "timeout": "30s"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -11487,7 +11403,6 @@
               "protocol": "REST",
               "timeout": "30s"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -13323,7 +13238,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13465,7 +13379,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13540,7 +13453,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13614,7 +13526,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13720,7 +13631,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13841,7 +13751,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13885,7 +13794,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -13930,7 +13838,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -14000,7 +13907,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -14040,7 +13946,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14148,7 +14053,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14188,7 +14092,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14227,7 +14130,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14268,7 +14170,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14310,7 +14211,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14352,7 +14252,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14392,7 +14291,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14431,7 +14329,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14484,7 +14381,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14525,7 +14421,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14586,7 +14481,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14635,7 +14529,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14684,7 +14577,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14730,7 +14622,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14772,7 +14663,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14814,7 +14704,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14858,7 +14747,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14900,7 +14788,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14947,7 +14834,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -14999,7 +14885,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15051,7 +14936,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15095,7 +14979,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15136,7 +15019,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15174,7 +15056,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15217,7 +15098,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15262,7 +15142,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15308,7 +15187,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15354,7 +15232,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15399,7 +15276,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15440,7 +15316,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15481,7 +15356,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15505,7 +15379,7 @@
                 "canReset": false
               },
               {
-                "id": "019efdef-9f01-7019-8e5d-2388df287639",
+                "id": "019efdef-9f00-724d-86c5-4ea24d701456",
                 "name": "SVKOS Aleph",
                 "names": {
                   "cs": "SVKOS Aleph",
@@ -15521,7 +15395,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -15587,7 +15460,6 @@
               "protocol": "REST",
               "timeout": "30s"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000008"
@@ -15627,7 +15499,6 @@
             "secretsSet": [
               "token"
             ],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -15670,7 +15541,6 @@
               "workspace": "mzk",
               "bot": "vera-bot"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -17506,7 +17376,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -17648,7 +17517,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -17723,7 +17591,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -17797,7 +17664,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -17903,7 +17769,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18024,7 +17889,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18068,7 +17932,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18113,7 +17976,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -18183,7 +18045,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -18223,7 +18084,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18331,7 +18191,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18371,7 +18230,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18410,7 +18268,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18451,7 +18308,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18493,7 +18349,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18535,7 +18390,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18575,7 +18429,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18614,7 +18467,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18667,7 +18519,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18708,7 +18559,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18769,7 +18619,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18818,7 +18667,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18867,7 +18715,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18913,7 +18760,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18955,7 +18801,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -18997,7 +18842,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19041,7 +18885,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19083,7 +18926,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19130,7 +18972,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19182,7 +19023,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19234,7 +19074,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19278,7 +19117,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19319,7 +19157,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19357,7 +19194,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19400,7 +19236,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19445,7 +19280,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19491,7 +19325,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19537,7 +19370,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19582,7 +19414,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19623,7 +19454,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19664,7 +19494,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -19715,7 +19544,6 @@
               "pattern": "[A-Z]{3,4}\\d{2}-\\d{9}",
               "normalisation": "trim,upperCase"
             },
-            "linkedCategoryId": null,
             "settings": {
               "kind": "Identifier",
               "order": 1
@@ -20194,7 +20022,7 @@
           "path": "/api/plugin-instances",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-701b-8e5d-2388df287639",
+            "id": "019efdef-9f00-724f-86c5-4ea24d701456",
             "name": "SVKOS Aleph",
             "names": {
               "cs": "SVKOS Aleph",
@@ -20210,7 +20038,6 @@
               "timeout": "30s"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -20267,7 +20094,6 @@
               "protocol": "REST",
               "timeout": "30s"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20288,7 +20114,6 @@
               "protocol": "REST",
               "timeout": "30s"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20307,7 +20132,6 @@
             "configuration": {
               "base_url": "elsewhere"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20329,7 +20153,6 @@
               "timeout": "30s",
               "other": "x"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20337,8 +20160,7 @@
         {
           "method": "POST",
           "path": "/api/plugin-instances",
-          "status": 422,
-          "code": "plugin.no_such_category",
+          "status": 200,
           "requestBody": {
             "implementationId": "cz.mzk.vera.aleph-catalog-adapter",
             "names": {
@@ -20350,7 +20172,6 @@
               "protocol": "REST",
               "timeout": "30s"
             },
-            "linkedCategoryId": "00000005-0000-7000-8000-000000000999",
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20368,7 +20189,6 @@
             "configuration": {
               "expr": ".request.project == \"Moravica\""
             },
-            "linkedCategoryId": null,
             "settings": {
               "kind": "Custody",
               "custodyId": "00000004-0000-7000-8000-000000000000"
@@ -20390,7 +20210,6 @@
               "issuer": "sso.mzk.cz/realms/mzk",
               "client": "vera"
             },
-            "linkedCategoryId": null,
             "settings": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
@@ -20409,7 +20228,6 @@
               "issuer": "sso.mzk.cz/realms/mzk",
               "client": "vera"
             },
-            "linkedCategoryId": null,
             "settings": {
               "kind": "Identity",
               "label": "Log in with MZK account",
@@ -20449,7 +20267,6 @@
               "issuer": "sso.mzk.cz/realms/mzk",
               "client": "vera"
             },
-            "linkedCategoryId": null,
             "settings": {
               "kind": "Identity",
               "label": "Log in with MZK account",
@@ -20476,7 +20293,6 @@
               "base_url": "registrdigitalizace.cz",
               "link": "record"
             },
-            "linkedCategoryId": null,
             "settings": null,
             "policy": {
               "tiers": [],
@@ -22327,7 +22143,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22469,7 +22284,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22544,7 +22358,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22618,7 +22431,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22724,7 +22536,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22845,7 +22656,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22889,7 +22699,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -22934,7 +22743,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -23004,7 +22812,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -23044,7 +22851,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23152,7 +22958,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23192,7 +22997,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23231,7 +23035,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23272,7 +23075,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23314,7 +23116,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23356,7 +23157,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23396,7 +23196,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23435,7 +23234,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23488,7 +23286,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23529,7 +23326,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23590,7 +23386,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23639,7 +23434,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23688,7 +23482,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23734,7 +23527,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23776,7 +23568,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23818,7 +23609,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23862,7 +23652,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23904,7 +23693,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -23951,7 +23739,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24003,7 +23790,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24055,7 +23841,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24099,7 +23884,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24140,7 +23924,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24178,7 +23961,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24221,7 +24003,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24266,7 +24047,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24312,7 +24092,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24358,7 +24137,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24403,7 +24181,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24444,7 +24221,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24485,7 +24261,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24509,7 +24284,7 @@
                 "canReset": false
               },
               {
-                "id": "019efdef-9f01-701b-8e5d-2388df287639",
+                "id": "019efdef-9f00-724f-86c5-4ea24d701456",
                 "name": "SVKOS Aleph",
                 "names": {
                   "cs": "SVKOS Aleph",
@@ -24525,7 +24300,68 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnProposal",
+                  "OnIngest",
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [
+                    {
+                      "key": "page_count",
+                      "tier": 50
+                    },
+                    {
+                      "key": "material_type",
+                      "tier": 50
+                    },
+                    {
+                      "key": "shelf_mark",
+                      "tier": 50
+                    },
+                    {
+                      "key": "title",
+                      "tier": 50
+                    },
+                    {
+                      "key": "unit_enumeration",
+                      "tier": 50
+                    }
+                  ],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-06-25",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "019efdef-9f00-7250-86c5-4ea24d701456",
+                "name": "Unknown category Aleph",
+                "names": {
+                  "cs": "Aleph s neznámou kategorií",
+                  "en": "Unknown category Aleph"
+                },
+                "implementationId": "cz.mzk.vera.aleph-catalog-adapter",
+                "kind": "CatalogAdapter",
+                "version": "2.4.1",
+                "isEnabled": true,
+                "configuration": {
+                  "base_url": "elsewhere",
+                  "protocol": "REST",
+                  "timeout": "30s"
+                },
+                "secretsSet": [],
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -24601,7 +24437,6 @@
               "mail_channel": "00000010-0000-7000-8000-000000000016"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -24657,7 +24492,6 @@
             "secretsSet": [
               "client_secret"
             ],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -24713,7 +24547,6 @@
             "secretsSet": [
               "client_secret"
             ],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -26585,7 +26418,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -26727,7 +26559,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -26802,7 +26633,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -26876,7 +26706,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -26982,7 +26811,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27103,7 +26931,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27147,7 +26974,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27192,7 +27018,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -27262,7 +27087,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -27302,7 +27126,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27410,7 +27233,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27450,7 +27272,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27489,7 +27310,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27530,7 +27350,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27572,7 +27391,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27614,7 +27432,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27654,7 +27471,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27693,7 +27509,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27746,7 +27561,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27787,7 +27601,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27848,7 +27661,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27897,7 +27709,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27946,7 +27757,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -27992,7 +27802,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28034,7 +27843,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28076,7 +27884,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28120,7 +27927,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28162,7 +27968,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28209,7 +28014,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28261,7 +28065,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28313,7 +28116,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28357,7 +28159,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28398,7 +28199,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28436,7 +28236,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28479,7 +28278,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28524,7 +28322,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28570,7 +28367,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28616,7 +28412,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28661,7 +28456,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28702,7 +28496,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28743,7 +28536,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -28825,7 +28617,6 @@
               "link": "record"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -30772,7 +30563,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -30914,7 +30704,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -30989,7 +30778,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31063,7 +30851,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31169,7 +30956,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31290,7 +31076,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31334,7 +31119,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31379,7 +31163,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -31449,7 +31232,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -31489,7 +31271,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31597,7 +31378,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31637,7 +31417,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31676,7 +31455,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31717,7 +31495,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31759,7 +31536,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31801,7 +31577,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31841,7 +31616,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31880,7 +31654,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31933,7 +31706,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -31974,7 +31746,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32035,7 +31806,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32084,7 +31854,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32133,7 +31902,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32179,7 +31947,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32221,7 +31988,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32263,7 +32029,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32307,7 +32072,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32349,7 +32113,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32396,7 +32159,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32448,7 +32210,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32500,7 +32261,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32544,7 +32304,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32585,7 +32344,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32623,7 +32381,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32666,7 +32423,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32711,7 +32467,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32757,7 +32512,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32803,7 +32557,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32848,7 +32601,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32889,7 +32641,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32930,7 +32681,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -32977,7 +32727,6 @@
               "link": "record"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -34916,7 +34665,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35058,7 +34806,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35133,7 +34880,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35207,7 +34953,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35313,7 +35058,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35434,7 +35178,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35478,7 +35221,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35523,7 +35265,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -35593,7 +35334,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -35633,7 +35373,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35741,7 +35480,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35781,7 +35519,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35820,7 +35557,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35861,7 +35597,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35903,7 +35638,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35945,7 +35679,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -35985,7 +35718,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36024,7 +35756,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36077,7 +35808,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36118,7 +35848,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36179,7 +35908,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36228,7 +35956,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36277,7 +36004,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36323,7 +36049,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36365,7 +36090,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36407,7 +36131,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36451,7 +36174,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36493,7 +36215,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36540,7 +36261,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36592,7 +36312,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36644,7 +36363,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36688,7 +36406,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36729,7 +36446,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36767,7 +36483,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36810,7 +36525,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36855,7 +36569,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36901,7 +36614,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36947,7 +36659,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -36992,7 +36703,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -37033,7 +36743,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -37074,7 +36783,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -37106,7 +36814,7 @@
           "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000005/run",
           "status": 200,
           "body": {
-            "id": "019efdef-9f01-701c-8e5d-2388df287639",
+            "id": "019efdef-9f00-7251-86c5-4ea24d701456",
             "number": "T-9917",
             "what": "RDCZ production — run by hand",
             "source": {
@@ -37156,7 +36864,7 @@
             "asOf": "2026-06-25T08:40:00.000Z",
             "running": [
               {
-                "id": "019efdef-9f01-701c-8e5d-2388df287639",
+                "id": "019efdef-9f00-7251-86c5-4ea24d701456",
                 "number": "T-9917",
                 "what": "RDCZ production — run by hand",
                 "source": {
@@ -43338,7 +43046,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43480,7 +43187,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43555,7 +43261,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43629,7 +43334,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43735,7 +43439,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43770,7 +43473,7 @@
                 "hooks": [],
                 "recentRuns": [
                   {
-                    "id": "019efdef-9f01-701c-8e5d-2388df287639",
+                    "id": "019efdef-9f00-7251-86c5-4ea24d701456",
                     "what": "RDCZ production — run by hand",
                     "state": "Running",
                     "startedAt": "2026-06-25T08:40:00.000Z",
@@ -43851,7 +43554,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43895,7 +43597,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -43940,7 +43641,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -44010,7 +43710,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -44050,7 +43749,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44158,7 +43856,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44198,7 +43895,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44237,7 +43933,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44278,7 +43973,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44320,7 +44014,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44362,7 +44055,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44402,7 +44094,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44441,7 +44132,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44494,7 +44184,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44535,7 +44224,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44596,7 +44284,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44645,7 +44332,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44694,7 +44380,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44740,7 +44425,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44782,7 +44466,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44824,7 +44507,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44868,7 +44550,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44910,7 +44591,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -44957,7 +44637,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45009,7 +44688,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45061,7 +44739,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45105,7 +44782,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45146,7 +44822,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45184,7 +44859,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45227,7 +44901,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45272,7 +44945,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45318,7 +44990,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45364,7 +45035,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45409,7 +45079,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45450,7 +45119,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -45491,7 +45159,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -46076,7 +45743,7 @@
               "configDropped": []
             },
             "isRunnable": true,
-            "id": "019efdef-9f01-701d-8e5d-2388df287639",
+            "id": "019efdef-9f00-7252-86c5-4ea24d701456",
             "fileName": "catalog-validity-3.2.0.jar"
           },
           "as": "00000001-0000-7000-8000-000000000003",
@@ -48085,7 +47752,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48227,7 +47893,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48302,7 +47967,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48376,7 +48040,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48482,7 +48145,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48603,7 +48265,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48647,7 +48308,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48692,7 +48352,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -48762,7 +48421,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -48802,7 +48460,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48910,7 +48567,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48950,7 +48606,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -48989,7 +48644,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49030,7 +48684,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49072,7 +48725,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49114,7 +48766,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49154,7 +48805,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49193,7 +48843,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49246,7 +48895,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49287,7 +48935,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49348,7 +48995,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49397,7 +49043,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49446,7 +49091,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49492,7 +49136,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49534,7 +49177,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49576,7 +49218,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49620,7 +49261,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49662,7 +49302,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49709,7 +49348,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49761,7 +49399,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49813,7 +49450,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49857,7 +49493,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49898,7 +49533,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49936,7 +49570,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -49979,7 +49612,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50024,7 +49656,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50070,7 +49701,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50116,7 +49746,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50161,7 +49790,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50202,7 +49830,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50243,7 +49870,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -50333,7 +49959,6 @@
               "rules": "R03,R07,R11"
             },
             "secretsSet": [],
-            "linkedCategoryId": null,
             "catalogBases": [],
             "requestLimit": null,
             "triggers": [
@@ -52309,7 +51934,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52451,7 +52075,6 @@
                   "search": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52526,7 +52149,6 @@
                   "timeout": "30s"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52600,7 +52222,6 @@
                   "link": "content"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52706,7 +52327,6 @@
                   "link": "record"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52827,7 +52447,6 @@
                   "min_confidence": "0.6"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52871,7 +52490,6 @@
                   "min_confidence": "0.75"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -52916,7 +52534,6 @@
                   "max": "50/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": "00000005-0000-7000-8000-000000000021",
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -52986,7 +52603,6 @@
                   "max": "200/run"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [],
@@ -53026,7 +52642,6 @@
                   "rules": "R03,R07,R11"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53134,7 +52749,6 @@
                   "severity": "advisory"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53174,7 +52788,6 @@
                   "authority": "NKC"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53213,7 +52826,6 @@
                   "expr": ".document.type == \"Periodical\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53254,7 +52866,6 @@
                   "expr": ".record.fields.\"260\".c // \"\" | test(\"^18\")"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53296,7 +52907,6 @@
                   "expr": ".request.project == \"Moravica\""
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53338,7 +52948,6 @@
                   "beep": "on"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53378,7 +52987,6 @@
                   "match": "catalog"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53417,7 +53025,6 @@
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53470,7 +53077,6 @@
                   "tolerance": "8%"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53511,7 +53117,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53572,7 +53177,6 @@
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53621,7 +53225,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53670,7 +53273,6 @@
                 "secretsSet": [
                   "client_secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53716,7 +53318,6 @@
                   "cc_sender": "off"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53758,7 +53359,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53800,7 +53400,6 @@
                   "handle": "claim slack_id"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53844,7 +53443,6 @@
                   "tls": "starttls"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53886,7 +53484,6 @@
                 "secretsSet": [
                   "api_key"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53933,7 +53530,6 @@
                 "secretsSet": [
                   "token"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -53985,7 +53581,6 @@
                 "secretsSet": [
                   "secret"
                 ],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54037,7 +53632,6 @@
                   "format": "csv"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54081,7 +53675,6 @@
                   "places": "morav,brn,ostrav,olomou,znojm,slovác"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54122,7 +53715,6 @@
                   "base_url": "https://www.digitalniknihovna.cz/mzk"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54160,7 +53752,6 @@
                   "base_url": "https://kramerius.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54203,7 +53794,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54248,7 +53838,6 @@
                   "normalisation": "trim"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54294,7 +53883,6 @@
                   "checksum": "isbn13"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54340,7 +53928,6 @@
                   "checksum": "issn"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54385,7 +53972,6 @@
                   "normalisation": "trim,upperCase"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54426,7 +54012,6 @@
                   "table": "periodical→c22, map→c4"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [
@@ -54467,7 +54052,6 @@
                   "allowed_origins": "https://www.mzk.cz https://tlacitko.osdd.mzk.cz"
                 },
                 "secretsSet": [],
-                "linkedCategoryId": null,
                 "catalogBases": [],
                 "requestLimit": null,
                 "triggers": [

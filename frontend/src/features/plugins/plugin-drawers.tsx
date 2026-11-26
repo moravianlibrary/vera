@@ -445,13 +445,6 @@ export function InstanceDrawer({
         </pre>
         <FactGrid
           facts={[
-            {
-              label: i18n.t("plugins:pluginDrawers.linkedTo"),
-              value:
-                instance.linkedCategoryId === null
-                  ? i18n.t("plugins:pluginDrawers.allCategories")
-                  : names.categoryOf(instance.linkedCategoryId),
-            },
             ...((baseLimitedKinds as readonly string[]).includes(instance.kind)
               ? [
                   {

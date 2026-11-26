@@ -70,7 +70,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "aleph.svkos.cz", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "body",
@@ -84,7 +83,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Elsewhere", en: "Elsewhere" },
             configuration: { base_url: "x", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "code",
@@ -108,7 +106,6 @@ export default {
           requestBody: {
             names: { cs: "MZK Slack bot", en: "MZK Slack bot" },
             configuration: { workspace: "mzk", bot: "vera-bot" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "body",
@@ -134,7 +131,6 @@ export default {
               pattern: "[A-Z]{3,4}\\d{2}-\\d{9}",
               normalisation: "trim,upperCase",
             },
-            linkedCategoryId: null,
             settings: { kind: "Identifier", order: 1 },
           },
           compare: "code",
@@ -165,7 +161,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "body",
@@ -178,7 +173,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "code",
@@ -191,7 +185,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Neúplný Aleph", en: "Incomplete Aleph" },
             configuration: { base_url: "elsewhere" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "code",
@@ -204,7 +197,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Neznámé nastavení Aleph", en: "Unknown Aleph setting" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s", other: "x" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "code",
@@ -217,7 +209,6 @@ export default {
             implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Aleph s neznámou kategorií", en: "Unknown category Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: "00000005-0000-7000-8000-000000000999",
             settings: null,
           },
           compare: "code",
@@ -229,7 +220,6 @@ export default {
           requestBody: {
             names: { cs: "Projekt Moravica", en: "Moravica project" },
             configuration: { expr: '.request.project == "Moravica"' },
-            linkedCategoryId: null,
             settings: { kind: "Custody", custodyId: "00000004-0000-7000-8000-000000000000" },
           },
           compare: "code",
@@ -241,7 +231,6 @@ export default {
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
-            linkedCategoryId: null,
             settings: null,
           },
           compare: "code",
@@ -253,7 +242,6 @@ export default {
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
-            linkedCategoryId: null,
             settings: {
               kind: "Identity",
               label: "Log in with MZK account",
@@ -277,7 +265,6 @@ export default {
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
-            linkedCategoryId: null,
             settings: {
               kind: "Identity",
               label: "Log in with MZK account",
@@ -297,7 +284,6 @@ export default {
           requestBody: {
             names: { cs: "Produkce RDCZ", en: "RDCZ production" },
             configuration: { base_url: "registrdigitalizace.cz", link: "record" },
-            linkedCategoryId: null,
             settings: null,
             policy: { tiers: [], copyStates: ["Lost"], agent: null },
           },

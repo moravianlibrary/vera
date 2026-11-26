@@ -528,7 +528,6 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
           lastRunAt: null,
           version: "1.0.0",
           isEnabled: true,
-          linkedCategoryId: null,
           settings: null,
           createdBy: uuid(`u${3}`),
           isDeleted: false,
