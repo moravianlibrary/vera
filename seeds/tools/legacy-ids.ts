@@ -63,12 +63,49 @@ const namedInstances = new Set<string>(
     ),
   ),
 );
-// pt<n> becomes the descriptor id the base seed gives it.
-const descriptors = new Map<string, string>(
-  (readSeed("base").collections.pluginImplementations ?? []).map(
-    (row: { id: string; descriptorId: string }) => [row.id, row.descriptorId],
-  ),
-);
+// pt<n> becomes the descriptor id the base seed gave it before its conversion (f8ca9651).
+const descriptors = new Map<string, string>([
+  ["pt1", "cz.mzk.vera.aleph-catalog-adapter"],
+  ["pt2", "cz.mzk.vera.kramerius-registry"],
+  ["pt3", "cz.mzk.vera.rdczregistry"],
+  ["pt4", "cz.mzk.vera.page-count-predictor"],
+  ["pt5", "cz.mzk.vera.issnharvester"],
+  ["pt26", "cz.mzk.vera.kramerius-harvester"],
+  ["pt6", "cz.mzk.vera.catalog-validity"],
+  ["pt7", "cz.mzk.vera.language-check"],
+  ["pt25", "cz.mzk.vera.copyright-rule"],
+  ["pt19", "cz.mzk.vera.jq-custody"],
+  ["pt9", "cz.mzk.vera.barcode-reader"],
+  ["pt10", "cz.mzk.vera.cover-recognition"],
+  ["pt11", "cz.mzk.vera.priority-then-mix"],
+  ["pt12", "cz.mzk.vera.shelf-advisor"],
+  ["pt20", "cz.mzk.vera.oidc-identity"],
+  ["pt22", "cz.mzk.vera.local-accounts"],
+  ["pt29", "cz.mzk.vera.kramerius-link"],
+  ["pt30", "cz.mzk.vera.kramerius-publication-detector"],
+  ["pt31", "cz.mzk.vera.pattern"],
+  ["pt23", "cz.mzk.vera.mailto-message"],
+  ["pt24", "cz.mzk.vera.slack-message"],
+  ["pt13", "cz.mzk.vera.smtp-mailer"],
+  ["pt14", "cz.mzk.vera.mailgun-mailer"],
+  ["pt15", "cz.mzk.vera.slack-notifier"],
+  ["pt17", "cz.mzk.vera.http-webhook"],
+  ["pt18", "cz.mzk.vera.sftp-drop"],
+  ["pt27", "cz.mzk.vera.place-of-publication"],
+  ["pt28", "cz.mzk.vera.material-type"],
+  ["pt32", "cz.mzk.vera.entry-link"],
+  ["pt39", "cz.mzk.vera.slack-bot-message"],
+  ["pt40", "cz.mzk.vera.shelf-mark-recognition"],
+  ["pt41", "cz.mzk.vera.catalog-card-recognition"],
+  ["pt42", "cz.mzk.vera.dnnto-from-catalog"],
+  ["pt43", "cz.mzk.vera.sftp-file"],
+  ["pt44", "cz.mzk.vera.google-sheet"],
+  ["pt45", "cz.mzk.vera.xml-dump-catalog-adapter"],
+  ["pt46", "cz.mzk.vera.marc-extent-page-count"],
+  ["pt47", "cz.mzk.vera.sibling-volume-page-count"],
+  ["pt48", "cz.mzk.vera.shelf-mark-to-size"],
+  ["pt49", "cz.mzk.vera.jq-property"],
+]);
 
 const shape = (code: string, tail: string) => `${code}-0000-7000-8000-${tail}`;
 const hashed = (code: string, id: string) =>
