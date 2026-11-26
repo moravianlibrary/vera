@@ -202,6 +202,36 @@ Names an administrator gives take the same fallback. The rules to change:
 [PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds) and the descriptor (texts as
 maps). → backend, frontend, after L96.
 
+### L104: A deployment wizard
+
+Rules: [OBS-pipeline](reference/integrations/observability.md#obs-pipeline) (and
+[INSTALLATION.md](../INSTALLATION.md), which it follows).
+
+Decided on 2026-11-26. A first deployment means writing a seed and a stack's configuration by
+hand. To build:
+- **One self-contained page**, `deploy-wizard.html` (its scripts and styles inside, no server
+  and no network needed), built for each release with the seed schema and the plugin
+  descriptors of that release (`make deploy-wizard`).
+- **A shared profile, asked once**: the library, the address people open, the first
+  administrator's email, what it connects (Aleph bases, Kramerius, mail, the login provider with
+  group mappings: this becomes the seed, extending `installation`), observability. **Save** and
+  **Load** keep the profile as one JSON file.
+- **Paths with numbered steps**: Docker Compose and Helm, each with its files to download
+  (`.env` or `values.yaml` and the secret command, the seed) and its commands to copy, then the
+  first start, the checks, the first login and what follows it (plugin secrets on Plugins,
+  resuming the catalog mirror, the observability ingestion key).
+- **The wizard never handles a secret**: the files hold the placeholder `__SET_ME__`, and a step
+  lists each one with its file and how to fill it (`openssl rand -base64 32`, a password of 12
+  characters or more). **VERA refuses to start while a required secret still reads
+  `__SET_ME__`**, naming the variable. Plugin secrets are set on Plugins after the first login.
+- **Checked before download**: the seed against the seed schema, required fields from the plugin
+  descriptors.
+- **Helm takes a custom seed file**: `vera.installationSeedFile`, mounted from a ConfigMap; Compose
+  mounts the file. INSTALLATION.md points to the wizard as the easy way.
+- **Open**: a bare-metal path (it needs a release tarball and tested systemd units and nginx
+  configuration, supported at every release), and whether the running VERA also serves the page.
+→ frontend, backend, deployment.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
