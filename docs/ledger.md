@@ -25,9 +25,9 @@ Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded doe
 was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
 in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
 the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
-a photo reading says. An Identity instance's login label (*Log in with MZK account*) is one string
-too, so the Czech login page shows it in English. DEC-0021 gives names a text per language, but
-not these. Needs a decision: plugins answer each text per language (a plugin API minor version,
+a photo reading says. DEC-0021 gives names a text per language, but not these. (An Identity
+instance's login label is a name an administrator gives, not a plugin text: see
+[L101](#l101-login-labels-are-in-one-language).) Needs a decision: plugins answer each text per language (a plugin API minor version,
 with one language as the fallback), or plugins answer codes that VERA words, as refusals are
 worded ([DEC-0020](decisions/DEC-0020-refusals-are-worded-by-code.md)). → decision.
 
@@ -112,6 +112,20 @@ VERA's plugin table. Decided on 2026-11-26: it goes, from the client, the contra
 (`linkedCategoryId`), the database (`plugin_instances.linked_category_id`), the seeds and the
 local instances script. A kind that needs a category takes it as a configuration field with a
 picker (DEC-0024). → frontend, backend, after L96.
+
+### L101: Login labels are in one language
+
+Rules: [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[UI-names](reference/ui/navigation.md#ui-names),
+[ACCESS-login-page](reference/access/people.md#access-login-page).
+
+Found on 2026-11-26: the Czech login page reads *Log in with MZK account* and *Log in with a
+VERA account*. An Identity instance's login label is one string in its settings, while its name
+is held per language. DEC-0021 already covers it: the label is held per language like the
+instance's name, edited the same way (*Add language*), shown in the viewer's language or the
+other one. The installation and MZK seeds, the base seed and the local instances script give
+both (*Přihlásit se účtem VERA* / *Log in with a VERA account*, *Přihlásit se účtem MZK* /
+*Log in with MZK account*, Google, Seznam). → frontend, backend, after L96.
 
 ## For the frontend, the backend and deployment
 
