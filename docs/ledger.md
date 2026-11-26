@@ -43,6 +43,33 @@ DEC-0024 makes every id a `uuid` v7 made by the application, with keys for roles
 plugin implementations, numbers for lists, batches, runs and requests, and pickers wherever
 configuration names a record. Its order of work lists the steps. → frontend, backend.
 
+### L98: Lists from Documents, and the pool filtered like Documents
+
+Rules: [LC-LIST-pool](reference/lifecycles/list.md#lc-list-pool),
+[ACT-list-create](reference/access/acts.md#lists), [ACT-list-save](reference/access/acts.md#lists),
+[ROLE-limits](reference/access/roles.md#role-limits).
+
+Decided on 2026-11-26. A planner who narrowed things down on Documents builds the list again in
+the editor, whose pool has its own small filter (category, search, properties). To build:
+- **The pool is Documents restricted to what a list can take**: the same query, filter bar,
+  facets and watchlists; the pool's backend query becomes the documents query plus the pool
+  condition ([LC-LIST-pool](reference/lifecycles/list.md#lc-list-pool)).
+- **On Documents, with `list.create`**, beside *Set property* behind a divider: *Create list from
+  selection* and *Add to list…* (a list that is not Done), each counting what it can take
+  (*7 of 10*). The selection is the rows picked, or **all matching the filter**. An action that
+  can take nothing is shown disabled with the reason. A list holds each document's current
+  attempt.
+- **The handover** to `/lists/new` (or the chosen list's editor) carries the items in the page
+  transition and the browser session, never in the URL. The editor shows the items it could not
+  take and why (not Ready, on another list, stopped by a gate), and its pool starts with the
+  filter the planner had on Documents.
+- **A list's size is limited per role**: `listItemLimit` beside the proposal limits, `null` for
+  none; among the person's roles with `list.create`, the highest applies, or none if any sets
+  `null`. Shipped: `dig-curator` 500, `admin` none. Creating, saving, adding and generating
+  refuse a list over the limit (422 `list.too_large`); the generator stops at it. *All matching
+  the filter* over the limit is disabled with the count and the limit.
+→ frontend, backend, after L96.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
