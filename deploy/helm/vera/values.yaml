@@ -1,6 +1,9 @@
 # VERA's chart installs the application and optional observability stack.
 observability:
   enabled: true
+  # HyperDX's ingestion key (Team Settings), once HyperDX's first user exists: the collector
+  # refuses telemetry without it. Or supply VERA_OTEL_KEY in vera.existingSecret.
+  ingestionKey: ""
 
 # Values for the ClickStack chart (hyperdxio/helm-charts, clickstack).
 clickstack:

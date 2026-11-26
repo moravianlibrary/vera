@@ -32,6 +32,12 @@ const envSchema = z.object({
     z.string().url().optional(),
   ),
   VITE_OTEL_KEY: z.preprocess((value) => (value === "" ? undefined : value), z.string().optional()),
+  // Where the endpoint is read when the page loads instead (the image's /telemetry.json), so one
+  // build serves every installation. VITE_OTEL_ENDPOINT wins when both are set.
+  VITE_OTEL_CONFIG: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.string().optional(),
+  ),
   // How many times the mock repeats its fixture documents, to try lists at volume.
   VITE_MOCK_DOCUMENT_COPIES: z.coerce.number().int().min(1).max(500).default(1),
 });

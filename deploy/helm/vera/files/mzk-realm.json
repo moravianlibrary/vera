@@ -7,10 +7,10 @@
     "enabled": true,
     "protocol": "openid-connect",
     "publicClient": false,
-    "secret": "{{ .Values.vera.localServices.keycloak.clientSecret }}",
+    "secret": "${VERA_REALM_CLIENT_SECRET}",
     "standardFlowEnabled": true,
-    "redirectUris": ["http://localhost:8400/*"],
-    "webOrigins": ["http://localhost:8400"],
+    "redirectUris": ["${VERA_REALM_VERA_URL}/*"],
+    "webOrigins": ["${VERA_REALM_VERA_URL}"],
     "protocolMappers": [{
       "name": "groups",
       "protocol": "openid-connect",
@@ -27,8 +27,8 @@
   }],
   "groups": [{"name":"mzk-staff"},{"name":"mzk-curators"},{"name":"mzk-digitization"}],
   "users": [
-    {"username":"staff","enabled":true,"email":"staff@example.org","emailVerified":true,"firstName":"MZK","lastName":"Staff","groups":["mzk-staff"],"credentials":[{"type":"password","value":"{{ .Values.vera.localServices.keycloak.staffPassword }}","temporary":false}]},
-    {"username":"curator","enabled":true,"email":"curator@example.org","emailVerified":true,"firstName":"MZK","lastName":"Curator","groups":["mzk-curators"],"credentials":[{"type":"password","value":"{{ .Values.vera.localServices.keycloak.curatorPassword }}","temporary":false}]},
-    {"username":"digitizer","enabled":true,"email":"digitizer@example.org","emailVerified":true,"firstName":"MZK","lastName":"Digitizer","groups":["mzk-digitization"],"credentials":[{"type":"password","value":"{{ .Values.vera.localServices.keycloak.digitizationPassword }}","temporary":false}]}
+    {"username":"staff","enabled":true,"email":"staff@example.org","emailVerified":true,"firstName":"MZK","lastName":"Staff","groups":["mzk-staff"],"credentials":[{"type":"password","value":"${VERA_REALM_STAFF_PASSWORD}","temporary":false}]},
+    {"username":"curator","enabled":true,"email":"curator@example.org","emailVerified":true,"firstName":"MZK","lastName":"Curator","groups":["mzk-curators"],"credentials":[{"type":"password","value":"${VERA_REALM_CURATOR_PASSWORD}","temporary":false}]},
+    {"username":"digitizer","enabled":true,"email":"digitizer@example.org","emailVerified":true,"firstName":"MZK","lastName":"Digitizer","groups":["mzk-digitization"],"credentials":[{"type":"password","value":"${VERA_REALM_DIGITIZATION_PASSWORD}","temporary":false}]}
   ]
 }

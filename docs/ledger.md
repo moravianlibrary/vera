@@ -67,21 +67,41 @@ Decided on 2026-10-29 ([DEC-0017](decisions/DEC-0017-observability.md)). Needs:
 - the client: an OpenTelemetry web module, a no-op without `VITE_OTEL_ENDPOINT`, recording page
   views by route template, acts, errors with the crash reference, slow answers and web vitals,
   and sending the trace context with each API call; the user id only for a role beyond reader
-  (built 2026-10-29: `frontend/src/lib/telemetry/`; each API call is a span with its duration);
+  (built 2026-10-29: `frontend/src/lib/telemetry/`; each API call is a span with its duration).
+  Deployed 2026-11-26: the image reads its endpoint from `/telemetry.json` when the page loads,
+  and its web server passes `/otel/v1/traces` to the collector when `VERA_OTEL_UPSTREAM` is set
+  (Helm sets it with `observability.enabled`, Compose with its `observability` profile). The
+  collector asks for HyperDX's ingestion key: `VERA_OTEL_KEY` (Helm `observability.ingestionKey`)
+  goes to the backend's OTLP headers and is added by the web server, never sent to the browser;
 - the engine: the same streams from its HTTP boundary, jobs and fake plugins, behind an endpoint
   setting, so the simulation fills HyperDX. Built for the engine on 2026-10-30: API calls, jobs
   and Identity plugin calls; the fake plugins of later steps call `withPluginSpan`;
 - a local stack for development (collector, ClickHouse, HyperDX), and its production counterpart
-  beside the deployment (local stack built: `make obs-up`, a k3d cluster);
+  beside the deployment (local stack built: `make obs-up`, a k3d cluster; Compose's
+  `observability` profile built 2026-11-26, tables kept 30 days);
 - the Java application and its workers: OpenTelemetry agent, structured logs, allow-listed spans
   and the Audit sender (built 2026-11-13); only the deployment remains;
 - the Audit stream ([DEC-0018](decisions/DEC-0018-one-event-catalogue.md),
   [OBS-audit](reference/integrations/observability.md#obs-audit)): see
   [L7](#l7-access-and-planning-changes-are-not-logged).
 
-→ deployment.
+Remains: the reverse proxy's own Access stream (the web server has no OpenTelemetry module), and
+client usage kept 13 months ([OBS-retention](reference/integrations/observability.md#obs-retention)):
+the collector keeps every table 30 days. → deployment.
 
 ## Done
+
+### Built, 2026-11-26
+
+- **L95:** VERA runs with Docker Compose too (`deploy/compose/`): PostgreSQL, a one-off
+  `migrate`, the API, the worker and the web server from the Helm chart's images, the
+  installation from `VERA_INSTALLATION_SEED`, and a guide for another library's administrator
+  (configure, start, first login, upgrade, back up). The `observability` profile runs ClickHouse,
+  the collector, HyperDX and its MongoDB; the `local` profile runs Keycloak, Mailpit and the
+  local instances. Helm and Compose share the Keycloak realm (Keycloak's own `${...}`
+  placeholders) and the local instances script (`deploy/helm/vera/files/`). `make compose-up`
+  (`OBS=1`), `compose-down`, `compose-delete`
+  ([OBS-pipeline](reference/integrations/observability.md#obs-pipeline)).
 
 ### Built, 2026-11-25
 

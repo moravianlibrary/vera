@@ -1,0 +1,235 @@
+# VERA with Docker Compose: PostgreSQL, the API, the worker and the web server, from the same
+# images as the Helm chart. An empty database installs itself from VERA_INSTALLATION_SEED.
+# Profiles add the rest:
+#   observability  ClickHouse, the OpenTelemetry collector, HyperDX and its MongoDB (OBS-pipeline)
+#   local          Keycloak and Mailpit, for trying the MZK-style login on one machine
+# Settings come from .env beside this file; .env.example lists them. README.md says how to run it.
+name: vera
+
+x-backend: &backend
+  image: ${VERA_BACKEND_IMAGE:-vera-backend:${VERA_TAG:?set VERA_TAG in .env}}
+  restart: unless-stopped
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+  volumes:
+    - ./certificates:/etc/vera/certificates:ro
+  environment: &backend-environment
+    VERA_DB_URL: jdbc:postgresql://postgres:5432/vera
+    VERA_DB_USER: vera
+    VERA_DB_PASSWORD: ${VERA_DB_PASSWORD:?set VERA_DB_PASSWORD in .env}
+    SPRING_LIQUIBASE_ENABLED: "false"
+    VERA_PUBLIC_URL: ${VERA_PUBLIC_URL:?set VERA_PUBLIC_URL in .env}
+    VERA_OTEL_ENDPOINT: ${VERA_OTEL_ENDPOINT:-}
+    VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
+    VERA_WATCHLIST_LINK_KEY: ${VERA_WATCHLIST_LINK_KEY:?set VERA_WATCHLIST_LINK_KEY in .env}
+    VERA_PUSH_VAPID_PUBLIC_KEY: ${VERA_PUSH_VAPID_PUBLIC_KEY:-}
+    VERA_PUSH_VAPID_PRIVATE_KEY: ${VERA_PUSH_VAPID_PRIVATE_KEY:-}
+    VERA_PLUGIN_TRUSTED_CERTIFICATES: ${VERA_PLUGIN_TRUSTED_CERTIFICATES:-}
+
+services:
+  postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: vera
+      POSTGRES_USER: vera
+      POSTGRES_PASSWORD: ${VERA_DB_PASSWORD:?set VERA_DB_PASSWORD in .env}
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vera -d vera"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # Liquibase migrates the database, then the container exits; the API and the worker wait for it.
+  migrate:
+    <<: *backend
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *backend-environment
+      VERA_ROLE: migrate
+      SPRING_LIQUIBASE_ENABLED: "true"
+
+  api:
+    <<: *backend
+    environment:
+      <<: *backend-environment
+      VERA_ROLE: api
+      VERA_INSTALLATION_SEED: ${VERA_INSTALLATION_SEED:-/app/installation.json}
+      VERA_FIRST_ADMIN_EMAIL: ${VERA_FIRST_ADMIN_EMAIL:?set VERA_FIRST_ADMIN_EMAIL in .env}
+      VERA_FIRST_ADMIN_PASSWORD: ${VERA_FIRST_ADMIN_PASSWORD:?set VERA_FIRST_ADMIN_PASSWORD in .env}
+    healthcheck:
+      # The image has no curl; bash asks the health endpoint itself.
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8081 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  worker:
+    <<: *backend
+    environment:
+      <<: *backend-environment
+      VERA_ROLE: worker
+
+  frontend:
+    image: ${VERA_FRONTEND_IMAGE:-vera-frontend:${VERA_TAG:?set VERA_TAG in .env}}
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      VERA_API_UPSTREAM: http://api:8081
+      VERA_OTEL_UPSTREAM: ${VERA_OTEL_UPSTREAM:-}
+      VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
+    ports:
+      - ${VERA_BIND:-127.0.0.1}:${VERA_PORT:-8500}:8080
+
+  # --- observability ---------------------------------------------------------------------------
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:25.7-alpine
+    profiles: [observability]
+    restart: unless-stopped
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-vera}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
+    volumes:
+      - clickhouse:/var/lib/clickhouse
+      - ./observability/clickhouse.xml:/etc/clickhouse-server/config.d/vera.xml:ro
+    ulimits:
+      nofile: {soft: 262144, hard: 262144}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8123/ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  mongodb:
+    image: mongo:5.0.32-focal
+    profiles: [observability]
+    restart: unless-stopped
+    volumes:
+      - mongodb:/data/db
+
+  # HyperDX reads ClickHouse and keeps its own users, dashboards and searches in MongoDB. It also
+  # hands the collector its pipelines (OpAMP), with ClickHouse tables kept 30 days (OBS-retention).
+  hyperdx:
+    image: docker.hyperdx.io/hyperdx/hyperdx:2.8.0
+    profiles: [observability]
+    restart: unless-stopped
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      mongodb:
+        condition: service_started
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        export DEFAULT_SOURCES="$$(cat /etc/vera/sources.json)"
+        DEFAULT_CONNECTIONS="[{\"name\":\"Local ClickHouse\",\"host\":\"http://clickhouse:8123\",\"port\":8123,\"username\":\"$$CLICKHOUSE_USER\",\"password\":\"$$CLICKHOUSE_PASSWORD\"}]"
+        && exec sh /etc/local/entry.sh
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-vera}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      FRONTEND_URL: ${HYPERDX_URL:-http://localhost:8350}
+      HYPERDX_APP_PORT: "8080"
+      HYPERDX_API_PORT: "8000"
+      HYPERDX_OPAMP_PORT: "4320"
+      HYPERDX_LOG_LEVEL: info
+      MONGO_URI: mongodb://mongodb:27017/hyperdx
+      OTEL_SERVICE_NAME: hdx-oss-api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      RUN_SCHEDULED_TASKS_EXTERNALLY: "false"
+      # HyperDX does not report its own usage to its makers.
+      USAGE_STATS_ENABLED: "false"
+    volumes:
+      - ./observability/sources.json:/etc/vera/sources.json:ro
+    ports:
+      - ${HYPERDX_BIND:-127.0.0.1}:${HYPERDX_PORT:-8350}:8080
+
+  # Receives OTLP from the API, the worker and (through the web server's /otel) the browser.
+  otel-collector:
+    image: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
+    profiles: [observability]
+    restart: unless-stopped
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+      hyperdx:
+        condition: service_started
+    environment:
+      CLICKHOUSE_ENDPOINT: tcp://clickhouse:9000?dial_timeout=10s
+      CLICKHOUSE_SERVER_ENDPOINT: clickhouse:9000
+      CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT: clickhouse:9363
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-vera}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      HYPERDX_OTEL_EXPORTER_CLICKHOUSE_DATABASE: default
+      HYPERDX_LOG_LEVEL: info
+      OPAMP_SERVER_URL: http://hyperdx:4320
+
+  # --- local -----------------------------------------------------------------------------------
+
+  # The browser and the API both reach Keycloak as keycloak.localhost: browsers send *.localhost
+  # to this machine, and inside Compose the name is the container's alias.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.3
+    profiles: [local]
+    restart: unless-stopped
+    command: ["start-dev", "--http-port=8580", "--import-realm"]
+    environment:
+      KC_HOSTNAME: http://keycloak.localhost:8580
+      KC_HTTP_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      VERA_REALM_VERA_URL: ${VERA_PUBLIC_URL:?set VERA_PUBLIC_URL in .env}
+      VERA_REALM_CLIENT_SECRET: vera-test-secret
+      VERA_REALM_STAFF_PASSWORD: staff-password
+      VERA_REALM_CURATOR_PASSWORD: curator-password
+      VERA_REALM_DIGITIZATION_PASSWORD: digitization-password
+    volumes:
+      - ../helm/vera/files/mzk-realm.json:/opt/keycloak/data/import/mzk-realm.json:ro
+    networks:
+      default:
+        aliases: [keycloak.localhost]
+    ports:
+      - 127.0.0.1:8580:8580
+
+  mailpit:
+    image: axllent/mailpit:latest
+    profiles: [local]
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8525:8025
+
+  # Logs in as the first administrator and makes the MZK Keycloak (local) Identity instance and
+  # the Mail server pointed at Mailpit; the same script as the Helm job vera-local-instances.
+  local-instances:
+    image: alpine:3.20
+    profiles: [local]
+    restart: "no"
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["sh", "-ec", "apk add --no-cache curl jq >/dev/null && sh /scripts/local-instances.sh"]
+    environment:
+      VERA_API: http://api:8081/api
+      KEYCLOAK_ISSUER: http://keycloak.localhost:8580/realms/mzk
+      MAILPIT_HOST: mailpit
+      OIDC_CLIENT_SECRET: vera-test-secret
+      VERA_FIRST_ADMIN_EMAIL: ${VERA_FIRST_ADMIN_EMAIL:?set VERA_FIRST_ADMIN_EMAIL in .env}
+      VERA_FIRST_ADMIN_PASSWORD: ${VERA_FIRST_ADMIN_PASSWORD:?set VERA_FIRST_ADMIN_PASSWORD in .env}
+    volumes:
+      - ../helm/vera/files/local-instances.sh:/scripts/local-instances.sh:ro
+
+volumes:
+  postgres:
+  clickhouse:
+  mongodb:

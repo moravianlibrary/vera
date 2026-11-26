@@ -29,7 +29,7 @@ ROLES_BASE_PORT := 5200
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .DEFAULT_GOAL := help
-.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down
+.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete
 
 help: ## Show available tasks
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -390,6 +390,38 @@ obs-down: ## Uninstall the local observability stack; the cluster and its volume
 
 obs-cluster-delete: ## Delete the local k3d cluster, with everything it recorded
 	k3d cluster delete $(K3D_CLUSTER)
+
+# VERA with Docker Compose (deploy/compose), with the MZK seed, Keycloak and Mailpit, on
+# http://localhost:8500. OBS=1 adds the observability stack (HyperDX on http://localhost:8350).
+# The secrets are made once and kept in deploy/compose/.env.
+COMPOSE_DIR := deploy/compose
+COMPOSE = VERA_TAG=$(IMAGE_TAG) VERA_INSTALLATION_SEED=/app/installation-mzk.json \
+	COMPOSE_PROFILES=local$(if $(filter 1,$(OBS)),$(comma)observability) \
+	$(if $(filter 1,$(OBS)),VERA_OTEL_ENDPOINT=http://otel-collector:4318 VERA_OTEL_UPSTREAM=http://otel-collector:4318) \
+	docker compose --project-directory $(COMPOSE_DIR)
+comma := ,
+
+compose-up: images ## Run VERA with Docker Compose (http://localhost:8500; OBS=1 adds HyperDX on 8350)
+	@test -f $(COMPOSE_DIR)/.env || { \
+		sed -e "s|^VERA_FIRST_ADMIN_EMAIL=.*|VERA_FIRST_ADMIN_EMAIL=admin@vera.localhost|" \
+			-e "s|^VERA_FIRST_ADMIN_PASSWORD=.*|VERA_FIRST_ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
+			-e "s|^VERA_DB_PASSWORD=.*|VERA_DB_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
+			-e "s|^VERA_WATCHLIST_LINK_KEY=.*|VERA_WATCHLIST_LINK_KEY=$$(head -c 32 /dev/urandom | base64 | tr -d '/+=')|" \
+			-e "s|^CLICKHOUSE_PASSWORD=.*|CLICKHOUSE_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
+			$(COMPOSE_DIR)/.env.example > $(COMPOSE_DIR)/.env; }
+	@# The images' plugin packages are signed with the test key unless the build was given another.
+	@test -f $(COMPOSE_DIR)/certificates/plugins.pem || \
+		cp backend/testing/src/main/resources/test-plugin-cert.pem $(COMPOSE_DIR)/certificates/plugins.pem
+	$(COMPOSE) up -d --wait
+	@. ./$(COMPOSE_DIR)/.env; echo "VERA on http://localhost:8500 — first administrator $$VERA_FIRST_ADMIN_EMAIL / $$VERA_FIRST_ADMIN_PASSWORD"; \
+		echo "Keycloak on http://keycloak.localhost:8580 (staff/staff-password, curator/curator-password, digitizer/digitization-password); Mailpit on http://localhost:8525"; \
+		$(if $(filter 1,$(OBS)),echo "HyperDX on http://localhost:8350";) true
+
+compose-down: ## Stop VERA in Docker Compose; the volumes stay (compose-delete removes them)
+	$(COMPOSE) down
+
+compose-delete: ## Stop VERA in Docker Compose and delete its volumes, with everything it recorded
+	$(COMPOSE) down --volumes
 
 event-catalogue: ## Write the shared event catalogue
 	cd contract && bun tools/event-catalogue.ts

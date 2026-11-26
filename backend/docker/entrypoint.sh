@@ -5,6 +5,10 @@ export VERA_ROLE="${VERA_ROLE:-all}"
 set --
 if [ -n "${VERA_OTEL_ENDPOINT:-}" ]; then
     export OTEL_EXPORTER_OTLP_ENDPOINT="$VERA_OTEL_ENDPOINT"
+    # The collector's ingestion key, when it asks for one (HyperDX's team setting).
+    if [ -n "${VERA_OTEL_KEY:-}" ]; then
+        export OTEL_EXPORTER_OTLP_HEADERS="authorization=${VERA_OTEL_KEY}"
+    fi
     set -- \
         "-javaagent:/app/otel/opentelemetry-javaagent.jar" \
         "-Dotel.javaagent.extensions=/app/otel/vera-otel-extension.jar" \

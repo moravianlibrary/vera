@@ -28,6 +28,15 @@ spec:
           env:
             - name: VERA_API_UPSTREAM
               value: http://{{ .Release.Name }}-api:8081
+            # OBS-pipeline: the browser's traces go to /otel on this server, which passes them on.
+            - name: VERA_OTEL_UPSTREAM
+              value: {{ if .Values.observability.enabled }}http://{{ .Release.Name }}-clickstack-otel-collector:4318{{ else }}""{{ end }}
+            - name: VERA_OTEL_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vera.secretName" . }}
+                  key: VERA_OTEL_KEY
+                  optional: true
           {{- with .Values.vera.resources.frontend }}
           resources:
             {{- toYaml . | nindent 12 }}

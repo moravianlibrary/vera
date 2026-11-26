@@ -1,15 +1,33 @@
 // A safe facade for client telemetry; callers can use it before the optional SDK loads.
 
 import type { Tracer } from "@opentelemetry/api";
+import { z } from "zod";
 import { env } from "@/config/env";
 
 let tracer: Tracer | null = null;
 let userId: string | null = null;
 
+const runtimeConfigSchema = z.object({ endpoint: z.string().nullable() });
+
 export async function startTelemetry(): Promise<void> {
-  if (env.VITE_OTEL_ENDPOINT === undefined || tracer !== null) return;
+  if (tracer !== null) return;
+  const endpoint = env.VITE_OTEL_ENDPOINT ?? (await runtimeEndpoint(env.VITE_OTEL_CONFIG));
+  if (endpoint === undefined) return;
   const otel = await import("./otel");
-  tracer = otel.setUp(env.VITE_OTEL_ENDPOINT, env.VITE_OTEL_KEY);
+  tracer = otel.setUp(endpoint, env.VITE_OTEL_KEY);
+}
+
+// The served config names the endpoint, or null; a missing or unreadable config means none.
+export async function runtimeEndpoint(configUrl: string | undefined): Promise<string | undefined> {
+  if (configUrl === undefined) return undefined;
+  try {
+    const response = await fetch(configUrl, { headers: { accept: "application/json" } });
+    if (!response.ok) return undefined;
+    const { endpoint } = runtimeConfigSchema.parse(await response.json());
+    return endpoint === null ? undefined : new URL(endpoint, window.location.origin).href;
+  } catch {
+    return undefined;
+  }
 }
 
 export function setTelemetryUser(id: string | null): void {

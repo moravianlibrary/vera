@@ -34,7 +34,9 @@ make dev-frontend            # http://localhost:5173 against the backend
 
 `make dev-frontend API_MODE=mock` runs the client against its in-browser mock instead, with no
 backend. `make deploy-local` installs VERA the way production runs it into a local k3d cluster,
-on http://localhost:8400, with a local Keycloak and Mailpit. `make help` lists every task.
+on http://localhost:8400, with a local Keycloak and Mailpit. `make compose-up` runs the same with
+Docker Compose on http://localhost:8500; [`deploy/compose/`](deploy/compose/README.md) says how a
+library runs VERA that way on its own server. `make help` lists every task.
 `make check`, `make test` and `make backend-test` run the checks and tests.
 
 VERA is built around the Moravian Library's catalog, logins and digitization infrastructure. The

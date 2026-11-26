@@ -13,6 +13,9 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    # /telemetry.json, and /otel/ when the collector is set (docker/telemetry.sh).
+    include /etc/nginx/vera/*.conf;
+
     location /_engine/ {
         return 404;
     }
