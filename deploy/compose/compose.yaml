@@ -3,7 +3,8 @@
 # Profiles add the rest:
 #   observability  ClickHouse, the OpenTelemetry collector, HyperDX and its MongoDB (OBS-pipeline)
 #   local          Keycloak and Mailpit, for trying the MZK-style login on one machine
-# Settings come from .env beside this file; .env.example lists them. README.md says how to run it.
+# Settings come from .env beside this file; .env.example lists them. INSTALLATION.md at the
+# repository root says how to run it.
 name: vera
 
 x-backend: &backend

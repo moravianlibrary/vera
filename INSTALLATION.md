@@ -1,0 +1,478 @@
+# Installing VERA
+
+How to bring up VERA for a library: what you install, how to run it with Helm on Kubernetes or
+with Docker Compose on one server, and how to set it up afterwards, from the first login to the
+first proposal. Chapters 1–5 are about the stack; chapters 6–8 about VERA itself; 9–11 about
+keeping it running.
+
+1. [What you install](#1-what-you-install)
+2. [Before you start](#2-before-you-start)
+3. [With Helm](#3-with-helm)
+4. [With Docker Compose](#4-with-docker-compose)
+5. [Check the installation](#5-check-the-installation)
+6. [The first login](#6-the-first-login)
+7. [Setting VERA up](#7-setting-vera-up)
+8. [People and roles](#8-people-and-roles)
+9. [Observability](#9-observability)
+10. [Upgrading](#10-upgrading)
+11. [Backing up](#11-backing-up)
+
+## 1. What you install
+
+| Part | What it does |
+|---|---|
+| PostgreSQL 18 | everything VERA keeps |
+| the API | the client's API; on an empty database, the installation |
+| the worker | the background jobs: plugin runs, catalog mirrors, mail, hooks |
+| the web server | the client, `/api` passed to the API, `/otel` to the collector |
+| observability, optional | ClickHouse, the OpenTelemetry collector, HyperDX and its MongoDB |
+
+The API and the worker are one image, `vera-backend`, started with `VERA_ROLE=api` or
+`VERA_ROLE=worker`; a third start, `VERA_ROLE=migrate`, migrates the database and exits. The web
+server is the image `vera-frontend`.
+
+Pick one way to run them:
+
+| | Helm | Docker Compose |
+|---|---|---|
+| Runs on | Kubernetes | one server with Docker |
+| PostgreSQL | CloudNativePG, with replicas | one container |
+| TLS | your ingress controller | your reverse proxy |
+| Used by | the Moravian Library | a library with one server |
+
+Both run the same images and install the same way.
+
+## 2. Before you start
+
+### Images
+
+There is no public registry yet. Build the images from a checkout of the release you install:
+
+```sh
+git checkout v1.0.0
+make images                  # vera-backend:<VERSION> and vera-frontend:<VERSION>
+```
+
+You need Docker, Bun and a JDK 25. Push both images to a registry your servers can pull from:
+
+```sh
+docker tag vera-backend:1.0.0 registry.library.example/vera-backend:1.0.0
+docker push registry.library.example/vera-backend:1.0.0
+# the same for vera-frontend
+```
+
+### Plugin signing
+
+VERA loads only plugin packages signed by a certificate it trusts, the shipped ones included.
+`make images` signs them with the repository's **test key** unless you give it your own:
+
+```sh
+export VERA_PLUGIN_KEYSTORE=/secure/vera-plugins.p12     # a PKCS12 keystore
+export VERA_PLUGIN_KEYSTORE_PASSWORD=...
+export VERA_PLUGIN_KEY_ALIAS=vera-plugins
+# VERA_PLUGIN_KEY_PASSWORD, when the key's password differs from the keystore's
+make images
+```
+
+Give VERA the certificate of that key as a PEM bundle (`VERA_PLUGIN_TRUSTED_CERTIFICATES`). Trust
+the test key's certificate (`backend/testing/src/main/resources/test-plugin-cert.pem`) only to try
+VERA out: anyone can sign with it.
+
+### The address and TLS
+
+Decide the address people will open, such as `https://vera.library.example`. VERA's session
+cookie is `Secure`, so browsers send it only over HTTPS (or to `localhost`): put TLS in front of
+the web server.
+
+### Secrets
+
+| Secret | What it is |
+|---|---|
+| first administrator | an email and a password of 12 characters or more; the local account made on an empty database |
+| watchlist link key | signs the links in watchlist mail; changing it breaks the links already sent |
+| database password | Compose only; CloudNativePG makes its own |
+| VAPID key pair | optional, for web push (`npx web-push generate-vapid-keys`) |
+
+`openssl rand -base64 32` makes a good secret.
+
+### The installation seed
+
+An empty database installs from a seed in the image:
+- `/app/installation.json`: the shipped plugins, the six roles, the Fallback request custody and
+  the first administrator. Any library starts here;
+- `/app/installation-mzk.json`: the same, plus MZK's two Aleph catalogs with their mirror
+  schedules paused.
+
+The seed runs once, on an empty database. Everything after it is set up in VERA (chapter 7).
+
+## 3. With Helm
+
+The chart is [`deploy/helm/vera`](deploy/helm/vera). It needs the CloudNativePG operator in the
+cluster:
+
+```sh
+helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts \
+  --namespace cnpg-system --create-namespace --wait
+helm dependency build deploy/helm/vera
+```
+
+Write your values, for example `values-library.yaml`:
+
+```yaml
+vera:
+  publicUrl: https://vera.library.example
+  installationSeed: /app/installation.json
+  image:
+    backend:
+      repository: registry.library.example/vera-backend
+      tag: "1.0.0"
+    frontend:
+      repository: registry.library.example/vera-frontend
+      tag: "1.0.0"
+  ingress:
+    enabled: true
+    className: nginx
+    host: vera.library.example
+    tlsSecret: vera-tls
+  database:
+    instances: 3          # one primary, two replicas
+    storage:
+      size: 10Gi
+      class: ""           # the cluster's default storage class
+  existingSecret: vera-config
+  trustedCertificates: |
+    -----BEGIN CERTIFICATE-----
+    ...
+    -----END CERTIFICATE-----
+
+observability:
+  enabled: true           # false leaves out ClickStack
+  ingestionKey: ""        # chapter 9
+
+clickstack:
+  hyperdx:
+    frontendUrl: https://hyperdx.library.example
+  clickhouse:
+    config:
+      users:
+        appUserPassword: ...      # change both from the chart's defaults
+        otelUserPassword: ...
+```
+
+The secret `vera-config` holds the keys `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD`,
+`VERA_WATCHLIST_LINK_KEY`, `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
+`VERA_PUSH_SUBJECT` (the last three may be empty), and optionally `VERA_OTEL_KEY`:
+
+```sh
+kubectl create namespace vera
+kubectl -n vera create secret generic vera-config \
+  --from-literal=VERA_FIRST_ADMIN_EMAIL=admin@library.example \
+  --from-literal=VERA_FIRST_ADMIN_PASSWORD="$(openssl rand -base64 18)" \
+  --from-literal=VERA_WATCHLIST_LINK_KEY="$(openssl rand -base64 32)" \
+  --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \
+  --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \
+  --from-literal=VERA_PUSH_SUBJECT=
+```
+
+Without `existingSecret`, the chart makes the secret from `vera.secret.*` in your values; keep that
+file private then.
+
+Install:
+
+```sh
+helm upgrade --install vera deploy/helm/vera -f values-library.yaml \
+  --namespace vera --wait --timeout 15m
+```
+
+Each API and worker pod migrates the database in an init container before it starts; Liquibase's
+lock lets one at a time do it. `vera.replicas.api` and `vera.replicas.worker` scale them.
+
+`make deploy-local` installs the same chart into a local k3d cluster with a Keycloak and a Mailpit,
+to try it, on http://localhost:8400.
+
+## 4. With Docker Compose
+
+The Compose project is [`deploy/compose`](deploy/compose):
+
+```sh
+cd deploy/compose
+cp .env.example .env
+```
+
+Fill in `.env`:
+
+| Setting | What it is |
+|---|---|
+| `VERA_TAG` | the images' tag, or `VERA_BACKEND_IMAGE` and `VERA_FRONTEND_IMAGE` as whole names |
+| `VERA_PUBLIC_URL` | the address people open, as your proxy serves it |
+| `VERA_BIND`, `VERA_PORT` | where the web server listens for your proxy (default `127.0.0.1:8500`) |
+| `VERA_INSTALLATION_SEED` | the seed (section 2) |
+| `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD` | the first administrator |
+| `VERA_DB_PASSWORD`, `VERA_WATCHLIST_LINK_KEY` | secrets |
+| `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` | optional, for web push |
+| `VERA_PLUGIN_TRUSTED_CERTIFICATES` | the trusted certificates' path in the container; put the bundle in `certificates/plugins.pem` |
+
+Start:
+
+```sh
+docker compose up -d --wait
+```
+
+PostgreSQL starts, `migrate` migrates the database and exits, then the API and the worker start,
+and the web server once the API answers. `docker compose ps` should show `api` *healthy* and
+`migrate` exited with 0.
+
+Point your reverse proxy at `VERA_BIND:VERA_PORT`, with TLS, for the address in
+`VERA_PUBLIC_URL`.
+
+`make compose-up` runs the same on one machine to try it, with MZK's seed, a Keycloak and a
+Mailpit: [`deploy/compose/README.md`](deploy/compose/README.md).
+
+## 5. Check the installation
+
+Whatever the stack, the API's log tells what the installation did:
+
+```sh
+kubectl -n vera logs deploy/vera-api | grep -i -E 'install|error'     # Helm
+docker compose logs api | grep -i -E 'install|error'                  # Compose
+```
+
+On an empty database it installs the shipped plugins, the six roles, the Fallback request
+custody and the first administrator. Two messages mean the secret is wrong:
+- `VERA_FIRST_ADMIN_EMAIL and VERA_FIRST_ADMIN_PASSWORD are required`: the secret is missing;
+- the password must meet `password_min`: it is shorter than 12 characters.
+
+On a database that has roles already, the installation is skipped. To install again, start from an
+empty database: Helm keeps its volume across `helm uninstall`, Compose across `docker compose
+down` (use `down --volumes`).
+
+The address in `VERA_PUBLIC_URL` (Helm: `vera.publicUrl`) should show the login page.
+
+## 6. The first login
+
+Log in with the first administrator's email and password, through *Log in with a VERA account*.
+You are *Administrator*, with the role `admin`.
+
+A new VERA has:
+- **Plugins**: the shipped implementations, with three instances: *Local accounts* (enabled,
+  sign-up off), *Mail server* and *Mail* (both disabled);
+- **Users management**: you, the six roles, and the *Fallback* request custody;
+- no categories, projects, documents or schedules (MZK's seed adds the two Aleph catalogs and
+  their paused schedules).
+
+## 7. Setting VERA up
+
+The order below follows what each step needs from the one before. Everything is on *Plugins*
+unless it says otherwise: there you create an **instance** of an implementation, fill in its
+configuration, and enable it. A secret field, once saved, is never shown again; leaving it blank
+on a later edit keeps its value.
+
+### 7.1 Mail
+
+VERA sends its mail through a Delivery channel: verification and password mails, hooks,
+watchlists.
+
+1. Edit *Mail server* (`SmtpMailer`): `host`, `port` (587 by default), `from`, `tls` (`starttls`
+   by default, `tls`, or `none`), and `username` and `password` if the server asks for a login.
+   `reply_to` and `timeout` are optional.
+2. Enable it.
+3. *Local accounts* sends its mail through the channel named in its `mail_channel`; it names *Mail
+   server* already.
+
+### 7.2 Logins
+
+**Local accounts** is for people without a library account. Its configuration:
+- `signup`: `on` lets anyone create an account, verified by mail (7.1 first); `off` leaves
+  accounts to administrators;
+- `password_min`: the shortest password, 12 by default.
+
+**Your library's login** is an `OidcIdentity` instance, for any OpenID Connect provider (Keycloak,
+Azure AD, Google):
+
+1. At the provider, make a confidential client with the authorization code flow. Its redirect URI
+   is `<public URL>/api/login/<instance id>/callback`; the instance id is known once the instance
+   exists, so allow `<public URL>/*` or come back to it.
+2. In VERA, create an instance of *OIDC identity*: `issuer` (such as
+   `https://sso.library.example/realms/library`), `client`, `client_secret`; `scopes` defaults to
+   `openid email profile`, `groups_claim` to `groups`.
+3. In its settings:
+   - the **label** on the login page, such as *Log in with library account*, and its **order**;
+   - the **user id claim**, a claim that never changes for a person (`sub`, or
+     `preferred_username` when usernames are never reused);
+   - a **default role** for first logins, or none: people with no role see *You have no access
+     yet* until you give them one;
+   - **mappings**: a provider group gives a role, written `group <name>` (for example
+     `group library-curators` → `curator`). Mappings are applied at every login;
+   - **match by email**: links a first login to an existing person with the same email. Turn it on
+     only if the provider verifies emails.
+4. Enable it. It appears on the login page.
+
+The last enabled login cannot be disabled, so nobody is locked out.
+
+### 7.3 The catalog
+
+VERA reads documents from the library catalog through a Catalog adapter. VERA ships one for Aleph,
+`AlephOaiCatalogAdapter`. Another library system needs its own adapter: the
+[plugin API](docs/reference/integrations/plugin-api.md) says how to write one.
+
+1. Create one instance per Aleph base:
+   - `oai_url`: the OAI-PMH endpoint, such as `https://aleph.library.example/OAI`;
+   - `base`: the Aleph base, such as `ABC01`;
+   - `set`: the OAI set to mirror, by default the base's full set (`ABC01-VDK`);
+   - `opac_url`: optional, to resolve links people paste from the catalog;
+   - `timeout`: optional.
+2. Enable it.
+3. On *Schedules*, create a schedule for the instance, such as every hour, with *skip* when a run
+   is still going.
+
+The adapter has no search of its own: VERA searches a **mirror** of the catalog that the schedule
+keeps. The first run reads the whole set and can take about a day for a large catalog; later runs
+read only what changed. Watch it on *Tasks*. Until the first run is done, search finds only what
+it has read so far.
+
+With MZK's seed the two instances exist and their schedules are paused: resume them on
+*Schedules*.
+
+### 7.4 Registries and validation
+
+- **Kramerius** (`KrameriusRegistry`): one instance per Kramerius to check whether a document is
+  digitized already: `api_url` (the Kramerius API) and `client_url` (its viewer, for links).
+- **MARC comparator** (`MarcComparator`): a client of the separate MARC comparator application,
+  which compares records with SKC and ČNB: `api_url`, `email`, `password`; `base_map`,
+  `poor_below`, `wait` and `poll` are optional.
+
+Each runs on its triggers (on proposal, on ingest, on schedule); add a schedule on *Schedules* for
+the regular rechecks.
+
+### 7.5 Categories and custody
+
+Categories are the lines of work: the tree everything approved is sorted into, and what plans and
+mixes divide.
+
+1. On *Categories*, build the tree. Documents sit only on leaves; a leaf with documents is
+   *refined* rather than given a child.
+2. On each category, grant **category custody** to the people or groups who look after it.
+   Custody of a category covers everything below it.
+3. On *Users management*, make **groups** for teams (*Periodicals Curators*), and **request
+   custodies** for who decides which proposals.
+4. On *Plugins*, add **Custody** rules (`JqCustody`): each instance is a jq condition over the
+   proposal (`expr`) and one request custody it places matching proposals in. For example
+   `.request.project == "Kramerius for schools"`.
+5. Give the **Fallback** custody members. It holds every proposal no rule placed; with no members,
+   only administrators see those.
+
+### 7.6 Classification and properties
+
+- **Material type** (`MaterialType`): suggests a category from the document type: `table` is a
+  list like `periodical→c22, map→c4`, with category ids from *Categories*.
+- **Properties**: page count, material type, shelf mark and title are built in. Define more on
+  *Properties* (a number, text, date, yes/no, or one of a set), about the document or about one
+  attempt, public or staff-only.
+- **Size from the shelf mark** (`ShelfMarkToSize`): define a `size` property first, one of a set
+  such as `A5, A4, A3, A2, folio`. Then `table` maps shelf mark prefixes to its values, such as
+  `II→A3, III→A4`; the longest prefix wins.
+
+### 7.7 Planning
+
+- **List generator** (`PriorityThenMix`): fills digitization lists by priority, then by the
+  intention's category mix. `tolerance` (default `5%`) is how far a category may go over its
+  share; `order` is `priority,asked`. One instance is enough.
+- On *Category mixes*, give categories their shares; on *Intentions*, plan the output; lists are
+  generated from them on *Digitization Lists*.
+
+### 7.8 Messages, hooks and entry links
+
+- **Mail** (`MailtoMessage`): lets curators write to askers from their own mail program;
+  `cc_sender` copies them. Enable it.
+- **Hooks**: on *Hooks*, send events to a Delivery channel, such as mailing the askers when their
+  document is published. Each hook can offer people a preference to switch it off.
+- **Entry links** (`EntryLink`): one instance per outside portal that links into VERA to propose
+  a document; `allowed_origins` lists the portal's origins.
+
+### 7.9 Background work
+
+*Tasks* lists every run; finished runs are kept 90 days, failed ones 365. *Schedules* pauses and
+resumes the regular ones, each pause with a reason.
+
+## 8. People and roles
+
+Six roles ship; edit them on *Users management*, or make your own:
+
+| Role | For |
+|---|---|
+| `reader` | proposes and follows their own requests (10 per batch, 100 a day) |
+| `staff` | library staff: the reader's grants with 300 a day |
+| `project-user` | starts projects and runs the ones they manage |
+| `curator` | decides proposals in their request custody; validates, classifies and publishes in their category custody |
+| `dig-curator` | plans the work: lists, intentions, projects |
+| `admin` | everything |
+
+People appear at their first login. A role comes from the login's default role or mappings
+(*mapped*), or from an administrator (*by hand*); *Users management* shows which. There you also:
+- give roles and groups to people listed as having no access yet;
+- make local accounts for people without a library account;
+- link a second login to an existing person;
+- suspend someone.
+
+At least one person always keeps the right to manage access.
+
+## 9. Observability
+
+With observability on, the API and the worker send traces, logs and metrics to the collector, and
+the browser sends its page views, actions, errors (with the reference the user sees), slow answers
+and web vitals to `/otel` on VERA's own address, which the web server passes on. A click and the
+work behind it are one trace in HyperDX. Records are kept 30 days.
+
+- **Helm**: `observability.enabled: true` (the default). Reach HyperDX through an ingress of your
+  own, or `kubectl -n vera port-forward svc/vera-clickstack-app 3000`.
+- **Compose**: in `.env`, `COMPOSE_PROFILES=observability`,
+  `VERA_OTEL_ENDPOINT=http://otel-collector:4318`, `VERA_OTEL_UPSTREAM=http://otel-collector:4318`
+  and a `CLICKHOUSE_PASSWORD`. HyperDX listens on `HYPERDX_BIND:HYPERDX_PORT`
+  (default `127.0.0.1:8350`).
+
+HyperDX accepts nothing until it has its first user, and then asks for its ingestion key:
+
+1. open HyperDX and create its first user; that account is HyperDX's own, not VERA's;
+2. copy the ingestion API key from HyperDX's *Team Settings*;
+3. give it to VERA: Helm `observability.ingestionKey` (or `VERA_OTEL_KEY` in the existing
+   secret), Compose `VERA_OTEL_KEY` in `.env`;
+4. upgrade the release, or `docker compose up -d --wait`.
+
+The key is added by the web server and never reaches the browser.
+
+## 10. Upgrading
+
+Read the [changelog](CHANGELOG.md) first, and back up (chapter 11). Then build or pull the new
+images and:
+- **Helm**: set the new `tag`s and `helm upgrade` with the same values;
+- **Compose**: set the new `VERA_TAG` and `docker compose up -d --wait`.
+
+The database is migrated before the new API and worker start.
+
+## 11. Backing up
+
+Everything VERA keeps is in PostgreSQL. HyperDX's data can be lost without harm.
+
+- **Helm**: CloudNativePG keeps replicas, not backups. Configure its backups to object storage (the
+  `Cluster`'s `backup` section, see the CloudNativePG documentation), or dump the database:
+
+  ```sh
+  kubectl -n vera exec vera-postgres-1 -- pg_dump -Fc vera > vera-$(date +%F).dump
+  ```
+
+- **Compose**:
+
+  ```sh
+  docker compose exec -T postgres pg_dump -U vera -Fc vera > vera-$(date +%F).dump
+  ```
+
+  and back into an empty database:
+
+  ```sh
+  docker compose up -d postgres
+  docker compose exec -T postgres pg_restore -U vera -d vera --clean --if-exists < vera-2026-12-01.dump
+  docker compose up -d --wait
+  ```
+
+Keep the secrets and the trusted certificates with the backups: without the watchlist link key,
+the links already sent stop working.
