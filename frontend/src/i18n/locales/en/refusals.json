@@ -130,6 +130,7 @@
   "property.no_attempt": "There is no attempt to set it on yet",
   "proposal.outside_request_custody": "This proposal is outside your request custody",
   "proposal.decided": "This proposal has already been decided",
+  "proposal.approval_required": "Approving an item on its own needs approve now",
   "proposal.checks_pending": "The checks have not answered yet",
   "proposal.rescan_reason_missing": "Say why it is scanned again",
   "request.not_asked": "You have not asked for this document",

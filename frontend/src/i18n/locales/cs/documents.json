@@ -327,6 +327,9 @@
   "proposal.categoryForNew_few": "pro {{count}} nové",
   "proposal.categoryForNew_many": "pro {{count}} nových",
   "proposal.categoryForNew_other": "pro {{count}} nových",
+  "proposal.setPerItem": "Nastavit pro každou položku zvlášť",
+  "proposal.sameForAll": "Stejně pro všechny",
+  "proposal.own": "vlastní",
   "proposal.dailyLimitRemaining_one": "Denní limit návrhů · dnes zbývá {{count}}",
   "proposal.dailyLimitRemaining_few": "Denní limit návrhů · dnes zbývají {{count}}",
   "proposal.dailyLimitRemaining_many": "Denní limit návrhů · dnes zbývá {{count}}",
@@ -369,6 +372,7 @@
   "detail.iteration": "Pokus",
   "detail.whereNow": "Kde je teď",
   "detail.nobody": "Nikdo",
+  "detail.waitingForList": "čeká na zařazení na seznam",
   "detail.here": "Tady",
   "detail.batch": "Dávka",
   "detail.submitted": "Odesláno",
@@ -512,5 +516,6 @@
   "detail.resolveInValidations": "Vyřešit ve Validacích",
   "page.addProposal": "Přidat…",
   "page.propose": "Navrhnout…",
-  "detail.openDocuments": "Otevřít v Digitalizaci"
+  "detail.stoppedReasons": "Proč je pozastaven",
+  "detail.plannedStart": "Plánovaný začátek"
 }

@@ -82,7 +82,17 @@ export type ProposalCheck = z.infer<typeof proposalCheckSchema>;
 export const proposalLookupSchema = z.object({ items: z.array(proposalItemSchema).min(1) });
 
 export const proposalDraftSchema = z.object({
-  items: z.array(proposalItemSchema.extend({ reason: z.string().nullable() })).min(1),
+  items: z
+    .array(
+      proposalItemSchema.extend({
+        reason: z.string().nullable(),
+        approval: z
+          .object({ categoryId: z.string(), priority: prioritySchema })
+          .nullable()
+          .default(null),
+      }),
+    )
+    .min(1),
   // For every item without its own.
   reason: z.string().nullable(),
   projectId: z.uuid().nullable(),
@@ -93,7 +103,7 @@ export const proposalDraftSchema = z.object({
   entrySourceId: z.uuid().nullable().default(null),
 });
 
-export type ProposalDraft = z.infer<typeof proposalDraftSchema>;
+export type ProposalDraft = z.input<typeof proposalDraftSchema>;
 
 export const proposalReportSchema = z.object({
   batch: batchSchema.nullable(),

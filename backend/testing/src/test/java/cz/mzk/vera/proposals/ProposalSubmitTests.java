@@ -1,6 +1,7 @@
 package cz.mzk.vera.proposals;
 
 import static cz.mzk.vera.db.tables.Tables.BATCHES;
+import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES;
@@ -231,6 +232,53 @@ class ProposalSubmitTests {
                 dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS).where(REQUESTS.ID.eq(requestId))
                         .fetchOne(REQUESTS.DOCUMENT_ID)))).isEqualTo(1);
         assertThat(dsl.fetchCount(REQUEST_STATES, REQUEST_STATES.REQUEST_ID.eq(requestId))).isEqualTo(1);
+    }
+
+    @Test
+    void approveNowUsesEachNewItemsOwnCategoryAndPriority() {
+        Map<String, Object> first = item("catalogId", "MZK03-000778120", null);
+        first.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Urgent"));
+        Map<String, Object> second = item("catalogId", "MZK03-000186001", null);
+        second.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "Low"));
+        Map<String, Object> draft = draft(List.of(first, second));
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000003", 201);
+        List<String> ids = dsl.select(REQUESTS.ID).from(REQUESTS)
+                .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
+                .fetch(REQUESTS.ID);
+        assertThat(runJobs().path("failed").asInt()).isZero();
+        assertThat(dsl.select(REQUESTS.DECISION).from(REQUESTS).where(REQUESTS.ID.in(ids))
+                .fetch(REQUESTS.DECISION)).containsOnly("Approved");
+        assertThat(dsl.select(ITERATIONS.CATEGORY_ID).from(ITERATIONS)
+                .where(ITERATIONS.ID.in(dsl.select(REQUESTS.ITERATION_ID).from(REQUESTS)
+                        .where(REQUESTS.ID.in(ids)))).fetch(ITERATIONS.CATEGORY_ID))
+                .containsExactlyInAnyOrder("00000005-0000-7000-8000-000000000021", "00000005-0000-7000-8000-000000000022");
+        assertThat(dsl.select(ITERATIONS.PRIORITY).from(ITERATIONS)
+                .where(ITERATIONS.ID.in(dsl.select(REQUESTS.ITERATION_ID).from(REQUESTS)
+                        .where(REQUESTS.ID.in(ids)))).fetch(ITERATIONS.PRIORITY))
+                .containsExactlyInAnyOrder("Urgent", "Low");
+    }
+
+    @Test
+    void refusesAnOwnApprovalWithNonLeafCategory() {
+        String parentId = dsl.select(CATEGORIES.PARENT_ID).from(CATEGORIES)
+                .where(CATEGORIES.PARENT_ID.isNotNull()).fetchAny(CATEGORIES.PARENT_ID);
+        Map<String, Object> own = Map.of("categoryId", parentId, "priority", "Normal");
+        Map<String, Object> proposed = item("catalogId", "MZK03-000778120", null);
+        proposed.put("approval", own);
+        Map<String, Object> draft = draft(List.of(proposed));
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
+        assertThat(post(draft, "00000001-0000-7000-8000-000000000003", 422).path("code").asString()).isEqualTo("category.not_leaf");
+    }
+
+    @Test
+    void refusesAnOwnApprovalWhenApproveNowIsOff() {
+        Map<String, Object> proposed = item("catalogId", "MZK03-000778120", null);
+        proposed.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.post().uri("/api/proposals").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body(draft(List.of(proposed))).exchange().expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.code").isEqualTo("proposal.approval_required");
     }
 
     @Test

@@ -251,7 +251,9 @@ export function deskOf(record: DocumentRecord): Desk | null {
     return validationOf(current) === "Needed" ? "validations" : null;
   }
 
-  if (current.cancellation !== null || isRestricted(current)) {
+  // A cancelled one waits for nobody; a forbidden one waits in review, where it may be overruled
+  // (VIEW-validations).
+  if (current.cancellation !== null) {
     return null;
   }
 

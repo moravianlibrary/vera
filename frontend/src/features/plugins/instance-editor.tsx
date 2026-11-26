@@ -65,7 +65,8 @@ const noRole = "none";
 function basesOf(typed: string): string[] {
   return [...new Set(typed.split(/[\s,]+/).filter(Boolean))];
 }
-const mappingArrow = "→";
+// Typed as "->"; "→" is read too.
+const mappingArrow = "->";
 
 // PLG-api-session: null when both are empty (VERA's default); undefined when they make no limit.
 function requestLimitOf(values: {

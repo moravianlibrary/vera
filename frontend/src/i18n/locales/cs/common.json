@@ -87,6 +87,8 @@
   "filter.clearAll": "Vymazat vše",
   "filter.done": "Hotovo",
   "filter.noOptions": "Není z čeho vybírat.",
+  "filter.search": "Hledat…",
+  "filter.nothingMatches": "Nic neodpovídá",
   "dayPreset.last-7-days": "Posledních 7 dní",
   "dayPreset.last-14-days": "Posledních 14 dní",
   "dayPreset.last-30-days": "Posledních 30 dní",

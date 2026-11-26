@@ -29,6 +29,219 @@ DEC-0024 makes every id a `uuid` v7 made by the application, with keys for roles
 plugin implementations, numbers for lists, batches, runs and requests, and pickers wherever
 configuration names a record. Its order of work lists the steps. → frontend, backend.
 
+### L98: Lists from Documents, and the pool filtered like Documents
+
+Rules: [LC-LIST-pool](reference/lifecycles/list.md#lc-list-pool),
+[ACT-list-create](reference/access/acts.md#digitization-lists), [ACT-list-save](reference/access/acts.md#digitization-lists),
+[ROLE-limits](reference/access/roles.md#role-limits).
+
+Decided on 2026-11-26. A planner who narrowed things down on Documents builds the list again in
+the editor, whose pool has its own small filter (category, search, properties). To build:
+- **The pool is Documents restricted to what a list can take**: the same query, filter bar,
+  facets and watchlists; the pool's backend query becomes the documents query plus the pool
+  condition ([LC-LIST-pool](reference/lifecycles/list.md#lc-list-pool)).
+- **On Documents, with `list.create`**, beside *Set property* behind a divider: *Create list from
+  selection* and *Add to list…* (a list that is not Done), each counting what it can take
+  (*7 of 10*). The selection is the rows picked, or **all matching the filter**. An action that
+  can take nothing is shown disabled with the reason. A list holds each document's current
+  attempt.
+- **The handover** to `/lists/new` (or the chosen list's editor) carries the items in the page
+  transition and the browser session, never in the URL. The editor shows the items it could not
+  take and why (not Ready, on another list, stopped by a gate), and its pool starts with the
+  filter the planner had on Documents.
+- **A list's size is limited per role**: `listItemLimit` beside the proposal limits, `null` for
+  none; among the person's roles with `list.create`, the highest applies, or none if any sets
+  `null`. Shipped: `dig-curator` 500, `admin` none. Creating, saving, adding and generating
+  refuse a list over the limit (422 `list.too_large`); the generator stops at it. *All matching
+  the filter* over the limit is disabled with the count and the limit.
+→ frontend, backend, after L96.
+
+### L99: A project's members see its name, and the project list keeps to its reach
+
+Rules: [ACCESS-project-members](reference/access/custody.md#access-project-members),
+[ACCESS-project-propose](reference/access/custody.md#access-project-propose),
+[ACCESS-membership-not-capability](reference/access/custody.md#access-membership-not-capability),
+[VIEW-projects](reference/access/views.md#view-projects),
+[VIEW-gate](reference/access/views.md#view-gate),
+[PERM-requires](reference/access/permissions.md#perm-requires).
+
+Found on 2026-11-26: `GET /api/projects` answers every project, in full, to anyone signed in, a
+reader included; it is how the propose dialog names the projects a member may propose into.
+Meanwhile a member without `project.read` (the shipped `reader` and `staff`) can propose into a
+project but cannot filter their own documents by it or see which of their asks belong to it.
+
+Decided on 2026-11-26. Membership grants no reading of the project, but a member sees the
+**name** of each project they are on:
+- **The project list keeps to its reach**: in full the projects the person reads
+  (`project.read` at its scope); as id, name and state only the projects they are on without
+  it; nothing else. A reader on no project gets an empty list.
+- **My Documents** offers a *Project* filter over the projects the person is on, and names the
+  project of each ask made for one, in the row and in the detail.
+- **The propose dialog** offers the projects the person is on, as now.
+- **The member editor** says, for a member without `project.read`, that they may propose into
+  the project and see it on their own documents, but not open it, and which role would let them;
+  the member list marks them the same way (as
+  [ACCESS-membership-not-capability](reference/access/custody.md#access-membership-not-capability)
+  does for custodies).
+- Opening the project, its numbers and other members' asks still need `project.read`.
+→ frontend, backend, after L96.
+
+### L100: A plugin instance's linked category goes
+
+Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
+[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
+
+Found on 2026-11-26: Plugins shows *Linked to* on every instance (the table, the drawer and the
+editor), from `linkedCategoryId`. No rule gives an instance a linked category and nothing reads
+it: the backend only stores it, the installation writes it empty. It came over from the old
+VERA's plugin table. Decided on 2026-11-26: it goes, from the client, the contract
+(`linkedCategoryId`), the database (`plugin_instances.linked_category_id`), the seeds and the
+local instances script. A kind that needs a category takes it as a configuration field with a
+picker (DEC-0024). → frontend, backend, after L96.
+
+### L101: Login labels are in one language
+
+Rules: [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[UI-names](reference/ui/navigation.md#ui-names),
+[ACCESS-login-page](reference/access/people.md#access-login-page).
+
+Found on 2026-11-26: the Czech login page reads *Log in with MZK account* and *Log in with a
+VERA account*. An Identity instance's login label is one string in its settings, while its name
+is held per language. DEC-0021 already covers it: the label is held per language like the
+instance's name, edited the same way (*Add language*), shown in the viewer's language or the
+other one. The installation and MZK seeds, the base seed and the local instances script give
+both (*Přihlásit se účtem VERA* / *Log in with a VERA account*, *Přihlásit se účtem MZK* /
+*Log in with MZK account*, Google, Seznam). → frontend, backend, after L96.
+
+### L102: An implementation may limit how many instances it has
+
+Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds),
+[ACCESS-last-identity](reference/access/people.md#access-last-identity).
+
+Decided on 2026-11-26. Any implementation can have any number of instances. For `LocalAccounts`
+a second one makes no sense: its accounts and passwords are stored per instance, so it would be
+a second set of VERA accounts, a second login form, and sign-up and password reset would have to
+ask which. To build:
+- **The descriptor may declare a maximum**: `"instances": { "max": 1 }`; without it there is no
+  limit (a plugin API minor version, the plugin schema).
+- **No minimum**: the minimums that matter are rules over a kind, not an implementation
+  ([ACCESS-last-identity](reference/access/people.md#access-last-identity), the Fallback
+  custody); a library that logs in only through its own provider needs no Local accounts (0..1).
+- **VERA enforces it**: creating an instance over the maximum is refused (422
+  `plugin.instance_limit`, worded in each language); Plugins does not offer a new instance of an
+  implementation at its maximum and says why.
+- **`LocalAccounts` declares `max: 1`**; the installation seeds ship one instance.
+- **A rule** beside [PLG-model](reference/integrations/plugins.md#plg-model) says so.
+→ backend, frontend, after L96.
+
+### L103: Export profiles, and files from tasks
+
+Rules: [PLG-kinds](reference/integrations/plugins.md#plg-kinds),
+[VIEW-tasks](reference/access/views.md#view-tasks),
+[VIEW-gate](reference/access/views.md#view-gate),
+[HOOK-model](reference/integrations/hooks.md#hook-model),
+[DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
+
+Decided on 2026-11-26. VERA exports nothing. To build:
+- **A plugin kind, Export profile**: the implementation is a file format and what can be set in
+  it; each instance is one named profile (names in each language), made by an administrator on
+  Plugins only. Its configuration picks fields from the field catalog, their order and headings,
+  and the format's options; a fixed format (a scanner work order) picks its own fields. A
+  profile declares which records it takes (documents, a list's members, tasks).
+- **The field catalog**: the fields an export can take, each with a stable name
+  (`document.title`, `document.catalogId`, `iteration.shelfMark`, `iteration.pages`,
+  `iteration.category`, `iteration.priority`, `list.number`, `request.number`,
+  `request.askerCount`, `property.<key>`…) and an audience (public or staff), versioned in the
+  plugin API. Fields are chosen with a picker (a typed configuration field, DEC-0024) labelled in
+  each language ([L97](#l97-plugin-texts-are-in-one-language)).
+- **Exporting is reading**: no permission of its own; a person exports what the view shows them,
+  at their scope and in their audience. A field outside their audience stays empty and the export
+  says it was left out. A size limit per role, as
+  [L98](#l98-lists-from-documents-and-the-pool-filtered-like-documents)'s list limit.
+- **Where**: *Export…* on Documents, Requests, Documents Validations and Tasks (the selection or
+  all matching the filter, as L98), and on a digitization list (its members); only the profiles
+  that take those records are offered.
+- **Always a task**: an export is a run on Tasks, whose result is the file. **A run may keep
+  result files** in general: listed on the run with a download, kept as long as the run (90 days,
+  failed 365), and the person is told when it is ready.
+- **Hooks attach a profile's file**: a hook may name an export profile; its delivery carries the
+  file made from the event's subject (a list's members when the list is created), through any
+  Delivery channel that takes files (mail, SFTP).
+- **Shipped**: `CsvExport` (UTF-8 with a BOM, so spreadsheet programs read Czech) and
+  `XlsxExport`, with ready-made profiles in the installation seed (*For scanning*: shelf mark,
+  barcode, title, unit, pages, sorted by shelf mark; *Overview*: title, category, priority,
+  project, status, pages, list). An MZK scanner work order as its own implementation waits for
+  what MZK's scanner operators expect.
+→ backend, frontend, after L98 and L97.
+
+### L97: Plugin texts are in one language
+
+Rules: [DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md), [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[UI-language](reference/ui/navigation.md#ui-language),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds).
+
+Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded does not match what
+was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
+in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
+the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
+a photo reading says. A plugin's configuration fields have no text at all: the descriptor gives
+each only `key`, `isSecret` and `isRequired`, so the instance editor labels them with the raw key
+(`oai_url`, `password_min`) and explains nothing; each wants a label and a short help with an
+example, in each language, written in the descriptor by the plugin's author (typed fields with
+pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
+language, but not these. (An Identity instance's login label is a name an administrator gives,
+not a plugin text: see [L101](#l101-login-labels-are-in-one-language).)
+
+Decided on 2026-11-26 ([DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md)): plugins
+write each text as a map of language to text, English always among them (a package without it
+is refused on upload); VERA shows the viewer's language, else English, else the first it has.
+Names an administrator gives take the same fallback. The rules to change:
+[UI-names](reference/ui/navigation.md#ui-names) (the fallback),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds) and the descriptor (texts as
+maps). → backend, frontend, after L96.
+
+### L104: A deployment wizard
+
+Rules: [OBS-pipeline](reference/integrations/observability.md#obs-pipeline) (and
+[INSTALLATION.md](../INSTALLATION.md), which it follows).
+
+Decided on 2026-11-26. A first deployment means writing a seed and a stack's configuration by
+hand. To build:
+- **One self-contained page**, `deploy-wizard.html` (its scripts and styles inside, no server
+  and no network needed), built for each release with the seed schema and the plugin
+  descriptors of that release (`make deploy-wizard`).
+- **A shared profile, asked once**: the library, the address people open, the first
+  administrator's email, what it connects (Aleph bases, Kramerius, mail, the login provider with
+  group mappings: this becomes the seed, extending `installation`), observability. **Save** and
+  **Load** keep the profile as one JSON file.
+- **Paths with numbered steps**: bare metal, Docker Compose and Helm, each with its files to download
+  (`.env` or `values.yaml` and the secret command, the seed) and its commands to copy, then the
+  first start, the checks, the first login and what follows it (plugin secrets on Plugins,
+  resuming the catalog mirror, the observability ingestion key).
+- **The wizard never handles a secret**: the files leave each one empty, and a step lists each
+  with its file and how to fill it (`openssl rand -base64 32`, a password of 12 characters or
+  more). Plugin secrets are set on Plugins after the first login.
+- **Empty or weak secrets are refused before VERA runs**: Compose already stops on an empty one
+  (`${…:?}`); the chart uses `required` and gains a `values.schema.json` that Helm checks on every
+  install and upgrade (the first administrator's password at least 12 characters, the watchlist
+  link key at least 32, an email, a public URL with `https://` or `http://localhost`). With
+  `vera.existingSecret` Helm cannot see them, so **the backend checks at start-up** that each
+  required secret is present and long enough, and refuses to start naming the variable.
+- **Checked before download**: the seed against the seed schema, required fields from the plugin
+  descriptors.
+- **Helm takes a custom seed file**: `vera.installationSeedFile`, mounted from a ConfigMap; Compose
+  mounts the file. INSTALLATION.md points to the wizard as the easy way.
+- **Bare metal** is documented: a chapter in INSTALLATION.md and its path in the wizard, which
+  generates `vera.env`, systemd units for the API and the worker, and an nginx configuration
+  doing what the frontend image's does (`/api`, `/otel`, `/telemetry.json`, the client's
+  routes). Each release attaches a **tarball** (`make dist`): the backend jar, the plugin
+  packages, the contract files, the built client and the seeds.
+- **Where the page lives**: in the repository (built by `make deploy-wizard`) and on each
+  release's page, beside the tarball. VERA does not serve it.
+→ frontend, backend, deployment.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired

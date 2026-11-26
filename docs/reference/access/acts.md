@@ -69,7 +69,7 @@ and an act on it is refused (409).
 | ID | Act | Needs | Allowed when | Writes |
 |---|---|---|---|---|
 | `ACT-propose` | *Propose…*, or *Add…* for a holder of `request.decide` | `request.create` | at most the role's items per submission (422) and within its daily limit (429) ([ROLE-limits](roles.md#role-limits)); a project only if the person is on it and it is not Rejected (422) | one request per item, and one batch per submission, a single item included ([ENT-batch](../model/entities.md#ent-batch)); `request.created` per request, one cause for the submission; each new proposal's checks queued ([LC-REQ-checks-job](../lifecycles/request.md#lc-req-checks-job)) |
-| `ACT-propose-approved` | *Add…* with *approve now* | `request.create` and `request.decide` | as above | each new item held while it is checked (`request.held`, why `checking`), then approved once its checks find no existing copy (`request.approved`); one with a copy stays Pending for review ([LC-REQ-approve-now](../lifecycles/request.md#lc-req-approve-now)) |
+| `ACT-propose-approved` | *Add…* with *approve now* | `request.create` and `request.decide` | as above | each new item held while it is checked (`request.held`, why `checking`), then approved once its checks find no existing copy (`request.approved`) into the submission's category and priority, or its own when set; one with a copy stays Pending for review ([LC-REQ-approve-now](../lifecycles/request.md#lc-req-approve-now)) |
 | `ACT-withdraw` | *Withdraw…*, on Documents and My Documents | `request.withdraw_own` | the person's own ask on the document is still Pending (409); there is at most one ([LC-REQ-check](../lifecycles/request.md#lc-req-check)) | that ask Withdrawn; others' asks stand; `request.withdrawn` |
 
 #### ACT-ways-in

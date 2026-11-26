@@ -291,6 +291,9 @@
   "proposal.newSkipReview_other": "the {{count}} new skip review",
   "proposal.categoryForNew_one": "for the {{count}} new",
   "proposal.categoryForNew_other": "for the {{count}} new",
+  "proposal.setPerItem": "Set for each item separately",
+  "proposal.sameForAll": "Same for all",
+  "proposal.own": "own",
   "proposal.dailyLimitRemaining_one": "Daily proposal limit · {{count}} left today",
   "proposal.dailyLimitRemaining_other": "Daily proposal limit · {{count}} left today",
   "proposal.stepItems": "Items",
@@ -325,6 +328,7 @@
   "detail.iteration": "Iteration",
   "detail.whereNow": "Where it is now",
   "detail.nobody": "Nobody",
+  "detail.waitingForList": "waiting to be put on a list",
   "detail.here": "Here",
   "detail.batch": "Batch",
   "detail.submitted": "Submitted",
@@ -438,5 +442,6 @@
   "detail.resolveInValidations": "Resolve in Documents Validations",
   "page.addProposal": "Add…",
   "page.propose": "Propose…",
-  "detail.openDocuments": "Open in Documents"
+  "detail.stoppedReasons": "Why it is stopped",
+  "detail.plannedStart": "Planned start"
 }

@@ -463,15 +463,20 @@ function ProposeFlow({ session, viewTitle, onClose, ask }: ProposeFlowProps) {
             rateLimit={rateLimit}
             initialReason={ask?.reason ?? ""}
             onSubmit={(details) => {
-              const accepted = items.flatMap(({ type, value, check, reason, source }) =>
+              const accepted = items.flatMap(({ key, type, value, check, reason, source }) =>
                 type !== null && (check?.kind === "new" || check?.kind === "inVera")
-                  ? [{ type, value, unit: check.unit, reason, source }]
+                  ? [{ key, type, value, unit: check.unit, reason, source }]
                   : [],
               );
               submit.mutate({
                 ...details,
                 entrySourceId: ask?.sourceId ?? null,
-                items: accepted.map(({ source: _source, ...item }) => item),
+                items: accepted.map(({ key, source: _source, ...item }) => ({
+                  ...item,
+                  ...(checkItemApproval(details, key)
+                    ? { approval: checkItemApproval(details, key) }
+                    : {}),
+                })),
               });
             }}
           />
@@ -1158,7 +1163,18 @@ function Muted({ children }: { children: ReactNode }) {
 
 // ---------------------------------------------------------------- details
 
-type Details = Pick<ProposalDraft, "reason" | "projectId" | "batchName" | "approval">;
+type Details = Pick<ProposalDraft, "reason" | "projectId" | "batchName" | "approval"> & {
+  itemApprovals: Record<string, { categoryId: string | null; priority: Priority }>;
+};
+
+function checkItemApproval(details: Details, key: string) {
+  const value = details.itemApprovals[key];
+  if (!value || value.categoryId === null) return null;
+  return value.categoryId === details.approval?.categoryId &&
+    value.priority === details.approval.priority
+    ? null
+    : { categoryId: value.categoryId, priority: value.priority };
+}
 
 interface DetailsStepProps {
   items: DraftItem[];
@@ -1202,6 +1218,11 @@ function DetailsStep({
   const [isApprovedNow, setIsApprovedNow] = useState(true);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [priority, setPriority] = useState<Priority>("Normal");
+  const [separate, setSeparate] = useState(false);
+  const [itemApprovals, setItemApprovals] = useState<
+    Record<string, { categoryId: string | null; priority: Priority }>
+  >({});
+  const newItems = items.filter((item) => outcomeOf(item) === "new");
   const isApproving = canDecide && newCount > 0 && isApprovedNow;
   const submitRefusal =
     rateLimit?.perDay === 0
@@ -1217,6 +1238,7 @@ function DetailsStep({
         projectId: projectId === noProject ? null : projectId,
         batchName: isBatch ? batchName.trim() || null : null,
         approval: isApproving && categoryId !== null ? { categoryId, priority } : null,
+        itemApprovals,
       });
   });
 
@@ -1302,29 +1324,99 @@ function DetailsStep({
             </Label>
           </div>
           {isApprovedNow && (
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
-              <Field
-                id={`${fieldId}-category`}
-                label={i18n.t("field.category", { ns: "documents" })}
-                hint={i18n.t("proposal.categoryForNew", { ns: "documents", count: newCount })}
-              >
-                <CategorySelect
+            <>
+              <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_10rem]">
+                <Field
                   id={`${fieldId}-category`}
-                  value={categoryId}
-                  onChange={setCategoryId}
-                />
-              </Field>
-              <Field
-                id={`${fieldId}-priority`}
-                label={i18n.t("field.priority", { ns: "documents" })}
-              >
-                <PrioritySelect
+                  label={i18n.t("field.category", { ns: "documents" })}
+                  hint={i18n.t("proposal.categoryForNew", { ns: "documents", count: newCount })}
+                >
+                  <CategorySelect
+                    id={`${fieldId}-category`}
+                    value={categoryId}
+                    onChange={setCategoryId}
+                  />
+                </Field>
+                <Field
                   id={`${fieldId}-priority`}
-                  value={priority}
-                  onChange={setPriority}
-                />
-              </Field>
-            </div>
+                  label={i18n.t("field.priority", { ns: "documents" })}
+                >
+                  <PrioritySelect
+                    id={`${fieldId}-priority`}
+                    value={priority}
+                    onChange={setPriority}
+                  />
+                </Field>
+              </div>
+              {newItems.length > 1 && (
+                <Button
+                  type="button"
+                  variant="link"
+                  className="w-fit p-0"
+                  onClick={() => {
+                    setSeparate((open) => !open);
+                    if (separate) setItemApprovals({});
+                  }}
+                >
+                  {i18n.t(separate ? "proposal.sameForAll" : "proposal.setPerItem", {
+                    ns: "documents",
+                  })}
+                </Button>
+              )}
+              {separate && newItems.length > 1 && (
+                <div className="grid gap-3">
+                  {newItems.map((item) => {
+                    const own = itemApprovals[item.key] ?? { categoryId, priority };
+                    const changed = itemApprovals[item.key] !== undefined;
+                    return (
+                      <div key={item.key} className="grid gap-2 rounded-lg border p-3 @container">
+                        <div className="flex items-center gap-2 text-sm">
+                          {item.check?.kind === "new" ? item.check.title : item.value}
+                          {item.unit && ` · ${item.unit}`}
+                          {changed && (
+                            <span className="rounded-full bg-muted px-2 py-0.5 text-xs">
+                              {i18n.t("proposal.own", { ns: "documents" })}
+                            </span>
+                          )}
+                        </div>
+                        <div className="grid gap-3 @md:grid-cols-[minmax(0,1fr)_10rem]">
+                          <Field
+                            id={`${fieldId}-${item.key}-category`}
+                            label={i18n.t("field.category", { ns: "documents" })}
+                          >
+                            <CategorySelect
+                              id={`${fieldId}-${item.key}-category`}
+                              value={own.categoryId}
+                              onChange={(value) =>
+                                setItemApprovals((old) => ({
+                                  ...old,
+                                  [item.key]: { ...own, categoryId: value },
+                                }))
+                              }
+                            />
+                          </Field>
+                          <Field
+                            id={`${fieldId}-${item.key}-priority`}
+                            label={i18n.t("field.priority", { ns: "documents" })}
+                          >
+                            <PrioritySelect
+                              id={`${fieldId}-${item.key}-priority`}
+                              value={own.priority}
+                              onChange={(value) =>
+                                setItemApprovals((old) => ({
+                                  ...old,
+                                  [item.key]: { ...own, priority: value },
+                                }))
+                              }
+                            />
+                          </Field>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </>
           )}
         </div>
       )}

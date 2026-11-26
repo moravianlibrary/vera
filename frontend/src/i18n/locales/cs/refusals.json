@@ -130,6 +130,7 @@
   "property.no_attempt": "Zatím není pokus, u kterého by šla nastavit.",
   "proposal.outside_request_custody": "Tento návrh je mimo vaši správu žádostí.",
   "proposal.decided": "O tomto návrhu už bylo rozhodnuto.",
+  "proposal.approval_required": "Vlastní kategorii a prioritu položky lze nastavit jen se schválením hned.",
   "proposal.checks_pending": "Kontroly ještě neodpověděly.",
   "proposal.rescan_reason_missing": "Uveďte, proč se skenuje znovu.",
   "request.not_asked": "O tento dokument jste nežádali.",

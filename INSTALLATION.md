@@ -317,7 +317,7 @@ Azure AD, Google):
    - a **default role** for first logins, or none: people with no role see *You have no access
      yet* until you give them one;
    - **mappings**: a provider group gives a role, written `group <name>` (for example
-     `group library-curators` → `curator`). Mappings are applied at every login;
+     `group library-curators -> curator`). Mappings are applied at every login;
    - **match by email**: links a first login to an existing person with the same email. Turn it on
      only if the provider verifies emails.
 4. Enable it. It appears on the login page.
@@ -379,13 +379,13 @@ mixes divide.
 ### 7.6 Classification and properties
 
 - **Material type** (`MaterialType`): suggests a category from the document type: `table` is a
-  list like `periodical→c22, map→c4`, with category ids from *Categories*.
+  list like `periodical -> c22, map -> c4`, with category ids from *Categories*.
 - **Properties**: page count, material type, shelf mark and title are built in. Define more on
   *Properties* (a number, text, date, yes/no, or one of a set), about the document or about one
   attempt, public or staff-only.
 - **Size from the shelf mark** (`ShelfMarkToSize`): define a `size` property first, one of a set
   such as `A5, A4, A3, A2, folio`. Then `table` maps shelf mark prefixes to its values, such as
-  `II→A3, III→A4`; the longest prefix wins.
+  `II -> A3, III -> A4`; the longest prefix wins.
 
 ### 7.7 Planning
 

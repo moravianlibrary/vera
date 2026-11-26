@@ -7,14 +7,16 @@
 
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { useId } from "react";
+import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FilterField } from "@/components/filters/filter-controls";
+import { filteredOptionsOf } from "@/components/filters/filter-controls";
 import type { AnyRange } from "@/components/filters/range-filter";
 import { RangeEditor, rangeOf, rangeSummaryOf } from "@/components/filters/range-filter";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Input } from "@/components/ui/input";
 import {
   Sheet,
   SheetContent,
@@ -96,6 +98,8 @@ export function FilterSheet<Query>({
 function FieldSection({ field, isOpenAtFirst }: { field: FilterField; isOpenAtFirst: boolean }) {
   const { t } = useTranslation("common");
   const id = useId();
+  const [search, setSearch] = useState("");
+  const options = filteredOptionsOf(field.options, field.selected, search);
   const toggle = (value: string, isChecked: boolean) => {
     const rest = field.selected.filter((selected) => selected !== value);
     field.onChange(isChecked ? [...rest, value] : rest);
@@ -117,26 +121,48 @@ function FieldSection({ field, isOpenAtFirst }: { field: FilterField; isOpenAtFi
         {field.options.length === 0 && (
           <p className="py-1 text-xs text-muted-foreground">{t("filter.noOptions")}</p>
         )}
-        {field.options.map((option) => {
-          const optionId = `${id}-${option.value}`;
-          return (
-            <label
-              key={option.value}
-              htmlFor={optionId}
-              className="flex min-h-9 items-center gap-3 rounded-md px-1 text-sm"
-            >
-              <Checkbox
-                id={optionId}
-                checked={field.selected.includes(option.value)}
-                onCheckedChange={(state) => toggle(option.value, state === true)}
-              />
-              <span className="min-w-0 flex-1 truncate">{option.label}</span>
-              {option.count !== null && (
-                <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>
-              )}
-            </label>
-          );
-        })}
+        {field.options.length > 8 && (
+          <Input
+            autoFocus
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Escape" && search) {
+                event.preventDefault();
+                event.stopPropagation();
+                setSearch("");
+              }
+            }}
+            placeholder={t("filter.search")}
+            aria-label={t("filter.search")}
+            className="mb-1"
+          />
+        )}
+        <div className={field.options.length > 8 ? "max-h-80 overflow-y-auto" : undefined}>
+          {field.options.length > 8 && options.length === 0 && (
+            <p className="py-1 text-xs text-muted-foreground">{t("filter.nothingMatches")}</p>
+          )}
+          {options.map((option) => {
+            const optionId = `${id}-${option.value}`;
+            return (
+              <label
+                key={option.value}
+                htmlFor={optionId}
+                className="flex min-h-9 items-center gap-3 rounded-md px-1 text-sm"
+              >
+                <Checkbox
+                  id={optionId}
+                  checked={field.selected.includes(option.value)}
+                  onCheckedChange={(state) => toggle(option.value, state === true)}
+                />
+                <span className="min-w-0 flex-1 truncate">{option.label}</span>
+                {option.count !== null && (
+                  <span className="text-xs text-muted-foreground tabular-nums">{option.count}</span>
+                )}
+              </label>
+            );
+          })}
+        </div>
       </CollapsibleContent>
     </Collapsible>
   );

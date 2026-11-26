@@ -141,6 +141,10 @@ export function FilterBar<Query extends FilterableQuery>({
     ...(properties === undefined ? [] : propertyListFieldsOf(properties, offersEvery)),
   ];
   const activeChipFields = chipFields.filter((field) => field.selected.length > 0);
+  // A field with nothing to pick (no matching value counted, none selected) is not offered.
+  const offeredChipFields = chipFields.filter(
+    (field) => field.options.length > 0 || field.selected.length > 0,
+  );
 
   const activeRanges = rangeDefinitions.filter((field) => rangeOf(query, field) !== undefined);
   const rangesOnBar = rangeDefinitions.filter(
@@ -211,7 +215,7 @@ export function FilterBar<Query extends FilterableQuery>({
           isOpen={isSheetOpen}
           onOpenChange={setIsSheetOpen}
           quickFields={quickFields}
-          chipFields={chipFields}
+          chipFields={offeredChipFields}
           extras={
             <>
               {extras}
@@ -254,11 +258,12 @@ export function FilterBar<Query extends FilterableQuery>({
           {rangeChips}
           {propertyChips.chips}
           <AddFilterMenu
-            fields={chipFields}
+            fields={offeredChipFields}
             ranges={[
               ...rangeDefinitions.map((field) => ({
                 key: field.key,
-                label: field.label,
+                // The menu shows its ranges as given: a declaration's label is a translation key.
+                label: t(field.label),
                 isOnBar: rangesOnBar.includes(field),
               })),
               ...propertyChips.addable,

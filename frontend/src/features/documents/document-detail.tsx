@@ -10,6 +10,7 @@
 // Digitization and Open in catalog; the cards' links check grants at any scope, not against
 // custody or project.
 
+import { useQuery } from "@tanstack/react-query";
 import type { DocumentDetail } from "@vera/contract/documents";
 import type { Publication } from "@vera/contract/iterations";
 import { categoryPathOf } from "@vera/domain/categories";
@@ -40,6 +41,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { z } from "zod";
+import { findDocument } from "@/api/documents";
 import { makeLinkPrimary, removeLink, replaceLink } from "@/api/iterations";
 import { Field } from "@/components/classification-fields";
 import type { Fact, Stat } from "@/components/detail-card";
@@ -86,7 +88,12 @@ import { formatCalendarDay, formatLongDay } from "@/lib/format-date";
 import { formatCount } from "@/lib/format-number";
 import { joinDetails } from "@/lib/join-details";
 import type { StatusNote as StatusNoteParts } from "@/lib/status-notes";
-import { deskOf, publicRecordNoteOf, staffRecordNoteOf } from "@/lib/status-notes";
+import {
+  deskOf,
+  publicRecordNoteOf,
+  restrictionTextForAskers,
+  staffRecordNoteOf,
+} from "@/lib/status-notes";
 
 const categorySeparator = " / ";
 
@@ -218,7 +225,16 @@ function StaffRecord({ detail, session }: DocumentDetailPaneProps) {
   );
 }
 
-function StaffFacts({ record, session }: { record: DocumentRecord; session: Session }) {
+// On My Documents the public status is already shown, and the record lives elsewhere.
+function StaffFacts({
+  record,
+  session,
+  isElsewhere = false,
+}: {
+  record: DocumentRecord;
+  session: Session;
+  isElsewhere?: boolean;
+}) {
   const current = currentIterationOf(record);
   const { data: categories = [] } = useCategoriesQuery();
   const status = recordStatusOf(record);
@@ -227,14 +243,14 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
     value: status === null ? "—" : <StatusBadge status={status} />,
     isText: true,
   };
-  const where = whereNowOf(record, session);
+  const where = whereNowOf(record, session, isElsewhere);
 
   if (current === null) {
     const askerCount = new Set(record.requests.map((request) => request.requesterId)).size;
     return (
       <StatTiles
         stats={[
-          statusStat,
+          ...(isElsewhere ? [] : [statusStat]),
           { label: i18n.t("list.askers", { ns: "documents" }), value: askerCount },
           where,
         ]}
@@ -249,7 +265,7 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
   return (
     <StatTiles
       stats={[
-        statusStat,
+        ...(isElsewhere ? [] : [statusStat]),
         {
           label: i18n.t("field.category", { ns: "documents" }),
           value: categoryPath || current.categoryId,
@@ -279,16 +295,18 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
   );
 }
 
-// The view whose queue holds it, as a link only for whoever may open that view.
-function whereNowOf(record: DocumentRecord, session: Session): Stat {
+// The view where its next step happens, linked to the record there for whoever may open that
+// view. From My Documents (elsewhere), Documents itself is such a view too.
+function whereNowOf(record: DocumentRecord, session: Session, isElsewhere = false): Stat {
   const label = i18n.t("detail.whereNow", { ns: "documents" });
   const desk = deskOf(record);
   if (desk === null) {
     return { label, value: i18n.t("detail.nobody", { ns: "documents" }), isText: true };
   }
 
-  if (desk === "documents") {
-    const isFailed = currentIterationOf(record)?.progress === "IngestFailed";
+  const current = currentIterationOf(record);
+  if (desk === "documents" && !isElsewhere) {
+    const isFailed = current?.progress === "IngestFailed";
     return {
       label,
       value: i18n.t("detail.here", { ns: "documents" }),
@@ -297,8 +315,25 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
     };
   }
 
+  const id = encodeURIComponent(record.document.id);
+  const listId = current?.listId ?? null;
+  const target =
+    desk === "validations" && current !== null
+      ? `?id=${encodeURIComponent(current.id)}`
+      : desk === "lists"
+        ? listId === null
+          ? ""
+          : `?id=${encodeURIComponent(listId)}`
+        : `?id=${id}`;
+  // Ready but on no list yet: the lists are where it will go, not where it is.
+  const foot =
+    desk === "lists" && listId === null
+      ? i18n.t("detail.waitingForList", { ns: "documents" })
+      : undefined;
   const reachable = visibleNavigation(session).find((entry) => entry.id === desk);
-  const name = navigationEntries.find((entry) => entry.id === desk)?.label ?? desk;
+  // Navigation labels are translation keys.
+  const entry = navigationEntries.find((candidate) => candidate.id === desk);
+  const name = entry === undefined ? desk : i18n.t(entry.label);
   return {
     label,
     value:
@@ -306,13 +341,14 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
         name
       ) : (
         <Link
-          to={reachable.path}
+          to={`${reachable.path}${target}`}
           className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
         >
-          {reachable.label}
+          {i18n.t(reachable.visibleLabel)}
           <ArrowRight className="size-3.5" />
         </Link>
       ),
+    foot,
     isText: true,
   };
 }
@@ -781,6 +817,14 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
   const status = publicRecordStatusOf(record, userId);
   const note = publicRecordNoteOf(record, userId);
   const readingLink = readingLinkOf(record);
+  const canReadStaff = hasPermission(session, "iteration.read");
+  const { data: staffDetail } = useQuery({
+    queryKey: ["documents", "detail", "staff", document.id],
+    queryFn: () => findDocument(document.id),
+    enabled: canReadStaff,
+    retry: false,
+  });
+  const reachableStaffRecord = staffDetail?.audience === "staff" ? staffDetail : null;
 
   return (
     <>
@@ -830,6 +874,10 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
         ]}
       />
 
+      {reachableStaffRecord !== null && (
+        <MyDocumentsStaffExtras detail={reachableStaffRecord} session={session} />
+      )}
+
       <div className="mt-4 grid gap-4">
         {latest !== undefined && latest.reason !== null && (
           <DetailCard title={i18n.t("detail.whyIAsked", { ns: "documents" })}>
@@ -841,6 +889,68 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
         <HistoryCard log={log} nameOf={() => ""} isPublic />
       </div>
     </>
+  );
+}
+
+function MyDocumentsStaffExtras({ detail, session }: DocumentDetailPaneProps) {
+  const { t } = useTranslation("documents");
+  const { record } = detail;
+  const current = currentIterationOf(record);
+  const { data: lists = [] } = useDigitizationListsQuery({ isEnabled: current?.listId != null });
+  const list =
+    current?.listId == null ? undefined : lists.find((item) => item.id === current.listId);
+  const restrictions =
+    current === null || current.restriction === null
+      ? []
+      : [
+          {
+            publicText: restrictionTextForAskers(current.restriction),
+            internalText: current.restriction.internalText,
+          },
+        ];
+  const cancellations = current?.cancellation == null ? [] : [current.cancellation];
+  const defects = current === null ? [] : outstandingDefects(current);
+  const stopped = [
+    ...restrictions,
+    ...cancellations.map(({ publicText, internalText }) => ({ publicText, internalText })),
+    ...defects.map(({ publicText, internalText }) => ({ publicText, internalText })),
+  ];
+
+  return (
+    <div className="mt-4 grid gap-4">
+      <StaffFacts record={record} session={session} isElsewhere />
+      {list !== undefined && current !== null && (
+        <DetailCard title={t("detail.list")}>
+          <p>
+            <Link
+              to={`/lists?id=${encodeURIComponent(list.id)}`}
+              className="underline underline-offset-4"
+            >
+              {list.number} — {list.name}
+            </Link>
+          </p>
+          {current.progress === "Planned" && (
+            <Muted>
+              {t("detail.plannedStart")}: {formatCalendarDay(list.startsOn)}
+            </Muted>
+          )}
+        </DetailCard>
+      )}
+      {stopped.length > 0 && (
+        <DetailCard title={t("detail.stoppedReasons")}>
+          {stopped.map((reason) => (
+            <DetailRow key={`${reason.publicText}-${reason.internalText ?? ""}`}>
+              <div>
+                <div>{reason.publicText}</div>
+                {reason.internalText !== null && (
+                  <div className="mt-1 text-muted-foreground">{reason.internalText}</div>
+                )}
+              </div>
+            </DetailRow>
+          ))}
+        </DetailCard>
+      )}
+    </div>
   );
 }
 

@@ -137,6 +137,7 @@ export const refusalCodes = [
   "property.predefined",
   "property.value_in_use",
   "property.value_not_allowed",
+  "proposal.approval_required",
   "proposal.checks_pending",
   "proposal.daily_limit",
   "proposal.decided",

@@ -133,7 +133,8 @@ describe("deskOf", () => {
     ["00000018-0000-7000-8000-000000000010", "validations"],
     ["00000018-0000-7000-8000-000000000005", "lists"],
     ["00000018-0000-7000-8000-000000000007", "documents"],
-    ["00000018-0000-7000-8000-000000000014", null],
+    // Forbidden: it waits in review, where it may be overruled.
+    ["00000018-0000-7000-8000-000000000014", "validations"],
     ["00000018-0000-7000-8000-000000000020", null],
     // A defect found after the scan sends it back to review.
     ["00000018-0000-7000-8000-000000000001", "validations"],

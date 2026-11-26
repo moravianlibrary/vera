@@ -27,6 +27,7 @@ function openPropose(
   withAsk = true,
   lookupOverride?: unknown,
   rateLimitOverride?: number,
+  actor: Parameters<typeof resolveSession>[0] = "reader",
 ) {
   server.use(...createHandlers("reader"));
   if (settingsOverride !== undefined) {
@@ -56,7 +57,7 @@ function openPropose(
       <ProposeDialog
         isOpen
         onOpenChange={vi.fn()}
-        session={resolveSession("reader")}
+        session={resolveSession(actor)}
         viewTitle="Documents"
         ask={
           withAsk
@@ -76,6 +77,127 @@ function openPropose(
 }
 
 describe("ProposeDialog", () => {
+  it("offers per-item approval only when approve now is on and there are multiple new items", async () => {
+    openPropose(
+      undefined,
+      true,
+      [
+        {
+          kind: "new",
+          catalogId: "MZK03-000778120",
+          unit: null,
+          title: "First title",
+          isAskedBefore: false,
+          preview: { copies: [], restrictions: [] },
+        },
+      ],
+      undefined,
+      "admin",
+    );
+    await screen.findByText("1 item");
+    fireEvent.click(await screen.findByRole("tab", { name: "Type it" }));
+    fireEvent.change(await screen.findByRole("textbox", { name: "Identifier" }), {
+      target: { value: "MZK03-000778121" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    await screen.findByText("2 items");
+    const continueButton = screen.getByRole("button", { name: "Continue" });
+    await waitFor(() => expect(continueButton).toBeEnabled());
+    fireEvent.click(continueButton);
+    const approve = await screen.findByRole("checkbox", { name: /Approve now/ });
+    expect(
+      await screen.findByRole("button", { name: "Set for each item separately" }),
+    ).toBeInTheDocument();
+    fireEvent.click(approve);
+    expect(
+      screen.queryByRole("button", { name: "Set for each item separately" }),
+    ).not.toBeInTheDocument();
+    fireEvent.click(approve);
+    expect(
+      await screen.findByRole("button", { name: "Set for each item separately" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Set for each item separately" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Same for all" }));
+    expect(
+      await screen.findByRole("button", { name: "Set for each item separately" }),
+    ).toBeInTheDocument();
+  });
+
+  it("submits an item approval only for a row whose priority differs from the default", async () => {
+    let submitted: { items: Array<{ approval?: unknown }> } | undefined;
+    openPropose(
+      undefined,
+      true,
+      [
+        {
+          kind: "new",
+          catalogId: "MZK03-000778120",
+          unit: null,
+          title: "First title",
+          isAskedBefore: false,
+          preview: { copies: [], restrictions: [] },
+        },
+      ],
+      undefined,
+      "admin",
+    );
+    server.use(
+      http.post(`*${apiRoutes.proposals}`, async ({ request }) => {
+        submitted = (await request.json()) as { items: Array<{ approval?: unknown }> };
+        return HttpResponse.json({ batch: null, proposed: 2, approved: 0, joined: 0, skipped: [] });
+      }),
+    );
+    await screen.findByText("1 item");
+    fireEvent.click(await screen.findByRole("tab", { name: "Type it" }));
+    fireEvent.change(await screen.findByRole("textbox", { name: "Identifier" }), {
+      target: { value: "MZK03-000778121" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    await screen.findByText("2 items");
+    const continueButton = screen.getByRole("button", { name: "Continue" });
+    await waitFor(() => expect(continueButton).toBeEnabled());
+    fireEvent.click(continueButton);
+    const categories = await screen.findAllByRole("combobox");
+    fireEvent.click(categories[0] as HTMLElement);
+    fireEvent.click((await screen.findAllByRole("option"))[0] as HTMLElement);
+    fireEvent.click(await screen.findByRole("button", { name: "Set for each item separately" }));
+    let priorities = screen
+      .getAllByRole("combobox")
+      .filter((element) => element.textContent?.trim() === "Normal");
+    fireEvent.click(priorities[0] as HTMLElement);
+    fireEvent.click(await screen.findByRole("option", { name: "Low" }));
+    await waitFor(() => {
+      expect(
+        screen.getAllByRole("combobox").filter((element) => element.textContent?.trim() === "Low"),
+      ).toHaveLength(3);
+    });
+    priorities = screen
+      .getAllByRole("combobox")
+      .filter((element) => element.textContent?.trim() === "Low");
+    fireEvent.click(priorities[1] as HTMLElement);
+    fireEvent.click(await screen.findByRole("option", { name: "Urgent" }));
+    fireEvent.click(
+      screen
+        .getAllByRole("combobox")
+        .find((element) => element.textContent?.trim() === "Low") as HTMLElement,
+    );
+    fireEvent.click(await screen.findByRole("option", { name: "Normal" }));
+    await waitFor(() => {
+      expect(
+        screen
+          .getAllByRole("combobox")
+          .filter((element) => element.textContent?.trim() === "Normal"),
+      ).toHaveLength(2);
+    });
+    expect(
+      screen.getAllByRole("combobox").filter((element) => element.textContent?.trim() === "Urgent"),
+    ).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Submit" }));
+    await waitFor(() => expect(submitted).toBeDefined());
+    expect(submitted?.items[0]?.approval).toEqual(expect.objectContaining({ priority: "Urgent" }));
+    expect(submitted?.items[1]?.approval).toBeUndefined();
+  });
+
   it("lets a reader name a batch of two items and sends that name", async () => {
     let submitted: { batchName: string | null } | undefined;
     openPropose(undefined, true, [
