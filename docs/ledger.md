@@ -25,7 +25,12 @@ Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded doe
 was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
 in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
 the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
-a photo reading says. DEC-0021 gives names a text per language, but not these. (An Identity
+a photo reading says. A plugin's configuration fields have no text at all: the descriptor gives
+each only `key`, `isSecret` and `isRequired`, so the instance editor labels them with the raw key
+(`oai_url`, `password_min`) and explains nothing; each wants a label and a short help with an
+example, in each language, written in the descriptor by the plugin's author (typed fields with
+pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
+language, but not these. (An Identity
 instance's login label is a name an administrator gives, not a plugin text: see
 [L101](#l101-login-labels-are-in-one-language).) Needs a decision: plugins answer each text per language (a plugin API minor version,
 with one language as the fallback), or plugins answer codes that VERA words, as refusals are
