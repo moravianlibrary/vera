@@ -10,9 +10,10 @@ import {
   userSchema,
 } from "@vera/domain/entities";
 import { eventEntrySchema } from "@vera/domain/events";
-import { extendSeed } from "../../../contract/src/seed-extends";
 import { seedPatchSchema, seedSchema } from "../../../contract/seed/seed";
+import { extendSeed } from "../../../contract/src/seed-extends";
 import { generateVolumeSeed } from "../seed-volume";
+import { mapLegacy } from "./ids";
 import { logNormal, mulberry32 } from "./random";
 import { sampleArrival } from "./time";
 
@@ -32,7 +33,7 @@ describe("volume seed generator", () => {
     for (const row of first.collections.documents) documentSchema.parse(row);
     for (const row of first.collections.iterations) iterationSchema.parse(row);
     const validationIds = new Set([
-      "V-pi1",
+      ...first.collections.pluginInstances.map((instance: any) => instance.id),
       ...(base.collections.pluginInstances ?? [])
         .filter((instance) =>
           (base.collections.pluginImplementations ?? []).some(
@@ -64,13 +65,14 @@ describe("volume seed generator", () => {
     expect(
       result.collections.users.filter(
         (user: any) =>
-          user.id.startsWith("vu") &&
+          user.kind === "person" &&
+          result.collections.userAccess[user.id]?.handRoleIds.length === 0 &&
           result.collections.userAccess[user.id]?.mappedRoles[0]?.roleId === "reader",
       ).length,
     ).toBe(9);
     expect(
       result.collections.users.filter(
-        (user: any) => user.id.startsWith("vu") && userAccessIsStaff(result, user.id),
+        (user: any) => user.kind === "person" && userAccessIsStaff(result, user.id),
       ),
     ).toHaveLength(10);
     expect(
@@ -83,7 +85,7 @@ describe("volume seed generator", () => {
 
   test("adds volume lists, validation, runs, public requests and history", () => {
     const result = generateVolumeSeed(base, 21, 0.02);
-    const staffRequests = result.collections.requests.filter((r: any) => r.id.startsWith("V-R"));
+    const staffRequests = result.collections.requests.filter((r: any) => Number(r.number) < 200000);
     for (const request of staffRequests) {
       const batch = result.collections.batches.find((row: any) => row.id === request.batchId);
       expect(request.requesterId).toBe(batch.submittedBy);
@@ -120,11 +122,13 @@ describe("volume seed generator", () => {
           Date.parse(r.startedAt) >= (r.ending.state === "Failed" ? failedLimit : doneLimit),
       ),
     ).toBe(true);
-    const publicRequests = result.collections.requests.filter((r: any) => r.id.startsWith("V-PR"));
+    const publicRequests = result.collections.requests.filter(
+      (r: any) => Number(r.number) >= 200000,
+    );
     for (const request of publicRequests) {
       const batch = result.collections.batches.find((row: any) => row.id === request.batchId);
       expect(batch.size).toBe(1);
-      expect(batch.source.instanceId).toBe("pi43");
+      expect(batch.source.instanceId).toBe(mapLegacy(`pi${43}`).uuid);
     }
     for (const weekday of [0, 6])
       expect(
@@ -161,7 +165,7 @@ describe("volume seed generator", () => {
     );
     const rootOf = (id: string) => {
       let node: any = categories.get(id);
-      while (node?.parentId && node.parentId !== "vc0") node = categories.get(node.parentId);
+      while (node?.parentId) node = categories.get(node.parentId);
       return node?.id;
     };
     const nonEmpty = reviewScaleSample.collections.lists
@@ -180,8 +184,8 @@ describe("volume seed generator", () => {
   });
 
   test("models requester bursts and existing copies", () => {
-    const publicRequests = reviewScaleSample.collections.requests.filter((request: any) =>
-      request.id.startsWith("V-PR"),
+    const publicRequests = reviewScaleSample.collections.requests.filter(
+      (request: any) => Number(request.number) >= 200000,
     );
     const daily = new Map<string, number>();
     for (const request of publicRequests) {
@@ -246,8 +250,8 @@ describe("volume seed generator", () => {
     const part = (date: Date, type: Intl.DateTimeFormatPartTypes) =>
       formatter.formatToParts(date).find((item) => item.type === type)?.value;
     const months = new Map<string, number>();
-    for (const request of result.collections.requests.filter((row: any) =>
-      row.id.startsWith("V-R"),
+    for (const request of result.collections.requests.filter(
+      (row: any) => Number(row.number) < 200000,
     )) {
       const date = new Date(request.at);
       const month = `${part(date, "year")}-${part(date, "month")}`;

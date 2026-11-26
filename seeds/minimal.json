@@ -3,21 +3,50 @@
   "now": "2026-06-25T08:40:00.000Z",
   "collections": {
     "users": [
-      { "id": "u1", "name": "Curator One", "kind": "person", "email": "curator@example.org" },
-      { "id": "u2", "name": "Reader Two", "kind": "person", "email": "reader@example.org" },
-      { "id": "u3", "name": "Suspended Three", "kind": "person", "email": null },
-      { "id": "u4", "name": "Nobody Four", "kind": "person", "email": null }
+      {
+        "id": "00000001-0000-7000-8000-000000000001",
+        "name": "Curator One",
+        "kind": "person",
+        "email": "curator@example.org"
+      },
+      {
+        "id": "00000001-0000-7000-8000-000000000002",
+        "name": "Reader Two",
+        "kind": "person",
+        "email": "reader@example.org"
+      },
+      {
+        "id": "00000001-0000-7000-8000-000000000003",
+        "name": "Suspended Three",
+        "kind": "person",
+        "email": null
+      },
+      {
+        "id": "00000001-0000-7000-8000-000000000004",
+        "name": "Nobody Four",
+        "kind": "person",
+        "email": null
+      }
     ],
     "roles": [
       {
         "id": "reader",
         "name": "Reader",
-        "names": { "cs": "Čtenář", "en": "Reader" },
+        "names": {
+          "cs": "Čtenář",
+          "en": "Reader"
+        },
         "description": "Asks for documents.",
         "isShipped": true,
         "grants": [
-          { "permission": "request.create", "scope": null },
-          { "permission": "request.read_mine", "scope": null }
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          }
         ],
         "proposalBatchLimit": 10,
         "proposalDailyLimit": 20
@@ -25,31 +54,64 @@
       {
         "id": "curator",
         "name": "Curator",
-        "names": { "cs": "Kurátor", "en": "Curator" },
+        "names": {
+          "cs": "Kurátor",
+          "en": "Curator"
+        },
         "description": "Decides requests in custody.",
         "isShipped": true,
         "grants": [
-          { "permission": "request.create", "scope": null },
-          { "permission": "iteration.read", "scope": "any" }
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "iteration.read",
+            "scope": "any"
+          }
         ],
         "proposalBatchLimit": null,
         "proposalDailyLimit": null
       }
     ],
     "userAccess": {
-      "u1": {
+      "00000001-0000-7000-8000-000000000001": {
         "handRoleIds": ["curator"],
-        "mappedRoles": [{ "roleId": "reader", "instanceId": "pi1", "claim": "default role" }],
-        "identities": [{ "instanceId": "pi1", "externalId": "curator", "lastLoginAt": null }],
+        "mappedRoles": [
+          {
+            "roleId": "reader",
+            "instanceId": "00000010-0000-7000-8000-000000000001",
+            "claim": "default role"
+          }
+        ],
+        "identities": [
+          {
+            "instanceId": "00000010-0000-7000-8000-000000000001",
+            "externalId": "curator",
+            "lastLoginAt": null
+          }
+        ],
         "entry": null
       },
-      "u2": {
+      "00000001-0000-7000-8000-000000000002": {
         "handRoleIds": [],
-        "mappedRoles": [{ "roleId": "reader", "instanceId": "pi1", "claim": "default role" }],
-        "identities": [{ "instanceId": "pi1", "externalId": "reader", "lastLoginAt": null }],
+        "mappedRoles": [
+          {
+            "roleId": "reader",
+            "instanceId": "00000010-0000-7000-8000-000000000001",
+            "claim": "default role"
+          }
+        ],
+        "identities": [
+          {
+            "instanceId": "00000010-0000-7000-8000-000000000001",
+            "externalId": "reader",
+            "lastLoginAt": null
+          }
+        ],
         "entry": null
       },
-      "u3": {
+      "00000001-0000-7000-8000-000000000003": {
         "handRoleIds": ["reader"],
         "mappedRoles": [],
         "identities": [],
@@ -58,19 +120,45 @@
       }
     },
     "categories": [
-      { "id": "c1", "name": "Books", "names": { "en": "Books", "cs": "Knihy" }, "parentId": null },
-      { "id": "c11", "name": "Old books", "names": { "en": "Old books", "cs": "Staré knihy" }, "parentId": "c1" },
-      { "id": "c2", "name": "Maps", "names": { "en": "Maps", "cs": "Mapy" }, "parentId": null }
+      {
+        "id": "00000005-0000-7000-8000-000000000001",
+        "name": "Books",
+        "names": {
+          "en": "Books",
+          "cs": "Knihy"
+        },
+        "parentId": null
+      },
+      {
+        "id": "00000005-0000-7000-8000-000000000011",
+        "name": "Old books",
+        "names": {
+          "en": "Old books",
+          "cs": "Staré knihy"
+        },
+        "parentId": "00000005-0000-7000-8000-000000000001"
+      },
+      {
+        "id": "00000005-0000-7000-8000-000000000002",
+        "name": "Maps",
+        "names": {
+          "en": "Maps",
+          "cs": "Mapy"
+        },
+        "parentId": null
+      }
     ],
     "groups": [
       {
-        "id": "g1",
+        "id": "00000003-0000-7000-8000-000000000001",
         "name": "Book curators",
         "description": "Hold the books.",
-        "memberIds": ["u1"],
-        "categoryIds": ["c1"]
+        "memberIds": ["00000001-0000-7000-8000-000000000001"],
+        "categoryIds": ["00000005-0000-7000-8000-000000000001"]
       }
     ],
-    "categoryMembers": { "c2": ["u1"] }
+    "categoryMembers": {
+      "00000005-0000-7000-8000-000000000002": ["00000001-0000-7000-8000-000000000001"]
+    }
   }
 }

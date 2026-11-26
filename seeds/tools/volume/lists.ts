@@ -1,5 +1,6 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: generated rows are validated with entity schemas.
 import { digitizationListSchema, iterationSchema } from "@vera/domain/entities";
+import { mapLegacy } from "./ids";
 import { logNormal, pick, type Random } from "./random";
 
 const words = ["Monografie", "Periodika", "Regionální literatura", "Dary", "Mapy", "Hudebniny"];
@@ -51,9 +52,9 @@ export function addLists(
   const rootByCategory = new Map<string, string>();
   for (const category of categories) {
     let current = category;
-    while (current?.parentId && current.parentId !== "vc0")
+    while (current?.parentId && categoryById.has(current.parentId))
       current = categoryById.get(current.parentId);
-    if (current?.parentId === "vc0") rootByCategory.set(category.id, current.id);
+    if (current?.parentId === null) rootByCategory.set(category.id, current.id);
   }
   const byRoot = new Map<string, any[]>();
   for (const iteration of iterations) {
@@ -63,7 +64,7 @@ export function addLists(
   const monthly = monthCounts(count);
   const roots = [
     ...new Set(
-      categories.filter((category) => category.parentId === "vc0").map((category) => category.id),
+      categories.filter((category) => category.parentId === null).map((category) => category.id),
     ),
   ];
   const monthSpecs = monthly.flatMap((n, month) => Array.from({ length: n }, () => month));
@@ -114,7 +115,8 @@ export function addLists(
     );
     const wanted = emptyIndexes.has(index) ? 0 : logNormal(random, 15, 44);
     const members = pool.slice(0, wanted);
-    const listId = `V-L-${year}-${String((yearSequences.get(year) ?? 0) + 1).padStart(3, "0")}`;
+    const listNumber = `L-${year}-${String((yearSequences.get(year) ?? 0) + 1).padStart(3, "0")}`;
+    const listId = mapLegacy(listNumber).uuid;
     yearSequences.set(year, (yearSequences.get(year) ?? 0) + 1);
     const starts = new Date(created.getTime() + day);
     while (starts.getUTCDay() === 0 || starts.getUTCDay() === 6)
@@ -145,9 +147,10 @@ export function addLists(
         for (const link of iteration.links) link.setAt = iteration.digitizedAt;
       }
     }
-    lists.push(
-      digitizationListSchema.parse({
+    lists.push({
+      ...digitizationListSchema.parse({
         id: listId,
+        number: mapLegacy(listNumber).number,
         name: `${pick(random, words)} — ${new Intl.DateTimeFormat("en", { month: "long", year: "numeric", timeZone: "UTC" }).format(created)}`,
         startsOn: starts.toISOString().slice(0, 10),
         endsOn: ends.toISOString().slice(0, 10),
@@ -157,7 +160,8 @@ export function addLists(
         createdAt: created.toISOString(),
         done,
       }),
-    );
+      number: mapLegacy(listNumber).number,
+    });
   }
   for (const iteration of iterations) iterationSchema.parse(iteration);
   return lists;

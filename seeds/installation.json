@@ -28,7 +28,10 @@
           }
         ],
         "name": "reader",
-        "names": { "cs": "Čtenář", "en": "reader" },
+        "names": {
+          "cs": "Čtenář",
+          "en": "reader"
+        },
         "isShipped": true
       },
       {
@@ -55,7 +58,10 @@
           }
         ],
         "name": "staff",
-        "names": { "cs": "Zaměstnanec", "en": "staff" },
+        "names": {
+          "cs": "Zaměstnanec",
+          "en": "staff"
+        },
         "isShipped": true
       },
       {
@@ -106,7 +112,10 @@
           }
         ],
         "name": "project-user",
-        "names": { "cs": "Projektový pracovník", "en": "project-user" },
+        "names": {
+          "cs": "Projektový pracovník",
+          "en": "project-user"
+        },
         "isShipped": true
       },
       {
@@ -225,7 +234,10 @@
           }
         ],
         "name": "curator",
-        "names": { "cs": "Kurátor", "en": "curator" },
+        "names": {
+          "cs": "Kurátor",
+          "en": "curator"
+        },
         "isShipped": true
       },
       {
@@ -376,7 +388,10 @@
           }
         ],
         "name": "dig-curator",
-        "names": { "cs": "Digitalizační kurátor", "en": "dig-curator" },
+        "names": {
+          "cs": "Digitalizační kurátor",
+          "en": "dig-curator"
+        },
         "isShipped": true
       },
       {
@@ -595,7 +610,10 @@
           }
         ],
         "name": "admin",
-        "names": { "cs": "Správce", "en": "admin" },
+        "names": {
+          "cs": "Správce",
+          "en": "admin"
+        },
         "isShipped": true
       }
     ],
@@ -605,9 +623,12 @@
     "categoryMembers": {},
     "requestCustodies": [
       {
-        "id": "pc0",
+        "id": "00000004-0000-7000-8000-000000000000",
         "name": "Fallback",
-        "names": { "cs": "Výchozí", "en": "Fallback" },
+        "names": {
+          "cs": "Výchozí",
+          "en": "Fallback"
+        },
         "description": "What no Custody rule placed.",
         "isFallback": true,
         "memberIds": [],
@@ -624,12 +645,15 @@
       "package": "local-accounts",
       "instances": [
         {
-          "id": "local-accounts-installation",
-          "names": { "cs": "Místní účty", "en": "Local accounts" },
+          "id": "ff000010-0000-7000-8000-95c374429e5c",
+          "names": {
+            "cs": "Místní účty",
+            "en": "Local accounts"
+          },
           "configuration": {
             "signup": "off",
             "password_min": "12",
-            "mail_channel": "smtp-mailer-installation"
+            "mail_channel": "ff000010-0000-7000-8000-de3bf745b4bf"
           },
           "settings": {
             "kind": "Identity",
@@ -649,26 +673,52 @@
       "package": "mailto-message",
       "instances": [
         {
-          "id": "mailto-message-installation",
-          "names": { "cs": "Pošta", "en": "Mail" },
-          "configuration": { "cc_sender": "" },
-          "settings": { "kind": "Message", "order": 1 },
+          "id": "ff000010-0000-7000-8000-216a9e80eb31",
+          "names": {
+            "cs": "Pošta",
+            "en": "Mail"
+          },
+          "configuration": {
+            "cc_sender": ""
+          },
+          "settings": {
+            "kind": "Message",
+            "order": 1
+          },
           "triggers": ["OnDemand"],
           "isEnabled": false
         }
       ]
     },
-    { "package": "jq-custody", "instances": [] },
-    { "package": "priority-then-mix", "instances": [] },
-    { "package": "material-type", "instances": [] },
-    { "package": "shelf-mark-to-size", "instances": [] },
-    { "package": "entry-link", "instances": [] },
+    {
+      "package": "jq-custody",
+      "instances": []
+    },
+    {
+      "package": "priority-then-mix",
+      "instances": []
+    },
+    {
+      "package": "material-type",
+      "instances": []
+    },
+    {
+      "package": "shelf-mark-to-size",
+      "instances": []
+    },
+    {
+      "package": "entry-link",
+      "instances": []
+    },
     {
       "package": "smtp-mailer",
       "instances": [
         {
-          "id": "smtp-mailer-installation",
-          "names": { "cs": "Poštovní server", "en": "Mail server" },
+          "id": "ff000010-0000-7000-8000-de3bf745b4bf",
+          "names": {
+            "cs": "Poštovní server",
+            "en": "Mail server"
+          },
           "configuration": {
             "host": "",
             "port": "587",
@@ -684,9 +734,21 @@
         }
       ]
     },
-    { "package": "aleph-oai-catalog-adapter", "instances": [] },
-    { "package": "kramerius-registry", "instances": [] },
-    { "package": "marc-comparator", "instances": [] },
-    { "package": "oidc-identity", "instances": [] }
+    {
+      "package": "aleph-oai-catalog-adapter",
+      "instances": []
+    },
+    {
+      "package": "kramerius-registry",
+      "instances": []
+    },
+    {
+      "package": "marc-comparator",
+      "instances": []
+    },
+    {
+      "package": "oidc-identity",
+      "instances": []
+    }
   ]
 }

@@ -30,7 +30,8 @@
               "properties": {
                 "id": {
                   "type": "string",
-                  "minLength": 1
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                 },
                 "names": {
                   "type": "object",
@@ -178,7 +179,8 @@
                     "properties": {
                       "id": {
                         "type": "string",
-                        "minLength": 1
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
                       },
                       "names": {
                         "type": "object",
@@ -333,7 +335,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -595,7 +598,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -635,7 +639,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string",
@@ -2584,7 +2589,11 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "number": {
+                "type": "string"
               },
               "name": {
                 "type": "string"
@@ -2710,6 +2719,7 @@
             },
             "required": [
               "id",
+              "number",
               "name",
               "startsOn",
               "endsOn",
@@ -2729,7 +2739,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -2763,9 +2774,12 @@
                     "type": "null"
                   }
                 ]
+              },
+              "number": {
+                "type": "string"
               }
             },
-            "required": ["id", "name", "submittedBy", "submittedAt"]
+            "required": ["id", "name", "submittedBy", "submittedAt", "number"]
           }
         },
         "requestCustodies": {
@@ -2775,7 +2789,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -2833,7 +2848,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "catalogId": {
                 "type": "string"
@@ -3131,7 +3147,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "documentId": {
                 "type": "string",
@@ -3563,8 +3580,20 @@
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "minLength": 1
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ]
+                  },
+                  "number": {
+                    "type": "string"
                   },
                   "documentId": {
                     "type": "string",
@@ -3701,6 +3730,7 @@
                 },
                 "required": [
                   "id",
+                  "number",
                   "documentId",
                   "requesterId",
                   "at",
@@ -3717,8 +3747,20 @@
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "minLength": 1
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ]
+                  },
+                  "number": {
+                    "type": "string"
                   },
                   "documentId": {
                     "type": "string",
@@ -3898,6 +3940,7 @@
                 },
                 "required": [
                   "id",
+                  "number",
                   "documentId",
                   "requesterId",
                   "at",
@@ -3915,8 +3958,20 @@
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "minLength": 1
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ]
+                  },
+                  "number": {
+                    "type": "string"
                   },
                   "documentId": {
                     "type": "string",
@@ -4071,6 +4126,7 @@
                 },
                 "required": [
                   "id",
+                  "number",
                   "documentId",
                   "requesterId",
                   "at",
@@ -4087,8 +4143,20 @@
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "minLength": 1
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ]
+                  },
+                  "number": {
+                    "type": "string"
                   },
                   "documentId": {
                     "type": "string",
@@ -4227,6 +4295,7 @@
                 },
                 "required": [
                   "id",
+                  "number",
                   "documentId",
                   "requesterId",
                   "at",
@@ -4243,8 +4312,20 @@
                 "type": "object",
                 "properties": {
                   "id": {
-                    "type": "string",
-                    "minLength": 1
+                    "allOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    ]
+                  },
+                  "number": {
+                    "type": "string"
                   },
                   "documentId": {
                     "type": "string",
@@ -4382,6 +4463,7 @@
                 },
                 "required": [
                   "id",
+                  "number",
                   "documentId",
                   "requesterId",
                   "at",
@@ -10732,7 +10814,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -11007,7 +11090,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "name": {
                 "type": "string"
@@ -11185,7 +11269,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "hookId": {
                 "type": "string",
@@ -11253,7 +11338,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "deliveryId": {
                 "type": "string",
@@ -11710,7 +11796,11 @@
               },
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "number": {
+                "type": "string"
               },
               "what": {
                 "type": "string"
@@ -12081,6 +12171,7 @@
               "cancelledBy",
               "rerunOf",
               "id",
+              "number",
               "what",
               "instanceId",
               "coreName",
@@ -12102,7 +12193,8 @@
             "properties": {
               "id": {
                 "type": "string",
-                "minLength": 1
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
               },
               "instanceId": {
                 "type": "string",

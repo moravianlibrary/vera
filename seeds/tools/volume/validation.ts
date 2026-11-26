@@ -1,5 +1,6 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: rows are parsed by the entity schemas before output.
 import { defectSchema, iterationSchema, validationVerdictSchema } from "@vera/domain/entities";
+import { uuid } from "./ids";
 import { pick, type Random, weighted } from "./random";
 
 const fields = [
@@ -72,8 +73,8 @@ export function addValidation(random: Random, iterations: any[], staff: string[]
             Math.floor(random() * 600000),
         );
         defect = defectSchema.parse({
-          key: `V-pi1:${code}:${subject}`,
-          instanceId: "V-pi1",
+          key: `${uuid(`pi${1000}`)}:${code}:${subject}`,
+          instanceId: uuid(`pi${1000}`),
           ruleCode: code,
           subject,
           publicText: pick(

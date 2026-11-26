@@ -11,7 +11,7 @@ until curl -fsS "${api%/api}/actuator/health" >/dev/null; do sleep 3; done
 # VERA's session cookie is Secure, which curl keeps off plain HTTP: send it by hand.
 session=$(curl -fsS -D - -o /dev/null -H 'content-type: application/json' \
   -d "$(jq -n --arg u "$VERA_FIRST_ADMIN_EMAIL" --arg p "$VERA_FIRST_ADMIN_PASSWORD" '{username:$u,password:$p}')" \
-  "${api}/login/local-accounts-installation" | sed -n 's/^[Ss]et-[Cc]ookie: \(vera_session=[^;]*\).*/\1/p')
+  "${api}/login/ff000010-0000-7000-8000-95c374429e5c" | sed -n 's/^[Ss]et-[Cc]ookie: \(vera_session=[^;]*\).*/\1/p')
 test -n "$session"
 printf 'cookie: %s\n' "$session" > /tmp/cookie
 # The installation's roles and Mail server instance have fixed ids (seeds/installation.json).
@@ -38,12 +38,12 @@ curl -fsS -H @/tmp/cookie -H 'content-type: application/json' -d @/tmp/oidc.json
   "${api}/plugin-instances" -o /dev/null
 # The instance list carries no configuration; the Plugins index does.
 mail=$(curl -fsS -H @/tmp/cookie "${api}/plugins" \
-  | jq -c '.instances[] | select(.id == "smtp-mailer-installation")')
+  | jq -c '.instances[] | select(.id == "ff000010-0000-7000-8000-de3bf745b4bf")')
 test -n "$mail"
 printf '%s' "$mail" | jq -c --arg host "$MAILPIT_HOST" \
   '{names, configuration: (.configuration + {host: $host, port: "1025", from: "vera@localhost", tls: "none"}),
     linkedCategoryId, settings}' > /tmp/mail.json
 curl -fsS -H @/tmp/cookie -H 'content-type: application/json' -X PUT -d @/tmp/mail.json \
-  "${api}/plugin-instances/smtp-mailer-installation" -o /dev/null
+  "${api}/plugin-instances/ff000010-0000-7000-8000-de3bf745b4bf" -o /dev/null
 curl -fsS -H @/tmp/cookie -H 'content-type: application/json' -X POST -d '{}' \
-  "${api}/plugin-instances/smtp-mailer-installation/enable" -o /dev/null
+  "${api}/plugin-instances/ff000010-0000-7000-8000-de3bf745b4bf/enable" -o /dev/null

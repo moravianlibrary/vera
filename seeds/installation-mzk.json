@@ -6,8 +6,11 @@
       "package": "aleph-oai-catalog-adapter",
       "instances": [
         {
-          "id": "aleph-mzk01",
-          "names": { "cs": "MZK Aleph MZK01", "en": "MZK Aleph MZK01" },
+          "id": "ff000010-0000-7000-8000-b01a92d31ac7",
+          "names": {
+            "cs": "MZK Aleph MZK01",
+            "en": "MZK Aleph MZK01"
+          },
           "configuration": {
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK01",
@@ -18,17 +21,26 @@
           "isEnabled": true,
           "schedules": [
             {
-              "id": "s1",
-              "names": { "cs": "MZK01 — zrcadlo katalogu", "en": "MZK01 — catalog mirror" },
-              "cadence": { "every": "hours", "interval": 1 },
+              "id": "00000012-0000-7000-8000-000000000001",
+              "names": {
+                "cs": "MZK01 — zrcadlo katalogu",
+                "en": "MZK01 — catalog mirror"
+              },
+              "cadence": {
+                "every": "hours",
+                "interval": 1
+              },
               "overlap": "skip",
               "pauseReason": "Shipped off: the first run fetches the whole catalog, about a day."
             }
           ]
         },
         {
-          "id": "aleph-mzk03",
-          "names": { "cs": "MZK Aleph MZK03", "en": "MZK Aleph MZK03" },
+          "id": "ff000010-0000-7000-8000-f47ae49c80f9",
+          "names": {
+            "cs": "MZK Aleph MZK03",
+            "en": "MZK Aleph MZK03"
+          },
           "configuration": {
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK03",
@@ -39,9 +51,15 @@
           "isEnabled": true,
           "schedules": [
             {
-              "id": "s2",
-              "names": { "cs": "MZK03 — zrcadlo katalogu", "en": "MZK03 — catalog mirror" },
-              "cadence": { "every": "hours", "interval": 1 },
+              "id": "00000012-0000-7000-8000-000000000002",
+              "names": {
+                "cs": "MZK03 — zrcadlo katalogu",
+                "en": "MZK03 — catalog mirror"
+              },
+              "cadence": {
+                "every": "hours",
+                "interval": 1
+              },
               "overlap": "skip",
               "pauseReason": "Shipped off: the first run fetches the whole catalog, about a day."
             }

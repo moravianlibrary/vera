@@ -9,6 +9,7 @@ import {
   userSchema,
 } from "@vera/domain/entities";
 import { addHistory } from "./volume/history";
+import { mapLegacy, uuid } from "./volume/ids";
 import { addLists } from "./volume/lists";
 import { bookTitle, emailName, personName } from "./volume/names";
 import { addPublic } from "./volume/public";
@@ -77,7 +78,6 @@ const proposerShares = [6813, 3391, 2570, 1993, 1968, 321, 21, 21, 21, 15] as co
 const randInt = (random: Random, min: number, max: number) =>
   Math.floor(random() * (max - min + 1)) + min;
 const timestamp = (date: Date) => date.toISOString();
-
 function createCategories(): Row[] {
   const rows: Row[] = [{ id: "vc0", name: "Old VERA", parentId: null }];
   const roots = categoryNames.slice(0, 6);
@@ -100,7 +100,16 @@ function createCategories(): Row[] {
     }
   }
   rows.push({ id: "vc32", name: "Požadavky čtenářů", parentId: "vc0" });
-  return rows.map((row) => categorySchema.parse({ ...row, names: { en: row.name, cs: row.name } }));
+  return rows.map((row) => {
+    const categoryNumber = Number(row.id.slice(2));
+    const parentNumber = row.parentId === null ? null : Number(row.parentId.slice(2));
+    return categorySchema.parse({
+      ...row,
+      id: uuid(`c${1000 + categoryNumber}`),
+      parentId: parentNumber === null ? null : uuid(`c${1000 + parentNumber}`),
+      names: { en: row.name, cs: row.name },
+    });
+  });
 }
 
 function generate(base: Row, seedNumber = 1, scale = 1): Seed {
@@ -112,7 +121,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   const staffCount = 10;
   const users: Row[] = [];
   const userAccess: Record<string, Row> = {};
-  const staff = Array.from({ length: staffCount }, (_, index) => `vu${index + 1}`);
+  const staff = Array.from({ length: staffCount }, (_, index) => uuid(`u${1001 + index}`));
   for (let index = 0; index < staffCount; index++) {
     const id = staff[index]!;
     users.push(
@@ -127,15 +136,19 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       handRoleIds: [index < 3 ? "curator" : index < 5 ? "dig-curator" : "staff"],
       mappedRoles: [],
       identities: [
-        { instanceId: "pi22", externalId: `volume-staff-${index + 1}`, lastLoginAt: base.now },
+        {
+          instanceId: uuid(`pi${22}`),
+          externalId: `volume-staff-${index + 1}`,
+          lastLoginAt: base.now,
+        },
       ],
       entry: null,
     };
   }
   const requesters: string[] = [];
   for (let index = 0; index < requesterCount; index++) {
-    const id = `vu${staffCount + index + 1}`;
-    const instanceId = index % 2 === 0 ? "pi41" : "pi42";
+    const id = uuid(`u${1011 + index}`);
+    const instanceId = index % 2 === 0 ? uuid(`pi${41}`) : uuid(`pi${42}`);
     users.push(
       userSchema.parse({
         id,
@@ -155,7 +168,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   for (let index = 0; index < 2; index++)
     users.push(
       userSchema.parse({
-        id: `va${index + 1}`,
+        id: uuid(`a${1001 + index}`),
         name: index ? "Volume import two" : "Volume import one",
         kind: "agent",
         email: null,
@@ -217,6 +230,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   let documentIndex = 0;
   const arrivals: Date[] = [];
   const arrivalBatchIds: string[] = [];
+  const arrivalBatchNumbers: string[] = [];
   const arrivalProposers: string[] = [];
   const burstSizes: number[] = [];
   while (arrivals.length < docsTarget) {
@@ -234,7 +248,8 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
     if (times.at(-1)!.getTime() >= Date.parse(baseNow)) {
       throw new Error(`Could not sample a burst before ${baseNow} in month ${month}.`);
     }
-    const batchId = `V-B${burstSizes.length + 1}`;
+    const batchNumber = `B-${String(200 + burstSizes.length + 1).padStart(4, "0")}`;
+    const batchId = mapLegacy(batchNumber).uuid;
     const start = times[0]!;
     const takeover = new Date("2024-11-01T00:00:00.000Z");
     const rank4Start = new Date("2024-06-01T00:00:00.000Z");
@@ -255,6 +270,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
     burstSizes.push(size);
     arrivals.push(...times);
     arrivalBatchIds.push(...Array.from({ length: size }, () => batchId));
+    arrivalBatchNumbers.push(...Array.from({ length: size }, () => batchNumber));
     arrivalProposers.push(...Array.from({ length: size }, () => proposer));
   }
   for (
@@ -270,7 +286,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       unitIndex++, documentIndex++
     ) {
       const at = arrivals[documentIndex]!;
-      const id = `V-D${documentIndex + 1}`;
+      const id = uuid(`D${100000 + documentIndex + 1}`);
       const progress = weighted(random, [
         ["Ready", 0.76],
         ["Enqueued", 0.07],
@@ -337,9 +353,11 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       documents.push(document);
       const categoryName = weighted(random, categoryWeights);
       const category = categories.find((item) => item.name === categoryName) ?? categories[1]!;
-      const iterationId = `V-IT${documentIndex + 1}`;
-      const requestId = `V-R${documentIndex + 1}`;
+      const iterationId = uuid(`IT${100000 + documentIndex + 1}`);
+      const requestMapping = mapLegacy(`R${100000 + documentIndex + 1}`);
+      const requestId = requestMapping.uuid;
       const batchId = arrivalBatchIds[documentIndex]!;
+      const batchNumber = arrivalBatchNumbers[documentIndex]!;
       const iteration = iterationSchema.parse({
         id: iterationId,
         documentId: id,
@@ -362,7 +380,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
           progress === "Published"
             ? [
                 {
-                  id: `${id}-L1`,
+                  id: uuid(`IT${100000 + documentIndex + 1}-L1`),
                   url: `https://kramerius.mzk.cz/view/${id}`,
                   instanceId: null,
                   setBy: arrivalProposers[documentIndex]!,
@@ -376,8 +394,8 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       });
       iterations.push(iteration);
       if (documentIndex === 0 || arrivalBatchIds[documentIndex - 1] !== batchId)
-        batches.push(
-          batchSchema.parse({
+        batches.push({
+          ...batchSchema.parse({
             id: batchId,
             name: `Scanner burst ${batches.length + 1}`,
             submittedBy: arrivalProposers[documentIndex]!,
@@ -385,9 +403,10 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
             size: burstSizes[batches.length],
             source: null,
           }),
-        );
-      requests.push(
-        requestSchema.parse({
+          number: mapLegacy(batchNumber).number,
+        });
+      requests.push({
+        ...requestSchema.parse({
           id: requestId,
           documentId: id,
           requesterId: arrivalProposers[documentIndex]!,
@@ -401,21 +420,24 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
           iteration: { relation: "Originates", id: iterationId },
           rescan: null,
         }),
-      );
+        number: requestMapping.number,
+      });
     }
   }
   // Long running bulk imports are represented as agent batches in addition to staff arrivals.
   for (let index = 0; index < 3; index++)
-    batches.push(
-      batchSchema.parse({
-        id: `V-BULK${index + 1}`,
+    batches.push({
+      ...batchSchema.parse({
+        id: `B-${String(150 + index).padStart(4, "0")}`,
         name: `Harvester import ${index + 1}`,
-        submittedBy: `va${(index % 2) + 1}`,
+        submittedBy: uuid(`a${1001 + (index % 2)}`),
         submittedAt: timestamp(new Date(Date.parse(base.now) - (index + 1) * 86400000)),
         size: Math.max(1, Math.round(randInt(random, 500, 1800) * scale)),
         source: null,
       }),
-    );
+      id: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).uuid,
+      number: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).number,
+    });
   const publicResult = addPublic(
     random,
     scale,
@@ -467,7 +489,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       statusLog,
       pluginImplementations: [
         {
-          id: "V-pt1",
+          id: "cz.mzk.vera.marc-comparator",
           descriptorId: "cz.mzk.vera.marc-comparator",
           name: "MarcComparator",
           kind: "Validation",
@@ -478,7 +500,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
               contractVersion: "1.0",
               signer: "Moravská zemská knihovna v Brně",
               installedAt: "2026-10-30",
-              installedBy: "u3",
+              installedBy: uuid(`u${3}`),
               triggers: ["OnIngest", "OnRecordChange", "OnSchedule", "OnDemand"],
               declares: {
                 properties: [],
@@ -497,9 +519,9 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       ],
       pluginInstances: [
         {
-          id: "V-pi1",
+          id: uuid(`pi${1000}`),
           name: "Union catalog comparison",
-          implementationId: "V-pt1",
+          implementationId: "cz.mzk.vera.marc-comparator",
           configuration: {},
           triggers: ["OnIngest"],
           createdAt: "2026-10-30",
@@ -508,7 +530,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
           isEnabled: true,
           linkedCategoryId: null,
           settings: null,
-          createdBy: "u3",
+          createdBy: uuid(`u${3}`),
           isDeleted: false,
         },
       ],
@@ -522,7 +544,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
 
 // MZK Keycloak's fake accounts for the staff this seed adds, each with the group the instance maps
 // to their role. The requesters log in through Google and Seznam, which keep the base seed's few.
-const keycloakInstanceId = "pi22";
+const keycloakInstanceId = uuid(`pi${22}`);
 const groupOfRole: Record<string, string> = {
   curator: "group mzk-curators",
   "dig-curator": "group mzk-digitization",
@@ -531,7 +553,8 @@ const groupOfRole: Record<string, string> = {
 
 function identityAccountsOf(base: Row, users: Row[], userAccess: Record<string, Row>) {
   const accounts: Record<string, Row[]> = structuredClone(base.fakes?.identityAccounts ?? {});
-  const keycloak = (accounts[keycloakInstanceId] ??= []);
+  const keycloak = accounts[keycloakInstanceId] ?? [];
+  accounts[keycloakInstanceId] = keycloak;
   for (const user of users) {
     const access = userAccess[user.id];
     const identity = access?.identities?.[0];

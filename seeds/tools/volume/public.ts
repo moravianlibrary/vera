@@ -1,5 +1,6 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: generated rows are validated with entity schemas.
 import { batchSchema, documentSchema, iterationSchema, requestSchema } from "@vera/domain/entities";
+import { mapLegacy, uuid } from "./ids";
 import { bookTitle } from "./names";
 import { logNormal, pick, type Random, weighted } from "./random";
 
@@ -125,7 +126,8 @@ export function addPublic(
   const existingTarget = Math.round(80 * scale);
   const requestPlans = dates.slice(0, target).map((at, index) => ({
     at,
-    requesterId: requesterPlan[index] ?? requesterIds[index % requesterIds.length] ?? "vu11",
+    requesterId:
+      requesterPlan[index] ?? requesterIds[index % requesterIds.length] ?? uuid(`u${1011}`),
     index,
   }));
   for (let i = 0; i < Math.min(powerCount, 1); i++) {
@@ -138,8 +140,8 @@ export function addPublic(
     }
   }
   const curatorIds = staff.slice(0, 3);
-  const categoryById = new Map(categories.map((category) => [category.id, category]));
-  const publicCategory = categoryById.get("vc32")?.id ?? "vc7";
+  const publicCategory =
+    categories.find((category) => category.name === "Požadavky čtenářů")?.id ?? categories[1]!.id;
   const staffPublished = iterations.filter((it) => it.progress === "Published");
   const decisions = new Map<string, any>();
   const duplicateFirst = new Map<
@@ -153,8 +155,10 @@ export function addPublic(
   let copyCount = 0;
   for (const plan of requestPlans) {
     const { at, requesterId, index } = plan;
-    const id = `V-PR${index + 1}`;
-    const batchId = `V-PB${index + 1}`;
+    const requestNumber = `R${200000 + index + 1}`;
+    const id = mapLegacy(requestNumber).uuid;
+    const batchNumber = `B-${String(10000 + index + 1).padStart(4, "0")}`;
+    const batchId = mapLegacy(batchNumber).uuid;
     const pairIndex = index < duplicatePairs * 2 ? Math.floor(index / 2) : -1;
     const isSecond = pairIndex >= 0 && index % 2 === 1;
     const title =
@@ -180,8 +184,8 @@ export function addPublic(
       !isSecond;
     let documentId =
       pairIndex >= 0
-        ? (documentForDuplicate.get(pairIndex) ?? `V-PD${index + 1}`)
-        : `V-PD${index + 1}`;
+        ? (documentForDuplicate.get(pairIndex) ?? uuid(`D${200000 + index + 1}`))
+        : uuid(`D${200000 + index + 1}`);
     let existingCopies: any[] = [];
     if (useCopy) {
       const staffIteration = staffPublished[copyCount % staffPublished.length]!;
@@ -242,9 +246,9 @@ export function addPublic(
       submittedBy: requesterId,
       submittedAt: at.toISOString(),
       size: 1,
-      source: { instanceId: "pi43", name: "Tlačítko digitalizovat" },
+      source: { instanceId: uuid(`pi${43}`), name: "Tlačítko digitalizovat" },
     });
-    batches.push(batch);
+    batches.push({ ...batch, number: mapLegacy(batchNumber).number });
     const reason = random() < 0.05 ? null : pick(random, reasons);
     const request: any = {
       id,
@@ -277,7 +281,7 @@ export function addPublic(
       } else if (duplicateRef?.approved) {
         request.tracksIterationId = duplicateRef.iterationId;
       } else {
-        const iterationId = `V-PIT${index + 1}`;
+        const iterationId = uuid(`IT${200000 + index + 1}`);
         const publish = random() < 0.96;
         const digitizedAt = new Date(Date.parse(decisionAt) + randInt(random, 3, 21) * day);
         const canPublish = publish && digitizedAt.getTime() < Date.parse(now);
@@ -302,7 +306,7 @@ export function addPublic(
           links: canPublish
             ? [
                 {
-                  id: `${documentId}-L${duplicateRef ? 2 : 1}`,
+                  id: mapLegacy(`IT${200000 + index + 1}-L${duplicateRef ? 2 : 1}`).uuid,
                   url: `https://kramerius.mzk.cz/view/${documentId}${duplicateRef ? "/2" : ""}`,
                   instanceId: null,
                   setBy: actorId,
@@ -337,7 +341,7 @@ export function addPublic(
     } else if (decision === "Duplicate") {
       request.tracksIterationId = duplicateRef?.iterationId;
     }
-    requests.push(requestSchema.parse(request));
+    requests.push({ ...requestSchema.parse(request), number: mapLegacy(requestNumber).number });
     documentByRequestId.set(id, documentId);
     decisions.set(id, { at: decisionAt, actorId });
   }

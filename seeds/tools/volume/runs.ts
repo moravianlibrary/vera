@@ -1,5 +1,6 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: the local schema validates the stored run shape.
 import { z } from "zod";
+import { mapLegacy, uuid } from "./ids";
 import { type Random, weighted } from "./random";
 
 const storedRunSchema = z.object({
@@ -116,23 +117,23 @@ export function addRuns(
     const isFailed = failed;
     const typeSchedule =
       type === "SyncDocumentsWithDigitizationRegistry"
-        ? scheduleById.get("s2")
+        ? scheduleById.get(uuid(`s${2}`))
         : type === "ReevaluateCatalogRecordsDifferences"
-          ? scheduleById.get("s4")
+          ? scheduleById.get(uuid(`s${4}`))
           : type.includes("Catalog") || type === "SyncDocumentsWithCatalogs"
-            ? scheduleById.get("s1")
-            : scheduleByInstance.get(type === "PredictPeriodicalsPageCount" ? "pi6" : "");
+            ? scheduleById.get(uuid(`s${1}`))
+            : scheduleByInstance.get(type === "PredictPeriodicalsPageCount" ? uuid(`pi${6}`) : "");
     const core =
       type === "ReindexDocuments" || type === "ReindexCatalogRecords" || type === "RecreateIndexes";
     const instanceId = core
       ? null
       : type === "SyncDocumentsWithDigitizationRegistry"
-        ? "pi4"
+        ? uuid(`pi${4}`)
         : type === "PredictPeriodicalsPageCount"
-          ? "pi6"
+          ? uuid(`pi${6}`)
           : type === "ReevaluateCatalogRecordsDifferences"
-            ? "pi9"
-            : "pi1";
+            ? uuid(`pi${9}`)
+            : uuid(`pi${1}`);
     const schedule = forcedSchedule ?? typeSchedule;
     const manual = !forcedSchedule && !core && random() < 0.04;
     const trigger =
@@ -168,7 +169,7 @@ export function addRuns(
         ? 1
         : 0;
     const errors = Array.from({ length: errorCount }, () => ({
-      iterationId: iterations[randInt(random, 0, iterations.length - 1)]?.id ?? "V-IT1",
+      iterationId: iterations[randInt(random, 0, iterations.length - 1)]?.id ?? uuid(`IT${100000}`),
       message: weighted(random, itemErrors),
       atItem: randInt(random, 1, itemCount),
     }));
@@ -176,7 +177,7 @@ export function addRuns(
     const finishedAt = new Date(started.getTime() + duration * 1000).toISOString();
     const state = isFailed ? "Failed" : random() < 0.004 ? "Cancelled" : "Done";
     const row = {
-      id: `V-T${id++}`,
+      id: `T-${100000 + id++}`,
       what: names[type] ?? type,
       instanceId,
       coreName: core ? type : null,
@@ -197,7 +198,8 @@ export function addRuns(
       rerunOf: null,
       changes: [],
     };
-    rows.push(storedRunSchema.parse(row));
+    const mapped = mapLegacy(row.id);
+    rows.push({ ...storedRunSchema.parse(row), id: mapped.uuid, number: mapped.number });
   };
   for (const month of months) {
     const key = `${month.getUTCFullYear()}-${String(month.getUTCMonth() + 1).padStart(2, "0")}`;
@@ -226,7 +228,12 @@ export function addRuns(
   ) {
     const scheduled = new Date(date);
     scheduled.setUTCHours(1, 0, 0, 0);
-    append("SyncDocumentsWithDigitizationRegistry", scheduled, false, scheduleById.get("s2"));
+    append(
+      "SyncDocumentsWithDigitizationRegistry",
+      scheduled,
+      false,
+      scheduleById.get(uuid(`s${2}`)),
+    );
   }
   return rows;
 }

@@ -1,5 +1,6 @@
 // biome-ignore-all lint/suspicious/noExplicitAny: rows are parsed by the status log schema.
 import { eventEntrySchema } from "@vera/domain/events";
+import { mapLegacy } from "./ids";
 
 export function addHistory(
   requests: any[],
@@ -21,6 +22,15 @@ export function addHistory(
       ]);
   const rows: any[] = [];
   let id = 1;
+  const correlationIds = new Map<string, string>();
+  const mapCorrelationId = (value: string) => {
+    let mapped = correlationIds.get(value);
+    if (mapped === undefined) {
+      mapped = mapLegacy(`k${100000 + correlationIds.size}`).uuid;
+      correlationIds.set(value, mapped);
+    }
+    return mapped;
+  };
   const add = (
     subjectKind: string,
     subjectId: string,
@@ -34,12 +44,12 @@ export function addHistory(
     if (!at || Date.parse(at) > Date.parse(now)) return;
     rows.push(
       eventEntrySchema.parse({
-        id: `V-E${id++}`,
+        id: mapLegacy(`E${100000 + id++}`).uuid,
         subjectKind,
         subjectId,
         at,
         actor,
-        correlationId,
+        correlationId: mapCorrelationId(correlationId),
         code,
         data,
         reason: { public: null, internal },

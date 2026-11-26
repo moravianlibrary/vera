@@ -43,6 +43,7 @@ import { cadenceSchema, overlapSchema } from "@vera/domain/schedules";
 import { z } from "zod";
 
 const id = z.string().min(1);
+const entityId = z.uuid();
 const userAccess = z.strictObject({
   handRoleIds: z.array(id),
   mappedRoles: z.array(mappedRoleSchema),
@@ -86,7 +87,7 @@ const settings = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.enum(["Message", "Classifier", "Identifier"]), order: z.number() }),
 ]);
 const storedPluginInstance = z.strictObject({
-  id,
+  id: entityId,
   name: z.string(),
   names: z.object({ cs: z.string().optional(), en: z.string().optional() }).optional(),
   implementationId: id,
@@ -111,7 +112,7 @@ const shippedPlugin = z.strictObject({
   package: z.string().min(1),
   instances: z.array(
     z.strictObject({
-      id,
+      id: entityId,
       names: namesSchema,
       configuration: z.record(z.string(), z.string()),
       settings: settings.nullable(),
@@ -121,7 +122,7 @@ const shippedPlugin = z.strictObject({
       schedules: z
         .array(
           z.strictObject({
-            id,
+            id: entityId,
             names: namesSchema,
             cadence: cadenceSchema,
             overlap: overlapSchema,
@@ -133,7 +134,7 @@ const shippedPlugin = z.strictObject({
   ),
 });
 const storedRequestCustody = z.strictObject({
-  id,
+  id: entityId,
   name: z.string(),
   names: namesSchema,
   description: z.string(),
@@ -142,12 +143,12 @@ const storedRequestCustody = z.strictObject({
   groupIds: z.array(id),
 }) satisfies z.ZodType<StoredRequestCustody>;
 const seedCollections = z.strictObject({
-  users: z.array(userSchema),
+  users: z.array(userSchema.extend({ id: entityId })),
   roles: z.array(roleSchema),
   // How each person signs in and holds their roles, as the mock's fixtures keep it.
   userAccess: objectMap(userAccess),
-  categories: z.array(categorySchema),
-  groups: z.array(accessGroupSchema),
+  categories: z.array(categorySchema.extend({ id: entityId })),
+  groups: z.array(accessGroupSchema.extend({ id: entityId })),
   categoryMembers: objectMap(z.array(id)),
   projects: z.array(project).optional(),
   intentions: z.array(intentionSchema).optional(),
@@ -160,7 +161,8 @@ const seedCollections = z.strictObject({
     .array(
       z
         .object({
-          id,
+          id: entityId,
+          number: z.string(),
           name: z.string(),
           startsOn: z.string(),
           endsOn: z.string(),
@@ -173,11 +175,15 @@ const seedCollections = z.strictObject({
         .strict(),
     )
     .optional(),
-  batches: z.array(batchSchema.omit({ size: true })).optional(),
+  batches: z
+    .array(batchSchema.omit({ size: true }).extend({ id: entityId, number: z.string() }))
+    .optional(),
   requestCustodies: z.array(storedRequestCustody).optional(),
-  documents: z.array(documentSchema).optional(),
-  iterations: z.array(iterationSchema).optional(),
-  requests: z.array(requestSchema).optional(),
+  documents: z.array(documentSchema.extend({ id: entityId })).optional(),
+  iterations: z.array(iterationSchema.extend({ id: entityId })).optional(),
+  requests: z
+    .array(requestSchema.and(z.strictObject({ id: entityId, number: z.string() })))
+    .optional(),
   statusLog: z.array(eventEntrySchema).optional(),
   watchlists: z
     .array(
@@ -209,7 +215,7 @@ const seedCollections = z.strictObject({
   hooks: z
     .array(
       z.strictObject({
-        id,
+        id: entityId,
         name: z.string(),
         event: z.string(),
         conditions: hookConditionsSchema,
@@ -238,7 +244,7 @@ const seedCollections = z.strictObject({
   hookDeliveries: z
     .array(
       z.strictObject({
-        id,
+        id: entityId,
         hookId: id,
         recipient: z.string(),
         subjects: z.array(id),
@@ -256,7 +262,7 @@ const seedCollections = z.strictObject({
   hookAttempts: z
     .array(
       z.strictObject({
-        id,
+        id: entityId,
         deliveryId: id,
         at: z.string(),
         result: z.enum(["sent", "failed"]),
@@ -280,7 +286,8 @@ const seedCollections = z.strictObject({
         note: z.string().nullable(),
         cancelledBy: id.nullable(),
         rerunOf: id.nullable(),
-        id,
+        id: entityId,
+        number: z.string(),
         what: z.string(),
         instanceId: id.nullable(),
         coreName: z.string().nullable(),
@@ -316,7 +323,7 @@ const seedCollections = z.strictObject({
   schedules: z
     .array(
       z.strictObject({
-        id,
+        id: entityId,
         instanceId: id,
         names: namesSchema,
         cadence: cadenceSchema,
