@@ -54,7 +54,7 @@ spec:
                   key: VERA_OTEL_KEY
                   optional: true
             - name: VERA_INSTALLATION_SEED
-              value: {{ .Values.vera.installationSeed | quote }}
+              value: {{ if .Values.vera.installationSeedFile }}/etc/vera/installation-seed/seed.json{{ else }}{{ .Values.vera.installationSeed | quote }}{{ end }}
             - name: VERA_FIRST_ADMIN_EMAIL
               valueFrom:
                 secretKeyRef:
@@ -96,17 +96,31 @@ spec:
             httpGet:
               path: /actuator/health
               port: http
-          {{- if .Values.vera.trustedCertificates }}
+          {{- if or .Values.vera.trustedCertificates .Values.vera.installationSeedFile }}
           volumeMounts:
+            {{- if .Values.vera.trustedCertificates }}
             - name: trusted-certificates
               mountPath: /etc/vera/trusted-certificates
               readOnly: true
+            {{- end }}
+            {{- if .Values.vera.installationSeedFile }}
+            - name: installation-seed
+              mountPath: /etc/vera/installation-seed
+              readOnly: true
+            {{- end }}
           {{- end }}
-      {{- if .Values.vera.trustedCertificates }}
+      {{- if or .Values.vera.trustedCertificates .Values.vera.installationSeedFile }}
       volumes:
+        {{- if .Values.vera.trustedCertificates }}
         - name: trusted-certificates
           secret:
             secretName: {{ .Release.Name }}-trusted-certificates
+        {{- end }}
+        {{- if .Values.vera.installationSeedFile }}
+        - name: installation-seed
+          configMap:
+            name: {{ .Release.Name }}-installation-seed
+        {{- end }}
       {{- end }}
 ---
 apiVersion: v1

@@ -2,20 +2,25 @@
 
 How to bring up VERA for a library: what you install, how to run it with Helm on Kubernetes or
 with Docker Compose on one server, and how to set it up afterwards, from the first login to the
-first proposal. Chapters 1–5 are about the stack; chapters 6–8 about VERA itself; 9–11 about
+first proposal. Chapters 1–6 are about the stack; chapters 7–9 about VERA itself; 10–12 about
 keeping it running.
+
+## The quick way: the deployment wizard
+
+Build `dist/deploy-wizard.html` with `make deploy-wizard`, or download `deploy-wizard.html` from the release page. It runs offline and produces a seed and deployment files.
 
 1. [What you install](#1-what-you-install)
 2. [Before you start](#2-before-you-start)
 3. [With Helm](#3-with-helm)
 4. [With Docker Compose](#4-with-docker-compose)
-5. [Check the installation](#5-check-the-installation)
-6. [The first login](#6-the-first-login)
-7. [Setting VERA up](#7-setting-vera-up)
-8. [People and roles](#8-people-and-roles)
-9. [Observability](#9-observability)
-10. [Upgrading](#10-upgrading)
-11. [Backing up](#11-backing-up)
+5. [Bare metal](#5-bare-metal)
+6. [Check the installation](#6-check-the-installation)
+7. [The first login](#7-the-first-login)
+8. [Setting VERA up](#8-setting-vera-up)
+9. [People and roles](#9-people-and-roles)
+10. [Observability](#10-observability)
+11. [Upgrading](#11-upgrading)
+12. [Backing up](#12-backing-up)
 
 ## 1. What you install
 
@@ -103,7 +108,7 @@ An empty database installs from a seed in the image:
 - `/app/installation-mzk.json`: the same, plus MZK's two Aleph catalogs with their mirror
   schedules paused.
 
-The seed runs once, on an empty database. Everything after it is set up in VERA (chapter 7).
+The seed runs once, on an empty database. Everything after it is set up in VERA (chapter 8).
 
 ## 3. With Helm
 
@@ -147,7 +152,7 @@ vera:
 
 observability:
   enabled: true           # false leaves out ClickStack
-  ingestionKey: ""        # chapter 9
+  ingestionKey: ""        # chapter 10
 
 clickstack:
   hyperdx:
@@ -158,6 +163,8 @@ clickstack:
         appUserPassword: ...      # change both from the chart's defaults
         otelUserPassword: ...
 ```
+
+The chart validates secret values with `values.schema.json`. To supply a seed as a file, use `--set-file vera.installationSeedFile=my-library.json`; the chart mounts it into the API pod.
 
 The secret `vera-config` holds the keys `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD`,
 `VERA_WATCHLIST_LINK_KEY`, `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
@@ -228,7 +235,15 @@ Point your reverse proxy at `VERA_BIND:VERA_PORT`, with TLS, for the address in
 `make compose-up` runs the same on one machine to try it, with MZK's seed, a Keycloak and a
 Mailpit: [`deploy/compose/README.md`](deploy/compose/README.md).
 
-## 5. Check the installation
+## 5. Bare metal
+
+The release tarball `dist/vera-<VERSION>.tar.gz` contains the runnable jar, signed plugin packages, runtime contract, both shipped seeds, OpenTelemetry agent files, the built client and `deploy/bare-metal/`. Install its contents under `/opt/vera`; the jar is `/opt/vera/vera.jar`, the client is `/opt/vera/client`, and the launcher is `/opt/vera/bin/vera`.
+
+Install Java 25, PostgreSQL and nginx. Create a `vera` system user and database. Copy `deploy/bare-metal/vera.env.example` to `/etc/vera/vera.env`, set the database connection, public URL, seed path, administrator and trust bundle, and fill the empty secrets. Keep the file private. The systemd units run the same jar as `api`, `worker` and one-shot `migrate`; enable `vera-migrate.service` before the API and worker. Install `nginx.conf` in your nginx configuration and use your usual TLS setup.
+
+Start the migration, then the API and worker; follow [Check the installation](#6-check-the-installation).
+
+## 6. Check the installation
 
 Whatever the stack, the API's log tells what the installation did:
 
@@ -248,7 +263,7 @@ down` (use `down --volumes`).
 
 The address in `VERA_PUBLIC_URL` (Helm: `vera.publicUrl`) should show the login page.
 
-## 6. The first login
+## 7. The first login
 
 Log in with the first administrator's email and password, through *Log in with a VERA account*.
 You are *Administrator*, with the role `admin`.
@@ -260,7 +275,7 @@ A new VERA has:
 - no categories, projects, documents or schedules (MZK's seed adds the two Aleph catalogs and
   their paused schedules).
 
-## 7. Setting VERA up
+## 8. Setting VERA up
 
 The order below follows what each step needs from the one before. Everything is on *Plugins*
 unless it says otherwise: there you create an **instance** of an implementation, fill in its
@@ -394,7 +409,7 @@ mixes divide.
 *Tasks* lists every run; finished runs are kept 90 days, failed ones 365. *Schedules* pauses and
 resumes the regular ones, each pause with a reason.
 
-## 8. People and roles
+## 9. People and roles
 
 Six roles ship; edit them on *Users management*, or make your own:
 
@@ -416,7 +431,7 @@ People appear at their first login. A role comes from the login's default role o
 
 At least one person always keeps the right to manage access.
 
-## 9. Observability
+## 10. Observability
 
 With observability on, the API and the worker send traces, logs and metrics to the collector, and
 the browser sends its page views, actions, errors (with the reference the user sees), slow answers
@@ -440,16 +455,16 @@ HyperDX accepts nothing until it has its first user, and then asks for its inges
 
 The key is added by the web server and never reaches the browser.
 
-## 10. Upgrading
+## 11. Upgrading
 
-Read the [changelog](CHANGELOG.md) first, and back up (chapter 11). Then build or pull the new
+Read the [changelog](CHANGELOG.md) first, and back up (chapter 12). Then build or pull the new
 images and:
 - **Helm**: set the new `tag`s and `helm upgrade` with the same values;
 - **Compose**: set the new `VERA_TAG` and `docker compose up -d --wait`.
 
 The database is migrated before the new API and worker start.
 
-## 11. Backing up
+## 12. Backing up
 
 Everything VERA keeps is in PostgreSQL. HyperDX's data can be lost without harm.
 

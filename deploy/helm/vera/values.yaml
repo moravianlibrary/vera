@@ -24,6 +24,8 @@ vera:
   # The seed an empty database is installed from: any library's, or one that extends it, such as
   # /app/installation-mzk.json (MZK's two Aleph catalogs, their mirror schedules paused).
   installationSeed: /app/installation.json
+  # Optional inline JSON seed contents, for example via --set-file.
+  installationSeedFile: ""
   replicas:
     api: 1
     worker: 1

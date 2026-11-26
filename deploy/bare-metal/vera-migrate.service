@@ -1,0 +1,19 @@
+[Unit]
+Description=VERA migrate
+After=network-online.target
+Wants=network-online.target
+Before=vera-api.service vera-worker.service
+
+[Service]
+Type=oneshot
+User=vera
+Group=vera
+WorkingDirectory=/opt/vera
+EnvironmentFile=/etc/vera/vera.env
+Environment=VERA_ROLE=migrate
+ExecStart=/opt/vera/bin/vera
+Restart=no
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

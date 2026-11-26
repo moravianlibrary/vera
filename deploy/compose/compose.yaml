@@ -227,6 +227,9 @@ services:
       OIDC_CLIENT_SECRET: vera-test-secret
       VERA_FIRST_ADMIN_EMAIL: ${VERA_FIRST_ADMIN_EMAIL:?set VERA_FIRST_ADMIN_EMAIL in .env}
       VERA_FIRST_ADMIN_PASSWORD: ${VERA_FIRST_ADMIN_PASSWORD:?set VERA_FIRST_ADMIN_PASSWORD in .env}
+    # Mount a custom seed here and set VERA_INSTALLATION_SEED in .env.
+    # volumes:
+    #   - ./my-library.json:/app/seeds/my-library.json:ro
     volumes:
       - ../helm/vera/files/local-instances.sh:/scripts/local-instances.sh:ro
 

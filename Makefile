@@ -428,3 +428,23 @@ event-catalogue: ## Write the shared event catalogue
 
 event-catalogue-check: ## Check the shared event catalogue
 	cd contract && bun tools/event-catalogue.ts --check
+
+.PHONY: deploy-wizard dist
+
+deploy-wizard: ## Build the self-contained deployment wizard
+	bun tools/deploy-wizard/src/main.ts
+
+dist: images deploy-wizard ## Build the release tarball
+	rm -rf dist/vera-$(IMAGE_TAG)
+	mkdir -p dist/vera-$(IMAGE_TAG)/plugins dist/vera-$(IMAGE_TAG)/contract dist/vera-$(IMAGE_TAG)/seeds dist/vera-$(IMAGE_TAG)/otel dist/vera-$(IMAGE_TAG)/client dist/vera-$(IMAGE_TAG)/deploy/bare-metal dist/vera-$(IMAGE_TAG)/bin
+	cp backend/build/image/vera.jar dist/vera-$(IMAGE_TAG)/
+	cp -r backend/build/image/plugins/. dist/vera-$(IMAGE_TAG)/plugins/
+	cp -r backend/build/image/contract/. dist/vera-$(IMAGE_TAG)/contract/
+	cp seeds/installation.json seeds/installation-mzk.json dist/vera-$(IMAGE_TAG)/seeds/
+	cp -r backend/build/image/otel/. dist/vera-$(IMAGE_TAG)/otel/
+	cp deploy/bare-metal/vera dist/vera-$(IMAGE_TAG)/bin/vera
+	cp deploy/bare-metal/vera-*.service deploy/bare-metal/nginx.conf deploy/bare-metal/vera.env.example dist/vera-$(IMAGE_TAG)/deploy/bare-metal/
+	cd frontend && VITE_OTEL_CONFIG=/telemetry.json bun run build
+	cp -r frontend/dist/. dist/vera-$(IMAGE_TAG)/client/
+	tar -C dist -czf dist/vera-$(IMAGE_TAG).tar.gz vera-$(IMAGE_TAG)
+	rm -rf dist/vera-$(IMAGE_TAG)

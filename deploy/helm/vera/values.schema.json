@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "vera": {
+      "type": "object",
+      "properties": {
+        "publicUrl": { "type": "string", "pattern": "^(https://|http://localhost)" },
+        "existingSecret": { "type": "string" },
+        "installationSeedFile": { "type": "string" },
+        "secret": {
+          "type": "object",
+          "properties": {
+            "firstAdminEmail": { "type": "string", "format": "email" },
+            "firstAdminPassword": { "type": "string", "minLength": 12 },
+            "watchlistLinkKey": { "type": "string", "minLength": 32 }
+          }
+        }
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "vera": {
+        "properties": { "existingSecret": { "const": "" } },
+        "required": ["existingSecret"]
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "vera": {
+        "required": ["publicUrl", "secret"],
+        "properties": {
+          "secret": { "required": ["firstAdminEmail", "firstAdminPassword", "watchlistLinkKey"] }
+        }
+      }
+    }
+  }
+}

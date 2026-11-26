@@ -1,0 +1,11 @@
+{{- if and .Values.vera.enabled .Values.vera.installationSeedFile }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-installation-seed
+  labels:
+    {{- include "vera.labels" . | nindent 4 }}
+data:
+  seed.json: |-
+{{ .Values.vera.installationSeedFile | nindent 4 }}
+{{- end }}

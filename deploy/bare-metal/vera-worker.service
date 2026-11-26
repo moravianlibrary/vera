@@ -1,0 +1,19 @@
+[Unit]
+Description=VERA worker
+After=network-online.target
+Wants=network-online.target
+After=vera-migrate.service
+
+[Service]
+Type=simple
+User=vera
+Group=vera
+WorkingDirectory=/opt/vera
+EnvironmentFile=/etc/vera/vera.env
+Environment=VERA_ROLE=worker
+ExecStart=/opt/vera/bin/vera
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

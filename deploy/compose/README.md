@@ -54,3 +54,6 @@ Mailpit. *Log in with MZK account* then takes `staff` / `staff-password`, `curat
 
 `make compose-down` stops it and keeps the data; `make compose-delete` deletes the volumes too, so
 the next `make compose-up` installs from scratch.
+
+For a custom library seed, place `my-library.json` beside `compose.yaml`, uncomment the API volume
+line in `compose.yaml`, and set `VERA_INSTALLATION_SEED=/app/seeds/my-library.json` in `.env`.
