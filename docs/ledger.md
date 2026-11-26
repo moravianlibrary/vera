@@ -70,6 +70,36 @@ the editor, whose pool has its own small filter (category, search, properties). 
   the filter* over the limit is disabled with the count and the limit.
 → frontend, backend, after L96.
 
+### L99: A project's members see its name, and the project list keeps to its reach
+
+Rules: [ACCESS-project-members](reference/access/custody.md#access-project-members),
+[ACCESS-project-propose](reference/access/custody.md#access-project-propose),
+[ACCESS-membership-not-capability](reference/access/custody.md#access-membership-not-capability),
+[VIEW-projects](reference/access/views.md#view-projects),
+[VIEW-gate](reference/access/views.md#view-gate),
+[PERM-requires](reference/access/permissions.md#perm-requires).
+
+Found on 2026-11-26: `GET /api/projects` answers every project, in full, to anyone signed in, a
+reader included; it is how the propose dialog names the projects a member may propose into.
+Meanwhile a member without `project.read` (the shipped `reader` and `staff`) can propose into a
+project but cannot filter their own documents by it or see which of their asks belong to it.
+
+Decided on 2026-11-26. Membership grants no reading of the project, but a member sees the
+**name** of each project they are on:
+- **The project list keeps to its reach**: in full the projects the person reads
+  (`project.read` at its scope); as id, name and state only the projects they are on without
+  it; nothing else. A reader on no project gets an empty list.
+- **My Documents** offers a *Project* filter over the projects the person is on, and names the
+  project of each ask made for one, in the row and in the detail.
+- **The propose dialog** offers the projects the person is on, as now.
+- **The member editor** says, for a member without `project.read`, that they may propose into
+  the project and see it on their own documents, but not open it, and which role would let them;
+  the member list marks them the same way (as
+  [ACCESS-membership-not-capability](reference/access/custody.md#access-membership-not-capability)
+  does for custodies).
+- Opening the project, its numbers and other members' asks still need `project.read`.
+→ frontend, backend, after L96.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
