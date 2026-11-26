@@ -46,7 +46,7 @@ configuration names a record. Its order of work lists the steps. → frontend, b
 ### L98: Lists from Documents, and the pool filtered like Documents
 
 Rules: [LC-LIST-pool](reference/lifecycles/list.md#lc-list-pool),
-[ACT-list-create](reference/access/acts.md#lists), [ACT-list-save](reference/access/acts.md#lists),
+[ACT-list-create](reference/access/acts.md#digitization-lists), [ACT-list-save](reference/access/acts.md#digitization-lists),
 [ROLE-limits](reference/access/roles.md#role-limits).
 
 Decided on 2026-11-26. A planner who narrowed things down on Documents builds the list again in
