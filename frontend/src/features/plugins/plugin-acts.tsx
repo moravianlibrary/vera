@@ -88,12 +88,18 @@ export function implementationActionsFor(
   session: Session,
   implementation: PluginImplementation,
   open: Open,
+  instanceCount = 0,
 ): ViewAction[] {
   const canRun = implementation.versions.some((version) =>
     isRunnableContract(version.contractVersion),
   );
+  const runnableVersion = implementation.versions.find((version) =>
+    isRunnableContract(version.contractVersion),
+  );
   return [
-    ...(hasPermission(session, "plugin.configure") && canRun
+    ...(hasPermission(session, "plugin.configure") &&
+    canRun &&
+    (runnableVersion?.maxInstances == null || instanceCount < runnableVersion.maxInstances)
       ? [
           {
             id: "new-instance",

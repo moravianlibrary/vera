@@ -94,6 +94,13 @@ public class PluginCommands {
         if (version == null) {
             return ActResult.refused(404, "No such implementation VERA can run", null);
         }
+        int maxInstances = version.path("maxInstances").asInt(Integer.MAX_VALUE);
+        int instanceCount = dsl.fetchCount(PLUGIN_INSTANCES,
+                PLUGIN_INSTANCES.IMPLEMENTATION_ID.eq(implementationId).and(PLUGIN_INSTANCES.IS_DELETED.isFalse()));
+        if (instanceCount >= maxInstances) {
+            return ActResult.refused(422, "This implementation allows at most " + maxInstances + " instances",
+                    "plugin.instance_limit");
+        }
         ActResult refusal = draftRefusal(implementation, body, null, version);
         if (refusal != null) {
             return refusal;

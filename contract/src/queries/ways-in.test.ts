@@ -49,6 +49,7 @@ function implementation(
       {
         version: "1",
         contractVersion: "1",
+        maxInstances: null,
         signer: "Moravská zemská knihovna v Brně",
         installedAt: "2026-01-01",
         installedBy: "00000001-0000-7000-8000-000000000001",

@@ -9,6 +9,9 @@ which of it it can do. This is the plugin contract 1.x
 backend's `plugin-api` module in Java ([B6](../../develop/backend.md#b6-plugins-a-plugin-api-and-one-class-loader-per-version)).
 Both are written from this page and from the types in `domain/src/plugin-api/`.
 
+Version 1.5 adds the optional instance maximum to the package descriptor; a package without it
+has no limit ([PLG-instance-limit](plugins.md#plg-instance-limit)).
+
 #### PLG-api-call
 
 Every call gets the instance's **context**: its configuration, its secrets, an HTTP client, a
@@ -181,8 +184,9 @@ next run.
 The contract's minor versions only add: a new optional operation, a new refusal code, a new
 field in an answer or input. Contract 1.2 adds the optional sender to the Message `handOff` input;
 1.3 adds redirect identity callback details and per-login flow data; 1.4 adds what askers read to
-a Restriction finding. A plugin built for 1.2 runs on 1.4; one built for 1.4 declares an operation
-1.2 does not know and is refused on a VERA running 1.2
+a Restriction finding; 1.5 adds the optional descriptor instance maximum. A plugin built for 1.2
+runs on 1.5; one built for 1.4 declares an operation 1.2 does not know and is refused on a VERA
+running 1.2
 ([PLG-contract](plugins.md#plg-contract)).
 
 The entry answer shape changed while no plugin implements `entry`; no contract version moved.

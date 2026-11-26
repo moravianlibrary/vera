@@ -44,6 +44,7 @@ interface VersionSource {
   readonly version: string;
   // The plugin API the version was built against; 1.0 unless it says otherwise.
   readonly contractVersion?: string;
+  readonly maxInstances?: number | null;
   readonly installedAt: string;
   readonly triggers: readonly PluginTrigger[];
   readonly declares?: Partial<Declarations>;
@@ -55,6 +56,7 @@ function versionOf(source: VersionSource): PluginVersion {
   return {
     version: source.version,
     contractVersion: source.contractVersion ?? "1.0",
+    maxInstances: source.maxInstances ?? null,
     signer: "Moravská zemská knihovna v Brně",
     installedAt: source.installedAt,
     installedBy: "00000001-0000-7000-8000-000000000003",
@@ -357,6 +359,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "Usernames and passwords kept by VERA — for people with no institutional account.",
     {
       version: "1.0.0",
+      maxInstances: 1,
       installedAt: "2026-01-15",
       triggers: ["OnLogin"],
       declares: { loginEntry: "Form" },
@@ -1201,6 +1204,7 @@ export interface NewPackage {
   readonly kind: PluginKind;
   readonly description: string;
   readonly contractVersion: string;
+  readonly maxInstances?: number | null;
   readonly triggers: readonly PluginTrigger[];
   readonly declares: Partial<Declarations>;
   readonly fields: readonly string[];

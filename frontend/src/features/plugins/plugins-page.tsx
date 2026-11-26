@@ -183,6 +183,7 @@ function PluginTable({
   const isFiltered = !pluginsView.isSameQuery(query, {});
   const groups = useInstanceGroups({
     shown,
+    instances: index.instances,
     isFiltered: (query.states ?? []).length > 0,
     onNewInstance: hasPermission(session, "plugin.configure")
       ? (implementation) => onDialog({ kind: "newInstance", implementationId: implementation.id })
@@ -294,7 +295,12 @@ function PluginTable({
     asOf: index.asOf,
     instanceActions,
     implementationActions: (implementation) =>
-      implementationActionsFor(session, implementation, onDialog),
+      implementationActionsFor(
+        session,
+        implementation,
+        onDialog,
+        instancesOf(index, implementation).length,
+      ),
     onOpenInstance,
     onOpenImplementation,
     notice: noticeLine,

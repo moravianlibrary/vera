@@ -1,7 +1,8 @@
 {
   "implementation": "cz.mzk.vera.local-accounts",
   "version": "1.1.0",
-  "contractVersion": "1.3",
+  "contractVersion": "1.5",
+  "instances": { "max": 1 },
   "triggers": ["OnLogin"],
   "declares": {
     "properties": [],

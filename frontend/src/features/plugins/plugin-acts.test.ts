@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { PluginDialog } from "@/features/plugins/plugin-acts";
-import { instanceActionsFor } from "@/features/plugins/plugin-acts";
+import { implementationActionsFor, instanceActionsFor } from "@/features/plugins/plugin-acts";
 import { pluginIndex } from "@/mocks/plugins";
 import { resolveSession } from "@/mocks/session";
 
@@ -44,5 +44,22 @@ describe("instanceActionsFor reset", () => {
     }
     resetAction.onSelect();
     expect(opened).toEqual([{ kind: "reset", instanceId: instance.id }]);
+  });
+});
+
+describe("implementationActionsFor instance limit", () => {
+  it("does not offer a new instance once the implementation is at its maximum", () => {
+    const admin = resolveSession("admin");
+    const localAccounts = index.implementations.find(
+      ({ id }) => id === "cz.mzk.vera.local-accounts",
+    );
+    if (localAccounts === undefined) throw new Error("Missing LocalAccounts fixture");
+
+    expect(
+      implementationActionsFor(admin, localAccounts, () => {}, 1).map(({ id }) => id),
+    ).not.toContain("new-instance");
+    expect(
+      implementationActionsFor(admin, localAccounts, () => {}, 0).map(({ id }) => id),
+    ).toContain("new-instance");
   });
 });

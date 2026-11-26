@@ -11,6 +11,20 @@
     "contractVersion": {
       "type": "string"
     },
+    "instances": {
+      "type": "object",
+      "properties": {
+        "max": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "max"
+      ],
+      "additionalProperties": false
+    },
     "triggers": {
       "type": "array",
       "items": {

@@ -13,6 +13,12 @@ A plugin has three levels:
 
 Several instances of one implementation may run side by side (one catalog adapter per catalog).
 
+#### PLG-instance-limit
+
+An implementation may declare the most instances it allows in its descriptor. VERA refuses a
+new instance once that many already exist. There is no minimum for an implementation: minimums
+are rules over a kind, such as [ACCESS-last-identity](../access/people.md#access-last-identity).
+
 #### PLG-kinds
 
 | Kind | Its job |

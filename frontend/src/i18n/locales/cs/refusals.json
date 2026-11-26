@@ -95,6 +95,7 @@
   "category.not_leaf": "Vyberte kategorii bez podkategorií.",
   "plugin.policy": "Toto nastavení porušuje zásady pluginu.",
   "plugin.settings": "Každá instance má vlastní nastavení.",
+  "plugin.instance_limit": "Tento plugin další instanci nedovoluje.",
   "plugin.no_such_custody": "Vyberte správu žádostí.",
   "plugin.no_such_role": "Taková role neexistuje.",
   "plugin.user_claim_fixed": "Údaj s ID uživatele je pevný, jakmile se přes instanci někdo přihlásí.",

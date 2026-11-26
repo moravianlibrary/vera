@@ -9,6 +9,7 @@ const schema = z.object({
   implementation: z.string(),
   version: z.string(),
   contractVersion: z.string(),
+  instances: z.object({ max: z.number().int().positive() }).optional(),
   triggers: z.array(pluginTriggerSchema),
   declares: declarationsSchema,
   configFields: z.array(configFieldSchema),

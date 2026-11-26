@@ -75,9 +75,12 @@ export function canReadPlugins(session: Session): boolean {
 // ---------------------------------------------------------------- the page
 
 function versionOf(instance: StoredPluginInstance): PluginVersion | undefined {
-  return implementationOf(instance)?.versions.find(
+  const version = implementationOf(instance)?.versions.find(
     (version) => version.version === instance.version,
   );
+  return version === undefined
+    ? undefined
+    : { ...version, maxInstances: version.maxInstances ?? null };
 }
 
 // PLG-upgrade: its own, else its version's defaults.
@@ -172,7 +175,13 @@ function detailOf(
 }
 
 function publicImplementationOf(implementation: StoredPluginImplementation): PluginImplementation {
-  return { ...implementation, versions: [...implementation.versions] };
+  return {
+    ...implementation,
+    versions: implementation.versions.map((version) => ({
+      ...version,
+      maxInstances: version.maxInstances ?? null,
+    })),
+  };
 }
 
 export function pluginIndex(session?: Session): PluginIndex {
@@ -355,11 +364,30 @@ export function createInstance(
     (candidate) => candidate.id === draft.implementationId,
   );
   // A new instance runs the newest version VERA can run.
-  const version = implementation?.versions.find((candidate) =>
+  const storedVersion = implementation?.versions.find((candidate) =>
     isRunnableContract(candidate.contractVersion),
   );
+  const version =
+    storedVersion === undefined
+      ? undefined
+      : {
+          ...storedVersion,
+          maxInstances: storedVersion.maxInstances ?? null,
+        };
   if (implementation === undefined || version === undefined) {
     return { refusal: { status: 404, message: "No such implementation VERA can run" } };
+  }
+  const instanceCount = liveInstances().filter(
+    (instance) => instance.implementationId === implementation.id,
+  ).length;
+  if (version.maxInstances !== null && instanceCount >= version.maxInstances) {
+    return {
+      refusal: {
+        status: 422,
+        message: `This plugin allows at most ${version.maxInstances} instance(s)`,
+        code: "plugin.instance_limit",
+      },
+    };
   }
 
   const refusal = draftRefusal(implementation, draft, null) ?? policyRefusal(version, draft.policy);
@@ -644,7 +672,12 @@ export function runInstanceNow(session: Session, instanceId: string): Outcome<Ru
 // ---------------------------------------------------------------- versions
 
 function newestRunnable(implementation: StoredPluginImplementation): PluginVersion | undefined {
-  return implementation.versions.find((version) => isRunnableContract(version.contractVersion));
+  const version = implementation.versions.find((candidate) =>
+    isRunnableContract(candidate.contractVersion),
+  );
+  return version === undefined
+    ? undefined
+    : { ...version, maxInstances: version.maxInstances ?? null };
 }
 
 // Approvals of defects under the retired rule codes, which then cover nothing.
@@ -853,6 +886,7 @@ function readNextVersion(
   const next = {
     version,
     contractVersion: newest.contractVersion,
+    maxInstances: newest.maxInstances ?? null,
     signer: uploadSigner,
     triggers: [...newest.triggers],
     declares: { ...newest.declares, ...change?.declares },
@@ -889,6 +923,7 @@ function readNewPackage(slug: string, namedVersion: string | undefined): Outcome
       version: {
         version: namedVersion ?? "0.1.0",
         contractVersion: known.contractVersion,
+        maxInstances: known.maxInstances ?? null,
         signer: uploadSigner,
         triggers: [...known.triggers],
         declares: { ...noDeclarations, ...known.declares },

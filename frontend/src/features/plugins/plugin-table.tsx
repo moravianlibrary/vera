@@ -7,7 +7,7 @@
 
 import type { PluginImplementation, PluginInstanceDetail } from "@vera/contract/plugins";
 import type { PluginKind } from "@vera/domain/plugins";
-import { pluginKinds } from "@vera/domain/plugins";
+import { isRunnableContract, pluginKinds } from "@vera/domain/plugins";
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import type { GroupLevel } from "@/components/data-table";
@@ -230,6 +230,7 @@ export function instanceColumns({
 
 interface GroupsOptions {
   shown: ShownPlugins;
+  instances: readonly PluginInstanceDetail[];
   // Absent without plugin.configure.
   onNewInstance?: (implementation: PluginImplementation) => void;
   isFiltered: boolean;
@@ -237,6 +238,7 @@ interface GroupsOptions {
 
 export function useInstanceGroups({
   shown,
+  instances,
   onNewInstance,
   isFiltered,
 }: GroupsOptions): GroupLevel<PluginInstanceDetail>[] {
@@ -279,12 +281,21 @@ export function useInstanceGroups({
         isFiltered ? t("pluginTable.noInstanceInState") : t("pluginTable.noInstanceConfigured"),
       header: (key) => {
         const implementation = shown.implementations.find((candidate) => candidate.id === key);
+        const runnableVersion = implementation?.versions.find((version) =>
+          isRunnableContract(version.contractVersion),
+        );
+        const maxInstances = runnableVersion?.maxInstances ?? null;
+        const instanceCount = instances.filter(
+          (instance) => instance.implementationId === key,
+        ).length;
+        const atLimit = maxInstances !== null && instanceCount >= maxInstances;
         return implementation === undefined ? null : (
           <ImplementationHeader
             implementation={implementation}
             isPhone={tier === "phone"}
+            atLimit={onNewInstance !== undefined && atLimit ? maxInstances : null}
             action={
-              onNewInstance === undefined || tier === "phone" ? undefined : (
+              onNewInstance === undefined || tier === "phone" || atLimit ? undefined : (
                 <Button size="sm" onClick={() => onNewInstance(implementation)}>
                   {t("pluginTable.newInstance")}
                 </Button>
@@ -300,10 +311,12 @@ export function useInstanceGroups({
 function ImplementationHeader({
   implementation,
   isPhone,
+  atLimit,
   action,
 }: {
   implementation: PluginImplementation;
   isPhone: boolean;
+  atLimit: number | null;
   action?: ReactNode;
 }) {
   const [newest] = implementation.versions;
@@ -321,6 +334,11 @@ function ImplementationHeader({
           )}
         </div>
         {!isPhone && newest !== undefined && <SupplyChips items={suppliesOf(newest)} />}
+        {atLimit !== null && (
+          <div className="mt-1 text-xs text-muted-foreground">
+            {i18n.t("plugins:pluginTable.instanceLimit", { max: atLimit, count: atLimit })}
+          </div>
+        )}
       </div>
       {action}
     </div>

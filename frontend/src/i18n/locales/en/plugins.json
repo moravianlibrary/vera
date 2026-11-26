@@ -155,6 +155,7 @@
   "pluginTable.noInstanceInState": "No instance in this state.",
   "pluginTable.noInstanceConfigured": "No instance — it does nothing until one is configured.",
   "pluginTable.newInstance": "New instance…",
+  "pluginTable.instanceLimit": "This implementation allows at most {{max}} instances.",
   "pluginTable.plugin": "Plugin",
   "pluginsPage.title": "Plugins",
   "pluginsPage.searchLabel": "Search plugins and instances",

@@ -205,7 +205,14 @@ public class PluginQueries {
         result.put("name", row.get(PLUGIN_IMPLEMENTATIONS.NAME));
         result.put("kind", row.get(PLUGIN_IMPLEMENTATIONS.KIND));
         result.put("description", row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTION));
-        result.put("versions", values(node(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS))));
+        List<Map<String, Object>> versions = new ArrayList<>();
+        JsonNode entries = node(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS));
+        entries.forEach(entry -> {
+            Map<String, Object> version = objectMap(entry);
+            version.putIfAbsent("maxInstances", null);
+            versions.add(version);
+        });
+        result.put("versions", versions);
         return result;
     }
 

@@ -397,6 +397,8 @@ public class PluginPackageCommands {
         Map<String, Object> value = new LinkedHashMap<>();
         value.put("version", descriptor.path("version").asString());
         value.put("contractVersion", descriptor.path("contractVersion").asString());
+        value.put("maxInstances", descriptor.path("instances").path("max").isMissingNode()
+                ? null : descriptor.path("instances").path("max").asInt());
         value.put("signer", signer);
         value.put("triggers", json.treeToValue(descriptor.path("triggers"), Object.class));
         value.put("declares", json.treeToValue(descriptor.path("declares"), Object.class));
@@ -428,6 +430,8 @@ public class PluginPackageCommands {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("version", version.path("version").asString());
         result.put("contractVersion", version.path("contractVersion").asString());
+        result.put("maxInstances", version.path("maxInstances").isMissingNode()
+                ? null : version.path("maxInstances").asInt());
         result.put("signer", version.path("signer").asString());
         result.put("installedAt", clock.instant().atOffset(ZoneOffset.UTC).toLocalDate().toString());
         result.put("installedBy", userId);

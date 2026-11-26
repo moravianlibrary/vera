@@ -111,8 +111,15 @@ interface InstanceForm {
   agentEntryPoint: EntryPoint;
 }
 
-export function refusalTextsFor(t: (key: string) => string) {
+export function refusalTextsFor(
+  t: (key: string, values?: Record<string, unknown>) => string,
+  maxInstances?: number | null,
+) {
   return {
+    "plugin.instance_limit": t("refusals:plugin.instance_limit", {
+      max: maxInstances,
+      count: maxInstances,
+    }),
     "plugin.name_taken": t("instanceEditor.refusalNameTaken"),
     "plugin.config_missing": t("instanceEditor.refusalConfigMissing"),
     "plugin.user_claim_fixed": t("instanceEditor.refusalClaimFixed"),
@@ -322,7 +329,7 @@ export function InstanceEditorDialog({
         ? createPluginInstance({ ...draft, implementationId: implementation.id })
         : savePluginInstance(instance.id, draft),
     invalidates: pluginInvalidations,
-    refusalTexts: refusalTextsFor(t),
+    refusalTexts: refusalTextsFor(t, version?.maxInstances),
   });
   if (version === undefined) {
     return null;

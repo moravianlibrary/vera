@@ -34,6 +34,7 @@ const count = z.number().int().nonnegative();
 export const pluginVersionSchema = z.object({
   version: z.string(),
   contractVersion: z.string(),
+  maxInstances: z.number().int().positive().nullable(),
   signer: z.string(),
   installedAt: day,
   installedBy: z.uuid(),

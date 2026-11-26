@@ -105,6 +105,7 @@ export const refusalCodes = [
   "plugin.disabled",
   "plugin.identifier",
   "plugin.identifier_taken",
+  "plugin.instance_limit",
   "plugin.last_identity",
   "plugin.name_taken",
   "plugin.no_cursor",

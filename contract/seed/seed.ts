@@ -56,6 +56,7 @@ const project = projectSchema;
 const storedPluginVersion = z.strictObject({
   version: z.string(),
   contractVersion: z.string(),
+  maxInstances: z.number().int().positive().nullable().optional(),
   signer: z.string(),
   installedAt: z.string(),
   installedBy: id,

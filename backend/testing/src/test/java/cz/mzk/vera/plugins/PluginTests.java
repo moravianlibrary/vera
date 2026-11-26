@@ -136,6 +136,48 @@ class PluginTests {
     }
 
     @Test
+    void enforcesDescriptorInstanceMaximumAndAllowsSeveralWithoutOne() throws Exception {
+        JsonNode index = body(client.get().uri("/api/plugins").header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
+        JsonNode localImplementation = null;
+        for (JsonNode implementation : index.path("implementations")) {
+            if (implementation.path("descriptorId").asString().equals("cz.mzk.vera.local-accounts")) {
+                localImplementation = implementation;
+                break;
+            }
+        }
+        assertThat(localImplementation).isNotNull();
+        JsonNode localInstance = null;
+        for (JsonNode instance : index.path("instances")) {
+            if (instance.path("implementationId").asString().equals(localImplementation.path("id").asString())) {
+                localInstance = instance;
+                break;
+            }
+        }
+        assertThat(localInstance).isNotNull();
+        Map<String, Object> capped = new LinkedHashMap<>();
+        capped.put("implementationId", localImplementation.path("id").asString());
+        capped.put("names", Map.of("en", "Second local accounts", "cs", "Druhé místní účty"));
+        capped.put("configuration", mapper.convertValue(localInstance.path("configuration"), Map.class));
+        capped.put("linkedCategoryId", localInstance.path("linkedCategoryId").isNull()
+                ? null : localInstance.path("linkedCategoryId").asString());
+        capped.put("settings", mapper.convertValue(localInstance.path("settings"), Map.class));
+        capped.put("catalogBases", List.of());
+        capped.put("requestLimit", null);
+        client.post().uri("/api/plugin-instances").header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(capped).exchange().expectStatus().isEqualTo(422)
+                .expectBody().jsonPath("$.code").isEqualTo("plugin.instance_limit");
+
+        ObjectNode unlimited = (ObjectNode) call("create-plugin-instance", 0).path("requestBody").deepCopy();
+        for (int number = 1; number <= 2; number++) {
+            unlimited.set("names", mapper.valueToTree(Map.of("en", "Extra Aleph " + number)));
+            ((ObjectNode) unlimited.path("configuration")).put("base_url", "extra-" + number + ".example");
+            client.post().uri("/api/plugin-instances").header("Cookie", adminCookie)
+                    .contentType(MediaType.APPLICATION_JSON).body(unlimited).exchange().expectStatus().isOk();
+        }
+    }
+
+    @Test
     void pluginNamesRoundTripInCzechAndAreUniquePerLanguage() throws Exception {
         ObjectNode request = (ObjectNode) call("create-plugin-instance", 0).path("requestBody").deepCopy();
         request.set("names", mapper.readTree("{\"cs\":\"Zkušební Aleph\",\"en\":\"Test Aleph\"}"));
