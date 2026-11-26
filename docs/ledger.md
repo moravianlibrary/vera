@@ -204,6 +204,39 @@ Built 2026-11-26 (L104a): the wizard, `deploy/bare-metal/`, `make dist`, the cha
 quick way and bare-metal chapter. Remains (L104b): the backend's start-up check on required
 secrets. → backend.
 
+### L105: Chaos and load tests
+
+Rules: [INSTALLATION.md](../INSTALLATION.md),
+[ACCESS-one-decision](reference/access/custody.md#access-one-decision),
+[OBS-pipeline](reference/integrations/observability.md#obs-pipeline).
+
+Decided on 2026-11-26. Nothing tests how VERA behaves when a dependency fails or under load. To
+build, beside the Compose project, run before releases or nightly (not in `make test`):
+- **`make chaos`**: a `chaos` profile in `deploy/compose` puts **Toxiproxy** between the API and
+  the worker and PostgreSQL, and between VERA and a stand-in catalog serving the recorded Aleph
+  answers (`backend/plugins/recorded`). A Bun runner starts the stack, acts through the API, injects
+  a fault, removes it and checks what VERA did during and after. Scenarios, all of them: the
+  database down 5–10 s and slow (2 s); the catalog down during a mirror sync, down while
+  proposing, and flaky; the worker killed mid-job (the job runs again, no effect twice); the API
+  restarted (sessions hold); the collector down (VERA unaffected); the mail server down
+  (deliveries retried). The expected behaviour is learned from the first runs; each failing
+  scenario becomes its own entry.
+- **Later, in k3d**: CloudNativePG failover (the primary lost), which Compose cannot show.
+- **`make load`**: **k6** against the Compose stack with the production images and observability
+  on, on generated data only (`seeds/tools/seed-volume.ts`) at **1×, 10×, 50× and 100×**.
+  Scenarios: browsing (staff moving through Documents, Requests and Validations with filters,
+  facets, search and details), proposing in bursts, deciding the same proposals at once (exactly
+  one decision wins), planning (generating and saving large lists), background work during
+  browsing (a full mirror sync and thousands of checks), a spike (0 to 200 users in a minute) and
+  an hour's soak.
+- **Budgets**, failing a run: at 50 concurrent staff, list pages p95 < 500 ms, details
+  p95 < 300 ms, errors < 0.1 %, no growth of memory or database connections over the soak.
+- **Plots for the documentation**: each load run writes its results as data and as charts
+  (latency percentiles and throughput per scenario against the data size 1× to 100×, and over
+  time for the spike and the soak), kept in `docs/develop/performance.md` with the date, the
+  version and the machine they were measured on.
+→ deployment, backend.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
