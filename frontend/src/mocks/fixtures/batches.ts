@@ -357,4 +357,7 @@ export const batches: readonly StoredBatch[] = [
     submittedBy: "00000001-0000-7000-8000-000000000004",
     submittedAt: "2019-03-12T09:00:00Z",
   },
-].map((batch) => ({ ...batch, number: `B-${Number(batch.id.slice(-12))}` }));
+].map((batch) => ({
+  ...batch,
+  number: `B-${String(Number(batch.id.slice(-12))).padStart(4, "0")}`,
+}));

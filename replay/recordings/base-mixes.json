@@ -11,7 +11,7 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000009-0000-7000-8000-000000000001",
               "name": "House mix",
               "names": {
                 "en": "House mix",
@@ -57,44 +57,44 @@
               "usageCount": 7,
               "followers": [
                 {
-                  "id": "<U2>",
+                  "id": "00000007-0000-7000-8000-000000000004",
                   "name": "Overall output",
                   "isArchived": false
                 },
                 {
-                  "id": "<U3>",
+                  "id": "00000007-0000-7000-8000-000000000005",
                   "name": "Moravica — closing year",
                   "isArchived": false
                 },
                 {
-                  "id": "<U4>",
+                  "id": "00000007-0000-7000-8000-000000000006",
                   "name": "Monthly output — June 2026",
                   "isArchived": false
                 },
                 {
-                  "id": "<U5>",
+                  "id": "00000007-0000-7000-8000-000000000010",
                   "name": "Monthly output — May 2026",
                   "isArchived": true
                 },
                 {
-                  "id": "<U6>",
+                  "id": "00000007-0000-7000-8000-000000000007",
                   "name": "June catch-up run",
                   "isArchived": false
                 },
                 {
-                  "id": "<U7>",
+                  "id": "00000007-0000-7000-8000-000000000011",
                   "name": "Unfunded work — 2027",
                   "isArchived": false
                 },
                 {
-                  "id": "<U8>",
+                  "id": "00000007-0000-7000-8000-000000000009",
                   "name": "Maps watch",
                   "isArchived": true
                 }
               ]
             },
             {
-              "id": "<U9>",
+              "id": "00000009-0000-7000-8000-000000000002",
               "name": "Periodicals push",
               "names": {
                 "en": "Periodicals push",
@@ -138,17 +138,17 @@
               "usageCount": 3,
               "followers": [
                 {
-                  "id": "<U10>",
+                  "id": "00000007-0000-7000-8000-000000000001",
                   "name": "NDK Periodika — 2026 Q3",
                   "isArchived": false
                 },
                 {
-                  "id": "<U11>",
+                  "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up",
                   "isArchived": false
                 },
                 {
-                  "id": "<U12>",
+                  "id": "00000007-0000-7000-8000-000000000008",
                   "name": "Periodicals push — watch",
                   "isArchived": false
                 }
@@ -176,7 +176,7 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000009-0000-7000-8000-000000000001",
               "name": "House mix",
               "names": {
                 "en": "House mix",
@@ -222,44 +222,44 @@
               "usageCount": 7,
               "followers": [
                 {
-                  "id": "<U2>",
+                  "id": "00000007-0000-7000-8000-000000000004",
                   "name": "Overall output",
                   "isArchived": false
                 },
                 {
-                  "id": "<U3>",
+                  "id": "00000007-0000-7000-8000-000000000005",
                   "name": "Moravica — closing year",
                   "isArchived": false
                 },
                 {
-                  "id": "<U4>",
+                  "id": "00000007-0000-7000-8000-000000000006",
                   "name": "Monthly output — June 2026",
                   "isArchived": false
                 },
                 {
-                  "id": "<U5>",
+                  "id": "00000007-0000-7000-8000-000000000010",
                   "name": "Monthly output — May 2026",
                   "isArchived": true
                 },
                 {
-                  "id": "<U6>",
+                  "id": "00000007-0000-7000-8000-000000000007",
                   "name": "June catch-up run",
                   "isArchived": false
                 },
                 {
-                  "id": "<U7>",
+                  "id": "00000007-0000-7000-8000-000000000011",
                   "name": "Unfunded work — 2027",
                   "isArchived": false
                 },
                 {
-                  "id": "<U8>",
+                  "id": "00000007-0000-7000-8000-000000000009",
                   "name": "Maps watch",
                   "isArchived": true
                 }
               ]
             },
             {
-              "id": "<U9>",
+              "id": "00000009-0000-7000-8000-000000000002",
               "name": "Periodicals push",
               "names": {
                 "en": "Periodicals push",
@@ -303,17 +303,17 @@
               "usageCount": 3,
               "followers": [
                 {
-                  "id": "<U10>",
+                  "id": "00000007-0000-7000-8000-000000000001",
                   "name": "NDK Periodika — 2026 Q3",
                   "isArchived": false
                 },
                 {
-                  "id": "<U11>",
+                  "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up",
                   "isArchived": false
                 },
                 {
-                  "id": "<U12>",
+                  "id": "00000007-0000-7000-8000-000000000008",
                   "name": "Periodicals push — watch",
                   "isArchived": false
                 }
@@ -389,7 +389,7 @@
           "acceptLanguage": "cs",
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000009-0000-7000-8000-000000000001",
               "name": "Domácí mix",
               "names": {
                 "en": "House mix",
@@ -435,44 +435,44 @@
               "usageCount": 7,
               "followers": [
                 {
-                  "id": "<U2>",
+                  "id": "00000007-0000-7000-8000-000000000004",
                   "name": "Overall output",
                   "isArchived": false
                 },
                 {
-                  "id": "<U3>",
+                  "id": "00000007-0000-7000-8000-000000000005",
                   "name": "Moravica — closing year",
                   "isArchived": false
                 },
                 {
-                  "id": "<U4>",
+                  "id": "00000007-0000-7000-8000-000000000006",
                   "name": "Monthly output — June 2026",
                   "isArchived": false
                 },
                 {
-                  "id": "<U5>",
+                  "id": "00000007-0000-7000-8000-000000000010",
                   "name": "Monthly output — May 2026",
                   "isArchived": true
                 },
                 {
-                  "id": "<U6>",
+                  "id": "00000007-0000-7000-8000-000000000007",
                   "name": "June catch-up run",
                   "isArchived": false
                 },
                 {
-                  "id": "<U7>",
+                  "id": "00000007-0000-7000-8000-000000000011",
                   "name": "Unfunded work — 2027",
                   "isArchived": false
                 },
                 {
-                  "id": "<U8>",
+                  "id": "00000007-0000-7000-8000-000000000009",
                   "name": "Maps watch",
                   "isArchived": true
                 }
               ]
             },
             {
-              "id": "<U9>",
+              "id": "00000009-0000-7000-8000-000000000002",
               "name": "Podpora periodik",
               "names": {
                 "en": "Periodicals push",
@@ -516,17 +516,17 @@
               "usageCount": 3,
               "followers": [
                 {
-                  "id": "<U10>",
+                  "id": "00000007-0000-7000-8000-000000000001",
                   "name": "NDK Periodika — 2026 Q3",
                   "isArchived": false
                 },
                 {
-                  "id": "<U11>",
+                  "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up",
                   "isArchived": false
                 },
                 {
-                  "id": "<U12>",
+                  "id": "00000007-0000-7000-8000-000000000008",
                   "name": "Periodicals push — watch",
                   "isArchived": false
                 }
@@ -1015,7 +1015,7 @@
           "status": 200,
           "body": [
             {
-              "id": "<U2>",
+              "id": "00000009-0000-7000-8000-000000000001",
               "name": "House mix",
               "names": {
                 "en": "House mix",
@@ -1061,44 +1061,44 @@
               "usageCount": 7,
               "followers": [
                 {
-                  "id": "<U3>",
+                  "id": "00000007-0000-7000-8000-000000000004",
                   "name": "Overall output",
                   "isArchived": false
                 },
                 {
-                  "id": "<U4>",
+                  "id": "00000007-0000-7000-8000-000000000005",
                   "name": "Moravica — closing year",
                   "isArchived": false
                 },
                 {
-                  "id": "<U5>",
+                  "id": "00000007-0000-7000-8000-000000000006",
                   "name": "Monthly output — June 2026",
                   "isArchived": false
                 },
                 {
-                  "id": "<U6>",
+                  "id": "00000007-0000-7000-8000-000000000010",
                   "name": "Monthly output — May 2026",
                   "isArchived": true
                 },
                 {
-                  "id": "<U7>",
+                  "id": "00000007-0000-7000-8000-000000000007",
                   "name": "June catch-up run",
                   "isArchived": false
                 },
                 {
-                  "id": "<U8>",
+                  "id": "00000007-0000-7000-8000-000000000011",
                   "name": "Unfunded work — 2027",
                   "isArchived": false
                 },
                 {
-                  "id": "<U9>",
+                  "id": "00000007-0000-7000-8000-000000000009",
                   "name": "Maps watch",
                   "isArchived": true
                 }
               ]
             },
             {
-              "id": "<U10>",
+              "id": "00000009-0000-7000-8000-000000000002",
               "name": "Periodicals push",
               "names": {
                 "en": "Periodicals push",
@@ -1142,17 +1142,17 @@
               "usageCount": 3,
               "followers": [
                 {
-                  "id": "<U11>",
+                  "id": "00000007-0000-7000-8000-000000000001",
                   "name": "NDK Periodika — 2026 Q3",
                   "isArchived": false
                 },
                 {
-                  "id": "<U12>",
+                  "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up",
                   "isArchived": false
                 },
                 {
-                  "id": "<U13>",
+                  "id": "00000007-0000-7000-8000-000000000008",
                   "name": "Periodicals push — watch",
                   "isArchived": false
                 }
@@ -1227,7 +1227,7 @@
           "path": "/api/mixes/00000009-0000-7000-8000-000000000001/primary",
           "status": 200,
           "body": {
-            "id": "<U2>",
+            "id": "00000009-0000-7000-8000-000000000001",
             "name": "House mix",
             "names": {
               "en": "House mix",
@@ -1273,37 +1273,37 @@
             "usageCount": 7,
             "followers": [
               {
-                "id": "<U3>",
+                "id": "00000007-0000-7000-8000-000000000004",
                 "name": "Overall output",
                 "isArchived": false
               },
               {
-                "id": "<U4>",
+                "id": "00000007-0000-7000-8000-000000000005",
                 "name": "Moravica — closing year",
                 "isArchived": false
               },
               {
-                "id": "<U5>",
+                "id": "00000007-0000-7000-8000-000000000006",
                 "name": "Monthly output — June 2026",
                 "isArchived": false
               },
               {
-                "id": "<U6>",
+                "id": "00000007-0000-7000-8000-000000000010",
                 "name": "Monthly output — May 2026",
                 "isArchived": true
               },
               {
-                "id": "<U7>",
+                "id": "00000007-0000-7000-8000-000000000007",
                 "name": "June catch-up run",
                 "isArchived": false
               },
               {
-                "id": "<U8>",
+                "id": "00000007-0000-7000-8000-000000000011",
                 "name": "Unfunded work — 2027",
                 "isArchived": false
               },
               {
-                "id": "<U9>",
+                "id": "00000007-0000-7000-8000-000000000009",
                 "name": "Maps watch",
                 "isArchived": true
               }
@@ -1501,7 +1501,7 @@
           "status": 200,
           "body": [
             {
-              "id": "<U2>",
+              "id": "00000009-0000-7000-8000-000000000001",
               "name": "House mix",
               "names": {
                 "en": "House mix",
@@ -1547,44 +1547,44 @@
               "usageCount": 7,
               "followers": [
                 {
-                  "id": "<U3>",
+                  "id": "00000007-0000-7000-8000-000000000004",
                   "name": "Overall output",
                   "isArchived": false
                 },
                 {
-                  "id": "<U4>",
+                  "id": "00000007-0000-7000-8000-000000000005",
                   "name": "Moravica — closing year",
                   "isArchived": false
                 },
                 {
-                  "id": "<U5>",
+                  "id": "00000007-0000-7000-8000-000000000006",
                   "name": "Monthly output — June 2026",
                   "isArchived": false
                 },
                 {
-                  "id": "<U6>",
+                  "id": "00000007-0000-7000-8000-000000000010",
                   "name": "Monthly output — May 2026",
                   "isArchived": true
                 },
                 {
-                  "id": "<U7>",
+                  "id": "00000007-0000-7000-8000-000000000007",
                   "name": "June catch-up run",
                   "isArchived": false
                 },
                 {
-                  "id": "<U8>",
+                  "id": "00000007-0000-7000-8000-000000000011",
                   "name": "Unfunded work — 2027",
                   "isArchived": false
                 },
                 {
-                  "id": "<U9>",
+                  "id": "00000007-0000-7000-8000-000000000009",
                   "name": "Maps watch",
                   "isArchived": true
                 }
               ]
             },
             {
-              "id": "<U10>",
+              "id": "00000009-0000-7000-8000-000000000002",
               "name": "Periodicals push",
               "names": {
                 "en": "Periodicals push",
@@ -1628,17 +1628,17 @@
               "usageCount": 3,
               "followers": [
                 {
-                  "id": "<U11>",
+                  "id": "00000007-0000-7000-8000-000000000001",
                   "name": "NDK Periodika — 2026 Q3",
                   "isArchived": false
                 },
                 {
-                  "id": "<U12>",
+                  "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up",
                   "isArchived": false
                 },
                 {
-                  "id": "<U13>",
+                  "id": "00000007-0000-7000-8000-000000000008",
                   "name": "Periodicals push — watch",
                   "isArchived": false
                 }
@@ -1825,7 +1825,7 @@
           "path": "/api/mixes/00000009-0000-7000-8000-000000000002/archive",
           "status": 200,
           "body": {
-            "id": "<U1>",
+            "id": "00000009-0000-7000-8000-000000000002",
             "name": "Periodicals push",
             "names": {
               "en": "Periodicals push",
@@ -1869,17 +1869,17 @@
             "usageCount": 3,
             "followers": [
               {
-                "id": "<U2>",
+                "id": "00000007-0000-7000-8000-000000000001",
                 "name": "NDK Periodika — 2026 Q3",
                 "isArchived": false
               },
               {
-                "id": "<U3>",
+                "id": "00000007-0000-7000-8000-000000000003",
                 "name": "Regional catch-up",
                 "isArchived": false
               },
               {
-                "id": "<U4>",
+                "id": "00000007-0000-7000-8000-000000000008",
                 "name": "Periodicals push — watch",
                 "isArchived": false
               }

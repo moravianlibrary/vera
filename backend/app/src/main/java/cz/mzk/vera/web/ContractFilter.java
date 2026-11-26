@@ -295,9 +295,11 @@ public final class ContractFilter extends OncePerRequestFilter {
                             && error.getMessage().contains("null expected")
                             && failures.stream().anyMatch(other -> !"type".equals(other.getKeyword())
                                     && issuePointer(error).equals(issuePointer(other)))))
-                    .map(error -> new Issue(issuePointer(error), code(error.getKeyword()),
-                            issueDetail(error, constraintAt(schemaAt(resolved, issuePointer(error)),
-                                    error.getKeyword()), error.getKeyword())))
+                    .map(error -> {
+                        JsonNode target = constraintAt(schemaAt(resolved, issuePointer(error)), error.getKeyword());
+                        return new Issue(issuePointer(error), issueCode(error.getKeyword(), target),
+                                issueDetail(error, target, error.getKeyword()));
+                    })
                     .toList();
         } catch (RuntimeException exception) {
             throw new IllegalStateException("Could not validate OpenAPI schema " + schemaNode, exception);
@@ -306,6 +308,9 @@ public final class ContractFilter extends OncePerRequestFilter {
 
     // Recordings carry Zod's wording, so translate schema keywords from their schema values.
     private String issueDetail(Error error, JsonNode target, String keyword) {
+        if (isUuid(target) && ("format".equals(keyword) || "pattern".equals(keyword))) {
+            return "Invalid UUID";
+        }
         if ("enum".equals(keyword) && target.path("enum").isArray()) {
             return "Invalid option: expected one of " + joinJsonValues(target.path("enum"));
         }
@@ -319,7 +324,9 @@ public final class ContractFilter extends OncePerRequestFilter {
         JsonNode current = schema;
         if (!pointer.isEmpty()) {
             for (String segment : pointer.substring(1).split("/")) {
-                current = current.path("properties").path(segment.replace("~1", "/").replace("~0", "~"));
+                current = "array".equals(current.path("type").asString())
+                        ? current.path("items")
+                        : current.path("properties").path(segment.replace("~1", "/").replace("~0", "~"));
             }
         }
         return current;
@@ -407,6 +414,7 @@ public final class ContractFilter extends OncePerRequestFilter {
 
     private static String code(String keyword) {
         return switch (keyword) {
+            case "format" -> "invalid_format";
             case "required" -> "required";
             case "additionalProperties" -> "unrecognized_keys";
             case "type" -> "invalid_type";
@@ -417,6 +425,16 @@ public final class ContractFilter extends OncePerRequestFilter {
             case "enum", "const" -> "invalid_value";
             default -> "invalid";
         };
+    }
+
+    private static String issueCode(String keyword, JsonNode target) {
+        return isUuid(target) && ("format".equals(keyword) || "pattern".equals(keyword))
+                ? "invalid_format"
+                : code(keyword);
+    }
+
+    private static boolean isUuid(JsonNode schema) {
+        return "uuid".equals(schema.path("format").asString());
     }
 
     private static String pointer(String location) {

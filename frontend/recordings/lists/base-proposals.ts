@@ -4,7 +4,7 @@ export default {
   mask: "proposals",
   scenarios: [
     {
-      name: "00000001-0000-7000-8000-000000000003",
+      name: "u3",
       calls: [
         {
           as: "admin",
@@ -128,8 +128,8 @@ export default {
           method: "POST",
           path: "/api/proposals/entry",
           requestBody: {
-            sourceId: "unknown",
-            parameters: { source: "unknown", record: "NKC01-0001" },
+            sourceId: "00000010-0000-7000-8000-999999999999",
+            parameters: { source: "00000010-0000-7000-8000-999999999999", record: "NKC01-0001" },
             page: "https://www.mzk.cz/digitalize",
           },
           compare: "body",

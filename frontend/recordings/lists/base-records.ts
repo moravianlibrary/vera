@@ -1,7 +1,7 @@
 export default {
   seed: "base",
   moment: "2026-06-25T08:40:00.000Z",
-  mask: "none",
+  mask: "decisions",
   scenarios: [
     {
       name: "00000001-0000-7000-8000-000000000003",

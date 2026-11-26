@@ -259,7 +259,7 @@ public class ProposalSubmit {
             placements.place(dsl, requestId);
             touched.add(documentId);
             Map<String, Object> eventData = new LinkedHashMap<>();
-            eventData.put("batch", Map.of("id", batchId, "number", batchNumber.toString(), "name", batchName));
+            eventData.put("batch", Map.of("id", batchId, "number", "B-%04d".formatted(batchNumber), "name", batchName));
             eventData.put("source", source == null ? null : Map.of("id", source.get("id"),
                     "name", source.get("name")));
             events.record(new EventInput(EventCode.REQUEST_CREATED, "request", requestId, null,

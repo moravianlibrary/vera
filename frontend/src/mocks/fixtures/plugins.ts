@@ -1155,7 +1155,10 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     id: "00000010-0000-7000-8000-000000000031",
     name: "Material type",
     implementationId: "cz.mzk.vera.material-type",
-    configuration: { table: "periodical→c22, map→c4" },
+    configuration: {
+      table:
+        "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004",
+    },
     triggers: ["OnProposal"],
     settings: { kind: "Classifier", order: 2 },
     createdAt: "2026-10-07",

@@ -23,7 +23,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R07:260$c",
+        key: "00000010-0000-7000-8000-000000000009:R07:260$c",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
@@ -92,7 +92,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R02:pages",
+        key: "00000010-0000-7000-8000-000000000009:R02:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R02",
         subject: "pages",
@@ -103,7 +103,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     ],
     verdicts: [
       {
-        defectKeys: ["pi9:R02:pages"],
+        defectKeys: ["00000010-0000-7000-8000-000000000009:R02:pages"],
         verdict: "Approved",
         actorId: "00000001-0000-7000-8000-000000000001",
         at: "2026-06-20T14:02:00Z",
@@ -314,7 +314,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R03:245$a",
+        key: "00000010-0000-7000-8000-000000000009:R03:245$a",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "245$a",
@@ -323,7 +323,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
       {
-        key: "pi10:R01:041$a",
+        key: "00000010-0000-7000-8000-000000000010:R01:041$a",
         instanceId: "00000010-0000-7000-8000-000000000010",
         ruleCode: "R01",
         subject: "041$a",
@@ -354,7 +354,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R01:pages",
+        key: "00000010-0000-7000-8000-000000000009:R01:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R01",
         subject: "pages",
@@ -365,7 +365,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     ],
     verdicts: [
       {
-        defectKeys: ["pi9:R01:pages"],
+        defectKeys: ["00000010-0000-7000-8000-000000000009:R01:pages"],
         verdict: "Denied",
         actorId: "00000001-0000-7000-8000-000000000001",
         at: "2026-06-20T09:00:00Z",
@@ -394,7 +394,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R11:300$a",
+        key: "00000010-0000-7000-8000-000000000009:R11:300$a",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R11",
         subject: "300$a",
@@ -425,7 +425,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R07:260$c",
+        key: "00000010-0000-7000-8000-000000000009:R07:260$c",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
@@ -434,7 +434,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         firstSeenAt: "2026-06-21T09:00:00Z",
       },
       {
-        key: "pi9:R04:pages",
+        key: "00000010-0000-7000-8000-000000000009:R04:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R04",
         subject: "pages",
@@ -474,7 +474,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi10:R01:041$a",
+        key: "00000010-0000-7000-8000-000000000010:R01:041$a",
         instanceId: "00000010-0000-7000-8000-000000000010",
         ruleCode: "R01",
         subject: "041$a",
@@ -526,7 +526,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R03:pages",
+        key: "00000010-0000-7000-8000-000000000009:R03:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "pages",
@@ -557,7 +557,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R03:pages",
+        key: "00000010-0000-7000-8000-000000000009:R03:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "pages",
@@ -566,7 +566,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         firstSeenAt: "2026-06-17T09:00:00Z",
       },
       {
-        key: "pi9:R07:260$c",
+        key: "00000010-0000-7000-8000-000000000009:R07:260$c",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
@@ -578,7 +578,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     ],
     verdicts: [
       {
-        defectKeys: ["pi9:R03:pages"],
+        defectKeys: ["00000010-0000-7000-8000-000000000009:R03:pages"],
         verdict: "Approved",
         actorId: "00000001-0000-7000-8000-000000000001",
         at: "2026-06-18T10:20:00Z",
@@ -607,7 +607,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R01:record",
+        key: "00000010-0000-7000-8000-000000000009:R01:record",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R01",
         subject: "record",
@@ -753,7 +753,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
     cancellation: null,
     defects: [
       {
-        key: "pi9:R02:pages",
+        key: "00000010-0000-7000-8000-000000000009:R02:pages",
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R02",
         subject: "pages",

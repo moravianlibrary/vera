@@ -134,7 +134,9 @@ describe("listRuns", () => {
     );
 
     expect(sweep).toMatchObject({ state: "DoneWithErrors", errorCount: 3 });
-    expect(sweep?.changes?.[0]?.path).toBe("/review/documents?defect=pi9");
+    expect(sweep?.changes?.[0]?.path).toBe(
+      "/review/documents?defect=00000010-0000-7000-8000-000000000009",
+    );
   });
 
   it("gives task.read_own only the runs its holder started, and no schedules", async () => {

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { endpointOf } from "./endpoints";
 import { normalizeInstants } from "./instants";
 import { knownGapCall, knownGaps } from "./known-gaps";
-import { mask } from "./mask";
+import { matchRecorded, tokenBindings } from "./matching";
 import { mediaTypeOf, type Recording, type RecordingCall, recordingSchema } from "./recording";
 import { selectScenario } from "./selection";
 
@@ -118,7 +118,7 @@ async function replay(
     expect(clock.status, `${scenario.name}: set clock`).toBe(200);
   }
 
-  const ids = new Map<string, string>();
+  const bindings = tokenBindings();
   const captured = new Map<string, string>();
   const sessionCookies = new Map<string, string>();
   const submission = scenario.calls.find(
@@ -252,8 +252,12 @@ async function replay(
         );
         continue;
       }
-      const actual = recording.mask === "none" ? answer : mask(answer, recording.mask, ids);
-      expect(normalizeInstants(actual), `${label} body`).toEqual(normalizeInstants(call.body));
+      matchRecorded(
+        normalizeInstants(call.body),
+        normalizeInstants(answer),
+        bindings,
+        `${label} $`,
+      );
     } else if (call.code !== undefined) {
       const answer = (await response.json()) as { code?: string };
       expect(answer.code, `${label} code`).toBe(call.code);

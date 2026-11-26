@@ -284,7 +284,7 @@ const runFixtures: readonly StoredRun[] = [
     changes: [
       {
         label: "1 document newly failing a rule",
-        path: "/review/documents?defect=pi9",
+        path: "/review/documents?defect=00000010-0000-7000-8000-000000000009",
       },
     ],
   },
@@ -371,7 +371,7 @@ const runFixtures: readonly StoredRun[] = [
     changes: [
       {
         label: "3 documents newly failing a rule",
-        path: "/review/documents?defect=pi9",
+        path: "/review/documents?defect=00000010-0000-7000-8000-000000000009",
       },
     ],
   },

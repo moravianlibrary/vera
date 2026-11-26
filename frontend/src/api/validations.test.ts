@@ -177,7 +177,7 @@ describe("verdicts", () => {
     signInAs("curator");
 
     const result = await acceptDefects("00000018-0000-7000-8000-000000000016", {
-      defectKeys: ["pi9:R03:pages"],
+      defectKeys: ["00000010-0000-7000-8000-000000000009:R03:pages"],
       note: "An estimate is enough here.",
     });
     const detail = await findValidation("00000018-0000-7000-8000-000000000016");
@@ -193,7 +193,7 @@ describe("verdicts", () => {
     expect(
       await statusOf(
         acceptDefects("00000018-0000-7000-8000-000000000019", {
-          defectKeys: ["pi9:R01:pages"],
+          defectKeys: ["00000010-0000-7000-8000-000000000009:R01:pages"],
           note: null,
         }),
       ),
@@ -201,7 +201,7 @@ describe("verdicts", () => {
     expect(
       await statusOf(
         acceptDefects("00000018-0000-7000-8000-000000000014", {
-          defectKeys: ["pi10:R01:041$a"],
+          defectKeys: ["00000010-0000-7000-8000-000000000010:R01:041$a"],
           note: null,
         }),
       ),
@@ -209,7 +209,7 @@ describe("verdicts", () => {
     expect(
       await statusOf(
         acceptDefects("00000018-0000-7000-8000-000000000010", {
-          defectKeys: ["pi9:R03:245$a"],
+          defectKeys: ["00000010-0000-7000-8000-000000000009:R03:245$a"],
           note: null,
         }),
       ),
@@ -220,7 +220,7 @@ describe("verdicts", () => {
     signInAs("curator");
 
     const result = await denyDefects("00000018-0000-7000-8000-000000000013", {
-      defectKeys: ["pi9:R07:260$c"],
+      defectKeys: ["00000010-0000-7000-8000-000000000009:R07:260$c"],
       publicText: "The publication years are unclear on the record.",
       internalText: null,
     });
@@ -229,7 +229,7 @@ describe("verdicts", () => {
 
     expect(result.review).toBe("Denied");
     expect(result.askerCount).toBeGreaterThan(0);
-    expect(verdict?.defectKeys).toEqual(["pi9:R07:260$c"]);
+    expect(verdict?.defectKeys).toEqual(["00000010-0000-7000-8000-000000000009:R07:260$c"]);
     expect(verdict?.publicText).toBe("The publication years are unclear on the record.");
   });
 
@@ -237,14 +237,16 @@ describe("verdicts", () => {
     signInAs("curator");
 
     const result = await revokeAcceptance("00000018-0000-7000-8000-000000000003", {
-      defectKeys: ["pi9:R02:pages"],
+      defectKeys: ["00000010-0000-7000-8000-000000000009:R02:pages"],
     });
 
     expect(result.review).toBe("Needed");
     expect(result.progress).toBe("Enqueued"); // a gate fails after Ready (V14)
     expect(
       await statusOf(
-        revokeAcceptance("00000018-0000-7000-8000-000000000003", { defectKeys: ["pi9:R02:pages"] }),
+        revokeAcceptance("00000018-0000-7000-8000-000000000003", {
+          defectKeys: ["00000010-0000-7000-8000-000000000009:R02:pages"],
+        }),
       ),
     ).toBe(409); // nothing is accepted now
   });
@@ -337,7 +339,7 @@ describe("page count and recheck", () => {
 
     const result = await enterPageCount("00000018-0000-7000-8000-000000000011", { pages: 312 });
 
-    expect(result.clearedKeys).toEqual(["pi9:R01:pages"]);
+    expect(result.clearedKeys).toEqual(["00000010-0000-7000-8000-000000000009:R01:pages"]);
     expect(result.review).toBeNull(); // the denial lapsed with its defect
     expect(result.progress).toBe("Ready");
     expect(await findValidation("00000018-0000-7000-8000-000000000011")).toBeNull();
@@ -348,7 +350,7 @@ describe("page count and recheck", () => {
 
     const result = await recheckIteration("00000018-0000-7000-8000-000000000010");
 
-    expect(result.clearedKeys).toEqual(["pi9:R03:245$a"]);
+    expect(result.clearedKeys).toEqual(["00000010-0000-7000-8000-000000000009:R03:245$a"]);
     expect(result.review).toBe("Needed"); // 041$a is still missing in the catalog
   });
 
@@ -366,7 +368,7 @@ describe("page count and recheck", () => {
 
     const result = await recheckIteration("00000018-0000-7000-8000-000000000012");
 
-    expect(result.clearedKeys).toEqual(["pi9:R11:300$a"]);
+    expect(result.clearedKeys).toEqual(["00000010-0000-7000-8000-000000000009:R11:300$a"]);
     expect(result.progress).toBe("Digitized");
   });
 

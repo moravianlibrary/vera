@@ -1,11 +1,33 @@
+import { readFileSync } from "node:fs";
+
 type MaskKind = "decisions" | "proposals";
 
-const idPatterns: Record<MaskKind, RegExp> = {
-  decisions:
-    /^(?:B-[\w-]+|T-\d+|L-20\d{2}-\d{3}|D\d+|R\d+|IT-[\da-f-]+|E(?:\d+|-[\da-f-]+)|C-[\da-f-]{36}|HX-[\da-f-]{36}|H-[\da-f-]{36}|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i,
-  proposals:
-    /^(?:B-[\w-]+|T-\d+|L-20\d{2}-\d{3}|D(?:\d+|-[\da-f-]{36})|R(?:\d+|-[\da-f-]{36})|IT(?:\d+|-[\da-f-]{36})|E-[\da-f-]{36}|[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12})$/i,
-};
+const uuidPattern = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
+
+function seedIdsIn(value: unknown, ids = new Set<string>()): Set<string> {
+  if (typeof value === "string") {
+    if (uuidPattern.test(value)) {
+      ids.add(value);
+    }
+  } else if (Array.isArray(value)) {
+    value.forEach((item) => {
+      seedIdsIn(item, ids);
+    });
+  } else if (value !== null && typeof value === "object") {
+    Object.values(value).forEach((item) => {
+      seedIdsIn(item, ids);
+    });
+  }
+  return ids;
+}
+
+const seedIds = seedIdsIn(
+  JSON.parse(readFileSync(new URL("../../seeds/base.json", import.meta.url), "utf8")),
+);
+
+export function isGeneratedUuid(value: string): boolean {
+  return uuidPattern.test(value) && !seedIds.has(value);
+}
 
 export function mask(
   value: unknown,
@@ -20,9 +42,12 @@ export function mask(
     );
   if (typeof value !== "string") return value;
 
-  const isUuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(value);
+  // DEC-0024: generated values are uuids and the numbers of lists, batches, runs and requests;
+  // nothing else is masked (a rule code such as R12 is data).
+  const isUuid = uuidPattern.test(value);
   const isRequestNumber = field === "number" && /^\d+$/.test(value);
-  if (isUuid || isRequestNumber || idPatterns[kind].test(value)) {
+  const isMaskableId = isUuid || field === "number";
+  if (isMaskableId && !seedIds.has(value)) {
     const key = isRequestNumber ? `request-number:${value}` : value;
     let token = ids.get(key);
     if (token === undefined) {

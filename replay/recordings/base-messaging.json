@@ -11,19 +11,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -37,19 +37,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -63,19 +63,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -89,19 +89,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -115,19 +115,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -141,19 +141,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -167,19 +167,19 @@
           "status": 200,
           "body": [
             {
-              "id": "<U1>",
+              "id": "00000010-0000-7000-8000-000000000026",
               "name": "Email",
               "description": "opens your mail, pre-filled",
               "result": "redirect"
             },
             {
-              "id": "<U2>",
+              "id": "00000010-0000-7000-8000-000000000027",
               "name": "MZK Slack",
               "description": "opens a Slack message",
               "result": "redirect"
             },
             {
-              "id": "<U3>",
+              "id": "00000010-0000-7000-8000-000000000044",
               "name": "MZK Slack bot",
               "description": "sends a Slack direct message",
               "result": "sent"
@@ -199,44 +199,44 @@
             "context": "Proposed for digitization · 4 asks · NDK Periodika",
             "recipients": [
               {
-                "userId": "<U4>",
+                "userId": "00000001-0000-7000-8000-000000000006",
                 "name": "Lucie Benešová"
               },
               {
-                "userId": "<U5>",
+                "userId": "00000001-0000-7000-8000-000000000005",
                 "name": "Tomáš Marek"
               },
               {
-                "userId": "<U6>",
+                "userId": "00000001-0000-7000-8000-000000000007",
                 "name": "Ondřej Krejčí"
               },
               {
-                "userId": "<U7>",
+                "userId": "00000001-0000-7000-8000-000000000004",
                 "name": "Eva Horáková"
               }
             ],
             "handOffs": [
               {
-                "channelId": "<U1>",
+                "channelId": "00000010-0000-7000-8000-000000000026",
                 "reachableIds": [
-                  "<U4>",
-                  "<U5>",
-                  "<U6>",
-                  "<U7>"
+                  "00000001-0000-7000-8000-000000000006",
+                  "00000001-0000-7000-8000-000000000005",
+                  "00000001-0000-7000-8000-000000000007",
+                  "00000001-0000-7000-8000-000000000004"
                 ],
                 "href": "mailto:lucie.benesova@gmail.com,tomas.marek@muni.cz,ondrej.krejci@seznam.cz,eva.horakova@mzk.cz?subject=%5BVERA%5D%20N%C3%A1rodn%C3%AD%20listy%20%C2%B7%20MZK01-001622010%20%C2%B7%201889&body=Proposed%20for%20digitization%20%C2%B7%204%20asks%20%C2%B7%20NDK%20Periodika%0A%0Ahttp%3A%2F%2Flocalhost%2Frequests%3Fid%3D00000016-0000-7000-8000-000000000020"
               },
               {
-                "channelId": "<U2>",
+                "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [
-                  "<U7>"
+                  "00000001-0000-7000-8000-000000000004"
                 ],
                 "href": "https://slack.com/app_redirect?team=mzk&users=ehorakova&text=Proposed+for+digitization+%C2%B7+4+asks+%C2%B7+NDK+Periodika%0A%0Ahttp%3A%2F%2Flocalhost%2Frequests%3Fid%3D00000016-0000-7000-8000-000000000020"
               },
               {
-                "channelId": "<U3>",
+                "channelId": "00000010-0000-7000-8000-000000000044",
                 "reachableIds": [
-                  "<U7>"
+                  "00000001-0000-7000-8000-000000000004"
                 ],
                 "href": null
               }
@@ -257,17 +257,17 @@
             "recipients": [],
             "handOffs": [
               {
-                "channelId": "<U1>",
+                "channelId": "00000010-0000-7000-8000-000000000026",
                 "reachableIds": [],
                 "href": null
               },
               {
-                "channelId": "<U2>",
+                "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [],
                 "href": null
               },
               {
-                "channelId": "<U3>",
+                "channelId": "00000010-0000-7000-8000-000000000044",
                 "reachableIds": [],
                 "href": null
               }
@@ -287,29 +287,29 @@
             "context": "Forbidden by Conservation hold: Binding unstable; conservation report 2026/114 prohibits handling until restored.",
             "recipients": [
               {
-                "userId": "<U8>",
+                "userId": "00000001-0000-7000-8000-000000000001",
                 "name": "Jana Nováková"
               }
             ],
             "handOffs": [
               {
-                "channelId": "<U1>",
+                "channelId": "00000010-0000-7000-8000-000000000026",
                 "reachableIds": [
-                  "<U8>"
+                  "00000001-0000-7000-8000-000000000001"
                 ],
                 "href": "mailto:jana.novakova@mzk.cz?subject=%5BVERA%5D%20Gradu%C3%A1l%20rajhradsk%C3%BD%20%C2%B7%20MZK05-000004412&body=Forbidden%20by%20Conservation%20hold%3A%20Binding%20unstable%3B%20conservation%20report%202026%2F114%20prohibits%20handling%20until%20restored.%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
               },
               {
-                "channelId": "<U2>",
+                "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [
-                  "<U8>"
+                  "00000001-0000-7000-8000-000000000001"
                 ],
                 "href": "https://slack.com/app_redirect?team=mzk&users=jnovakova&text=Forbidden+by+Conservation+hold%3A+Binding+unstable%3B+conservation+report+2026%2F114+prohibits+handling+until+restored.%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
               },
               {
-                "channelId": "<U3>",
+                "channelId": "00000010-0000-7000-8000-000000000044",
                 "reachableIds": [
-                  "<U8>"
+                  "00000001-0000-7000-8000-000000000001"
                 ],
                 "href": null
               }
@@ -329,29 +329,29 @@
             "context": "Project · Approved",
             "recipients": [
               {
-                "userId": "<U9>",
+                "userId": "00000001-0000-7000-8000-000000000002",
                 "name": "Martin Svoboda"
               }
             ],
             "handOffs": [
               {
-                "channelId": "<U1>",
+                "channelId": "00000010-0000-7000-8000-000000000026",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": "mailto:martin.svoboda@mzk.cz?subject=%5BVERA%5D%20NDK%20Periodika&body=Project%20%C2%B7%20Approved%0A%0Ahttp%3A%2F%2Flocalhost%2Fprojects%3Fid%3D00000006-0000-7000-8000-000000000001"
               },
               {
-                "channelId": "<U2>",
+                "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": "https://slack.com/app_redirect?team=mzk&users=msvoboda&text=Project+%C2%B7+Approved%0A%0Ahttp%3A%2F%2Flocalhost%2Fprojects%3Fid%3D00000006-0000-7000-8000-000000000001"
               },
               {
-                "channelId": "<U3>",
+                "channelId": "00000010-0000-7000-8000-000000000044",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": null
               }
@@ -371,29 +371,29 @@
             "context": "On the list Moravica — June",
             "recipients": [
               {
-                "userId": "<U9>",
+                "userId": "00000001-0000-7000-8000-000000000002",
                 "name": "Martin Svoboda"
               }
             ],
             "handOffs": [
               {
-                "channelId": "<U1>",
+                "channelId": "00000010-0000-7000-8000-000000000026",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": "mailto:martin.svoboda@mzk.cz?subject=%5BVERA%5D%20Lidov%C3%A9%20noviny%20%C2%B7%20MZK01-001284756%20%C2%B7%201918%E2%80%931925&body=On%20the%20list%20Moravica%20%E2%80%94%20June%0A%0Ahttp%3A%2F%2Flocalhost%2Fdocuments%3Fid%3D00000016-0000-7000-8000-000000000001"
               },
               {
-                "channelId": "<U2>",
+                "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": "https://slack.com/app_redirect?team=mzk&users=msvoboda&text=On+the+list+Moravica+%E2%80%94+June%0A%0Ahttp%3A%2F%2Flocalhost%2Fdocuments%3Fid%3D00000016-0000-7000-8000-000000000001"
               },
               {
-                "channelId": "<U3>",
+                "channelId": "00000010-0000-7000-8000-000000000044",
                 "reachableIds": [
-                  "<U9>"
+                  "00000001-0000-7000-8000-000000000002"
                 ],
                 "href": null
               }
@@ -421,7 +421,7 @@
           "status": 200,
           "body": {
             "reachedIds": [
-              "<U7>"
+              "00000001-0000-7000-8000-000000000004"
             ]
           },
           "requestBody": {

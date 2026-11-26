@@ -2400,7 +2400,7 @@ export const statusLog: readonly EventEntry[] = statusLogFixtures.map((entry) =>
     ...entry,
     data: {
       ...entry.data,
-      batch: { ...batch, number: `B-${Number(batch.id.slice(-12))}` },
+      batch: { ...batch, number: `B-${String(Number(batch.id.slice(-12))).padStart(4, "0")}` },
     },
   } as EventEntry;
 });

@@ -13,7 +13,7 @@ const taskRead = (as: (typeof profiles)[number]) =>
 export default {
   seed: "base",
   moment: "2026-06-25T08:40:00.000Z",
-  mask: "none",
+  mask: "decisions",
   scenarios: [
     {
       name: "reads",
