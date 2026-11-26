@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
 import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
@@ -66,7 +67,9 @@ public class IdentityInstances {
                             .map(item -> new Mapping(item.path("claim").asString(),
                                     item.path("roleId").asString()))
                             .toList() : List.of();
-                    Settings values = new Settings(settings.path("label").asString(),
+                    Map<String, String> labels = mapper.convertValue(settings.path("labels"),
+                            mapper.getTypeFactory().constructMapType(Map.class, String.class, String.class));
+                    Settings values = new Settings(labels,
                             settings.path("order").asInt(),
                             settings.path("userIdClaim").asString(), nullable(settings.path("defaultRoleId")),
                             settings.path("matchByEmail").asBoolean(false), mappings);
@@ -132,7 +135,7 @@ public class IdentityInstances {
 
     public record AccessInstance(String id, String name, String userIdClaim, String defaultRoleId,
             List<Mapping> mappings, boolean isLocal, boolean isEnabled) {}
-    public record Settings(String label, int order, String userIdClaim, String defaultRoleId,
+    public record Settings(Map<String, String> labels, int order, String userIdClaim, String defaultRoleId,
             boolean matchByEmail, List<Mapping> mappings) {}
     public record Mapping(String claim, String roleId) {}
 }

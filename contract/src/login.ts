@@ -4,10 +4,11 @@
 // goes to the provider and comes back with a session.
 
 import { z } from "zod";
+import { namesSchema } from "./user-settings";
 
 export const loginEntrySchema = z.object({
   instanceId: z.uuid(),
-  label: z.string(),
+  labels: namesSchema,
   entry: z.enum(["form", "redirect"]),
   // A form entry whose instance lets people create their own account (ACCESS-sign-up), and one
   // that can mail a reset link (ACCESS-password-reset). Always false for a redirect entry.

@@ -27,7 +27,7 @@ jq -n --arg impl "$oidc_id" --arg secret "$OIDC_CLIENT_SECRET" --arg issuer "$KE
   implementationId: $impl,
   names: {en: "MZK Keycloak (local)", cs: "MZK Keycloak (lokální)"},
   configuration: {issuer: $issuer, client: "vera", client_secret: $secret, groups_claim: "groups"},
-  settings: {kind: "Identity", label: "Log in with MZK account", order: 2,
+  settings: {kind: "Identity", labels: {cs: "Přihlásit se účtem MZK", en: "Log in with MZK account"}, order: 2,
     userIdClaim: "preferred_username", defaultRoleId: null, matchByEmail: false,
     mappings: [
       {claim: "group mzk-staff", roleId: "staff"},

@@ -14,6 +14,7 @@ import type {
   PluginVersion,
 } from "@vera/contract/plugins";
 import { baseLimitedKinds, defaultRequestLimit } from "@vera/contract/plugins";
+import { nameIn } from "@vera/domain/names";
 import type { InstancePolicy } from "@vera/domain/plugins";
 import { isRunnableContract } from "@vera/domain/plugins";
 import { schedulableKinds } from "@vera/domain/schedules";
@@ -700,7 +701,10 @@ function SettingsCard({
         <DetailCard title={i18n.t("plugins:pluginDrawers.login")}>
           <FactGrid
             facts={[
-              { label: i18n.t("plugins:pluginDrawers.button"), value: settings.label },
+              {
+                label: i18n.t("plugins:pluginDrawers.button"),
+                value: nameIn(settings.labels, i18n.language.startsWith("cs") ? "cs" : "en"),
+              },
               { label: i18n.t("plugins:pluginDrawers.orderLogin"), value: settings.order },
               {
                 label: i18n.t("plugins:pluginDrawers.userIdClaim"),

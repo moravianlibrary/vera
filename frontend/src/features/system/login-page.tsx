@@ -4,6 +4,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { safeReturnTo } from "@vera/contract/return-to";
 import { languages } from "@vera/contract/user-settings";
+import { nameIn } from "@vera/domain/names";
 import type { FormEvent } from "react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -18,6 +19,7 @@ import { SystemDivider, SystemPage } from "./system-page";
 
 export function LoginPage() {
   const { t } = useTranslation("system");
+  const language = i18n.language.startsWith("cs") ? "cs" : "en";
   const [params] = useSearchParams();
   const returnTo = safeReturnTo(params.get("returnTo"));
   const errorCode = params.get("error");
@@ -112,7 +114,7 @@ export function LoginPage() {
                   variant="outline"
                   onClick={() => void startRedirectLogin(entry.instanceId, returnTo)}
                 >
-                  {entry.label}
+                  {nameIn(entry.labels, language)}
                 </Button>
               ))}
             </div>
@@ -126,7 +128,7 @@ export function LoginPage() {
               className="grid gap-3 rounded-lg border bg-muted/40 p-4"
               onSubmit={(event) => void submitForm(event, entry.instanceId)}
             >
-              <h2 className="text-sm font-semibold">{entry.label}</h2>
+              <h2 className="text-sm font-semibold">{nameIn(entry.labels, language)}</h2>
               <div className="grid gap-1.5">
                 <label className="text-sm" htmlFor={`${entry.instanceId}-username`}>
                   {t("login.username")}

@@ -86,7 +86,7 @@ export const defaultRequestLimit: RequestLimit = { requests: 300, minutes: 5 };
 export const identitySettingsSchema = z.object({
   kind: z.literal("Identity"),
   // The login page's button, in this order.
-  label: z.string().trim().min(1, "The login page shows it on a button."),
+  labels: namesSchema,
   order: z.number().int().positive(),
   // Fixed once users exist (identity.md §1).
   userIdClaim: z.string(),

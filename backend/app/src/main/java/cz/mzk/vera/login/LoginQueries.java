@@ -38,12 +38,12 @@ public class LoginQueries {
     List<LoginEntry> loginEntries() {
         return instances.all().stream().map(instance -> {
             boolean form = instance.entry().equals("form");
-            return new LoginEntry(instance.id(), instance.settings().label(), instance.entry(),
+            return new LoginEntry(instance.id(), instance.settings().labels(), instance.entry(),
                     instances.canSignUp(instance), form && instances.hasMailChannel(instance.id()));
         }).toList();
     }
 
-    record LoginEntry(String instanceId, String label, String entry, boolean canSignUp, boolean canResetPassword) {}
+    record LoginEntry(String instanceId, java.util.Map<String, String> labels, String entry, boolean canSignUp, boolean canResetPassword) {}
 
     public record LocalPerson(String name, String email) {}
 

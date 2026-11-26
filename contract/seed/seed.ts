@@ -76,7 +76,7 @@ const storedPluginImplementation = z.strictObject({
 const settings = z.discriminatedUnion("kind", [
   z.strictObject({
     kind: z.literal("Identity"),
-    label: z.string(),
+    labels: namesSchema,
     order: z.number(),
     userIdClaim: z.string(),
     defaultRoleId: id.nullable(),

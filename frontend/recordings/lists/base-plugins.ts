@@ -244,7 +244,7 @@ export default {
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
             settings: {
               kind: "Identity",
-              label: "Log in with MZK account",
+              labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
               order: 1,
               userIdClaim: "email",
               defaultRoleId: null,
@@ -267,7 +267,7 @@ export default {
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
             settings: {
               kind: "Identity",
-              label: "Log in with MZK account",
+              labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
               order: 1,
               userIdClaim: "preferred_username",
               defaultRoleId: "missing-role",

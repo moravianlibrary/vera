@@ -657,7 +657,7 @@
           },
           "settings": {
             "kind": "Identity",
-            "label": "Log in with a VERA account",
+            "labels": { "cs": "Přihlásit se účtem VERA", "en": "Log in with a VERA account" },
             "order": 1,
             "userIdClaim": "username",
             "defaultRoleId": "reader",

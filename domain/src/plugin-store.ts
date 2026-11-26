@@ -16,7 +16,7 @@ export interface StoredPluginVersion {
 export type StoredInstanceSettings =
   | {
       kind: "Identity";
-      label: string;
+      labels: { cs?: string; en?: string };
       order: number;
       userIdClaim: string;
       defaultRoleId: string | null;

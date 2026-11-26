@@ -955,7 +955,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     triggers: ["OnLogin"],
     settings: {
       kind: "Identity",
-      label: "Log in with MZK account",
+      labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
       order: 1,
       userIdClaim: "preferred_username",
       defaultRoleId: null,
@@ -981,7 +981,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     triggers: ["OnLogin"],
     settings: {
       kind: "Identity",
-      label: "Log in with a VERA account",
+      labels: { cs: "Přihlásit se účtem VERA", en: "Log in with a VERA account" },
       order: 3,
       userIdClaim: "username",
       defaultRoleId: "reader",
@@ -999,7 +999,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     triggers: ["OnLogin"],
     settings: {
       kind: "Identity",
-      label: "Log in with Google",
+      labels: { cs: "Přihlásit se přes Google", en: "Log in with Google" },
       order: 4,
       userIdClaim: "sub",
       defaultRoleId: "reader",
@@ -1017,7 +1017,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     triggers: ["OnLogin"],
     settings: {
       kind: "Identity",
-      label: "Log in with Seznam",
+      labels: { cs: "Přihlásit se přes Seznam", en: "Log in with Seznam" },
       order: 5,
       userIdClaim: "sub",
       defaultRoleId: "reader",

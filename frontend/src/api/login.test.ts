@@ -20,28 +20,28 @@ describe("mock login", () => {
     expect(await listLoginEntries()).toEqual([
       {
         instanceId: "00000010-0000-7000-8000-000000000022",
-        label: "Log in with MZK account",
+        labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
         entry: "redirect",
         canSignUp: false,
         canResetPassword: false,
       },
       {
         instanceId: "00000010-0000-7000-8000-000000000024",
-        label: "Log in with a VERA account",
+        labels: { cs: "Přihlásit se účtem VERA", en: "Log in with a VERA account" },
         entry: "form",
         canSignUp: true,
         canResetPassword: true,
       },
       {
         instanceId: "00000010-0000-7000-8000-000000000041",
-        label: "Log in with Google",
+        labels: { cs: "Přihlásit se přes Google", en: "Log in with Google" },
         entry: "redirect",
         canSignUp: false,
         canResetPassword: false,
       },
       {
         instanceId: "00000010-0000-7000-8000-000000000042",
-        label: "Log in with Seznam",
+        labels: { cs: "Přihlásit se přes Seznam", en: "Log in with Seznam" },
         entry: "redirect",
         canSignUp: false,
         canResetPassword: false,

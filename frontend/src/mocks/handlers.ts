@@ -529,13 +529,13 @@ export function createHandlers(profile: MockUserProfile) {
         database.pluginInstances
           .flatMap((instance) =>
             instance.isEnabled && instance.settings?.kind === "Identity"
-              ? [{ instance, order: instance.settings.order, label: instance.settings.label }]
+              ? [{ instance, order: instance.settings.order, labels: instance.settings.labels }]
               : [],
           )
           .sort((first, second) => first.order - second.order)
-          .map(({ instance, label }) => ({
+          .map(({ instance, labels }) => ({
             instanceId: instance.id,
-            label,
+            labels,
             entry: instance.implementationId === "cz.mzk.vera.local-accounts" ? "form" : "redirect",
             canSignUp:
               instance.implementationId === "cz.mzk.vera.local-accounts" &&

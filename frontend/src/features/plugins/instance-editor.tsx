@@ -25,7 +25,7 @@ import {
   requestLimitSchema,
 } from "@vera/contract/plugins";
 import type { Names } from "@vera/domain/names";
-import { nameIn, namesToSave } from "@vera/domain/names";
+import { namesToSave } from "@vera/domain/names";
 import type { EntryPoint, InstancePolicy } from "@vera/domain/plugins";
 import {
   defaultPolicyOf,
@@ -96,7 +96,7 @@ interface InstanceForm {
   // PLG-api-session: both empty for VERA's default.
   limitRequests: string;
   limitMinutes: string;
-  label: string;
+  labels: Names;
   order: string;
   userIdClaim: string;
   defaultRoleId: string;
@@ -163,7 +163,7 @@ function formSchemaOf(
         ),
       limitRequests: z.string(),
       limitMinutes: z.string(),
-      label: z.string(),
+      labels: z.object({ cs: z.string().optional(), en: z.string().optional() }),
       order: z.string(),
       userIdClaim: z.string(),
       defaultRoleId: z.string(),
@@ -243,14 +243,13 @@ function settingsOf(
   kind: PluginImplementation["kind"],
   values: InstanceForm,
   roles: readonly NamedRole[],
-  language: "cs" | "en",
 ): InstanceSettings | null {
   const order = Math.max(1, Number.parseInt(values.order, 10) || 1);
   switch (kind) {
     case "Identity":
       return {
         kind,
-        label: values.label.trim() || nameIn(values.names, language),
+        labels: namesToSave(values.labels),
         order,
         userIdClaim: values.userIdClaim.trim(),
         defaultRoleId: values.defaultRoleId === noRole ? null : values.defaultRoleId,
@@ -303,8 +302,7 @@ export function InstanceEditorDialog({
   kindCount,
   onSaved,
 }: InstanceEditorDialogProps) {
-  const { t, i18n } = useTranslation("plugins");
-  const language = i18n.resolvedLanguage?.startsWith("cs") ? "cs" : "en";
+  const { t } = useTranslation("plugins");
   const id = useId();
   const { data: roles = [] } = useRolesQuery();
   const isCustody = implementation.kind === "Custody";
@@ -369,7 +367,7 @@ export function InstanceEditorDialog({
         catalogBases: (instance?.catalogBases ?? []).join(" "),
         limitRequests: instance?.requestLimit ? String(instance.requestLimit.requests) : "",
         limitMinutes: instance?.requestLimit ? String(instance.requestLimit.minutes) : "",
-        label: identity?.label ?? "",
+        labels: identity?.labels ?? {},
         order: String(
           settings !== null && "order" in settings ? settings.order : Math.max(1, kindCount + 1),
         ),
@@ -406,7 +404,7 @@ export function InstanceEditorDialog({
           ),
           ...(readsBases ? { catalogBases: basesOf(values.catalogBases) } : {}),
           requestLimit: requestLimitOf(values) ?? null,
-          settings: settingsOf(implementation.kind, values, roles, language),
+          settings: settingsOf(implementation.kind, values, roles),
           policy: policyOf(version, values),
         });
         if (result.isDone) {
@@ -531,13 +529,14 @@ export function InstanceEditorDialog({
               <legend className="mb-2 text-xs font-semibold text-muted-foreground">
                 {t("instanceEditor.login")}
               </legend>
-              <Field id={`${id}-label`} label={t("instanceEditor.buttonOnLoginPage")}>
-                <Input
-                  id={`${id}-label`}
-                  placeholder={t("instanceEditor.loginButtonPlaceholder")}
-                  {...form.register("label")}
-                />
-              </Field>
+              <NamesField
+                id={`${id}-label`}
+                label={t("instanceEditor.buttonOnLoginPage")}
+                names={form.watch("labels")}
+                onChange={(labels) =>
+                  form.setValue("labels", labels, { shouldDirty: true, shouldValidate: true })
+                }
+              />
               <Field
                 id={`${id}-claim`}
                 label={t("instanceEditor.userIdClaim")}

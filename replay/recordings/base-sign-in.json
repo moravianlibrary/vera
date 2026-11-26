@@ -12,28 +12,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -286,28 +282,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -457,28 +449,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -664,28 +652,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -739,28 +723,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -812,28 +792,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -866,28 +842,24 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
-              "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
-              "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
-              "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
-              "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false

@@ -160,7 +160,7 @@ describe("getPluginIndex", () => {
       instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000022")?.settings,
     ).toMatchObject({
       kind: "Identity",
-      label: "Log in with MZK account",
+      labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
       mappings: expect.arrayContaining([{ claim: "group mzk-staff", roleId: "staff" }]),
     });
   });

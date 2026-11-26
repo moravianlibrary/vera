@@ -66,8 +66,18 @@
                               "type": "string",
                               "const": "Identity"
                             },
-                            "label": {
-                              "type": "string"
+                            "labels": {
+                              "type": "object",
+                              "properties": {
+                                "cs": {
+                                  "type": "string",
+                                  "minLength": 1
+                                },
+                                "en": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
                             },
                             "order": {
                               "type": "number"
@@ -109,7 +119,7 @@
                           },
                           "required": [
                             "kind",
-                            "label",
+                            "labels",
                             "order",
                             "userIdClaim",
                             "defaultRoleId",
@@ -11270,8 +11280,18 @@
                             "type": "string",
                             "const": "Identity"
                           },
-                          "label": {
-                            "type": "string"
+                          "labels": {
+                            "type": "object",
+                            "properties": {
+                              "cs": {
+                                "type": "string",
+                                "minLength": 1
+                              },
+                              "en": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
                           },
                           "order": {
                             "type": "number"
@@ -11313,7 +11333,7 @@
                         },
                         "required": [
                           "kind",
-                          "label",
+                          "labels",
                           "order",
                           "userIdClaim",
                           "defaultRoleId",
