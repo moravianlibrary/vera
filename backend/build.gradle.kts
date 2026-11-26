@@ -24,6 +24,13 @@ subprojects {
             // Memory still grows a little with each test class started in one JVM; at Gradle's
             // default 512 MB the suite ran out at about fifty classes.
             maxHeapSize = "1g"
+            // Test classes are independent (each starts its own database on a random port), so
+            // they run in parallel JVMs: 2 by default, more with -Pvera.testForks=N on a machine
+            // with memory to spare (each fork takes about 1 GB and its database containers).
+            maxParallelForks = (findProperty("vera.testForks") as String?)?.toInt() ?: 2
+            // Each fork unpacks plugins into its own cache, so two never write the same file.
+            systemProperty("vera.plugins.cache-dir",
+                layout.buildDirectory.dir("plugin-cache").get().asFile.absolutePath + "/\${org.gradle.test.worker}")
         }
         tasks.withType<JavaExec>().configureEach {
             if (name == "bootRun") {
