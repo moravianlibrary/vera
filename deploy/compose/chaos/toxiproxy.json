@@ -10,5 +10,11 @@
     "listen": "0.0.0.0:8666",
     "upstream": "chaos-catalog:80",
     "enabled": true
+  },
+  {
+    "name": "kramerius",
+    "listen": "0.0.0.0:8667",
+    "upstream": "chaos-kramerius:80",
+    "enabled": true
   }
 ]

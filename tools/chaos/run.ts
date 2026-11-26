@@ -12,6 +12,16 @@ const all = [
   "api-restart",
   "collector-down",
   "mail-down",
+  "login-provider-down",
+  "kramerius-down",
+  "kramerius-slow",
+  "two-workers",
+  "worker-away",
+  "plugin-hangs",
+  "db-connections",
+  "table-lock",
+  "two-apis-start",
+  "disk-full",
 ];
 const selected = Bun.argv.slice(2);
 const scenarios = selected.length ? selected : all;

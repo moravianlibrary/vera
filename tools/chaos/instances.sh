@@ -11,3 +11,9 @@ for instance in ff000010-0000-7000-8000-b01a92d31ac7 ff000010-0000-7000-8000-f47
   curl -fsS -b /tmp/cookies -X PUT -H 'content-type: application/json' -d "$draft" \
     "$VERA_API/plugin-instances/$instance" >/dev/null
 done
+instances=$(curl -fsS -b /tmp/cookies "$VERA_API/plugin-instances")
+printf '%s' "$instances" | jq -c '.[] | select(.implementationId == "cz.mzk.vera.kramerius-registry")' | while read -r current; do
+  instance=$(printf '%s' "$current" | jq -r '.id')
+  draft=$(printf '%s' "$current" | jq --arg url "$KRAMERIUS_URL" '{names, configuration: (.configuration + {api_url: $url, client_url: "http://kramerius.local/view", timeout: "2s"}), settings, catalogBases, requestLimit, policy}')
+  curl -fsS -b /tmp/cookies -X PUT -H 'content-type: application/json' -d "$draft" "$VERA_API/plugin-instances/$instance" >/dev/null
+done

@@ -1,8 +1,39 @@
 import { describe, expect, it } from "bun:test";
+import { composeFileArgs, psqlArgs, scaleArgs } from "./docker";
 import { report, writeResults } from "./results";
 import { Toxiproxy } from "./toxiproxy";
 
 describe("chaos result helpers", () => {
+  it("scales a Compose worker service with the requested replica count", () => {
+    expect(scaleArgs("worker", 2)).toEqual(["-d", "--scale", "worker=2", "worker"]);
+  });
+
+  it("adds scenario overlays to the isolated vera-chaos Compose project", () => {
+    const args = composeFileArgs(["compose.chaos-disk-full.yaml"]);
+    expect(args.slice(0, 6)).toEqual([
+      "docker",
+      "compose",
+      "-p",
+      "vera-chaos",
+      "--project-directory",
+      "deploy/compose",
+    ]);
+    expect(args.slice(-2)).toEqual(["-f", "compose.chaos-disk-full.yaml"]);
+  });
+
+  it("runs bounded PostgreSQL queries with the requested database role", () => {
+    expect(psqlArgs("select 1", "postgres")).toEqual([
+      "psql",
+      "-X",
+      "-U",
+      "postgres",
+      "-d",
+      "vera",
+      "-Atc",
+      "select 1",
+    ]);
+  });
+
   it("returns the observed check and its verdict", () => {
     expect(report("health", "200", 503, false)).toEqual({
       name: "health",
@@ -50,6 +81,26 @@ describe("chaos result helpers", () => {
       ]);
       const toxicCall = calls.at(2);
       expect(toxicCall && JSON.parse(toxicCall.body ?? "{}").attributes).toEqual({ latency: 2000 });
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("sends a Toxiproxy timeout toxic with no timeout limit", async () => {
+    const originalFetch = globalThis.fetch;
+    let body = "";
+    globalThis.fetch = (async (_input, init) => {
+      body = init?.body?.toString() ?? "";
+      return new Response(null, { status: 201 });
+    }) as typeof fetch;
+    try {
+      await new Toxiproxy("http://proxy.test").addToxic("catalog", {
+        name: "hang",
+        type: "timeout",
+        stream: "downstream",
+        attributes: { timeout: 0 },
+      });
+      expect(JSON.parse(body)).toMatchObject({ type: "timeout", attributes: { timeout: 0 } });
     } finally {
       globalThis.fetch = originalFetch;
     }

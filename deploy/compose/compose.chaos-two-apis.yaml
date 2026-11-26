@@ -1,0 +1,5 @@
+services:
+  api:
+    depends_on: !reset []
+    environment:
+      SPRING_LIQUIBASE_ENABLED: "true"

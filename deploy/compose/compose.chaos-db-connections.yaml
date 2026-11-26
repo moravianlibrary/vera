@@ -1,0 +1,23 @@
+services:
+  postgres:
+    command: ["postgres", "-c", "max_connections=24"]
+  chaos-db-holder:
+    image: postgres:18
+    profiles: [chaos]
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGPORT: 5432
+      PGDATABASE: vera
+      PGUSER: chaos_holder
+      PGPASSWORD: chaos-holder
+    command:
+      - sh
+      - -ec
+      - |
+        i=0
+        while [ "$i" -lt 24 ]; do
+          (tail -f /dev/null | psql -X -q) &
+          i=$((i + 1))
+        done
+        wait

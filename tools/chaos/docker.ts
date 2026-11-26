@@ -1,13 +1,98 @@
-// Compose operations run in the same project as the caller's stack.
+// Compose operations run in the isolated chaos project and overlay.
+const composePrefix = [
+  "docker",
+  "compose",
+  "-p",
+  "vera-chaos",
+  "--project-directory",
+  "deploy/compose",
+];
+
+const defaultComposeFiles = ["compose.yaml", "compose.chaos.yaml", "compose.chaos-publish.yaml"];
+
+const composeArgs = [...composePrefix, ...defaultComposeFiles.flatMap((file) => ["-f", file])];
+
+export function composeFileArgs(extraFiles: string[] = []) {
+  return [
+    ...composePrefix,
+    ...[...defaultComposeFiles, ...extraFiles].flatMap((file) => ["-f", file]),
+  ];
+}
+
+function command(extraFiles: string[]) {
+  return composeFileArgs(extraFiles);
+}
+
+export function scaleArgs(service: string, replicas: number): string[] {
+  return ["-d", "--scale", `${service}=${replicas}`, service];
+}
+
+export function psqlArgs(sql: string, user = "vera"): string[] {
+  return ["psql", "-X", "-U", user, "-d", "vera", "-Atc", sql];
+}
+
+async function runCompose(args: string[], output: "inherit" | "pipe") {
+  return Bun.spawn(args, {
+    stdout: output,
+    stderr: output,
+    env: {
+      ...process.env,
+      VERA_INSTALLATION_SEED: "/app/installation-mzk.json",
+      VERA_DB_HOST: "toxiproxy",
+      COMPOSE_PROFILES: process.env.COMPOSE_PROFILES || "local,chaos",
+    },
+  });
+}
+
 export async function compose(
-  action: "stop" | "kill" | "start" | "restart",
+  action: "stop" | "kill" | "start" | "restart" | "up" | "exec" | "down" | "run",
   service: string,
+  ...args: string[]
 ): Promise<void> {
-  const result = await Bun.spawn(
-    ["docker", "compose", "--project-directory", "deploy/compose", action, service],
-    { stdout: "inherit", stderr: "inherit" },
-  ).exited;
+  const result = await runCompose([...composeArgs, action, service, ...args], "inherit").then(
+    (proc) => proc.exited,
+  );
   if (result !== 0) throw new Error(`docker compose ${action} ${service} exited ${result}`);
+}
+
+export async function composeWithOverlay(
+  overlay: string,
+  action: "up" | "down" | "exec" | "run" | "stop" | "start" | "restart",
+  service: string,
+  ...args: string[]
+): Promise<void> {
+  const result = await runCompose(
+    [...command([overlay]), action, service, ...args],
+    "inherit",
+  ).then((proc) => proc.exited);
+  if (result !== 0) throw new Error(`docker compose ${action} ${service} exited ${result}`);
+}
+
+export async function composeOutput(action: "exec" | "ps", service: string, ...args: string[]) {
+  const proc = await runCompose([...composeArgs, action, service, ...args], "pipe");
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (code !== 0) throw new Error(`docker compose ${action} ${service} exited ${code}: ${stderr}`);
+  return stdout;
+}
+
+export async function composeOutputWithOverlay(
+  overlay: string,
+  action: "exec" | "ps" | "logs" | "port",
+  service: string,
+  ...args: string[]
+) {
+  const proc = await runCompose([...command([overlay]), action, service, ...args], "pipe");
+  const [stdout, stderr, code] = await Promise.all([
+    new Response(proc.stdout).text(),
+    new Response(proc.stderr).text(),
+    proc.exited,
+  ]);
+  if (code !== 0) throw new Error(`docker compose ${action} ${service} exited ${code}: ${stderr}`);
+  return stdout;
 }
 
 export async function waitFor<T>(

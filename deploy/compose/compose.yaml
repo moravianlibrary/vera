@@ -271,6 +271,7 @@ services:
       VERA_FIRST_ADMIN_PASSWORD: ${VERA_FIRST_ADMIN_PASSWORD:?set VERA_FIRST_ADMIN_PASSWORD in .env}
       TOXIPROXY_API: http://toxiproxy:8474
       CATALOG_URL: http://toxiproxy:8666/OAI
+      KRAMERIUS_URL: http://toxiproxy:8667
     volumes:
       - ../../tools/chaos/instances.sh:/scripts/chaos-instances.sh:ro
 

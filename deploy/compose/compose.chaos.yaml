@@ -41,3 +41,14 @@ services:
     depends_on:
       toxiproxy:
         condition: service_healthy
+      chaos-kramerius:
+        condition: service_started
+  chaos-kramerius:
+    image: oven/bun:1.2.8
+    profiles: [chaos]
+    restart: unless-stopped
+    working_dir: /app
+    command: ["bun", "kramerius-server.ts"]
+    volumes:
+      - ../../tools/chaos/kramerius-server.ts:/app/kramerius-server.ts:ro
+      - ../../backend/plugins/recorded/kramerius:/recorded:ro
