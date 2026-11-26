@@ -219,8 +219,14 @@ build, beside the Compose project, run before releases or nightly (not in `make 
   database down 5–10 s and slow (2 s); the catalog down during a mirror sync, down while
   proposing, and flaky; the worker killed mid-job (the job runs again, no effect twice); the API
   restarted (sessions hold); the collector down (VERA unaffected); the mail server down
-  (deliveries retried). The expected behaviour is learned from the first runs; each failing
-  scenario becomes its own entry.
+  (deliveries retried). Added 2026-11-26: the login provider down (local accounts and existing
+  sessions unaffected), Kramerius down or slow during registry checks (*check failed*, retried,
+  blocking nothing), two workers at once (each job exactly once), a worker away for 10 minutes
+  (the backlog drained, schedules not fired many times over), a plugin that hangs (its call times
+  out by the instance's `timeout`), the database out of connections, a long lock on a busy table,
+  two APIs starting at once on an empty database (one migrates, the other waits), and, nice to
+  have, the database's disk full. The expected behaviour is learned from the first runs; each
+  failing scenario becomes its own entry.
 - **Later, in k3d**: CloudNativePG failover (the primary lost), which Compose cannot show.
 - **`make load`**: **k6** against the Compose stack with the production images and observability
   on, on generated data only (`seeds/tools/seed-volume.ts`) at **1×, 10×, 50× and 100×**.
