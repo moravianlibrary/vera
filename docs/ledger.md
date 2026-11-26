@@ -132,6 +132,28 @@ other one. The installation and MZK seeds, the base seed and the local instances
 both (*Přihlásit se účtem VERA* / *Log in with a VERA account*, *Přihlásit se účtem MZK* /
 *Log in with MZK account*, Google, Seznam). → frontend, backend, after L96.
 
+### L102: An implementation may limit how many instances it has
+
+Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds),
+[ACCESS-last-identity](reference/access/people.md#access-last-identity).
+
+Decided on 2026-11-26. Any implementation can have any number of instances. For `LocalAccounts`
+a second one makes no sense: its accounts and passwords are stored per instance, so it would be
+a second set of VERA accounts, a second login form, and sign-up and password reset would have to
+ask which. To build:
+- **The descriptor may declare a maximum**: `"instances": { "max": 1 }`; without it there is no
+  limit (a plugin API minor version, the plugin schema).
+- **No minimum**: the minimums that matter are rules over a kind, not an implementation
+  ([ACCESS-last-identity](reference/access/people.md#access-last-identity), the Fallback
+  custody); a library that logs in only through its own provider needs no Local accounts (0..1).
+- **VERA enforces it**: creating an instance over the maximum is refused (422
+  `plugin.instance_limit`, worded in each language); Plugins does not offer a new instance of an
+  implementation at its maximum and says why.
+- **`LocalAccounts` declares `max: 1`**; the installation seeds ship one instance.
+- **A rule** beside [PLG-model](reference/integrations/plugins.md#plg-model) says so.
+→ backend, frontend, after L96.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
