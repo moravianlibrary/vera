@@ -216,7 +216,7 @@ hand. To build:
   administrator's email, what it connects (Aleph bases, Kramerius, mail, the login provider with
   group mappings: this becomes the seed, extending `installation`), observability. **Save** and
   **Load** keep the profile as one JSON file.
-- **Paths with numbered steps**: Docker Compose and Helm, each with its files to download
+- **Paths with numbered steps**: bare metal, Docker Compose and Helm, each with its files to download
   (`.env` or `values.yaml` and the secret command, the seed) and its commands to copy, then the
   first start, the checks, the first login and what follows it (plugin secrets on Plugins,
   resuming the catalog mirror, the observability ingestion key).
@@ -233,8 +233,13 @@ hand. To build:
   descriptors.
 - **Helm takes a custom seed file**: `vera.installationSeedFile`, mounted from a ConfigMap; Compose
   mounts the file. INSTALLATION.md points to the wizard as the easy way.
-- **Open**: a bare-metal path (it needs a release tarball and tested systemd units and nginx
-  configuration, supported at every release), and whether the running VERA also serves the page.
+- **Bare metal** is documented: a chapter in INSTALLATION.md and its path in the wizard, which
+  generates `vera.env`, systemd units for the API and the worker, and an nginx configuration
+  doing what the frontend image's does (`/api`, `/otel`, `/telemetry.json`, the client's
+  routes). Each release attaches a **tarball** (`make dist`): the backend jar, the plugin
+  packages, the contract files, the built client and the seeds.
+- **Where the page lives**: in the repository (built by `make deploy-wizard`) and on each
+  release's page, beside the tarball. VERA does not serve it.
 → frontend, backend, deployment.
 
 ## For the frontend, the backend and deployment
