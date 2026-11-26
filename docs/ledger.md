@@ -19,7 +19,15 @@ None.
 
 ## Not built yet
 
-None.
+### L96: Ids are UUIDv7
+
+Rules: [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
+
+Decided on 2026-11-26. Ids are `text`: counters made from the highest existing number (they collide
+under concurrent creation and are reused after a delete), and prefixed or plain random UUIDs.
+DEC-0024 makes every id a `uuid` v7 made by the application, with keys for roles, properties and
+plugin implementations, numbers for lists, batches, runs and requests, and pickers wherever
+configuration names a record. Its order of work lists the steps. → frontend, backend.
 
 ## For the frontend, the backend and deployment
 
