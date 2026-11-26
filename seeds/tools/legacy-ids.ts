@@ -11,7 +11,7 @@
 //   bun seeds/tools/legacy-ids.ts convert <file>...   rewrites the files in place
 //
 // convert rewrites a JSON file's string values and object keys that are whole legacy ids, and in
-// any other file the quoted string literals ("c22", 'c22') that are.
+// any other file the quoted string literals ("c22", 'c22') and bare object keys (`c22:`) that are.
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -145,12 +145,22 @@ function convertJson(value: unknown, count: { n: number }): unknown {
 }
 
 function convertSource(text: string, count: { n: number }): string {
-  return text.replace(/(["'])([A-Za-z][\w-]*)\1/g, (literal, quote: string, id: string) => {
+  const quoted = text.replace(/(["'])([A-Za-z][\w-]*)\1/g, (literal, quote: string, id: string) => {
     const mapped = legacyId(id);
     if (mapped === undefined) return literal;
     count.n++;
     return `${quote}${mapped.uuid}${quote}`;
   });
+  // An id written as a bare object key (`u1: …`, `{ R16: [...] }`) becomes a quoted one.
+  return quoted.replace(
+    /(^[ \t]*|[{,][ \t]*)([A-Za-z]\w*)([ \t]*:)(?!:)/gm,
+    (literal, before: string, id: string, colon: string) => {
+      const mapped = legacyId(id);
+      if (mapped === undefined) return literal;
+      count.n++;
+      return `${before}"${mapped.uuid}"${colon}`;
+    },
+  );
 }
 
 if (import.meta.main) {
