@@ -42,9 +42,10 @@ One decision covers every open ask of a document. Approving creates one iteratio
 
 #### LC-REQ-approve-now
 
-A person who may also decide can propose with *approve now*. Its checks run after the submit as
-any other's ([LC-REQ-checks-job](#lc-req-checks-job)); until they answer, the item is held as
-*checking*, and it is approved as soon as they answer with no existing copy. One with a copy stays
+A person who may also decide can propose with *approve now*. Each new item is approved into the
+submission's category and priority, or into its own when the person set one for it. Its checks
+run after the submit as any other's ([LC-REQ-checks-job](#lc-req-checks-job)); until they answer,
+the item is held as *checking*, and it is approved as soon as they answer with no existing copy. One with a copy stays
 Pending and is decided like any other proposal: approving it over a copy is a rescan.
 
 #### LC-REQ-checks-first

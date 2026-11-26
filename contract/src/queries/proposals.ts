@@ -528,6 +528,7 @@ export function planSubmission(
     }
     if (document === null) continue;
     const record = recordOf(working, document);
+    const itemApproval = item.approval ?? draft.approval;
     const base = {
       id: newId("R"),
       documentId: document.id,
@@ -538,8 +539,8 @@ export function planSubmission(
       projectId: project?.id ?? null,
       existingCopies: [],
       checkedAt: null,
-      ...(check.kind === "new" && draft.approval !== null
-        ? { approvalAfterCheck: draft.approval }
+      ...(check.kind === "new" && itemApproval !== null
+        ? { approvalAfterCheck: itemApproval }
         : {}),
     };
     if (check.kind === "inVera") {
@@ -551,7 +552,7 @@ export function planSubmission(
       continue;
     }
     proposed++;
-    if (draft.approval !== null) {
+    if (itemApproval !== null) {
       const request: Request = {
         ...base,
         decision: "Pending",

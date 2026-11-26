@@ -214,6 +214,36 @@ describe("library day count and submission plan", () => {
     expect(result.report).toMatchObject({ proposed: 1, approved: 0 });
   });
 
+  test("plans an item's own approval instead of the submission default", () => {
+    const result = planSubmission(
+      store(),
+      plugins([record("NEW")]),
+      session,
+      {
+        items: [
+          {
+            type: "catalogId",
+            value: "NEW",
+            unit: null,
+            reason: null,
+            approval: { categoryId: "c2", priority: "Urgent" },
+          },
+        ],
+        reason: null,
+        projectId: null,
+        batchName: null,
+        approval: { categoryId: "c1", priority: "Normal" },
+        entrySourceId: null,
+      },
+      new Date("2026-07-02T12:00:00Z"),
+      (prefix) => `${prefix}-own`,
+    );
+    expect(result.writes.requests[0]?.approvalAfterCheck).toEqual({
+      categoryId: "c2",
+      priority: "Urgent",
+    });
+  });
+
   test("uses the first planned document for a second item with the same identity", () => {
     let id = 0;
     const result = planSubmission(

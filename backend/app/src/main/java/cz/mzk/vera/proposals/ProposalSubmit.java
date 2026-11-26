@@ -1,6 +1,7 @@
 package cz.mzk.vera.proposals;
 
 import static cz.mzk.vera.db.tables.Tables.BATCHES;
+import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_REGISTRY_RECORDS;
@@ -14,6 +15,8 @@ import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 import cz.mzk.vera.documents.BatchQueries;
 import cz.mzk.vera.documents.DocumentStates;
 import cz.mzk.vera.domain.events.EventCode;
+import cz.mzk.vera.domain.categories.Categories;
+import cz.mzk.vera.domain.entities.Category;
 import cz.mzk.vera.domain.entities.Progress;
 import cz.mzk.vera.domain.iterations.Iterations;
 import cz.mzk.vera.domain.permissions.Permissions;
@@ -38,6 +41,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.springframework.stereotype.Component;
@@ -96,6 +100,10 @@ public class ProposalSubmit {
     private Outcome submitForActor(String userId, Map<String, Object> draft, boolean agent) {
         List<Map<String, Object>> items = itemList(draft);
         boolean approve = draft.get("approval") != null;
+        boolean hasItemApproval = items.stream().anyMatch(item -> item.get("approval") != null);
+        if (hasItemApproval && !approve) {
+            return Outcome.refused(422, "An item approval requires approve now", "proposal.approval_required");
+        }
         var held = access.heldBy(userId);
         if ((!agent && !Permissions.hasPermission(held.grants(), ProposalCodes.REQUEST_CREATE))
                 || (approve && !Permissions.hasPermission(held.grants(), ProposalCodes.REQUEST_DECIDE))) {
@@ -130,6 +138,20 @@ public class ProposalSubmit {
             return Outcome.refused(422,
                     "Only a member proposes into a project, and not into a rejected one",
                     ProposalCodes.PROJECT_NOT_PROPOSABLE);
+        }
+        if (approve) {
+            Map<String, Object> defaultApproval = stringMap(draft.get("approval"));
+            List<Category> categories = dsl.select(CATEGORIES.ID, CATEGORIES.PARENT_ID).from(CATEGORIES)
+                    .fetch(row -> new Category(row.get(CATEGORIES.ID), row.get(CATEGORIES.PARENT_ID)));
+            Set<String> leaves = Categories.leavesOf(categories).stream().map(Category::id)
+                    .collect(Collectors.toSet());
+            for (Map<String, Object> item : items) {
+                Object own = item.get("approval");
+                Map<String, Object> selected = own instanceof Map<?, ?> map ? stringMap(map) : defaultApproval;
+                if (!leaves.contains((String) selected.get("categoryId"))) {
+                    return Outcome.refused(422, "Choose a category with no subcategories", "category.not_leaf");
+                }
+            }
         }
         List<CheckedItem> accepted = checked.stream()
                 .filter(value -> accepted(value.check())).toList();
@@ -193,8 +215,10 @@ public class ProposalSubmit {
             String iterationId = null;
             String tracks = null;
             Boolean afterApproval = false;
-            Map<String, Object> approval = draft.get("approval") instanceof Map<?, ?> map
+            Map<String, Object> ownApproval = value.item().get("approval") instanceof Map<?, ?> map
                     ? stringMap(map) : null;
+            Map<String, Object> approval = ownApproval == null
+                    ? (draft.get("approval") instanceof Map<?, ?> map ? stringMap(map) : null) : ownApproval;
             if (!isNew) {
                 joined++;
                 if (moving) {
