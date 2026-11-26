@@ -6350,7 +6350,7 @@
         "defects": [
           {
             "key": "pi9:R07:260$c",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa07",
+            "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "Publication year is unclear on the record.",
             "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
@@ -6436,7 +6436,7 @@
         "defects": [
           {
             "key": "pi9:R02:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa02",
+            "ruleCode": "R02",
             "subject": "pages",
             "publicText": "The page count on file differs from the catalogue.",
             "internalText": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
@@ -6680,7 +6680,7 @@
         "defects": [
           {
             "key": "pi9:R03:245$a",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa03",
+            "ruleCode": "R03",
             "subject": "245$a",
             "publicText": "The title on the record needs checking.",
             "internalText": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
@@ -6689,7 +6689,7 @@
           },
           {
             "key": "pi10:R01:041$a",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa01",
+            "ruleCode": "R01",
             "subject": "041$a",
             "publicText": "The language of the item is not recorded.",
             "internalText": "MARC 041$a absent; language could not be determined from 008/35-37.",
@@ -6721,7 +6721,7 @@
         "defects": [
           {
             "key": "pi9:R01:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa01",
+            "ruleCode": "R01",
             "subject": "pages",
             "publicText": "No page count could be established.",
             "internalText": "No catalog page count; predictor declined (insufficient features).",
@@ -6762,7 +6762,7 @@
         "defects": [
           {
             "key": "pi9:R11:300$a",
-            "ruleCode": "00000017-0000-7000-8000-000000000011",
+            "ruleCode": "R11",
             "subject": "300$a",
             "publicText": "The extent recorded does not match what was scanned.",
             "internalText": "MARC 300$a says 16 ff.; 18 images delivered.",
@@ -6809,7 +6809,7 @@
         "defects": [
           {
             "key": "pi9:R07:260$c",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa07",
+            "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "The publication years are unclear on the record.",
             "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
@@ -6818,7 +6818,7 @@
           },
           {
             "key": "pi9:R04:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa04",
+            "ruleCode": "R04",
             "subject": "pages",
             "publicText": "The page count looks unusually high for the years covered.",
             "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
@@ -6858,7 +6858,7 @@
         "defects": [
           {
             "key": "pi10:R01:041$a",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa01",
+            "ruleCode": "R01",
             "subject": "041$a",
             "publicText": "The language of the item is not recorded.",
             "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
@@ -6912,7 +6912,7 @@
         "defects": [
           {
             "key": "pi9:R03:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa03",
+            "ruleCode": "R03",
             "subject": "pages",
             "publicText": "The page count is an estimate, not a count.",
             "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
@@ -6944,7 +6944,7 @@
         "defects": [
           {
             "key": "pi9:R03:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa03",
+            "ruleCode": "R03",
             "subject": "pages",
             "publicText": "The page count is an estimate, not a count.",
             "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
@@ -6953,7 +6953,7 @@
           },
           {
             "key": "pi9:R07:260$c",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa07",
+            "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "The publication year is unclear on the record.",
             "internalText": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
@@ -6994,7 +6994,7 @@
         "defects": [
           {
             "key": "pi9:R01:record",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa01",
+            "ruleCode": "R01",
             "subject": "record",
             "publicText": "The catalogue record for this volume could not be found.",
             "internalText": "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title.",
@@ -7175,7 +7175,7 @@
         "defects": [
           {
             "key": "pi9:R02:pages",
-            "ruleCode": "00000017-0000-7000-8000-aaaaaaaaaa02",
+            "ruleCode": "R02",
             "subject": "pages",
             "publicText": "The page count does not match the catalog.",
             "internalText": "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
@@ -8732,7 +8732,7 @@
                 "id": "00000010-0000-7000-8000-000000000001",
                 "name": "MZK Aleph"
               },
-              "rule": "00000017-0000-7000-8000-aaaaaaaaaa02"
+              "rule": "R02"
             }
           ]
         }
@@ -9054,7 +9054,7 @@
                 "id": "00000010-0000-7000-8000-000000000001",
                 "name": "MZK Aleph"
               },
-              "rule": "00000017-0000-7000-8000-aaaaaaaaaa01"
+              "rule": "R01"
             }
           ]
         }
@@ -9123,7 +9123,7 @@
                 "id": "00000010-0000-7000-8000-000000000001",
                 "name": "MZK Aleph"
               },
-              "rule": "00000017-0000-7000-8000-aaaaaaaaaa03"
+              "rule": "R03"
             }
           ]
         }
@@ -12080,15 +12080,15 @@
               "rawStates": [],
               "rules": [
                 {
-                  "code": "00000017-0000-7000-8000-aaaaaaaaaa03",
+                  "code": "R03",
                   "label": "title well-formed"
                 },
                 {
-                  "code": "00000017-0000-7000-8000-aaaaaaaaaa07",
+                  "code": "R07",
                   "label": "publication year resolvable"
                 },
                 {
-                  "code": "00000017-0000-7000-8000-000000000011",
+                  "code": "R11",
                   "label": "extent matches what was delivered",
                   "reads": ["page_count"]
                 }
@@ -12134,7 +12134,7 @@
               "rawStates": [],
               "rules": [
                 {
-                  "code": "00000017-0000-7000-8000-aaaaaaaaaa01",
+                  "code": "R01",
                   "label": "language recorded"
                 }
               ],
@@ -18297,7 +18297,7 @@
         "defects": [
           {
             "instanceId": "00000010-0000-7000-8000-000000000009",
-            "rule": "00000017-0000-7000-8000-aaaaaaaaaa04",
+            "rule": "R04",
             "field": "pages",
             "detail": "No page count: the catalog record states none and no peer volume has been counted."
           }
@@ -18308,7 +18308,7 @@
         "defects": [
           {
             "instanceId": "00000010-0000-7000-8000-000000000009",
-            "rule": "00000017-0000-7000-8000-aaaaaaaaaa01",
+            "rule": "R01",
             "field": "record",
             "detail": "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title."
           }

@@ -127,6 +127,9 @@ export function legacyId(id: string): { uuid: string; number?: string } | undefi
   return undefined;
 }
 
+// A validation rule's code (`R07`, `R11`) looks like a request id; under these keys it is a code.
+const codeKeys = new Set(["ruleCode", "rule", "code"]);
+
 function convertJson(value: unknown, count: { n: number }): unknown {
   if (Array.isArray(value)) return value.map((item) => convertJson(item, count));
   if (value !== null && typeof value === "object")
@@ -134,7 +137,8 @@ function convertJson(value: unknown, count: { n: number }): unknown {
       Object.entries(value).map(([key, item]) => {
         const mapped = legacyId(key);
         if (mapped !== undefined) count.n++;
-        return [mapped?.uuid ?? key, convertJson(item, count)];
+        const kept = codeKeys.has(key) && typeof item === "string";
+        return [mapped?.uuid ?? key, kept ? item : convertJson(item, count)];
       }),
     );
   if (typeof value !== "string") return value;
@@ -145,7 +149,8 @@ function convertJson(value: unknown, count: { n: number }): unknown {
 }
 
 function convertSource(text: string, count: { n: number }): string {
-  const quoted = text.replace(/(["'])([A-Za-z][\w-]*)\1/g, (literal, quote: string, id: string) => {
+  const quoted = text.replace(/(["'])([A-Za-z][\w-]*)\1/g, (literal, quote: string, id: string, at: number) => {
+    if (/\b(ruleCode|rule|code)["']?\s*:\s*$/.test(text.slice(Math.max(0, at - 30), at))) return literal;
     const mapped = legacyId(id);
     if (mapped === undefined) return literal;
     count.n++;
