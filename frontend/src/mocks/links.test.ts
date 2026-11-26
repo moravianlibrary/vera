@@ -10,10 +10,13 @@ const canonical = `https://www.digitalniknihovna.cz/mzk/uuid/${pid}`;
 
 describe("canonicalLinkOf", () => {
   it("turns a PID and the viewer's own address into the canonical link (PLG-kinds)", () => {
-    expect(canonicalLinkOf(pid)).toEqual({ url: canonical, instanceId: "pi32" });
+    expect(canonicalLinkOf(pid)).toEqual({
+      url: canonical,
+      instanceId: "00000010-0000-7000-8000-000000000032",
+    });
     expect(
       canonicalLinkOf(`https://www.digitalniknihovna.cz/mzk/view/${pid}?page=uuid:0000`),
-    ).toEqual({ url: canonical, instanceId: "pi32" });
+    ).toEqual({ url: canonical, instanceId: "00000010-0000-7000-8000-000000000032" });
   });
 
   it("keeps any other web address as typed, and reads nothing else", () => {
@@ -28,7 +31,9 @@ describe("canonicalLinkOf", () => {
   it("takes no PID while no Link instance is enabled", () => {
     const instances = database.pluginInstances;
     database.pluginInstances = instances.map((instance) =>
-      instance.id === "pi32" ? { ...instance, isEnabled: false } : instance,
+      instance.id === "00000010-0000-7000-8000-000000000032"
+        ? { ...instance, isEnabled: false }
+        : instance,
     );
     try {
       expect(canonicalLinkOf(pid)).toBeNull();
@@ -40,18 +45,24 @@ describe("canonicalLinkOf", () => {
 
 describe("detectPublications", () => {
   it("sets the links of digitized items as its agent, logged as Published (ACT-publish)", () => {
-    const index = database.iterations.findIndex((iteration) => iteration.id === "IT12");
+    const index = database.iterations.findIndex(
+      (iteration) => iteration.id === "00000018-0000-7000-8000-000000000012",
+    );
     const before = database.iterations[index];
     if (before === undefined) {
       throw new Error("IT12 is in the fixtures");
     }
 
     database.iterations.splice(index, 1, { ...before, progress: "Digitized", links: [] });
-    const found = detectPublications("pi33");
-    const after = database.iterations.find((iteration) => iteration.id === "IT12");
-    const entry = database.statusLog.findLast((logged) => logged.subjectId === "IT12");
+    const found = detectPublications("00000010-0000-7000-8000-000000000033");
+    const after = database.iterations.find(
+      (iteration) => iteration.id === "00000018-0000-7000-8000-000000000012",
+    );
+    const entry = database.statusLog.findLast(
+      (logged) => logged.subjectId === "00000018-0000-7000-8000-000000000012",
+    );
 
-    expect(found.map(({ id }) => id)).toContain("IT12");
+    expect(found.map(({ id }) => id)).toContain("00000018-0000-7000-8000-000000000012");
     expect(after).toMatchObject({ progress: "Published" });
     expect(after?.links[0]?.url).toMatch(/^https:\/\/www\.digitalniknihovna\.cz\/mzk\/uuid\/uuid:/);
     expect(entry).toMatchObject({
@@ -62,17 +73,24 @@ describe("detectPublications", () => {
 
   it("adds a detector's address beside a person's link, then adds nothing twice", () => {
     const previous = database.iterations;
-    const iteration = previous.find((candidate) => candidate.id === "IT34");
+    const iteration = previous.find(
+      (candidate) => candidate.id === "00000018-0000-7000-8000-000000000034",
+    );
     if (iteration === undefined) throw new Error("IT34 is in the fixtures");
-    const personLinks = iteration.links.filter((link) => link.instanceId !== "pi33");
+    const personLinks = iteration.links.filter(
+      (link) => link.instanceId !== "00000010-0000-7000-8000-000000000033",
+    );
     database.iterations = [{ ...iteration, links: personLinks }];
     try {
-      const first = detectPublications("pi33");
+      const first = detectPublications("00000010-0000-7000-8000-000000000033");
       const afterFirst = database.iterations[0];
-      expect(first.map(({ id }) => id)).toEqual(["IT34"]);
+      expect(first.map(({ id }) => id)).toEqual(["00000018-0000-7000-8000-000000000034"]);
       expect(afterFirst?.links).toHaveLength(personLinks.length + 1);
-      expect(afterFirst?.links.at(-1)).toMatchObject({ instanceId: "pi33", isPrimary: false });
-      expect(detectPublications("pi33")).toEqual([]);
+      expect(afterFirst?.links.at(-1)).toMatchObject({
+        instanceId: "00000010-0000-7000-8000-000000000033",
+        isPrimary: false,
+      });
+      expect(detectPublications("00000010-0000-7000-8000-000000000033")).toEqual([]);
     } finally {
       database.iterations = previous;
     }

@@ -4,8 +4,8 @@ import type { RecordStore } from "@vera/domain/store";
 import { findDocumentDetail, queryDocuments } from "./documents";
 
 const document: Document = {
-  id: "d1",
-  catalogId: "D1",
+  id: "00000009-0000-7000-8000-000000000001",
+  catalogId: "00000016-0000-7000-8000-000000000001",
   unit: null,
   title: "A document",
   type: "Monograph",
@@ -29,11 +29,11 @@ const document: Document = {
 };
 
 const iteration: Iteration = {
-  id: "i1",
-  documentId: "d1",
+  id: "00000007-0000-7000-8000-000000000001",
+  documentId: "00000009-0000-7000-8000-000000000001",
   attempt: 1,
   requestId: "r1",
-  categoryId: "c1",
+  categoryId: "00000005-0000-7000-8000-000000000001",
   priority: "Normal",
   projectId: null,
   progress: "IngestFailed",
@@ -53,7 +53,8 @@ const iteration: Iteration = {
 
 const request = (id: string, requesterId: string): Request => ({
   id,
-  documentId: "d1",
+  number: "1",
+  documentId: "00000009-0000-7000-8000-000000000001",
   requesterId,
   at: "2026-01-01T00:00:00Z",
   reason: null,
@@ -62,7 +63,7 @@ const request = (id: string, requesterId: string): Request => ({
   existingCopies: [],
   checkedAt: null,
   decision: "Approved",
-  iteration: { relation: "Originates", id: "i1" },
+  iteration: { relation: "Originates", id: "00000007-0000-7000-8000-000000000001" },
   rescan: null,
 });
 
@@ -77,7 +78,14 @@ function store(): RecordStore {
       { id: "staff", name: "Staff", kind: "person", email: null },
     ],
     groups: [],
-    categories: [{ id: "c1", name: "Category", names: { en: "Category" }, parentId: null }],
+    categories: [
+      {
+        id: "00000005-0000-7000-8000-000000000001",
+        name: "Category",
+        names: { en: "Category" },
+        parentId: null,
+      },
+    ],
     projects: [],
     batches: [],
     requestCustodies: [],
@@ -118,7 +126,7 @@ describe("Documents queries", () => {
   });
 
   test("staff without request.read_ingest gets an ingest failure without its error", () => {
-    const detail = findDocumentDetail(store(), staff, "d1");
+    const detail = findDocumentDetail(store(), staff, "00000009-0000-7000-8000-000000000001");
     expect(detail?.record.iterations[0]?.ingestFailure).toEqual({ attempts: 1, error: null });
   });
 });

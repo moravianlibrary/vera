@@ -56,7 +56,7 @@ export function GlobalRunDrawer() {
         subtitle={
           run ? (
             <>
-              <span className="font-mono">{run.id}</span> · {sourceOf(run)}
+              <span className="font-mono">{run.number}</span> · {sourceOf(run)}
             </>
           ) : undefined
         }
@@ -78,7 +78,7 @@ export function GlobalRunDrawer() {
                 ? () => {
                     void rerun.run(run.id).then((result) => {
                       if (result.isDone) {
-                        setNotice(t("globalRun.started", { id: result.value.id }));
+                        setNotice(t("globalRun.started", { id: result.value.number }));
                         openRun(result.value.id);
                       } else {
                         setNotice(result.refusal.message);

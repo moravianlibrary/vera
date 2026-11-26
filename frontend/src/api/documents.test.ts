@@ -28,19 +28,24 @@ function signInAs(profile: MockUserProfile): void {
 
 describe("listDocuments as a reader", () => {
   it("withholds an event entry's data and internal reason", async () => {
-    const request = database.requests.find((candidate) => candidate.requesterId === "u5");
+    const request = database.requests.find(
+      (candidate) => candidate.requesterId === "00000001-0000-7000-8000-000000000005",
+    );
     expect(request).toBeDefined();
     if (request === undefined) return;
     const event = {
-      id: "E-public-event-test",
+      id: "00000019-0000-7000-8000-aaaaaaaaaa01",
       subjectKind: "request" as const,
       subjectId: request.id,
       at: "2026-06-01T00:00:00Z",
-      actor: { kind: "user" as const, userId: "u1" },
-      correlationId: "public-test",
+      actor: { kind: "user" as const, userId: "00000001-0000-7000-8000-000000000001" },
+      correlationId: "00000024-0000-7000-8000-aaaaaaaaaa01",
       reason: { public: "Received", internal: "Staff only" },
       code: "request.created" as const,
-      data: { batch: { id: "B1", name: "Batch one" }, source: null },
+      data: {
+        batch: { id: "00000014-0000-7000-8000-000000000001", name: "Batch one", number: "B-1" },
+        source: null,
+      },
     };
     database.statusLog.push(event);
     try {
@@ -66,7 +71,9 @@ describe("listDocuments as a reader", () => {
     expect(page.audience).toBe("public");
     expect(
       page.items.every((record) =>
-        record.requests.every((request) => request.requesterId === "u4"),
+        record.requests.every(
+          (request) => request.requesterId === "00000001-0000-7000-8000-000000000004",
+        ),
       ),
     ).toBe(true);
   });
@@ -80,7 +87,9 @@ describe("listDocuments as a reader", () => {
     expect(page.items.length).toBeGreaterThan(0);
     expect(
       page.items.every((record) =>
-        record.requests.every((request) => request.requesterId === "u5"),
+        record.requests.every(
+          (request) => request.requesterId === "00000001-0000-7000-8000-000000000005",
+        ),
       ),
     ).toBe(true); // a reader's reach is authorship
   });
@@ -102,9 +111,12 @@ describe("listDocuments as a reader", () => {
 
 describe("My Documents at request.read_mine@project (VIEW-documents-audience)", () => {
   // u9 holds project-user and is on p1 and p2 through group g2.
-  const ownProjects = new Set(["p1", "p2"]);
+  const ownProjects = new Set([
+    "00000006-0000-7000-8000-000000000001",
+    "00000006-0000-7000-8000-000000000002",
+  ]);
   const isReached = (request: { requesterId: string; projectId: string | null }) =>
-    request.requesterId === "u9" ||
+    request.requesterId === "00000001-0000-7000-8000-000000000009" ||
     (request.projectId !== null && ownProjects.has(request.projectId));
 
   it("shows what other members asked for in their projects, in public detail", async () => {
@@ -115,7 +127,11 @@ describe("My Documents at request.read_mine@project (VIEW-documents-audience)", 
     expect(page.items.length).toBeGreaterThan(0);
     expect(page.items.every((record) => record.requests.every(isReached))).toBe(true);
     expect(
-      page.items.some((record) => record.requests.some((request) => request.requesterId !== "u9")),
+      page.items.some((record) =>
+        record.requests.some(
+          (request) => request.requesterId !== "00000001-0000-7000-8000-000000000009",
+        ),
+      ),
     ).toBe(true);
   });
 
@@ -138,7 +154,7 @@ describe("listDocuments as curator", () => {
     const original = database.requests[0];
     expect(original).toBeDefined();
     if (!original) return;
-    database.requests[0] = { ...original, requesterId: "u8" };
+    database.requests[0] = { ...original, requesterId: "00000001-0000-7000-8000-000000000008" };
     try {
       const staff = await listDocuments({});
       const mine = await listDocuments({}, { perspective: "my" });
@@ -148,7 +164,11 @@ describe("listDocuments as curator", () => {
       expect(mine.total).toBeGreaterThan(0);
       expect(mine.total).toBeLessThan(staff.total);
       expect(
-        mine.items.every((record) => record.requests.every((ask) => ask.requesterId === "u8")),
+        mine.items.every((record) =>
+          record.requests.every(
+            (ask) => ask.requesterId === "00000001-0000-7000-8000-000000000008",
+          ),
+        ),
       ).toBe(true);
       expect(mine.facets.statuses.length).toBeGreaterThan(0);
       expect(mine.facets.decisions).toEqual([]);
@@ -182,9 +202,11 @@ describe("listDocuments as curator", () => {
   it("matches an iteration ID whole, not as a prefix", async () => {
     signInAs("curator");
 
-    const page = await listDocuments({ search: "IT1" });
+    const page = await listDocuments({ search: "00000018-0000-7000-8000-000000000001" });
 
-    expect(page.items.map((record) => record.document.id)).toEqual(["D1"]); // not IT10–IT19
+    expect(page.items.map((record) => record.document.id)).toEqual([
+      "00000016-0000-7000-8000-000000000001",
+    ]); // not IT10–IT19
   });
 });
 
@@ -408,7 +430,7 @@ describe("findDocument", () => {
   it("returns null for a document outside the caller's reach", async () => {
     signInAs("reader");
 
-    const detail = await findDocument("D2");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000002");
 
     expect(detail).toBeNull(); // D2 was asked for by someone else
   });
@@ -416,7 +438,7 @@ describe("findDocument", () => {
   it("hides who acted and why from a requester's history", async () => {
     signInAs("reader");
 
-    const detail = await findDocument("D1");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000001");
 
     expect(detail?.log.length).toBeGreaterThan(0);
     expect(
@@ -430,7 +452,7 @@ describe("findDocument", () => {
   it("tells a requester their story in plain words, without the machinery", async () => {
     signInAs("reader");
 
-    const detail = await findDocument("D17");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000017");
     const events = detail?.log.map((entry) => eventEntry(entry).code) ?? [];
 
     expect(events).not.toContain("iteration.ingest_failed");
@@ -439,7 +461,7 @@ describe("findDocument", () => {
   it("keeps another person's ingest failure outside staff's reach", async () => {
     signInAs("staff");
 
-    const detail = await findDocument("D7");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000007");
     expect(detail).toBeNull();
   });
 });
@@ -455,11 +477,11 @@ describe("document search params", () => {
       validations: ["Needed"],
       forbidden: ["Yes"],
       cancelled: ["No"],
-      categoryIds: ["c2", "c11"],
-      projectIds: ["p1"],
+      categoryIds: ["00000005-0000-7000-8000-000000000002", "00000005-0000-7000-8000-000000000011"],
+      projectIds: ["00000006-0000-7000-8000-000000000001"],
       priorities: ["Urgent", "High"],
       existingCopies: ["None", "Published"],
-      askerIds: ["u5"],
+      askerIds: ["00000001-0000-7000-8000-000000000005"],
       pages: { from: 200, to: 1000 },
       asked: { from: "2026-06-01" },
     };

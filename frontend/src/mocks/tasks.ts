@@ -5,6 +5,7 @@
 // is for whoever started the run or `task.cancel`; running a failed or cancelled plugin run again
 // for whoever started it or `plugin.run`; how long runs are kept is `task.schedule`'s.
 
+import { newId } from "@vera/contract/ids";
 import { openProposalPlacements } from "@vera/contract/queries/requests";
 import type {
   Place,
@@ -87,6 +88,7 @@ export function publicRunOf(run: StoredRun, _now: Date): Run {
   const instance = findInstanceSummary(run.instanceId);
   return {
     id: run.id,
+    number: run.number,
     what: run.what,
     source:
       instance === undefined
@@ -345,7 +347,7 @@ function logOf(stored: StoredRun, run: Run, now: Date) {
   const lines = [
     line(
       stored.startedAt,
-      `${run.id} started — ${run.what} (${triggerWords(run.trigger, run.startedBy)})`,
+      `${run.number} started — ${run.what} (${triggerWords(run.trigger, run.startedBy)})`,
     ),
   ];
   if (run.state === "Skipped") {
@@ -464,11 +466,13 @@ interface RunStart {
 // The server stores a run before its job works the set (PLG-run-items).
 export function startRun(start: RunStart): StoredRun {
   const highest = Math.max(
-    ...database.runs.map((run) => Number.parseInt(run.id.replace(/\D/g, ""), 10) || 0),
+    0,
+    ...database.runs.map((run) => Number(run.number.replace(/^T-/, "")) || 0),
   );
   const run: StoredRun = {
     ...start,
-    id: `T-${highest + 1}`,
+    id: newId(),
+    number: `T-${highest + 1}`,
     coreName: start.coreName ?? null,
     startedAt: mockNow(),
     itemCount: start.itemCount,

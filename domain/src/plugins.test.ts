@@ -46,7 +46,11 @@ describe("isRunnableContract", () => {
 describe("declarationDifferenceOf", () => {
   it("names what was added and retired, each by its kind", () => {
     const from = {
-      declares: { ...none, rules: [{ code: "R11", label: "extent" }], identifierTypes: ["ISSN"] },
+      declares: {
+        ...none,
+        rules: [{ code: "R11", label: "extent" }],
+        identifierTypes: ["ISSN"],
+      },
       configFields: [field("severity"), field("rules")],
     };
     const to = {

@@ -25,6 +25,7 @@ import {
   parseDocumentSliceParams,
 } from "@vera/contract/documents";
 import { hookDraftSchema, hookPauseSchema } from "@vera/contract/hooks";
+import { newId } from "@vera/contract/ids";
 import {
   intentionDraftSchema,
   intentionPreviewRequestSchema,
@@ -535,13 +536,13 @@ export function createHandlers(profile: MockUserProfile) {
           .map(({ instance, label }) => ({
             instanceId: instance.id,
             label,
-            entry: instance.implementationId === "pt22" ? "form" : "redirect",
+            entry: instance.implementationId === "cz.mzk.vera.local-accounts" ? "form" : "redirect",
             canSignUp:
-              instance.implementationId === "pt22" &&
+              instance.implementationId === "cz.mzk.vera.local-accounts" &&
               instance.configuration.signup === "on" &&
               instance.configuration.mail_channel !== undefined,
             canResetPassword:
-              instance.implementationId === "pt22" &&
+              instance.implementationId === "cz.mzk.vera.local-accounts" &&
               instance.configuration.mail_channel !== undefined,
           })),
       ),
@@ -550,7 +551,7 @@ export function createHandlers(profile: MockUserProfile) {
     // checks no password, as it has none to check.
     http.post(route(`${apiRoutes.login}/:instanceId`), async ({ params, request }) => {
       const instance = enabledIdentity(String(params.instanceId));
-      if (instance === undefined || instance.implementationId !== "pt22") {
+      if (instance === undefined || instance.implementationId !== "cz.mzk.vera.local-accounts") {
         return new HttpResponse(null, { status: 404 });
       }
 
@@ -565,7 +566,7 @@ export function createHandlers(profile: MockUserProfile) {
     // Mock only: stands in for a provider's redirect and its callback.
     http.post(route(`${apiRoutes.login}/:instanceId/mock`), ({ params }) => {
       const instance = enabledIdentity(String(params.instanceId));
-      if (instance === undefined || instance.implementationId === "pt22") {
+      if (instance === undefined || instance.implementationId === "cz.mzk.vera.local-accounts") {
         return new HttpResponse(null, { status: 404 });
       }
 
@@ -1639,7 +1640,7 @@ export function createHandlers(profile: MockUserProfile) {
         (candidate) =>
           candidate.id === body.sourceId && candidate.isEnabled && !candidate.isDeleted,
       );
-      if (instance?.id === "pi43") {
+      if (instance?.id === "00000010-0000-7000-8000-000000000043") {
         const sysno = parameters.get("sysno")?.trim();
         if (sysno) ask = { ...ask, record: sysno, identifier: null };
         if (body.page) {
@@ -2052,7 +2053,7 @@ export function createHandlers(profile: MockUserProfile) {
       const watchlist = {
         ...watchlistData,
         name: nameIn(watchlistData.names, "en"),
-        id: crypto.randomUUID(),
+        id: newId(),
         createdAt: new Date().toISOString(),
       };
       database.watchlists.push({

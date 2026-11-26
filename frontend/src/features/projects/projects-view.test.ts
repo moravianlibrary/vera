@@ -9,8 +9,8 @@ import { paceOf, projectNoteOf, projectSectionsOf } from "@/features/projects/pr
 const base = {
   name: "P",
   description: "",
-  managerId: "u1",
-  memberIds: ["u1"],
+  managerId: "00000001-0000-7000-8000-000000000001",
+  memberIds: ["00000001-0000-7000-8000-000000000001"],
   memberGroupIds: [],
   createdAt: "2026-01-01T09:00:00Z",
 };
@@ -24,7 +24,7 @@ function rowOf(
   createdAt = "2026-01-01T09:00:00Z",
   decidedAt = "2026-01-02T09:00:00Z",
 ): ProjectRow {
-  const decided = { actorId: "u2", at: decidedAt };
+  const decided = { actorId: "00000001-0000-7000-8000-000000000002", at: decidedAt };
   const project: Project =
     state === "Approved"
       ? { ...base, id, startsOn, endsOn, createdAt, state, priority: "Normal", ...decided }

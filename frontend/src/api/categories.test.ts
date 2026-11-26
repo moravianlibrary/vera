@@ -83,8 +83,12 @@ describe("getCategoryIndex", () => {
     signInAs("digitization");
 
     const index = await getCategoryIndex();
-    const branch = nodeOf(index, "c2");
-    const leaves = ["c21", "c22", "c23"].map((id) => nodeOf(index, id));
+    const branch = nodeOf(index, "00000005-0000-7000-8000-000000000002");
+    const leaves = [
+      "00000005-0000-7000-8000-000000000021",
+      "00000005-0000-7000-8000-000000000022",
+      "00000005-0000-7000-8000-000000000023",
+    ].map((id) => nodeOf(index, id));
 
     expect(branch.documentCount).toBe(leaves.reduce((sum, leaf) => sum + leaf.documentCount, 0));
     expect(branch.pages).toBe(leaves.reduce((sum, leaf) => sum + leaf.pages, 0));
@@ -96,18 +100,30 @@ describe("getCategoryIndex", () => {
 
     const index = await getCategoryIndex();
 
-    expect(nodeOf(index, "c2").grants).toEqual([
-      { kind: "group", id: "g1", name: "Periodicals Curators" },
+    expect(nodeOf(index, "00000005-0000-7000-8000-000000000002").grants).toEqual([
+      { kind: "group", id: "00000003-0000-7000-8000-000000000001", name: "Periodicals Curators" },
     ]);
-    expect(nodeOf(index, "c21").grants).toEqual([]);
-    expect(nodeOf(index, "c21").reach.map((reach) => [reach.userId, reach.grantedOn.id])).toEqual([
-      ["u1", "c2"],
-      ["u8", "c2"],
+    expect(nodeOf(index, "00000005-0000-7000-8000-000000000021").grants).toEqual([]);
+    expect(
+      nodeOf(index, "00000005-0000-7000-8000-000000000021").reach.map((reach) => [
+        reach.userId,
+        reach.grantedOn.id,
+      ]),
+    ).toEqual([
+      ["00000001-0000-7000-8000-000000000001", "00000005-0000-7000-8000-000000000002"],
+      ["00000001-0000-7000-8000-000000000008", "00000005-0000-7000-8000-000000000002"],
     ]);
-    expect(nodeOf(index, "c4").reach).toEqual([
-      expect.objectContaining({ userId: "u8", group: null, grantedOn: { id: "c4", name: "Maps" } }),
+    expect(nodeOf(index, "00000005-0000-7000-8000-000000000004").reach).toEqual([
+      expect.objectContaining({
+        userId: "00000001-0000-7000-8000-000000000008",
+        group: null,
+        grantedOn: { id: "00000005-0000-7000-8000-000000000004", name: "Maps" },
+      }),
     ]);
-    expect(index.unheldIds).toEqual(["c1", "c3"]);
+    expect(index.unheldIds).toEqual([
+      "00000005-0000-7000-8000-000000000001",
+      "00000005-0000-7000-8000-000000000003",
+    ]);
   });
 
   it("reads the Primary mix, of the whole", async () => {
@@ -115,17 +131,25 @@ describe("getCategoryIndex", () => {
 
     const index = await getCategoryIndex();
 
-    expect(index.mix?.intention.id).toBe("i4");
-    expect(index.mix?.mixId).toBe("d1");
-    expect(mixNodeOf(index, "c2")).toMatchObject({ share: 45, ofWhole: 45 });
-    expect(mixNodeOf(index, "c21").ofWhole).toBeCloseTo(13.5);
+    expect(index.mix?.intention.id).toBe("00000007-0000-7000-8000-000000000004");
+    expect(index.mix?.mixId).toBe("00000009-0000-7000-8000-000000000001");
+    expect(mixNodeOf(index, "00000005-0000-7000-8000-000000000002")).toMatchObject({
+      share: 45,
+      ofWhole: 45,
+    });
+    expect(mixNodeOf(index, "00000005-0000-7000-8000-000000000021").ofWhole).toBeCloseTo(13.5);
   });
 
   it("shows a mix definition without inventing actual output", async () => {
     signInAs("digitization");
 
     const index = await getCategoryIndex();
-    const tops = ["c1", "c2", "c3", "c4"].map((id) => mixNodeOf(index, id).actual ?? 0);
+    const tops = [
+      "00000005-0000-7000-8000-000000000001",
+      "00000005-0000-7000-8000-000000000002",
+      "00000005-0000-7000-8000-000000000003",
+      "00000005-0000-7000-8000-000000000004",
+    ].map((id) => mixNodeOf(index, id).actual ?? 0);
 
     expect(index.mix?.outputPages).toBe(0);
     expect(tops.reduce((sum, actual) => sum + actual, 0)).toBe(0);
@@ -136,7 +160,10 @@ describe("the session's custody", () => {
   it("includes what is granted to the person directly", async () => {
     signInAs("curator");
 
-    expect((await getSession()).custodyCategoryIds.toSorted()).toEqual(["c2", "c4"]);
+    expect((await getSession()).custodyCategoryIds.toSorted()).toEqual([
+      "00000005-0000-7000-8000-000000000002",
+      "00000005-0000-7000-8000-000000000004",
+    ]);
   });
 });
 
@@ -150,7 +177,9 @@ describe("changing the tree", () => {
     await i18n.changeLanguage("cs");
     try {
       const categories = await listCategories();
-      expect(categories.find(({ id }) => id === "c1")).toMatchObject({
+      expect(
+        categories.find(({ id }) => id === "00000005-0000-7000-8000-000000000001"),
+      ).toMatchObject({
         name: "Monografie",
         names: { en: "Monographs", cs: "Monografie" },
       });
@@ -169,80 +198,141 @@ describe("changing the tree", () => {
 
   it("keeps sibling uniqueness within each language", async () => {
     signInAs("admin");
-    const translated = await createCategory({ names: { cs: "Regional" }, parentId: "c2" });
+    const translated = await createCategory({
+      names: { cs: "Regional" },
+      parentId: "00000005-0000-7000-8000-000000000002",
+    });
     expect(translated.names).toEqual({ cs: "Regional" });
-    expect(await statusOf(createCategory({ names: { cs: "Regionální" }, parentId: "c2" }))).toBe(
-      409,
-    );
+    expect(
+      await statusOf(
+        createCategory({
+          names: { cs: "Regionální" },
+          parentId: "00000005-0000-7000-8000-000000000002",
+        }),
+      ),
+    ).toBe(409);
   });
 
   it("lets a curator add a category inside their custody only, with no share anywhere", async () => {
     signInAs("curator");
 
-    const created = await createCategory({ names: { en: " Moravian " }, parentId: "c2" });
+    const created = await createCategory({
+      names: { en: " Moravian " },
+      parentId: "00000005-0000-7000-8000-000000000002",
+    });
 
-    expect(created).toMatchObject({ names: { en: "Moravian" }, parentId: "c2" });
-    expect(sharesOf("d1")[created.id]).toBeUndefined();
-    expect(await statusOf(createCategory({ names: { en: "Atlases" }, parentId: "c1" }))).toBe(403);
+    expect(created).toMatchObject({
+      names: { en: "Moravian" },
+      parentId: "00000005-0000-7000-8000-000000000002",
+    });
+    expect(sharesOf("00000009-0000-7000-8000-000000000001")[created.id]).toBeUndefined();
+    expect(
+      await statusOf(
+        createCategory({
+          names: { en: "Atlases" },
+          parentId: "00000005-0000-7000-8000-000000000001",
+        }),
+      ),
+    ).toBe(403);
     expect(await statusOf(createCategory({ names: { en: "Atlases" }, parentId: null }))).toBe(403);
   });
 
   it("refuses a name a sibling has, and a child under a leaf that holds documents", async () => {
     signInAs("admin");
 
-    expect(await statusOf(createCategory({ names: { en: "regional" }, parentId: "c2" }))).toBe(409);
-    expect(await statusOf(createCategory({ names: { en: "Brno" }, parentId: "c21" }))).toBe(409);
+    expect(
+      await statusOf(
+        createCategory({
+          names: { en: "regional" },
+          parentId: "00000005-0000-7000-8000-000000000002",
+        }),
+      ),
+    ).toBe(409);
+    expect(
+      await statusOf(
+        createCategory({ names: { en: "Brno" }, parentId: "00000005-0000-7000-8000-000000000021" }),
+      ),
+    ).toBe(409);
   });
 
   it("moves a category with its share left unallocated where it was", async () => {
     signInAs("admin");
 
-    const periodicals = database.distributions.find((mix) => mix.id === "d2");
-    const house = database.distributions.find((mix) => mix.id === "d1");
+    const periodicals = database.distributions.find(
+      (mix) => mix.id === "00000009-0000-7000-8000-000000000002",
+    );
+    const house = database.distributions.find(
+      (mix) => mix.id === "00000009-0000-7000-8000-000000000001",
+    );
     if (periodicals === undefined || house === undefined) throw new Error("Missing fixture mix");
     const previousPeriodicals = periodicals;
     database.distributions = database.distributions.map((mix) =>
-      mix.id === "d2"
-        ? { ...mix, archivedAt: "2026-11-09T00:00:00Z", shares: { ...mix.shares, c23: 10 } }
+      mix.id === "00000009-0000-7000-8000-000000000002"
+        ? {
+            ...mix,
+            archivedAt: "2026-11-09T00:00:00Z",
+            shares: { ...mix.shares, "00000005-0000-7000-8000-000000000023": 10 },
+          }
         : mix,
     );
 
-    await saveCategory("c23", { names: { en: "Specialist press" }, parentId: "c1" });
+    await saveCategory("00000005-0000-7000-8000-000000000023", {
+      names: { en: "Specialist press" },
+      parentId: "00000005-0000-7000-8000-000000000001",
+    });
     const index = await getCategoryIndex();
 
-    expect(sharesOf("d1").c23).toBeUndefined();
-    expect(database.distributions.find((mix) => mix.id === "d1")).toMatchObject({
+    expect(sharesOf("00000009-0000-7000-8000-000000000001").c23).toBeUndefined();
+    expect(
+      database.distributions.find((mix) => mix.id === "00000009-0000-7000-8000-000000000001"),
+    ).toMatchObject({
       revision: house.revision + 1,
       revisions: [
         ...house.revisions,
         {
           revision: house.revision + 1,
-          shares: expect.not.objectContaining({ c23: expect.anything() }),
+          shares: expect.not.objectContaining({
+            "00000005-0000-7000-8000-000000000023": expect.anything(),
+          }),
           at: expect.any(String),
           label: null,
         },
       ],
     });
-    expect(database.distributions.find((mix) => mix.id === "d2")).toEqual({
+    expect(
+      database.distributions.find((mix) => mix.id === "00000009-0000-7000-8000-000000000002"),
+    ).toEqual({
       ...previousPeriodicals,
       archivedAt: "2026-11-09T00:00:00Z",
-      shares: { ...previousPeriodicals.shares, c23: 10 },
+      shares: { ...previousPeriodicals.shares, "00000005-0000-7000-8000-000000000023": 10 },
     });
     database.distributions = database.distributions.map((mix) =>
-      mix.id === "d2" ? previousPeriodicals : mix,
+      mix.id === "00000009-0000-7000-8000-000000000002" ? previousPeriodicals : mix,
     );
-    expect(index.mix?.nodes.find((node) => node.categoryId === "c2")).toMatchObject({
+    expect(
+      index.mix?.nodes.find((node) => node.categoryId === "00000005-0000-7000-8000-000000000002"),
+    ).toMatchObject({
       unallocated: 20,
     });
-    expect(index.mix?.nodes.find((node) => node.categoryId === "c1")?.noShareIds).toContain("c23");
     expect(
-      await statusOf(saveCategory("c1", { names: { en: "Monographs" }, parentId: "c11" })),
+      index.mix?.nodes.find((node) => node.categoryId === "00000005-0000-7000-8000-000000000001")
+        ?.noShareIds,
+    ).toContain("00000005-0000-7000-8000-000000000023");
+    expect(
+      await statusOf(
+        saveCategory("00000005-0000-7000-8000-000000000001", {
+          names: { en: "Monographs" },
+          parentId: "00000005-0000-7000-8000-000000000011",
+        }),
+      ),
     ).toBe(422);
   });
 
   it("renames a category without writing a mix revision", async () => {
     signInAs("admin");
-    const category = database.categories.find((candidate) => candidate.id === "c23");
+    const category = database.categories.find(
+      (candidate) => candidate.id === "00000005-0000-7000-8000-000000000023",
+    );
     if (category === undefined) throw new Error("No Specialist press category");
     const before = database.distributions.map((mix) => ({
       id: mix.id,
@@ -250,7 +340,7 @@ describe("changing the tree", () => {
       revisions: mix.revisions,
     }));
 
-    await saveCategory("c23", {
+    await saveCategory("00000005-0000-7000-8000-000000000023", {
       names: { en: "Specialist newspapers" },
       parentId: category.parentId,
     });
@@ -262,9 +352,9 @@ describe("changing the tree", () => {
 
   it("says which mixes give a share, naming only those the caller may read", async () => {
     signInAs("admin");
-    const admin = await getCategoryImpact("c22");
+    const admin = await getCategoryImpact("00000005-0000-7000-8000-000000000022");
     signInAs("curator");
-    const curator = await getCategoryImpact("c22");
+    const curator = await getCategoryImpact("00000005-0000-7000-8000-000000000022");
 
     expect(admin.shares.map((share) => [share.mix.name, share.share])).toEqual([
       ["House mix", 50],
@@ -277,14 +367,21 @@ describe("changing the tree", () => {
   it("deletes only an empty leaf, its custody going with it", async () => {
     signInAs("admin");
     const empty = await createCategory({ names: { en: "Posters" }, parentId: null });
-    await saveCategoryCustody(empty.id, { groupIds: ["g3"], userIds: [] });
-    const house = database.distributions.find((mix) => mix.id === "d1");
-    const periodicals = database.distributions.find((mix) => mix.id === "d2");
+    await saveCategoryCustody(empty.id, {
+      groupIds: ["00000003-0000-7000-8000-000000000003"],
+      userIds: [],
+    });
+    const house = database.distributions.find(
+      (mix) => mix.id === "00000009-0000-7000-8000-000000000001",
+    );
+    const periodicals = database.distributions.find(
+      (mix) => mix.id === "00000009-0000-7000-8000-000000000002",
+    );
     if (house === undefined || periodicals === undefined) throw new Error("Missing fixture mix");
     database.distributions = database.distributions.map((mix) =>
-      mix.id === "d1"
+      mix.id === "00000009-0000-7000-8000-000000000001"
         ? { ...mix, shares: { ...mix.shares, [empty.id]: 25 } }
-        : mix.id === "d2"
+        : mix.id === "00000009-0000-7000-8000-000000000002"
           ? {
               ...mix,
               archivedAt: "2026-11-09T00:00:00Z",
@@ -295,59 +392,91 @@ describe("changing the tree", () => {
 
     await deleteCategory(empty.id);
 
-    expect(sharesOf("d1")[empty.id]).toBeUndefined();
-    expect(database.distributions.find((mix) => mix.id === "d1")?.revision).toBe(
-      house.revision + 1,
-    );
-    expect(database.distributions.find((mix) => mix.id === "d1")?.revisions.at(-1)).toMatchObject({
+    expect(sharesOf("00000009-0000-7000-8000-000000000001")[empty.id]).toBeUndefined();
+    expect(
+      database.distributions.find((mix) => mix.id === "00000009-0000-7000-8000-000000000001")
+        ?.revision,
+    ).toBe(house.revision + 1);
+    expect(
+      database.distributions
+        .find((mix) => mix.id === "00000009-0000-7000-8000-000000000001")
+        ?.revisions.at(-1),
+    ).toMatchObject({
       revision: house.revision + 1,
       shares: expect.not.objectContaining({ [empty.id]: expect.anything() }),
       at: expect.any(String),
       label: null,
     });
-    expect(database.distributions.find((mix) => mix.id === "d2")).toMatchObject({
+    expect(
+      database.distributions.find((mix) => mix.id === "00000009-0000-7000-8000-000000000002"),
+    ).toMatchObject({
       ...periodicals,
       archivedAt: "2026-11-09T00:00:00Z",
       shares: { ...periodicals.shares, [empty.id]: 75 },
     });
     database.distributions = database.distributions.map((mix) =>
-      mix.id === "d2" ? periodicals : mix,
+      mix.id === "00000009-0000-7000-8000-000000000002" ? periodicals : mix,
     );
     expect(database.categories.some((category) => category.id === empty.id)).toBe(false);
-    expect(database.groups.find((group) => group.id === "g3")?.categoryIds).toEqual([]);
-    expect(await statusOf(deleteCategory("c21"))).toBe(409); // holds documents
-    expect(await statusOf(deleteCategory("c3"))).toBe(409); // has children
+    expect(
+      database.groups.find((group) => group.id === "00000003-0000-7000-8000-000000000003")
+        ?.categoryIds,
+    ).toEqual([]);
+    expect(await statusOf(deleteCategory("00000005-0000-7000-8000-000000000021"))).toBe(409); // holds documents
+    expect(await statusOf(deleteCategory("00000005-0000-7000-8000-000000000003"))).toBe(409); // has children
   });
 
   it("writes custody whole, within the curator's own subtree, and the session follows", async () => {
     signInAs("curator");
 
-    const node = await saveCategoryCustody("c22", { groupIds: [], userIds: ["u4"] });
+    const node = await saveCategoryCustody("00000005-0000-7000-8000-000000000022", {
+      groupIds: [],
+      userIds: ["00000001-0000-7000-8000-000000000004"],
+    });
     signInAs("staff");
     const session = await getSession();
 
-    expect(node.grants).toEqual([{ kind: "person", id: "u4", name: expect.any(String) }]);
-    expect(session.custodyCategoryIds).toContain("c22");
+    expect(node.grants).toEqual([
+      { kind: "person", id: "00000001-0000-7000-8000-000000000004", name: expect.any(String) },
+    ]);
+    expect(session.custodyCategoryIds).toContain("00000005-0000-7000-8000-000000000022");
     signInAs("curator");
-    expect(await statusOf(saveCategoryCustody("c11", { groupIds: [], userIds: ["u4"] }))).toBe(403);
+    expect(
+      await statusOf(
+        saveCategoryCustody("00000005-0000-7000-8000-000000000011", {
+          groupIds: [],
+          userIds: ["00000001-0000-7000-8000-000000000004"],
+        }),
+      ),
+    ).toBe(403);
   });
 
   it("refines a leaf: a child takes every document and all of the leaf's share", async () => {
     signInAs("curator");
     const documentCount = database.iterations.filter(
-      ({ categoryId }) => categoryId === "c32",
+      ({ categoryId }) => categoryId === "00000005-0000-7000-8000-000000000032",
     ).length;
 
-    expect(await statusOf(refineCategory("c32", { names: { en: "Brno" } }))).toBe(403); // not theirs
+    expect(
+      await statusOf(
+        refineCategory("00000005-0000-7000-8000-000000000032", { names: { en: "Brno" } }),
+      ),
+    ).toBe(403); // not theirs
     signInAs("admin");
-    const child = await refineCategory("c32", { names: { en: "Before 1800" } });
+    const child = await refineCategory("00000005-0000-7000-8000-000000000032", {
+      names: { en: "Before 1800" },
+    });
 
-    expect(child.parentId).toBe("c32");
+    expect(child.parentId).toBe("00000005-0000-7000-8000-000000000032");
     expect(database.iterations.filter(({ categoryId }) => categoryId === child.id)).toHaveLength(
       documentCount,
     );
-    expect(sharesOf("d1")[child.id]).toBe(100);
-    expect(sharesOf("d2")[child.id]).toBe(100);
-    expect(await statusOf(refineCategory("c3", { names: { en: "Any" } }))).toBe(409); // not a leaf
+    expect(sharesOf("00000009-0000-7000-8000-000000000001")[child.id]).toBe(100);
+    expect(sharesOf("00000009-0000-7000-8000-000000000002")[child.id]).toBe(100);
+    expect(
+      await statusOf(
+        refineCategory("00000005-0000-7000-8000-000000000003", { names: { en: "Any" } }),
+      ),
+    ).toBe(409); // not a leaf
   });
 });

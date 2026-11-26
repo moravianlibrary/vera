@@ -39,21 +39,21 @@ function drawer(implementationId: string) {
 
 describe("ImplementationDrawer operations", () => {
   it("names an Input version's way in by its declared operation", () => {
-    drawer("pt9");
+    drawer("cz.mzk.vera.barcode-reader");
 
     expect(screen.getByText("Way in")).toBeInTheDocument();
     expect(screen.getByText("Barcode")).toBeInTheDocument();
   });
 
   it("says what a catalog adapter can do", () => {
-    drawer("pt1");
+    drawer("cz.mzk.vera.aleph-catalog-adapter");
 
     expect(screen.getByText("Can")).toBeInTheDocument();
     expect(screen.getByText("Record link, Search")).toBeInTheDocument();
   });
 
   it("shows the installed version signer", () => {
-    drawer("pt1");
+    drawer("cz.mzk.vera.aleph-catalog-adapter");
 
     expect(screen.getAllByText(/signed by/)[0]).toBeInTheDocument();
   });

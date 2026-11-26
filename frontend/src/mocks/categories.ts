@@ -20,6 +20,7 @@ import type {
   MixShare,
   RefineDraft,
 } from "@vera/contract/categories";
+import { newId } from "@vera/contract/ids";
 import type { CustodyHolders } from "@vera/domain/categories";
 import {
   categoryPathOf,
@@ -505,7 +506,7 @@ export function refineCategory(
       .map((step) => step.name)
       .join(" / ");
   const at = new Date().toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   for (const iteration of database.iterations.filter(
     (candidate) => candidate.categoryId === categoryId,
   )) {

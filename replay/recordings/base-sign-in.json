@@ -11,35 +11,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -47,7 +47,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u3",
+              "id": "00000001-0000-7000-8000-000000000003",
               "name": "Petr Dvořák",
               "kind": "person",
               "email": "petr.dvorak@mzk.cz"
@@ -277,7 +277,7 @@
             "custodyCategoryIds": [],
             "groupIds": []
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -285,35 +285,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -321,7 +321,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u8",
+              "id": "00000001-0000-7000-8000-000000000008",
               "name": "Kateřina Novotná",
               "kind": "person",
               "email": "katerina.novotna@mzk.cz"
@@ -441,14 +441,14 @@
               }
             ],
             "custodyCategoryIds": [
-              "c2",
-              "c4"
+              "00000005-0000-7000-8000-000000000002",
+              "00000005-0000-7000-8000-000000000004"
             ],
             "groupIds": [
-              "g1"
+              "00000003-0000-7000-8000-000000000001"
             ]
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -456,35 +456,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -492,7 +492,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u2",
+              "id": "00000001-0000-7000-8000-000000000002",
               "name": "Martin Svoboda",
               "kind": "person",
               "email": "martin.svoboda@mzk.cz"
@@ -652,10 +652,10 @@
             ],
             "custodyCategoryIds": [],
             "groupIds": [
-              "g2"
+              "00000003-0000-7000-8000-000000000002"
             ]
           },
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -663,35 +663,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -699,7 +699,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u4",
+              "id": "00000001-0000-7000-8000-000000000004",
               "name": "Eva Horáková",
               "kind": "person",
               "email": "eva.horakova@mzk.cz"
@@ -727,10 +727,10 @@
             ],
             "custodyCategoryIds": [],
             "groupIds": [
-              "g3"
+              "00000003-0000-7000-8000-000000000003"
             ]
           },
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -738,35 +738,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -774,7 +774,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u5",
+              "id": "00000001-0000-7000-8000-000000000005",
               "name": "Tomáš Marek",
               "kind": "person",
               "email": "tomas.marek@muni.cz"
@@ -803,7 +803,7 @@
             "custodyCategoryIds": [],
             "groupIds": []
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -811,35 +811,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -847,7 +847,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u10",
+              "id": "00000001-0000-7000-8000-000000000010",
               "name": "Adam Kolář",
               "kind": "person",
               "email": "adam.kolar@post.cz"
@@ -857,7 +857,7 @@
             "custodyCategoryIds": [],
             "groupIds": []
           },
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -865,35 +865,35 @@
           "status": 200,
           "body": [
             {
-              "instanceId": "pi22",
+              "instanceId": "00000010-0000-7000-8000-000000000022",
               "label": "Log in with MZK account",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi24",
+              "instanceId": "00000010-0000-7000-8000-000000000024",
               "label": "Log in with a VERA account",
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
-              "instanceId": "pi41",
+              "instanceId": "00000010-0000-7000-8000-000000000041",
               "label": "Log in with Google",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
-              "instanceId": "pi42",
+              "instanceId": "00000010-0000-7000-8000-000000000042",
               "label": "Log in with Seznam",
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             }
           ],
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         },
         {
           "method": "GET",
@@ -901,7 +901,7 @@
           "status": 200,
           "body": {
             "user": {
-              "id": "u9",
+              "id": "00000001-0000-7000-8000-000000000009",
               "name": "Radek Šimek",
               "kind": "person",
               "email": "radek.simek@mzk.cz"
@@ -958,10 +958,10 @@
             ],
             "custodyCategoryIds": [],
             "groupIds": [
-              "g2"
+              "00000003-0000-7000-8000-000000000002"
             ]
           },
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         }
       ]
     },
@@ -970,7 +970,7 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/login/pi24",
+          "path": "/api/login/00000010-0000-7000-8000-000000000024",
           "status": 204,
           "requestBody": {
             "username": "lbenesova",
@@ -981,13 +981,13 @@
           "method": "DELETE",
           "path": "/api/session/logout",
           "status": 204,
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
           "path": "/api/session",
           "status": 401,
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         }
       ]
     },
@@ -996,7 +996,7 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/login/pi22/mock",
+          "path": "/api/login/00000010-0000-7000-8000-000000000022/mock",
           "status": 204,
           "requestBody": {}
         }
@@ -1007,7 +1007,7 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/signup/pi24",
+          "path": "/api/signup/00000010-0000-7000-8000-000000000024",
           "status": 202,
           "requestBody": {
             "name": "New Person",
@@ -1019,7 +1019,7 @@
         },
         {
           "method": "POST",
-          "path": "/api/signup/pi24",
+          "path": "/api/signup/00000010-0000-7000-8000-000000000024",
           "status": 422,
           "code": "access.username_taken",
           "requestBody": {
@@ -1031,7 +1031,7 @@
         },
         {
           "method": "POST",
-          "path": "/api/signup/pi24",
+          "path": "/api/signup/00000010-0000-7000-8000-000000000024",
           "status": 422,
           "code": "access.password_short",
           "requestBody": {
@@ -1043,7 +1043,7 @@
         },
         {
           "method": "POST",
-          "path": "/api/email-verification/pi24",
+          "path": "/api/email-verification/00000010-0000-7000-8000-000000000024",
           "status": 202,
           "requestBody": {
             "email": "new@example.org"
@@ -1060,7 +1060,7 @@
         },
         {
           "method": "POST",
-          "path": "/api/password-reset/pi24",
+          "path": "/api/password-reset/00000010-0000-7000-8000-000000000024",
           "status": 202,
           "requestBody": {
             "email": "lucie.benesova@gmail.com"

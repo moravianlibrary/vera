@@ -27,7 +27,11 @@ function setSizeLater(documentId: string, size: string): void {
               sources: [
                 ...(document.properties.find((values) => values.key === "size")?.sources ?? []),
                 {
-                  source: { kind: "plugin", instanceId: "pi1", instanceName: "MZK Aleph" },
+                  source: {
+                    kind: "plugin",
+                    instanceId: "00000010-0000-7000-8000-000000000001",
+                    instanceName: "MZK Aleph",
+                  },
                   tier: 50,
                   value: size,
                   observedAt: "2026-07-01T09:00:00Z",
@@ -44,10 +48,11 @@ function setSizeLater(documentId: string, size: string): void {
 describe("scope conditions", () => {
   it("read a digitized item on its digitized date, and one not digitized now", () => {
     // D1's attempt IT1 was digitized on 19 June with size A2; D4's IT4 is still Ready.
-    setSizeLater("D1", "A3");
-    setSizeLater("D4", "A3");
+    setSizeLater("00000016-0000-7000-8000-000000000001", "A3");
+    setSizeLater("00000016-0000-7000-8000-000000000004", "A3");
     database.documents = database.documents.map((document) =>
-      document.id === "D1" || document.id === "D4"
+      document.id === "00000016-0000-7000-8000-000000000001" ||
+      document.id === "00000016-0000-7000-8000-000000000004"
         ? {
             ...document,
             properties: document.properties.map((values) => ({
@@ -59,9 +64,15 @@ describe("scope conditions", () => {
           }
         : document,
     );
-    expect(meetsScopeConditions(sized("A2"), iteration("IT1"))).toBe(true);
-    expect(meetsScopeConditions(sized("A3"), iteration("IT1"))).toBe(false);
-    expect(meetsScopeConditions(sized("A3"), iteration("IT4"))).toBe(true);
+    expect(
+      meetsScopeConditions(sized("A2"), iteration("00000018-0000-7000-8000-000000000001")),
+    ).toBe(true);
+    expect(
+      meetsScopeConditions(sized("A3"), iteration("00000018-0000-7000-8000-000000000001")),
+    ).toBe(false);
+    expect(
+      meetsScopeConditions(sized("A3"), iteration("00000018-0000-7000-8000-000000000004")),
+    ).toBe(true);
   });
 
   it("narrow what an intention counts", () => {

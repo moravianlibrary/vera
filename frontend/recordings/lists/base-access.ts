@@ -63,25 +63,25 @@ export default {
         {
           as: "admin",
           method: "GET",
-          path: "/api/access/custodies/pc0/impact",
+          path: "/api/access/custodies/00000004-0000-7000-8000-000000000000/impact",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/access/custodies/pc1/impact",
+          path: "/api/access/custodies/00000004-0000-7000-8000-000000000001/impact",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/access/custodies/pc2/impact",
+          path: "/api/access/custodies/00000004-0000-7000-8000-000000000002/impact",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/access/custodies/pc3/impact",
+          path: "/api/access/custodies/00000004-0000-7000-8000-000000000003/impact",
           compare: "body",
         },
         {
@@ -134,14 +134,14 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/access/users/u5/suspend",
+          path: "/api/access/users/00000001-0000-7000-8000-000000000005/suspend",
           requestBody: {},
           compare: "body",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/access/users/u5/suspend",
+          path: "/api/access/users/00000001-0000-7000-8000-000000000005/suspend",
           requestBody: {},
           compare: "code",
         },

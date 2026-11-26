@@ -32,21 +32,21 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi8/reset",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000008/reset",
           requestBody: {},
           compare: "body",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi12/reset",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000012/reset",
           requestBody: {},
           compare: "code",
         },
         {
           as: "staff",
           method: "POST",
-          path: "/api/plugin-instances/pi8/reset",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000008/reset",
           requestBody: {},
           compare: "code",
         },
@@ -67,7 +67,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "aleph.svkos.cz", protocol: "REST", timeout: "30s" },
             linkedCategoryId: null,
@@ -81,7 +81,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Elsewhere", en: "Elsewhere" },
             configuration: { base_url: "x", protocol: "REST", timeout: "30s" },
             linkedCategoryId: null,
@@ -104,7 +104,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi18",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000018",
           requestBody: {
             names: { cs: "MZK Slack bot", en: "MZK Slack bot" },
             configuration: { workspace: "mzk", bot: "vera-bot" },
@@ -117,14 +117,14 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi18",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000018",
           requestBody: {},
           compare: "code",
         },
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi36",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000036",
           requestBody: {
             names: { cs: "ID katalogového záznamu", en: "Catalog ID" },
             configuration: {
@@ -139,9 +139,19 @@ export default {
           },
           compare: "code",
         },
-        { as: "admin", method: "DELETE", path: "/api/plugin-instances/pi35", compare: "body" },
+        {
+          as: "admin",
+          method: "DELETE",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000035",
+          compare: "body",
+        },
         { as: "admin", method: "GET", path: "/api/plugin-instances", compare: "body" },
-        { as: "admin", method: "DELETE", path: "/api/plugin-instances/pi36", compare: "code" },
+        {
+          as: "admin",
+          method: "DELETE",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000036",
+          compare: "code",
+        },
       ],
     },
     {
@@ -152,7 +162,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
             linkedCategoryId: null,
@@ -165,7 +175,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "SVKOS Aleph", en: "SVKOS Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
             linkedCategoryId: null,
@@ -178,7 +188,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Neúplný Aleph", en: "Incomplete Aleph" },
             configuration: { base_url: "elsewhere" },
             linkedCategoryId: null,
@@ -191,7 +201,7 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Neznámé nastavení Aleph", en: "Unknown Aleph setting" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s", other: "x" },
             linkedCategoryId: null,
@@ -204,10 +214,10 @@ export default {
           method: "POST",
           path: "/api/plugin-instances",
           requestBody: {
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Aleph s neznámou kategorií", en: "Unknown category Aleph" },
             configuration: { base_url: "elsewhere", protocol: "REST", timeout: "30s" },
-            linkedCategoryId: "c999",
+            linkedCategoryId: "00000005-0000-7000-8000-000000000999",
             settings: null,
           },
           compare: "code",
@@ -215,19 +225,19 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi35",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000035",
           requestBody: {
             names: { cs: "Projekt Moravica", en: "Moravica project" },
             configuration: { expr: '.request.project == "Moravica"' },
             linkedCategoryId: null,
-            settings: { kind: "Custody", custodyId: "pc0" },
+            settings: { kind: "Custody", custodyId: "00000004-0000-7000-8000-000000000000" },
           },
           compare: "code",
         },
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi22",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000022",
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
@@ -239,7 +249,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi22",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000022",
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
@@ -263,7 +273,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi22",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000022",
           requestBody: {
             names: { cs: "MZK Keycloak", en: "MZK Keycloak" },
             configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
@@ -283,7 +293,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/plugin-instances/pi5",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005",
           requestBody: {
             names: { cs: "Produkce RDCZ", en: "RDCZ production" },
             configuration: { base_url: "registrdigitalizace.cz", link: "record" },
@@ -296,7 +306,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi1/upgrade",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000001/upgrade",
           requestBody: {},
           compare: "code",
         },
@@ -309,45 +319,65 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi24/disable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000024/disable",
           requestBody: {},
           compare: "body",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi41/disable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000041/disable",
           requestBody: {},
           compare: "body",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi42/disable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000042/disable",
           requestBody: {},
           compare: "body",
         },
-        { as: "admin", method: "DELETE", path: "/api/plugin-instances/pi22", compare: "code" },
+        {
+          as: "admin",
+          method: "DELETE",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000022",
+          compare: "code",
+        },
         { as: "admin", method: "GET", path: "/api/plugins", compare: "body" },
       ],
     },
     {
       name: "instance-enable-disable-impact-and-run",
       calls: [
-        { as: "admin", method: "GET", path: "/api/plugin-instances/pi1/impact", compare: "body" },
-        { as: "curator", method: "GET", path: "/api/plugin-instances/pi1/impact", compare: "code" },
-        { as: "admin", method: "GET", path: "/api/plugin-instances/pi999/impact", compare: "code" },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000001/impact",
+          compare: "body",
+        },
+        {
+          as: "curator",
+          method: "GET",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000001/impact",
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000999/impact",
+          compare: "code",
+        },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi5/disable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005/disable",
           requestBody: {},
           compare: "body",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi5/run",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005/run",
           requestBody: {},
           compare: "code",
         },
@@ -355,7 +385,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi5/enable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005/enable",
           requestBody: {},
           compare: "body",
         },
@@ -363,7 +393,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi5/run",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005/run",
           requestBody: {},
           compare: "body",
         },
@@ -373,14 +403,14 @@ export default {
         {
           as: "reader",
           method: "POST",
-          path: "/api/plugin-instances/pi5/run",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000005/run",
           requestBody: {},
           compare: "code",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi12/run",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000012/run",
           requestBody: {},
           compare: "code",
         },
@@ -395,35 +425,41 @@ export default {
           path: "/api/plugin-implementations/uploads",
           form: {
             file: { photoBytes: 2, fileName: "catalog-validity-3.2.0.jar" },
-            implementationId: "pt6",
+            implementationId: "cz.mzk.vera.catalog-validity",
           },
           compare: "body",
+          capture: "$NEW_UPLOAD",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-implementations/uploads/up1/install",
+          path: "/api/plugin-implementations/uploads/$NEW_UPLOAD/install",
           requestBody: {},
           compare: "body",
         },
         { as: "admin", method: "GET", path: "/api/plugins", compare: "body" },
-        { as: "admin", method: "GET", path: "/api/plugin-instances/pi9/upgrade", compare: "body" },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade",
+          compare: "body",
+        },
         {
           as: "curator",
           method: "GET",
-          path: "/api/plugin-instances/pi9/upgrade",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/plugin-instances/pi999/upgrade",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000999/upgrade",
           compare: "code",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi9/upgrade",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade",
           requestBody: {},
           compare: "body",
         },
@@ -434,7 +470,7 @@ export default {
           path: "/api/plugin-implementations/uploads",
           form: {
             file: { photoBytes: 2, fileName: "catalog-validity-3.1.0.jar" },
-            implementationId: "pt6",
+            implementationId: "cz.mzk.vera.catalog-validity",
           },
           compare: "code",
         },
@@ -458,7 +494,7 @@ export default {
           path: "/api/plugin-implementations/uploads",
           form: {
             file: { photoBytes: 2, fileName: "kramerius-registry-1.9.0.jar" },
-            implementationId: "pt6",
+            implementationId: "cz.mzk.vera.catalog-validity",
           },
           compare: "code",
         },
@@ -475,7 +511,7 @@ export default {
           path: "/api/plugin-implementations/uploads",
           form: {
             file: { photoBytes: 2, fileName: "catalog-validity-3.2.0.jar" },
-            implementationId: "pt6",
+            implementationId: "cz.mzk.vera.catalog-validity",
           },
           compare: "code",
         },

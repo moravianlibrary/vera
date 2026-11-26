@@ -665,8 +665,9 @@ export const historyCodes = [
   "project.deleted",
 ] as const satisfies readonly EventCode[];
 
-const id = z.string().min(1);
+const id = z.uuid();
 const ref = z.object({ id, name: z.string() });
+const ruleRef = z.object({ id: z.string(), name: z.string() });
 const change = <T extends z.ZodType>(value: T) => z.object({ from: value.nullable(), to: value });
 const empty = z.object({});
 const count = z.number().int().nonnegative();
@@ -677,7 +678,10 @@ const projectChanges = z.array(z.object({ field: z.string(), from: z.unknown(), 
 
 // Typed payloads for the record History codes (EVENT-shape).
 export const historyDataSchemas = {
-  "request.created": z.object({ batch: ref.nullable(), source: ref.nullable() }),
+  "request.created": z.object({
+    batch: z.object({ id, name: z.string(), number: z.string() }).nullable(),
+    source: ref.nullable(),
+  }),
   "request.approved": z.object({
     iterationId: id,
     isRescan: z.boolean(),
@@ -700,8 +704,8 @@ export const historyDataSchemas = {
   "iteration.verdict_accepted": z.object({ defects }),
   "iteration.verdict_denied": z.object({ defects }),
   "iteration.verdict_revoked": z.object({ defects }),
-  "iteration.restricted": z.object({ rule: ref, outcome: z.enum(["forbidden", "restricted"]) }),
-  "iteration.restriction_overruled": z.object({ rule: ref }),
+  "iteration.restricted": z.object({ rule: ruleRef, outcome: z.enum(["forbidden", "restricted"]) }),
+  "iteration.restriction_overruled": z.object({ rule: ruleRef }),
   "iteration.reclassified": z.object({
     category: change(ref).nullable(),
     priority: change(z.lazy(() => prioritySchema)).nullable(),
@@ -758,7 +762,7 @@ const baseEntry = z.object({
   subjectId: id,
   at: z.iso.datetime(),
   actor: z.lazy(() => actorSchema),
-  correlationId: z.string(),
+  correlationId: z.uuid(),
   reason: z.object({ public: z.string().nullable(), internal: z.string().nullable() }),
 });
 

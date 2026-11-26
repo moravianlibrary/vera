@@ -6,7 +6,7 @@ import type { ProposalPlugins } from "./proposals";
 import { checkItem, getRateLimitStatus, planSubmission } from "./proposals";
 
 const session = {
-  user: { id: "u1", name: "Reader", kind: "person", email: null },
+  user: { id: "00000001-0000-7000-8000-000000000001", name: "Reader", kind: "person", email: null },
   roleIds: ["reader"],
   groupIds: [],
   grants: [],
@@ -32,11 +32,12 @@ const request = (
 ): Request =>
   ({
     id,
+    number: "1",
     documentId,
     requesterId,
     at,
     reason: null,
-    batchId: "B-0001",
+    batchId: "00000014-0000-7000-8000-000000000001",
     projectId: null,
     existingCopies: [],
     checkedAt: at,
@@ -116,8 +117,17 @@ describe("shared proposal checks", () => {
     });
   });
   test("answers new, mine, inVera, whichUnit, whichRecord and notInCatalog", () => {
-    const held = doc("D1", "MINE");
-    const current = store({ documents: [held], requests: [request("R1", "D1", "u1")] });
+    const held = doc("00000016-0000-7000-8000-000000000001", "MINE");
+    const current = store({
+      documents: [held],
+      requests: [
+        request(
+          "00000017-0000-7000-8000-000000000001",
+          "00000016-0000-7000-8000-000000000001",
+          "00000001-0000-7000-8000-000000000001",
+        ),
+      ],
+    });
     expect(
       checkItem(store(), plugins([record("NEW")]), session, {
         type: "catalogId",
@@ -134,7 +144,16 @@ describe("shared proposal checks", () => {
     ).toMatchObject({ kind: "mine" });
     expect(
       checkItem(
-        store({ documents: [held], requests: [request("R2", "D1", "u2")] }),
+        store({
+          documents: [held],
+          requests: [
+            request(
+              "00000017-0000-7000-8000-000000000002",
+              "00000016-0000-7000-8000-000000000001",
+              "00000001-0000-7000-8000-000000000002",
+            ),
+          ],
+        }),
         plugins([record("MINE")]),
         session,
         { type: "catalogId", value: "MINE", unit: null },
@@ -168,8 +187,18 @@ describe("library day count and submission plan", () => {
   test("counts requests on the Prague day in summer and winter", () => {
     const s = store({
       requests: [
-        request("R1", "D1", "u1", "2026-07-01T22:30:00Z"),
-        request("R2", "D1", "u1", "2026-01-01T23:30:00Z"),
+        request(
+          "00000017-0000-7000-8000-000000000001",
+          "00000016-0000-7000-8000-000000000001",
+          "00000001-0000-7000-8000-000000000001",
+          "2026-07-01T22:30:00Z",
+        ),
+        request(
+          "00000017-0000-7000-8000-000000000002",
+          "00000016-0000-7000-8000-000000000001",
+          "00000001-0000-7000-8000-000000000001",
+          "2026-01-01T23:30:00Z",
+        ),
       ],
     });
     expect(getRateLimitStatus(s, session, new Date("2026-07-02T12:00:00Z")).perDay).toBe(99);
@@ -177,6 +206,7 @@ describe("library day count and submission plan", () => {
   });
 
   test("holds an approved request for its check and orders the events with one correlation ID", () => {
+    let id = 0;
     const result = planSubmission(
       store(),
       plugins([record("NEW")]),
@@ -186,26 +216,29 @@ describe("library day count and submission plan", () => {
         reason: null,
         projectId: null,
         batchName: null,
-        approval: { categoryId: "c1", priority: "Normal" },
+        approval: { categoryId: "00000005-0000-7000-8000-000000000001", priority: "Normal" },
         entrySourceId: null,
       },
       new Date("2026-07-02T12:00:00Z"),
-      (prefix) => `${prefix}-1`,
+      () => `00000000-0000-7000-8000-${String(++id).padStart(12, "0")}`,
     );
     expect(result.writes).toMatchObject({
       documents: [{ catalogId: "NEW" }],
       iterations: [],
       requests: [
         {
-          id: "R-1",
+          id: "00000000-0000-7000-8000-000000000003",
           decision: "Pending",
           checkedAt: null,
           existingCopies: [],
-          approvalAfterCheck: { categoryId: "c1", priority: "Normal" },
+          approvalAfterCheck: {
+            categoryId: "00000005-0000-7000-8000-000000000001",
+            priority: "Normal",
+          },
         },
       ],
     });
-    expect(result.writes.batch?.id).toBe("B-0001");
+    expect(result.writes.batch?.id).toBe("00000000-0000-7000-8000-000000000001");
     expect(result.writes.events.map(({ code }) => code)).toEqual([
       "request.created",
       "request.held",
@@ -232,7 +265,10 @@ describe("library day count and submission plan", () => {
         entrySourceId: null,
       },
       new Date("2026-07-02T12:00:00Z"),
-      (prefix) => `${prefix}-${++id}`,
+      () => {
+        id += 1;
+        return `00000000-0000-7000-8000-${String(id).padStart(12, "0")}`;
+      },
     );
 
     expect(result.writes.documents).toHaveLength(1);
@@ -257,7 +293,7 @@ describe("library day count and submission plan", () => {
         entrySourceId: null,
       },
       new Date("2026-07-02T12:00:00Z"),
-      (prefix) => `${prefix}-1`,
+      () => "00000000-0000-7000-8000-000000000001",
     );
     expect(result.writes).toEqual({
       batch: null,

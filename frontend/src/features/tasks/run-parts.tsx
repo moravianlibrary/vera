@@ -254,7 +254,7 @@ export function runColumns({
       <>
         <RunTitle run={run} onOpen={onOpen} />
         <Sub>
-          <span className="font-mono">{run.id}</span>
+          <span className="font-mono">{run.number}</span>
           {detail(run)}
         </Sub>
       </>

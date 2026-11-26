@@ -13,6 +13,7 @@ import {
   isRescan,
 } from "@vera/domain/requests";
 import type { RecordStore } from "@vera/domain/store";
+import { newId as makeId } from "../ids";
 import type {
   Approval,
   BulkApproval,
@@ -30,7 +31,7 @@ export interface DecisionWrites {
   events: EventEntryInput[];
 }
 
-type NewId = (prefix: string) => string;
+type NewId = () => string;
 type Planned<Value> = { writes: DecisionWrites; result: Value };
 
 function refusal(
@@ -119,7 +120,7 @@ function plannedApproval(
   if (originating === undefined) return writes;
   const at = now.toISOString();
   const iteration: Iteration = {
-    id: newId("IT"),
+    id: newId(),
     documentId: row.record.document.id,
     attempt: row.record.iterations.length + 1,
     requestId: originating.id,
@@ -147,7 +148,7 @@ function plannedApproval(
       : { actorId: session.user.id, at, note: approval.rescanNote };
   for (const ask of asks)
     writes.requests.push(approvedRequest(ask, iteration, ask === originating, rescan));
-  const correlationId = newId("C");
+  const correlationId = newId();
   for (const ask of asks) {
     writes.events.push({
       subjectKind: "request",
@@ -220,7 +221,7 @@ export function planDecline(
   if ("refusal" in found) return found;
   const asks = asksOf(found.value);
   const at = now.toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = makeId();
   const writes = baseWrites();
   for (const ask of asks) {
     writes.requests.push({
@@ -271,7 +272,7 @@ export function planWithdrawal(
             subjectId: ask.id,
             at,
             actor: { kind: "user", userId: session.user.id },
-            correlationId: crypto.randomUUID(),
+            correlationId: makeId(),
             code: "request.withdrawn",
             data: {},
             reason: { public: null, internal: null },

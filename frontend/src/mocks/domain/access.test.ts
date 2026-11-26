@@ -28,7 +28,13 @@ const roleOf = (roleId: string): Role => {
 };
 
 const groups: AccessGroup[] = [
-  { id: "g1", name: "Periodicals", description: "", memberIds: ["u1", "u8"], categoryIds: ["c2"] },
+  {
+    id: "00000003-0000-7000-8000-000000000001",
+    name: "Periodicals",
+    description: "",
+    memberIds: ["00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000008"],
+    categoryIds: ["00000005-0000-7000-8000-000000000002"],
+  },
 ];
 
 describe("heldRolesOf", () => {
@@ -36,12 +42,25 @@ describe("heldRolesOf", () => {
     expect(
       heldRolesOf({
         handRoleIds: ["staff"],
-        mappedRoles: [{ roleId: "staff", instanceId: "pi22", claim: "group mzk-staff" }],
+        mappedRoles: [
+          {
+            roleId: "staff",
+            instanceId: "00000010-0000-7000-8000-000000000022",
+            claim: "group mzk-staff",
+          },
+        ],
       }),
     ).toEqual([
       {
         roleId: "staff",
-        ways: [{ by: "hand" }, { by: "mapped", instanceId: "pi22", claim: "group mzk-staff" }],
+        ways: [
+          { by: "hand" },
+          {
+            by: "mapped",
+            instanceId: "00000010-0000-7000-8000-000000000022",
+            claim: "group mzk-staff",
+          },
+        ],
       },
     ]);
   });
@@ -88,9 +107,24 @@ describe("requestReachOf", () => {
 
 describe("custodyMembersOf", () => {
   it("names each member once, with every way they are in", () => {
-    expect(custodyMembersOf({ id: "pc1", memberIds: ["u8"], groupIds: ["g1"] }, groups)).toEqual([
-      { userId: "u8", via: [null, "g1"] },
-      { userId: "u1", via: ["g1"] },
+    expect(
+      custodyMembersOf(
+        {
+          id: "00000004-0000-7000-8000-000000000001",
+          memberIds: ["00000001-0000-7000-8000-000000000008"],
+          groupIds: ["00000003-0000-7000-8000-000000000001"],
+        },
+        groups,
+      ),
+    ).toEqual([
+      {
+        userId: "00000001-0000-7000-8000-000000000008",
+        via: [null, "00000003-0000-7000-8000-000000000001"],
+      },
+      {
+        userId: "00000001-0000-7000-8000-000000000001",
+        via: ["00000003-0000-7000-8000-000000000001"],
+      },
     ]);
   });
 });
@@ -98,26 +132,43 @@ describe("custodyMembersOf", () => {
 describe("projectsOf", () => {
   it("keeps every manager, direct member, and group route", () => {
     const projects = [
-      { id: "p1", name: "One", managerId: "u2", memberIds: ["u2", "u1"], memberGroupIds: [] },
-      { id: "p2", name: "Two", managerId: "u2", memberIds: [], memberGroupIds: ["g1"] },
+      {
+        id: "00000006-0000-7000-8000-000000000001",
+        name: "One",
+        managerId: "00000001-0000-7000-8000-000000000002",
+        memberIds: ["00000001-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000001"],
+        memberGroupIds: [],
+      },
+      {
+        id: "00000006-0000-7000-8000-000000000002",
+        name: "Two",
+        managerId: "00000001-0000-7000-8000-000000000002",
+        memberIds: [],
+        memberGroupIds: ["00000003-0000-7000-8000-000000000001"],
+      },
     ];
 
-    expect(projectsOf("u2", groups, projects).map(({ via }) => via)).toEqual([
-      "manager",
-      "member",
-      "manager",
-    ]);
-    expect(projectsOf("u1", groups, projects)).toEqual([
-      { projectId: "p1", via: "member" },
-      { projectId: "p2", via: { groupId: "g1" } },
+    expect(
+      projectsOf("00000001-0000-7000-8000-000000000002", groups, projects).map(({ via }) => via),
+    ).toEqual(["manager", "member", "manager"]);
+    expect(projectsOf("00000001-0000-7000-8000-000000000001", groups, projects)).toEqual([
+      { projectId: "00000006-0000-7000-8000-000000000001", via: "member" },
+      {
+        projectId: "00000006-0000-7000-8000-000000000002",
+        via: { groupId: "00000003-0000-7000-8000-000000000001" },
+      },
     ]);
   });
 });
 
 describe("roleChangeReachOf", () => {
   const users = [
-    { id: "u1", handRoleIds: ["curator"], mappedRoles: [] },
-    { id: "u3", handRoleIds: ["admin", "curator"], mappedRoles: [] },
+    { id: "00000001-0000-7000-8000-000000000001", handRoleIds: ["curator"], mappedRoles: [] },
+    {
+      id: "00000001-0000-7000-8000-000000000003",
+      handRoleIds: ["admin", "curator"],
+      mappedRoles: [],
+    },
   ];
 
   it("says what each holder actually gains or loses, once their other roles count", () => {
@@ -129,8 +180,8 @@ describe("roleChangeReachOf", () => {
     expect(
       reached.map(({ user, loses }) => [user.id, loses.map((held) => held.permission)]),
     ).toEqual([
-      ["u1", ["project.decide"]],
-      ["u3", []],
+      ["00000001-0000-7000-8000-000000000001", ["project.decide"]],
+      ["00000001-0000-7000-8000-000000000003", []],
     ]);
   });
 

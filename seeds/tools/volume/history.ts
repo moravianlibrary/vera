@@ -67,7 +67,11 @@ export function addHistory(
       "request.created",
       {
         batch: batchById.has(request.batchId)
-          ? { id: request.batchId, name: batchById.get(request.batchId).name ?? request.batchId }
+          ? {
+              id: request.batchId,
+              number: batchById.get(request.batchId).number,
+              name: batchById.get(request.batchId).name ?? request.batchId,
+            }
           : null,
         source: null,
       },

@@ -3,6 +3,7 @@
 // what review still holds back, and save what the editor built. Saving writes the members'
 // progress as the list's start says (flows.md L1, L2): a real server derives it on read.
 
+import { newId } from "@vera/contract/ids";
 import type {
   DeletionDryRun,
   ListAttention,
@@ -193,6 +194,7 @@ export function queryLists(
       (row) =>
         search === undefined ||
         row.list.name.toLowerCase().includes(search) ||
+        row.list.number.toLowerCase().includes(search) ||
         row.list.id.toLowerCase().includes(search),
     )
     .filter((row) =>
@@ -387,6 +389,7 @@ export function createList(session: Session, draft: ListDraft): Outcome<ListDeta
   const now = new Date().toISOString();
   const list: DigitizationList = {
     id: nextListId(),
+    number: nextListNumber(startsOn.slice(0, 4)),
     name: draft.name,
     startsOn,
     endsOn: draft.endsOn,
@@ -397,7 +400,7 @@ export function createList(session: Session, draft: ListDraft): Outcome<ListDeta
     done: null,
   };
   database.lists.push(list);
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   logList(
     session,
     list,
@@ -470,7 +473,7 @@ export function saveList(session: Session, listId: string, draft: ListDraft): Ou
     generated: draft.generated ?? list.generated,
   };
   database.lists.splice(database.lists.indexOf(list), 1, saved);
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   if (saved.startsOn !== list.startsOn || saved.endsOn !== list.endsOn) {
     logList(
       session,
@@ -677,7 +680,7 @@ export function startListNow(session: Session, listId: string): Outcome<ListDeta
     replaceIteration({ ...iteration, progress });
   }
 
-  logList(session, started, crypto.randomUUID(), "list.started_early", { starts: oldStart }, null);
+  logList(session, started, newId(), "list.started_early", { starts: oldStart }, null);
   recordHookEvent("list.started", started.id, "", `${started.name} started`);
   return { value: detailOf(started) };
 }
@@ -717,7 +720,7 @@ export function markListDone(session: Session, listId: string): Outcome<ListDeta
 
   const list = found.value;
   const now = new Date().toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const members = membersOf(list.id);
   const moving = members.filter(isOpenMember);
   for (const iteration of moving) {
@@ -794,7 +797,7 @@ export function deleteList(session: Session, listId: string): Outcome<null> {
   }
 
   const list = found.value;
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const members = membersOf(list.id);
   for (const iteration of members) {
     const progress = progressOffList(iteration);
@@ -862,7 +865,7 @@ export function markNotDigitizable(
   logIteration(
     session,
     iteration,
-    crypto.randomUUID(),
+    newId(),
     "iteration.not_digitizable",
     { list: { id: list.id, name: list.name } },
     { public: request.message, internal: null },
@@ -871,11 +874,15 @@ export function markNotDigitizable(
 }
 
 function nextListId(): string {
-  const year = mockToday.getFullYear();
+  return newId();
+}
+
+function nextListNumber(year: string): string {
+  const prefix = `L-${year}-`;
   const numbers = database.lists
-    .map((list) => list.id.match(new RegExp(`^L-${year}-(\\d+)$`))?.[1])
-    .flatMap((number) => (number === undefined ? [] : [Number(number)]));
-  return `L-${year}-${String(Math.max(0, ...numbers) + 1).padStart(3, "0")}`;
+    .filter((list) => list.number.startsWith(prefix))
+    .map((list) => Number(list.number.slice(prefix.length)) || 0);
+  return `${prefix}${String(Math.max(0, ...numbers) + 1).padStart(3, "0")}`;
 }
 
 function logList(

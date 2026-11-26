@@ -34,14 +34,18 @@ describe("pluginsView", () => {
 
 describe("selectionOf", () => {
   it("opens an instance by ?i=, as every other view links it", () => {
-    const params = new URLSearchParams(pluginInstanceHrefOf("pi4").split("?")[1]);
+    const params = new URLSearchParams(
+      pluginInstanceHrefOf("00000010-0000-7000-8000-000000000004").split("?")[1],
+    );
 
     expect(selectionOf(params, index)).toMatchObject({
       kind: "instance",
       instance: { name: "MZK Kramerius" },
       implementation: { name: "KrameriusRegistry" },
     });
-    expect(selectionOf(new URLSearchParams("impl=pt6"), index)).toMatchObject({
+    expect(
+      selectionOf(new URLSearchParams("impl=cz.mzk.vera.catalog-validity"), index),
+    ).toMatchObject({
       kind: "implementation",
     });
     expect(selectionOf(new URLSearchParams("i=nope"), index)).toBeNull();

@@ -7,21 +7,21 @@ import { namesSchema } from "./user-settings";
 export const mixRecordSchema = distributionSchema.extend({
   everUsed: z.boolean(),
   usageCount: z.number().int().nonnegative(),
-  followers: z.array(z.object({ id: z.string(), name: z.string(), isArchived: z.boolean() })),
+  followers: z.array(z.object({ id: z.uuid(), name: z.string(), isArchived: z.boolean() })),
 });
 
 export type MixRecord = z.infer<typeof mixRecordSchema>;
 
 export const mixDraftSchema = z.object({
   names: namesSchema,
-  fromMixId: z.string().nullable(),
+  fromMixId: z.uuid().nullable(),
   fromRevision: z.number().int().positive().nullable(),
 });
 
 export type MixDraft = z.infer<typeof mixDraftSchema>;
 
 export const mixSetChangeSchema = z.object({
-  parentId: z.string().nullable(),
+  parentId: z.uuid().nullable(),
   shares: z.record(z.string(), z.number().min(0).max(100).nullable()),
   revision: z.number().int().positive(),
 });

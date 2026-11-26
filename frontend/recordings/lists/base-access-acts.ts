@@ -129,15 +129,15 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/access/users/u4/roles",
+          path: "/api/access/users/00000001-0000-7000-8000-000000000004/roles",
           requestBody: { roleIds: ["curator"] },
           compare: "body",
         },
         {
           as: "admin",
           method: "PUT",
-          path: "/api/access/users/u9/groups",
-          requestBody: { groupIds: ["g3"] },
+          path: "/api/access/users/00000001-0000-7000-8000-000000000009/groups",
+          requestBody: { groupIds: ["00000003-0000-7000-8000-000000000003"] },
           compare: "body",
         },
         {
@@ -150,7 +150,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/access/users/u3/roles",
+          path: "/api/access/users/00000001-0000-7000-8000-000000000003/roles",
           requestBody: { roleIds: [] },
           compare: "code",
         },

@@ -84,7 +84,7 @@ export const requestQueryParams = {
   properties: "p.",
 } as const satisfies Record<keyof RequestQuery, string>;
 
-const idValueSchema = z.string().min(1);
+const idValueSchema = z.uuid();
 
 const requestFieldSchemas = {
   decisions: proposalDecisionSchema,
@@ -231,7 +231,7 @@ export const requestGroupSchema = z.discriminatedUnion("kind", [
   }),
   z.object({
     kind: z.literal("requester"),
-    userId: z.string(),
+    userId: z.uuid(),
     // Rows in the group someone else asked for too.
     sharedCount: z.number().int(),
     ...groupCounts,
@@ -250,13 +250,13 @@ export const requestPageSchema = z.object({
   // Each field's values with a match, counted over every other active filter.
   facets: z.object({
     decisions: facetCountsOf(proposalDecisionSchema),
-    custodyIds: facetCountsOf(z.string()),
+    custodyIds: facetCountsOf(z.uuid()),
     documentTypes: facetCountsOf(documentTypeSchema),
-    projectIds: facetCountsOf(z.string()),
+    projectIds: facetCountsOf(z.uuid()),
     existingCopies: facetCountsOf(existingCopyStateSchema),
-    askerIds: facetCountsOf(z.string()),
-    batchIds: facetCountsOf(z.string()),
-    sources: facetCountsOf(z.string()),
+    askerIds: facetCountsOf(z.uuid()),
+    batchIds: facetCountsOf(z.uuid()),
+    sources: facetCountsOf(z.uuid()),
     askerCounts: facetCountsOf(askerCountSchema),
     afterProjectApproval: facetCountsOf(answerSchema),
   } satisfies Record<RequestListField, z.ZodType>),
@@ -306,7 +306,7 @@ export const bulkApprovalSchema = z.object({
 export type BulkApproval = z.infer<typeof bulkApprovalSchema>;
 
 export const decisionResultSchema = z.object({
-  documentId: z.string(),
+  documentId: z.uuid(),
   decision: z.enum(["Approved", "Denied"]),
   // Every open ask the decision covered.
   askCount: z.number().int(),
@@ -317,8 +317,8 @@ export type DecisionResult = z.infer<typeof decisionResultSchema>;
 // The caller's ask it took back, their only open one on the document (LC-REQ-check): Withdrawn
 // from then on, and asking again makes a new request (LC-REQ-final).
 export const withdrawalResultSchema = z.object({
-  documentId: z.string(),
-  requestId: z.string(),
+  documentId: z.uuid(),
+  requestId: z.uuid(),
 });
 
 export type WithdrawalResult = z.infer<typeof withdrawalResultSchema>;

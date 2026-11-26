@@ -4,6 +4,7 @@
 // ingest, so they stay being added.
 
 import type { BatchRetryResult } from "@vera/contract/additions";
+import { newId } from "@vera/contract/ids";
 import { batchIdOf, currentIterationOf } from "@vera/domain/documents";
 import type { Iteration, Session } from "@vera/domain/entities";
 import { scopeOfIteration } from "@vera/domain/iterations";
@@ -51,7 +52,7 @@ export function retryBatch(session: Session, batchId: string): Outcome<BatchRetr
   }
 
   const now = new Date().toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   for (const iteration of retried) {
     const attempts = (iteration.ingestFailure?.attempts ?? 0) + 1;
     // The last failure is kept with the count, so the record still says what went wrong before.

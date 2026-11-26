@@ -11,7 +11,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -20,25 +20,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -47,34 +47,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -83,25 +83,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -110,7 +110,7 @@
               "parentId": null
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -125,7 +125,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U1>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -134,7 +134,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U2>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -143,7 +143,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U3>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -152,7 +152,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U4>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -160,39 +160,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U12>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U5>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -200,33 +200,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U6>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -234,33 +234,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -268,33 +268,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -303,7 +303,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U9>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -312,7 +312,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U10>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -321,7 +321,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U11>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -329,17 +329,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U14>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U11>",
                       "name": "Maps"
                     }
                   }
@@ -347,7 +347,7 @@
               }
             ],
             "mix": {
-              "mixId": "<U1>",
+              "mixId": "<U15>",
               "mixName": "House mix",
               "intention": {
                 "description": "All digitized work from the reporting baseline.",
@@ -356,13 +356,13 @@
                 },
                 "projectId": null,
                 "scopeCategoryId": null,
-                "distributionId": "<U1>",
+                "distributionId": "<U15>",
                 "targetPages": null,
                 "endsOn": null,
                 "isOverall": true,
                 "templateId": null,
                 "archived": null,
-                "id": "i4",
+                "id": "<U16>",
                 "name": "Overall output",
                 "countsFrom": "2019-01-01"
               },
@@ -371,7 +371,7 @@
               "noShareIds": [],
               "nodes": [
                 {
-                  "categoryId": "c1",
+                  "categoryId": "<U1>",
                   "share": 35,
                   "ofWhole": 35,
                   "actual": null,
@@ -379,7 +379,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c11",
+                  "categoryId": "<U2>",
                   "share": 40,
                   "ofWhole": 14,
                   "actual": null,
@@ -387,7 +387,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c12",
+                  "categoryId": "<U3>",
                   "share": 60,
                   "ofWhole": 21,
                   "actual": null,
@@ -395,7 +395,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c2",
+                  "categoryId": "<U4>",
                   "share": 45,
                   "ofWhole": 45,
                   "actual": null,
@@ -403,7 +403,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c21",
+                  "categoryId": "<U5>",
                   "share": 30,
                   "ofWhole": 13.5,
                   "actual": null,
@@ -411,7 +411,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c22",
+                  "categoryId": "<U6>",
                   "share": 50,
                   "ofWhole": 22.5,
                   "actual": null,
@@ -419,7 +419,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c23",
+                  "categoryId": "<U7>",
                   "share": 20,
                   "ofWhole": 9,
                   "actual": null,
@@ -427,7 +427,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c3",
+                  "categoryId": "<U8>",
                   "share": 15,
                   "ofWhole": 15,
                   "actual": null,
@@ -435,7 +435,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c31",
+                  "categoryId": "<U9>",
                   "share": 60,
                   "ofWhole": 9,
                   "actual": null,
@@ -443,7 +443,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c32",
+                  "categoryId": "<U10>",
                   "share": 40,
                   "ofWhole": 6,
                   "actual": null,
@@ -451,7 +451,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c4",
+                  "categoryId": "<U11>",
                   "share": 5,
                   "ofWhole": 5,
                   "actual": null,
@@ -461,11 +461,11 @@
               ]
             },
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U1>",
+              "<U8>"
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -473,7 +473,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -482,25 +482,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -509,34 +509,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -545,25 +545,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -572,7 +572,7 @@
               "parentId": null
             }
           ],
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -587,7 +587,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U1>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -596,7 +596,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U2>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -605,7 +605,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U3>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -614,7 +614,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U4>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -622,39 +622,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U12>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U5>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -662,33 +662,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U6>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -696,33 +696,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -730,33 +730,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -765,7 +765,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U9>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -774,7 +774,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U10>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -783,7 +783,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U11>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -791,17 +791,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U14>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U11>",
                       "name": "Maps"
                     }
                   }
@@ -810,11 +810,11 @@
             ],
             "mix": null,
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U1>",
+              "<U8>"
             ]
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -822,7 +822,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -831,25 +831,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -858,34 +858,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -894,25 +894,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -921,7 +921,7 @@
               "parentId": null
             }
           ],
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -936,7 +936,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U1>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -945,7 +945,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U2>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -954,7 +954,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U3>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -963,7 +963,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U4>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -971,39 +971,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U12>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U5>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -1011,33 +1011,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U6>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -1045,33 +1045,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -1079,33 +1079,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U4>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -1114,7 +1114,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U9>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -1123,7 +1123,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U10>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -1132,7 +1132,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U11>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -1140,17 +1140,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U14>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U11>",
                       "name": "Maps"
                     }
                   }
@@ -1158,7 +1158,7 @@
               }
             ],
             "mix": {
-              "mixId": "<U1>",
+              "mixId": "<U15>",
               "mixName": "House mix",
               "intention": {
                 "description": "All digitized work from the reporting baseline.",
@@ -1167,13 +1167,13 @@
                 },
                 "projectId": null,
                 "scopeCategoryId": null,
-                "distributionId": "<U1>",
+                "distributionId": "<U15>",
                 "targetPages": null,
                 "endsOn": null,
                 "isOverall": true,
                 "templateId": null,
                 "archived": null,
-                "id": "i4",
+                "id": "<U16>",
                 "name": "Overall output",
                 "countsFrom": "2019-01-01"
               },
@@ -1182,7 +1182,7 @@
               "noShareIds": [],
               "nodes": [
                 {
-                  "categoryId": "c1",
+                  "categoryId": "<U1>",
                   "share": 35,
                   "ofWhole": 35,
                   "actual": null,
@@ -1190,7 +1190,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c11",
+                  "categoryId": "<U2>",
                   "share": 40,
                   "ofWhole": 14,
                   "actual": null,
@@ -1198,7 +1198,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c12",
+                  "categoryId": "<U3>",
                   "share": 60,
                   "ofWhole": 21,
                   "actual": null,
@@ -1206,7 +1206,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c2",
+                  "categoryId": "<U4>",
                   "share": 45,
                   "ofWhole": 45,
                   "actual": null,
@@ -1214,7 +1214,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c21",
+                  "categoryId": "<U5>",
                   "share": 30,
                   "ofWhole": 13.5,
                   "actual": null,
@@ -1222,7 +1222,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c22",
+                  "categoryId": "<U6>",
                   "share": 50,
                   "ofWhole": 22.5,
                   "actual": null,
@@ -1230,7 +1230,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c23",
+                  "categoryId": "<U7>",
                   "share": 20,
                   "ofWhole": 9,
                   "actual": null,
@@ -1238,7 +1238,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c3",
+                  "categoryId": "<U8>",
                   "share": 15,
                   "ofWhole": 15,
                   "actual": null,
@@ -1246,7 +1246,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c31",
+                  "categoryId": "<U9>",
                   "share": 60,
                   "ofWhole": 9,
                   "actual": null,
@@ -1254,7 +1254,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c32",
+                  "categoryId": "<U10>",
                   "share": 40,
                   "ofWhole": 6,
                   "actual": null,
@@ -1262,7 +1262,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c4",
+                  "categoryId": "<U11>",
                   "share": 5,
                   "ofWhole": 5,
                   "actual": null,
@@ -1272,11 +1272,11 @@
               ]
             },
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U1>",
+              "<U8>"
             ]
           },
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -1284,7 +1284,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -1293,25 +1293,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -1320,34 +1320,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -1356,25 +1356,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -1383,7 +1383,7 @@
               "parentId": null
             }
           ],
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -1396,7 +1396,7 @@
             "detail": "You may not read categories",
             "code": "forbidden"
           },
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -1404,7 +1404,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -1413,25 +1413,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -1440,34 +1440,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -1476,25 +1476,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -1503,7 +1503,7 @@
               "parentId": null
             }
           ],
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -1516,7 +1516,7 @@
             "detail": "You may not read categories",
             "code": "forbidden"
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -1524,7 +1524,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -1533,25 +1533,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -1560,34 +1560,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -1596,25 +1596,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -1623,7 +1623,7 @@
               "parentId": null
             }
           ],
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -1636,7 +1636,7 @@
             "detail": "You may not read categories",
             "code": "forbidden"
           },
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -1644,7 +1644,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -1653,25 +1653,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -1680,34 +1680,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -1716,25 +1716,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -1743,7 +1743,7 @@
               "parentId": null
             }
           ],
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         },
         {
           "method": "GET",
@@ -1756,11 +1756,11 @@
             "detail": "You may not read categories",
             "code": "forbidden"
           },
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         },
         {
           "method": "GET",
-          "path": "/api/categories/c22/impact",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022/impact",
           "status": 200,
           "body": {
             "documentCount": 6,
@@ -1768,7 +1768,7 @@
             "shares": [
               {
                 "mix": {
-                  "id": "<U1>",
+                  "id": "<U15>",
                   "name": "House mix"
                 },
                 "share": 50,
@@ -1776,7 +1776,7 @@
               },
               {
                 "mix": {
-                  "id": "<U2>",
+                  "id": "<U17>",
                   "name": "Periodicals push"
                 },
                 "share": 35,
@@ -1788,11 +1788,11 @@
             "scopedIntentions": [],
             "scopedIntentionCount": 0
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
-          "path": "/api/categories/c22/impact",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022/impact",
           "status": 404,
           "body": {
             "type": "https://vera.mzk.cz/problems/not_found",
@@ -1801,11 +1801,11 @@
             "detail": "No such category",
             "code": "not_found"
           },
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
-          "path": "/api/categories/c404/impact",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000404/impact",
           "status": 404,
           "body": {
             "type": "https://vera.mzk.cz/problems/not_found",
@@ -1814,7 +1814,7 @@
             "detail": "No such category",
             "code": "not_found"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -1828,7 +1828,7 @@
           "acceptLanguage": "cs",
           "body": [
             {
-              "id": "c1",
+              "id": "<U1>",
               "name": "Monografie",
               "names": {
                 "en": "Monographs",
@@ -1837,25 +1837,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U2>",
               "name": "19. století",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c12",
+              "id": "<U3>",
               "name": "20. století",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U1>"
             },
             {
-              "id": "c2",
+              "id": "<U4>",
               "name": "Periodika",
               "names": {
                 "en": "Periodicals",
@@ -1864,34 +1864,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U5>",
               "name": "Regionální",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c22",
+              "id": "<U6>",
               "name": "Národní",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c23",
+              "id": "<U7>",
               "name": "Odborné",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U4>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Rukopisy",
               "names": {
                 "en": "Manuscripts",
@@ -1900,25 +1900,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Středověké",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Raně novověké",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Mapy",
               "names": {
                 "en": "Maps",
@@ -1927,7 +1927,7 @@
               "parentId": null
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -1939,20 +1939,20 @@
           "path": "/api/categories",
           "status": 200,
           "body": {
-            "id": "c33",
+            "id": "<U1>",
             "name": "Recording child",
             "names": {
               "en": "Recording child"
             },
-            "parentId": "c2"
+            "parentId": "<U2>"
           },
           "requestBody": {
             "names": {
               "en": "Recording child"
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -1960,7 +1960,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U3>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -1969,25 +1969,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U4>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U3>"
             },
             {
-              "id": "c12",
+              "id": "<U5>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U3>"
             },
             {
-              "id": "c2",
+              "id": "<U2>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -1996,34 +1996,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U6>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U2>"
             },
             {
-              "id": "c22",
+              "id": "<U7>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U2>"
             },
             {
-              "id": "c23",
+              "id": "<U8>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U2>"
             },
             {
-              "id": "c3",
+              "id": "<U9>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -2032,25 +2032,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U10>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U9>"
             },
             {
-              "id": "c32",
+              "id": "<U11>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U9>"
             },
             {
-              "id": "c4",
+              "id": "<U12>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -2059,15 +2059,15 @@
               "parentId": null
             },
             {
-              "id": "c33",
+              "id": "<U1>",
               "name": "Recording child",
               "names": {
                 "en": "Recording child"
               },
-              "parentId": "c2"
+              "parentId": "<U2>"
             }
           ],
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -2082,7 +2082,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U3>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -2091,7 +2091,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U4>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -2100,7 +2100,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U5>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -2109,7 +2109,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U2>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -2117,39 +2117,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U13>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U6>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -2157,33 +2157,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -2191,33 +2191,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -2225,33 +2225,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U9>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -2260,7 +2260,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U10>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -2269,7 +2269,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U11>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -2278,7 +2278,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U12>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -2286,24 +2286,24 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U15>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U12>",
                       "name": "Maps"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c33",
+                "categoryId": "<U1>",
                 "documentCount": 0,
                 "pages": 0,
                 "deliveredPages": 0,
@@ -2311,26 +2311,26 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U2>",
                       "name": "Periodicals"
                     }
                   }
@@ -2339,11 +2339,11 @@
             ],
             "mix": null,
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U3>",
+              "<U9>"
             ]
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         }
       ]
     },
@@ -2352,23 +2352,23 @@
       "calls": [
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 200,
           "body": {
-            "id": "c23",
+            "id": "<U1>",
             "name": "Specialist press",
             "names": {
               "en": "Specialist press"
             },
-            "parentId": "c1"
+            "parentId": "<U2>"
           },
           "requestBody": {
             "names": {
               "en": "Specialist press"
             },
-            "parentId": "c1"
+            "parentId": "00000005-0000-7000-8000-000000000001"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -2376,7 +2376,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U2>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -2385,25 +2385,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U3>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U2>"
             },
             {
-              "id": "c12",
+              "id": "<U4>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U2>"
             },
             {
-              "id": "c2",
+              "id": "<U5>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -2412,33 +2412,33 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U6>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U5>"
             },
             {
-              "id": "c22",
+              "id": "<U7>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U5>"
             },
             {
-              "id": "c23",
+              "id": "<U1>",
               "name": "Specialist press",
               "names": {
                 "en": "Specialist press"
               },
-              "parentId": "c1"
+              "parentId": "<U2>"
             },
             {
-              "id": "c3",
+              "id": "<U8>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -2447,25 +2447,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U9>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c32",
+              "id": "<U10>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U8>"
             },
             {
-              "id": "c4",
+              "id": "<U11>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -2474,7 +2474,7 @@
               "parentId": null
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -2489,7 +2489,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U2>",
                 "documentCount": 13,
                 "pages": 4664,
                 "deliveredPages": 1240,
@@ -2498,7 +2498,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U3>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -2507,7 +2507,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U4>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -2516,7 +2516,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U5>",
                 "documentCount": 19,
                 "pages": 25487,
                 "deliveredPages": 5867,
@@ -2524,39 +2524,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U12>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U6>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -2564,33 +2564,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -2598,33 +2598,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U13>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U12>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U1>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -2633,7 +2633,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -2642,7 +2642,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U9>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -2651,7 +2651,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U10>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -2660,7 +2660,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U11>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -2668,17 +2668,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U14>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U14>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U11>",
                       "name": "Maps"
                     }
                   }
@@ -2686,7 +2686,7 @@
               }
             ],
             "mix": {
-              "mixId": "<U1>",
+              "mixId": "<U15>",
               "mixName": "House mix",
               "intention": {
                 "description": "All digitized work from the reporting baseline.",
@@ -2695,13 +2695,13 @@
                 },
                 "projectId": null,
                 "scopeCategoryId": null,
-                "distributionId": "<U1>",
+                "distributionId": "<U15>",
                 "targetPages": null,
                 "endsOn": null,
                 "isOverall": true,
                 "templateId": null,
                 "archived": null,
-                "id": "i4",
+                "id": "<U16>",
                 "name": "Overall output",
                 "countsFrom": "2019-01-01"
               },
@@ -2710,17 +2710,17 @@
               "noShareIds": [],
               "nodes": [
                 {
-                  "categoryId": "c1",
+                  "categoryId": "<U2>",
                   "share": 35,
                   "ofWhole": 35,
                   "actual": null,
                   "unallocated": 0,
                   "noShareIds": [
-                    "c23"
+                    "<U1>"
                   ]
                 },
                 {
-                  "categoryId": "c11",
+                  "categoryId": "<U3>",
                   "share": 40,
                   "ofWhole": 14,
                   "actual": null,
@@ -2728,7 +2728,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c12",
+                  "categoryId": "<U4>",
                   "share": 60,
                   "ofWhole": 21,
                   "actual": null,
@@ -2736,7 +2736,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c2",
+                  "categoryId": "<U5>",
                   "share": 45,
                   "ofWhole": 45,
                   "actual": null,
@@ -2744,7 +2744,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c21",
+                  "categoryId": "<U6>",
                   "share": 30,
                   "ofWhole": 13.5,
                   "actual": null,
@@ -2752,7 +2752,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c22",
+                  "categoryId": "<U7>",
                   "share": 50,
                   "ofWhole": 22.5,
                   "actual": null,
@@ -2760,7 +2760,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c23",
+                  "categoryId": "<U1>",
                   "share": null,
                   "ofWhole": null,
                   "actual": null,
@@ -2768,7 +2768,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c3",
+                  "categoryId": "<U8>",
                   "share": 15,
                   "ofWhole": 15,
                   "actual": null,
@@ -2776,7 +2776,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c31",
+                  "categoryId": "<U9>",
                   "share": 60,
                   "ofWhole": 9,
                   "actual": null,
@@ -2784,7 +2784,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c32",
+                  "categoryId": "<U10>",
                   "share": 40,
                   "ofWhole": 6,
                   "actual": null,
@@ -2792,7 +2792,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c4",
+                  "categoryId": "<U11>",
                   "share": 5,
                   "ofWhole": 5,
                   "actual": null,
@@ -2802,11 +2802,11 @@
               ]
             },
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U2>",
+              "<U8>"
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -2817,8 +2817,9 @@
           "method": "POST",
           "path": "/api/categories",
           "status": 200,
+          "capture": "$NEW_CATEGORY",
           "body": {
-            "id": "c33",
+            "id": "<U1>",
             "name": "Disposable category",
             "names": {
               "en": "Disposable category"
@@ -2831,13 +2832,13 @@
             },
             "parentId": null
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c33",
+          "path": "/api/categories/$NEW_CATEGORY",
           "status": 204,
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -2845,7 +2846,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U2>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -2854,25 +2855,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U3>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U2>"
             },
             {
-              "id": "c12",
+              "id": "<U4>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U2>"
             },
             {
-              "id": "c2",
+              "id": "<U5>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -2881,34 +2882,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U6>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U5>"
             },
             {
-              "id": "c22",
+              "id": "<U7>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U5>"
             },
             {
-              "id": "c23",
+              "id": "<U8>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U5>"
             },
             {
-              "id": "c3",
+              "id": "<U9>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -2917,25 +2918,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U10>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U9>"
             },
             {
-              "id": "c32",
+              "id": "<U11>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U9>"
             },
             {
-              "id": "c4",
+              "id": "<U12>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -2944,7 +2945,7 @@
               "parentId": null
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -2959,7 +2960,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U2>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -2968,7 +2969,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U3>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -2977,7 +2978,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U4>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -2986,7 +2987,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U5>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -2994,39 +2995,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U13>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U6>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -3034,33 +3035,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U7>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -3068,33 +3069,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -3102,33 +3103,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U9>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -3137,7 +3138,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U10>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -3146,7 +3147,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U11>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -3155,7 +3156,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U12>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -3163,17 +3164,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U15>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U12>",
                       "name": "Maps"
                     }
                   }
@@ -3181,7 +3182,7 @@
               }
             ],
             "mix": {
-              "mixId": "<U1>",
+              "mixId": "<U16>",
               "mixName": "House mix",
               "intention": {
                 "description": "All digitized work from the reporting baseline.",
@@ -3190,13 +3191,13 @@
                 },
                 "projectId": null,
                 "scopeCategoryId": null,
-                "distributionId": "<U1>",
+                "distributionId": "<U16>",
                 "targetPages": null,
                 "endsOn": null,
                 "isOverall": true,
                 "templateId": null,
                 "archived": null,
-                "id": "i4",
+                "id": "<U17>",
                 "name": "Overall output",
                 "countsFrom": "2019-01-01"
               },
@@ -3205,7 +3206,7 @@
               "noShareIds": [],
               "nodes": [
                 {
-                  "categoryId": "c1",
+                  "categoryId": "<U2>",
                   "share": 35,
                   "ofWhole": 35,
                   "actual": null,
@@ -3213,7 +3214,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c11",
+                  "categoryId": "<U3>",
                   "share": 40,
                   "ofWhole": 14,
                   "actual": null,
@@ -3221,7 +3222,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c12",
+                  "categoryId": "<U4>",
                   "share": 60,
                   "ofWhole": 21,
                   "actual": null,
@@ -3229,7 +3230,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c2",
+                  "categoryId": "<U5>",
                   "share": 45,
                   "ofWhole": 45,
                   "actual": null,
@@ -3237,7 +3238,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c21",
+                  "categoryId": "<U6>",
                   "share": 30,
                   "ofWhole": 13.5,
                   "actual": null,
@@ -3245,7 +3246,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c22",
+                  "categoryId": "<U7>",
                   "share": 50,
                   "ofWhole": 22.5,
                   "actual": null,
@@ -3253,7 +3254,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c23",
+                  "categoryId": "<U8>",
                   "share": 20,
                   "ofWhole": 9,
                   "actual": null,
@@ -3261,7 +3262,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c3",
+                  "categoryId": "<U9>",
                   "share": 15,
                   "ofWhole": 15,
                   "actual": null,
@@ -3269,7 +3270,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c31",
+                  "categoryId": "<U10>",
                   "share": 60,
                   "ofWhole": 9,
                   "actual": null,
@@ -3277,7 +3278,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c32",
+                  "categoryId": "<U11>",
                   "share": 40,
                   "ofWhole": 6,
                   "actual": null,
@@ -3285,7 +3286,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c4",
+                  "categoryId": "<U12>",
                   "share": 5,
                   "ofWhole": 5,
                   "actual": null,
@@ -3295,11 +3296,11 @@
               ]
             },
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U2>",
+              "<U9>"
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -3310,8 +3311,9 @@
           "method": "POST",
           "path": "/api/categories",
           "status": 200,
+          "capture": "$NEW_CATEGORY",
           "body": {
-            "id": "c33",
+            "id": "<U1>",
             "name": "Scoped leaf",
             "names": {
               "en": "Scoped leaf"
@@ -3324,7 +3326,7 @@
             },
             "parentId": null
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -3335,15 +3337,15 @@
               "funding": {
                 "kind": "any"
               },
-              "scopeCategoryId": "c33",
+              "scopeCategoryId": "<U1>",
               "countsFrom": "2026-07-01",
               "endsOn": "2026-12-31",
               "name": "Scoped leaf intention",
               "description": "",
               "targetPages": 1000,
-              "id": "i20",
+              "id": "<U2>",
               "projectId": null,
-              "distributionId": "<U1>",
+              "distributionId": "<U3>",
               "isOverall": false,
               "templateId": null,
               "archived": null
@@ -3363,13 +3365,13 @@
             "noPagesCount": 0,
             "project": null,
             "scope": {
-              "id": "c33",
+              "id": "<U1>",
               "path": [
                 "Scoped leaf"
               ]
             },
             "mix": {
-              "id": "<U1>",
+              "id": "<U3>",
               "name": "House mix",
               "revision": 4
             },
@@ -3378,7 +3380,7 @@
             "outOfBandCount": 0,
             "fill": [
               {
-                "categoryId": "c33",
+                "categoryId": "<U1>",
                 "share": 100,
                 "targetPages": 1000,
                 "plannedPages": 0,
@@ -3397,24 +3399,24 @@
             "funding": {
               "kind": "any"
             },
-            "scopeCategoryId": "c33",
+            "scopeCategoryId": "$NEW_CATEGORY",
             "countsFrom": "2026-07-01",
             "endsOn": "2026-12-31",
             "targetPages": 1000,
             "mix": {
               "kind": "use",
-              "mixId": "d1",
+              "mixId": "00000009-0000-7000-8000-000000000001",
               "revision": null
             }
           },
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c33",
+          "path": "/api/categories/$NEW_CATEGORY",
           "status": 409,
           "code": "category.scope",
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -3423,10 +3425,10 @@
       "calls": [
         {
           "method": "PUT",
-          "path": "/api/categories/c22/custody",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022/custody",
           "status": 200,
           "body": {
-            "categoryId": "c22",
+            "categoryId": "<U1>",
             "documentCount": 6,
             "pages": 10457,
             "deliveredPages": 3447,
@@ -3434,41 +3436,41 @@
             "grants": [
               {
                 "kind": "person",
-                "id": "u4",
+                "id": "<U2>",
                 "name": "Eva Horáková"
               }
             ],
             "reach": [
               {
-                "userId": "u1",
+                "userId": "<U3>",
                 "name": "Jana Nováková",
                 "group": {
-                  "id": "g1",
+                  "id": "<U4>",
                   "name": "Periodicals Curators"
                 },
                 "grantedOn": {
-                  "id": "c2",
+                  "id": "<U5>",
                   "name": "Periodicals"
                 }
               },
               {
-                "userId": "u8",
+                "userId": "<U6>",
                 "name": "Kateřina Novotná",
                 "group": {
-                  "id": "g1",
+                  "id": "<U4>",
                   "name": "Periodicals Curators"
                 },
                 "grantedOn": {
-                  "id": "c2",
+                  "id": "<U5>",
                   "name": "Periodicals"
                 }
               },
               {
-                "userId": "u4",
+                "userId": "<U2>",
                 "name": "Eva Horáková",
                 "group": null,
                 "grantedOn": {
-                  "id": "c22",
+                  "id": "<U1>",
                   "name": "National"
                 }
               }
@@ -3477,10 +3479,10 @@
           "requestBody": {
             "groupIds": [],
             "userIds": [
-              "u4"
+              "00000001-0000-7000-8000-000000000004"
             ]
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -3495,7 +3497,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U7>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -3504,7 +3506,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U8>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -3513,7 +3515,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U9>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -3522,7 +3524,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U5>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -3530,39 +3532,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U4>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U3>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U6>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U10>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -3570,33 +3572,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U3>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U6>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U1>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -3604,48 +3606,48 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u4",
+                    "id": "<U2>",
                     "name": "Eva Horáková"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U3>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U6>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u4",
+                    "userId": "<U2>",
                     "name": "Eva Horáková",
                     "group": null,
                     "grantedOn": {
-                      "id": "c22",
+                      "id": "<U1>",
                       "name": "National"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U11>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -3653,33 +3655,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U3>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U6>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U4>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U5>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U12>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -3688,7 +3690,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U13>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -3697,7 +3699,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U14>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -3706,7 +3708,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U15>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -3714,17 +3716,17 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U6>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U6>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U15>",
                       "name": "Maps"
                     }
                   }
@@ -3733,11 +3735,11 @@
             ],
             "mix": null,
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U7>",
+              "<U12>"
             ]
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         }
       ]
     },
@@ -3746,22 +3748,22 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/categories/c32/refine",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000032/refine",
           "status": 200,
           "body": {
-            "id": "c33",
+            "id": "<U1>",
             "name": "Before 1800",
             "names": {
               "en": "Before 1800"
             },
-            "parentId": "c32"
+            "parentId": "<U2>"
           },
           "requestBody": {
             "names": {
               "en": "Before 1800"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -3769,7 +3771,7 @@
           "status": 200,
           "body": [
             {
-              "id": "c1",
+              "id": "<U3>",
               "name": "Monographs",
               "names": {
                 "en": "Monographs",
@@ -3778,25 +3780,25 @@
               "parentId": null
             },
             {
-              "id": "c11",
+              "id": "<U4>",
               "name": "19th century",
               "names": {
                 "en": "19th century",
                 "cs": "19. století"
               },
-              "parentId": "c1"
+              "parentId": "<U3>"
             },
             {
-              "id": "c12",
+              "id": "<U5>",
               "name": "20th century",
               "names": {
                 "en": "20th century",
                 "cs": "20. století"
               },
-              "parentId": "c1"
+              "parentId": "<U3>"
             },
             {
-              "id": "c2",
+              "id": "<U6>",
               "name": "Periodicals",
               "names": {
                 "en": "Periodicals",
@@ -3805,34 +3807,34 @@
               "parentId": null
             },
             {
-              "id": "c21",
+              "id": "<U7>",
               "name": "Regional",
               "names": {
                 "en": "Regional",
                 "cs": "Regionální"
               },
-              "parentId": "c2"
+              "parentId": "<U6>"
             },
             {
-              "id": "c22",
+              "id": "<U8>",
               "name": "National",
               "names": {
                 "en": "National",
                 "cs": "Národní"
               },
-              "parentId": "c2"
+              "parentId": "<U6>"
             },
             {
-              "id": "c23",
+              "id": "<U9>",
               "name": "Specialist",
               "names": {
                 "en": "Specialist",
                 "cs": "Odborné"
               },
-              "parentId": "c2"
+              "parentId": "<U6>"
             },
             {
-              "id": "c3",
+              "id": "<U10>",
               "name": "Manuscripts",
               "names": {
                 "en": "Manuscripts",
@@ -3841,25 +3843,25 @@
               "parentId": null
             },
             {
-              "id": "c31",
+              "id": "<U11>",
               "name": "Medieval",
               "names": {
                 "en": "Medieval",
                 "cs": "Středověké"
               },
-              "parentId": "c3"
+              "parentId": "<U10>"
             },
             {
-              "id": "c32",
+              "id": "<U2>",
               "name": "Early modern",
               "names": {
                 "en": "Early modern",
                 "cs": "Raně novověké"
               },
-              "parentId": "c3"
+              "parentId": "<U10>"
             },
             {
-              "id": "c4",
+              "id": "<U12>",
               "name": "Maps",
               "names": {
                 "en": "Maps",
@@ -3868,15 +3870,15 @@
               "parentId": null
             },
             {
-              "id": "c33",
+              "id": "<U1>",
               "name": "Before 1800",
               "names": {
                 "en": "Before 1800"
               },
-              "parentId": "c32"
+              "parentId": "<U2>"
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -3891,7 +3893,7 @@
             },
             "nodes": [
               {
-                "categoryId": "c1",
+                "categoryId": "<U3>",
                 "documentCount": 7,
                 "pages": 2492,
                 "deliveredPages": 1240,
@@ -3900,7 +3902,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c11",
+                "categoryId": "<U4>",
                 "documentCount": 2,
                 "pages": 608,
                 "deliveredPages": 420,
@@ -3909,7 +3911,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c12",
+                "categoryId": "<U5>",
                 "documentCount": 5,
                 "pages": 1884,
                 "deliveredPages": 820,
@@ -3918,7 +3920,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c2",
+                "categoryId": "<U6>",
                 "documentCount": 25,
                 "pages": 27659,
                 "deliveredPages": 5867,
@@ -3926,39 +3928,39 @@
                 "grants": [
                   {
                     "kind": "group",
-                    "id": "g1",
+                    "id": "<U13>",
                     "name": "Periodicals Curators"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c21",
+                "categoryId": "<U7>",
                 "documentCount": 13,
                 "pages": 15030,
                 "deliveredPages": 2420,
@@ -3966,33 +3968,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c22",
+                "categoryId": "<U8>",
                 "documentCount": 6,
                 "pages": 10457,
                 "deliveredPages": 3447,
@@ -4000,33 +4002,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c23",
+                "categoryId": "<U9>",
                 "documentCount": 6,
                 "pages": 2172,
                 "deliveredPages": 0,
@@ -4034,33 +4036,33 @@
                 "grants": [],
                 "reach": [
                   {
-                    "userId": "u1",
+                    "userId": "<U14>",
                     "name": "Jana Nováková",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   },
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": {
-                      "id": "g1",
+                      "id": "<U13>",
                       "name": "Periodicals Curators"
                     },
                     "grantedOn": {
-                      "id": "c2",
+                      "id": "<U6>",
                       "name": "Periodicals"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c3",
+                "categoryId": "<U10>",
                 "documentCount": 6,
                 "pages": 2070,
                 "deliveredPages": 1258,
@@ -4069,7 +4071,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c31",
+                "categoryId": "<U11>",
                 "documentCount": 2,
                 "pages": 456,
                 "deliveredPages": 0,
@@ -4078,7 +4080,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c32",
+                "categoryId": "<U2>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -4087,7 +4089,7 @@
                 "reach": []
               },
               {
-                "categoryId": "c4",
+                "categoryId": "<U12>",
                 "documentCount": 3,
                 "pages": 612,
                 "deliveredPages": 610,
@@ -4095,24 +4097,24 @@
                 "grants": [
                   {
                     "kind": "person",
-                    "id": "u8",
+                    "id": "<U15>",
                     "name": "Kateřina Novotná"
                   }
                 ],
                 "reach": [
                   {
-                    "userId": "u8",
+                    "userId": "<U15>",
                     "name": "Kateřina Novotná",
                     "group": null,
                     "grantedOn": {
-                      "id": "c4",
+                      "id": "<U12>",
                       "name": "Maps"
                     }
                   }
                 ]
               },
               {
-                "categoryId": "c33",
+                "categoryId": "<U1>",
                 "documentCount": 4,
                 "pages": 1614,
                 "deliveredPages": 1258,
@@ -4122,7 +4124,7 @@
               }
             ],
             "mix": {
-              "mixId": "<U1>",
+              "mixId": "<U16>",
               "mixName": "House mix",
               "intention": {
                 "description": "All digitized work from the reporting baseline.",
@@ -4131,13 +4133,13 @@
                 },
                 "projectId": null,
                 "scopeCategoryId": null,
-                "distributionId": "<U1>",
+                "distributionId": "<U16>",
                 "targetPages": null,
                 "endsOn": null,
                 "isOverall": true,
                 "templateId": null,
                 "archived": null,
-                "id": "i4",
+                "id": "<U17>",
                 "name": "Overall output",
                 "countsFrom": "2019-01-01"
               },
@@ -4146,7 +4148,7 @@
               "noShareIds": [],
               "nodes": [
                 {
-                  "categoryId": "c1",
+                  "categoryId": "<U3>",
                   "share": 35,
                   "ofWhole": 35,
                   "actual": null,
@@ -4154,7 +4156,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c11",
+                  "categoryId": "<U4>",
                   "share": 40,
                   "ofWhole": 14,
                   "actual": null,
@@ -4162,7 +4164,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c12",
+                  "categoryId": "<U5>",
                   "share": 60,
                   "ofWhole": 21,
                   "actual": null,
@@ -4170,7 +4172,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c2",
+                  "categoryId": "<U6>",
                   "share": 45,
                   "ofWhole": 45,
                   "actual": null,
@@ -4178,7 +4180,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c21",
+                  "categoryId": "<U7>",
                   "share": 30,
                   "ofWhole": 13.5,
                   "actual": null,
@@ -4186,7 +4188,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c22",
+                  "categoryId": "<U8>",
                   "share": 50,
                   "ofWhole": 22.5,
                   "actual": null,
@@ -4194,7 +4196,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c23",
+                  "categoryId": "<U9>",
                   "share": 20,
                   "ofWhole": 9,
                   "actual": null,
@@ -4202,7 +4204,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c3",
+                  "categoryId": "<U10>",
                   "share": 15,
                   "ofWhole": 15,
                   "actual": null,
@@ -4210,7 +4212,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c31",
+                  "categoryId": "<U11>",
                   "share": 60,
                   "ofWhole": 9,
                   "actual": null,
@@ -4218,7 +4220,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c32",
+                  "categoryId": "<U2>",
                   "share": 40,
                   "ofWhole": 6,
                   "actual": null,
@@ -4226,7 +4228,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c4",
+                  "categoryId": "<U12>",
                   "share": 5,
                   "ofWhole": 5,
                   "actual": null,
@@ -4234,7 +4236,7 @@
                   "noShareIds": []
                 },
                 {
-                  "categoryId": "c33",
+                  "categoryId": "<U1>",
                   "share": 100,
                   "ofWhole": 6,
                   "actual": null,
@@ -4244,11 +4246,11 @@
               ]
             },
             "unheldIds": [
-              "c1",
-              "c3"
+              "<U3>",
+              "<U10>"
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -4270,9 +4272,9 @@
             "names": {
               "en": "No permission"
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -4282,16 +4284,16 @@
             "type": "https://vera.mzk.cz/problems/category.not_found",
             "title": "Not accepted",
             "status": 422,
-            "detail": "No category c404",
+            "detail": "No category 00000005-0000-7000-8000-000000000404",
             "code": "category.not_found"
           },
           "requestBody": {
             "names": {
               "en": "Missing parent"
             },
-            "parentId": "c404"
+            "parentId": "00000005-0000-7000-8000-000000000404"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -4308,9 +4310,9 @@
             "names": {
               "en": "Brno"
             },
-            "parentId": "c21"
+            "parentId": "00000005-0000-7000-8000-000000000021"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -4327,9 +4329,9 @@
             "names": {
               "en": "Regional"
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -4353,13 +4355,13 @@
             "names": {
               "en": " "
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 403,
           "body": {
             "type": "https://vera.mzk.cz/problems/forbidden",
@@ -4372,13 +4374,13 @@
             "names": {
               "en": "No permission"
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 422,
           "body": {
             "type": "https://vera.mzk.cz/problems/invalid",
@@ -4398,13 +4400,13 @@
             "names": {
               "en": " "
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c1",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000001",
           "status": 422,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.under_itself",
@@ -4417,32 +4419,32 @@
             "names": {
               "en": "Monographs"
             },
-            "parentId": "c11"
+            "parentId": "00000005-0000-7000-8000-000000000011"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 422,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.not_found",
             "title": "Not accepted",
             "status": 422,
-            "detail": "No category c404",
+            "detail": "No category 00000005-0000-7000-8000-000000000404",
             "code": "category.not_found"
           },
           "requestBody": {
             "names": {
               "en": "Specialist"
             },
-            "parentId": "c404"
+            "parentId": "00000005-0000-7000-8000-000000000404"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.holds_documents",
@@ -4455,13 +4457,13 @@
             "names": {
               "en": "Specialist"
             },
-            "parentId": "c21"
+            "parentId": "00000005-0000-7000-8000-000000000021"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c23",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000023",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.name_taken",
@@ -4474,20 +4476,27 @@
             "names": {
               "en": "Regional"
             },
-            "parentId": "c2"
+            "parentId": "00000005-0000-7000-8000-000000000002"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c21/custody",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000021/custody",
           "status": 422,
           "body": {
-            "type": "https://vera.mzk.cz/problems/category.custody_member_unknown",
+            "type": "https://vera.mzk.cz/problems/invalid",
             "title": "Not accepted",
             "status": 422,
-            "detail": "Custody goes to existing groups and people",
-            "code": "category.custody_member_unknown"
+            "detail": "Invalid UUID",
+            "code": "invalid",
+            "errors": [
+              {
+                "pointer": "/userIds/0",
+                "code": "invalid_format",
+                "detail": "Invalid UUID"
+              }
+            ]
           },
           "requestBody": {
             "groupIds": [],
@@ -4495,11 +4504,11 @@
               "missing"
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c11/custody",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000011/custody",
           "status": 403,
           "body": {
             "type": "https://vera.mzk.cz/problems/forbidden",
@@ -4512,11 +4521,11 @@
             "groupIds": [],
             "userIds": []
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "PUT",
-          "path": "/api/categories/c22/custody",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022/custody",
           "status": 422,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.custody_member_unknown",
@@ -4527,15 +4536,15 @@
           },
           "requestBody": {
             "groupIds": [
-              "g404"
+              "00000003-0000-7000-8000-000000000404"
             ],
             "userIds": []
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c22",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022",
           "status": 403,
           "body": {
             "type": "https://vera.mzk.cz/problems/forbidden",
@@ -4544,11 +4553,11 @@
             "detail": "You may not delete this category",
             "code": "forbidden"
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c3",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000003",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.has_children",
@@ -4557,11 +4566,11 @@
             "detail": "Only a category with nothing under it is deleted",
             "code": "category.has_children"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c21",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000021",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.holds_documents",
@@ -4570,11 +4579,11 @@
             "detail": "It holds documents; reclassify them first",
             "code": "category.holds_documents"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
-          "path": "/api/categories/c22",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000022",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.holds_documents",
@@ -4583,11 +4592,11 @@
             "detail": "It holds documents; reclassify them first",
             "code": "category.holds_documents"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/categories/c3/refine",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000003/refine",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/category.has_children",
@@ -4601,11 +4610,11 @@
               "en": "Refined child"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/categories/c3/refine",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000003/refine",
           "status": 403,
           "body": {
             "type": "https://vera.mzk.cz/problems/forbidden",
@@ -4619,11 +4628,11 @@
               "en": "No permission"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/categories/c32/refine",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000032/refine",
           "status": 422,
           "body": {
             "type": "https://vera.mzk.cz/problems/invalid",
@@ -4644,26 +4653,26 @@
               "en": " "
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/categories/c31/refine",
+          "path": "/api/categories/00000005-0000-7000-8000-000000000031/refine",
           "status": 200,
           "body": {
-            "id": "c33",
+            "id": "<U1>",
             "name": "Medieval",
             "names": {
               "en": "Medieval"
             },
-            "parentId": "c31"
+            "parentId": "<U2>"
           },
           "requestBody": {
             "names": {
               "en": "Medieval"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     }

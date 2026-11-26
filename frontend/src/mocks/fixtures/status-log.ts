@@ -1,17 +1,17 @@
 // The demo’s log converted to event codes; data is retained with each cause.
 import type { EventEntry } from "@vera/domain/events";
 
-export const statusLog: readonly EventEntry[] = [
+const statusLogFixtures: readonly EventEntry[] = [
   {
-    id: "E01",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa01",
     subjectKind: "iteration",
-    subjectId: "IT3",
+    subjectId: "00000018-0000-7000-8000-000000000003",
     at: "2026-06-20T14:02:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k1",
+    correlationId: "00000024-0000-7000-8000-000000000001",
     reason: {
       public: null,
       internal: "accepted, 22-page difference is not material.",
@@ -21,7 +21,7 @@ export const statusLog: readonly EventEntry[] = [
       defects: [
         {
           instance: {
-            id: "pi1",
+            id: "00000010-0000-7000-8000-000000000001",
             name: "MZK Aleph",
           },
           rule: "R02",
@@ -30,15 +30,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E02",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa02",
     subjectKind: "iteration",
-    subjectId: "IT3",
+    subjectId: "00000018-0000-7000-8000-000000000003",
     at: "2026-06-19T09:14:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "k2",
+    correlationId: "00000024-0000-7000-8000-000000000002",
     reason: {
       public: null,
       internal: null,
@@ -50,15 +50,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E108",
+    id: "00000019-0000-7000-8000-000000000108",
     subjectKind: "request",
-    subjectId: "R3",
+    subjectId: "00000017-0000-7000-8000-000000000003",
     at: "2026-06-17T16:40:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k3",
+    correlationId: "00000024-0000-7000-8000-000000000003",
     reason: {
       public: null,
       internal: "Category Periodicals / Regional, priority Urgent.",
@@ -66,21 +66,21 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.approved",
     data: {
       suggestion: null,
-      iterationId: "IT3",
+      iterationId: "00000018-0000-7000-8000-000000000003",
       isRescan: false,
       batchSize: 3,
     },
   },
   {
-    id: "E109",
+    id: "00000019-0000-7000-8000-000000000109",
     subjectKind: "request",
-    subjectId: "R14",
+    subjectId: "00000017-0000-7000-8000-000000000014",
     at: "2026-06-17T16:40:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k3",
+    correlationId: "00000024-0000-7000-8000-000000000003",
     reason: {
       public: null,
       internal: "Category Periodicals / Regional, priority Urgent.",
@@ -88,21 +88,21 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.approved",
     data: {
       suggestion: null,
-      iterationId: "IT3",
+      iterationId: "00000018-0000-7000-8000-000000000003",
       isRescan: false,
       batchSize: 3,
     },
   },
   {
-    id: "E110",
+    id: "00000019-0000-7000-8000-000000000110",
     subjectKind: "request",
-    subjectId: "R15",
+    subjectId: "00000017-0000-7000-8000-000000000015",
     at: "2026-06-17T16:40:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k3",
+    correlationId: "00000024-0000-7000-8000-000000000003",
     reason: {
       public: null,
       internal: "Category Periodicals / Regional, priority Urgent.",
@@ -110,20 +110,20 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.approved",
     data: {
       suggestion: null,
-      iterationId: "IT3",
+      iterationId: "00000018-0000-7000-8000-000000000003",
       isRescan: false,
       batchSize: 3,
     },
   },
   {
-    id: "E04",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa04",
     subjectKind: "iteration",
-    subjectId: "IT14",
+    subjectId: "00000018-0000-7000-8000-000000000014",
     at: "2026-06-21T06:04:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k15",
+    correlationId: "00000024-0000-7000-8000-000000000015",
     reason: {
       public: null,
       internal: "editor-in-chief died 1961, protected until 2031.",
@@ -138,15 +138,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E111",
+    id: "00000019-0000-7000-8000-000000000111",
     subjectKind: "request",
-    subjectId: "R8",
+    subjectId: "00000017-0000-7000-8000-000000000008",
     at: "2026-06-19T11:20:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k4",
+    correlationId: "00000024-0000-7000-8000-000000000004",
     reason: {
       public: null,
       internal:
@@ -155,20 +155,20 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.approved",
     data: {
       suggestion: null,
-      iterationId: "IT8",
+      iterationId: "00000018-0000-7000-8000-000000000008",
       isRescan: true,
       batchSize: 1,
     },
   },
   {
-    id: "E06",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa06",
     subjectKind: "iteration",
-    subjectId: "IT0",
+    subjectId: "00000018-0000-7000-8000-000000000000",
     at: "2019-11-14T09:30:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k0",
+    correlationId: "00000024-0000-7000-8000-000000000000",
     reason: {
       public: null,
       internal: null,
@@ -176,21 +176,21 @@ export const statusLog: readonly EventEntry[] = [
     code: "iteration.published",
     data: {
       link: {
-        id: "IT0-L1",
+        id: "ff000025-0000-7000-8000-9c99dc43857a",
         url: "https://kramerius.mzk.cz/view/uuid:demo8",
       },
     },
   },
   {
-    id: "E08",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa08",
     subjectKind: "request",
-    subjectId: "R20",
+    subjectId: "00000017-0000-7000-8000-000000000020",
     at: "2026-06-23T06:00:00Z",
     actor: {
       kind: "user",
-      userId: "a1",
+      userId: "00000002-0000-7000-8000-000000000001",
     },
-    correlationId: "k11",
+    correlationId: "00000024-0000-7000-8000-000000000011",
     reason: {
       public: null,
       internal: null,
@@ -198,21 +198,22 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0042",
+        id: "00000014-0000-7000-8000-000000000042",
+        number: "00000014-0000-7000-8000-000000000042",
         name: "harvest-2026-06-23",
       },
       source: null,
     },
   },
   {
-    id: "E09",
+    id: "00000019-0000-7000-8000-aaaaaaaaaa09",
     subjectKind: "iteration",
-    subjectId: "IT17",
+    subjectId: "00000018-0000-7000-8000-000000000017",
     at: "2026-06-19T08:41:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k12",
+    correlationId: "00000024-0000-7000-8000-000000000012",
     reason: {
       public: null,
       internal: null,
@@ -224,15 +225,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E112",
+    id: "00000019-0000-7000-8000-000000000112",
     subjectKind: "request",
-    subjectId: "R26",
+    subjectId: "00000017-0000-7000-8000-000000000026",
     at: "2026-06-22T15:10:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k13",
+    correlationId: "00000024-0000-7000-8000-000000000013",
     reason: {
       public: null,
       internal: "Over Kramerius: published. Existing scan is 150 dpi.",
@@ -240,20 +241,20 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.approved",
     data: {
       suggestion: null,
-      iterationId: "IT16",
+      iterationId: "00000018-0000-7000-8000-000000000016",
       isRescan: true,
       batchSize: 1,
     },
   },
   {
-    id: "E11",
+    id: "00000019-0000-7000-8000-000000000011",
     subjectKind: "iteration",
-    subjectId: "IT15",
+    subjectId: "00000018-0000-7000-8000-000000000015",
     at: "2026-06-24T07:00:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k14",
+    correlationId: "00000024-0000-7000-8000-000000000014",
     reason: {
       public: null,
       internal: null,
@@ -265,15 +266,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E12",
+    id: "00000019-0000-7000-8000-000000000012",
     subjectKind: "iteration",
-    subjectId: "IT9",
+    subjectId: "00000018-0000-7000-8000-000000000009",
     at: "2026-06-21T08:55:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k5",
+    correlationId: "00000024-0000-7000-8000-000000000005",
     reason: {
       public: null,
       internal: "Large-format scanner unavailable until Q4.",
@@ -284,15 +285,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E13",
+    id: "00000019-0000-7000-8000-000000000013",
     subjectKind: "iteration",
-    subjectId: "IT9",
+    subjectId: "00000018-0000-7000-8000-000000000009",
     at: "2026-06-20T17:02:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k6",
+    correlationId: "00000024-0000-7000-8000-000000000006",
     reason: {
       public: null,
       internal: null,
@@ -300,21 +301,21 @@ export const statusLog: readonly EventEntry[] = [
     code: "iteration.unlisted",
     data: {
       list: {
-        id: "L-2026-014",
+        id: "00000015-0000-7000-8000-000002026014",
         name: "Periodika — summer run",
       },
       why: "cancelled",
     },
   },
   {
-    id: "E14",
+    id: "00000019-0000-7000-8000-000000000014",
     subjectKind: "iteration",
-    subjectId: "IT7",
+    subjectId: "00000018-0000-7000-8000-000000000007",
     at: "2026-06-14T10:31:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k7",
+    correlationId: "00000024-0000-7000-8000-000000000007",
     reason: {
       public: null,
       internal: null,
@@ -326,15 +327,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E15",
+    id: "00000019-0000-7000-8000-000000000015",
     subjectKind: "iteration",
-    subjectId: "IT11",
+    subjectId: "00000018-0000-7000-8000-000000000011",
     at: "2026-06-20T13:44:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k8",
+    correlationId: "00000024-0000-7000-8000-000000000008",
     reason: {
       public: null,
       internal: "cannot plan capacity without a page count.",
@@ -344,7 +345,7 @@ export const statusLog: readonly EventEntry[] = [
       defects: [
         {
           instance: {
-            id: "pi1",
+            id: "00000010-0000-7000-8000-000000000001",
             name: "MZK Aleph",
           },
           rule: "R01",
@@ -353,14 +354,14 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E16",
+    id: "00000019-0000-7000-8000-000000000016",
     subjectKind: "iteration",
-    subjectId: "IT12",
+    subjectId: "00000018-0000-7000-8000-000000000012",
     at: "2026-06-12T09:00:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k9",
+    correlationId: "00000024-0000-7000-8000-000000000009",
     reason: {
       public: null,
       internal: "18 images delivered.",
@@ -368,20 +369,20 @@ export const statusLog: readonly EventEntry[] = [
     code: "iteration.digitized",
     data: {
       list: {
-        id: "L-2026-012",
+        id: "00000015-0000-7000-8000-000002026012",
         name: "Moravica — June",
       },
     },
   },
   {
-    id: "E17",
+    id: "00000019-0000-7000-8000-000000000017",
     subjectKind: "iteration",
-    subjectId: "IT18",
+    subjectId: "00000018-0000-7000-8000-000000000018",
     at: "2026-06-24T06:15:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k15",
+    correlationId: "00000024-0000-7000-8000-000000000015",
     reason: {
       public: null,
       internal: "New: Default ruleset R07 on 260$c. Page count R03 found again, still accepted.",
@@ -395,15 +396,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E18",
+    id: "00000019-0000-7000-8000-000000000018",
     subjectKind: "iteration",
-    subjectId: "IT18",
+    subjectId: "00000018-0000-7000-8000-000000000018",
     at: "2026-06-18T10:20:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k16",
+    correlationId: "00000024-0000-7000-8000-000000000016",
     reason: {
       public: null,
       internal: "an estimate is enough to plan a regional run.",
@@ -413,7 +414,7 @@ export const statusLog: readonly EventEntry[] = [
       defects: [
         {
           instance: {
-            id: "pi1",
+            id: "00000010-0000-7000-8000-000000000001",
             name: "MZK Aleph",
           },
           rule: "R03",
@@ -422,14 +423,14 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E19",
+    id: "00000019-0000-7000-8000-000000000019",
     subjectKind: "iteration",
-    subjectId: "IT19",
+    subjectId: "00000018-0000-7000-8000-000000000019",
     at: "2026-06-23T09:02:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k17",
+    correlationId: "00000024-0000-7000-8000-000000000017",
     reason: {
       public: null,
       internal: "Approved on arrival from Periodical gaps.",
@@ -438,15 +439,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E20",
+    id: "00000019-0000-7000-8000-000000000020",
     subjectKind: "list",
-    subjectId: "L-2026-015",
+    subjectId: "00000015-0000-7000-8000-000002026015",
     at: "2026-06-22T14:05:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k20",
+    correlationId: "00000024-0000-7000-8000-000000000020",
     reason: {
       public: null,
       internal:
@@ -462,15 +463,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E22",
+    id: "00000019-0000-7000-8000-000000000022",
     subjectKind: "list",
-    subjectId: "L-2026-014",
+    subjectId: "00000015-0000-7000-8000-000002026014",
     at: "2026-06-15T09:30:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k21",
+    correlationId: "00000024-0000-7000-8000-000000000021",
     reason: {
       public: null,
       internal: "22 Jun → 10 Jul · built by hand",
@@ -482,35 +483,41 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E23",
+    id: "00000019-0000-7000-8000-000000000023",
     subjectKind: "list",
-    subjectId: "L-2026-014",
+    subjectId: "00000015-0000-7000-8000-000002026014",
     at: "2026-06-15T09:30:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k21",
+    correlationId: "00000024-0000-7000-8000-000000000021",
     reason: {
       public: null,
       internal: null,
     },
     code: "list.members_changed",
     data: {
-      added: ["IT5", "IT21", "IT22", "IT23", "IT9"],
+      added: [
+        "00000018-0000-7000-8000-000000000005",
+        "00000018-0000-7000-8000-000000000021",
+        "00000018-0000-7000-8000-000000000022",
+        "00000018-0000-7000-8000-000000000023",
+        "00000018-0000-7000-8000-000000000009",
+      ],
       removed: [],
     },
   },
   {
-    id: "E24",
+    id: "00000019-0000-7000-8000-000000000024",
     subjectKind: "list",
-    subjectId: "L-2026-014",
+    subjectId: "00000015-0000-7000-8000-000002026014",
     at: "2026-06-20T17:02:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k6",
+    correlationId: "00000024-0000-7000-8000-000000000006",
     reason: {
       public: null,
       internal: "Mapa Moravy 1846 — large-format scanner unavailable until Q4",
@@ -518,19 +525,19 @@ export const statusLog: readonly EventEntry[] = [
     code: "list.members_changed",
     data: {
       added: [],
-      removed: ["IT9"],
+      removed: ["00000018-0000-7000-8000-000000000009"],
     },
   },
   {
-    id: "E25",
+    id: "00000019-0000-7000-8000-000000000025",
     subjectKind: "list",
-    subjectId: "L-2026-016",
+    subjectId: "00000015-0000-7000-8000-000002026016",
     at: "2026-06-24T15:40:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k22",
+    correlationId: "00000024-0000-7000-8000-000000000022",
     reason: {
       public: null,
       internal: "2 → 20 Nov · built by hand · empty",
@@ -542,15 +549,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E26",
+    id: "00000019-0000-7000-8000-000000000026",
     subjectKind: "list",
-    subjectId: "L-2026-012",
+    subjectId: "00000015-0000-7000-8000-000002026012",
     at: "2026-05-20T10:00:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k23",
+    correlationId: "00000024-0000-7000-8000-000000000023",
     reason: {
       public: null,
       internal: "1 → 19 Jun · built by hand",
@@ -562,35 +569,39 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E27",
+    id: "00000019-0000-7000-8000-000000000027",
     subjectKind: "list",
-    subjectId: "L-2026-012",
+    subjectId: "00000015-0000-7000-8000-000002026012",
     at: "2026-05-20T10:00:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k23",
+    correlationId: "00000024-0000-7000-8000-000000000023",
     reason: {
       public: null,
       internal: null,
     },
     code: "list.members_changed",
     data: {
-      added: ["IT1", "IT12", "IT20"],
+      added: [
+        "00000018-0000-7000-8000-000000000001",
+        "00000018-0000-7000-8000-000000000012",
+        "00000018-0000-7000-8000-000000000020",
+      ],
       removed: [],
     },
   },
   {
-    id: "E28",
+    id: "00000019-0000-7000-8000-000000000028",
     subjectKind: "project",
-    subjectId: "p1",
+    subjectId: "00000006-0000-7000-8000-000000000001",
     at: "2025-06-12T10:15:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k30",
+    correlationId: "00000024-0000-7000-8000-000000000030",
     reason: {
       public: null,
       internal: "1 Jul 2025 → 30 Jun 2027 · 6 000 pp",
@@ -599,34 +610,34 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E29",
+    id: "00000019-0000-7000-8000-000000000029",
     subjectKind: "project",
-    subjectId: "p1",
+    subjectId: "00000006-0000-7000-8000-000000000001",
     at: "2025-06-30T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k31",
+    correlationId: "00000024-0000-7000-8000-000000000031",
     reason: {
       public: null,
       internal: null,
     },
     code: "project.member_added",
     data: {
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
   },
   {
-    id: "E31",
+    id: "00000019-0000-7000-8000-000000000031",
     subjectKind: "project",
-    subjectId: "p2",
+    subjectId: "00000006-0000-7000-8000-000000000002",
     at: "2025-12-04T13:40:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k33",
+    correlationId: "00000024-0000-7000-8000-000000000033",
     reason: {
       public: null,
       internal: "1 Jan → 31 Dec 2026 · 3 000 pp",
@@ -635,15 +646,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E32",
+    id: "00000019-0000-7000-8000-000000000032",
     subjectKind: "project",
-    subjectId: "p3",
+    subjectId: "00000006-0000-7000-8000-000000000003",
     at: "2023-11-20T11:00:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k34",
+    correlationId: "00000024-0000-7000-8000-000000000034",
     reason: {
       public: null,
       internal: "1 Jan 2024 → 31 Dec 2025 · 1 200 pp",
@@ -652,15 +663,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E33",
+    id: "00000019-0000-7000-8000-000000000033",
     subjectKind: "project",
-    subjectId: "p3",
+    subjectId: "00000006-0000-7000-8000-000000000003",
     at: "2025-12-08T09:30:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k35",
+    correlationId: "00000024-0000-7000-8000-000000000035",
     reason: {
       public: null,
       internal: "the provider granted a closing year",
@@ -677,15 +688,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E34",
+    id: "00000019-0000-7000-8000-000000000034",
     subjectKind: "project",
-    subjectId: "p4",
+    subjectId: "00000006-0000-7000-8000-000000000004",
     at: "2026-06-18T14:20:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k36",
+    correlationId: "00000024-0000-7000-8000-000000000036",
     reason: {
       public: null,
       internal: "1 Sep 2026 → 31 Aug 2028 · 2 000 pp · no intention yet",
@@ -694,15 +705,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E35",
+    id: "00000019-0000-7000-8000-000000000035",
     subjectKind: "project",
-    subjectId: "p5",
+    subjectId: "00000006-0000-7000-8000-000000000005",
     at: "2024-12-02T10:00:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k37",
+    correlationId: "00000024-0000-7000-8000-000000000037",
     reason: {
       public: null,
       internal: "1 Jan → 31 Dec 2025 · 2 500 pp",
@@ -711,15 +722,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E36",
+    id: "00000019-0000-7000-8000-000000000036",
     subjectKind: "project",
-    subjectId: "p6",
+    subjectId: "00000006-0000-7000-8000-000000000006",
     at: "2024-02-14T09:10:00Z",
     actor: {
       kind: "user",
-      userId: "u2",
+      userId: "00000001-0000-7000-8000-000000000002",
     },
-    correlationId: "k38",
+    correlationId: "00000024-0000-7000-8000-000000000038",
     reason: {
       public: null,
       internal: "1 Mar 2024 → 30 Jun 2025 · 1 200 pp",
@@ -728,15 +739,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E37",
+    id: "00000019-0000-7000-8000-000000000037",
     subjectKind: "project",
-    subjectId: "p7",
+    subjectId: "00000006-0000-7000-8000-000000000007",
     at: "2021-12-10T15:30:00Z",
     actor: {
       kind: "user",
-      userId: "u3",
+      userId: "00000001-0000-7000-8000-000000000003",
     },
-    correlationId: "k39",
+    correlationId: "00000024-0000-7000-8000-000000000039",
     reason: {
       public: null,
       internal: "1 Jan 2022 → 31 Dec 2024 · 900 pp",
@@ -745,14 +756,14 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E38",
+    id: "00000019-0000-7000-8000-000000000038",
     subjectKind: "iteration",
-    subjectId: "IT1",
+    subjectId: "00000018-0000-7000-8000-000000000001",
     at: "2026-04-02T08:12:00Z",
     actor: {
       kind: "system",
     },
-    correlationId: "k10",
+    correlationId: "00000024-0000-7000-8000-000000000010",
     reason: {
       public: null,
       internal: null,
@@ -760,21 +771,21 @@ export const statusLog: readonly EventEntry[] = [
     code: "iteration.published",
     data: {
       link: {
-        id: "IT1-L1",
+        id: "ff000025-0000-7000-8000-2ece1ed609af",
         url: "https://kramerius.mzk.cz/view/uuid:demo",
       },
     },
   },
   {
-    id: "E39",
+    id: "00000019-0000-7000-8000-000000000039",
     subjectKind: "project",
-    subjectId: "p1",
+    subjectId: "00000006-0000-7000-8000-000000000001",
     at: "2025-06-30T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k40",
+    correlationId: "00000024-0000-7000-8000-000000000040",
     reason: {
       public: null,
       internal: null,
@@ -786,15 +797,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E40",
+    id: "00000019-0000-7000-8000-000000000040",
     subjectKind: "project",
-    subjectId: "p2",
+    subjectId: "00000006-0000-7000-8000-000000000002",
     at: "2025-12-15T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k41",
+    correlationId: "00000024-0000-7000-8000-000000000041",
     reason: {
       public: null,
       internal: null,
@@ -806,15 +817,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E41",
+    id: "00000019-0000-7000-8000-000000000041",
     subjectKind: "project",
-    subjectId: "p3",
+    subjectId: "00000006-0000-7000-8000-000000000003",
     at: "2023-12-04T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u3",
+      userId: "00000001-0000-7000-8000-000000000003",
     },
-    correlationId: "k42",
+    correlationId: "00000024-0000-7000-8000-000000000042",
     reason: {
       public: null,
       internal: null,
@@ -826,15 +837,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E42",
+    id: "00000019-0000-7000-8000-000000000042",
     subjectKind: "project",
-    subjectId: "p5",
+    subjectId: "00000006-0000-7000-8000-000000000005",
     at: "2024-12-09T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k43",
+    correlationId: "00000024-0000-7000-8000-000000000043",
     reason: {
       public: null,
       internal: null,
@@ -846,15 +857,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E43",
+    id: "00000019-0000-7000-8000-000000000043",
     subjectKind: "project",
-    subjectId: "p6",
+    subjectId: "00000006-0000-7000-8000-000000000006",
     at: "2024-02-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u3",
+      userId: "00000001-0000-7000-8000-000000000003",
     },
-    correlationId: "k44",
+    correlationId: "00000024-0000-7000-8000-000000000044",
     reason: {
       public: null,
       internal: null,
@@ -866,15 +877,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E44",
+    id: "00000019-0000-7000-8000-000000000044",
     subjectKind: "project",
-    subjectId: "p7",
+    subjectId: "00000006-0000-7000-8000-000000000007",
     at: "2021-12-10T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u3",
+      userId: "00000001-0000-7000-8000-000000000003",
     },
-    correlationId: "k45",
+    correlationId: "00000024-0000-7000-8000-000000000045",
     reason: {
       public: null,
       internal: null,
@@ -886,15 +897,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E45",
+    id: "00000019-0000-7000-8000-000000000045",
     subjectKind: "project",
-    subjectId: "p8",
+    subjectId: "00000006-0000-7000-8000-000000000008",
     at: "2026-06-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "k46",
+    correlationId: "00000024-0000-7000-8000-000000000046",
     reason: {
       public: null,
       internal: "1 Sep 2026 → 31 Aug 2027 · 800 pp · proposed",
@@ -903,15 +914,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E46",
+    id: "00000019-0000-7000-8000-000000000046",
     subjectKind: "project",
-    subjectId: "p9",
+    subjectId: "00000006-0000-7000-8000-000000000009",
     at: "2026-03-02T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "k47",
+    correlationId: "00000024-0000-7000-8000-000000000047",
     reason: {
       public: null,
       internal: "1 Apr → 31 Dec 2026 · 1 500 pp · proposed",
@@ -920,15 +931,15 @@ export const statusLog: readonly EventEntry[] = [
     data: {},
   },
   {
-    id: "E47",
+    id: "00000019-0000-7000-8000-000000000047",
     subjectKind: "project",
-    subjectId: "p9",
+    subjectId: "00000006-0000-7000-8000-000000000009",
     at: "2026-03-16T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "k48",
+    correlationId: "00000024-0000-7000-8000-000000000048",
     reason: {
       public: null,
       internal:
@@ -940,15 +951,15 @@ export const statusLog: readonly EventEntry[] = [
     },
   },
   {
-    id: "E48",
+    id: "00000019-0000-7000-8000-000000000048",
     subjectKind: "request",
-    subjectId: "R1",
+    subjectId: "00000017-0000-7000-8000-000000000001",
     at: "2026-03-11T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0009",
+    correlationId: "00000014-0000-7000-8000-000000000009",
     reason: {
       public: null,
       internal: null,
@@ -956,22 +967,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0009",
+        id: "00000014-0000-7000-8000-000000000009",
+        number: "00000014-0000-7000-8000-000000000009",
         name: "proposals-2026-03-11",
       },
       source: null,
     },
   },
   {
-    id: "E49",
+    id: "00000019-0000-7000-8000-000000000049",
     subjectKind: "request",
-    subjectId: "R2",
+    subjectId: "00000017-0000-7000-8000-000000000002",
     at: "2026-05-02T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0012",
+    correlationId: "00000014-0000-7000-8000-000000000012",
     reason: {
       public: null,
       internal: null,
@@ -979,22 +991,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0012",
+        id: "00000014-0000-7000-8000-000000000012",
+        number: "00000014-0000-7000-8000-000000000012",
         name: "proposals-2026-05-02",
       },
       source: null,
     },
   },
   {
-    id: "E50",
+    id: "00000019-0000-7000-8000-000000000050",
     subjectKind: "request",
-    subjectId: "R3",
+    subjectId: "00000017-0000-7000-8000-000000000003",
     at: "2026-06-17T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0031",
+    correlationId: "00000014-0000-7000-8000-000000000031",
     reason: {
       public: null,
       internal: null,
@@ -1002,22 +1015,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0031",
+        id: "00000014-0000-7000-8000-000000000031",
+        number: "00000014-0000-7000-8000-000000000031",
         name: "proposals-2026-06-17",
       },
       source: null,
     },
   },
   {
-    id: "E51",
+    id: "00000019-0000-7000-8000-000000000051",
     subjectKind: "request",
-    subjectId: "R4",
+    subjectId: "00000017-0000-7000-8000-000000000004",
     at: "2026-06-09T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0029",
+    correlationId: "00000014-0000-7000-8000-000000000029",
     reason: {
       public: null,
       internal: null,
@@ -1025,22 +1039,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0029",
+        id: "00000014-0000-7000-8000-000000000029",
+        number: "00000014-0000-7000-8000-000000000029",
         name: "proposals-2026-06-09",
       },
       source: null,
     },
   },
   {
-    id: "E52",
+    id: "00000019-0000-7000-8000-000000000052",
     subjectKind: "request",
-    subjectId: "R5",
+    subjectId: "00000017-0000-7000-8000-000000000005",
     at: "2026-06-21T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a1",
+      userId: "00000002-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0037",
+    correlationId: "00000014-0000-7000-8000-000000000037",
     reason: {
       public: null,
       internal: null,
@@ -1048,22 +1063,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0037",
+        id: "00000014-0000-7000-8000-000000000037",
+        number: "00000014-0000-7000-8000-000000000037",
         name: "harvest-2026-06-21",
       },
       source: null,
     },
   },
   {
-    id: "E53",
+    id: "00000019-0000-7000-8000-000000000053",
     subjectKind: "request",
-    subjectId: "R6",
+    subjectId: "00000017-0000-7000-8000-000000000006",
     at: "2026-04-02T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0120",
+    correlationId: "00000014-0000-7000-8000-000000000120",
     reason: {
       public: null,
       internal: null,
@@ -1071,22 +1087,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0120",
+        id: "00000014-0000-7000-8000-000000000120",
+        number: "00000014-0000-7000-8000-000000000120",
         name: "proposals-2026-04-02.csv",
       },
       source: null,
     },
   },
   {
-    id: "E54",
+    id: "00000019-0000-7000-8000-000000000054",
     subjectKind: "request",
-    subjectId: "R7",
+    subjectId: "00000017-0000-7000-8000-000000000007",
     at: "2026-06-14T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u7",
+      userId: "00000001-0000-7000-8000-000000000007",
     },
-    correlationId: "B-0138",
+    correlationId: "00000014-0000-7000-8000-000000000138",
     reason: {
       public: null,
       internal: null,
@@ -1094,22 +1111,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0138",
+        id: "00000014-0000-7000-8000-000000000138",
+        number: "00000014-0000-7000-8000-000000000138",
         name: "harvest / Periodical gaps",
       },
       source: null,
     },
   },
   {
-    id: "E55",
+    id: "00000019-0000-7000-8000-000000000055",
     subjectKind: "request",
-    subjectId: "R0",
+    subjectId: "00000017-0000-7000-8000-000000000000",
     at: "2019-03-12T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0001",
+    correlationId: "00000014-0000-7000-8000-000000000001",
     reason: {
       public: null,
       internal: null,
@@ -1117,22 +1135,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0001",
+        id: "00000014-0000-7000-8000-000000000001",
+        number: "00000014-0000-7000-8000-000000000001",
         name: "proposals-2019-03-12",
       },
       source: null,
     },
   },
   {
-    id: "E56",
+    id: "00000019-0000-7000-8000-000000000056",
     subjectKind: "request",
-    subjectId: "R8",
+    subjectId: "00000017-0000-7000-8000-000000000008",
     at: "2026-06-03T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0025",
+    correlationId: "00000014-0000-7000-8000-000000000025",
     reason: {
       public: null,
       internal: null,
@@ -1140,22 +1159,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0025",
+        id: "00000014-0000-7000-8000-000000000025",
+        number: "00000014-0000-7000-8000-000000000025",
         name: "harvest-2026-06-03",
       },
       source: null,
     },
   },
   {
-    id: "E57",
+    id: "00000019-0000-7000-8000-000000000057",
     subjectKind: "request",
-    subjectId: "R9",
+    subjectId: "00000017-0000-7000-8000-000000000009",
     at: "2026-06-08T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0028",
+    correlationId: "00000014-0000-7000-8000-000000000028",
     reason: {
       public: null,
       internal: null,
@@ -1163,22 +1183,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0028",
+        id: "00000014-0000-7000-8000-000000000028",
+        number: "00000014-0000-7000-8000-000000000028",
         name: "proposals-2026-06-08",
       },
       source: null,
     },
   },
   {
-    id: "E58",
+    id: "00000019-0000-7000-8000-000000000058",
     subjectKind: "request",
-    subjectId: "R10",
+    subjectId: "00000017-0000-7000-8000-000000000010",
     at: "2026-06-19T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0141",
+    correlationId: "00000014-0000-7000-8000-000000000141",
     reason: {
       public: null,
       internal: null,
@@ -1186,22 +1207,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0141",
+        id: "00000014-0000-7000-8000-000000000141",
+        number: "00000014-0000-7000-8000-000000000141",
         name: "proposals-2026-06-19.csv",
       },
       source: null,
     },
   },
   {
-    id: "E59",
+    id: "00000019-0000-7000-8000-000000000059",
     subjectKind: "request",
-    subjectId: "R11",
+    subjectId: "00000017-0000-7000-8000-000000000011",
     at: "2026-06-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0141",
+    correlationId: "00000014-0000-7000-8000-000000000141",
     reason: {
       public: null,
       internal: null,
@@ -1209,22 +1231,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0141",
+        id: "00000014-0000-7000-8000-000000000141",
+        number: "00000014-0000-7000-8000-000000000141",
         name: "proposals-2026-06-19.csv",
       },
       source: null,
     },
   },
   {
-    id: "E60",
+    id: "00000019-0000-7000-8000-000000000060",
     subjectKind: "request",
-    subjectId: "R12",
+    subjectId: "00000017-0000-7000-8000-000000000012",
     at: "2026-05-28T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0022",
+    correlationId: "00000014-0000-7000-8000-000000000022",
     reason: {
       public: null,
       internal: null,
@@ -1232,22 +1255,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0022",
+        id: "00000014-0000-7000-8000-000000000022",
+        number: "00000014-0000-7000-8000-000000000022",
         name: "proposals-2026-05-28",
       },
       source: null,
     },
   },
   {
-    id: "E61",
+    id: "00000019-0000-7000-8000-000000000061",
     subjectKind: "request",
-    subjectId: "R23",
+    subjectId: "00000017-0000-7000-8000-000000000023",
     at: "2026-06-21T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0142",
+    correlationId: "00000014-0000-7000-8000-000000000142",
     reason: {
       public: null,
       internal: null,
@@ -1255,22 +1279,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0142",
+        id: "00000014-0000-7000-8000-000000000142",
+        number: "00000014-0000-7000-8000-000000000142",
         name: "proposals-2026-06-21.csv",
       },
       source: null,
     },
   },
   {
-    id: "E62",
+    id: "00000019-0000-7000-8000-000000000062",
     subjectKind: "request",
-    subjectId: "R24",
+    subjectId: "00000017-0000-7000-8000-000000000024",
     at: "2026-06-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0142",
+    correlationId: "00000014-0000-7000-8000-000000000142",
     reason: {
       public: null,
       internal: null,
@@ -1278,22 +1303,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0142",
+        id: "00000014-0000-7000-8000-000000000142",
+        number: "00000014-0000-7000-8000-000000000142",
         name: "proposals-2026-06-21.csv",
       },
       source: null,
     },
   },
   {
-    id: "E63",
+    id: "00000019-0000-7000-8000-000000000063",
     subjectKind: "request",
-    subjectId: "R25",
+    subjectId: "00000017-0000-7000-8000-000000000025",
     at: "2026-06-22T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0040",
+    correlationId: "00000014-0000-7000-8000-000000000040",
     reason: {
       public: null,
       internal: null,
@@ -1301,22 +1327,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0040",
+        id: "00000014-0000-7000-8000-000000000040",
+        number: "00000014-0000-7000-8000-000000000040",
         name: "proposals-2026-06-22",
       },
       source: null,
     },
   },
   {
-    id: "E64",
+    id: "00000019-0000-7000-8000-000000000064",
     subjectKind: "request",
-    subjectId: "R26",
+    subjectId: "00000017-0000-7000-8000-000000000026",
     at: "2026-06-22T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u7",
+      userId: "00000001-0000-7000-8000-000000000007",
     },
-    correlationId: "B-0142",
+    correlationId: "00000014-0000-7000-8000-000000000142",
     reason: {
       public: null,
       internal: null,
@@ -1324,22 +1351,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0142",
+        id: "00000014-0000-7000-8000-000000000142",
+        number: "00000014-0000-7000-8000-000000000142",
         name: "proposals-2026-06-21.csv",
       },
       source: null,
     },
   },
   {
-    id: "E65",
+    id: "00000019-0000-7000-8000-000000000065",
     subjectKind: "request",
-    subjectId: "R27",
+    subjectId: "00000017-0000-7000-8000-000000000027",
     at: "2026-06-18T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0141",
+    correlationId: "00000014-0000-7000-8000-000000000141",
     reason: {
       public: null,
       internal: null,
@@ -1347,22 +1375,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0141",
+        id: "00000014-0000-7000-8000-000000000141",
+        number: "00000014-0000-7000-8000-000000000141",
         name: "proposals-2026-06-19.csv",
       },
       source: null,
     },
   },
   {
-    id: "E66",
+    id: "00000019-0000-7000-8000-000000000066",
     subjectKind: "request",
-    subjectId: "R38",
+    subjectId: "00000017-0000-7000-8000-000000000038",
     at: "2026-06-17T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0032",
+    correlationId: "00000014-0000-7000-8000-000000000032",
     reason: {
       public: null,
       internal: null,
@@ -1370,22 +1399,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0032",
+        id: "00000014-0000-7000-8000-000000000032",
+        number: "00000014-0000-7000-8000-000000000032",
         name: "proposals-2026-06-17",
       },
       source: null,
     },
   },
   {
-    id: "E67",
+    id: "00000019-0000-7000-8000-000000000067",
     subjectKind: "request",
-    subjectId: "R39",
+    subjectId: "00000017-0000-7000-8000-000000000039",
     at: "2026-06-23T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0043",
+    correlationId: "00000014-0000-7000-8000-000000000043",
     reason: {
       public: null,
       internal: null,
@@ -1393,22 +1423,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0043",
+        id: "00000014-0000-7000-8000-000000000043",
+        number: "00000014-0000-7000-8000-000000000043",
         name: "harvest-2026-06-23",
       },
       source: null,
     },
   },
   {
-    id: "E68",
+    id: "00000019-0000-7000-8000-000000000068",
     subjectKind: "request",
-    subjectId: "R40",
+    subjectId: "00000017-0000-7000-8000-000000000040",
     at: "2026-05-12T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0017",
+    correlationId: "00000014-0000-7000-8000-000000000017",
     reason: {
       public: null,
       internal: null,
@@ -1416,22 +1447,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0017",
+        id: "00000014-0000-7000-8000-000000000017",
+        number: "00000014-0000-7000-8000-000000000017",
         name: "proposals-2026-05-12",
       },
       source: null,
     },
   },
   {
-    id: "E69",
+    id: "00000019-0000-7000-8000-000000000069",
     subjectKind: "request",
-    subjectId: "R41",
+    subjectId: "00000017-0000-7000-8000-000000000041",
     at: "2026-04-28T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a1",
+      userId: "00000002-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0010",
+    correlationId: "00000014-0000-7000-8000-000000000010",
     reason: {
       public: null,
       internal: null,
@@ -1439,22 +1471,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0010",
+        id: "00000014-0000-7000-8000-000000000010",
+        number: "00000014-0000-7000-8000-000000000010",
         name: "harvest-2026-04-28",
       },
       source: null,
     },
   },
   {
-    id: "E70",
+    id: "00000019-0000-7000-8000-000000000070",
     subjectKind: "request",
-    subjectId: "R42",
+    subjectId: "00000017-0000-7000-8000-000000000042",
     at: "2026-05-06T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0014",
+    correlationId: "00000014-0000-7000-8000-000000000014",
     reason: {
       public: null,
       internal: null,
@@ -1462,22 +1495,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0014",
+        id: "00000014-0000-7000-8000-000000000014",
+        number: "00000014-0000-7000-8000-000000000014",
         name: "proposals-2026-05-06",
       },
       source: null,
     },
   },
   {
-    id: "E71",
+    id: "00000019-0000-7000-8000-000000000071",
     subjectKind: "request",
-    subjectId: "R43",
+    subjectId: "00000017-0000-7000-8000-000000000043",
     at: "2026-05-14T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0018",
+    correlationId: "00000014-0000-7000-8000-000000000018",
     reason: {
       public: null,
       internal: null,
@@ -1485,22 +1519,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0018",
+        id: "00000014-0000-7000-8000-000000000018",
+        number: "00000014-0000-7000-8000-000000000018",
         name: "proposals-2026-05-14",
       },
       source: null,
     },
   },
   {
-    id: "E72",
+    id: "00000019-0000-7000-8000-000000000072",
     subjectKind: "request",
-    subjectId: "R44",
+    subjectId: "00000017-0000-7000-8000-000000000044",
     at: "2026-04-30T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0011",
+    correlationId: "00000014-0000-7000-8000-000000000011",
     reason: {
       public: null,
       internal: null,
@@ -1508,22 +1543,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0011",
+        id: "00000014-0000-7000-8000-000000000011",
+        number: "00000014-0000-7000-8000-000000000011",
         name: "proposals-2026-04-30",
       },
       source: null,
     },
   },
   {
-    id: "E73",
+    id: "00000019-0000-7000-8000-000000000073",
     subjectKind: "request",
-    subjectId: "R45",
+    subjectId: "00000017-0000-7000-8000-000000000045",
     at: "2026-05-02T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0013",
+    correlationId: "00000014-0000-7000-8000-000000000013",
     reason: {
       public: null,
       internal: null,
@@ -1531,22 +1567,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0013",
+        id: "00000014-0000-7000-8000-000000000013",
+        number: "00000014-0000-7000-8000-000000000013",
         name: "harvest-2026-05-02",
       },
       source: null,
     },
   },
   {
-    id: "E74",
+    id: "00000019-0000-7000-8000-000000000074",
     subjectKind: "request",
-    subjectId: "R46",
+    subjectId: "00000017-0000-7000-8000-000000000046",
     at: "2026-05-26T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0021",
+    correlationId: "00000014-0000-7000-8000-000000000021",
     reason: {
       public: null,
       internal: null,
@@ -1554,22 +1591,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0021",
+        id: "00000014-0000-7000-8000-000000000021",
+        number: "00000014-0000-7000-8000-000000000021",
         name: "proposals-2026-05-26",
       },
       source: null,
     },
   },
   {
-    id: "E75",
+    id: "00000019-0000-7000-8000-000000000075",
     subjectKind: "request",
-    subjectId: "R47",
+    subjectId: "00000017-0000-7000-8000-000000000047",
     at: "2026-05-09T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0015",
+    correlationId: "00000014-0000-7000-8000-000000000015",
     reason: {
       public: null,
       internal: null,
@@ -1577,22 +1615,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0015",
+        id: "00000014-0000-7000-8000-000000000015",
+        number: "00000014-0000-7000-8000-000000000015",
         name: "proposals-2026-05-09",
       },
       source: null,
     },
   },
   {
-    id: "E76",
+    id: "00000019-0000-7000-8000-000000000076",
     subjectKind: "request",
-    subjectId: "R48",
+    subjectId: "00000017-0000-7000-8000-000000000048",
     at: "2026-06-01T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0023",
+    correlationId: "00000014-0000-7000-8000-000000000023",
     reason: {
       public: null,
       internal: null,
@@ -1600,22 +1639,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0023",
+        id: "00000014-0000-7000-8000-000000000023",
+        number: "00000014-0000-7000-8000-000000000023",
         name: "harvest-2026-06-01",
       },
       source: null,
     },
   },
   {
-    id: "E77",
+    id: "00000019-0000-7000-8000-000000000077",
     subjectKind: "request",
-    subjectId: "R49",
+    subjectId: "00000017-0000-7000-8000-000000000049",
     at: "2026-06-04T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u7",
+      userId: "00000001-0000-7000-8000-000000000007",
     },
-    correlationId: "B-0027",
+    correlationId: "00000014-0000-7000-8000-000000000027",
     reason: {
       public: null,
       internal: null,
@@ -1623,22 +1663,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0027",
+        id: "00000014-0000-7000-8000-000000000027",
+        number: "00000014-0000-7000-8000-000000000027",
         name: "proposals-2026-06-04",
       },
       source: null,
     },
   },
   {
-    id: "E78",
+    id: "00000019-0000-7000-8000-000000000078",
     subjectKind: "request",
-    subjectId: "R50",
+    subjectId: "00000017-0000-7000-8000-000000000050",
     at: "2026-05-21T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0020",
+    correlationId: "00000014-0000-7000-8000-000000000020",
     reason: {
       public: null,
       internal: null,
@@ -1646,22 +1687,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0020",
+        id: "00000014-0000-7000-8000-000000000020",
+        number: "00000014-0000-7000-8000-000000000020",
         name: "proposals-2026-05-21",
       },
       source: null,
     },
   },
   {
-    id: "E79",
+    id: "00000019-0000-7000-8000-000000000079",
     subjectKind: "request",
-    subjectId: "R51",
+    subjectId: "00000017-0000-7000-8000-000000000051",
     at: "2026-05-18T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0019",
+    correlationId: "00000014-0000-7000-8000-000000000019",
     reason: {
       public: null,
       internal: null,
@@ -1669,22 +1711,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0019",
+        id: "00000014-0000-7000-8000-000000000019",
+        number: "00000014-0000-7000-8000-000000000019",
         name: "proposals-2026-05-18",
       },
       source: null,
     },
   },
   {
-    id: "E80",
+    id: "00000019-0000-7000-8000-000000000080",
     subjectKind: "request",
-    subjectId: "R52",
+    subjectId: "00000017-0000-7000-8000-000000000052",
     at: "2026-05-11T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0016",
+    correlationId: "00000014-0000-7000-8000-000000000016",
     reason: {
       public: null,
       internal: null,
@@ -1692,22 +1735,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0016",
+        id: "00000014-0000-7000-8000-000000000016",
+        number: "00000014-0000-7000-8000-000000000016",
         name: "proposals-2026-05-11",
       },
       source: null,
     },
   },
   {
-    id: "E81",
+    id: "00000019-0000-7000-8000-000000000081",
     subjectKind: "request",
-    subjectId: "R53",
+    subjectId: "00000017-0000-7000-8000-000000000053",
     at: "2026-06-03T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0024",
+    correlationId: "00000014-0000-7000-8000-000000000024",
     reason: {
       public: null,
       internal: null,
@@ -1715,22 +1759,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0024",
+        id: "00000014-0000-7000-8000-000000000024",
+        number: "00000014-0000-7000-8000-000000000024",
         name: "proposals-2026-06-03",
       },
       source: null,
     },
   },
   {
-    id: "E82",
+    id: "00000019-0000-7000-8000-000000000082",
     subjectKind: "request",
-    subjectId: "R54",
+    subjectId: "00000017-0000-7000-8000-000000000054",
     at: "2025-01-14T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0006",
+    correlationId: "00000014-0000-7000-8000-000000000006",
     reason: {
       public: null,
       internal: null,
@@ -1738,22 +1783,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0006",
+        id: "00000014-0000-7000-8000-000000000006",
+        number: "00000014-0000-7000-8000-000000000006",
         name: "proposals-2025-01-14",
       },
       source: null,
     },
   },
   {
-    id: "E83",
+    id: "00000019-0000-7000-8000-000000000083",
     subjectKind: "request",
-    subjectId: "R55",
+    subjectId: "00000017-0000-7000-8000-000000000055",
     at: "2025-03-03T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0007",
+    correlationId: "00000014-0000-7000-8000-000000000007",
     reason: {
       public: null,
       internal: null,
@@ -1761,22 +1807,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0007",
+        id: "00000014-0000-7000-8000-000000000007",
+        number: "00000014-0000-7000-8000-000000000007",
         name: "proposals-2025-03-03",
       },
       source: null,
     },
   },
   {
-    id: "E84",
+    id: "00000019-0000-7000-8000-000000000084",
     subjectKind: "request",
-    subjectId: "R56",
+    subjectId: "00000017-0000-7000-8000-000000000056",
     at: "2025-03-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0008",
+    correlationId: "00000014-0000-7000-8000-000000000008",
     reason: {
       public: null,
       internal: null,
@@ -1784,22 +1831,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0008",
+        id: "00000014-0000-7000-8000-000000000008",
+        number: "00000014-0000-7000-8000-000000000008",
         name: "proposals-2025-03-20",
       },
       source: null,
     },
   },
   {
-    id: "E85",
+    id: "00000019-0000-7000-8000-000000000085",
     subjectKind: "request",
-    subjectId: "R57",
+    subjectId: "00000017-0000-7000-8000-000000000057",
     at: "2024-03-11T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0004",
+    correlationId: "00000014-0000-7000-8000-000000000004",
     reason: {
       public: null,
       internal: null,
@@ -1807,22 +1855,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0004",
+        id: "00000014-0000-7000-8000-000000000004",
+        number: "00000014-0000-7000-8000-000000000004",
         name: "proposals-2024-03-11",
       },
       source: null,
     },
   },
   {
-    id: "E86",
+    id: "00000019-0000-7000-8000-000000000086",
     subjectKind: "request",
-    subjectId: "R58",
+    subjectId: "00000017-0000-7000-8000-000000000058",
     at: "2024-10-09T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0005",
+    correlationId: "00000014-0000-7000-8000-000000000005",
     reason: {
       public: null,
       internal: null,
@@ -1830,22 +1879,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0005",
+        id: "00000014-0000-7000-8000-000000000005",
+        number: "00000014-0000-7000-8000-000000000005",
         name: "proposals-2024-10-09",
       },
       source: null,
     },
   },
   {
-    id: "E87",
+    id: "00000019-0000-7000-8000-000000000087",
     subjectKind: "request",
-    subjectId: "R59",
+    subjectId: "00000017-0000-7000-8000-000000000059",
     at: "2022-02-02T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0002",
+    correlationId: "00000014-0000-7000-8000-000000000002",
     reason: {
       public: null,
       internal: null,
@@ -1853,22 +1903,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0002",
+        id: "00000014-0000-7000-8000-000000000002",
+        number: "00000014-0000-7000-8000-000000000002",
         name: "proposals-2022-02-02",
       },
       source: null,
     },
   },
   {
-    id: "E88",
+    id: "00000019-0000-7000-8000-000000000088",
     subjectKind: "request",
-    subjectId: "R60",
+    subjectId: "00000017-0000-7000-8000-000000000060",
     at: "2023-05-15T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u1",
+      userId: "00000001-0000-7000-8000-000000000001",
     },
-    correlationId: "B-0003",
+    correlationId: "00000014-0000-7000-8000-000000000003",
     reason: {
       public: null,
       internal: null,
@@ -1876,22 +1927,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0003",
+        id: "00000014-0000-7000-8000-000000000003",
+        number: "00000014-0000-7000-8000-000000000003",
         name: "proposals-2023-05-15",
       },
       source: null,
     },
   },
   {
-    id: "E89",
+    id: "00000019-0000-7000-8000-000000000089",
     subjectKind: "request",
-    subjectId: "R13",
+    subjectId: "00000017-0000-7000-8000-000000000013",
     at: "2026-06-04T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u7",
+      userId: "00000001-0000-7000-8000-000000000007",
     },
-    correlationId: "B-0026",
+    correlationId: "00000014-0000-7000-8000-000000000026",
     reason: {
       public: null,
       internal: null,
@@ -1899,22 +1951,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0026",
+        id: "00000014-0000-7000-8000-000000000026",
+        number: "00000014-0000-7000-8000-000000000026",
         name: "proposals-2026-06-04",
       },
       source: null,
     },
   },
   {
-    id: "E90",
+    id: "00000019-0000-7000-8000-000000000090",
     subjectKind: "request",
-    subjectId: "R14",
+    subjectId: "00000017-0000-7000-8000-000000000014",
     at: "2026-06-19T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0034",
+    correlationId: "00000014-0000-7000-8000-000000000034",
     reason: {
       public: null,
       internal: null,
@@ -1922,22 +1975,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0034",
+        id: "00000014-0000-7000-8000-000000000034",
+        number: "00000014-0000-7000-8000-000000000034",
         name: "proposals-2026-06-19",
       },
       source: null,
     },
   },
   {
-    id: "E91",
+    id: "00000019-0000-7000-8000-000000000091",
     subjectKind: "request",
-    subjectId: "R15",
+    subjectId: "00000017-0000-7000-8000-000000000015",
     at: "2026-06-20T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0035",
+    correlationId: "00000014-0000-7000-8000-000000000035",
     reason: {
       public: null,
       internal: null,
@@ -1945,22 +1999,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0035",
+        id: "00000014-0000-7000-8000-000000000035",
+        number: "00000014-0000-7000-8000-000000000035",
         name: "proposals-2026-06-20",
       },
       source: null,
     },
   },
   {
-    id: "E92",
+    id: "00000019-0000-7000-8000-000000000092",
     subjectKind: "request",
-    subjectId: "R16",
+    subjectId: "00000017-0000-7000-8000-000000000016",
     at: "2026-06-22T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0038",
+    correlationId: "00000014-0000-7000-8000-000000000038",
     reason: {
       public: null,
       internal: null,
@@ -1968,22 +2023,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0038",
+        id: "00000014-0000-7000-8000-000000000038",
+        number: "00000014-0000-7000-8000-000000000038",
         name: "proposals-2026-06-22",
       },
       source: null,
     },
   },
   {
-    id: "E93",
+    id: "00000019-0000-7000-8000-000000000093",
     subjectKind: "request",
-    subjectId: "R17",
+    subjectId: "00000017-0000-7000-8000-000000000017",
     at: "2026-06-22T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0039",
+    correlationId: "00000014-0000-7000-8000-000000000039",
     reason: {
       public: null,
       internal: null,
@@ -1991,22 +2047,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0039",
+        id: "00000014-0000-7000-8000-000000000039",
+        number: "00000014-0000-7000-8000-000000000039",
         name: "proposals-2026-06-22",
       },
       source: null,
     },
   },
   {
-    id: "E94",
+    id: "00000019-0000-7000-8000-000000000094",
     subjectKind: "request",
-    subjectId: "R18",
+    subjectId: "00000017-0000-7000-8000-000000000018",
     at: "2026-06-23T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u7",
+      userId: "00000001-0000-7000-8000-000000000007",
     },
-    correlationId: "B-0041",
+    correlationId: "00000014-0000-7000-8000-000000000041",
     reason: {
       public: null,
       internal: null,
@@ -2014,22 +2071,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0041",
+        id: "00000014-0000-7000-8000-000000000041",
+        number: "00000014-0000-7000-8000-000000000041",
         name: "proposals-2026-06-23",
       },
       source: null,
     },
   },
   {
-    id: "E95",
+    id: "00000019-0000-7000-8000-000000000095",
     subjectKind: "request",
-    subjectId: "R19",
+    subjectId: "00000017-0000-7000-8000-000000000019",
     at: "2026-06-21T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0036",
+    correlationId: "00000014-0000-7000-8000-000000000036",
     reason: {
       public: null,
       internal: null,
@@ -2037,22 +2095,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0036",
+        id: "00000014-0000-7000-8000-000000000036",
+        number: "00000014-0000-7000-8000-000000000036",
         name: "proposals-2026-06-21",
       },
       source: null,
     },
   },
   {
-    id: "E96",
+    id: "00000019-0000-7000-8000-000000000096",
     subjectKind: "request",
-    subjectId: "R21",
+    subjectId: "00000017-0000-7000-8000-000000000021",
     at: "2026-06-18T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u6",
+      userId: "00000001-0000-7000-8000-000000000006",
     },
-    correlationId: "B-0033",
+    correlationId: "00000014-0000-7000-8000-000000000033",
     reason: {
       public: null,
       internal: null,
@@ -2060,22 +2119,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0033",
+        id: "00000014-0000-7000-8000-000000000033",
+        number: "00000014-0000-7000-8000-000000000033",
         name: "proposals-2026-06-18",
       },
       source: null,
     },
   },
   {
-    id: "E97",
+    id: "00000019-0000-7000-8000-000000000097",
     subjectKind: "request",
-    subjectId: "R22",
+    subjectId: "00000017-0000-7000-8000-000000000022",
     at: "2026-06-10T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0030",
+    correlationId: "00000014-0000-7000-8000-000000000030",
     reason: {
       public: null,
       internal: null,
@@ -2083,22 +2143,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0030",
+        id: "00000014-0000-7000-8000-000000000030",
+        number: "00000014-0000-7000-8000-000000000030",
         name: "proposals-2026-06-10",
       },
       source: null,
     },
   },
   {
-    id: "E98",
+    id: "00000019-0000-7000-8000-000000000098",
     subjectKind: "request",
-    subjectId: "R28",
+    subjectId: "00000017-0000-7000-8000-000000000028",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0143",
+    correlationId: "00000014-0000-7000-8000-000000000143",
     reason: {
       public: null,
       internal: null,
@@ -2106,22 +2167,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0143",
+        id: "00000014-0000-7000-8000-000000000143",
+        number: "00000014-0000-7000-8000-000000000143",
         name: "shelf ST1-04",
       },
       source: null,
     },
   },
   {
-    id: "E99",
+    id: "00000019-0000-7000-8000-000000000099",
     subjectKind: "request",
-    subjectId: "R29",
+    subjectId: "00000017-0000-7000-8000-000000000029",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0143",
+    correlationId: "00000014-0000-7000-8000-000000000143",
     reason: {
       public: null,
       internal: null,
@@ -2129,22 +2191,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0143",
+        id: "00000014-0000-7000-8000-000000000143",
+        number: "00000014-0000-7000-8000-000000000143",
         name: "shelf ST1-04",
       },
       source: null,
     },
   },
   {
-    id: "E100",
+    id: "00000019-0000-7000-8000-000000000100",
     subjectKind: "request",
-    subjectId: "R30",
+    subjectId: "00000017-0000-7000-8000-000000000030",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0143",
+    correlationId: "00000014-0000-7000-8000-000000000143",
     reason: {
       public: null,
       internal: null,
@@ -2152,22 +2215,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0143",
+        id: "00000014-0000-7000-8000-000000000143",
+        number: "00000014-0000-7000-8000-000000000143",
         name: "shelf ST1-04",
       },
       source: null,
     },
   },
   {
-    id: "E101",
+    id: "00000019-0000-7000-8000-000000000101",
     subjectKind: "request",
-    subjectId: "R31",
+    subjectId: "00000017-0000-7000-8000-000000000031",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0143",
+    correlationId: "00000014-0000-7000-8000-000000000143",
     reason: {
       public: null,
       internal: null,
@@ -2175,22 +2239,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0143",
+        id: "00000014-0000-7000-8000-000000000143",
+        number: "00000014-0000-7000-8000-000000000143",
         name: "shelf ST1-04",
       },
       source: null,
     },
   },
   {
-    id: "E102",
+    id: "00000019-0000-7000-8000-000000000102",
     subjectKind: "request",
-    subjectId: "R32",
+    subjectId: "00000017-0000-7000-8000-000000000032",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u4",
+      userId: "00000001-0000-7000-8000-000000000004",
     },
-    correlationId: "B-0143",
+    correlationId: "00000014-0000-7000-8000-000000000143",
     reason: {
       public: null,
       internal: null,
@@ -2198,22 +2263,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0143",
+        id: "00000014-0000-7000-8000-000000000143",
+        number: "00000014-0000-7000-8000-000000000143",
         name: "shelf ST1-04",
       },
       source: null,
     },
   },
   {
-    id: "E103",
+    id: "00000019-0000-7000-8000-000000000103",
     subjectKind: "request",
-    subjectId: "R33",
+    subjectId: "00000017-0000-7000-8000-000000000033",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0144",
+    correlationId: "00000014-0000-7000-8000-000000000144",
     reason: {
       public: null,
       internal: null,
@@ -2221,22 +2287,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0144",
+        id: "00000014-0000-7000-8000-000000000144",
+        number: "00000014-0000-7000-8000-000000000144",
         name: "brno-almanacs.txt",
       },
       source: null,
     },
   },
   {
-    id: "E104",
+    id: "00000019-0000-7000-8000-000000000104",
     subjectKind: "request",
-    subjectId: "R34",
+    subjectId: "00000017-0000-7000-8000-000000000034",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0144",
+    correlationId: "00000014-0000-7000-8000-000000000144",
     reason: {
       public: null,
       internal: null,
@@ -2244,22 +2311,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0144",
+        id: "00000014-0000-7000-8000-000000000144",
+        number: "00000014-0000-7000-8000-000000000144",
         name: "brno-almanacs.txt",
       },
       source: null,
     },
   },
   {
-    id: "E105",
+    id: "00000019-0000-7000-8000-000000000105",
     subjectKind: "request",
-    subjectId: "R35",
+    subjectId: "00000017-0000-7000-8000-000000000035",
     at: "2026-06-24T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "u5",
+      userId: "00000001-0000-7000-8000-000000000005",
     },
-    correlationId: "B-0144",
+    correlationId: "00000014-0000-7000-8000-000000000144",
     reason: {
       public: null,
       internal: null,
@@ -2267,22 +2335,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0144",
+        id: "00000014-0000-7000-8000-000000000144",
+        number: "00000014-0000-7000-8000-000000000144",
         name: "brno-almanacs.txt",
       },
       source: null,
     },
   },
   {
-    id: "E106",
+    id: "00000019-0000-7000-8000-000000000106",
     subjectKind: "request",
-    subjectId: "R36",
+    subjectId: "00000017-0000-7000-8000-000000000036",
     at: "2026-06-25T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0145",
+    correlationId: "00000014-0000-7000-8000-000000000145",
     reason: {
       public: null,
       internal: null,
@@ -2290,22 +2359,23 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0145",
+        id: "00000014-0000-7000-8000-000000000145",
+        number: "00000014-0000-7000-8000-000000000145",
         name: "ISSN sweep, 25 Jun",
       },
       source: null,
     },
   },
   {
-    id: "E107",
+    id: "00000019-0000-7000-8000-000000000107",
     subjectKind: "request",
-    subjectId: "R37",
+    subjectId: "00000017-0000-7000-8000-000000000037",
     at: "2026-06-25T09:00:00Z",
     actor: {
       kind: "user",
-      userId: "a2",
+      userId: "00000002-0000-7000-8000-000000000002",
     },
-    correlationId: "B-0145",
+    correlationId: "00000014-0000-7000-8000-000000000145",
     reason: {
       public: null,
       internal: null,
@@ -2313,10 +2383,24 @@ export const statusLog: readonly EventEntry[] = [
     code: "request.created",
     data: {
       batch: {
-        id: "B-0145",
+        id: "00000014-0000-7000-8000-000000000145",
+        number: "00000014-0000-7000-8000-000000000145",
         name: "ISSN sweep, 25 Jun",
       },
       source: null,
     },
   },
 ];
+
+export const statusLog: readonly EventEntry[] = statusLogFixtures.map((entry) => {
+  if (entry.code !== "request.created" || entry.data?.batch === null) return entry;
+  const batch = entry.data?.batch;
+  if (batch === undefined) return entry;
+  return {
+    ...entry,
+    data: {
+      ...entry.data,
+      batch: { ...batch, number: `B-${Number(batch.id.slice(-12))}` },
+    },
+  } as EventEntry;
+});

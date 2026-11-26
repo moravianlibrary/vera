@@ -115,7 +115,7 @@ export function SchedulesPage() {
 
           setParam(focusedScheduleParam, schedule.id);
           show({
-            title: t("schedulesPage.runStarted", { id: result.value.id }),
+            title: t("schedulesPage.runStarted", { id: result.value.number }),
             text: t("schedulesPage.runText", { name: schedule.name }),
             runId: result.value.id,
           });

@@ -9,6 +9,7 @@
 // window and target are the project's, changed on Projects, and it is never archived or deleted
 // on its own.
 
+import { newId } from "@vera/contract/ids";
 import type {
   FillRowView,
   IntentionDeletion,
@@ -156,6 +157,7 @@ function listsOf(planned: readonly Iteration[]): IntentionList[] {
       : [
           {
             id: list.id,
+            number: list.number,
             name: list.name,
             itemCount: items.length,
             pages: items.reduce((sum, iteration) => sum + (pagesOf(iteration) ?? 0), 0),
@@ -439,9 +441,8 @@ function nameRefusal(name: string, intentionId: string | null): Refusal | null {
     : null;
 }
 
-export function nextId(prefix: string, ids: readonly string[]): string {
-  const numbers = ids.map((id) => Number(id.slice(prefix.length)) || 0);
-  return `${prefix}${Math.max(0, ...numbers) + 1}`;
+export function nextId(_prefix: string, _ids: readonly string[]): string {
+  return newId();
 }
 
 // An intention that follows its mix's current revision stores no revision, as the seed's do.

@@ -10,7 +10,7 @@ import { parseListSearchParams, toListSearchParams } from "./lists";
 import { parseRequestSearchParams, toRequestSearchParams } from "./requests";
 import { parseRunSearchParams, toRunSearchParams } from "./tasks";
 
-const id = z.string().min(1);
+const id = z.uuid();
 
 const timestamp = z.iso.datetime({ offset: true });
 
@@ -30,20 +30,20 @@ const hookPayloadActorSchema = z.object({
 });
 
 const hookPayloadDocumentSchema = z.object({
-  catalogId: id,
+  catalogId: z.string(),
   unit: z.string().nullable(),
   title: z.string(),
-  type: id,
+  type: z.string(),
   shelfMark: z.string().nullable(),
-  identifiers: z.array(z.object({ type: id, value: z.string() })),
+  identifiers: z.array(z.object({ type: z.string(), value: z.string() })),
   pages: z.number().int().nonnegative().nullable(),
   properties: z.record(z.string(), z.unknown()),
   iteration: z
     .object({
       id,
-      progress: id,
+      progress: z.string(),
       category: id,
-      priority: id,
+      priority: z.string(),
       project: id.nullable(),
       list: id.nullable(),
       link: z.string().nullable(),
@@ -58,11 +58,13 @@ const hookPayloadEventSchema = z
     type: hookEventSchema,
     occurredAt: timestamp,
     correlationId: id,
-    subject: z.object({ kind: id, id, url: z.string().url() }),
-    changes: z.array(z.object({ field: id, from: z.unknown().optional(), to: z.unknown() })),
+    subject: z.object({ kind: z.string(), id: z.string(), url: z.string().url() }),
+    changes: z.array(
+      z.object({ field: z.string(), from: z.unknown().optional(), to: z.unknown() }),
+    ),
     cause: z.object({
       kind: z.enum(["act", "job", "date"]),
-      act: id.nullable(),
+      act: z.string().nullable(),
       run: z.object({ id, instance: z.object({ id, name: z.string() }) }).nullable(),
       actor: hookPayloadActorSchema,
       reason: z.object({
@@ -86,7 +88,7 @@ const hookPayloadEventSchema = z
         id,
         instance: z.object({ id, name: z.string() }),
         trigger: z.unknown(),
-        state: id,
+        state: z.string(),
         error: z.string().nullable(),
         items: count,
         done: count,

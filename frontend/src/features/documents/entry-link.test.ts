@@ -18,11 +18,15 @@ describe("entryAskOf", () => {
 
   it("keeps source and return when no item is named", () => {
     expect(
-      entryAskOf(new URLSearchParams("source=pi43&return=https%3A%2F%2Fwww.mzk.cz")),
+      entryAskOf(
+        new URLSearchParams(
+          "source=00000010-0000-7000-8000-000000000043&return=https%3A%2F%2Fwww.mzk.cz",
+        ),
+      ),
     ).toMatchObject({
       record: null,
       identifier: null,
-      sourceId: "pi43",
+      sourceId: "00000010-0000-7000-8000-000000000043",
       returnTo: "https://www.mzk.cz",
     });
   });

@@ -55,9 +55,17 @@ describe("listValidations", () => {
 
     const ids = await idsOf({});
 
-    expect(ids).toEqual(expect.arrayContaining(["IT13", "IT16", "IT11", "IT3", "IT14"]));
-    expect(ids).not.toContain("IT10"); // 20th-century monographs are not hers
-    expect(ids).not.toContain("IT12"); // nor early modern manuscripts
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "00000018-0000-7000-8000-000000000013",
+        "00000018-0000-7000-8000-000000000016",
+        "00000018-0000-7000-8000-000000000011",
+        "00000018-0000-7000-8000-000000000003",
+        "00000018-0000-7000-8000-000000000014",
+      ]),
+    );
+    expect(ids).not.toContain("00000018-0000-7000-8000-000000000010"); // 20th-century monographs are not hers
+    expect(ids).not.toContain("00000018-0000-7000-8000-000000000012"); // nor early modern manuscripts
   });
 
   it("shows an admin every category", async () => {
@@ -65,7 +73,13 @@ describe("listValidations", () => {
 
     const ids = await idsOf({});
 
-    expect(ids).toEqual(expect.arrayContaining(["IT10", "IT12", "IT6"]));
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "00000018-0000-7000-8000-000000000010",
+        "00000018-0000-7000-8000-000000000012",
+        "00000018-0000-7000-8000-000000000006",
+      ]),
+    );
   });
 
   it("puts what needs review first, the most urgent before the rest", async () => {
@@ -84,37 +98,57 @@ describe("listValidations", () => {
 
     const page = await listValidations({ forbidden: ["Yes"] });
 
-    expect(page.items.map((row) => row.iteration.id)).toEqual(["IT14"]);
+    expect(page.items.map((row) => row.iteration.id)).toEqual([
+      "00000018-0000-7000-8000-000000000014",
+    ]);
     expect(page.facets.reviews).toEqual([]); // a forbidden item has no review state
-    expect(await idsOf({ reviews: ["Needed"] })).not.toContain("IT14");
-    expect(await idsOf({ forbidden: ["No"] })).not.toContain("IT14");
+    expect(await idsOf({ reviews: ["Needed"] })).not.toContain(
+      "00000018-0000-7000-8000-000000000014",
+    );
+    expect(await idsOf({ forbidden: ["No"] })).not.toContain(
+      "00000018-0000-7000-8000-000000000014",
+    );
   });
 
   it("filters to rows with defects to rule on from the selected instance", async () => {
     signInAs("curator");
 
-    const page = await listValidations({ reviews: ["Needed"], instances: ["pi9"] });
+    const page = await listValidations({
+      reviews: ["Needed"],
+      instances: ["00000010-0000-7000-8000-000000000009"],
+    });
 
     expect(page.items.length).toBeGreaterThan(0);
     expect(
       page.items.every((row) =>
-        outstandingDefects(row.iteration).some((defect) => defect.instanceId === "pi9"),
+        outstandingDefects(row.iteration).some(
+          (defect) => defect.instanceId === "00000010-0000-7000-8000-000000000009",
+        ),
       ),
     ).toBe(true);
     const ids = page.items.map((row) => row.iteration.id);
-    expect(ids).toContain("IT16");
-    expect(ids).toContain("IT18"); // its page count was accepted; 260$c remains outstanding
+    expect(ids).toContain("00000018-0000-7000-8000-000000000016");
+    expect(ids).toContain("00000018-0000-7000-8000-000000000018"); // its page count was accepted; 260$c remains outstanding
   });
 
   it("matches a category's whole subtree and counts the outstanding defects", async () => {
     signInAs("curator");
 
-    const page = await listValidations({ categoryIds: ["c2"], reviews: ["Needed"] });
+    const page = await listValidations({
+      categoryIds: ["00000005-0000-7000-8000-000000000002"],
+      reviews: ["Needed"],
+    });
 
     expect(page.total).toBe(page.items.length);
     expect(page.outstandingTotal).toBeGreaterThanOrEqual(page.total);
     expect(
-      page.items.every((row) => ["c21", "c22", "c23"].includes(row.iteration.categoryId)),
+      page.items.every((row) =>
+        [
+          "00000005-0000-7000-8000-000000000021",
+          "00000005-0000-7000-8000-000000000022",
+          "00000005-0000-7000-8000-000000000023",
+        ].includes(row.iteration.categoryId),
+      ),
     ).toBe(true);
   });
 
@@ -129,8 +163,8 @@ describe("findValidation", () => {
   it("returns the iteration with its history, and nothing outside custody", async () => {
     signInAs("curator");
 
-    const detail = await findValidation("IT11");
-    const outside = await findValidation("IT10");
+    const detail = await findValidation("00000018-0000-7000-8000-000000000011");
+    const outside = await findValidation("00000018-0000-7000-8000-000000000010");
 
     expect(detail?.row.review).toBe("Denied");
     expect(eventEntry(detail?.log[0]).code).toBe("iteration.verdict_denied");
@@ -142,11 +176,11 @@ describe("verdicts", () => {
   it("accepts the outstanding set, and every gate passing makes it Ready", async () => {
     signInAs("curator");
 
-    const result = await acceptDefects("IT16", {
+    const result = await acceptDefects("00000018-0000-7000-8000-000000000016", {
       defectKeys: ["pi9:R03:pages"],
       note: "An estimate is enough here.",
     });
-    const detail = await findValidation("IT16");
+    const detail = await findValidation("00000018-0000-7000-8000-000000000016");
 
     expect(result.review).toBe("Approved");
     expect(result.progress).toBe("Ready");
@@ -157,25 +191,40 @@ describe("verdicts", () => {
     signInAs("curator");
 
     expect(
-      await statusOf(acceptDefects("IT19", { defectKeys: ["pi9:R01:pages"], note: null })),
+      await statusOf(
+        acceptDefects("00000018-0000-7000-8000-000000000019", {
+          defectKeys: ["pi9:R01:pages"],
+          note: null,
+        }),
+      ),
     ).toBe(409);
     expect(
-      await statusOf(acceptDefects("IT14", { defectKeys: ["pi10:R01:041$a"], note: null })),
+      await statusOf(
+        acceptDefects("00000018-0000-7000-8000-000000000014", {
+          defectKeys: ["pi10:R01:041$a"],
+          note: null,
+        }),
+      ),
     ).toBe(409);
     expect(
-      await statusOf(acceptDefects("IT10", { defectKeys: ["pi9:R03:245$a"], note: null })),
+      await statusOf(
+        acceptDefects("00000018-0000-7000-8000-000000000010", {
+          defectKeys: ["pi9:R03:245$a"],
+          note: null,
+        }),
+      ),
     ).toBe(404);
   });
 
   it("denies the defects picked, with what every asker reads", async () => {
     signInAs("curator");
 
-    const result = await denyDefects("IT13", {
+    const result = await denyDefects("00000018-0000-7000-8000-000000000013", {
       defectKeys: ["pi9:R07:260$c"],
       publicText: "The publication years are unclear on the record.",
       internalText: null,
     });
-    const detail = await findValidation("IT13");
+    const detail = await findValidation("00000018-0000-7000-8000-000000000013");
     const verdict = detail?.row.iteration.verdicts.at(-1);
 
     expect(result.review).toBe("Denied");
@@ -187,11 +236,17 @@ describe("verdicts", () => {
   it("revokes an acceptance: the defect is outstanding again and Ready is undone", async () => {
     signInAs("curator");
 
-    const result = await revokeAcceptance("IT3", { defectKeys: ["pi9:R02:pages"] });
+    const result = await revokeAcceptance("00000018-0000-7000-8000-000000000003", {
+      defectKeys: ["pi9:R02:pages"],
+    });
 
     expect(result.review).toBe("Needed");
     expect(result.progress).toBe("Enqueued"); // a gate fails after Ready (V14)
-    expect(await statusOf(revokeAcceptance("IT3", { defectKeys: ["pi9:R02:pages"] }))).toBe(409); // nothing is accepted now
+    expect(
+      await statusOf(
+        revokeAcceptance("00000018-0000-7000-8000-000000000003", { defectKeys: ["pi9:R02:pages"] }),
+      ),
+    ).toBe(409); // nothing is accepted now
   });
 });
 
@@ -280,18 +335,18 @@ describe("page count and recheck", () => {
   it("clears a page-count defect once someone counts the pages, so no verdict is needed", async () => {
     signInAs("curator");
 
-    const result = await enterPageCount("IT11", { pages: 312 });
+    const result = await enterPageCount("00000018-0000-7000-8000-000000000011", { pages: 312 });
 
     expect(result.clearedKeys).toEqual(["pi9:R01:pages"]);
     expect(result.review).toBeNull(); // the denial lapsed with its defect
     expect(result.progress).toBe("Ready");
-    expect(await findValidation("IT11")).toBeNull();
+    expect(await findValidation("00000018-0000-7000-8000-000000000011")).toBeNull();
   });
 
   it("clears what was repaired in the catalog and finds the rest again", async () => {
     signInAs("admin");
 
-    const result = await recheckIteration("IT10");
+    const result = await recheckIteration("00000018-0000-7000-8000-000000000010");
 
     expect(result.clearedKeys).toEqual(["pi9:R03:245$a"]);
     expect(result.review).toBe("Needed"); // 041$a is still missing in the catalog
@@ -300,7 +355,7 @@ describe("page count and recheck", () => {
   it("finds the same defects when nothing was repaired", async () => {
     signInAs("admin");
 
-    const result = await recheckIteration("IT19");
+    const result = await recheckIteration("00000018-0000-7000-8000-000000000019");
 
     expect(result.clearedKeys).toEqual([]);
     expect(result.review).toBe("Needed");
@@ -309,7 +364,7 @@ describe("page count and recheck", () => {
   it("runs after the scan too, and never moves progress back", async () => {
     signInAs("admin");
 
-    const result = await recheckIteration("IT12");
+    const result = await recheckIteration("00000018-0000-7000-8000-000000000012");
 
     expect(result.clearedKeys).toEqual(["pi9:R11:300$a"]);
     expect(result.progress).toBe("Digitized");
@@ -318,13 +373,17 @@ describe("page count and recheck", () => {
   it("refuses a page count once scanned, where the scan counts the pages", async () => {
     signInAs("admin");
 
-    expect(await statusOf(enterPageCount("IT12", { pages: 18 }))).toBe(409);
+    expect(
+      await statusOf(enterPageCount("00000018-0000-7000-8000-000000000012", { pages: 18 })),
+    ).toBe(409);
   });
 
   it("answers a refusal as Problem Details with its own code", async () => {
     signInAs("admin");
 
-    const error = await enterPageCount("IT12", { pages: 18 }).catch((caught: unknown) => caught);
+    const error = await enterPageCount("00000018-0000-7000-8000-000000000012", { pages: 18 }).catch(
+      (caught: unknown) => caught,
+    );
 
     expect(error instanceof ApiError && error.problem).toMatchObject({
       status: 409,
@@ -336,7 +395,9 @@ describe("page count and recheck", () => {
   it("names the field a rejected body got wrong", async () => {
     signInAs("admin");
 
-    const error = await enterPageCount("IT11", { pages: -3 }).catch((caught: unknown) => caught);
+    const error = await enterPageCount("00000018-0000-7000-8000-000000000011", { pages: -3 }).catch(
+      (caught: unknown) => caught,
+    );
 
     expect(error instanceof ApiError && error.problem).toMatchObject({
       status: 422,
@@ -350,16 +411,21 @@ describe("cancel", () => {
   it("takes it off its list and out of review, back to what its gates say (C3)", async () => {
     signInAs("curator");
 
-    const result = await cancelIteration("IT25", {
+    const result = await cancelIteration("00000018-0000-7000-8000-000000000025", {
       publicText: "Postponed — will be scheduled next quarter.",
       internalText: null,
     });
 
     // Planned on L-2026-015, but a page-count defect holds it: off the list it is Enqueued.
     expect(result.progress).toBe("Enqueued");
-    expect(await findValidation("IT25")).toBeNull();
+    expect(await findValidation("00000018-0000-7000-8000-000000000025")).toBeNull();
     expect(
-      await statusOf(cancelIteration("IT25", { publicText: "Again.", internalText: null })),
+      await statusOf(
+        cancelIteration("00000018-0000-7000-8000-000000000025", {
+          publicText: "Again.",
+          internalText: null,
+        }),
+      ),
     ).toBe(409);
   });
 });
@@ -369,7 +435,7 @@ describe("the query in the URL", () => {
     const query: ValidationQuery = {
       search: "velehrad",
       reviews: ["Needed", "Denied"],
-      instances: ["pi9"],
+      instances: ["00000010-0000-7000-8000-000000000009"],
       waiting: { from: "2026-06-01" },
     };
 

@@ -275,7 +275,7 @@ describe("submitProposal", () => {
       await statusOf(
         submitProposal(
           draftOf([catalogItem("MZK01-001520331", "roč. 1")], {
-            approval: { categoryId: "c1", priority: "Normal" },
+            approval: { categoryId: "00000005-0000-7000-8000-000000000001", priority: "Normal" },
           }),
         ),
       ),
@@ -286,7 +286,11 @@ describe("submitProposal", () => {
     signInAs("reader");
 
     const status = await statusOf(
-      submitProposal(draftOf([catalogItem("NKC01-002345678", "roč. 12")], { projectId: "p1" })),
+      submitProposal(
+        draftOf([catalogItem("NKC01-002345678", "roč. 12")], {
+          projectId: "00000006-0000-7000-8000-000000000001",
+        }),
+      ),
     );
 
     expect(status).toBe(422);
@@ -297,7 +301,7 @@ describe("submitProposal", () => {
 
     const report = await submitProposal(
       draftOf([catalogItem("NKC01-002345678", "roč. 13")], {
-        approval: { categoryId: "c1", priority: "High" },
+        approval: { categoryId: "00000005-0000-7000-8000-000000000001", priority: "High" },
       }),
     );
 
@@ -324,13 +328,17 @@ describe("submitProposal", () => {
 
     const report = await submitProposal(
       draftOf([catalogItem("MZK01-001284756", "1918–1925")], {
-        approval: { categoryId: "c1", priority: "High" },
+        approval: { categoryId: "00000005-0000-7000-8000-000000000001", priority: "High" },
       }),
     );
     const ask = database.requests.at(-1);
 
     expect(report).toMatchObject({ proposed: 1, approved: 0, joined: 0 });
-    expect(ask).toMatchObject({ documentId: "D1", requesterId: "u8", decision: "Pending" });
+    expect(ask).toMatchObject({
+      documentId: "00000016-0000-7000-8000-000000000001",
+      requesterId: "00000001-0000-7000-8000-000000000008",
+      decision: "Pending",
+    });
     expect(ask?.checkedAt).toBeNull();
     expect(ask?.existingCopies).toEqual([]);
     runProposalChecks();
@@ -342,7 +350,7 @@ describe("the ways in (ACT-ways-in)", () => {
   it("lists pi43 and its allowed return origins in the proposal settings", async () => {
     signInAs("reader");
     expect((await getProposalSettings()).entrySources).toContainEqual({
-      id: "pi43",
+      id: "00000010-0000-7000-8000-000000000043",
       name: "Tlačítko digitalizovat",
       allowedOrigins: ["https://www.mzk.cz", "https://tlacitko.osdd.mzk.cz"],
     });
@@ -355,7 +363,7 @@ describe("the ways in (ACT-ways-in)", () => {
     expect(settings).toMatchObject({
       canDetectTypes: true,
       canScanWithCamera: true,
-      photoReaders: [{ id: "pi13", name: "OCR pilot" }],
+      photoReaders: [{ id: "00000010-0000-7000-8000-000000000013", name: "OCR pilot" }],
     });
     expect(settings.searchCatalogs.map(({ name }) => name)).toEqual(["MZK Aleph", "VKOL Aleph"]);
     expect(settings.linkCatalogs.map(({ name }) => name)).toEqual([
@@ -364,14 +372,19 @@ describe("the ways in (ACT-ways-in)", () => {
       "VKOL Aleph",
     ]);
     expect(settings.entrySources).toContainEqual({
-      id: "pi43",
+      id: "00000010-0000-7000-8000-000000000043",
       name: "Tlačítko digitalizovat",
       allowedOrigins: ["https://www.mzk.cz", "https://tlacitko.osdd.mzk.cz"],
     });
 
     const instances = database.pluginInstances;
     database.pluginInstances = instances.map((instance) =>
-      instance.settings?.kind === "Identifier" || ["pi12", "pi13", "pi2"].includes(instance.id)
+      instance.settings?.kind === "Identifier" ||
+      [
+        "00000010-0000-7000-8000-000000000012",
+        "00000010-0000-7000-8000-000000000013",
+        "00000010-0000-7000-8000-000000000002",
+      ].includes(instance.id)
         ? { ...instance, isEnabled: false }
         : instance,
     );
@@ -392,10 +405,12 @@ describe("the ways in (ACT-ways-in)", () => {
   it("keeps the enabled EntryLink source on a proposal batch", async () => {
     signInAs("staff");
     const report = await submitProposal(
-      draftOf([catalogItem("MZK01-001622010", "1890")], { entrySourceId: "pi43" }),
+      draftOf([catalogItem("MZK01-001622010", "1890")], {
+        entrySourceId: "00000010-0000-7000-8000-000000000043",
+      }),
     );
     expect(report.batch?.source).toEqual({
-      instanceId: "pi43",
+      instanceId: "00000010-0000-7000-8000-000000000043",
       name: "Tlačítko digitalizovat",
     });
   });
@@ -403,7 +418,9 @@ describe("the ways in (ACT-ways-in)", () => {
   it("ignores an unknown EntryLink source and still lands the item", async () => {
     signInAs("staff");
     const report = await submitProposal(
-      draftOf([catalogItem("MZK01-001277001", "1936–1938")], { entrySourceId: "pi99" }),
+      draftOf([catalogItem("MZK01-001277001", "1936–1938")], {
+        entrySourceId: "00000010-0000-7000-8000-000000000099",
+      }),
     );
     expect(report.batch?.source).toBeNull();
     expect(report.proposed + report.joined).toBeGreaterThan(0);
@@ -433,7 +450,9 @@ describe("the ways in (ACT-ways-in)", () => {
 
     const instances = database.pluginInstances;
     database.pluginInstances = instances.map((instance) =>
-      instance.id === "pi38" ? { ...instance, isEnabled: false } : instance,
+      instance.id === "00000010-0000-7000-8000-000000000038"
+        ? { ...instance, isEnabled: false }
+        : instance,
     );
     try {
       const without = (await getProposalSettings()).identifierTypes;
@@ -451,9 +470,11 @@ describe("the ways in (ACT-ways-in)", () => {
       ["MZK01-001277001", "MZK Aleph"],
       ["VKOL01-000456123", "VKOL Aleph"],
     ]);
-    expect((await searchCatalogs("slovácké", "pi3")).map(({ catalogId }) => catalogId)).toEqual([
-      "VKOL01-000456123",
-    ]);
+    expect(
+      (await searchCatalogs("slovácké", "00000010-0000-7000-8000-000000000003")).map(
+        ({ catalogId }) => catalogId,
+      ),
+    ).toEqual(["VKOL01-000456123"]);
     expect(await searchCatalogs("zlatá praha", null)).toEqual([]);
   });
 
@@ -462,22 +483,42 @@ describe("the ways in (ACT-ways-in)", () => {
 
     expect(
       await readRecordLink({
-        catalogInstanceId: "pi2",
+        catalogInstanceId: "00000010-0000-7000-8000-000000000002",
         link: "https://aleph.nkp.cz/F/?func=direct&doc_number=002345678&base=NKC01",
       }),
     ).toEqual({ catalogId: "NKC01-002345678" });
-    expect(await readRecordLink({ catalogInstanceId: "pi2", link: "NKC01-002345678" })).toEqual({
+    expect(
+      await readRecordLink({
+        catalogInstanceId: "00000010-0000-7000-8000-000000000002",
+        link: "NKC01-002345678",
+      }),
+    ).toEqual({
       catalogId: "NKC01-002345678",
     });
-    expect(await statusOf(readRecordLink({ catalogInstanceId: "pi2", link: "Zlatá Praha" }))).toBe(
-      422,
-    );
-    expect(await readRecordLink({ catalogInstanceId: "pi1", link: "MZK01-001234567" })).toEqual({
+    expect(
+      await statusOf(
+        readRecordLink({
+          catalogInstanceId: "00000010-0000-7000-8000-000000000002",
+          link: "Zlatá Praha",
+        }),
+      ),
+    ).toBe(422);
+    expect(
+      await readRecordLink({
+        catalogInstanceId: "00000010-0000-7000-8000-000000000001",
+        link: "MZK01-001234567",
+      }),
+    ).toEqual({
       catalogId: "MZK01-001234567",
     });
-    expect(await statusOf(readRecordLink({ catalogInstanceId: "pi99", link: "MZK01-1" }))).toBe(
-      404,
-    );
+    expect(
+      await statusOf(
+        readRecordLink({
+          catalogInstanceId: "00000010-0000-7000-8000-000000000099",
+          link: "MZK01-1",
+        }),
+      ),
+    ).toBe(404);
   });
 
   it("reads the barcode on a photo where the browser cannot, while the camera plugin is on", async () => {
@@ -494,7 +535,9 @@ describe("the ways in (ACT-ways-in)", () => {
 
     const instances = database.pluginInstances;
     database.pluginInstances = instances.map((instance) =>
-      instance.id === "pi12" ? { ...instance, isEnabled: false } : instance,
+      instance.id === "00000010-0000-7000-8000-000000000012"
+        ? { ...instance, isEnabled: false }
+        : instance,
     );
     try {
       expect(await statusOf(readBarcode(photo()))).toBe(404);

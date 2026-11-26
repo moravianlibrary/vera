@@ -13,6 +13,7 @@ import type {
   HookTestResult,
 } from "@vera/contract/hooks";
 import { hookDraftSchema, hookEventSchema, subjectKindOfEvent } from "@vera/contract/hooks";
+import { newId } from "@vera/contract/ids";
 import type { Session } from "@vera/domain/entities";
 import { retryAtOf, sendAtOf } from "@vera/domain/hooks";
 import { primaryLinkOf } from "@vera/domain/iterations";
@@ -150,7 +151,7 @@ function attemptDelivery(delivery: HookDelivery, now: Date): HookDelivery {
         : (delivery.manageNotificationsUrl ?? null),
   };
   const attempt: HookAttempt = {
-    id: `HX-${crypto.randomUUID()}`,
+    id: newId(),
     deliveryId: delivery.id,
     at: now.toISOString(),
     result: failure === null ? "sent" : "failed",
@@ -214,7 +215,7 @@ export function createHook(session: Session, draft: HookDraft): Outcome<Hook> {
 
   const hook: Hook = {
     ...draft,
-    id: `H-${crypto.randomUUID()}`,
+    id: newId(),
     state: "active",
     createdBy: session.user.id,
     createdAt: mockNow().toISOString(),
@@ -461,13 +462,15 @@ export function previewHook(session: Session, draft: HookDraft): Outcome<HookPre
   // internal notes, plugin configuration or channel secrets.
   const event = draft.events[0];
   const sampleSubject = event.startsWith("run.")
-    ? "T-9897"
+    ? "00000013-0000-7000-8000-000000009897"
     : event.startsWith("list.")
-      ? "L-2026-015"
+      ? "00000015-0000-7000-8000-000002026015"
       : event.startsWith("request.")
-        ? "R21"
-        : "IT7";
-  const sampleIteration = database.iterations.find((iteration) => iteration.id === "IT7");
+        ? "00000017-0000-7000-8000-000000000021"
+        : "00000018-0000-7000-8000-000000000007";
+  const sampleIteration = database.iterations.find(
+    (iteration) => iteration.id === "00000018-0000-7000-8000-000000000007",
+  );
   const sampleLink =
     sampleIteration === undefined ? null : (primaryLinkOf(sampleIteration)?.url ?? null);
   const publicText =
@@ -580,7 +583,7 @@ export function recordHookEvent(
     }
 
     const delivery: HookDelivery = {
-      id: `HD-${crypto.randomUUID()}`,
+      id: newId(),
       hookId: hook.id,
       recipient: target,
       subjects: [subject],

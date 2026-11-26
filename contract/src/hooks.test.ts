@@ -89,15 +89,17 @@ describe("hook event contract", () => {
       name: "hook",
       events: ["iteration.published"],
       conditions: {},
-      channelId: "channel",
+      channelId: "00000010-0000-7000-8000-000000000001",
       recipient: "someone",
       message: "",
       batch: null,
       retry: { attempts: 1, backoff: "fixed" },
     };
     expect(
-      hookDraftSchema.safeParse({ ...draft, conditions: { documents: { category: "c2" } } })
-        .success,
+      hookDraftSchema.safeParse({
+        ...draft,
+        conditions: { documents: { category: "00000005-0000-7000-8000-000000000002" } },
+      }).success,
     ).toBe(true);
     expect(
       hookDraftSchema.safeParse({ ...draft, conditions: { documents: undefined } }).success,

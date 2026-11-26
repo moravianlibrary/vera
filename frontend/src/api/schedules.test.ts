@@ -58,8 +58,12 @@ describe("listSchedules", () => {
     await i18n.changeLanguage("cs");
     try {
       const index = await listSchedules("day");
-      expect(rowOf(index, "s1")?.name).toBe("MZK Aleph — synchronizace katalogu");
-      expect(rowOf(index, "t1")?.name).toBe("Měsíční výstup — next period");
+      expect(rowOf(index, "00000012-0000-7000-8000-000000000001")?.name).toBe(
+        "MZK Aleph — synchronizace katalogu",
+      );
+      expect(rowOf(index, "00000008-0000-7000-8000-000000000001")?.name).toBe(
+        "Měsíční výstup — next period",
+      );
     } finally {
       await i18n.changeLanguage("en");
     }
@@ -76,20 +80,22 @@ describe("listSchedules", () => {
     const index = await listSchedules("day");
 
     expect(index.schedules.map((row) => row.id)).toEqual([
-      "s1",
-      "s6",
-      "s7",
-      "s2",
-      "s3",
-      "s4",
-      "s5",
-      "t1",
+      "00000012-0000-7000-8000-000000000001",
+      "00000012-0000-7000-8000-000000000006",
+      "00000012-0000-7000-8000-000000000007",
+      "00000012-0000-7000-8000-000000000002",
+      "00000012-0000-7000-8000-000000000003",
+      "00000012-0000-7000-8000-000000000004",
+      "00000012-0000-7000-8000-000000000005",
+      "00000008-0000-7000-8000-000000000001",
     ]);
-    expect(rowOf(index, "t1")).toMatchObject({
+    expect(rowOf(index, "00000008-0000-7000-8000-000000000001")).toMatchObject({
       name: "Monthly output — next period",
-      source: { kind: "repeat", templateId: "t1" },
+      source: { kind: "repeat", templateId: "00000008-0000-7000-8000-000000000001" },
     });
-    expect(new Date(rowOf(index, "t1")?.nextAt ?? "")).toEqual(new Date(2026, 6, 1));
+    expect(new Date(rowOf(index, "00000008-0000-7000-8000-000000000001")?.nextAt ?? "")).toEqual(
+      new Date(2026, 6, 1),
+    );
     expect(index.runningCount).toBe(2);
   });
 
@@ -97,13 +103,25 @@ describe("listSchedules", () => {
     signInAs("admin");
     const index = await listSchedules("day");
 
-    expect(rowOf(index, "s2")?.lastRun).toMatchObject({ id: "T-9916", state: "Running" });
+    expect(rowOf(index, "00000012-0000-7000-8000-000000000002")?.lastRun).toMatchObject({
+      id: "00000013-0000-7000-8000-000000009916",
+      state: "Running",
+    });
     // Two runs by hand, and the generated history.
-    const history = historicalRuns.filter((run) => run.instanceId === "pi4").length;
-    expect(rowOf(index, "s2")?.runCount).toBe(2 + history);
-    expect(new Date(rowOf(index, "s1")?.nextAt ?? "")).toEqual(new Date(2026, 5, 25, 10, 45));
-    expect(rowOf(index, "s7")).toMatchObject({ nextAt: null, window: { runCount: 0 } });
-    expect(rowOf(index, "s7")?.pause?.reason).toBe("VKOL is migrating its catalog until 1 July.");
+    const history = historicalRuns.filter(
+      (run) => run.instanceId === "00000010-0000-7000-8000-000000000004",
+    ).length;
+    expect(rowOf(index, "00000012-0000-7000-8000-000000000002")?.runCount).toBe(2 + history);
+    expect(new Date(rowOf(index, "00000012-0000-7000-8000-000000000001")?.nextAt ?? "")).toEqual(
+      new Date(2026, 5, 25, 10, 45),
+    );
+    expect(rowOf(index, "00000012-0000-7000-8000-000000000007")).toMatchObject({
+      nextAt: null,
+      window: { runCount: 0 },
+    });
+    expect(rowOf(index, "00000012-0000-7000-8000-000000000007")?.pause?.reason).toBe(
+      "VKOL is migrating its catalog until 1 July.",
+    );
   });
 
   it("lists the runs over the window, and only counts a crowded one", async () => {
@@ -111,12 +129,17 @@ describe("listSchedules", () => {
     const day = await listSchedules("day");
     const week = await listSchedules("week");
 
-    expect(rowOf(day, "s3")?.window.runsAt.map((at) => new Date(at).getHours())).toEqual([
-      12, 18, 0, 6,
-    ]);
-    expect(rowOf(day, "s1")?.window).toEqual({ runCount: 96, runsAt: [] });
-    expect(rowOf(day, "s5")?.window.runCount).toBe(0);
-    expect(rowOf(week, "s5")?.window.runCount).toBe(1);
+    expect(
+      rowOf(day, "00000012-0000-7000-8000-000000000003")?.window.runsAt.map((at) =>
+        new Date(at).getHours(),
+      ),
+    ).toEqual([12, 18, 0, 6]);
+    expect(rowOf(day, "00000012-0000-7000-8000-000000000001")?.window).toEqual({
+      runCount: 96,
+      runsAt: [],
+    });
+    expect(rowOf(day, "00000012-0000-7000-8000-000000000005")?.window.runCount).toBe(0);
+    expect(rowOf(week, "00000012-0000-7000-8000-000000000005")?.window.runCount).toBe(1);
   });
 });
 
@@ -124,7 +147,11 @@ describe("changing a schedule", () => {
   it("is task.schedule's", async () => {
     signInAs("digitization");
 
-    expect(await refusalOf(createSchedule({ ...draft, instanceId: "pi5" }))).toMatchObject({
+    expect(
+      await refusalOf(
+        createSchedule({ ...draft, instanceId: "00000010-0000-7000-8000-000000000005" }),
+      ),
+    ).toMatchObject({
       status: 403,
     });
   });
@@ -133,7 +160,7 @@ describe("changing a schedule", () => {
     signInAs("admin");
     const tooOften = {
       ...draft,
-      instanceId: "pi5",
+      instanceId: "00000010-0000-7000-8000-000000000005",
       cadence: { every: "minutes" as const, interval: 3 },
     };
 
@@ -146,7 +173,11 @@ describe("changing a schedule", () => {
   it("refuses a plugin that runs only while somebody uses it", async () => {
     signInAs("admin");
 
-    expect(await refusalOf(createSchedule({ ...draft, instanceId: "pi14" }))).toMatchObject({
+    expect(
+      await refusalOf(
+        createSchedule({ ...draft, instanceId: "00000010-0000-7000-8000-000000000014" }),
+      ),
+    ).toMatchObject({
       status: 422,
       code: "schedule.not_schedulable",
     });
@@ -154,17 +185,20 @@ describe("changing a schedule", () => {
 
   it("makes a schedule and edits it", async () => {
     signInAs("admin");
-    const made = await createSchedule({ ...draft, instanceId: "pi5" });
+    const made = await createSchedule({
+      ...draft,
+      instanceId: "00000010-0000-7000-8000-000000000005",
+    });
 
     expect(made).toMatchObject({
-      id: "s8",
       names: { en: "RDCZ — nightly check" },
-      createdBy: "u3",
+      createdBy: "00000001-0000-7000-8000-000000000003",
       since: "2026-06-25",
     });
+    expect(made.id).toMatch(/^[\da-f-]{36}$/i);
     expect(new Date(made.nextAt ?? "")).toEqual(new Date(2026, 5, 26, 3, 30));
 
-    const saved = await saveSchedule("s8", {
+    const saved = await saveSchedule(made.id, {
       ...draft,
       cadence: { every: "week", weekday: 0, at: "04:00" },
     });
@@ -178,7 +212,7 @@ describe("changing a schedule", () => {
     try {
       const made = await createSchedule({
         names: { cs: "Noční kontrola RDCZ", en: "RDCZ night check" },
-        instanceId: "pi5",
+        instanceId: "00000010-0000-7000-8000-000000000005",
         cadence: { every: "day", at: "03:30" },
         overlap: "wait",
       });
@@ -194,43 +228,61 @@ describe("changing a schedule", () => {
   it("never changes a repeat here", async () => {
     signInAs("admin");
 
-    expect(await refusalOf(saveSchedule("t1", draft))).toMatchObject({ status: 404 });
+    expect(
+      await refusalOf(saveSchedule("00000008-0000-7000-8000-000000000001", draft)),
+    ).toMatchObject({ status: 404 });
   });
 
   it("pauses with a reason and resumes", async () => {
     signInAs("admin");
 
-    expect(await refusalOf(pauseSchedule("s3", { reason: " " }))).toMatchObject({ status: 422 });
+    expect(
+      await refusalOf(pauseSchedule("00000012-0000-7000-8000-000000000003", { reason: " " })),
+    ).toMatchObject({ status: 422 });
 
-    const paused = await pauseSchedule("s3", { reason: "RDCZ maintenance window." });
+    const paused = await pauseSchedule("00000012-0000-7000-8000-000000000003", {
+      reason: "RDCZ maintenance window.",
+    });
 
-    expect(paused).toMatchObject({ nextAt: null, pause: { pausedBy: "u3" } });
-    expect(await refusalOf(pauseSchedule("s3", { reason: "Again." }))).toMatchObject({
+    expect(paused).toMatchObject({
+      nextAt: null,
+      pause: { pausedBy: "00000001-0000-7000-8000-000000000003" },
+    });
+    expect(
+      await refusalOf(pauseSchedule("00000012-0000-7000-8000-000000000003", { reason: "Again." })),
+    ).toMatchObject({
       status: 409,
       code: "schedule.already_paused",
     });
-    expect((await resumeSchedule("s3")).pause).toBeNull();
+    expect((await resumeSchedule("00000012-0000-7000-8000-000000000003")).pause).toBeNull();
   });
 
   it("runs one now by hand, leaving the schedule as it was", async () => {
     signInAs("admin");
-    const run = await runScheduleNow("s3");
+    const run = await runScheduleNow("00000012-0000-7000-8000-000000000003");
 
     expect(run).toMatchObject({
       state: "Running",
       itemCount: 41,
       doneCount: 0,
       secondsLeft: null,
-      trigger: { kind: "manual", from: { label: "Schedules", path: "/schedules?s=s3" } },
+      trigger: {
+        kind: "manual",
+        from: { label: "Schedules", path: "/schedules?s=00000012-0000-7000-8000-000000000003" },
+      },
     });
     expect((await listRuns({})).running.map(({ id }) => id)).toContain(run.id);
   });
 
   it("deletes one, and its runs stay", async () => {
     signInAs("admin");
-    await deleteSchedule("s4");
+    await deleteSchedule("00000012-0000-7000-8000-000000000004");
 
-    expect(rowOf(await listSchedules("day"), "s4")).toBeUndefined();
-    expect((await listRuns({})).finished.map(({ id }) => id)).toContain("T-9905");
+    expect(
+      rowOf(await listSchedules("day"), "00000012-0000-7000-8000-000000000004"),
+    ).toBeUndefined();
+    expect((await listRuns({})).finished.map(({ id }) => id)).toContain(
+      "00000013-0000-7000-8000-000000009905",
+    );
   });
 });

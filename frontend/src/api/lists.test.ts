@@ -26,6 +26,7 @@ import {
 } from "@/api/lists";
 import type { MockUserProfile } from "@/config/env";
 import { database } from "@/mocks/database";
+import { categories } from "@/mocks/fixtures/categories";
 import { createHandlers } from "@/mocks/handlers";
 import { eventEntries, eventEntry } from "./event-entries-test";
 
@@ -37,6 +38,21 @@ afterAll(() => server.close());
 
 function signInAs(profile: MockUserProfile): void {
   server.use(...createHandlers(profile));
+}
+
+function categorySubtree(parentId: string): Set<string> {
+  const ids = new Set([parentId]);
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const category of categories) {
+      if (category.parentId !== null && ids.has(category.parentId) && !ids.has(category.id)) {
+        ids.add(category.id);
+        grew = true;
+      }
+    }
+  }
+  return ids;
 }
 
 function watchHookEvent(event: "list.started" | "list.marked_done"): string {
@@ -110,10 +126,10 @@ describe("listLists", () => {
     const page = await listLists({});
 
     expect(page.items.map((row) => [row.list.id, row.state])).toEqual([
-      ["L-2026-014", "InProgress"],
-      ["L-2026-015", "Planned"],
-      ["L-2026-016", "Planned"],
-      ["L-2026-012", "Done"],
+      ["00000015-0000-7000-8000-000002026014", "InProgress"],
+      ["00000015-0000-7000-8000-000002026015", "Planned"],
+      ["00000015-0000-7000-8000-000002026016", "Planned"],
+      ["00000015-0000-7000-8000-000002026012", "Done"],
     ]);
     expect(page.facets.states).toEqual([
       { value: "Planned", count: 2 },
@@ -127,18 +143,22 @@ describe("listLists", () => {
 
     const running = await listLists({ states: ["Planned", "InProgress"] });
     const byName = await listLists({ search: "weekl" });
-    const byId = await listLists({ search: "l-2026-016" });
+    const byId = await listLists({ search: "00000015-0000-7000-8000-000002026016" });
 
-    expect(running.items.map((row) => row.list.id)).not.toContain("L-2026-012");
+    expect(running.items.map((row) => row.list.id)).not.toContain(
+      "00000015-0000-7000-8000-000002026012",
+    );
     expect(running.facets.states).toContainEqual({ value: "Done", count: 1 });
-    expect(byName.items.map((row) => row.list.id)).toEqual(["L-2026-015"]);
-    expect(byId.items.map((row) => row.list.id)).toEqual(["L-2026-016"]);
+    expect(byName.items.map((row) => row.list.id)).toEqual([
+      "00000015-0000-7000-8000-000002026015",
+    ]);
+    expect(byId.items.map((row) => row.list.id)).toEqual(["00000015-0000-7000-8000-000002026016"]);
   });
 
   it("counts a member a gate stopped after listing as blocked", async () => {
     signInAs("digitization");
 
-    const page = await listLists({ search: "L-2026-015" });
+    const page = await listLists({ search: "00000015-0000-7000-8000-000002026015" });
 
     expect(page.items[0]?.blockedCount).toBe(1); // IT25: a page-count defect found after listing
   });
@@ -147,7 +167,10 @@ describe("listLists", () => {
     signInAs("digitization");
 
     const page = await listLists({ runs: { from: "2026-10-20", to: "2026-11-03" } });
-    expect(page.items.map((row) => row.list.id)).toEqual(["L-2026-015", "L-2026-016"]);
+    expect(page.items.map((row) => row.list.id)).toEqual([
+      "00000015-0000-7000-8000-000002026015",
+      "00000015-0000-7000-8000-000002026016",
+    ]);
     expect(page.facets.states).toEqual([{ value: "Planned", count: 2 }]);
     expect((await listLists({ runs: { from: "2026-12-01" } })).total).toBe(0);
   });
@@ -156,12 +179,14 @@ describe("listLists", () => {
     signInAs("digitization");
 
     const blocked = await listLists({ attention: ["Blocked"] });
-    expect(blocked.items.map((row) => row.list.id)).toContain("L-2026-015");
+    expect(blocked.items.map((row) => row.list.id)).toContain(
+      "00000015-0000-7000-8000-000002026015",
+    );
     expect(blocked.items.every((row) => row.blockedCount > 0)).toBe(true);
     const all = await listLists({});
     expect(blocked.facets.attention).toEqual(all.facets.attention);
-    expect((await listLists({ search: "2026-016" })).items.map((row) => row.list.id)).toEqual([
-      "L-2026-016",
+    expect((await listLists({ search: "L-2026-016" })).items.map((row) => row.list.id)).toEqual([
+      "00000015-0000-7000-8000-000002026016",
     ]);
   });
 });
@@ -170,12 +195,13 @@ describe("findList", () => {
   it("gives the members, highest priority first, with the blocker and history", async () => {
     signInAs("digitization");
 
-    const detail = await findList("L-2026-015");
+    const detail = await findList("00000015-0000-7000-8000-000002026015");
 
     expect(detail?.row.itemCount).toBe(detail?.members.length);
-    expect(detail?.members.find((item) => item.iteration.id === "IT25")?.blocker).toBe(
-      "ReviewNeeded",
-    );
+    expect(
+      detail?.members.find((item) => item.iteration.id === "00000018-0000-7000-8000-000000000025")
+        ?.blocker,
+    ).toBe("ReviewNeeded");
     expect(eventEntry(detail?.log[0]).code).toBe("list.created");
     const ranks = detail?.members.map((item) => item.iteration.priority) ?? [];
     expect(ranks.indexOf("Normal")).toBeGreaterThan(ranks.indexOf("High"));
@@ -184,7 +210,7 @@ describe("findList", () => {
   it("is null for a list that does not exist", async () => {
     signInAs("digitization");
 
-    expect(await findList("L-1999-001")).toBeNull();
+    expect(await findList("00000015-0000-7000-8000-000001999001")).toBeNull();
   });
 });
 
@@ -195,9 +221,15 @@ describe("listPool", () => {
     const pool = await listPool({});
     const ids = pool.items.map((item) => item.iteration.id);
 
-    expect(ids).toEqual(expect.arrayContaining(["IT3", "IT26", "IT15"]));
-    expect(ids).not.toContain("IT9"); // Ready, but cancelled
-    expect(ids).not.toContain("IT2"); // on a list
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        "00000018-0000-7000-8000-000000000003",
+        "00000018-0000-7000-8000-000000000026",
+        "00000018-0000-7000-8000-000000000015",
+      ]),
+    );
+    expect(ids).not.toContain("00000018-0000-7000-8000-000000000009"); // Ready, but cancelled
+    expect(ids).not.toContain("00000018-0000-7000-8000-000000000002"); // on a list
     expect(pool.cancelledCount).toBeGreaterThanOrEqual(1);
     expect(pool.items.every((item) => item.iteration.listId === null)).toBe(true);
   });
@@ -205,7 +237,7 @@ describe("listPool", () => {
   it("flags a copy that appeared after approval", async () => {
     signInAs("digitization");
 
-    const pool = await listPool({ search: "IT15" });
+    const pool = await listPool({ search: "00000018-0000-7000-8000-000000000015" });
 
     expect(pool.items[0]?.lateCopy?.foundAfterApproval).toBe(true);
   });
@@ -213,9 +245,10 @@ describe("listPool", () => {
   it("narrows to a category's subtree and says what review holds back", async () => {
     signInAs("digitization");
 
-    const pool = await listPool({ categoryId: "c2" });
+    const pool = await listPool({ categoryId: "00000005-0000-7000-8000-000000000002" });
 
-    expect(pool.items.every((item) => item.iteration.categoryId.startsWith("c2"))).toBe(true);
+    const subtree = categorySubtree("00000005-0000-7000-8000-000000000002");
+    expect(pool.items.every((item) => subtree.has(item.iteration.categoryId))).toBe(true);
     expect(pool.inReview.length).toBeGreaterThan(0);
     expect(pool.undecidedCount).toBeGreaterThan(0);
   });
@@ -236,13 +269,15 @@ describe("saving a list", () => {
       startsOn: "2026-09-01",
       endsOn: "2026-09-18",
       targetPages: 2000,
-      memberIds: ["IT30", "IT31"],
+      memberIds: ["00000018-0000-7000-8000-000000000030", "00000018-0000-7000-8000-000000000031"],
     });
     const pool = await listPool({});
 
     expect(detail.row.state).toBe("Planned");
     expect(detail.members.map((item) => item.iteration.progress)).toEqual(["Planned", "Planned"]);
-    expect(pool.items.map((item) => item.iteration.id)).not.toContain("IT30");
+    expect(pool.items.map((item) => item.iteration.id)).not.toContain(
+      "00000018-0000-7000-8000-000000000030",
+    );
     expect(eventEntries(detail.log).map((entry) => entry.code)).toEqual(
       expect.arrayContaining(["list.created", "list.members_changed"]),
     );
@@ -256,7 +291,7 @@ describe("saving a list", () => {
       startsOn: null,
       endsOn: "2026-07-31",
       targetPages: null,
-      memberIds: ["IT33"],
+      memberIds: ["00000018-0000-7000-8000-000000000033"],
     });
 
     expect(detail.row.state).toBe("InProgress");
@@ -265,28 +300,33 @@ describe("saving a list", () => {
 
   it("takes one off back to Ready and puts another on", async () => {
     signInAs("digitization");
-    const before = await findList("L-2026-014");
-    const kept = before?.members.map((item) => item.iteration.id).filter((id) => id !== "IT23");
+    const before = await findList("00000015-0000-7000-8000-000002026014");
+    const kept = before?.members
+      .map((item) => item.iteration.id)
+      .filter((id) => id !== "00000018-0000-7000-8000-000000000023");
 
-    const detail = await saveList("L-2026-014", {
+    const detail = await saveList("00000015-0000-7000-8000-000002026014", {
       name: "Periodika — summer run",
       startsOn: "2026-06-22",
       endsOn: "2026-07-10",
       targetPages: 3500,
-      memberIds: [...(kept ?? []), "IT27"],
+      memberIds: [...(kept ?? []), "00000018-0000-7000-8000-000000000027"],
     });
-    const pool = await listPool({ search: "IT23" });
+    const pool = await listPool({ search: "00000018-0000-7000-8000-000000000023" });
 
-    expect(detail.members.map((item) => item.iteration.id)).toContain("IT27");
-    expect(detail.members.find((item) => item.iteration.id === "IT27")?.iteration.progress).toBe(
-      "InProgress",
+    expect(detail.members.map((item) => item.iteration.id)).toContain(
+      "00000018-0000-7000-8000-000000000027",
     );
+    expect(
+      detail.members.find((item) => item.iteration.id === "00000018-0000-7000-8000-000000000027")
+        ?.iteration.progress,
+    ).toBe("InProgress");
     expect(pool.items[0]?.iteration.progress).toBe("Ready");
     expect(
       eventEntries(detail.log).find((entry) => entry.code === "list.members_changed")?.data,
     ).toEqual({
-      added: ["IT27"],
-      removed: ["IT23"],
+      added: ["00000018-0000-7000-8000-000000000027"],
+      removed: ["00000018-0000-7000-8000-000000000023"],
     });
   });
 
@@ -299,7 +339,7 @@ describe("saving a list", () => {
         startsOn: null,
         endsOn: "2026-07-31",
         targetPages: null,
-        memberIds: ["IT2"],
+        memberIds: ["00000018-0000-7000-8000-000000000002"],
       }),
     );
 
@@ -310,7 +350,7 @@ describe("saving a list", () => {
     signInAs("digitization");
 
     const status = await statusOf(
-      saveList("L-2026-012", {
+      saveList("00000015-0000-7000-8000-000002026012", {
         name: "Moravica — June",
         startsOn: "2026-06-01",
         endsOn: "2026-06-19",
@@ -369,7 +409,7 @@ describe("generating a draft", () => {
     const poolIds = new Set(pool.items.map((item) => item.iteration.id));
 
     const draft = await generateDraft({
-      generatorId: "pi14",
+      generatorId: "00000010-0000-7000-8000-000000000014",
       pages: 4000,
       categoryIds: [],
       memberIds: [],
@@ -382,7 +422,7 @@ describe("generating a draft", () => {
     expect(draft.picks.every(({ item }) => poolIds.has(item.iteration.id))).toBe(true);
     expect(draft.picks.every(({ reason }) => reason.includes("priority · asked"))).toBe(true);
     expect(draft.provenance).toMatchObject({
-      intentionId: "i4",
+      intentionId: "00000007-0000-7000-8000-000000000004",
       generator: "PriorityThenMix 1.2.0",
     });
     expect(after.total).toBe(pool.total);
@@ -391,10 +431,10 @@ describe("generating a draft", () => {
   it("is deterministic when rule-based, and keeps the current members fixed", async () => {
     signInAs("digitization");
     const request = {
-      generatorId: "pi14",
+      generatorId: "00000010-0000-7000-8000-000000000014",
       pages: 3000,
       categoryIds: [],
-      memberIds: ["IT3"],
+      memberIds: ["00000018-0000-7000-8000-000000000003"],
       intentionId: null,
       allocation: null,
     };
@@ -405,24 +445,30 @@ describe("generating a draft", () => {
     expect(first.picks.map(({ item }) => item.iteration.id)).toEqual(
       second.picks.map(({ item }) => item.iteration.id),
     );
-    expect(first.picks.map(({ item }) => item.iteration.id)).not.toContain("IT3");
+    expect(first.picks.map(({ item }) => item.iteration.id)).not.toContain(
+      "00000018-0000-7000-8000-000000000003",
+    );
   });
 
   it("reports a category left out as short, and draws nothing from it", async () => {
     signInAs("digitization");
 
     const draft = await generateDraft({
-      generatorId: "pi14",
+      generatorId: "00000010-0000-7000-8000-000000000014",
       pages: 4000,
-      categoryIds: ["c2"],
+      categoryIds: ["00000005-0000-7000-8000-000000000002"],
       memberIds: [],
       intentionId: null,
       allocation: null,
     });
 
-    expect(draft.picks.every(({ item }) => item.iteration.categoryId.startsWith("c2"))).toBe(true);
+    const subtree = categorySubtree("00000005-0000-7000-8000-000000000002");
+    expect(draft.picks.every(({ item }) => subtree.has(item.iteration.categoryId))).toBe(true);
     expect(draft.shortfalls).toContainEqual(
-      expect.objectContaining({ categoryId: "c11", cause: "leftOut" }),
+      expect.objectContaining({
+        categoryId: "00000005-0000-7000-8000-000000000011",
+        cause: "leftOut",
+      }),
     );
   });
 
@@ -430,7 +476,7 @@ describe("generating a draft", () => {
     signInAs("digitization");
 
     const draft = await generateDraft({
-      generatorId: "pi15",
+      generatorId: "00000010-0000-7000-8000-000000000015",
       pages: 4000,
       categoryIds: [],
       memberIds: [],
@@ -444,9 +490,9 @@ describe("generating a draft", () => {
   it("records the generation when the draft is saved", async () => {
     signInAs("digitization");
     const draft = await generateDraft({
-      generatorId: "pi14",
+      generatorId: "00000010-0000-7000-8000-000000000014",
       pages: 1500,
-      categoryIds: ["c3"],
+      categoryIds: ["00000005-0000-7000-8000-000000000003"],
       memberIds: [],
       intentionId: null,
       allocation: null,
@@ -473,11 +519,11 @@ describe("generating a draft", () => {
 
 describe("shaping a draft by an intention", () => {
   const shaped = {
-    generatorId: "pi14",
+    generatorId: "00000010-0000-7000-8000-000000000014",
     pages: 2000,
     categoryIds: [],
     memberIds: [],
-    intentionId: "i8",
+    intentionId: "00000007-0000-7000-8000-000000000008",
     allocation: null,
   };
 
@@ -485,10 +531,15 @@ describe("shaping a draft by an intention", () => {
     signInAs("digitization");
     const shapes = await listShapes();
 
-    expect(shapes[0]).toMatchObject({ id: "i4", isOverall: true });
-    expect(shapes.map((shape) => shape.id)).not.toContain("i7");
-    expect(shapes.map((shape) => shape.id)).not.toContain("i10");
-    expect(shapes.find((shape) => shape.id === "i2")?.funding).toEqual({
+    expect(shapes[0]).toMatchObject({
+      id: "00000007-0000-7000-8000-000000000004",
+      isOverall: true,
+    });
+    expect(shapes.map((shape) => shape.id)).not.toContain("00000007-0000-7000-8000-000000000007");
+    expect(shapes.map((shape) => shape.id)).not.toContain("00000007-0000-7000-8000-000000000010");
+    expect(
+      shapes.find((shape) => shape.id === "00000007-0000-7000-8000-000000000002")?.funding,
+    ).toEqual({
       kind: "project",
       name: "VISK 7 / 2026",
     });
@@ -498,16 +549,27 @@ describe("shaping a draft by an intention", () => {
     signInAs("digitization");
     const draft = await generateDraft(shaped);
 
-    expect(draft.shapedBy).toEqual({ intentionId: "i8", name: "Periodicals push — watch" });
-    expect(draft.picks.every(({ item }) => item.iteration.categoryId.startsWith("c2"))).toBe(true);
-    expect(draft.provenance).toMatchObject({ intentionId: "i8", mixRevision: 2, allocation: null });
+    expect(draft.shapedBy).toEqual({
+      intentionId: "00000007-0000-7000-8000-000000000008",
+      name: "Periodicals push — watch",
+    });
+    const subtree = categorySubtree("00000005-0000-7000-8000-000000000002");
+    expect(draft.picks.every(({ item }) => subtree.has(item.iteration.categoryId))).toBe(true);
+    expect(draft.provenance).toMatchObject({
+      intentionId: "00000007-0000-7000-8000-000000000008",
+      mixRevision: 2,
+      allocation: null,
+    });
   });
 
   it("generates for a project's no-mix intention without category allocation", async () => {
     signInAs("digitization");
-    const draft = await generateDraft({ ...shaped, intentionId: "i2" });
+    const draft = await generateDraft({
+      ...shaped,
+      intentionId: "00000007-0000-7000-8000-000000000002",
+    });
     expect(draft.provenance).toMatchObject({
-      intentionId: "i2",
+      intentionId: "00000007-0000-7000-8000-000000000002",
       mixRevision: null,
       allocation: null,
     });
@@ -517,44 +579,75 @@ describe("shaping a draft by an intention", () => {
 
   it("fills a correcting run's allocation and leaves the rest short, never re-spread", async () => {
     signInAs("digitization");
-    const draft = await generateDraft({ ...shaped, allocation: { c21: 300, c22: 0 } });
+    const draft = await generateDraft({
+      ...shaped,
+      allocation: {
+        "00000005-0000-7000-8000-000000000021": 300,
+        "00000005-0000-7000-8000-000000000022": 0,
+      },
+    });
 
     expect(draft.spreadCount).toBe(0);
-    expect(draft.picks.every(({ item }) => item.iteration.categoryId === "c21")).toBe(true);
-    expect(draft.provenance.allocation).toEqual({ c21: 300, c22: 0 });
-    expect(await statusOf(generateDraft({ ...shaped, allocation: { c1: 300 } }))).toBe(422);
-    expect(await statusOf(generateDraft({ ...shaped, intentionId: "i10" }))).toBe(422);
+    expect(
+      draft.picks.every(
+        ({ item }) => item.iteration.categoryId === "00000005-0000-7000-8000-000000000021",
+      ),
+    ).toBe(true);
+    expect(draft.provenance.allocation).toEqual({
+      "00000005-0000-7000-8000-000000000021": 300,
+      "00000005-0000-7000-8000-000000000022": 0,
+    });
+    expect(
+      await statusOf(
+        generateDraft({ ...shaped, allocation: { "00000005-0000-7000-8000-000000000001": 300 } }),
+      ),
+    ).toBe(422);
+    expect(
+      await statusOf(
+        generateDraft({ ...shaped, intentionId: "00000007-0000-7000-8000-000000000010" }),
+      ),
+    ).toBe(422);
   });
 });
 
 describe("what a list counts towards", () => {
   it("is worked out from its members and start, Overall last, beside what it was generated with", async () => {
     signInAs("digitization");
-    const detail = await findList("L-2026-015");
+    const detail = await findList("00000015-0000-7000-8000-000002026015");
 
-    expect(detail?.row.generatedWith).toEqual({ id: "i3", name: "Regional catch-up" });
-    expect(detail?.countsTowards.map((row) => row.intentionId)).toContain("i3");
-    expect(detail?.countsTowards.at(-1)).toMatchObject({ intentionId: "i4", isOverall: true });
+    expect(detail?.row.generatedWith).toEqual({
+      id: "00000007-0000-7000-8000-000000000003",
+      name: "Regional catch-up",
+    });
+    expect(detail?.countsTowards.map((row) => row.intentionId)).toContain(
+      "00000007-0000-7000-8000-000000000003",
+    );
+    expect(detail?.countsTowards.at(-1)).toMatchObject({
+      intentionId: "00000007-0000-7000-8000-000000000004",
+      isOverall: true,
+    });
     expect(detail?.row.countsTowards.map((row) => row.id)).toEqual(
       detail?.countsTowards.map((row) => row.intentionId),
     );
-    expect(detail?.mix.intention.id).toBe("i3");
+    expect(detail?.mix.intention.id).toBe("00000007-0000-7000-8000-000000000003");
   });
 
   it("says what a draft would stop counting towards, and reads its fill against a mix", async () => {
     signInAs("digitization");
-    const detail = await findList("L-2026-015");
+    const detail = await findList("00000015-0000-7000-8000-000002026015");
     const memberIds = detail?.members.map((item) => item.iteration.id) ?? [];
     const reading = await readList({
-      listId: "L-2026-015",
+      listId: "00000015-0000-7000-8000-000002026015",
       startsOn: "2026-01-05",
       memberIds,
-      intentionId: "i8",
+      intentionId: "00000007-0000-7000-8000-000000000008",
       targetPages: 1000,
       allocation: null,
     });
 
-    expect(reading.stopsCountingTowards.map((row) => row.id)).toContain("i3");
+    expect(reading.stopsCountingTowards.map((row) => row.id)).toContain(
+      "00000007-0000-7000-8000-000000000003",
+    );
     expect(reading.mix.scope).toBe("Periodicals");
     expect(reading.mix.rows.map((row) => [row.name, row.goalPages])).toEqual([
       ["Regional", 550],
@@ -570,14 +663,18 @@ describe("what a list counts towards", () => {
 describe("acting on a list", () => {
   it("marks an item that could not be digitized, and keeps it on the list", async () => {
     signInAs("digitization");
-    const before = await findList("L-2026-014");
+    const before = await findList("00000015-0000-7000-8000-000002026014");
     const open = before?.members.find(
       (item) => item.iteration.cancellation === null && item.iteration.progress === "InProgress",
     );
 
-    const detail = await markNotDigitizable("L-2026-014", open?.iteration.id ?? "", {
-      message: "Pages too tightly bound to open safely.",
-    });
+    const detail = await markNotDigitizable(
+      "00000015-0000-7000-8000-000002026014",
+      open?.iteration.id ?? "",
+      {
+        message: "Pages too tightly bound to open safely.",
+      },
+    );
     const marked = detail.members.find((item) => item.iteration.id === open?.iteration.id);
 
     expect(marked?.iteration.cancellation).toMatchObject({
@@ -591,18 +688,24 @@ describe("acting on a list", () => {
     signInAs("digitization");
 
     expect(
-      await statusOf(markNotDigitizable("L-2026-015", "IT25", { message: "Lost in the stacks." })),
+      await statusOf(
+        markNotDigitizable(
+          "00000015-0000-7000-8000-000002026015",
+          "00000018-0000-7000-8000-000000000025",
+          { message: "Lost in the stacks." },
+        ),
+      ),
     ).toBe(409);
   });
 
   it("takes an item cancelled from a list off it, out of the pool too", async () => {
     signInAs("digitization");
-    const before = await findList("L-2026-014");
+    const before = await findList("00000015-0000-7000-8000-000002026014");
     const open = before?.members.find((item) => item.iteration.cancellation === null);
     const iterationId = open?.iteration.id ?? "";
 
     await cancelIteration(iterationId, { publicText: "Postponed.", internalText: null });
-    const after = await findList("L-2026-014");
+    const after = await findList("00000015-0000-7000-8000-000002026014");
     const pool = await listPool({ search: iterationId });
 
     expect(after?.members.map((item) => item.iteration.id)).not.toContain(iterationId);
@@ -611,34 +714,36 @@ describe("acting on a list", () => {
 
   it("counts what deleting does, then deletes: blocked ones back to Enqueued", async () => {
     signInAs("digitization");
-    const dryRun = await previewDeletion("L-2026-015");
+    const dryRun = await previewDeletion("00000015-0000-7000-8000-000002026015");
 
     expect(dryRun.toEnqueuedCount).toBe(1); // IT25, blocked since listing
 
-    await deleteList("L-2026-015");
+    await deleteList("00000015-0000-7000-8000-000002026015");
     const pool = await listPool({}, { limit: 200 });
 
-    expect(await findList("L-2026-015")).toBeNull();
-    expect(pool.items.map((item) => item.iteration.id)).not.toContain("IT25");
+    expect(await findList("00000015-0000-7000-8000-000002026015")).toBeNull();
+    expect(pool.items.map((item) => item.iteration.id)).not.toContain(
+      "00000018-0000-7000-8000-000000000025",
+    );
     expect(pool.total).toBeGreaterThanOrEqual(dryRun.toReady.itemCount);
   });
 
   it("refuses to delete a Done list, and to delete without list.delete", async () => {
     signInAs("digitization");
-    expect(await statusOf(previewDeletion("L-2026-012"))).toBe(409);
-    expect(await statusOf(deleteList("L-2026-012"))).toBe(409);
+    expect(await statusOf(previewDeletion("00000015-0000-7000-8000-000002026012"))).toBe(409);
+    expect(await statusOf(deleteList("00000015-0000-7000-8000-000002026012"))).toBe(409);
 
     signInAs("curator");
-    expect(await statusOf(deleteList("L-2026-016"))).toBe(403);
+    expect(await statusOf(deleteList("00000015-0000-7000-8000-000002026016"))).toBe(403);
   });
 
   it("marks a running list Done: its open members Digitized, the stopped ones not", async () => {
     signInAs("digitization");
     const hookId = watchHookEvent("list.marked_done");
-    expect(await statusOf(previewMarkDone("L-2026-016"))).toBe(409); // still Planned
+    expect(await statusOf(previewMarkDone("00000015-0000-7000-8000-000002026016"))).toBe(409); // still Planned
 
-    const dryRun = await previewMarkDone("L-2026-014");
-    const detail = await markDone("L-2026-014");
+    const dryRun = await previewMarkDone("00000015-0000-7000-8000-000002026014");
+    const detail = await markDone("00000015-0000-7000-8000-000002026014");
 
     expect(detail.row.state).toBe("Done");
     expect(detail.row.scannedItemCount).toBe(
@@ -656,7 +761,7 @@ describe("acting on a list", () => {
       ),
     ).toBe(true);
     database.hooks = database.hooks.filter((hook) => hook.id !== hookId);
-    expect(await statusOf(markDone("L-2026-014"))).toBe(409);
+    expect(await statusOf(markDone("00000015-0000-7000-8000-000002026014"))).toBe(409);
   });
 });
 
@@ -665,7 +770,7 @@ describe("ACT-list-start", () => {
     signInAs("digitization");
     const hookId = watchHookEvent("list.started");
 
-    const detail = await startList("L-2026-016");
+    const detail = await startList("00000015-0000-7000-8000-000002026016");
 
     expect(detail.row.state).toBe("InProgress");
     expect(detail.row.list.startsOn).toBe("2026-06-25"); // LC-LIST-start-now
@@ -676,12 +781,12 @@ describe("ACT-list-start", () => {
       ),
     ).toBe(true);
     database.hooks = database.hooks.filter((hook) => hook.id !== hookId);
-    expect(await statusOf(startList("L-2026-016"))).toBe(409);
+    expect(await statusOf(startList("00000015-0000-7000-8000-000002026016"))).toBe(409);
   });
 
   it("needs list.edit", async () => {
     signInAs("staff");
 
-    expect(await statusOf(startList("L-2026-015"))).toBe(403);
+    expect(await statusOf(startList("00000015-0000-7000-8000-000002026015"))).toBe(403);
   });
 });

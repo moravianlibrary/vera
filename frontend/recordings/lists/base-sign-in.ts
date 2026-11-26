@@ -25,7 +25,7 @@ export default {
       calls: [
         {
           method: "POST",
-          path: "/api/login/pi24",
+          path: "/api/login/00000010-0000-7000-8000-000000000024",
           requestBody: { username: "lbenesova", password: "pass" },
           compare: "code",
         },
@@ -35,14 +35,21 @@ export default {
     },
     {
       name: "provider-login-mock-only",
-      calls: [{ method: "POST", path: "/api/login/pi22/mock", requestBody: {}, compare: "code" }],
+      calls: [
+        {
+          method: "POST",
+          path: "/api/login/00000010-0000-7000-8000-000000000022/mock",
+          requestBody: {},
+          compare: "code",
+        },
+      ],
     },
     {
       name: "local-sign-up-and-email-links",
       calls: [
         {
           method: "POST",
-          path: "/api/signup/pi24",
+          path: "/api/signup/00000010-0000-7000-8000-000000000024",
           requestBody: {
             name: "New Person",
             email: "new@example.org",
@@ -54,7 +61,7 @@ export default {
         },
         {
           method: "POST",
-          path: "/api/signup/pi24",
+          path: "/api/signup/00000010-0000-7000-8000-000000000024",
           requestBody: {
             name: "Existing Person",
             email: "taken@example.org",
@@ -65,7 +72,7 @@ export default {
         },
         {
           method: "POST",
-          path: "/api/signup/pi24",
+          path: "/api/signup/00000010-0000-7000-8000-000000000024",
           requestBody: {
             name: "New Person",
             email: "short@example.org",
@@ -76,7 +83,7 @@ export default {
         },
         {
           method: "POST",
-          path: "/api/email-verification/pi24",
+          path: "/api/email-verification/00000010-0000-7000-8000-000000000024",
           requestBody: { email: "new@example.org" },
           compare: "code",
         },
@@ -88,7 +95,7 @@ export default {
         },
         {
           method: "POST",
-          path: "/api/password-reset/pi24",
+          path: "/api/password-reset/00000010-0000-7000-8000-000000000024",
           requestBody: { email: "lucie.benesova@gmail.com" },
           compare: "code",
         },

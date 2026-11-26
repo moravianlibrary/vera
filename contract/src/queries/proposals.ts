@@ -42,6 +42,7 @@ import {
   iterationsByDocumentOf,
   requestsByDocumentOf,
 } from "@vera/domain/store-index";
+import { newId as makeId } from "../ids";
 import { audienceOf } from "./documents";
 
 // What the proposing code asks the plugins (ACT-ways-in, DOC-property-predefined): the catalog
@@ -457,7 +458,7 @@ export function planSubmission(
   session: Session,
   draft: ProposalDraft,
   now: Date,
-  newId: (prefix: "R" | "IT" | "D") => string,
+  newId: () => string,
 ): { writes: SubmissionWrites; report: ProposalReport } {
   const nowIso = now.toISOString();
   let working: RecordStore = {
@@ -478,11 +479,12 @@ export function planSubmission(
   if (accepted.length > 0) {
     const highest = Math.max(
       0,
-      ...working.batches.map((candidate) => Number(candidate.id.replace(/^B-/, "")) || 0),
+      ...working.batches.map((candidate) => Number(candidate.number) || 0),
     );
     const source = plugins.waysIn().entrySources.find((entry) => entry.id === draft.entrySourceId);
     batch = {
-      id: `B-${String(highest + 1).padStart(4, "0")}`,
+      id: newId(),
+      number: `B-${String(highest + 1).padStart(4, "0")}`,
       name: draft.batchName ?? defaultBatchNameOf(now),
       submittedBy: session.user.id,
       submittedAt: nowIso,
@@ -501,7 +503,7 @@ export function planSubmission(
     approved = 0,
     joined = 0;
   // A batch's correlation ID groups the asks made by one submission.
-  const correlationId = crypto.randomUUID();
+  const correlationId = makeId();
   for (const { item, check } of accepted) {
     if (batch === null || (check.kind !== "new" && check.kind !== "inVera")) continue;
     let document = findDocumentByIdentity(working, check.catalogId, check.unit);
@@ -515,7 +517,7 @@ export function planSubmission(
         shelfMark: null,
       };
       document = {
-        id: newId("D"),
+        id: newId(),
         catalogId: check.catalogId,
         unit: check.unit === null ? null : { type: unitTypeOf(check.unit), value: check.unit },
         ...read,
@@ -529,7 +531,10 @@ export function planSubmission(
     if (document === null) continue;
     const record = recordOf(working, document);
     const base = {
-      id: newId("R"),
+      id: newId(),
+      number: String(
+        Math.max(0, ...working.requests.map((request) => Number(request.number) || 0)) + 1,
+      ),
       documentId: document.id,
       requesterId: session.user.id,
       at: nowIso,
@@ -667,7 +672,7 @@ export function planProposalCheck(
   plugins: ProposalPlugins,
   requestId: string,
   now: Date,
-  newId: (prefix: "IT") => string,
+  newId: () => string,
 ): {
   documents: Document[];
   iterations: Iteration[];
@@ -711,7 +716,7 @@ export function planProposalCheck(
   };
   const approval = request.approvalAfterCheck;
   if (approval !== undefined && approval !== null && copies.length === 0) {
-    const iterationId = newId("IT");
+    const iterationId = newId();
     const iteration: Iteration = {
       id: iterationId,
       documentId: document.id,
@@ -746,7 +751,7 @@ export function planProposalCheck(
       subjectId: request.id,
       at: nowIso,
       actor: { kind: "user", userId: request.requesterId },
-      correlationId: crypto.randomUUID(),
+      correlationId: makeId(),
       code: "request.approved",
       data: { iterationId, isRescan: false, batchSize: null, suggestion: null },
       reason: { public: null, internal: null },
@@ -767,7 +772,7 @@ function createdEvent(
     correlationId,
     code: "request.created",
     data: {
-      batch: { id: batch.id, name: batch.name },
+      batch: { id: batch.id, name: batch.name, number: batch.number },
       source:
         batch.source == null ? null : { id: batch.source.instanceId, name: batch.source.name },
     },

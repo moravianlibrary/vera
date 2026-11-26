@@ -262,7 +262,7 @@ function TargetBody({ row, isOpen }: { row: IntentionRow; isOpen: boolean }) {
                   >
                     {list.name}
                   </Link>{" "}
-                  <span className="font-mono text-xs text-muted-foreground">{list.id}</span>
+                  <span className="font-mono text-xs text-muted-foreground">{list.number}</span>
                 </span>
                 <span className="text-muted-foreground">
                   {message("intentionCard.listItemsAndPages", {

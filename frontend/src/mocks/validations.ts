@@ -4,6 +4,7 @@
 // sort; and rule on them. Each verdict appends one row naming exactly the keys it covers
 // (status-model.md §2), moves progress as the gates now say (flows.md V14) and writes the log.
 
+import { newId } from "@vera/contract/ids";
 import type {
   Acceptance,
   Denial,
@@ -488,7 +489,7 @@ function appendVerdict(
     subjectId: row.iteration.id,
     at: now,
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code:
       verdict.verdict === "Approved"
         ? "iteration.verdict_accepted"

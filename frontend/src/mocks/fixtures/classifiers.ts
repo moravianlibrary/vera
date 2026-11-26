@@ -13,6 +13,9 @@ export const moravianPlaces = ["morav", "brn", "ostrav", "olomou", "znojm", "slo
 export const materialLeaves: Readonly<
   Partial<Record<DocumentType, { categoryId: string; reason: string }>>
 > = {
-  Periodical: { categoryId: "c22", reason: "Periodical, national unless a place says otherwise" },
-  Map: { categoryId: "c4", reason: "Map" },
+  Periodical: {
+    categoryId: "00000005-0000-7000-8000-000000000022",
+    reason: "Periodical, national unless a place says otherwise",
+  },
+  Map: { categoryId: "00000005-0000-7000-8000-000000000004", reason: "Map" },
 };

@@ -4,7 +4,7 @@ export default {
   mask: "proposals",
   scenarios: [
     {
-      name: "u3",
+      name: "00000001-0000-7000-8000-000000000003",
       calls: [
         {
           as: "admin",
@@ -69,7 +69,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -79,7 +79,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -100,8 +100,11 @@ export default {
           method: "POST",
           path: "/api/proposals/entry",
           requestBody: {
-            sourceId: "pi43",
-            parameters: { source: "pi43", sysno: "MZK01-001622010" },
+            sourceId: "00000010-0000-7000-8000-000000000043",
+            parameters: {
+              source: "00000010-0000-7000-8000-000000000043",
+              sysno: "MZK01-001622010",
+            },
             page: "https://www.mzk.cz/digitalize",
           },
           compare: "body",
@@ -111,8 +114,11 @@ export default {
           method: "POST",
           path: "/api/proposals/entry",
           requestBody: {
-            sourceId: "pi43",
-            parameters: { source: "pi43", sysno: "MZK01-001622010" },
+            sourceId: "00000010-0000-7000-8000-000000000043",
+            parameters: {
+              source: "00000010-0000-7000-8000-000000000043",
+              sysno: "MZK01-001622010",
+            },
             page: "https://foreign.example/digitalize",
           },
           compare: "body",
@@ -131,7 +137,7 @@ export default {
       ],
     },
     {
-      name: "u8",
+      name: "00000001-0000-7000-8000-000000000008",
       calls: [
         {
           as: "curator",
@@ -196,7 +202,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -206,7 +212,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -225,7 +231,7 @@ export default {
       ],
     },
     {
-      name: "u2",
+      name: "00000001-0000-7000-8000-000000000002",
       calls: [
         {
           as: "digitization",
@@ -290,7 +296,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -300,7 +306,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -319,7 +325,7 @@ export default {
       ],
     },
     {
-      name: "u4",
+      name: "00000001-0000-7000-8000-000000000004",
       calls: [
         {
           as: "staff",
@@ -384,7 +390,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -394,7 +400,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -413,7 +419,7 @@ export default {
       ],
     },
     {
-      name: "u5",
+      name: "00000001-0000-7000-8000-000000000005",
       calls: [
         {
           as: "reader",
@@ -478,7 +484,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -488,7 +494,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -507,7 +513,7 @@ export default {
       ],
     },
     {
-      name: "u10",
+      name: "00000001-0000-7000-8000-000000000010",
       calls: [
         {
           as: "no-access",
@@ -572,7 +578,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -582,7 +588,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -601,7 +607,7 @@ export default {
       ],
     },
     {
-      name: "u9",
+      name: "00000001-0000-7000-8000-000000000009",
       calls: [
         {
           as: "project-user",
@@ -666,7 +672,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "https://vufind.mzk.cz/Record/MZK01-001277001",
           },
           compare: "body",
@@ -676,7 +682,7 @@ export default {
           method: "POST",
           path: "/api/proposals/record-link",
           requestBody: {
-            catalogInstanceId: "pi1",
+            catalogInstanceId: "00000010-0000-7000-8000-000000000001",
             link: "not a catalog record",
           },
           compare: "body",
@@ -777,7 +783,7 @@ export default {
             projectId: null,
             batchName: null,
             approval: {
-              categoryId: "c21",
+              categoryId: "00000005-0000-7000-8000-000000000021",
               priority: "Normal",
             },
             entrySourceId: null,
@@ -816,7 +822,7 @@ export default {
               },
             ],
             reason: null,
-            projectId: "p1",
+            projectId: "00000006-0000-7000-8000-000000000001",
             batchName: null,
             approval: null,
             entrySourceId: null,
@@ -874,7 +880,7 @@ export default {
               },
             ],
             reason: null,
-            projectId: "p1",
+            projectId: "00000006-0000-7000-8000-000000000001",
             batchName: null,
             approval: null,
             entrySourceId: null,
@@ -884,7 +890,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/plugin-instances/pi12/disable",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000012/disable",
           requestBody: {},
           compare: "body",
         },

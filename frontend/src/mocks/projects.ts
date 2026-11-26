@@ -6,6 +6,7 @@
 // and target are written through to it, and it is archived when the project is rejected and
 // deleted with it.
 
+import { newId } from "@vera/contract/ids";
 import type {
   DecidedDocument,
   DecisionDryRun,
@@ -471,15 +472,7 @@ export function createProject(session: Session, draft: ProjectDraft): Outcome<Pr
       archived: null,
     }),
   );
-  logProject(
-    session,
-    project,
-    crypto.randomUUID(),
-    new Date().toISOString(),
-    "project.created",
-    {},
-    null,
-  );
+  logProject(session, project, newId(), new Date().toISOString(), "project.created", {}, null);
   return { value: detailOf(project) };
 }
 
@@ -530,7 +523,7 @@ export function saveProject(
   const saved: Project = { ...project, ...fields };
   replaceProject(saved);
   replaceIntention(intentionFollowing(saved, targetPages, intention));
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const now = new Date().toISOString();
   const changes = [
     ...(saved.startsOn === project.startsOn
@@ -608,7 +601,7 @@ export function saveProjectMembers(
   const saved: Project = { ...project, managerId: members.managerId, memberIds, memberGroupIds };
   replaceProject(saved);
 
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const now = new Date().toISOString();
   const log = (code: "project.member_added" | "project.member_removed", userId: string) =>
     logProject(session, saved, correlationId, now, code, { userId }, null);
@@ -693,7 +686,7 @@ export function approveProject(
 
   const project = found.value;
   const now = new Date().toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const pending = pendingDocumentIdsOf(project.id);
   const taken = pending.filter((documentId) => !isSkipped(documentId));
   for (const documentId of taken) {
@@ -737,7 +730,7 @@ export function rejectProject(
 
   const project = found.value;
   const now = new Date().toISOString();
-  const correlationId = crypto.randomUUID();
+  const correlationId = newId();
   const asks = proposalsInto(project.id).filter(
     (request): request is PendingRequest => request.decision === "Pending",
   );
@@ -816,7 +809,7 @@ export function deleteProject(session: Session, projectId: string): Outcome<null
   logProject(
     session,
     project,
-    crypto.randomUUID(),
+    newId(),
     new Date().toISOString(),
     "project.deleted",
     {},
@@ -828,8 +821,7 @@ export function deleteProject(session: Session, projectId: string): Outcome<null
 // ---------------------------------------------------------------- records
 
 function nextProjectId(): string {
-  const numbers = database.projects.map((project) => Number(project.id.slice(1)) || 0);
-  return `p${Math.max(0, ...numbers) + 1}`;
+  return newId();
 }
 
 // LOG-one-act-one-story: every entry of one act shares its correlation ID and its time, so the

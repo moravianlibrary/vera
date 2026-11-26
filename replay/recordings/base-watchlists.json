@@ -21,13 +21,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U1>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -51,13 +51,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -82,13 +82,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-1",
+              "id": "<U4>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 10,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -112,13 +112,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-2",
+              "id": "<U5>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -142,13 +142,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-3",
+              "id": "<U6>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -162,7 +162,7 @@
               }
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -170,7 +170,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -178,7 +178,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -186,7 +186,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -195,7 +195,7 @@
               "canReach": true
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -205,7 +205,7 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -223,13 +223,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U1>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": false,
@@ -253,13 +253,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": false,
@@ -284,13 +284,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u8-documents-1",
+              "id": "<U10>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 10,
               "newCount": 0,
-              "createdBy": "u8",
+              "createdBy": "<U11>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -314,13 +314,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u8-documents-2",
+              "id": "<U12>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u8",
+              "createdBy": "<U11>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -344,13 +344,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u8-documents-3",
+              "id": "<U13>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u8",
+              "createdBy": "<U11>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -364,7 +364,7 @@
               }
             }
           ],
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -372,7 +372,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -380,7 +380,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -388,7 +388,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -397,7 +397,7 @@
               "canReach": true
             }
           ],
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -407,7 +407,7 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
@@ -425,13 +425,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U1>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": false,
@@ -455,13 +455,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": false,
@@ -486,13 +486,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u2-documents-1",
+              "id": "<U14>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 10,
               "newCount": 0,
-              "createdBy": "u2",
+              "createdBy": "<U15>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -516,13 +516,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u2-documents-2",
+              "id": "<U16>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u2",
+              "createdBy": "<U15>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -546,13 +546,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u2-documents-3",
+              "id": "<U17>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u2",
+              "createdBy": "<U15>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -566,7 +566,7 @@
               }
             }
           ],
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -574,7 +574,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -582,7 +582,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -590,7 +590,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -599,7 +599,7 @@
               "canReach": true
             }
           ],
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
@@ -609,14 +609,14 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -624,7 +624,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -632,7 +632,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -640,7 +640,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -649,7 +649,7 @@
               "canReach": true
             }
           ],
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
@@ -659,14 +659,14 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -674,7 +674,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -682,7 +682,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -690,7 +690,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -699,7 +699,7 @@
               "canReach": false
             }
           ],
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
@@ -709,14 +709,14 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -724,7 +724,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -732,7 +732,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -740,7 +740,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -749,7 +749,7 @@
               "canReach": false
             }
           ],
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -759,14 +759,14 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         },
         {
           "method": "GET",
@@ -774,7 +774,7 @@
           "status": 200,
           "body": [
             {
-              "id": "pi16",
+              "id": "<U7>",
               "name": "MZK SMTP",
               "reach": {
                 "by": "email"
@@ -782,7 +782,7 @@
               "canReach": true
             },
             {
-              "id": "pi17",
+              "id": "<U8>",
               "name": "Mailgun — requesters",
               "reach": {
                 "by": "email"
@@ -790,7 +790,7 @@
               "canReach": true
             },
             {
-              "id": "pi18",
+              "id": "<U9>",
               "name": "MZK Slack",
               "reach": {
                 "by": "claim",
@@ -799,7 +799,7 @@
               "canReach": true
             }
           ],
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         },
         {
           "method": "GET",
@@ -809,7 +809,7 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 0
           },
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         }
       ]
     },
@@ -839,7 +839,7 @@
             },
             "watchlistId": null
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -874,11 +874,11 @@
               "q": "recording-watchlist-unique"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33",
           "status": 200,
           "body": {
             "name": "Recording watchlist renamed",
@@ -892,7 +892,7 @@
             },
             "view": "documents",
             "createdAt": "<time>",
-            "id": "W-u3-documents-1",
+            "id": "<U2>",
             "audience": {
               "kind": "personal"
             },
@@ -904,11 +904,11 @@
               "en": "Recording watchlist renamed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1/viewer",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/viewer",
           "status": 200,
           "body": {
             "seenAt": null,
@@ -916,7 +916,7 @@
             "push": true,
             "pushSince": null,
             "channels": {
-              "pi18": {
+              "00000010-0000-7000-8000-000000000018": {
                 "isOn": true,
                 "since": "<time>"
               }
@@ -926,14 +926,14 @@
           "requestBody": {
             "position": 2,
             "channels": {
-              "pi18": true
+              "00000010-0000-7000-8000-000000000018": true
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/watchlists/W-u3-documents-1/seen",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/seen",
           "status": 200,
           "body": {
             "seenAt": "<time>",
@@ -941,7 +941,7 @@
             "push": true,
             "pushSince": null,
             "channels": {
-              "pi18": {
+              "00000010-0000-7000-8000-000000000018": {
                 "isOn": true,
                 "since": "<time>"
               }
@@ -949,7 +949,7 @@
             "confirmedFilter": null
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -967,13 +967,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -997,13 +997,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U5>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1028,14 +1028,14 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-1",
+              "id": "<U2>",
               "audience": {
                 "kind": "personal"
               },
               "filterVersion": 1,
               "itemCount": 10,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 1,
               "isEditable": true,
               "viewer": {
@@ -1044,7 +1044,7 @@
                 "push": true,
                 "pushSince": null,
                 "channels": {
-                  "pi18": {
+                  "00000010-0000-7000-8000-000000000018": {
                     "isOn": true,
                     "since": "<time>"
                   }
@@ -1063,13 +1063,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-2",
+              "id": "<U6>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1093,13 +1093,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-3",
+              "id": "<U7>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1129,7 +1129,7 @@
               "createdAt": "<time>",
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1143,7 +1143,7 @@
               }
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1160,7 +1160,7 @@
               "auth": "recording-secret"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -1170,7 +1170,7 @@
             "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
             "deviceCount": 1
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1191,7 +1191,7 @@
             },
             "watchlistId": null
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1211,11 +1211,11 @@
               "q": "recording-watchlist-unique"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-shared-2",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-c831c8e53d5c",
           "status": 403,
           "code": "watchlist.manager_required",
           "requestBody": {
@@ -1223,20 +1223,20 @@
               "en": "Changed"
             }
           },
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "DELETE",
-          "path": "/api/watchlists/W-shared-2",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-c831c8e53d5c",
           "status": 403,
           "code": "watchlist.manager_required",
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "DELETE",
-          "path": "/api/watchlists/W-u3-documents-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33",
           "status": 204,
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -1254,13 +1254,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1284,13 +1284,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U5>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1314,13 +1314,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-2",
+              "id": "<U6>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1344,13 +1344,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-3",
+              "id": "<U7>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1380,7 +1380,7 @@
               "createdAt": "<time>",
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U4>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1394,7 +1394,7 @@
               }
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -1406,7 +1406,7 @@
           "path": "/api/watchlists?view=documents&mode=manage-system",
           "status": 403,
           "code": "watchlist.manager_required",
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1427,7 +1427,7 @@
             },
             "watchlistId": null
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1448,7 +1448,7 @@
             },
             "watchlistId": null
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1468,7 +1468,7 @@
               "status": "Available"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1476,7 +1476,7 @@
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1484,7 +1484,7 @@
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1504,7 +1504,7 @@
               "q": "recording-watchlist-unique"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1525,7 +1525,7 @@
             },
             "copyOf": "not-a-watchlist"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1545,11 +1545,11 @@
               "copy": "None"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33",
           "status": 422,
           "code": "watchlist.invalid_filter",
           "requestBody": {
@@ -1557,30 +1557,30 @@
               "status": "Available"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33",
           "status": 200,
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1/viewer",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/viewer",
           "status": 422,
           "code": "invalid",
           "requestBody": {
             "channels": {
-              "pi18": "yes"
+              "00000010-0000-7000-8000-000000000018": "yes"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-shared-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-b4c877cae7f2",
           "status": 409,
           "code": "watchlist.system_to_personal",
           "requestBody": {
@@ -1588,11 +1588,11 @@
               "kind": "personal"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-1",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33",
           "status": 409,
           "code": "watchlist.personal_to_system",
           "requestBody": {
@@ -1600,11 +1600,11 @@
               "kind": "everyone"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PATCH",
-          "path": "/api/watchlists/W-u3-documents-2",
+          "path": "/api/watchlists/ff000026-0000-7000-8000-49dcd7a68e21",
           "status": 409,
           "code": "watchlist.already_saved",
           "requestBody": {
@@ -1613,7 +1613,7 @@
               "copy": "None"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -1637,13 +1637,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-1",
+              "id": "<U1>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 0,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1667,13 +1667,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-shared-2",
+              "id": "<U3>",
               "audience": {
                 "kind": "everyone"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1698,13 +1698,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-1",
+              "id": "<U4>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 10,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1728,13 +1728,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-2",
+              "id": "<U5>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 9,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1758,13 +1758,13 @@
               },
               "view": "documents",
               "createdAt": "<time>",
-              "id": "W-u3-documents-3",
+              "id": "<U6>",
               "audience": {
                 "kind": "personal"
               },
               "itemCount": 2,
               "newCount": 0,
-              "createdBy": "u3",
+              "createdBy": "<U2>",
               "subscriberCount": 0,
               "filterVersion": 1,
               "isEditable": true,
@@ -1778,7 +1778,7 @@
               }
             }
           ],
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     }

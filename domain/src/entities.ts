@@ -10,7 +10,7 @@ import { namesSchema } from "./names";
 import { grantSchema } from "./permissions";
 import { propertyConditionSchema, propertyValuesSchema } from "./properties";
 
-const id = z.string().min(1);
+const id = z.uuid();
 const timestamp = z.iso.datetime();
 const calendarDate = z.iso.date();
 
@@ -47,7 +47,7 @@ export type User = z.infer<typeof userSchema>;
 
 export const sessionSchema = z.object({
   user: userSchema,
-  roleIds: z.array(id),
+  roleIds: z.array(z.string()),
   grants: z.array(grantSchema),
   // Category custody, inherited downward; `custody`-scoped grants apply inside it.
   custodyCategoryIds: z.array(id),
@@ -212,6 +212,7 @@ export type ListGeneration = z.infer<typeof listGenerationSchema>;
 
 export const digitizationListSchema = z.object({
   id,
+  number: z.string(),
   name: z.string(),
   startsOn: calendarDate,
   endsOn: calendarDate,
@@ -228,6 +229,7 @@ export type DigitizationList = z.infer<typeof digitizationListSchema>;
 // (ENT-batch).
 export const batchSchema = z.object({
   id,
+  number: z.string(),
   name: z.string(),
   submittedBy: id,
   submittedAt: timestamp,
@@ -378,10 +380,10 @@ export type ValidationVerdict = z.infer<typeof validationVerdictSchema>;
 // LC-ITER-links: where a scan can be read. `instanceId` is the Link or Publication detector
 // instance that made the address canonical; null for a web address taken as typed.
 export const publicationLinkSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   url: z.url(),
-  instanceId: z.string().nullable(),
-  setBy: z.string(),
+  instanceId: z.uuid().nullable(),
+  setBy: z.uuid(),
   setAt: timestamp,
   isPrimary: z.boolean(),
 });
@@ -444,6 +446,7 @@ export type ExistingCopy = z.infer<typeof existingCopySchema>;
 
 const requestBase = {
   id,
+  number: z.string(),
   documentId: id,
   requesterId: id,
   at: timestamp,
@@ -527,7 +530,7 @@ export type WatchlistView = z.infer<typeof watchlistViewSchema>;
 export const watchlistAudienceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("personal") }),
   z.object({ kind: z.literal("everyone") }),
-  z.object({ kind: z.literal("some"), groupIds: z.array(id), roleIds: z.array(id) }),
+  z.object({ kind: z.literal("some"), groupIds: z.array(id), roleIds: z.array(z.string()) }),
 ]);
 export type WatchlistAudience = z.infer<typeof watchlistAudienceSchema>;
 

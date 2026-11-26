@@ -56,24 +56,38 @@ it("creates independent revisions, labels a snapshot, changes Primary, and prese
   server.use(...createHandlers("admin"));
   const copy = await createMix({
     names: { en: `Autumn allocation ${crypto.randomUUID()}` },
-    fromMixId: "d2",
+    fromMixId: "00000009-0000-7000-8000-000000000002",
     fromRevision: 2,
   });
   expect(copy.revision).toBe(1);
-  expect(copy.shares.c2).toBe(70);
+  expect(copy.shares["00000005-0000-7000-8000-000000000002"]).toBe(70);
   const changed = await saveMixSetById(copy.id, {
     parentId: null,
     revision: 1,
-    shares: { c1: 25, c2: 65, c3: 10, c4: 0 },
+    shares: {
+      "00000005-0000-7000-8000-000000000001": 25,
+      "00000005-0000-7000-8000-000000000002": 65,
+      "00000005-0000-7000-8000-000000000003": 10,
+      "00000005-0000-7000-8000-000000000004": 0,
+    },
   });
   expect(changed.revision).toBe(2);
-  expect(changed.revisions.find((version) => version.revision === 1)?.shares.c2).toBe(70);
+  expect(
+    changed.revisions.find((version) => version.revision === 1)?.shares[
+      "00000005-0000-7000-8000-000000000002"
+    ],
+  ).toBe(70);
   expect(
     await statusOf(
       saveMixSetById(copy.id, {
         parentId: null,
         revision: 1,
-        shares: { c1: 25, c2: 65, c3: 10, c4: 0 },
+        shares: {
+          "00000005-0000-7000-8000-000000000001": 25,
+          "00000005-0000-7000-8000-000000000002": 65,
+          "00000005-0000-7000-8000-000000000003": 10,
+          "00000005-0000-7000-8000-000000000004": 0,
+        },
       }),
     ),
   ).toBe(409);
@@ -109,9 +123,9 @@ it("creates independent revisions, labels a snapshot, changes Primary, and prese
   expect(
     (await listIntentionIndex()).rows.find((row) => row.intention.isOverall)?.intention
       .distributionId,
-  ).toBe("d1");
+  ).toBe("00000009-0000-7000-8000-000000000001");
   expect(await statusOf(archiveMix(copy.id))).toBe(409);
-  await makePrimaryMix("d1");
+  await makePrimaryMix("00000009-0000-7000-8000-000000000001");
   await archiveMix(copy.id);
   const pinned = (await listIntentionIndex()).rows.find(
     (row) => row.intention.id === intention.intention.id,
@@ -123,7 +137,12 @@ it("creates independent revisions, labels a snapshot, changes Primary, and prese
       saveMixSetById(copy.id, {
         parentId: null,
         revision: 2,
-        shares: { c1: 25, c2: 65, c3: 10, c4: 0 },
+        shares: {
+          "00000005-0000-7000-8000-000000000001": 25,
+          "00000005-0000-7000-8000-000000000002": 65,
+          "00000005-0000-7000-8000-000000000003": 10,
+          "00000005-0000-7000-8000-000000000004": 0,
+        },
       }),
     ),
   ).toBe(409);
@@ -133,7 +152,7 @@ it("preserves an archived intention's results when its shared mix changes", asyn
   server.use(...createHandlers("admin"));
   const mix = await createMix({
     names: { en: `Archive test ${crypto.randomUUID()}` },
-    fromMixId: "d1",
+    fromMixId: "00000009-0000-7000-8000-000000000001",
     fromRevision: null,
   });
   const intention = await createIntention({
@@ -151,7 +170,12 @@ it("preserves an archived intention's results when its shared mix changes", asyn
   await saveMixSetById(mix.id, {
     parentId: null,
     revision: 1,
-    shares: { c1: 30, c2: 50, c3: 15, c4: 5 },
+    shares: {
+      "00000005-0000-7000-8000-000000000001": 30,
+      "00000005-0000-7000-8000-000000000002": 50,
+      "00000005-0000-7000-8000-000000000003": 15,
+      "00000005-0000-7000-8000-000000000004": 5,
+    },
   });
   const reread = (await listIntentionIndex()).rows.find(
     (row) => row.intention.id === intention.intention.id,

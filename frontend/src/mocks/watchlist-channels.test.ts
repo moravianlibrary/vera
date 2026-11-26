@@ -9,7 +9,7 @@ import { isChannelOffForAll, watchlistChannelsOf } from "@/mocks/watchlist-chann
 
 describe("watchlist channels", () => {
   it("are the person-reaching Delivery channel instances, by name", () => {
-    const channels = watchlistChannelsOf("u2");
+    const channels = watchlistChannelsOf("00000001-0000-7000-8000-000000000002");
     expect(channels.map((channel) => channel.name)).toEqual([
       "MZK SMTP",
       "Mailgun — requesters",
@@ -24,24 +24,53 @@ describe("watchlist channels", () => {
   it("leave out an instance switched off, and one that reaches no person", () => {
     const instances = database.pluginInstances;
     database.pluginInstances = instances.map((instance) =>
-      instance.id === "pi18" ? { ...instance, isEnabled: false } : instance,
+      instance.id === "00000010-0000-7000-8000-000000000018"
+        ? { ...instance, isEnabled: false }
+        : instance,
     );
     try {
-      expect(watchlistChannelsOf("u2").map((channel) => channel.id)).not.toContain("pi18");
-      expect(watchlistChannelsOf("u2").map((channel) => channel.id)).not.toContain("pi20");
+      expect(
+        watchlistChannelsOf("00000001-0000-7000-8000-000000000002").map((channel) => channel.id),
+      ).not.toContain("00000010-0000-7000-8000-000000000018");
+      expect(
+        watchlistChannelsOf("00000001-0000-7000-8000-000000000002").map((channel) => channel.id),
+      ).not.toContain("00000010-0000-7000-8000-000000000020");
     } finally {
       database.pluginInstances = instances;
     }
   });
 
   it("can each be switched off for every watchlist, and Do not send stops all", () => {
-    changeUserSettings("u2", {
-      notifications: { doNotSend: false, hooks: {}, channelsOff: ["pi18"] },
+    changeUserSettings("00000001-0000-7000-8000-000000000002", {
+      notifications: {
+        doNotSend: false,
+        hooks: {},
+        channelsOff: ["00000010-0000-7000-8000-000000000018"],
+      },
     });
-    expect(isChannelOffForAll("u2", "pi18")).toBe(true);
-    expect(isChannelOffForAll("u2", "pi16")).toBe(false);
-    changeUserSettings("u2", { notifications: { doNotSend: true, hooks: {} } });
-    expect(isChannelOffForAll("u2", "pi16")).toBe(true);
-    changeUserSettings("u2", { notifications: { doNotSend: false, hooks: {}, channelsOff: [] } });
+    expect(
+      isChannelOffForAll(
+        "00000001-0000-7000-8000-000000000002",
+        "00000010-0000-7000-8000-000000000018",
+      ),
+    ).toBe(true);
+    expect(
+      isChannelOffForAll(
+        "00000001-0000-7000-8000-000000000002",
+        "00000010-0000-7000-8000-000000000016",
+      ),
+    ).toBe(false);
+    changeUserSettings("00000001-0000-7000-8000-000000000002", {
+      notifications: { doNotSend: true, hooks: {} },
+    });
+    expect(
+      isChannelOffForAll(
+        "00000001-0000-7000-8000-000000000002",
+        "00000010-0000-7000-8000-000000000016",
+      ),
+    ).toBe(true);
+    changeUserSettings("00000001-0000-7000-8000-000000000002", {
+      notifications: { doNotSend: false, hooks: {}, channelsOff: [] },
+    });
   });
 });

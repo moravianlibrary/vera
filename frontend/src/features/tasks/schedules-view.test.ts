@@ -9,7 +9,7 @@ import {
 } from "@/features/tasks/schedules-view";
 
 const form = {
-  instanceId: "pi5",
+  instanceId: "00000010-0000-7000-8000-000000000005",
   names: { en: "RDCZ — nightly check" },
   every: "day" as const,
   interval: 15,

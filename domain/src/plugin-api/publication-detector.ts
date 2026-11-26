@@ -4,7 +4,7 @@ import { iterationSchema } from "../entities";
 export const publicationDetectorRefusals = z.never();
 export const detectInputSchema = z.object({ iterations: z.array(iterationSchema) });
 export const detectAnswerSchema = z.object({
-  links: z.array(z.object({ iterationId: z.string(), url: z.string().url() })),
+  links: z.array(z.object({ iterationId: z.uuid(), url: z.string().url() })),
 });
 export interface PublicationDetector {
   detect(input: DetectInput): Promise<DetectAnswer>;

@@ -13,6 +13,7 @@ type Call = {
   requestBody?: unknown;
   acceptLanguage?: "cs" | "en";
   form?: Record<string, string | { photoBytes: number; fileName?: string }>;
+  capture?: string;
   compare: "body" | "code";
 };
 type List = {
@@ -23,13 +24,13 @@ type List = {
 };
 
 const profileByUser: Record<string, MockUserProfile> = {
-  u3: "admin",
-  u8: "curator",
-  u2: "digitization",
-  u4: "staff",
-  u5: "reader",
-  u10: "no-access",
-  u9: "project-user",
+  "00000001-0000-7000-8000-000000000003": "admin",
+  "00000001-0000-7000-8000-000000000008": "curator",
+  "00000001-0000-7000-8000-000000000002": "digitization",
+  "00000001-0000-7000-8000-000000000004": "staff",
+  "00000001-0000-7000-8000-000000000005": "reader",
+  "00000001-0000-7000-8000-000000000010": "no-access",
+  "00000001-0000-7000-8000-000000000009": "project-user",
 };
 const userByProfile = Object.fromEntries(
   Object.entries(profileByUser).map(([id, profile]) => [profile, id]),
@@ -92,7 +93,7 @@ function setMoment(moment: string) {
   globalThis.Date = FrozenDate;
 }
 
-async function send(call: Call, path: string): Promise<Response> {
+async function send(call: Call, path: string, requestBody: unknown): Promise<Response> {
   server.resetHandlers();
   if (call.as !== undefined) server.use(...createHandlers(call.as));
   else server.use(...createHandlers("reader"));
@@ -110,9 +111,9 @@ async function send(call: Call, path: string): Promise<Response> {
         );
     }
     body = form;
-  } else if (call.requestBody !== undefined) {
+  } else if (requestBody !== undefined) {
     headers.set("Content-Type", "application/json");
-    body = JSON.stringify(call.requestBody);
+    body = JSON.stringify(requestBody);
   }
   const requestPath = path.startsWith("/api") ? path.slice("/api".length) : path;
   const url = `${parsedApiBase.origin}${parsedApiBase.pathname.replace(/\/$/, "")}${requestPath}`;
@@ -125,7 +126,37 @@ async function record(list: List, name: string) {
     restoreMock();
     setMoment(list.moment);
     const initialDocumentIds = new Set(database.documents.map(({ id }) => id));
+    const newEntityRows = {
+      get $NEW_CATEGORY() {
+        return database.categories;
+      },
+      get $NEW_INTENTION() {
+        return database.intentions;
+      },
+      get $NEW_TEMPLATE() {
+        return database.intentionTemplates;
+      },
+      get $NEW_MIX() {
+        return database.distributions;
+      },
+      get $NEW_PROJECT() {
+        return database.projects;
+      },
+      get $NEW_SCHEDULE() {
+        return database.schedules;
+      },
+      get $NEW_UPLOAD() {
+        return database.pluginUploads;
+      },
+    };
+    const initialEntityIds = new Map(
+      Object.entries(newEntityRows).map(([placeholder, rows]) => [
+        placeholder,
+        new Set(rows.map(({ id }) => id)),
+      ]),
+    );
     const ids = new Map<string, string>();
+    const captured = new Map<string, string>();
     const calls = [];
     for (const input of scenario.calls) {
       let path = input.path;
@@ -135,7 +166,29 @@ async function record(list: List, name: string) {
           throw new Error(`${scenario.name}: no newly written document for $NEW_DOCUMENT`);
         path = path.replace("$NEW_DOCUMENT", encodeURIComponent(created.id));
       }
-      const response = await send(input, path);
+      const replaceCaptured = (value: unknown): unknown => {
+        if (typeof value === "string")
+          return value.replace(/\$NEW_[A-Z_]+/g, (placeholder) => {
+            const id = captured.get(placeholder);
+            if (id === undefined)
+              throw new Error(`${scenario.name}: no captured id for ${placeholder}`);
+            return id;
+          });
+        if (Array.isArray(value)) return value.map(replaceCaptured);
+        if (value !== null && typeof value === "object")
+          return Object.fromEntries(
+            Object.entries(value).map(([key, item]) => [key, replaceCaptured(item)]),
+          );
+        return value;
+      };
+      path = path.replace(/\$NEW_[A-Z_]+/g, (placeholder) => {
+        const id = captured.get(placeholder);
+        if (id === undefined)
+          throw new Error(`${scenario.name}: no captured id for ${placeholder}`);
+        return encodeURIComponent(id);
+      });
+      const requestBody = replaceCaptured(input.requestBody);
+      const response = await send(input, path, requestBody);
       const user = input.as === undefined ? undefined : (userByProfile[input.as] ?? input.as);
       const profileScenario = /^u\d+$/.test(scenario.name);
       const asFirst = name === "base-decisions" || (name === "base-proposals" && !profileScenario);
@@ -144,6 +197,7 @@ async function record(list: List, name: string) {
         method: input.method,
         path: input.path,
         status: response.status,
+        ...(input.capture === undefined ? {} : { capture: input.capture }),
       };
       if (asFirst && input.requestBody !== undefined) output.requestBody = input.requestBody;
       if (input.acceptLanguage !== undefined) output.acceptLanguage = input.acceptLanguage;
@@ -158,6 +212,14 @@ async function record(list: List, name: string) {
           if (contentType !== undefined) output.contentType = contentType;
         } else {
           const answer = (await response.json()) as unknown;
+          if (input.capture !== undefined) {
+            const rows = newEntityRows[input.capture as keyof typeof newEntityRows];
+            const previous = initialEntityIds.get(input.capture);
+            const id = rows?.findLast(({ id }) => !previous?.has(id))?.id;
+            if (id === undefined)
+              throw new Error(`${scenario.name}: no new entity for ${input.capture}`);
+            captured.set(input.capture, id);
+          }
           if (input.compare === "code") output.code = (answer as { code?: string }).code;
           else output.body = list.mask === "none" ? answer : mask(answer, list.mask, ids);
         }

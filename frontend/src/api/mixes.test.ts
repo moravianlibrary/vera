@@ -40,18 +40,31 @@ describe("findIntentionMix", () => {
   it("reads the mix it chose, inside its scope only", async () => {
     signInAs("digitization");
 
-    const detail = await mixOf("i1");
+    const detail = await mixOf("00000007-0000-7000-8000-000000000001");
 
     expect([detail.mix.mixId, detail.mix.mixName, detail.revision]).toEqual([
-      "d2",
+      "00000009-0000-7000-8000-000000000002",
       "Periodicals push",
       2,
     ]);
     // The scope is 100% of itself; its own share, and everything outside, is not used.
-    expect(nodeOf(detail, "c2")).toMatchObject({ share: null, ofWhole: 100 });
-    expect(nodeOf(detail, "c21")).toMatchObject({ share: 55, ofWhole: 55 });
-    expect(nodeOf(detail, "c1")).toMatchObject({ share: null, ofWhole: null, actual: null });
-    expect(nodeOf(detail, "c2")).toMatchObject({ unallocated: 10, noShareIds: ["c23"] });
+    expect(nodeOf(detail, "00000005-0000-7000-8000-000000000002")).toMatchObject({
+      share: null,
+      ofWhole: 100,
+    });
+    expect(nodeOf(detail, "00000005-0000-7000-8000-000000000021")).toMatchObject({
+      share: 55,
+      ofWhole: 55,
+    });
+    expect(nodeOf(detail, "00000005-0000-7000-8000-000000000001")).toMatchObject({
+      share: null,
+      ofWhole: null,
+      actual: null,
+    });
+    expect(nodeOf(detail, "00000005-0000-7000-8000-000000000002")).toMatchObject({
+      unallocated: 10,
+      noShareIds: ["00000005-0000-7000-8000-000000000023"],
+    });
     expect(detail.mix.unallocated).toBe(0);
   });
 
@@ -59,7 +72,7 @@ describe("findIntentionMix", () => {
     signInAs("digitization");
 
     // A Proposed project's own intention.
-    expect(await findIntentionMix("i14")).toBeNull();
+    expect(await findIntentionMix("00000007-0000-7000-8000-000000000014")).toBeNull();
     expect(await findIntentionMix("nope")).toBeNull();
   });
 });

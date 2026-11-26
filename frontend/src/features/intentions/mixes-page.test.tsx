@@ -22,7 +22,7 @@ describe("mix revision dates", () => {
         client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
       >
         <I18nextProvider i18n={i18n}>
-          <MemoryRouter initialEntries={["/mixes/d1"]}>
+          <MemoryRouter initialEntries={["/mixes/00000009-0000-7000-8000-000000000001"]}>
             <Routes>
               <Route path="/mixes/:mixId" element={<MixesPage />} />
             </Routes>

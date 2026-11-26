@@ -14,8 +14,20 @@ describe("record store", () => {
       categories: [],
       projects: [],
       batches: [
-        { id: "b1", name: "One", submittedBy: "u1", submittedAt: "2026-01-01T00:00:00Z" },
-        { id: "b2", name: "Two", submittedBy: "u1", submittedAt: "2026-01-01T00:00:00Z" },
+        {
+          id: "b1",
+          number: "00000014-0000-7000-8000-000000000001",
+          name: "One",
+          submittedBy: "00000001-0000-7000-8000-000000000001",
+          submittedAt: "2026-01-01T00:00:00Z",
+        },
+        {
+          id: "b2",
+          number: "00000014-0000-7000-8000-000000000002",
+          name: "Two",
+          submittedBy: "00000001-0000-7000-8000-000000000001",
+          submittedAt: "2026-01-01T00:00:00Z",
+        },
       ],
       requestCustodies: [],
       documents: [],
@@ -23,8 +35,9 @@ describe("record store", () => {
       requests: ["b1", "b2", "b2"].map(
         (batchId, index): Request => ({
           id: `r${index + 1}`,
+          number: String(index + 1),
           documentId: `d${index + 1}`,
-          requesterId: "u1",
+          requesterId: "00000001-0000-7000-8000-000000000001",
           at: "2026-01-01T00:00:00Z",
           reason: null,
           batchId,

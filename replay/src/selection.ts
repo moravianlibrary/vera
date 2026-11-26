@@ -28,7 +28,7 @@ export function selectScenario(
     if (call.method !== "GET") {
       return { kind: "skip", call, reason: `server does not serve ${call.method} ${call.path}` };
     }
-    if (scenario.calls.slice(index + 1).some((later) => later.path.includes("$NEW_DOCUMENT"))) {
+    if (scenario.calls.slice(index + 1).some((later) => later.path.includes("$NEW_"))) {
       return {
         kind: "skip",
         call,

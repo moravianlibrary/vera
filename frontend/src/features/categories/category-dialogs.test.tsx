@@ -19,7 +19,7 @@ it("saves a category named only in the other language", async () => {
   server.use(...createHandlers("admin"));
   await i18n.changeLanguage("cs");
   try {
-    const category = categories.find(({ id }) => id === "c1");
+    const category = categories.find(({ id }) => id === "00000005-0000-7000-8000-000000000001");
     if (category === undefined) throw new Error("Missing category fixture");
     render(
       <QueryClientProvider
@@ -48,7 +48,10 @@ it("saves a category named only in the other language", async () => {
       });
       fireEvent.click(screen.getByRole("button", { name: "Uložit" }));
       await waitFor(() => {
-        expect(database.categories.find(({ id }) => id === "c1")?.names).toEqual({
+        expect(
+          database.categories.find(({ id }) => id === "00000005-0000-7000-8000-000000000001")
+            ?.names,
+        ).toEqual({
           en: "New monographs",
         });
       });

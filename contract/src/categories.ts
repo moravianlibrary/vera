@@ -104,7 +104,7 @@ const count = z.number().int().nonnegative();
 
 const pages = z.number().int().nonnegative();
 
-const namedSchema = z.object({ id: z.string(), name: z.string() });
+const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 
 // What a category and everything under it holds; the root totals the whole tree.
 export const categoryTotalsSchema = z.object({
@@ -120,15 +120,15 @@ export type CategoryTotals = z.infer<typeof categoryTotalsSchema>;
 
 // Granted on the category itself.
 export const custodyGrantSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("group"), id: z.string(), name: z.string() }),
-  z.object({ kind: z.literal("person"), id: z.string(), name: z.string() }),
+  z.object({ kind: z.literal("group"), id: z.uuid(), name: z.string() }),
+  z.object({ kind: z.literal("person"), id: z.uuid(), name: z.string() }),
 ]);
 
 export type CustodyGrant = z.infer<typeof custodyGrantSchema>;
 
 // Someone custody reaches here, and from where: a group or directly, here or above.
 export const custodyReachSchema = z.object({
-  userId: z.string(),
+  userId: z.uuid(),
   name: z.string(),
   group: namedSchema.nullable(),
   grantedOn: namedSchema,
@@ -137,7 +137,7 @@ export const custodyReachSchema = z.object({
 export type CustodyReachView = z.infer<typeof custodyReachSchema>;
 
 export const categoryNodeSchema = categoryTotalsSchema.extend({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   grants: z.array(custodyGrantSchema),
   reach: z.array(custodyReachSchema),
 });
@@ -150,7 +150,7 @@ export const categoryIndexSchema = z.object({
   // The selected mix (the Primary one by default); null without `mix.read` (PLAN-house-mix).
   mix: mixTreeSchema.nullable(),
   // The highest categories nobody holds custody of.
-  unheldIds: z.array(z.string()),
+  unheldIds: z.array(z.uuid()),
 });
 
 export type CategoryIndex = z.infer<typeof categoryIndexSchema>;
@@ -160,14 +160,14 @@ export type CategoryIndex = z.infer<typeof categoryIndexSchema>;
 const nameSchema = namesSchema;
 
 // A new category, or an existing one renamed or moved; null is the top level.
-export const categoryDraftSchema = z.object({ names: nameSchema, parentId: z.string().nullable() });
+export const categoryDraftSchema = z.object({ names: nameSchema, parentId: z.uuid().nullable() });
 
 export type CategoryDraft = z.infer<typeof categoryDraftSchema>;
 
 // Who holds custody granted on the category, the whole set.
 export const custodyDraftSchema = z.object({
-  groupIds: z.array(z.string()),
-  userIds: z.array(z.string()),
+  groupIds: z.array(z.uuid()),
+  userIds: z.array(z.uuid()),
 });
 
 export type CustodyDraft = z.infer<typeof custodyDraftSchema>;

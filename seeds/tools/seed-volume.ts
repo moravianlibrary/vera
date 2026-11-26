@@ -394,20 +394,21 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
       });
       iterations.push(iteration);
       if (documentIndex === 0 || arrivalBatchIds[documentIndex - 1] !== batchId)
-        batches.push({
-          ...batchSchema.parse({
+        batches.push(
+          batchSchema.parse({
             id: batchId,
+            number: mapLegacy(batchNumber).number,
             name: `Scanner burst ${batches.length + 1}`,
             submittedBy: arrivalProposers[documentIndex]!,
             submittedAt: timestamp(at),
             size: burstSizes[batches.length],
             source: null,
           }),
-          number: mapLegacy(batchNumber).number,
-        });
+        );
       requests.push({
         ...requestSchema.parse({
           id: requestId,
+          number: requestMapping.number,
           documentId: id,
           requesterId: arrivalProposers[documentIndex]!,
           at: timestamp(at),
@@ -426,18 +427,17 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   }
   // Long running bulk imports are represented as agent batches in addition to staff arrivals.
   for (let index = 0; index < 3; index++)
-    batches.push({
-      ...batchSchema.parse({
-        id: `B-${String(150 + index).padStart(4, "0")}`,
+    batches.push(
+      batchSchema.parse({
+        id: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).uuid,
+        number: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).number,
         name: `Harvester import ${index + 1}`,
         submittedBy: uuid(`a${1001 + (index % 2)}`),
         submittedAt: timestamp(new Date(Date.parse(base.now) - (index + 1) * 86400000)),
         size: Math.max(1, Math.round(randInt(random, 500, 1800) * scale)),
         source: null,
       }),
-      id: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).uuid,
-      number: mapLegacy(`B-${String(150 + index).padStart(4, "0")}`).number,
-    });
+    );
   const publicResult = addPublic(
     random,
     scale,

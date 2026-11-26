@@ -14,7 +14,7 @@ import { formatDayRange, parseDayRange } from "@vera/domain/value-range";
 import { z } from "zod";
 import { facetCountsOf } from "./facets";
 
-const id = z.string().min(1);
+const id = z.uuid();
 
 const timestamp = z.iso.datetime();
 
@@ -151,6 +151,7 @@ export type RunTrigger = z.infer<typeof runTriggerSchema>;
 
 export const runSchema = z.object({
   id,
+  number: z.string(),
   // "Kramerius — registry refresh".
   what: z.string(),
   source: runSourceSchema,
@@ -220,8 +221,8 @@ export const runIndexSchema = z.object({
   facets: z.object({
     states: facetCountsOf(runStateValueSchema),
     triggers: facetCountsOf(triggerKindSchema),
-    instanceIds: facetCountsOf(z.string()),
-    startedBy: facetCountsOf(z.string()),
+    instanceIds: facetCountsOf(z.uuid()),
+    startedBy: facetCountsOf(z.uuid()),
   } satisfies Record<RunListField, z.ZodType>),
   retention: retentionSchema,
   // Only with `task.read`.

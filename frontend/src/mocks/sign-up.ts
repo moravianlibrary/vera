@@ -40,7 +40,7 @@ const localInstance = (instanceId: string) =>
     (instance) =>
       instance.id === instanceId &&
       instance.isEnabled &&
-      instance.implementationId === "pt22" &&
+      instance.implementationId === "cz.mzk.vera.local-accounts" &&
       instance.settings?.kind === "Identity",
   );
 function mail(to: string, subject: string, link: string | null): void {

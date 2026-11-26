@@ -4,7 +4,7 @@ import * as api from "./plugin-api";
 import { pluginRefusalSchemas, pluginRefusedSchemas } from "./plugin-api/outcome";
 
 const record = {
-  id: "d1",
+  id: "00000009-0000-7000-8000-000000000001",
   catalogId: "c1",
   unit: null,
   title: "Title",
@@ -15,11 +15,11 @@ const record = {
   properties: [],
 };
 const iteration = {
-  id: "i1",
-  documentId: "d1",
+  id: "00000007-0000-7000-8000-000000000001",
+  documentId: "00000009-0000-7000-8000-000000000001",
   attempt: 1,
-  requestId: "r1",
-  categoryId: "c1",
+  requestId: "00000006-0000-7000-8000-000000000001",
+  categoryId: "00000005-0000-7000-8000-000000000001",
   priority: "Normal",
   projectId: null,
   progress: "Enqueued",
@@ -37,12 +37,13 @@ const iteration = {
   properties: [],
 };
 const request = {
-  id: "r1",
-  documentId: "d1",
-  requesterId: "u1",
+  id: "00000008-0000-7000-8000-000000000001",
+  number: "R-1",
+  documentId: "00000009-0000-7000-8000-000000000001",
+  requesterId: "00000001-0000-7000-8000-000000000001",
   at: "2026-01-01T00:00:00Z",
   reason: null,
-  batchId: "b1",
+  batchId: "00000010-0000-7000-8000-000000000001",
   projectId: null,
   projectName: null,
   existingCopies: [],
@@ -51,7 +52,7 @@ const request = {
   isAfterProjectApproval: false,
 };
 const intention = {
-  id: "n1",
+  id: "00000011-0000-7000-8000-000000000001",
   name: "All",
   description: "",
   funding: { kind: "any" },
@@ -109,22 +110,26 @@ const examples: [string, unknown, unknown][] = [
       hasMix: true,
       leaves: [
         {
-          id: "c1",
+          id: "00000005-0000-7000-8000-000000000001",
           name: "Category",
           parentId: null,
-          topCategoryId: "c1",
+          topCategoryId: "00000005-0000-7000-8000-000000000001",
           share: 100,
           nodeId: null,
         },
       ],
-      nodes: [{ id: "c1", share: 100 }],
+      nodes: [{ id: "00000005-0000-7000-8000-000000000001", share: 100 }],
       pool: [{ iteration, pages: 1, askedAt: "2026-01-01T00:00:00Z" }],
       members: [],
       pages: 1,
       topCategoryIds: [],
       allocation: null,
     },
-    { picks: [{ iterationId: "i1", why: "Fits." }], spreadCount: 0, shortfalls: [] },
+    {
+      picks: [{ iterationId: "00000007-0000-7000-8000-000000000001", why: "Fits." }],
+      spreadCount: 0,
+      shortfalls: [],
+    },
   ],
   ["canonical", { pasted: "pid" }, { url: "https://example.org/item", location: "record" }],
   ["detect", { iterations: [] }, { links: [] }],

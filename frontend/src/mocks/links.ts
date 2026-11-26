@@ -2,6 +2,7 @@
 // and choose a primary from the set; a Publication detector only adds as its agent, never twice
 // the same address.
 
+import { newId } from "@vera/contract/ids";
 import type { Actor, Iteration, PublicationLink } from "@vera/domain/entities";
 import { database } from "@/mocks/database";
 import type { StoredPluginInstance } from "@/mocks/fixtures/plugins";
@@ -9,7 +10,7 @@ import { recordHookEvent } from "@/mocks/hooks";
 import { replaceIteration, writeLog } from "@/mocks/mutations";
 import { enabledInstancesOf, implementationOf } from "@/mocks/plugin-instances";
 
-export const publicationDetectorAgentId = "a3";
+export const publicationDetectorAgentId = "00000002-0000-7000-8000-000000000003";
 // The Publication detector acts as its agent, not as the curator who digitized the item.
 const pidPattern = /uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
@@ -67,7 +68,7 @@ function announce(
     subjectId: iteration.id,
     at: new Date().toISOString(),
     actor,
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code,
     data: data as never,
     reason: { public: null, internal: null },
@@ -85,7 +86,7 @@ function storedLink(
   link: { url: string; instanceId: string | null },
   actor: Actor,
   isPrimary: boolean,
-  id = crypto.randomUUID(),
+  id = newId(),
 ): PublicationLink {
   return {
     id,

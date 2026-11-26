@@ -6,7 +6,9 @@ import { describe, expect, it } from "vitest";
 import { iterations } from "@/mocks/fixtures/iterations";
 import { lists } from "@/mocks/fixtures/lists";
 
-const running = lists.find((list) => list.id === "L-2026-014") as DigitizationList;
+const running = lists.find(
+  (list) => list.id === "00000015-0000-7000-8000-000002026014",
+) as DigitizationList;
 
 describe("listStateOf", () => {
   it("is Planned before the start, In progress from that day, Done only once marked", () => {
@@ -15,7 +17,10 @@ describe("listStateOf", () => {
     expect(listStateOf(running, "2026-08-01")).toBe("InProgress");
     expect(
       listStateOf(
-        { ...running, done: { actorId: "u2", at: "2026-07-11T09:00:00Z" } },
+        {
+          ...running,
+          done: { actorId: "00000001-0000-7000-8000-000000000002", at: "2026-07-11T09:00:00Z" },
+        },
         "2026-06-01",
       ),
     ).toBe("Done");
@@ -40,8 +45,8 @@ describe("memberBlockerOf", () => {
       const iteration = iterations.find((candidate) => candidate.id === id);
       return iteration === undefined ? undefined : memberBlockerOf(iteration);
     };
-    expect(blockerOf("IT25")).toBe("ReviewNeeded");
-    expect(blockerOf("IT24")).toBeNull();
-    expect(blockerOf("IT12")).toBeNull();
+    expect(blockerOf("00000018-0000-7000-8000-000000000025")).toBe("ReviewNeeded");
+    expect(blockerOf("00000018-0000-7000-8000-000000000024")).toBeNull();
+    expect(blockerOf("00000018-0000-7000-8000-000000000012")).toBeNull();
   });
 });

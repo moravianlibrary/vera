@@ -4,7 +4,7 @@ export default {
   mask: "none",
   scenarios: [
     {
-      name: "u3",
+      name: "00000001-0000-7000-8000-000000000003",
       calls: [
         {
           as: "admin",
@@ -63,55 +63,55 @@ export default {
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "body",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "admin",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -129,7 +129,7 @@ export default {
       ],
     },
     {
-      name: "u8",
+      name: "00000001-0000-7000-8000-000000000008",
       calls: [
         {
           as: "curator",
@@ -188,55 +188,55 @@ export default {
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "body",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "code",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "body",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "code",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "body",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "code",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -254,7 +254,7 @@ export default {
       ],
     },
     {
-      name: "u2",
+      name: "00000001-0000-7000-8000-000000000002",
       calls: [
         {
           as: "digitization",
@@ -313,55 +313,55 @@ export default {
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "body",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "code",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "body",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "code",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "body",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "code",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "digitization",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -379,7 +379,7 @@ export default {
       ],
     },
     {
-      name: "u4",
+      name: "00000001-0000-7000-8000-000000000004",
       calls: [
         {
           as: "staff",
@@ -438,55 +438,55 @@ export default {
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "code",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "body",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "body",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "body",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "body",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -504,7 +504,7 @@ export default {
       ],
     },
     {
-      name: "u5",
+      name: "00000001-0000-7000-8000-000000000005",
       calls: [
         {
           as: "reader",
@@ -563,55 +563,55 @@ export default {
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "body",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "body",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "code",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "body",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "body",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "reader",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -629,7 +629,7 @@ export default {
       ],
     },
     {
-      name: "u10",
+      name: "00000001-0000-7000-8000-000000000010",
       calls: [
         {
           as: "no-access",
@@ -688,55 +688,55 @@ export default {
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "no-access",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
@@ -754,7 +754,7 @@ export default {
       ],
     },
     {
-      name: "u9",
+      name: "00000001-0000-7000-8000-000000000009",
       calls: [
         {
           as: "project-user",
@@ -813,55 +813,55 @@ export default {
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D1",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001",
           compare: "body",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D1?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000001?perspective=my",
           compare: "body",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D2",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002",
           compare: "body",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D2?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000002?perspective=my",
           compare: "body",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D3",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/documents/D3?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000003?perspective=my",
           compare: "code",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/requests/D1",
+          path: "/api/requests/00000016-0000-7000-8000-000000000001",
           compare: "code",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/requests/D2",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002",
           compare: "code",
         },
         {
           as: "project-user",
           method: "GET",
-          path: "/api/requests/D3",
+          path: "/api/requests/00000016-0000-7000-8000-000000000003",
           compare: "code",
         },
         {

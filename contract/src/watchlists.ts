@@ -49,7 +49,7 @@ export const pushChannelId = "push";
 
 export const watchlistChannelSchema = z.object({
   // The instance's id.
-  id: z.string(),
+  id: z.uuid(),
   name: z.string(),
   // How it reaches the person (PLG-declares): the account's email, or a handle from a claim.
   reach: z.discriminatedUnion("by", [
@@ -122,7 +122,7 @@ export const watchlistModeParam = "mode";
 // same filter as their own.
 export const watchlistReachRequestSchema = watchlistDraftSchema
   .pick({ view: true, filter: true, audience: true })
-  .extend({ watchlistId: z.string().nullable() });
+  .extend({ watchlistId: z.uuid().nullable() });
 
 export type WatchlistReachRequest = z.infer<typeof watchlistReachRequestSchema>;
 

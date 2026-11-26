@@ -23,8 +23,12 @@ it("saves an instance named only in the other language", async () => {
   const original = structuredClone(database.pluginInstances);
   await i18n.changeLanguage("cs");
   try {
-    const instance = pluginIndex().instances.find(({ id }) => id === "pi1");
-    const implementationSource = pluginImplementations.find(({ id }) => id === "pt1");
+    const instance = pluginIndex().instances.find(
+      ({ id }) => id === "00000010-0000-7000-8000-000000000001",
+    );
+    const implementationSource = pluginImplementations.find(
+      ({ id }) => id === "cz.mzk.vera.aleph-catalog-adapter",
+    );
     const implementation =
       implementationSource === undefined
         ? undefined
@@ -54,7 +58,10 @@ it("saves an instance named only in the other language", async () => {
       });
       fireEvent.click(screen.getByRole("button", { name: "Uložit" }));
       await waitFor(() => {
-        expect(database.pluginInstances.find(({ id }) => id === "pi1")?.names).toEqual({
+        expect(
+          database.pluginInstances.find(({ id }) => id === "00000010-0000-7000-8000-000000000001")
+            ?.names,
+        ).toEqual({
           en: "New MZK Aleph",
         });
       });

@@ -18,9 +18,9 @@ export type ProposalDecision = z.infer<typeof proposalDecisionSchema>;
 // beside it, from the instance that made it. It only opens the decide form on that leaf; a
 // suggestion nobody confirmed is not a classification (concepts.md *Category*).
 export const classifierSuggestionSchema = z.object({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   reason: z.string(),
-  classifier: z.object({ id: z.string(), name: z.string() }),
+  classifier: z.object({ id: z.uuid(), name: z.string() }),
 });
 export type ClassifierSuggestion = z.infer<typeof classifierSuggestionSchema>;
 
@@ -29,7 +29,7 @@ export const requestRowSchema = z.object({
   record: documentRecordSchema,
   decision: proposalDecisionSchema,
   // The request custodies the Custody plugins placed its asks in; the fallback when none.
-  custodyIds: z.array(z.string()),
+  custodyIds: z.array(z.uuid()),
   // For the oldest open ask, which originates the iteration; null when no classifier is
   // configured, none suggested, or the checks have not finished.
   suggestion: classifierSuggestionSchema.nullable(),

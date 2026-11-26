@@ -8,11 +8,14 @@ const event: EventEntry = {
   subjectKind: "request",
   subjectId: "r1",
   at: "2026-01-01T00:00:00Z",
-  actor: { kind: "user", userId: "u1" },
-  correlationId: "c1",
+  actor: { kind: "user", userId: "00000001-0000-7000-8000-000000000001" },
+  correlationId: "00000005-0000-7000-8000-000000000001",
   reason: { public: "We received it", internal: "staff note" },
   code: "request.created",
-  data: { batch: { id: "b1", name: "January batch" }, source: null },
+  data: {
+    batch: { id: "b1", name: "January batch", number: "00000014-0000-7000-8000-000000000001" },
+    source: null,
+  },
 };
 describe("HistoryCard", () => {
   it("shows a kept classifier suggestion only in staff History", () => {
@@ -20,7 +23,7 @@ describe("HistoryCard", () => {
       ...event,
       code: "request.approved",
       data: {
-        iterationId: "IT1",
+        iterationId: "00000018-0000-7000-8000-000000000001",
         isRescan: false,
         batchSize: null,
         suggestion: {

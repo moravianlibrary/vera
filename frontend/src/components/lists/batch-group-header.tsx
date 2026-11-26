@@ -33,7 +33,7 @@ export function BatchGroupHeader({
       title={
         <>
           <b className="font-semibold">
-            Batch <span className="font-mono">{batch.id}</span>
+            Batch <span className="font-mono">{batch.number}</span>
           </b>{" "}
           <span className="font-normal text-foreground">· {batch.name}</span>
         </>

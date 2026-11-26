@@ -22,7 +22,7 @@ function iteration(id: string): Iteration {
 
 describe("validationOf", () => {
   it("stays approved when a re-check finds only accepted defects", () => {
-    const accepted = iteration("IT3");
+    const accepted = iteration("00000018-0000-7000-8000-000000000003");
 
     const validation = validationOf(accepted);
 
@@ -30,7 +30,7 @@ describe("validationOf", () => {
   });
 
   it("needs review again when a re-check finds something new", () => {
-    const changedUpstream = iteration("IT18");
+    const changedUpstream = iteration("00000018-0000-7000-8000-000000000018");
 
     const outstanding = outstandingDefects(changedUpstream);
 
@@ -39,7 +39,7 @@ describe("validationOf", () => {
   });
 
   it("needs review again once an acceptance is revoked, the table only appended to", () => {
-    const accepted = iteration("IT3");
+    const accepted = iteration("00000018-0000-7000-8000-000000000003");
     const revoked: Iteration = {
       ...accepted,
       verdicts: [
@@ -47,7 +47,7 @@ describe("validationOf", () => {
         {
           defectKeys: ["pi9:R02:pages"],
           verdict: "Revoked",
-          actorId: "u1",
+          actorId: "00000001-0000-7000-8000-000000000001",
           at: "2026-06-24T09:00:00Z",
           note: "",
           publicText: null,
@@ -62,14 +62,14 @@ describe("validationOf", () => {
 
 describe("iterationStatusOf", () => {
   it.each([
-    ["IT3", "Ready"],
-    ["IT5", "InProgress"],
-    ["IT7", "IngestFailed"],
-    ["IT9", "Cancelled"],
-    ["IT10", "ReviewNeeded"],
-    ["IT11", "ValidationDenied"],
-    ["IT14", "Forbidden"],
-    ["IT1", "Published"],
+    ["00000018-0000-7000-8000-000000000003", "Ready"],
+    ["00000018-0000-7000-8000-000000000005", "InProgress"],
+    ["00000018-0000-7000-8000-000000000007", "IngestFailed"],
+    ["00000018-0000-7000-8000-000000000009", "Cancelled"],
+    ["00000018-0000-7000-8000-000000000010", "ReviewNeeded"],
+    ["00000018-0000-7000-8000-000000000011", "ValidationDenied"],
+    ["00000018-0000-7000-8000-000000000014", "Forbidden"],
+    ["00000018-0000-7000-8000-000000000001", "Published"],
   ] as const)("shows %s as %s", (id, expected) => {
     const status = iterationStatusOf(iteration(id));
 
@@ -77,7 +77,7 @@ describe("iterationStatusOf", () => {
   });
 
   it("lets a restriction outrank an outstanding defect", () => {
-    const forbiddenAndDefective = iteration("IT14");
+    const forbiddenAndDefective = iteration("00000018-0000-7000-8000-000000000014");
 
     expect(validationOf(forbiddenAndDefective)).toBe("Needed");
     expect(iterationStatusOf(forbiddenAndDefective)).toBe("Forbidden"); // §4: Forbidden is never hidden
@@ -86,7 +86,7 @@ describe("iterationStatusOf", () => {
 
 describe("statusFootnoteOf", () => {
   it("carries a new defect beside a published badge instead of replacing it", () => {
-    const published = iteration("IT1");
+    const published = iteration("00000018-0000-7000-8000-000000000001");
 
     const footnote = statusFootnoteOf(published);
 

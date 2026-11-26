@@ -7,7 +7,7 @@ import { z } from "zod";
 import type { DayRange, ValueRange } from "./value-range";
 import { dayPresets, isWithinRange, resolveDayRange } from "./value-range";
 
-const id = z.string().min(1);
+const id = z.uuid();
 const timestamp = z.iso.datetime();
 
 // ---------------------------------------------------------------- definitions

@@ -129,7 +129,11 @@ const byHand = (value: PropertyValues["sources"][number]["value"], setBy: string
 
 // DOC-property-predefined: what the catalog adapter read, as MZK Aleph at the tier its version
 // declares.
-const catalogAdapter = { kind: "plugin" as const, instanceId: "pi1", instanceName: "MZK Aleph" };
+const catalogAdapter = {
+  kind: "plugin" as const,
+  instanceId: "00000010-0000-7000-8000-000000000001",
+  instanceName: "MZK Aleph",
+};
 const catalogTier = 50;
 export const catalogReadingFake: CatalogReadingFake = { source: catalogAdapter, tier: catalogTier };
 
@@ -160,25 +164,112 @@ export function withCatalogReading(
 
 // Document properties by document, beyond the predefined four.
 export const documentPropertyValues: Readonly<Record<string, readonly PropertyValues[]>> = {
-  D1: [{ key: "size", sources: [byHand("A2", "u2", "2026-05-12T09:00:00Z")] }],
-  D2: [{ key: "size", sources: [byHand("A2", "u2", "2026-05-12T09:10:00Z")] }],
-  D3: [{ key: "size", sources: [byHand("A3", "u8", "2026-06-02T10:00:00Z")] }],
-  D4: [{ key: "size", sources: [byHand("A4", "u2", "2026-06-03T11:00:00Z")] }],
-  D6: [{ key: "size", sources: [byHand("folio", "u8", "2026-06-10T08:30:00Z")] }],
-  D9: [{ key: "size", sources: [byHand("A2", "u2", "2026-06-11T14:00:00Z")] }],
-  D10: [{ key: "size", sources: [byHand("A5", "u2", "2026-06-12T09:00:00Z")] }],
-  D36: [{ key: "size", sources: [byHand("A4", "u2", "2026-04-02T09:00:00Z")] }],
-  D46: [{ key: "size", sources: [byHand("A5", "u8", "2026-06-15T09:00:00Z")] }],
-  D47: [{ key: "size", sources: [byHand("A4", "u8", "2026-06-15T09:05:00Z")] }],
+  "00000016-0000-7000-8000-000000000001": [
+    {
+      key: "size",
+      sources: [byHand("A2", "00000001-0000-7000-8000-000000000002", "2026-05-12T09:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000002": [
+    {
+      key: "size",
+      sources: [byHand("A2", "00000001-0000-7000-8000-000000000002", "2026-05-12T09:10:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000003": [
+    {
+      key: "size",
+      sources: [byHand("A3", "00000001-0000-7000-8000-000000000008", "2026-06-02T10:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000004": [
+    {
+      key: "size",
+      sources: [byHand("A4", "00000001-0000-7000-8000-000000000002", "2026-06-03T11:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000006": [
+    {
+      key: "size",
+      sources: [byHand("folio", "00000001-0000-7000-8000-000000000008", "2026-06-10T08:30:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000009": [
+    {
+      key: "size",
+      sources: [byHand("A2", "00000001-0000-7000-8000-000000000002", "2026-06-11T14:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000010": [
+    {
+      key: "size",
+      sources: [byHand("A5", "00000001-0000-7000-8000-000000000002", "2026-06-12T09:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000036": [
+    {
+      key: "size",
+      sources: [byHand("A4", "00000001-0000-7000-8000-000000000002", "2026-04-02T09:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000046": [
+    {
+      key: "size",
+      sources: [byHand("A5", "00000001-0000-7000-8000-000000000008", "2026-06-15T09:00:00Z")],
+    },
+  ],
+  "00000016-0000-7000-8000-000000000047": [
+    {
+      key: "size",
+      sources: [byHand("A4", "00000001-0000-7000-8000-000000000008", "2026-06-15T09:05:00Z")],
+    },
+  ],
 };
 
 // Attempt properties by iteration: the machines chosen for that scan.
 export const iterationPropertyValues: Readonly<Record<string, readonly PropertyValues[]>> = {
-  IT1: [{ key: "machines", sources: [byHand(["zeutschel"], "u2", "2026-06-01T09:00:00Z")] }],
-  IT5: [
-    { key: "machines", sources: [byHand(["bookeye", "zeutschel"], "u2", "2026-06-20T09:00:00Z")] },
+  "00000018-0000-7000-8000-000000000001": [
+    {
+      key: "machines",
+      sources: [
+        byHand(["zeutschel"], "00000001-0000-7000-8000-000000000002", "2026-06-01T09:00:00Z"),
+      ],
+    },
   ],
-  IT12: [{ key: "machines", sources: [byHand(["phase-one"], "u2", "2026-06-05T09:00:00Z")] }],
-  IT20: [{ key: "machines", sources: [byHand(["zeutschel"], "u2", "2026-04-10T09:00:00Z")] }],
-  IT21: [{ key: "machines", sources: [byHand(["treventus"], "u8", "2026-06-22T09:00:00Z")] }],
+  "00000018-0000-7000-8000-000000000005": [
+    {
+      key: "machines",
+      sources: [
+        byHand(
+          ["bookeye", "zeutschel"],
+          "00000001-0000-7000-8000-000000000002",
+          "2026-06-20T09:00:00Z",
+        ),
+      ],
+    },
+  ],
+  "00000018-0000-7000-8000-000000000012": [
+    {
+      key: "machines",
+      sources: [
+        byHand(["phase-one"], "00000001-0000-7000-8000-000000000002", "2026-06-05T09:00:00Z"),
+      ],
+    },
+  ],
+  "00000018-0000-7000-8000-000000000020": [
+    {
+      key: "machines",
+      sources: [
+        byHand(["zeutschel"], "00000001-0000-7000-8000-000000000002", "2026-04-10T09:00:00Z"),
+      ],
+    },
+  ],
+  "00000018-0000-7000-8000-000000000021": [
+    {
+      key: "machines",
+      sources: [
+        byHand(["treventus"], "00000001-0000-7000-8000-000000000008", "2026-06-22T09:00:00Z"),
+      ],
+    },
+  ],
 };

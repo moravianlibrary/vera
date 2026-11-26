@@ -4,6 +4,7 @@
 // editing, pausing, resuming and deleting a schedule is `task.schedule`'s; *Run now* is
 // `plugin.run`'s and leaves the schedule as it was. A repeat is listed, never changed here.
 
+import { newId } from "@vera/contract/ids";
 import type {
   NewSchedule,
   PauseRequest,
@@ -209,12 +210,8 @@ export function createSchedule(session: Session, draft: NewSchedule): Outcome<Sc
     return { refusal };
   }
 
-  const highest = Math.max(
-    0,
-    ...database.schedules.map((schedule) => Number.parseInt(schedule.id.slice(1), 10) || 0),
-  );
   const schedule: StoredSchedule = {
-    id: `s${highest + 1}`,
+    id: newId(),
     instanceId: draft.instanceId,
     names: draft.names,
     cadence: draft.cadence,

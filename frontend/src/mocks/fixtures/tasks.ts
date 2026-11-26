@@ -23,6 +23,7 @@ export interface RunEnding {
 
 export interface StoredRun {
   readonly id: string;
+  readonly number: string;
   readonly what: string;
   readonly instanceId: string | null;
   // A core job's name, when no plugin ran.
@@ -69,62 +70,62 @@ const every15Minutes = { every: "minutes", interval: 15 } as const;
 
 export const schedules: readonly StoredSchedule[] = [
   {
-    id: "s1",
-    instanceId: "pi1",
+    id: "00000012-0000-7000-8000-000000000001",
+    instanceId: "00000010-0000-7000-8000-000000000001",
     names: { cs: "MZK Aleph — synchronizace katalogu", en: "MZK Aleph — catalog resync" },
     cadence: every15Minutes,
     overlap: "skip",
     pause: null,
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-01-15",
   },
   {
-    id: "s6",
-    instanceId: "pi2",
+    id: "00000012-0000-7000-8000-000000000006",
+    instanceId: "00000010-0000-7000-8000-000000000002",
     names: { cs: "NKP Aleph — synchronizace katalogu", en: "NKP Aleph — catalog resync" },
     cadence: every15Minutes,
     overlap: "skip",
     pause: null,
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-01-15",
   },
   {
-    id: "s7",
-    instanceId: "pi3",
+    id: "00000012-0000-7000-8000-000000000007",
+    instanceId: "00000010-0000-7000-8000-000000000003",
     names: { cs: "VKOL Aleph — synchronizace katalogu", en: "VKOL Aleph — catalog resync" },
     cadence: every15Minutes,
     overlap: "skip",
     pause: {
-      pausedBy: "u3",
+      pausedBy: "00000001-0000-7000-8000-000000000003",
       pausedAt: june(18, 9, 12),
       reason: "VKOL is migrating its catalog until 1 July.",
     },
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-02-20",
   },
   {
-    id: "s2",
-    instanceId: "pi4",
+    id: "00000012-0000-7000-8000-000000000002",
+    instanceId: "00000010-0000-7000-8000-000000000004",
     names: { cs: "Kramerius — aktualizace registru", en: "Kramerius — registry refresh" },
     cadence: { every: "minutes", interval: 30 },
     overlap: "skip",
     pause: null,
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-01-15",
   },
   {
-    id: "s3",
-    instanceId: "pi5",
+    id: "00000012-0000-7000-8000-000000000003",
+    instanceId: "00000010-0000-7000-8000-000000000005",
     names: { cs: "RDCZ — aktualizace registru", en: "RDCZ — registry refresh" },
     cadence: { every: "hours", interval: 6 },
     overlap: "skip",
     pause: null,
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-01-15",
   },
   {
-    id: "s4",
-    instanceId: "pi9",
+    id: "00000012-0000-7000-8000-000000000004",
+    instanceId: "00000010-0000-7000-8000-000000000009",
     names: {
       cs: "Kontrola platnosti katalogu — noční běh",
       en: "Catalog validity — nightly sweep",
@@ -132,17 +133,17 @@ export const schedules: readonly StoredSchedule[] = [
     cadence: { every: "day", at: "02:00" },
     overlap: "wait",
     pause: null,
-    createdBy: "u3",
+    createdBy: "00000001-0000-7000-8000-000000000003",
     since: "2026-01-15",
   },
   {
-    id: "s5",
-    instanceId: "pi8",
+    id: "00000012-0000-7000-8000-000000000005",
+    instanceId: "00000010-0000-7000-8000-000000000008",
     names: { cs: "Sklizeň ISSN — týdně", en: "ISSN harvest — weekly" },
     cadence: { every: "week", weekday: 1, at: "06:00" },
     overlap: "skip",
     pause: null,
-    createdBy: "u2",
+    createdBy: "00000001-0000-7000-8000-000000000002",
     since: "2026-04-11",
   },
 ];
@@ -179,10 +180,26 @@ const settled = {
 };
 
 const historicalSources = [
-  { scheduleId: "s1", instanceId: "pi1", what: "MZK Aleph — catalog resync" },
-  { scheduleId: "s2", instanceId: "pi4", what: "Kramerius — registry refresh" },
-  { scheduleId: "s3", instanceId: "pi5", what: "RDCZ — registry refresh" },
-  { scheduleId: "s4", instanceId: "pi9", what: "Catalog validity — nightly sweep" },
+  {
+    scheduleId: "00000012-0000-7000-8000-000000000001",
+    instanceId: "00000010-0000-7000-8000-000000000001",
+    what: "MZK Aleph — catalog resync",
+  },
+  {
+    scheduleId: "00000012-0000-7000-8000-000000000002",
+    instanceId: "00000010-0000-7000-8000-000000000004",
+    what: "Kramerius — registry refresh",
+  },
+  {
+    scheduleId: "00000012-0000-7000-8000-000000000003",
+    instanceId: "00000010-0000-7000-8000-000000000005",
+    what: "RDCZ — registry refresh",
+  },
+  {
+    scheduleId: "00000012-0000-7000-8000-000000000004",
+    instanceId: "00000010-0000-7000-8000-000000000009",
+    what: "Catalog validity — nightly sweep",
+  },
 ] as const;
 
 // Enough retained history to exercise long scrolling and incremental rendering on Tasks. Tests
@@ -196,9 +213,11 @@ export const historicalRuns: readonly StoredRun[] = Array.from({ length: 80 }, (
   const failed = index > 14 && index % 23 === 0;
   const state = skipped ? "Skipped" : failed ? "Failed" : "Done";
   const doneCount = state === "Done" ? 120 + (index % 5) * 24 : 0;
+  const number = 9700 - index;
   return {
     ...settled,
-    id: `T-${9700 - index}`,
+    id: `00000013-0000-7000-8000-${String(number).padStart(12, "0")}`,
+    number: `T-${number}`,
     what: source.what,
     instanceId: source.instanceId,
     coreName: null,
@@ -219,14 +238,15 @@ export const historicalRuns: readonly StoredRun[] = Array.from({ length: 80 }, (
   };
 });
 
-export const runs: readonly StoredRun[] = [
+const runFixtures: readonly StoredRun[] = [
   {
     ...notEnded,
-    id: "T-9916",
+    id: "00000013-0000-7000-8000-000000009916",
+    number: "00000013-0000-7000-8000-000000009916",
     what: "Kramerius — registry refresh",
-    instanceId: "pi4",
+    instanceId: "00000010-0000-7000-8000-000000000004",
     coreName: null,
-    trigger: onSchedule("s2"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000002"),
     startedBy: null,
     startedAt: june(25, 10, 38),
     itemCount: 1204,
@@ -237,19 +257,26 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...notEnded,
-    id: "T-9915",
+    id: "00000013-0000-7000-8000-000000009915",
+    number: "00000013-0000-7000-8000-000000009915",
     what: "Re-check — 12 documents in Periodicals",
-    instanceId: "pi9",
+    instanceId: "00000010-0000-7000-8000-000000000009",
     coreName: null,
-    trigger: { kind: "manual", from: { label: "Documents", path: "/documents?category=c2" } },
-    startedBy: "u8",
+    trigger: {
+      kind: "manual",
+      from: {
+        label: "Documents",
+        path: "/documents?category=00000005-0000-7000-8000-000000000002",
+      },
+    },
+    startedBy: "00000001-0000-7000-8000-000000000008",
     startedAt: june(25, 10, 37),
     itemCount: 12,
     doneCount: 7,
     itemsPerMinute: 2.4,
     errors: [
       {
-        iterationId: "IT18",
+        iterationId: "00000018-0000-7000-8000-000000000018",
         message: "R07 — publication year not resolvable (260$c “190-?”)",
         atItem: 3,
       },
@@ -263,11 +290,12 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9914",
+    id: "00000013-0000-7000-8000-000000009914",
+    number: "00000013-0000-7000-8000-000000009914",
     what: "Kramerius — registry refresh",
-    instanceId: "pi4",
+    instanceId: "00000010-0000-7000-8000-000000000004",
     coreName: null,
-    trigger: onSchedule("s2"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000002"),
     startedBy: null,
     startedAt: june(25, 10, 8),
     itemCount: 0,
@@ -278,11 +306,12 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9912",
+    id: "00000013-0000-7000-8000-000000009912",
+    number: "00000013-0000-7000-8000-000000009912",
     what: "MZK Aleph — catalog resync",
-    instanceId: "pi1",
+    instanceId: "00000010-0000-7000-8000-000000000001",
     coreName: null,
-    trigger: onSchedule("s1"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000001"),
     startedBy: null,
     startedAt: june(25, 10, 30),
     itemCount: 214,
@@ -292,37 +321,52 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9909",
+    id: "00000013-0000-7000-8000-000000009909",
+    number: "00000013-0000-7000-8000-000000009909",
     what: "RDCZ — registry refresh",
-    instanceId: "pi5",
+    instanceId: "00000010-0000-7000-8000-000000000005",
     coreName: null,
-    trigger: onSchedule("s3"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000003"),
     startedBy: null,
     startedAt: june(25, 6, 0),
     itemCount: 1204,
     ending: { state: "Done", finishedAt: june(25, 6, 4, 12), doneCount: 1204 },
     errors: [],
-    changes: [{ label: "1 state — Moravská orlice → Revision", path: "/documents?category=c21" }],
+    changes: [
+      {
+        label: "1 state — Moravská orlice → Revision",
+        path: "/documents?category=00000005-0000-7000-8000-000000000021",
+      },
+    ],
   },
   {
     ...settled,
-    id: "T-9905",
+    id: "00000013-0000-7000-8000-000000009905",
+    number: "00000013-0000-7000-8000-000000009905",
     what: "Catalog validity — nightly sweep",
-    instanceId: "pi9",
+    instanceId: "00000010-0000-7000-8000-000000000009",
     coreName: null,
-    trigger: onSchedule("s4"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000004"),
     startedBy: null,
     startedAt: june(25, 2, 0),
     itemCount: 1204,
     ending: { state: "Done", finishedAt: june(25, 2, 21, 40), doneCount: 1204 },
     errors: [
-      { iterationId: "IT10", message: "R03 — unbalanced bracket in 245$a", atItem: 212 },
       {
-        iterationId: "IT13",
+        iterationId: "00000018-0000-7000-8000-000000000010",
+        message: "R03 — unbalanced bracket in 245$a",
+        atItem: 212,
+      },
+      {
+        iterationId: "00000018-0000-7000-8000-000000000013",
         message: "R07 — publication years not resolvable (260$c “190u-191u”)",
         atItem: 640,
       },
-      { iterationId: "IT12", message: "R11 — extent 16 ff., 18 images delivered", atItem: 931 },
+      {
+        iterationId: "00000018-0000-7000-8000-000000000012",
+        message: "R11 — extent 16 ff., 18 images delivered",
+        atItem: 931,
+      },
     ],
     changes: [
       {
@@ -333,12 +377,19 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9893",
+    id: "00000013-0000-7000-8000-000000009893",
+    number: "00000013-0000-7000-8000-000000009893",
     what: "Re-check — 3 maps",
-    instanceId: "pi9",
+    instanceId: "00000010-0000-7000-8000-000000000009",
     coreName: null,
-    trigger: { kind: "manual", from: { label: "Documents", path: "/documents?category=c4" } },
-    startedBy: "u8",
+    trigger: {
+      kind: "manual",
+      from: {
+        label: "Documents",
+        path: "/documents?category=00000005-0000-7000-8000-000000000004",
+      },
+    },
+    startedBy: "00000001-0000-7000-8000-000000000008",
     startedAt: june(23, 9, 12),
     itemCount: 3,
     ending: { state: "Done", finishedAt: june(23, 9, 12, 20), doneCount: 3 },
@@ -347,25 +398,32 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9901",
+    id: "00000013-0000-7000-8000-000000009901",
+    number: "00000013-0000-7000-8000-000000009901",
     what: "Generate list — Regional catch-up, 4 000 pp",
-    instanceId: "pi14",
+    instanceId: "00000010-0000-7000-8000-000000000014",
     coreName: null,
     trigger: { kind: "manual", from: { label: "Digitization Lists", path: "/lists" } },
-    startedBy: "u2",
+    startedBy: "00000001-0000-7000-8000-000000000002",
     startedAt: june(22, 14, 5),
     itemCount: 186,
     ending: { state: "Done", finishedAt: june(22, 14, 5, 9), doneCount: 186 },
     errors: [],
-    changes: [{ label: "Draft list Regional weeklies", path: "/lists?id=L-2026-015" }],
+    changes: [
+      {
+        label: "Draft list Regional weeklies",
+        path: "/lists?id=00000015-0000-7000-8000-000002026015",
+      },
+    ],
   },
   {
     ...settled,
-    id: "T-9890",
+    id: "00000013-0000-7000-8000-000000009890",
+    number: "00000013-0000-7000-8000-000000009890",
     what: "ISSN harvest — weekly",
-    instanceId: "pi8",
+    instanceId: "00000010-0000-7000-8000-000000000008",
     coreName: null,
-    trigger: onSchedule("s5"),
+    trigger: onSchedule("00000012-0000-7000-8000-000000000005"),
     startedBy: null,
     startedAt: june(22, 6, 0),
     itemCount: 50,
@@ -375,28 +433,30 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9884",
+    id: "00000013-0000-7000-8000-000000009884",
+    number: "00000013-0000-7000-8000-000000009884",
     what: "Kramerius — full re-harvest",
-    instanceId: "pi4",
+    instanceId: "00000010-0000-7000-8000-000000000004",
     coreName: null,
     trigger: { kind: "manual", from: { label: "Plugins", path: "/plugins" } },
-    startedBy: "u3",
+    startedBy: "00000001-0000-7000-8000-000000000003",
     startedAt: june(20, 15, 0),
     itemCount: 1204,
     ending: { state: "Cancelled", finishedAt: june(20, 15, 1, 5), doneCount: 112 },
     errors: [],
     changes: [],
-    cancelledBy: "u3",
+    cancelledBy: "00000001-0000-7000-8000-000000000003",
     note: "Stopped after 112 of 1 204; what it had already read stays.",
   },
   {
     ...settled,
-    id: "T-9897",
+    id: "00000013-0000-7000-8000-000000009897",
+    number: "00000013-0000-7000-8000-000000009897",
     what: "Ingest batch B-0138 — 1 item",
-    instanceId: "pi1",
+    instanceId: "00000010-0000-7000-8000-000000000001",
     coreName: null,
     trigger: { kind: "approval", from: { label: "Requests", path: "/requests" } },
-    startedBy: "u1",
+    startedBy: "00000001-0000-7000-8000-000000000001",
     startedAt: june(14, 10, 31),
     itemCount: 1,
     ending: { state: "Failed", finishedAt: june(14, 10, 33, 2), doneCount: 0 },
@@ -406,13 +466,14 @@ export const runs: readonly StoredRun[] = [
   },
   {
     ...settled,
-    id: "T-9850",
+    id: "00000013-0000-7000-8000-000000009850",
+    number: "00000013-0000-7000-8000-000000009850",
     what: "Monthly output — made June 2026",
     instanceId: null,
     coreName: "Intention repeat",
     trigger: {
       kind: "repeat",
-      templateId: "t1",
+      templateId: "00000008-0000-7000-8000-000000000001",
       name: "Monthly output — {period}",
       cadence: { every: "month", day: 1, at: "00:00" },
     },
@@ -422,12 +483,20 @@ export const runs: readonly StoredRun[] = [
     ending: { state: "Done", finishedAt: june(1, 0, 0, 1), doneCount: 1 },
     errors: [],
     changes: [
-      { label: "Made Monthly output — June 2026", path: "/intentions?i=i6" },
-      { label: "Archived May 2026", path: "/intentions?i=i10" },
+      {
+        label: "Made Monthly output — June 2026",
+        path: "/intentions?i=00000007-0000-7000-8000-000000000006",
+      },
+      { label: "Archived May 2026", path: "/intentions?i=00000007-0000-7000-8000-000000000010" },
     ],
   },
   ...historicalRuns,
 ];
+
+export const runs: readonly StoredRun[] = runFixtures.map((run) => ({
+  ...run,
+  number: `T-${Number(run.id.slice(-12))}`,
+}));
 
 // Runs 90 days, failed and cancelled ones a year (STATUS "Tasks").
 export const retention: Retention = { days: 90, failedDays: 365 };

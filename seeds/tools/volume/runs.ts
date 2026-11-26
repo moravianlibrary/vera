@@ -4,7 +4,8 @@ import { mapLegacy, uuid } from "./ids";
 import { type Random, weighted } from "./random";
 
 const storedRunSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
+  number: z.string(),
   what: z.string(),
   instanceId: z.string().nullable(),
   coreName: z.string().nullable(),
@@ -199,7 +200,7 @@ export function addRuns(
       changes: [],
     };
     const mapped = mapLegacy(row.id);
-    rows.push({ ...storedRunSchema.parse(row), id: mapped.uuid, number: mapped.number });
+    rows.push(storedRunSchema.parse({ ...row, id: mapped.uuid, number: mapped.number }));
   };
   for (const month of months) {
     const key = `${month.getUTCFullYear()}-${String(month.getUTCMonth() + 1).padStart(2, "0")}`;

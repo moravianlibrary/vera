@@ -54,7 +54,7 @@ const draft: HookDraft = {
   name: "A new hook",
   events: ["run.failed"],
   conditions: {},
-  channelId: "pi18",
+  channelId: "00000010-0000-7000-8000-000000000018",
   recipient: "#digitalizace",
   message: "{task} failed: {error}",
   batch: null,
@@ -73,17 +73,23 @@ describe("Hooks", () => {
   it("lists subscriptions, exhausted and waiting deliveries, and live channel instances", async () => {
     signInAs("admin");
     const index = await getHookIndex();
-    expect(index.hooks.find((hook) => hook.id === "H-02")?.batch).toMatchObject({
+    expect(
+      index.hooks.find((hook) => hook.id === "00000020-0000-7000-8000-aaaaaaaaaa02")?.batch,
+    ).toMatchObject({
       waitMinutes: 15,
       maxMinutes: 60,
       by: "recipient",
     });
     expect(
       index.deliveries.filter(
-        (delivery) => delivery.hookId === "H-03" && delivery.state === "gave_up",
+        (delivery) =>
+          delivery.hookId === "00000020-0000-7000-8000-aaaaaaaaaa03" &&
+          delivery.state === "gave_up",
       ),
     ).toHaveLength(2);
-    expect(index.channels.find((channel) => channel.id === "pi20")).toMatchObject({
+    expect(
+      index.channels.find((channel) => channel.id === "00000010-0000-7000-8000-000000000020"),
+    ).toMatchObject({
       interface: "Webhook",
       isEnabled: true,
     });
@@ -102,7 +108,9 @@ describe("Hooks", () => {
 
   it("validates channels, creates, edits, pauses, resumes and removes a hook", async () => {
     signInAs("admin");
-    expect(await refusalOf(createHook({ ...draft, channelId: "pi4" }))).toMatchObject({
+    expect(
+      await refusalOf(createHook({ ...draft, channelId: "00000010-0000-7000-8000-000000000004" })),
+    ).toMatchObject({
       status: 422,
       code: "hook.channel_unavailable",
     });
@@ -118,66 +126,95 @@ describe("Hooks", () => {
 
   it("retries and discards only exhausted deliveries; Send now flushes waiting ones", async () => {
     signInAs("admin");
-    expect(await refusalOf(discardDelivery("HD-21"))).toMatchObject({
+    expect(await refusalOf(discardDelivery("00000021-0000-7000-8000-000000000021"))).toMatchObject({
       status: 409,
       code: "hook.not_exhausted",
     });
-    expect((await retryDelivery("DL-14")).state).toBe("waiting");
-    expect((await discardDelivery("DL-13")).state).toBe("discarded");
-    const sent = await sendHookNow("H-02");
+    expect((await retryDelivery("00000023-0000-7000-8000-000000000014")).state).toBe("waiting");
+    expect((await discardDelivery("00000023-0000-7000-8000-000000000013")).state).toBe("discarded");
+    const sent = await sendHookNow("00000020-0000-7000-8000-aaaaaaaaaa02");
     expect(sent.map((delivery) => delivery.state)).toEqual(["sent", "sent"]);
     expect(
       (await getHookIndex()).attempts.some(
-        (attempt) => attempt.deliveryId === "HD-21" && attempt.result === "sent",
+        (attempt) =>
+          attempt.deliveryId === "00000021-0000-7000-8000-000000000021" &&
+          attempt.result === "sent",
       ),
     ).toBe(true);
   });
 
   it("retries every exhausted delivery of one hook without touching another hook", async () => {
     signInAs("admin");
-    database.hookDeliveries.push({ ...hookDeliveries[0], id: "DL-TEST-ALL", state: "gave_up" });
-    const retried = await retryHookDeliveries("H-03");
-    expect(retried.map((delivery) => delivery.id)).toEqual(["DL-TEST-ALL"]);
+    database.hookDeliveries.push({
+      ...hookDeliveries[0],
+      id: "00000021-0000-7000-8000-000000009999",
+      state: "gave_up",
+    });
+    const retried = await retryHookDeliveries("00000020-0000-7000-8000-aaaaaaaaaa03");
+    expect(retried.map((delivery) => delivery.id)).toEqual([
+      "00000021-0000-7000-8000-000000009999",
+    ]);
     expect(
-      (await getHookIndex()).deliveries.find((delivery) => delivery.id === "HD-21")?.state,
+      (await getHookIndex()).deliveries.find(
+        (delivery) => delivery.id === "00000021-0000-7000-8000-000000000021",
+      )?.state,
     ).toBe("sent");
     database.hookDeliveries.splice(
-      database.hookDeliveries.findIndex((delivery) => delivery.id === "DL-TEST-ALL"),
+      database.hookDeliveries.findIndex(
+        (delivery) => delivery.id === "00000021-0000-7000-8000-000000009999",
+      ),
       1,
     );
   });
 
   it("counts dependent hooks in Plugins and stops pending sends while disabled", async () => {
     signInAs("admin");
-    expect((await getPluginImpact("pi17")).hookCount).toBeGreaterThan(0);
     expect(
-      (await getPluginIndex()).instances.find((instance) => instance.id === "pi17")?.hooks,
-    ).toEqual(expect.arrayContaining([expect.objectContaining({ id: "H-02" })]));
-    await disablePluginInstance("pi17");
+      (await getPluginImpact("00000010-0000-7000-8000-000000000017")).hookCount,
+    ).toBeGreaterThan(0);
     expect(
-      (await getHookIndex()).channels.find((channel) => channel.id === "pi17")?.isEnabled,
+      (await getPluginIndex()).instances.find(
+        (instance) => instance.id === "00000010-0000-7000-8000-000000000017",
+      )?.hooks,
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ id: "00000020-0000-7000-8000-aaaaaaaaaa02" }),
+      ]),
+    );
+    await disablePluginInstance("00000010-0000-7000-8000-000000000017");
+    expect(
+      (await getHookIndex()).channels.find(
+        (channel) => channel.id === "00000010-0000-7000-8000-000000000017",
+      )?.isEnabled,
     ).toBe(false);
-    await enablePluginInstance("pi17");
+    await enablePluginInstance("00000010-0000-7000-8000-000000000017");
   });
 
   it("lets a recipient disable a Hook from a limited email link and suppresses delivery", async () => {
     signInAs("admin");
-    const original = userSettingsOf("u5").notifications;
-    const token = issueNotificationToken("u5", "H-02");
+    const original = userSettingsOf("00000001-0000-7000-8000-000000000005").notifications;
+    const token = issueNotificationToken(
+      "00000001-0000-7000-8000-000000000005",
+      "00000020-0000-7000-8000-aaaaaaaaaa02",
+    );
     const before = await getPublicNotificationPreferences(token);
     expect(before.email).toBe("tomas.marek@muni.cz");
-    expect(before.hooks.map((hook) => hook.id)).toContain("H-02");
-    const fixture = hookDeliveries.find((row) => row.id === "HD-22");
+    expect(before.hooks.map((hook) => hook.id)).toContain("00000020-0000-7000-8000-aaaaaaaaaa02");
+    const fixture = hookDeliveries.find((row) => row.id === "00000021-0000-7000-8000-000000000022");
     expect(fixture).toBeDefined();
     if (fixture === undefined) return;
-    const delivery = { ...fixture, id: "HD-PREF-TEST", state: "waiting" as const };
+    const delivery = {
+      ...fixture,
+      id: "00000021-0000-7000-8000-000000009998",
+      state: "waiting" as const,
+    };
     database.hookDeliveries.push(delivery);
     try {
       await updatePublicNotificationPreferences(token, {
         doNotSend: false,
-        hooks: { ...before.notifications.hooks, "H-02": false },
+        hooks: { ...before.notifications.hooks, "00000020-0000-7000-8000-aaaaaaaaaa02": false },
       });
-      const result = await sendHookNow("H-02");
+      const result = await sendHookNow("00000020-0000-7000-8000-aaaaaaaaaa02");
       expect(result.find((row) => row.id === delivery.id)?.state).toBe("suppressed");
       expect(database.hookAttempts.some((attempt) => attempt.deliveryId === delivery.id)).toBe(
         false,
@@ -187,32 +224,46 @@ describe("Hooks", () => {
         database.hookDeliveries.findIndex((row) => row.id === delivery.id),
         1,
       );
-      changeUserSettings("u5", {
-        notifications: original ?? { doNotSend: false, hooks: { "H-02": true } },
+      changeUserSettings("00000001-0000-7000-8000-000000000005", {
+        notifications: original ?? {
+          doNotSend: false,
+          hooks: { "00000020-0000-7000-8000-aaaaaaaaaa02": true },
+        },
       });
     }
   });
 
   it("suppresses every hook's email under No hook email (WATCH-channel-off)", async () => {
     signInAs("admin");
-    const original = userSettingsOf("u5").notifications;
-    const fixture = hookDeliveries.find((row) => row.id === "HD-22");
+    const original = userSettingsOf("00000001-0000-7000-8000-000000000005").notifications;
+    const fixture = hookDeliveries.find((row) => row.id === "00000021-0000-7000-8000-000000000022");
     if (fixture === undefined) return;
-    const delivery = { ...fixture, id: "HD-NO-HOOK-EMAIL", state: "waiting" as const };
+    const delivery = {
+      ...fixture,
+      id: "00000021-0000-7000-8000-000000009997",
+      state: "waiting" as const,
+    };
     database.hookDeliveries.push(delivery);
     try {
-      changeUserSettings("u5", {
-        notifications: { doNotSend: false, hooks: { "H-02": true }, noHookEmail: true },
+      changeUserSettings("00000001-0000-7000-8000-000000000005", {
+        notifications: {
+          doNotSend: false,
+          hooks: { "00000020-0000-7000-8000-aaaaaaaaaa02": true },
+          noHookEmail: true,
+        },
       });
-      const result = await sendHookNow("H-02");
+      const result = await sendHookNow("00000020-0000-7000-8000-aaaaaaaaaa02");
       expect(result.find((row) => row.id === delivery.id)?.state).toBe("suppressed");
     } finally {
       database.hookDeliveries.splice(
         database.hookDeliveries.findIndex((row) => row.id === delivery.id),
         1,
       );
-      changeUserSettings("u5", {
-        notifications: original ?? { doNotSend: false, hooks: { "H-02": true } },
+      changeUserSettings("00000001-0000-7000-8000-000000000005", {
+        notifications: original ?? {
+          doNotSend: false,
+          hooks: { "00000020-0000-7000-8000-aaaaaaaaaa02": true },
+        },
       });
     }
   });

@@ -6,7 +6,7 @@
 import { z } from "zod";
 
 export const loginEntrySchema = z.object({
-  instanceId: z.string(),
+  instanceId: z.uuid(),
   label: z.string(),
   entry: z.enum(["form", "redirect"]),
   // A form entry whose instance lets people create their own account (ACCESS-sign-up), and one

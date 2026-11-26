@@ -405,7 +405,7 @@ function AddingCard({
                   label: i18n.t("detail.batch", { ns: "documents" }),
                   value: (
                     <>
-                      <span className="font-mono">{batch.id}</span> <Muted>{batch.name}</Muted>
+                      <span className="font-mono">{batch.number}</span> <Muted>{batch.name}</Muted>
                     </>
                   ),
                 },
@@ -439,7 +439,7 @@ function AddingCard({
       {isFailed && !canRetry && (
         <FinePrint>
           {isShown
-            ? i18n.t("detail.retryPermissionBatch", { ns: "documents", id: batch.id })
+            ? i18n.t("detail.retryPermissionBatch", { ns: "documents", id: batch.number })
             : i18n.t("detail.retryPermissionIt", { ns: "documents" })}
         </FinePrint>
       )}

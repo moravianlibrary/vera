@@ -59,7 +59,7 @@ export function ListDetailPane({ detail, session, onDeleted }: ListDetailPanePro
       <div className="flex flex-wrap items-start justify-between gap-x-4">
         <RecordHeading
           title={list.name}
-          identifier={list.id}
+          identifier={list.number}
           details={[
             `${formatCalendarDay(list.startsOn)} → ${formatCalendarDay(list.endsOn)}`,
             list.generated === null

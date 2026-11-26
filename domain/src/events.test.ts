@@ -13,12 +13,12 @@ import {
 } from "./events";
 
 const base = {
-  id: "event-1",
+  id: "00000001-0000-7000-8000-000000000001",
   subjectKind: "request" as const,
-  subjectId: "request-1",
+  subjectId: "00000002-0000-7000-8000-000000000001",
   at: "2026-10-30T12:00:00.000Z",
-  actor: { kind: "user" as const, userId: "user-1" },
-  correlationId: "cause-1",
+  actor: { kind: "user" as const, userId: "00000003-0000-7000-8000-000000000001" },
+  correlationId: "00000004-0000-7000-8000-000000000001",
   reason: { public: "A public reason", internal: "An internal reason" },
 };
 
@@ -48,7 +48,12 @@ describe("event catalogue and entries (EVENT-catalogue, EVENT-shape)", () => {
     const approved = {
       ...base,
       code: "request.approved" as const,
-      data: { iterationId: "iteration-1", isRescan: false, batchSize: null, suggestion: null },
+      data: {
+        iterationId: "00000005-0000-7000-8000-000000000001",
+        isRescan: false,
+        batchSize: null,
+        suggestion: null,
+      },
     };
     expect(eventEntrySchema.safeParse(approved).success).toBe(true);
     expect(
@@ -130,8 +135,12 @@ describe("event catalogue and entries (EVENT-catalogue, EVENT-shape)", () => {
 
   test("keeps one entry per cause and code", () => {
     const first = { ...base, code: "request.created" as const };
-    const duplicate = { ...first, id: "event-2" };
-    const otherCode = { ...first, id: "event-3", code: "request.approved" as const };
+    const duplicate = { ...first, id: "00000001-0000-7000-8000-000000000002" };
+    const otherCode = {
+      ...first,
+      id: "00000001-0000-7000-8000-000000000003",
+      code: "request.approved" as const,
+    };
     expect(oncePerCause([first, duplicate, otherCode])).toEqual([first, otherCode]);
   });
 });

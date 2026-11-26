@@ -128,7 +128,7 @@ export type MemberGroup = Group;
 // The intention made with the project (intentions.md §3.4): its name and window are the
 // project's; the target is entered on the project form and stored on it.
 export const projectIntentionSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   // None: it only counts output.
   targetPages: pages.nullable(),
 });
@@ -183,11 +183,11 @@ export type ProjectIndex = z.infer<typeof projectIndexSchema>;
 
 // One row per document, as on Requests: one decision covers every asker.
 export const projectProposalSchema = z.object({
-  documentId: z.string(),
+  documentId: z.uuid(),
   title: z.string(),
   // Catalog ID, and the unit for one part of a larger record.
   identifier: z.string(),
-  requesterId: z.string(),
+  requesterId: z.uuid(),
   at: z.iso.datetime(),
   decision: z.enum(["Pending", "Approved", "Denied", "Withdrawn", "Duplicate"]),
   isAfterProjectApproval: z.boolean(),
@@ -263,9 +263,9 @@ export type ProjectChange = z.infer<typeof projectChangeSchema>;
 // The whole set at once, the manager among the people (projects.md §3).
 export const projectMembersSchema = z
   .object({
-    managerId: z.string().min(1),
-    memberIds: z.array(z.string().min(1)),
-    memberGroupIds: z.array(z.string().min(1)),
+    managerId: z.uuid(),
+    memberIds: z.array(z.uuid()),
+    memberGroupIds: z.array(z.uuid()),
   })
   .refine((members) => members.memberIds.includes(members.managerId), {
     message: "The manager is always a member",
@@ -275,7 +275,7 @@ export const projectMembersSchema = z
 export type ProjectMembers = z.infer<typeof projectMembersSchema>;
 
 const decidedDocumentSchema = z.object({
-  documentId: z.string(),
+  documentId: z.uuid(),
   title: z.string(),
   // Somebody outside the project asked for it too: rejecting leaves their ask Pending.
   isAskedByOthers: z.boolean(),

@@ -55,8 +55,12 @@ describe("Properties page", () => {
 
 describe("Properties on the record pane", () => {
   it("shows a value with its source and enters a new one by hand", async () => {
-    const document = database.documents.find((candidate) => candidate.id === "D5");
-    const iterations = database.iterations.filter((iteration) => iteration.documentId === "D5");
+    const document = database.documents.find(
+      (candidate) => candidate.id === "00000016-0000-7000-8000-000000000005",
+    );
+    const iterations = database.iterations.filter(
+      (iteration) => iteration.documentId === "00000016-0000-7000-8000-000000000005",
+    );
     if (document === undefined) throw new Error("D5 is missing");
     wrap(
       <PropertiesCard
@@ -74,8 +78,9 @@ describe("Properties on the record pane", () => {
     fireEvent.click(screen.getByRole("button", { name: "Enter" }));
     expect(await screen.findByText("Machines entered.")).toBeInTheDocument();
     expect(
-      database.iterations.find((iteration) => iteration.id === "IT5")?.properties[0]?.sources[0]
-        ?.value,
+      database.iterations.find(
+        (iteration) => iteration.id === "00000018-0000-7000-8000-000000000005",
+      )?.properties[0]?.sources[0]?.value,
     ).toEqual(["bookeye", "zeutschel", "treventus"]);
   });
 });

@@ -3,6 +3,7 @@
 // and the checks more than one action makes. Kept apart from the resources so each of them
 // reads only its own rules.
 
+import { newId } from "@vera/contract/ids";
 import type { RefusalCode } from "@vera/contract/refusal-codes";
 import { categoryPathOf, leafCategoriesOf } from "@vera/domain/categories";
 import type { Iteration } from "@vera/domain/entities";
@@ -25,7 +26,7 @@ type EventEntryInput = EventEntry extends infer Entry
   : never;
 
 export function writeLog(entry: EventEntryInput): void {
-  database.statusLog.push({ ...entry, id: `E-${crypto.randomUUID()}` });
+  database.statusLog.push({ ...entry, id: newId() });
 }
 
 export function replaceIteration(iteration: Iteration): void {

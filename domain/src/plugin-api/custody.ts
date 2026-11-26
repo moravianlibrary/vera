@@ -5,7 +5,7 @@ export const custodyRefusals = z.never();
 export const placeInputSchema = z.object({
   request: requestSchema.and(z.object({ projectName: z.string().nullable() })),
   document: documentSchema,
-  custodyId: z.string().nullable(),
+  custodyId: z.uuid().nullable(),
 });
 export const placeAnswerSchema = z.object({ custodies: z.array(z.string()) });
 export interface Custody {

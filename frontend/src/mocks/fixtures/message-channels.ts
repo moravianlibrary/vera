@@ -7,12 +7,12 @@ export type MessageImplementation = "mailto" | "slack" | "slackBot";
 
 // The `slack_id` claim, by user: everyone signing in with MZK Keycloak (vera-data.js users).
 export const slackHandles: Readonly<Record<string, string>> = {
-  u1: "jnovakova",
-  u2: "msvoboda",
-  u3: "pdvorak",
-  u4: "ehorakova",
-  u8: "knovotna",
-  u9: "rsimek",
+  "00000001-0000-7000-8000-000000000001": "jnovakova",
+  "00000001-0000-7000-8000-000000000002": "msvoboda",
+  "00000001-0000-7000-8000-000000000003": "pdvorak",
+  "00000001-0000-7000-8000-000000000004": "ehorakova",
+  "00000001-0000-7000-8000-000000000008": "knovotna",
+  "00000001-0000-7000-8000-000000000009": "rsimek",
 };
 
 export const slackWorkspace = "mzk";

@@ -82,15 +82,15 @@ export function TasksPage() {
     const result = await rerun.run(run.id);
     if (!result.isDone) {
       show(
-        { title: t("tasksPage.runAgainFailed", { id: run.id }), text: result.refusal.message },
+        { title: t("tasksPage.runAgainFailed", { id: run.number }), text: result.refusal.message },
         "red",
       );
       return;
     }
 
     show({
-      title: t("tasksPage.runAgainStarted", { id: result.value.id }),
-      text: t("tasksPage.runAgainText", { what: run.what, id: run.id }),
+      title: t("tasksPage.runAgainStarted", { id: result.value.number }),
+      text: t("tasksPage.runAgainText", { what: run.what, id: run.number }),
       runId: result.value.id,
     });
     select(result.value.id);
@@ -176,7 +176,7 @@ export function TasksPage() {
             drawerSubtitle={
               openRun === undefined ? undefined : (
                 <>
-                  <span className="font-mono">{openRun.run.id}</span> · {sourceOf(openRun.run)}
+                  <span className="font-mono">{openRun.run.number}</span> · {sourceOf(openRun.run)}
                 </>
               )
             }

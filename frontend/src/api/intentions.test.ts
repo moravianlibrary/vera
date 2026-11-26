@@ -81,23 +81,29 @@ describe("listIntentionIndex", () => {
 
     // Two Proposed projects' own intentions are not listed yet; a Rejected one's is archived.
     expect(index.rows).toHaveLength(17);
-    expect(index.rows.some((row) => row.intention.id === "i14")).toBe(false);
+    expect(
+      index.rows.some((row) => row.intention.id === "00000007-0000-7000-8000-000000000014"),
+    ).toBe(false);
     expect(index.rows.filter((row) => row.intention.archived !== null)).toHaveLength(3);
     expect(index.templates.map((row) => [row.template.id, row.mix?.name])).toEqual([
-      ["t1", "House mix"],
+      ["00000008-0000-7000-8000-000000000001", "House mix"],
     ]);
   });
 
   it("counts planned, delivered and output, overlapping and never added", async () => {
     signInAs("digitization");
     const index = await listIntentionIndex();
-    const house = rowOf(index, "i4");
-    const june = rowOf(index, "i7");
+    const house = rowOf(index, "00000007-0000-7000-8000-000000000004");
+    const june = rowOf(index, "00000007-0000-7000-8000-000000000007");
 
     expect([house.plannedPages, house.deliveredPages, house.outputPages]).toEqual([
       9277, 3285, 8975,
     ]);
-    expect(house.lists.map((list) => list.id)).toEqual(["L-2026-014", "L-2026-015", "L-2026-012"]);
+    expect(house.lists.map((list) => list.id)).toEqual([
+      "00000015-0000-7000-8000-000002026014",
+      "00000015-0000-7000-8000-000002026015",
+      "00000015-0000-7000-8000-000002026012",
+    ]);
     // The June run's pages count towards June's catch-up and House mix at once.
     expect([june.state, june.deliveredPages, june.verdict]).toEqual(["Ended", 3285, "targetMet"]);
   });
@@ -106,30 +112,39 @@ describe("listIntentionIndex", () => {
     signInAs("digitization");
     const index = await listIntentionIndex();
 
-    expect(rowOf(index, "i5").verdict).toBe("onPace");
-    expect(rowOf(index, "i3").verdict).toBe("fullyPlanned");
-    expect(rowOf(index, "i3").timeElapsed).toBeNull();
-    expect(rowOf(index, "i2")).toMatchObject({
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000005").verdict).toBe("onPace");
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000003").verdict).toBe("fullyPlanned");
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000003").timeElapsed).toBeNull();
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000002")).toMatchObject({
       verdict: "behindPace",
       plannedPages: 0,
       catchUpPages: 1440,
       pagesPerWeekNeeded: 120,
     });
-    expect(rowOf(index, "i8").verdict).toBeNull();
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000008").verdict).toBeNull();
   });
 
   it("PLAN-mix: names the mix each one chose, which several may share", async () => {
     signInAs("digitization");
     const index = await listIntentionIndex();
 
-    expect(rowOf(index, "i4").mix).toMatchObject({ id: "d1", name: "House mix" });
-    expect(rowOf(index, "i8").mix).toMatchObject({ id: "d2", name: "Periodicals push" });
-    expect(rowOf(index, "i1").mix).toMatchObject({ id: "d2", name: "Periodicals push" });
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000004").mix).toMatchObject({
+      id: "00000009-0000-7000-8000-000000000001",
+      name: "House mix",
+    });
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000008").mix).toMatchObject({
+      id: "00000009-0000-7000-8000-000000000002",
+      name: "Periodicals push",
+    });
+    expect(rowOf(index, "00000007-0000-7000-8000-000000000001").mix).toMatchObject({
+      id: "00000009-0000-7000-8000-000000000002",
+      name: "Periodicals push",
+    });
   });
 
   it("shows a project's output and target without assigning a mix", async () => {
     signInAs("digitization");
-    const project = rowOf(await listIntentionIndex(), "i2");
+    const project = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000002");
     expect(project.intention.distributionId).toBeNull();
     expect(project.mix).toBeNull();
     expect(project.mixRows.every((row) => row.intended === null && row.drift === null)).toBe(true);
@@ -138,7 +153,7 @@ describe("listIntentionIndex", () => {
 
   it("reads a scoped mix within its scope, with what is unallocated", async () => {
     signInAs("digitization");
-    const push = rowOf(await listIntentionIndex(), "i8");
+    const push = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000008");
 
     expect(push.scope?.path).toEqual(["Periodicals"]);
     expect(push.mixRows.map((row) => [row.name, row.intended, row.flag])).toEqual([
@@ -151,7 +166,7 @@ describe("listIntentionIndex", () => {
 
   it("splits a target across its leaves", async () => {
     signInAs("digitization");
-    const regional = rowOf(await listIntentionIndex(), "i3");
+    const regional = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000003");
 
     expect(regional.fill.map((row) => [row.path, row.share, row.targetPages])).toEqual([
       [["Regional"], 100, 4000],
@@ -167,7 +182,7 @@ const draft = (name: string, overrides: Partial<IntentionDraft> = {}): Intention
   countsFrom: "2026-07-01",
   endsOn: "2026-12-31",
   targetPages: 1000,
-  mix: { kind: "use", mixId: "d1", revision: null },
+  mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000001", revision: null },
   ...overrides,
 });
 
@@ -177,22 +192,30 @@ describe("creating and editing an intention", () => {
     const latest = await createIntention(draft("Autumn push"));
     const pinned = await createIntention(
       draft("Periodicals autumn", {
-        scopeCategoryId: "c2",
-        mix: { kind: "use", mixId: "d2", revision: 2 },
+        scopeCategoryId: "00000005-0000-7000-8000-000000000002",
+        mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000002", revision: 2 },
       }),
     );
     const primary = await createIntention(draft("Primary one", { mix: { kind: "primary" } }));
     const none = await createIntention(draft("No mix", { mix: { kind: "none" } }));
-    const push = rowOf(await listIntentionIndex(), "i8");
+    const push = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000008");
 
-    expect(latest.intention).toMatchObject({ distributionId: "d1" });
+    expect(latest.intention).toMatchObject({
+      distributionId: "00000009-0000-7000-8000-000000000001",
+    });
     // Following the latest revision stores none.
     expect(latest.intention.mixRevision).toBeUndefined();
-    expect(pinned.intention).toMatchObject({ distributionId: "d2", mixRevision: 2 });
+    expect(pinned.intention).toMatchObject({
+      distributionId: "00000009-0000-7000-8000-000000000002",
+      mixRevision: 2,
+    });
     expect(pinned.mixRows.map((row) => row.intended)).toEqual(
       push.mixRows.map((row) => row.intended),
     );
-    expect(primary.mix).toMatchObject({ id: "d1", name: "House mix" });
+    expect(primary.mix).toMatchObject({
+      id: "00000009-0000-7000-8000-000000000001",
+      name: "House mix",
+    });
     expect(none.mix).toBeNull();
   });
 
@@ -202,7 +225,11 @@ describe("creating and editing an intention", () => {
     expect(await statusOf(createIntention(draft("overall OUTPUT")))).toBe(422);
     expect(
       await statusOf(
-        createIntention(draft("Nowhere", { mix: { kind: "use", mixId: "d9", revision: null } })),
+        createIntention(
+          draft("Nowhere", {
+            mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000009", revision: null },
+          }),
+        ),
       ),
     ).toBe(422);
     expect(await statusOf(createIntention(draft("Backwards", { endsOn: "2026-01-01" })))).toBe(422);
@@ -214,7 +241,10 @@ describe("creating and editing an intention", () => {
   it("keeps the counting start, and the Overall intention's shape", async () => {
     signInAs("digitization");
     const created = await createIntention(draft("Fixed start"));
-    const overall = rowOf(await listIntentionIndex(), "i4").intention;
+    const overall = rowOf(
+      await listIntentionIndex(),
+      "00000007-0000-7000-8000-000000000004",
+    ).intention;
 
     expect(
       await statusOf(
@@ -223,7 +253,7 @@ describe("creating and editing an intention", () => {
     ).toBe(422);
     expect(
       await statusOf(
-        saveIntention("i4", {
+        saveIntention("00000007-0000-7000-8000-000000000004", {
           ...overall,
           targetPages: 500,
           mix: { kind: "primary" },
@@ -234,23 +264,25 @@ describe("creating and editing an intention", () => {
 
   it("moves to another mix and leaves the others on the old one as they were", async () => {
     signInAs("digitization");
-    const ndk = rowOf(await listIntentionIndex(), "i1").intention;
-    const moved = await saveIntention("i1", {
+    const ndk = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000001").intention;
+    const moved = await saveIntention("00000007-0000-7000-8000-000000000001", {
       ...ndk,
-      mix: { kind: "use", mixId: "d1", revision: null },
+      mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000001", revision: null },
     });
 
-    expect(moved.mix?.id).toBe("d1");
-    expect(rowOf(await listIntentionIndex(), "i3").mix?.id).toBe("d2");
+    expect(moved.mix?.id).toBe("00000009-0000-7000-8000-000000000001");
+    expect(rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000003").mix?.id).toBe(
+      "00000009-0000-7000-8000-000000000002",
+    );
   });
 
   it("counts a draft before it is saved, as the saved intention would", async () => {
     signInAs("digitization");
-    const moravica = rowOf(await listIntentionIndex(), "i5");
+    const moravica = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000005");
     const preview = await previewIntention({
       ...moravica.intention,
-      intentionId: "i5",
-      mix: { kind: "use", mixId: "d1", revision: null },
+      intentionId: "00000007-0000-7000-8000-000000000005",
+      mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000001", revision: null },
     });
 
     expect(preview).toMatchObject({
@@ -262,11 +294,14 @@ describe("creating and editing an intention", () => {
 
   it("sets the mix it would read beside the one it reads now, within the draft's scope", async () => {
     signInAs("digitization");
-    const push = rowOf(await listIntentionIndex(), "i8").intention;
+    const push = rowOf(
+      await listIntentionIndex(),
+      "00000007-0000-7000-8000-000000000008",
+    ).intention;
     const preview = await previewIntention({
       ...push,
-      intentionId: "i8",
-      mix: { kind: "use", mixId: "d1", revision: null },
+      intentionId: "00000007-0000-7000-8000-000000000008",
+      mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000001", revision: null },
     });
 
     expect(preview.mix.map((row) => [row.name, row.before, row.after])).toEqual([
@@ -280,8 +315,8 @@ describe("creating and editing an intention", () => {
 describe("a correcting run", () => {
   it("allocates the pages where output is short of the mix, before anything is generated", async () => {
     signInAs("digitization");
-    const push = rowOf(await listIntentionIndex(), "i8");
-    const preview = await previewCorrection("i8", 3000);
+    const push = rowOf(await listIntentionIndex(), "00000007-0000-7000-8000-000000000008");
+    const preview = await previewCorrection("00000007-0000-7000-8000-000000000008", 3000);
     const newPages = preview.rows.reduce((sum, row) => sum + row.newPages, 0);
 
     expect(preview.outputPages).toBe(push.outputPages);
@@ -300,7 +335,9 @@ describe("a correcting run", () => {
   it("is only for whoever builds lists", async () => {
     signInAs("curator");
 
-    expect(await statusOf(previewCorrection("i8", 3000))).toBe(403);
+    expect(await statusOf(previewCorrection("00000007-0000-7000-8000-000000000008", 3000))).toBe(
+      403,
+    );
   });
 });
 
@@ -310,47 +347,63 @@ describe("archiving and deleting an intention", () => {
     const created = await createIntention(draft("Short-lived"));
     const archived = await archiveIntention(created.intention.id);
 
-    expect(archived.intention.archived?.actor).toEqual({ kind: "user", userId: "u2" });
+    expect(archived.intention.archived?.actor).toEqual({
+      kind: "user",
+      userId: "00000001-0000-7000-8000-000000000002",
+    });
     expect(archived.plannedPages).toBe(created.plannedPages);
     expect(await statusOf(unarchiveIntention(created.intention.id))).toBe(409);
-    expect(await statusOf(archiveIntention("i4"))).toBe(409);
+    expect(await statusOf(archiveIntention("00000007-0000-7000-8000-000000000004"))).toBe(409);
   });
 
   it("says which lists were generated with it, whoever else uses its mix", async () => {
     signInAs("digitization");
 
-    expect(await previewIntentionDeletion("i3")).toEqual({
-      generatedLists: [{ id: "L-2026-015", name: "Regional weeklies" }],
+    expect(await previewIntentionDeletion("00000007-0000-7000-8000-000000000003")).toEqual({
+      generatedLists: [{ id: "00000015-0000-7000-8000-000002026015", name: "Regional weeklies" }],
     });
-    expect(await statusOf(previewIntentionDeletion("i8"))).toBeNull();
-    expect(await statusOf(deleteIntention("i4"))).toBe(409);
+    expect(
+      await statusOf(previewIntentionDeletion("00000007-0000-7000-8000-000000000008")),
+    ).toBeNull();
+    expect(await statusOf(deleteIntention("00000007-0000-7000-8000-000000000004"))).toBe(409);
   });
 
   it("keeps a project's own intention with its project: its window, target and life", async () => {
     signInAs("digitization");
-    const visk = rowOf(await listIntentionIndex(), "i2").intention;
+    const visk = rowOf(
+      await listIntentionIndex(),
+      "00000007-0000-7000-8000-000000000002",
+    ).intention;
     const kept = {
       name: visk.name,
       description: "The backlog.",
       funding: visk.funding,
-      scopeCategoryId: "c1",
+      scopeCategoryId: "00000005-0000-7000-8000-000000000001",
       countsFrom: visk.countsFrom,
       endsOn: visk.endsOn,
       targetPages: visk.targetPages,
       mix: { kind: "none" },
     } satisfies IntentionDraft;
 
-    expect((await saveIntention("i2", kept)).intention).toMatchObject({
-      scopeCategoryId: "c1",
+    expect(
+      (await saveIntention("00000007-0000-7000-8000-000000000002", kept)).intention,
+    ).toMatchObject({
+      scopeCategoryId: "00000005-0000-7000-8000-000000000001",
       description: "The backlog.",
     });
     for (const changed of [{ targetPages: 100 }, { endsOn: null }, { name: "VISK" }]) {
-      expect(await problemCodeOf(saveIntention("i2", { ...kept, ...changed }))).toBe(
-        "intention.project",
-      );
+      expect(
+        await problemCodeOf(
+          saveIntention("00000007-0000-7000-8000-000000000002", { ...kept, ...changed }),
+        ),
+      ).toBe("intention.project");
     }
-    expect(await problemCodeOf(archiveIntention("i2"))).toBe("intention.project");
-    expect(await problemCodeOf(deleteIntention("i2"))).toBe("intention.project");
+    expect(await problemCodeOf(archiveIntention("00000007-0000-7000-8000-000000000002"))).toBe(
+      "intention.project",
+    );
+    expect(await problemCodeOf(deleteIntention("00000007-0000-7000-8000-000000000002"))).toBe(
+      "intention.project",
+    );
   });
 
   it("deletes an intention without touching any list", async () => {
@@ -370,8 +423,8 @@ describe("repeats", () => {
     namePatterns: { en: "Weekly maps — {period}" },
     every: "month",
     funding: { kind: "any" },
-    scopeCategoryId: "c3",
-    mix: { kind: "use", mixId: "d1", revision: null },
+    scopeCategoryId: "00000005-0000-7000-8000-000000000003",
+    mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000001", revision: null },
     targetPages: null,
     isArchivingPrevious: true,
   };
@@ -383,7 +436,10 @@ describe("repeats", () => {
     signInAs("admin");
     expect(
       await statusOf(
-        createIntentionTemplate({ ...repeat, mix: { kind: "use", mixId: "d9", revision: null } }),
+        createIntentionTemplate({
+          ...repeat,
+          mix: { kind: "use", mixId: "00000009-0000-7000-8000-000000000009", revision: null },
+        }),
       ),
     ).toBe(422);
     expect(
@@ -418,8 +474,12 @@ describe("repeats", () => {
     const saved = await saveIntentionTemplate(created.template.id, { ...repeat, every: "week" });
 
     expect(created).toMatchObject({
-      template: { since: "2026-06-25", nextOn: "2026-07-01", createdBy: "u3" },
-      mix: { id: "d1", name: "House mix" },
+      template: {
+        since: "2026-06-25",
+        nextOn: "2026-07-01",
+        createdBy: "00000001-0000-7000-8000-000000000003",
+      },
+      mix: { id: "00000009-0000-7000-8000-000000000001", name: "House mix" },
     });
     expect(saved.template.nextOn).toBe("2026-06-29");
   });

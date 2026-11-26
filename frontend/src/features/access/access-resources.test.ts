@@ -11,17 +11,38 @@ const index = {
     { id: "root", name: "Root", parentId: null },
     { id: "child", name: "Child", parentId: "root" },
   ],
-  categoryMemberships: [{ categoryId: "root", userIds: ["u1"] }],
-  groups: [{ id: "g1", name: "Team", memberIds: ["u1", "u2"], categoryIds: ["root"] }],
-  custodies: [{ id: "set", memberIds: ["u1"], groupIds: ["g1"] }],
+  categoryMemberships: [{ categoryId: "root", userIds: ["00000001-0000-7000-8000-000000000001"] }],
+  groups: [
+    {
+      id: "00000003-0000-7000-8000-000000000001",
+      name: "Team",
+      memberIds: ["00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000002"],
+      categoryIds: ["root"],
+    },
+  ],
+  custodies: [
+    {
+      id: "set",
+      memberIds: ["00000001-0000-7000-8000-000000000001"],
+      groupIds: ["00000003-0000-7000-8000-000000000001"],
+    },
+  ],
 } as AccessIndex;
 
 describe("resource access provenance", () => {
   it("keeps direct and group assignments inherited from an ancestor", () => {
     expect(categorySourcesOf(index, "child")).toEqual([
-      { userId: "u1", viaGroupId: null, grantedOnId: "root" },
-      { userId: "u1", viaGroupId: "g1", grantedOnId: "root" },
-      { userId: "u2", viaGroupId: "g1", grantedOnId: "root" },
+      { userId: "00000001-0000-7000-8000-000000000001", viaGroupId: null, grantedOnId: "root" },
+      {
+        userId: "00000001-0000-7000-8000-000000000001",
+        viaGroupId: "00000003-0000-7000-8000-000000000001",
+        grantedOnId: "root",
+      },
+      {
+        userId: "00000001-0000-7000-8000-000000000002",
+        viaGroupId: "00000003-0000-7000-8000-000000000001",
+        grantedOnId: "root",
+      },
     ]);
   });
 
@@ -32,10 +53,21 @@ describe("resource access provenance", () => {
       custodyIds: ["set"],
     });
     expect(sources).toEqual([
-      { userId: "u1", viaGroupId: null, custodyId: "set" },
-      { userId: "u1", viaGroupId: "g1", custodyId: "set" },
-      { userId: "u2", viaGroupId: "g1", custodyId: "set" },
+      { userId: "00000001-0000-7000-8000-000000000001", viaGroupId: null, custodyId: "set" },
+      {
+        userId: "00000001-0000-7000-8000-000000000001",
+        viaGroupId: "00000003-0000-7000-8000-000000000001",
+        custodyId: "set",
+      },
+      {
+        userId: "00000001-0000-7000-8000-000000000002",
+        viaGroupId: "00000003-0000-7000-8000-000000000001",
+        custodyId: "set",
+      },
     ]);
-    expect(uniquePeople(sources)).toEqual(["u1", "u2"]);
+    expect(uniquePeople(sources)).toEqual([
+      "00000001-0000-7000-8000-000000000001",
+      "00000001-0000-7000-8000-000000000002",
+    ]);
   });
 });

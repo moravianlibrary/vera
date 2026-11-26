@@ -9,9 +9,9 @@ export const notificationChoicesSchema = z.object({
 export type NotificationChoices = z.infer<typeof notificationChoicesSchema>;
 
 export const publicNotificationPreferencesSchema = z.object({
-  userId: z.string(),
+  userId: z.uuid(),
   email: z.string(),
-  focusedHookId: z.string(),
+  focusedHookId: z.uuid(),
   hooks: z.array(notificationHookSchema),
   notifications: notificationChoicesSchema,
 });

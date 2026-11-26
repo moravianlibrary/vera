@@ -5,7 +5,7 @@ const link = (id: string, url: string, isPrimary: boolean) => ({
   id,
   url,
   instanceId: null,
-  setBy: "u1",
+  setBy: "00000001-0000-7000-8000-000000000001",
   setAt: "2026-10-30T09:00:00Z",
   isPrimary,
 });

@@ -23,9 +23,9 @@ import { z } from "zod";
 import { namesSchema } from "./user-settings";
 
 export const accessProposalSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   title: z.string(),
-  custodyIds: z.array(z.string()),
+  custodyIds: z.array(z.uuid()),
 });
 
 export type AccessProposal = z.infer<typeof accessProposalSchema>;
@@ -33,9 +33,9 @@ export type AccessProposal = z.infer<typeof accessProposalSchema>;
 // Shared watchlists are managed in Preferences; kept in the response while the old editor
 // endpoints are migrated away from this resource.
 export const sharedWatchlistSchema = watchlistSchema.extend({
-  ownerId: z.string(),
-  reachedUserIds: z.array(z.string()),
-  outOfViewUserIds: z.array(z.string()),
+  ownerId: z.uuid(),
+  reachedUserIds: z.array(z.uuid()),
+  outOfViewUserIds: z.array(z.uuid()),
 });
 
 export type SharedWatchlist = z.infer<typeof sharedWatchlistSchema>;
@@ -90,17 +90,17 @@ export const handRolesSchema = z.object({ roleIds: z.array(z.string()) });
 
 export type HandRoles = z.infer<typeof handRolesSchema>;
 
-export const userGroupsSchema = z.object({ groupIds: z.array(z.string()) });
+export const userGroupsSchema = z.object({ groupIds: z.array(z.uuid()) });
 
 export type UserGroups = z.infer<typeof userGroupsSchema>;
 
-export const groupMembersSchema = z.object({ userIds: z.array(z.string()) });
+export const groupMembersSchema = z.object({ userIds: z.array(z.uuid()) });
 
 export type GroupMembers = z.infer<typeof groupMembersSchema>;
 
 export const custodyMembersSchema = z.object({
-  userIds: z.array(z.string()),
-  groupIds: z.array(z.string()),
+  userIds: z.array(z.uuid()),
+  groupIds: z.array(z.uuid()),
 });
 
 export type CustodyMembers = z.infer<typeof custodyMembersSchema>;
@@ -127,9 +127,9 @@ export type LocalAccount = z.infer<typeof localAccountSchema>;
 
 // What deleting a role does, as the server counts it.
 export const roleImpactSchema = z.object({
-  holders: z.array(z.object({ userId: z.string(), keptRoleIds: z.array(z.string()) })),
+  holders: z.array(z.object({ userId: z.uuid(), keptRoleIds: z.array(z.string()) })),
   // Identity mappings that name it, which stop giving anything.
-  mappings: z.array(z.object({ instanceId: z.string(), claim: z.string().nullable() })),
+  mappings: z.array(z.object({ instanceId: z.uuid(), claim: z.string().nullable() })),
   leavesNoManager: z.boolean(),
 });
 

@@ -1378,7 +1378,7 @@ function ReportStep({ report, skipped, viewTitle }: ReportStepProps) {
           ) : (
             <>
               <b className="font-semibold">
-                {i18n.t("proposal.submittedAs", { ns: "documents", id: report.batch.id })}
+                {i18n.t("proposal.submittedAs", { ns: "documents", id: report.batch.number })}
               </b>{" "}
               <span className="text-muted-foreground">{report.batch.name}</span>
             </>

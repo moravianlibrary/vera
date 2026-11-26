@@ -6,21 +6,26 @@ import { categories } from "@/mocks/fixtures/categories";
 
 describe("the URL", () => {
   it("reads the category, none for the root, and whether it is being refined", () => {
-    expect(categoriesUrlStateOf(new URLSearchParams("c=c21"))).toEqual({
-      categoryId: "c21",
+    expect(
+      categoriesUrlStateOf(new URLSearchParams("c=00000005-0000-7000-8000-000000000021")),
+    ).toEqual({
+      categoryId: "00000005-0000-7000-8000-000000000021",
       isRefining: false,
     });
     expect(categoriesUrlStateOf(new URLSearchParams())).toEqual({
       categoryId: null,
       isRefining: false,
     });
-    expect(categoriesUrlStateOf(new URLSearchParams("c=c21&refine=1")).isRefining).toBe(true);
+    expect(
+      categoriesUrlStateOf(new URLSearchParams("c=00000005-0000-7000-8000-000000000021&refine=1"))
+        .isRefining,
+    ).toBe(true);
   });
 });
 
 describe("levelOf", () => {
   it("counts the top level as 1", () => {
-    expect(levelOf(categories, "c2")).toBe(1);
-    expect(levelOf(categories, "c21")).toBe(2);
+    expect(levelOf(categories, "00000005-0000-7000-8000-000000000002")).toBe(1);
+    expect(levelOf(categories, "00000005-0000-7000-8000-000000000021")).toBe(2);
   });
 });

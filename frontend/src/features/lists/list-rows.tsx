@@ -91,7 +91,7 @@ export const listColumns: ColumnDefinition<ListRow>[] = [
       <>
         <span className="block text-ui leading-snug font-medium">{row.list.name}</span>
         <span className="mt-0.5 block truncate font-mono text-caption text-muted-foreground">
-          {row.list.id}
+          {row.list.number}
         </span>
       </>
     ),

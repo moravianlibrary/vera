@@ -34,7 +34,7 @@ export const validationRowSchema = z.object({
   // The oldest finding still to rule on, or the restriction: how long it has waited.
   waitingSince: z.iso.datetime(),
   // Everyone whose ask this attempt answers: who reads a denial.
-  askerIds: z.array(z.string()),
+  askerIds: z.array(z.uuid()),
 });
 export type ValidationRow = z.infer<typeof validationRowSchema>;
 

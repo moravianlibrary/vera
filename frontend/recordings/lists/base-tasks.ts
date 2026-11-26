@@ -25,12 +25,42 @@ export default {
     {
       name: "run-detail-and-log",
       calls: [
-        { as: "admin", method: "GET", path: "/api/tasks/T-9905", compare: "body" },
-        { as: "curator", method: "GET", path: "/api/tasks/T-9905", compare: "code" },
-        { as: "admin", method: "GET", path: "/api/tasks/T-9999", compare: "code" },
-        { as: "admin", method: "GET", path: "/api/tasks/T-9905/log", compare: "body" },
-        { as: "curator", method: "GET", path: "/api/tasks/T-9905/log", compare: "code" },
-        { as: "admin", method: "GET", path: "/api/tasks/T-9999/log", compare: "code" },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905",
+          compare: "body",
+        },
+        {
+          as: "curator",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905",
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009999",
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905/log",
+          compare: "body",
+        },
+        {
+          as: "curator",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905/log",
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009999/log",
+          compare: "code",
+        },
       ],
     },
     {
@@ -66,16 +96,21 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/tasks/T-9916/cancel",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009916/cancel",
           requestBody: {},
           compare: "body",
         },
         { as: "admin", method: "GET", path: "/api/tasks", compare: "body" },
-        { as: "admin", method: "GET", path: "/api/tasks/T-9916", compare: "body" },
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009916",
+          compare: "body",
+        },
         {
           as: "admin",
           method: "POST",
-          path: "/api/tasks/T-9905/cancel",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905/cancel",
           requestBody: {},
           compare: "code",
         },
@@ -87,7 +122,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/tasks/T-9897/rerun",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009897/rerun",
           requestBody: {},
           compare: "body",
         },
@@ -95,7 +130,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/tasks/T-9905/rerun",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905/rerun",
           requestBody: {},
           compare: "code",
         },

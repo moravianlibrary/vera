@@ -8,11 +8,83 @@
 import type { WatchlistAudience, WatchlistView } from "@vera/domain/entities";
 import type { StoredWatchlist } from "@/mocks/database";
 
-const staffIds = ["u1", "u2", "u3", "u8"] as const;
-const readerIds = ["u4", "u5", "u6", "u7", "u9"] as const;
+const staffIds = [
+  "00000001-0000-7000-8000-000000000001",
+  "00000001-0000-7000-8000-000000000002",
+  "00000001-0000-7000-8000-000000000003",
+  "00000001-0000-7000-8000-000000000008",
+] as const;
+const readerIds = [
+  "00000001-0000-7000-8000-000000000004",
+  "00000001-0000-7000-8000-000000000005",
+  "00000001-0000-7000-8000-000000000006",
+  "00000001-0000-7000-8000-000000000007",
+  "00000001-0000-7000-8000-000000000009",
+] as const;
 // Those who decide proposals.
-const deciderIds = ["u1", "u3", "u8"] as const;
-const sharedOwnerId = "u3";
+const deciderIds = [
+  "00000001-0000-7000-8000-000000000001",
+  "00000001-0000-7000-8000-000000000003",
+  "00000001-0000-7000-8000-000000000008",
+] as const;
+const sharedOwnerId = "00000001-0000-7000-8000-000000000003";
+
+const sharedIds = [
+  "ff000026-0000-7000-8000-b4c877cae7f2",
+  "ff000026-0000-7000-8000-c831c8e53d5c",
+  "ff000026-0000-7000-8000-3180294a9e15",
+  "ff000026-0000-7000-8000-97239db3d73b",
+  "ff000026-0000-7000-8000-9ed1130ef088",
+  "ff000026-0000-7000-8000-e0cc5d9a13f9",
+  "ff000026-0000-7000-8000-74be0e49f9c9",
+  "ff000026-0000-7000-8000-6b3e3957d937",
+  "ff000026-0000-7000-8000-47c7438d9f5d",
+  "ff000026-0000-7000-8000-f04fefd67757",
+  "ff000026-0000-7000-8000-ad502550c0ef",
+  "ff000026-0000-7000-8000-7b165fcf9aa9",
+  "ff000026-0000-7000-8000-c1091ab07c45",
+  "ff000026-0000-7000-8000-b05c107c588e",
+  "ff000026-0000-7000-8000-7fafcee03e31",
+  "ff000026-0000-7000-8000-7a36fd520327",
+  "ff000026-0000-7000-8000-781d0fe2ae7a",
+  "ff000026-0000-7000-8000-0e55d2be4945",
+  "ff000026-0000-7000-8000-ffce0e384d10",
+  "ff000026-0000-7000-8000-dd85dcc78655",
+] as const;
+
+const personalIds: Record<string, readonly string[]> = {
+  "00000001-0000-7000-8000-000000000001": [
+    "ff000026-0000-7000-8000-9ef8f41eff30",
+    "ff000026-0000-7000-8000-d3854ec02109",
+    "ff000026-0000-7000-8000-68a62b472a6e",
+  ],
+  "00000001-0000-7000-8000-000000000002": [
+    "ff000026-0000-7000-8000-752894b9f98c",
+    "ff000026-0000-7000-8000-66e0c10aea37",
+    "ff000026-0000-7000-8000-6128db68f247",
+  ],
+  "00000001-0000-7000-8000-000000000003": [
+    "ff000026-0000-7000-8000-10322b9e2b33",
+    "ff000026-0000-7000-8000-49dcd7a68e21",
+    "ff000026-0000-7000-8000-60a7923cec99",
+  ],
+  "00000001-0000-7000-8000-000000000008": [
+    "ff000026-0000-7000-8000-150c755ab27b",
+    "ff000026-0000-7000-8000-6b8a10d5ac73",
+    "ff000026-0000-7000-8000-a91148308f84",
+  ],
+  "00000001-0000-7000-8000-000000000004": ["ff000026-0000-7000-8000-bcf1f75c1668"],
+  "00000001-0000-7000-8000-000000000005": ["ff000026-0000-7000-8000-d6dbba1a293e"],
+  "00000001-0000-7000-8000-000000000006": ["ff000026-0000-7000-8000-dfdca909eb03"],
+  "00000001-0000-7000-8000-000000000007": ["ff000026-0000-7000-8000-43d04852deab"],
+  "00000001-0000-7000-8000-000000000009": ["ff000026-0000-7000-8000-9647151505ff"],
+};
+
+const requestIds: Record<string, string> = {
+  "00000001-0000-7000-8000-000000000001": "ff000026-0000-7000-8000-a1ee3e757da5",
+  "00000001-0000-7000-8000-000000000003": "ff000026-0000-7000-8000-bd6328b3446e",
+  "00000001-0000-7000-8000-000000000008": "ff000026-0000-7000-8000-6ae4efb5167f",
+};
 
 interface Lens {
   name: string;
@@ -30,12 +102,12 @@ const sharedLenses: readonly Lens[] = [
     name: "Periodicals",
     filter: { decision: "Pending", type: "Periodical" },
     view: "requests",
-    audience: { kind: "some", groupIds: ["g1"], roleIds: [] },
+    audience: { kind: "some", groupIds: ["00000003-0000-7000-8000-000000000001"], roleIds: [] },
   },
   { name: "Review needed", filter: { review: "Needed" }, view: "validations" },
   {
     name: "Page counts",
-    filter: { review: "Needed", defect: "pi9" },
+    filter: { review: "Needed", defect: "00000010-0000-7000-8000-000000000009" },
     view: "validations",
     audience: { kind: "some", groupIds: [], roleIds: ["curator"] },
   },
@@ -89,25 +161,32 @@ export const watchlists: readonly StoredWatchlist[] = [
   ...sharedLenses.map(
     (lens, index): StoredWatchlist => ({
       ...watchlistOf(lens),
-      id: `W-shared-${index + 1}`,
+      id: sharedIds[index] as string,
       audience: lens.audience ?? { kind: "everyone" },
       ownerId: sharedOwnerId,
     }),
   ),
-  ...staffIds.flatMap((ownerId) => personalLensesFor(ownerId, staffLenses)),
-  ...deciderIds.flatMap((ownerId) => personalLensesFor(ownerId, deciderLenses, "requests")),
-  ...readerIds.flatMap((ownerId) => personalLensesFor(ownerId, readerLenses, "my-documents")),
+  ...staffIds.flatMap((ownerId) =>
+    personalLensesFor(ownerId, staffLenses, "documents", personalIds[ownerId]),
+  ),
+  ...deciderIds.flatMap((ownerId) =>
+    personalLensesFor(ownerId, deciderLenses, "requests", [requestIds[ownerId]]),
+  ),
+  ...readerIds.flatMap((ownerId) =>
+    personalLensesFor(ownerId, readerLenses, "my-documents", personalIds[ownerId]),
+  ),
 ];
 
 function personalLensesFor(
   ownerId: string,
   lenses: readonly Lens[],
   view: WatchlistView = "documents",
+  ids: readonly string[],
 ): StoredWatchlist[] {
   return lenses.map((lens, index) => ({
     ...watchlistOf(lens),
     view: lens.view ?? view,
-    id: `W-${ownerId}-${view}-${index + 1}`,
+    id: ids[index] as string,
     audience: { kind: "personal" },
     ownerId,
   }));

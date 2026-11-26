@@ -10,7 +10,7 @@ import { z } from "zod";
 import { runSchema } from "./tasks";
 import { namesSchema } from "./user-settings";
 
-const id = z.string().min(1);
+const id = z.uuid();
 
 const timestamp = z.iso.datetime();
 

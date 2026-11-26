@@ -119,6 +119,7 @@ async function replay(
   }
 
   const ids = new Map<string, string>();
+  const captured = new Map<string, string>();
   const sessionCookies = new Map<string, string>();
   const submission = scenario.calls.find(
     (call) => call.method === "POST" && call.path === "/api/proposals",
@@ -190,8 +191,52 @@ async function replay(
         );
       path = path.replace("$NEW_DOCUMENT", encodeURIComponent(documentId));
     }
+    path = path.replace(/\$NEW_[A-Z_]+/g, (placeholder) => {
+      const id = captured.get(placeholder);
+      if (id === undefined) throw new Error(`${scenario.name}: no captured id for ${placeholder}`);
+      return encodeURIComponent(id);
+    });
+    const replaceCaptured = (value: unknown): unknown => {
+      if (typeof value === "string")
+        return value.replace(/\$NEW_[A-Z_]+/g, (placeholder) => {
+          const id = captured.get(placeholder);
+          if (id === undefined)
+            throw new Error(`${scenario.name}: no captured id for ${placeholder}`);
+          return id;
+        });
+      if (Array.isArray(value)) return value.map(replaceCaptured);
+      if (value !== null && typeof value === "object")
+        return Object.fromEntries(
+          Object.entries(value).map(([key, item]) => [key, replaceCaptured(item)]),
+        );
+      return value;
+    };
     const label = `${scenario.name} ${call.method} ${path}`;
-    const response = await sendCall({ ...call, path }, sessionCookies);
+    const response = await sendCall(
+      { ...call, path, requestBody: replaceCaptured(call.requestBody) },
+      sessionCookies,
+    );
+    if (call.capture !== undefined) {
+      const answer = (await response.clone().json()) as Record<string, unknown>;
+      const capturePath =
+        call.capture === "$NEW_INTENTION"
+          ? ["intention", "id"]
+          : call.capture === "$NEW_TEMPLATE"
+            ? ["template", "id"]
+            : call.capture === "$NEW_PROJECT"
+              ? ["row", "project", "id"]
+              : ["id"];
+      const capturedId = capturePath.reduce<unknown>(
+        (value, key) =>
+          value !== null && typeof value === "object"
+            ? (value as Record<string, unknown>)[key]
+            : undefined,
+        answer,
+      );
+      if (typeof capturedId !== "string")
+        throw new Error(`${scenario.name}: ${call.capture} response has no id`);
+      captured.set(call.capture, capturedId);
+    }
     const callGap = knownGapCall(file, scenario.name, call);
     expect(response.status, `${label} status`).toBe(callGap?.status ?? call.status);
     if (callGap !== undefined && process.env.VERA_REPLAY_ALL !== "1") continue;

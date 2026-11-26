@@ -16,10 +16,10 @@
             ],
             "conditions": {
               "documents": {
-                "category": "c2"
+                "category": "<U1>"
               }
             },
-            "channelId": "pi18",
+            "channelId": "<U2>",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -27,9 +27,9 @@
               "attempts": 3,
               "backoff": "fixed"
             },
-            "id": "<H1>",
+            "id": "<U3>",
             "state": "active",
-            "createdBy": "u3",
+            "createdBy": "<U4>",
             "createdAt": "<time>",
             "pause": null
           },
@@ -40,10 +40,10 @@
             ],
             "conditions": {
               "documents": {
-                "category": "c2"
+                "category": "00000005-0000-7000-8000-000000000002"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -52,7 +52,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -82,7 +82,7 @@
                 "state": "Planned"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -91,7 +91,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -107,17 +107,17 @@
             "retentionDays": 30,
             "hooks": [
               {
-                "id": "H-01",
+                "id": "<U1>",
                 "name": "Notify Kramerius on publish",
                 "events": [
                   "iteration.published"
                 ],
                 "conditions": {
                   "documents": {
-                    "category": "c2"
+                    "category": "<U2>"
                   }
                 },
-                "channelId": "pi20",
+                "channelId": "<U3>",
                 "recipient": "https://kramerius.mzk.cz/api/notify",
                 "message": "",
                 "batch": null,
@@ -126,19 +126,19 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-02",
+                "id": "<U5>",
                 "name": "Email the requester",
                 "events": [
                   "request.approved",
                   "request.declined"
                 ],
                 "conditions": {},
-                "channelId": "pi17",
+                "channelId": "<U6>",
                 "recipient": "the requester",
                 "message": "Your request for {title} was {decision}. {public_text}",
                 "batch": {
@@ -155,18 +155,18 @@
                   "defaultEnabled": true
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-03",
+                "id": "<U7>",
                 "name": "Ops channel on ingest failure",
                 "events": [
                   "iteration.ingest_failed"
                 ],
                 "conditions": {},
-                "channelId": "pi20",
+                "channelId": "<U3>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "message": "",
                 "batch": null,
@@ -175,18 +175,18 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-06",
+                "id": "<U8>",
                 "name": "Failed runs to #digitalizace",
                 "events": [
                   "run.failed"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U9>",
                 "recipient": "#digitalizace",
                 "message": ":warning: {task} failed — {error} {link}",
                 "batch": null,
@@ -195,12 +195,12 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-07",
+                "id": "<U10>",
                 "name": "New list to the Digitization Office",
                 "events": [
                   "list.created",
@@ -208,7 +208,7 @@
                   "list.marked_done"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U9>",
                 "recipient": "Digitization Office › Lists",
                 "message": "New list {list} — {pages} pp, starts {starts}. {link}",
                 "batch": {
@@ -221,18 +221,18 @@
                   "backoff": "fixed"
                 },
                 "state": "active",
-                "createdBy": "u2",
+                "createdBy": "<U11>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-04",
+                "id": "<U12>",
                 "name": "Export a new list for scanning",
                 "events": [
                   "list.created"
                 ],
                 "conditions": {},
-                "channelId": "pi21",
+                "channelId": "<U13>",
                 "recipient": "/incoming",
                 "message": "",
                 "batch": null,
@@ -241,10 +241,10 @@
                   "backoff": "exponential"
                 },
                 "state": "paused",
-                "createdBy": "u2",
+                "createdBy": "<U11>",
                 "createdAt": "<time>",
                 "pause": {
-                  "by": "u2",
+                  "by": "<U11>",
                   "at": "<time>",
                   "reason": "Scan-ops moved to a new server."
                 }
@@ -252,31 +252,31 @@
             ],
             "channels": [
               {
-                "id": "pi16",
+                "id": "<U14>",
                 "name": "MZK SMTP",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi17",
+                "id": "<U6>",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi18",
+                "id": "<U9>",
                 "name": "MZK Slack",
                 "interface": "Chat",
                 "isEnabled": true
               },
               {
-                "id": "pi20",
+                "id": "<U3>",
                 "name": "Webhooks",
                 "interface": "Webhook",
                 "isEnabled": true
               },
               {
-                "id": "pi21",
+                "id": "<U13>",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
                 "isEnabled": true
@@ -284,11 +284,11 @@
             ],
             "deliveries": [
               {
-                "id": "DL-14",
-                "hookId": "H-03",
+                "id": "<U15>",
+                "hookId": "<U7>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT7"
+                  "<U16>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -302,11 +302,11 @@
                 "lastError": "connect ETIMEDOUT ops.internal:443"
               },
               {
-                "id": "DL-13",
-                "hookId": "H-03",
+                "id": "<U17>",
+                "hookId": "<U7>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT17"
+                  "<U18>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -320,12 +320,12 @@
                 "lastError": "503 Service Unavailable"
               },
               {
-                "id": "HD-21",
-                "hookId": "H-02",
+                "id": "<U19>",
+                "hookId": "<U5>",
                 "recipient": "lucie.benesova@gmail.com",
                 "subjects": [
-                  "<R1>",
-                  "<R2>"
+                  "<U20>",
+                  "<U21>"
                 ],
                 "events": [
                   "request.approved",
@@ -340,11 +340,11 @@
                 "lastError": null
               },
               {
-                "id": "HD-22",
-                "hookId": "H-02",
+                "id": "<U22>",
+                "hookId": "<U5>",
                 "recipient": "tomas.marek@muni.cz",
                 "subjects": [
-                  "<R3>"
+                  "<U23>"
                 ],
                 "events": [
                   "request.approved",
@@ -361,16 +361,16 @@
             ],
             "attempts": [
               {
-                "id": "X-4402",
-                "deliveryId": "DL-14",
+                "id": "<U24>",
+                "deliveryId": "<U15>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "connect ETIMEDOUT ops.internal:443",
                 "durationMs": 0
               },
               {
-                "id": "X-4380",
-                "deliveryId": "DL-13",
+                "id": "<U25>",
+                "deliveryId": "<U17>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "503 Service Unavailable",
@@ -378,42 +378,42 @@
               }
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
           "path": "/api/hooks",
           "status": 403,
           "code": "forbidden",
-          "as": "u8"
+          "as": "00000001-0000-7000-8000-000000000008"
         },
         {
           "method": "GET",
           "path": "/api/hooks",
           "status": 403,
           "code": "forbidden",
-          "as": "u2"
+          "as": "00000001-0000-7000-8000-000000000002"
         },
         {
           "method": "GET",
           "path": "/api/hooks",
           "status": 403,
           "code": "forbidden",
-          "as": "u4"
+          "as": "00000001-0000-7000-8000-000000000004"
         },
         {
           "method": "GET",
           "path": "/api/hooks",
           "status": 403,
           "code": "forbidden",
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "GET",
           "path": "/api/hooks",
           "status": 403,
           "code": "forbidden",
-          "as": "u10"
+          "as": "00000001-0000-7000-8000-000000000010"
         },
         {
           "method": "GET",
@@ -426,7 +426,7 @@
             "detail": "You may not read hooks",
             "code": "forbidden"
           },
-          "as": "u9"
+          "as": "00000001-0000-7000-8000-000000000009"
         }
       ]
     },
@@ -439,14 +439,14 @@
           "status": 200,
           "body": {
             "channel": {
-              "id": "pi18",
+              "id": "<U1>",
               "name": "MZK Slack",
               "interface": "Chat",
               "isEnabled": true
             },
             "recipient": "#digitalizace",
             "event": "run.failed",
-            "sampleSubject": "T-9897",
+            "sampleSubject": "<U2>",
             "publicText": "Sample task failed: A public error summary"
           },
           "requestBody": {
@@ -455,7 +455,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -464,7 +464,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -481,7 +481,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -490,7 +490,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -502,7 +502,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "<U1>",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -510,9 +510,9 @@
               "attempts": 3,
               "backoff": "fixed"
             },
-            "id": "<H1>",
+            "id": "<U3>",
             "state": "active",
-            "createdBy": "u3",
+            "createdBy": "<U4>",
             "createdAt": "<time>",
             "pause": null
           },
@@ -522,7 +522,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -531,20 +531,20 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 200,
           "body": {
-            "id": "H-01",
+            "id": "<U5>",
             "name": "Recording hook",
             "events": [
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "<U1>",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -553,7 +553,7 @@
               "backoff": "fixed"
             },
             "state": "active",
-            "createdBy": "u3",
+            "createdBy": "<U4>",
             "createdAt": "<time>",
             "pause": null
           },
@@ -563,7 +563,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -572,20 +572,20 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/pause",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/pause",
           "status": 200,
           "body": {
-            "id": "H-03",
+            "id": "<U6>",
             "name": "Ops channel on ingest failure",
             "events": [
               "iteration.ingest_failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "<U7>",
             "recipient": "https://ops.internal/hooks/vera",
             "message": "",
             "batch": null,
@@ -594,10 +594,10 @@
               "backoff": "exponential"
             },
             "state": "paused",
-            "createdBy": "u3",
+            "createdBy": "<U4>",
             "createdAt": "<time>",
             "pause": {
-              "by": "u3",
+              "by": "<U4>",
               "at": "<time>",
               "reason": "Maintenance"
             }
@@ -605,20 +605,20 @@
           "requestBody": {
             "reason": "Maintenance"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/resume",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/resume",
           "status": 200,
           "body": {
-            "id": "H-03",
+            "id": "<U6>",
             "name": "Ops channel on ingest failure",
             "events": [
               "iteration.ingest_failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "<U7>",
             "recipient": "https://ops.internal/hooks/vera",
             "message": "",
             "batch": null,
@@ -627,34 +627,34 @@
               "backoff": "exponential"
             },
             "state": "active",
-            "createdBy": "u3",
+            "createdBy": "<U4>",
             "createdAt": "<time>",
             "pause": null
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-01/retry",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01/retry",
           "status": 200,
           "body": [],
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-01/send-now",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01/send-now",
           "status": 200,
           "body": [],
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 204,
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -665,14 +665,14 @@
             "retentionDays": 30,
             "hooks": [
               {
-                "id": "H-02",
+                "id": "<U8>",
                 "name": "Email the requester",
                 "events": [
                   "request.approved",
                   "request.declined"
                 ],
                 "conditions": {},
-                "channelId": "pi17",
+                "channelId": "<U9>",
                 "recipient": "the requester",
                 "message": "Your request for {title} was {decision}. {public_text}",
                 "batch": {
@@ -689,18 +689,18 @@
                   "defaultEnabled": true
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-03",
+                "id": "<U6>",
                 "name": "Ops channel on ingest failure",
                 "events": [
                   "iteration.ingest_failed"
                 ],
                 "conditions": {},
-                "channelId": "pi20",
+                "channelId": "<U7>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "message": "",
                 "batch": null,
@@ -709,18 +709,18 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-06",
+                "id": "<U10>",
                 "name": "Failed runs to #digitalizace",
                 "events": [
                   "run.failed"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U1>",
                 "recipient": "#digitalizace",
                 "message": ":warning: {task} failed — {error} {link}",
                 "batch": null,
@@ -729,12 +729,12 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-07",
+                "id": "<U11>",
                 "name": "New list to the Digitization Office",
                 "events": [
                   "list.created",
@@ -742,7 +742,7 @@
                   "list.marked_done"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U1>",
                 "recipient": "Digitization Office › Lists",
                 "message": "New list {list} — {pages} pp, starts {starts}. {link}",
                 "batch": {
@@ -755,18 +755,18 @@
                   "backoff": "fixed"
                 },
                 "state": "active",
-                "createdBy": "u2",
+                "createdBy": "<U12>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-04",
+                "id": "<U13>",
                 "name": "Export a new list for scanning",
                 "events": [
                   "list.created"
                 ],
                 "conditions": {},
-                "channelId": "pi21",
+                "channelId": "<U14>",
                 "recipient": "/incoming",
                 "message": "",
                 "batch": null,
@@ -775,10 +775,10 @@
                   "backoff": "exponential"
                 },
                 "state": "paused",
-                "createdBy": "u2",
+                "createdBy": "<U12>",
                 "createdAt": "<time>",
                 "pause": {
-                  "by": "u2",
+                  "by": "<U12>",
                   "at": "<time>",
                   "reason": "Scan-ops moved to a new server."
                 }
@@ -789,7 +789,7 @@
                   "run.failed"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U1>",
                 "recipient": "#digitalizace",
                 "message": "{task} failed: {error}",
                 "batch": null,
@@ -797,40 +797,40 @@
                   "attempts": 3,
                   "backoff": "fixed"
                 },
-                "id": "<H1>",
+                "id": "<U3>",
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U4>",
                 "createdAt": "<time>",
                 "pause": null
               }
             ],
             "channels": [
               {
-                "id": "pi16",
+                "id": "<U15>",
                 "name": "MZK SMTP",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi17",
+                "id": "<U9>",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi18",
+                "id": "<U1>",
                 "name": "MZK Slack",
                 "interface": "Chat",
                 "isEnabled": true
               },
               {
-                "id": "pi20",
+                "id": "<U7>",
                 "name": "Webhooks",
                 "interface": "Webhook",
                 "isEnabled": true
               },
               {
-                "id": "pi21",
+                "id": "<U14>",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
                 "isEnabled": true
@@ -838,11 +838,11 @@
             ],
             "deliveries": [
               {
-                "id": "DL-14",
-                "hookId": "H-03",
+                "id": "<U16>",
+                "hookId": "<U6>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT7"
+                  "<U17>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -856,11 +856,11 @@
                 "lastError": "connect ETIMEDOUT ops.internal:443"
               },
               {
-                "id": "DL-13",
-                "hookId": "H-03",
+                "id": "<U18>",
+                "hookId": "<U6>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT17"
+                  "<U19>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -874,12 +874,12 @@
                 "lastError": "503 Service Unavailable"
               },
               {
-                "id": "HD-21",
-                "hookId": "H-02",
+                "id": "<U20>",
+                "hookId": "<U8>",
                 "recipient": "lucie.benesova@gmail.com",
                 "subjects": [
-                  "<R1>",
-                  "<R2>"
+                  "<U21>",
+                  "<U22>"
                 ],
                 "events": [
                   "request.approved",
@@ -894,11 +894,11 @@
                 "lastError": null
               },
               {
-                "id": "HD-22",
-                "hookId": "H-02",
+                "id": "<U23>",
+                "hookId": "<U8>",
                 "recipient": "tomas.marek@muni.cz",
                 "subjects": [
-                  "<R3>"
+                  "<U24>"
                 ],
                 "events": [
                   "request.approved",
@@ -915,16 +915,16 @@
             ],
             "attempts": [
               {
-                "id": "X-4402",
-                "deliveryId": "DL-14",
+                "id": "<U25>",
+                "deliveryId": "<U16>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "connect ETIMEDOUT ops.internal:443",
                 "durationMs": 0
               },
               {
-                "id": "X-4380",
-                "deliveryId": "DL-13",
+                "id": "<U26>",
+                "deliveryId": "<U18>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "503 Service Unavailable",
@@ -932,15 +932,15 @@
               }
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/HD-21/retry",
+          "path": "/api/hooks/deliveries/00000021-0000-7000-8000-000000000021/retry",
           "status": 409,
           "code": "hook.not_exhausted",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -958,7 +958,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi4",
+            "channelId": "00000010-0000-7000-8000-000000000004",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -967,7 +967,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -980,7 +980,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "00000010-0000-7000-8000-000000000020",
             "recipient": "not-an-https-url",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -989,7 +989,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1002,7 +1002,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1015,7 +1015,7 @@
               "defaultEnabled": true
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1032,7 +1032,7 @@
                 "state": "invalid"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1041,11 +1041,11 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 422,
           "code": "hook.channel_unavailable",
           "requestBody": {
@@ -1054,7 +1054,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi4",
+            "channelId": "00000010-0000-7000-8000-000000000004",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1063,11 +1063,11 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 422,
           "code": "hook.recipient",
           "requestBody": {
@@ -1076,7 +1076,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "00000010-0000-7000-8000-000000000020",
             "recipient": "not-an-https-url",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1085,11 +1085,11 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 422,
           "code": "hook.recipient_preference",
           "requestBody": {
@@ -1098,7 +1098,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1111,11 +1111,11 @@
               "defaultEnabled": true
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 422,
           "code": "hook.condition_invalid",
           "requestBody": {
@@ -1128,7 +1128,7 @@
                 "state": "invalid"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1137,7 +1137,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1150,7 +1150,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi4",
+            "channelId": "00000010-0000-7000-8000-000000000004",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1159,7 +1159,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1172,7 +1172,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "00000010-0000-7000-8000-000000000020",
             "recipient": "not-an-https-url",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1181,7 +1181,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1194,7 +1194,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1207,7 +1207,7 @@
               "defaultEnabled": true
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1224,7 +1224,7 @@
                 "state": "invalid"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1233,7 +1233,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1246,7 +1246,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi4",
+            "channelId": "00000010-0000-7000-8000-000000000004",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1255,7 +1255,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1268,7 +1268,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi20",
+            "channelId": "00000010-0000-7000-8000-000000000020",
             "recipient": "not-an-https-url",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1277,7 +1277,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1290,7 +1290,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1303,7 +1303,7 @@
               "defaultEnabled": true
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1320,7 +1320,7 @@
                 "state": "invalid"
               }
             },
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1329,7 +1329,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1337,15 +1337,15 @@
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1353,7 +1353,7 @@
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1361,7 +1361,7 @@
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1374,7 +1374,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1383,11 +1383,11 @@
               "backoff": "fixed"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "PUT",
-          "path": "/api/hooks/H-01",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa01",
           "status": 403,
           "code": "forbidden",
           "requestBody": {
@@ -1396,7 +1396,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1405,7 +1405,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1418,7 +1418,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1427,7 +1427,7 @@
               "backoff": "fixed"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
@@ -1440,7 +1440,7 @@
               "run.failed"
             ],
             "conditions": {},
-            "channelId": "pi18",
+            "channelId": "00000010-0000-7000-8000-000000000018",
             "recipient": "#digitalizace",
             "message": "{task} failed: {error}",
             "batch": null,
@@ -1449,41 +1449,41 @@
               "backoff": "fixed"
             }
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-04/pause",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa04/pause",
           "status": 409,
           "code": "hook.already_paused",
           "requestBody": {
             "reason": "Again"
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/pause",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/pause",
           "status": 422,
           "code": "invalid",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/resume",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/resume",
           "status": 409,
           "code": "hook.active",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-04/send-now",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa04/send-now",
           "status": 409,
           "code": "hook.already_paused",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
@@ -1491,43 +1491,43 @@
           "status": 404,
           "code": "not_found",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
           "path": "/api/hooks/unknown",
           "status": 404,
           "code": "not_found",
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/HD-21/retry",
+          "path": "/api/hooks/deliveries/00000021-0000-7000-8000-000000000021/retry",
           "status": 409,
           "code": "hook.not_exhausted",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/HD-21/discard",
+          "path": "/api/hooks/deliveries/00000021-0000-7000-8000-000000000021/discard",
           "status": 409,
           "code": "hook.not_exhausted",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/plugin-instances/pi20/disable",
+          "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000020/disable",
           "status": 200,
           "body": {
-            "id": "pi20",
+            "id": "<U1>",
             "name": "Webhooks",
             "names": {
               "cs": "Webhooky",
               "en": "Webhooks"
             },
-            "implementationId": "pt17",
+            "implementationId": "cz.mzk.vera.http-webhook",
             "kind": "DeliveryChannel",
             "version": "2.0.1",
             "isEnabled": false,
@@ -1551,17 +1551,17 @@
               "copyStates": [],
               "agent": null
             },
-            "createdBy": "u3",
+            "createdBy": "<U2>",
             "createdAt": "2026-01-15",
             "schedules": [],
             "hooks": [
               {
-                "id": "H-01",
+                "id": "<U3>",
                 "name": "Notify Kramerius on publish",
                 "state": "active"
               },
               {
-                "id": "H-03",
+                "id": "<U4>",
                 "name": "Ops channel on ingest failure",
                 "state": "active"
               }
@@ -1573,44 +1573,44 @@
             "canReset": false
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/retry",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/retry",
           "status": 409,
           "code": "hook.channel_unavailable",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/send-now",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/send-now",
           "status": 409,
           "code": "hook.channel_unavailable",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/DL-14/retry",
+          "path": "/api/hooks/deliveries/00000023-0000-7000-8000-000000000014/retry",
           "status": 409,
           "code": "hook.channel_unavailable",
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/plugin-instances/pi20/enable",
+          "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000020/enable",
           "status": 200,
           "body": {
-            "id": "pi20",
+            "id": "<U1>",
             "name": "Webhooks",
             "names": {
               "cs": "Webhooky",
               "en": "Webhooks"
             },
-            "implementationId": "pt17",
+            "implementationId": "cz.mzk.vera.http-webhook",
             "kind": "DeliveryChannel",
             "version": "2.0.1",
             "isEnabled": true,
@@ -1634,17 +1634,17 @@
               "copyStates": [],
               "agent": null
             },
-            "createdBy": "u3",
+            "createdBy": "<U2>",
             "createdAt": "2026-01-15",
             "schedules": [],
             "hooks": [
               {
-                "id": "H-01",
+                "id": "<U3>",
                 "name": "Notify Kramerius on publish",
                 "state": "active"
               },
               {
-                "id": "H-03",
+                "id": "<U4>",
                 "name": "Ops channel on ingest failure",
                 "state": "active"
               }
@@ -1656,20 +1656,20 @@
             "canReset": false
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/plugin-instances/pi21/disable",
+          "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000021/disable",
           "status": 200,
           "body": {
-            "id": "pi21",
+            "id": "<U5>",
             "name": "Scan-ops SFTP",
             "names": {
               "cs": "Digitalizační operace SFTP",
               "en": "Scan-ops SFTP"
             },
-            "implementationId": "pt18",
+            "implementationId": "cz.mzk.vera.sftp-drop",
             "kind": "DeliveryChannel",
             "version": "1.0.0",
             "isEnabled": false,
@@ -1693,12 +1693,12 @@
               "copyStates": [],
               "agent": null
             },
-            "createdBy": "u2",
+            "createdBy": "<U6>",
             "createdAt": "2026-03-01",
             "schedules": [],
             "hooks": [
               {
-                "id": "H-04",
+                "id": "<U7>",
                 "name": "Export a new list for scanning",
                 "state": "paused"
               }
@@ -1710,27 +1710,27 @@
             "canReset": false
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-04/resume",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa04/resume",
           "status": 200,
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/plugin-instances/pi21/enable",
+          "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000021/enable",
           "status": 200,
           "body": {
-            "id": "pi21",
+            "id": "<U5>",
             "name": "Scan-ops SFTP",
             "names": {
               "cs": "Digitalizační operace SFTP",
               "en": "Scan-ops SFTP"
             },
-            "implementationId": "pt18",
+            "implementationId": "cz.mzk.vera.sftp-drop",
             "kind": "DeliveryChannel",
             "version": "1.0.0",
             "isEnabled": true,
@@ -1754,12 +1754,12 @@
               "copyStates": [],
               "agent": null
             },
-            "createdBy": "u2",
+            "createdBy": "<U6>",
             "createdAt": "2026-03-01",
             "schedules": [],
             "hooks": [
               {
-                "id": "H-04",
+                "id": "<U7>",
                 "name": "Export a new list for scanning",
                 "state": "active"
               }
@@ -1771,64 +1771,64 @@
             "canReset": false
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/pause",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/pause",
           "status": 403,
           "code": "forbidden",
           "requestBody": {
             "reason": "No permission"
           },
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/resume",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/resume",
           "status": 403,
           "code": "forbidden",
           "requestBody": {},
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/retry",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/retry",
           "status": 403,
           "code": "forbidden",
           "requestBody": {},
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/H-03/send-now",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03/send-now",
           "status": 403,
           "code": "forbidden",
           "requestBody": {},
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/DL-14/retry",
+          "path": "/api/hooks/deliveries/00000023-0000-7000-8000-000000000014/retry",
           "status": 403,
           "code": "forbidden",
           "requestBody": {},
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/HD-21/discard",
+          "path": "/api/hooks/deliveries/00000021-0000-7000-8000-000000000021/discard",
           "status": 403,
           "code": "forbidden",
           "requestBody": {},
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         },
         {
           "method": "DELETE",
-          "path": "/api/hooks/H-03",
+          "path": "/api/hooks/00000020-0000-7000-8000-aaaaaaaaaa03",
           "status": 403,
           "code": "forbidden",
-          "as": "u5"
+          "as": "00000001-0000-7000-8000-000000000005"
         }
       ]
     },
@@ -1837,14 +1837,14 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/DL-14/retry",
+          "path": "/api/hooks/deliveries/00000023-0000-7000-8000-000000000014/retry",
           "status": 200,
           "body": {
-            "id": "DL-14",
-            "hookId": "H-03",
+            "id": "<U1>",
+            "hookId": "<U2>",
             "recipient": "https://ops.internal/hooks/vera",
             "subjects": [
-              "IT7"
+              "<U3>"
             ],
             "events": [
               "iteration.ingest_failed"
@@ -1859,7 +1859,7 @@
             "manageNotificationsUrl": null
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -1870,17 +1870,17 @@
             "retentionDays": 30,
             "hooks": [
               {
-                "id": "H-01",
+                "id": "<U4>",
                 "name": "Notify Kramerius on publish",
                 "events": [
                   "iteration.published"
                 ],
                 "conditions": {
                   "documents": {
-                    "category": "c2"
+                    "category": "<U5>"
                   }
                 },
-                "channelId": "pi20",
+                "channelId": "<U6>",
                 "recipient": "https://kramerius.mzk.cz/api/notify",
                 "message": "",
                 "batch": null,
@@ -1889,19 +1889,19 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-02",
+                "id": "<U8>",
                 "name": "Email the requester",
                 "events": [
                   "request.approved",
                   "request.declined"
                 ],
                 "conditions": {},
-                "channelId": "pi17",
+                "channelId": "<U9>",
                 "recipient": "the requester",
                 "message": "Your request for {title} was {decision}. {public_text}",
                 "batch": {
@@ -1918,18 +1918,18 @@
                   "defaultEnabled": true
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-03",
+                "id": "<U2>",
                 "name": "Ops channel on ingest failure",
                 "events": [
                   "iteration.ingest_failed"
                 ],
                 "conditions": {},
-                "channelId": "pi20",
+                "channelId": "<U6>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "message": "",
                 "batch": null,
@@ -1938,18 +1938,18 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-06",
+                "id": "<U10>",
                 "name": "Failed runs to #digitalizace",
                 "events": [
                   "run.failed"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U11>",
                 "recipient": "#digitalizace",
                 "message": ":warning: {task} failed — {error} {link}",
                 "batch": null,
@@ -1958,12 +1958,12 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-07",
+                "id": "<U12>",
                 "name": "New list to the Digitization Office",
                 "events": [
                   "list.created",
@@ -1971,7 +1971,7 @@
                   "list.marked_done"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U11>",
                 "recipient": "Digitization Office › Lists",
                 "message": "New list {list} — {pages} pp, starts {starts}. {link}",
                 "batch": {
@@ -1984,18 +1984,18 @@
                   "backoff": "fixed"
                 },
                 "state": "active",
-                "createdBy": "u2",
+                "createdBy": "<U13>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-04",
+                "id": "<U14>",
                 "name": "Export a new list for scanning",
                 "events": [
                   "list.created"
                 ],
                 "conditions": {},
-                "channelId": "pi21",
+                "channelId": "<U15>",
                 "recipient": "/incoming",
                 "message": "",
                 "batch": null,
@@ -2004,10 +2004,10 @@
                   "backoff": "exponential"
                 },
                 "state": "paused",
-                "createdBy": "u2",
+                "createdBy": "<U13>",
                 "createdAt": "<time>",
                 "pause": {
-                  "by": "u2",
+                  "by": "<U13>",
                   "at": "<time>",
                   "reason": "Scan-ops moved to a new server."
                 }
@@ -2015,31 +2015,31 @@
             ],
             "channels": [
               {
-                "id": "pi16",
+                "id": "<U16>",
                 "name": "MZK SMTP",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi17",
+                "id": "<U9>",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi18",
+                "id": "<U11>",
                 "name": "MZK Slack",
                 "interface": "Chat",
                 "isEnabled": true
               },
               {
-                "id": "pi20",
+                "id": "<U6>",
                 "name": "Webhooks",
                 "interface": "Webhook",
                 "isEnabled": true
               },
               {
-                "id": "pi21",
+                "id": "<U15>",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
                 "isEnabled": true
@@ -2047,11 +2047,11 @@
             ],
             "deliveries": [
               {
-                "id": "DL-14",
-                "hookId": "H-03",
+                "id": "<U1>",
+                "hookId": "<U2>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT7"
+                  "<U3>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -2066,11 +2066,11 @@
                 "manageNotificationsUrl": null
               },
               {
-                "id": "DL-13",
-                "hookId": "H-03",
+                "id": "<U17>",
+                "hookId": "<U2>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT17"
+                  "<U18>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -2084,12 +2084,12 @@
                 "lastError": "503 Service Unavailable"
               },
               {
-                "id": "HD-21",
-                "hookId": "H-02",
+                "id": "<U19>",
+                "hookId": "<U8>",
                 "recipient": "lucie.benesova@gmail.com",
                 "subjects": [
-                  "<R1>",
-                  "<R2>"
+                  "<U20>",
+                  "<U21>"
                 ],
                 "events": [
                   "request.approved",
@@ -2104,11 +2104,11 @@
                 "lastError": null
               },
               {
-                "id": "HD-22",
-                "hookId": "H-02",
+                "id": "<U22>",
+                "hookId": "<U8>",
                 "recipient": "tomas.marek@muni.cz",
                 "subjects": [
-                  "<R3>"
+                  "<U23>"
                 ],
                 "events": [
                   "request.approved",
@@ -2125,24 +2125,24 @@
             ],
             "attempts": [
               {
-                "id": "X-4402",
-                "deliveryId": "DL-14",
+                "id": "<U24>",
+                "deliveryId": "<U1>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "connect ETIMEDOUT ops.internal:443",
                 "durationMs": 0
               },
               {
-                "id": "X-4380",
-                "deliveryId": "DL-13",
+                "id": "<U25>",
+                "deliveryId": "<U17>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "503 Service Unavailable",
                 "durationMs": 0
               },
               {
-                "id": "<HX1>",
-                "deliveryId": "DL-14",
+                "id": "<U26>",
+                "deliveryId": "<U1>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "connect ETIMEDOUT ops.internal:443",
@@ -2150,7 +2150,7 @@
               }
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     },
@@ -2159,14 +2159,14 @@
       "calls": [
         {
           "method": "POST",
-          "path": "/api/hooks/deliveries/DL-14/discard",
+          "path": "/api/hooks/deliveries/00000023-0000-7000-8000-000000000014/discard",
           "status": 200,
           "body": {
-            "id": "DL-14",
-            "hookId": "H-03",
+            "id": "<U1>",
+            "hookId": "<U2>",
             "recipient": "https://ops.internal/hooks/vera",
             "subjects": [
-              "IT7"
+              "<U3>"
             ],
             "events": [
               "iteration.ingest_failed"
@@ -2180,7 +2180,7 @@
             "lastError": "connect ETIMEDOUT ops.internal:443"
           },
           "requestBody": {},
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "GET",
@@ -2191,17 +2191,17 @@
             "retentionDays": 30,
             "hooks": [
               {
-                "id": "H-01",
+                "id": "<U4>",
                 "name": "Notify Kramerius on publish",
                 "events": [
                   "iteration.published"
                 ],
                 "conditions": {
                   "documents": {
-                    "category": "c2"
+                    "category": "<U5>"
                   }
                 },
-                "channelId": "pi20",
+                "channelId": "<U6>",
                 "recipient": "https://kramerius.mzk.cz/api/notify",
                 "message": "",
                 "batch": null,
@@ -2210,19 +2210,19 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-02",
+                "id": "<U8>",
                 "name": "Email the requester",
                 "events": [
                   "request.approved",
                   "request.declined"
                 ],
                 "conditions": {},
-                "channelId": "pi17",
+                "channelId": "<U9>",
                 "recipient": "the requester",
                 "message": "Your request for {title} was {decision}. {public_text}",
                 "batch": {
@@ -2239,18 +2239,18 @@
                   "defaultEnabled": true
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-03",
+                "id": "<U2>",
                 "name": "Ops channel on ingest failure",
                 "events": [
                   "iteration.ingest_failed"
                 ],
                 "conditions": {},
-                "channelId": "pi20",
+                "channelId": "<U6>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "message": "",
                 "batch": null,
@@ -2259,18 +2259,18 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-06",
+                "id": "<U10>",
                 "name": "Failed runs to #digitalizace",
                 "events": [
                   "run.failed"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U11>",
                 "recipient": "#digitalizace",
                 "message": ":warning: {task} failed — {error} {link}",
                 "batch": null,
@@ -2279,12 +2279,12 @@
                   "backoff": "exponential"
                 },
                 "state": "active",
-                "createdBy": "u3",
+                "createdBy": "<U7>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-07",
+                "id": "<U12>",
                 "name": "New list to the Digitization Office",
                 "events": [
                   "list.created",
@@ -2292,7 +2292,7 @@
                   "list.marked_done"
                 ],
                 "conditions": {},
-                "channelId": "pi18",
+                "channelId": "<U11>",
                 "recipient": "Digitization Office › Lists",
                 "message": "New list {list} — {pages} pp, starts {starts}. {link}",
                 "batch": {
@@ -2305,18 +2305,18 @@
                   "backoff": "fixed"
                 },
                 "state": "active",
-                "createdBy": "u2",
+                "createdBy": "<U13>",
                 "createdAt": "<time>",
                 "pause": null
               },
               {
-                "id": "H-04",
+                "id": "<U14>",
                 "name": "Export a new list for scanning",
                 "events": [
                   "list.created"
                 ],
                 "conditions": {},
-                "channelId": "pi21",
+                "channelId": "<U15>",
                 "recipient": "/incoming",
                 "message": "",
                 "batch": null,
@@ -2325,10 +2325,10 @@
                   "backoff": "exponential"
                 },
                 "state": "paused",
-                "createdBy": "u2",
+                "createdBy": "<U13>",
                 "createdAt": "<time>",
                 "pause": {
-                  "by": "u2",
+                  "by": "<U13>",
                   "at": "<time>",
                   "reason": "Scan-ops moved to a new server."
                 }
@@ -2336,31 +2336,31 @@
             ],
             "channels": [
               {
-                "id": "pi16",
+                "id": "<U16>",
                 "name": "MZK SMTP",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi17",
+                "id": "<U9>",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
                 "isEnabled": true
               },
               {
-                "id": "pi18",
+                "id": "<U11>",
                 "name": "MZK Slack",
                 "interface": "Chat",
                 "isEnabled": true
               },
               {
-                "id": "pi20",
+                "id": "<U6>",
                 "name": "Webhooks",
                 "interface": "Webhook",
                 "isEnabled": true
               },
               {
-                "id": "pi21",
+                "id": "<U15>",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
                 "isEnabled": true
@@ -2368,11 +2368,11 @@
             ],
             "deliveries": [
               {
-                "id": "DL-14",
-                "hookId": "H-03",
+                "id": "<U1>",
+                "hookId": "<U2>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT7"
+                  "<U3>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -2386,11 +2386,11 @@
                 "lastError": "connect ETIMEDOUT ops.internal:443"
               },
               {
-                "id": "DL-13",
-                "hookId": "H-03",
+                "id": "<U17>",
+                "hookId": "<U2>",
                 "recipient": "https://ops.internal/hooks/vera",
                 "subjects": [
-                  "IT17"
+                  "<U18>"
                 ],
                 "events": [
                   "iteration.ingest_failed"
@@ -2404,12 +2404,12 @@
                 "lastError": "503 Service Unavailable"
               },
               {
-                "id": "HD-21",
-                "hookId": "H-02",
+                "id": "<U19>",
+                "hookId": "<U8>",
                 "recipient": "lucie.benesova@gmail.com",
                 "subjects": [
-                  "<R1>",
-                  "<R2>"
+                  "<U20>",
+                  "<U21>"
                 ],
                 "events": [
                   "request.approved",
@@ -2424,11 +2424,11 @@
                 "lastError": null
               },
               {
-                "id": "HD-22",
-                "hookId": "H-02",
+                "id": "<U22>",
+                "hookId": "<U8>",
                 "recipient": "tomas.marek@muni.cz",
                 "subjects": [
-                  "<R3>"
+                  "<U23>"
                 ],
                 "events": [
                   "request.approved",
@@ -2445,16 +2445,16 @@
             ],
             "attempts": [
               {
-                "id": "X-4402",
-                "deliveryId": "DL-14",
+                "id": "<U24>",
+                "deliveryId": "<U1>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "connect ETIMEDOUT ops.internal:443",
                 "durationMs": 0
               },
               {
-                "id": "X-4380",
-                "deliveryId": "DL-13",
+                "id": "<U25>",
+                "deliveryId": "<U17>",
                 "at": "<time>",
                 "result": "failed",
                 "detail": "503 Service Unavailable",
@@ -2462,7 +2462,7 @@
               }
             ]
           },
-          "as": "u3"
+          "as": "00000001-0000-7000-8000-000000000003"
         }
       ]
     }

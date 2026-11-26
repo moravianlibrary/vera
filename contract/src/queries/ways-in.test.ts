@@ -20,7 +20,7 @@ function instance(
     linkedCategoryId: null,
     triggers: [],
     settings: { kind: "Identifier", order },
-    createdBy: "u1",
+    createdBy: "00000001-0000-7000-8000-000000000001",
     createdAt: "2026-01-01",
     lastRunAt: null,
     isDeleted: false,
@@ -52,7 +52,7 @@ function implementation(
         contractVersion: "1",
         signer: "Moravská zemská knihovna v Brně",
         installedAt: "2026-01-01",
-        installedBy: "u1",
+        installedBy: "00000001-0000-7000-8000-000000000001",
         triggers: [],
         configFields: [],
         declares: {

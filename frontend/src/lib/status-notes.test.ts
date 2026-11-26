@@ -40,10 +40,10 @@ function recordOf(attempt: Iteration): DocumentRecord {
 
 describe("iterationNoteOf", () => {
   it("lists the outstanding defects for staff, in the plugin's terms", () => {
-    const attempt = iteration("IT18");
+    const attempt = iteration("00000018-0000-7000-8000-000000000018");
 
     const note = iterationNoteOf(attempt, originOf(attempt), "staff", (id) =>
-      id === "pi9" ? "Default ruleset" : id,
+      id === "00000010-0000-7000-8000-000000000009" ? "Default ruleset" : id,
     );
 
     expect(note?.title).toBe("Review needed");
@@ -52,7 +52,7 @@ describe("iterationNoteOf", () => {
   });
 
   it("tells a requester only that it is being checked, in public words", () => {
-    const attempt = iteration("IT18");
+    const attempt = iteration("00000018-0000-7000-8000-000000000018");
 
     const note = iterationNoteOf(attempt, null, "public");
 
@@ -61,20 +61,20 @@ describe("iterationNoteOf", () => {
   });
 
   it("keeps a failed ingest from a requester", () => {
-    const attempt = iteration("IT7");
+    const attempt = iteration("00000018-0000-7000-8000-000000000007");
 
     expect(iterationNoteOf(attempt, originOf(attempt), "staff")?.title).toBe("Could not be added");
     expect(iterationNoteOf(attempt, null, "public")).toBeNull();
   });
 
   it("lets a restriction outrank an outstanding defect", () => {
-    const attempt = iteration("IT14");
+    const attempt = iteration("00000018-0000-7000-8000-000000000014");
 
     expect(iterationNoteOf(attempt, originOf(attempt), "staff")?.title).toBe("Forbidden");
   });
 
   it("tells a requester a restriction in the badge's word and their own language", async () => {
-    const attempt = iteration("IT6");
+    const attempt = iteration("00000018-0000-7000-8000-000000000006");
 
     expect(iterationNoteOf(attempt, null, "public")).toMatchObject({
       title: "Not available",
@@ -96,7 +96,7 @@ describe("iterationNoteOf", () => {
   });
 
   it("says VERA's own words to a requester where the rule gave none", () => {
-    const attempt = iteration("IT6");
+    const attempt = iteration("00000018-0000-7000-8000-000000000006");
     const restriction = attempt.restriction;
     if (restriction === null) {
       throw new Error("IT6 is restricted");
@@ -112,14 +112,14 @@ describe("iterationNoteOf", () => {
   });
 
   it("names a denial in review as on hold for a requester", () => {
-    const attempt = iteration("IT11");
+    const attempt = iteration("00000018-0000-7000-8000-000000000011");
 
     expect(iterationNoteOf(attempt, originOf(attempt), "staff")?.title).toBe("Denied in review");
     expect(iterationNoteOf(attempt, null, "public")?.title).toBe("On hold");
   });
 
   it("warns staff of a copy found after approval", () => {
-    const attempt = iteration("IT15");
+    const attempt = iteration("00000018-0000-7000-8000-000000000015");
 
     const note = iterationNoteOf(attempt, originOf(attempt), "staff");
 
@@ -130,13 +130,13 @@ describe("iterationNoteOf", () => {
 
 describe("deskOf", () => {
   it.each([
-    ["IT10", "validations"],
-    ["IT5", "lists"],
-    ["IT7", "documents"],
-    ["IT14", null],
-    ["IT20", null],
+    ["00000018-0000-7000-8000-000000000010", "validations"],
+    ["00000018-0000-7000-8000-000000000005", "lists"],
+    ["00000018-0000-7000-8000-000000000007", "documents"],
+    ["00000018-0000-7000-8000-000000000014", null],
+    ["00000018-0000-7000-8000-000000000020", null],
     // A defect found after the scan sends it back to review.
-    ["IT1", "validations"],
+    ["00000018-0000-7000-8000-000000000001", "validations"],
   ] as const)("puts %s on %s", (id, expected) => {
     expect(deskOf(recordOf(iteration(id)))).toBe(expected);
   });

@@ -3,6 +3,7 @@
 // decide. A decision covers every open ask of the document, writes the status log, and on
 // approval creates the one iteration the oldest ask originates (status-model.md §2.7).
 
+import { newId } from "@vera/contract/ids";
 import {
   planApproval,
   planBulkApproval,
@@ -35,8 +36,6 @@ export const mockRequestPlugins: RequestPlugins = {
 };
 
 // ---------------------------------------------------------------- decisions
-
-const newId = (prefix: string) => `${prefix}-${crypto.randomUUID()}`;
 
 function writeDecision(writes: {
   iterations: Iteration[];

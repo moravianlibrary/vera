@@ -57,7 +57,7 @@ export function CancelRunDialog({
     <ConsequenceDialog
       isOpen={isOpen}
       onClose={onClose}
-      title={t("runDialogs.cancelTitle", { id: run.id })}
+      title={t("runDialogs.cancelTitle", { id: run.number })}
       description={run.what}
       consequences={[
         {
@@ -86,7 +86,7 @@ export function CancelRunDialog({
         const result = await cancel.run(undefined);
         if (result.isDone) {
           onCancelled({
-            title: t("runDialogs.cancelledTitle", { id: run.id }),
+            title: t("runDialogs.cancelledTitle", { id: run.number }),
             text: t("runDialogs.processed", {
               done: formatCount(result.value.doneCount),
               total: formatCount(result.value.itemCount),

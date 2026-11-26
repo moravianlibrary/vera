@@ -81,12 +81,31 @@ describe("getAccessIndex", () => {
     signInAs("admin");
     const index = await getAccessIndex();
 
-    expect(heldRolesOf(userOf(index, "u3") ?? { handRoleIds: [], mappedRoles: [] })).toEqual([
+    expect(
+      heldRolesOf(
+        userOf(index, "00000001-0000-7000-8000-000000000003") ?? {
+          handRoleIds: [],
+          mappedRoles: [],
+        },
+      ),
+    ).toEqual([
       { roleId: "admin", ways: [{ by: "hand" }] },
-      { roleId: "staff", ways: [{ by: "mapped", instanceId: "pi22", claim: "group mzk-staff" }] },
+      {
+        roleId: "staff",
+        ways: [
+          {
+            by: "mapped",
+            instanceId: "00000010-0000-7000-8000-000000000022",
+            claim: "group mzk-staff",
+          },
+        ],
+      },
     ]);
-    expect(userOf(index, "u10")).toMatchObject({ handRoleIds: [], mappedRoles: [] });
-    expect(userOf(index, "a1")).toMatchObject({
+    expect(userOf(index, "00000001-0000-7000-8000-000000000010")).toMatchObject({
+      handRoleIds: [],
+      mappedRoles: [],
+    });
+    expect(userOf(index, "00000002-0000-7000-8000-000000000001")).toMatchObject({
       kind: "agent",
       entry: "Additions",
       identities: [],
@@ -97,12 +116,20 @@ describe("getAccessIndex", () => {
     signInAs("admin");
     const { custodies } = await getAccessIndex();
 
-    expect(custodies[0]).toMatchObject({ id: "pc0", isFallback: true, placedByIds: [] });
-    expect(custodies.find((custody) => custody.id === "pc1")).toMatchObject({
-      placedByIds: ["pi25"],
+    expect(custodies[0]).toMatchObject({
+      id: "00000004-0000-7000-8000-000000000000",
+      isFallback: true,
+      placedByIds: [],
+    });
+    expect(
+      custodies.find((custody) => custody.id === "00000004-0000-7000-8000-000000000001"),
+    ).toMatchObject({
+      placedByIds: ["00000010-0000-7000-8000-000000000025"],
     });
     expect(custodies.every((custody) => custody.openCount >= 0)).toBe(true);
-    expect(custodies.find((custody) => custody.id === "pc1")?.openCount).toBeGreaterThan(0);
+    expect(
+      custodies.find((custody) => custody.id === "00000004-0000-7000-8000-000000000001")?.openCount,
+    ).toBeGreaterThan(0);
   });
 
   it("names the identity providers and what they map", async () => {
@@ -223,10 +250,12 @@ describe("roles", () => {
 
     expect(await getRoleImpact("curator")).toEqual({
       holders: [
-        { userId: "u1", keptRoleIds: [] },
-        { userId: "u8", keptRoleIds: ["staff"] },
+        { userId: "00000001-0000-7000-8000-000000000001", keptRoleIds: [] },
+        { userId: "00000001-0000-7000-8000-000000000008", keptRoleIds: ["staff"] },
       ],
-      mappings: [{ instanceId: "pi22", claim: "group mzk-curators" }],
+      mappings: [
+        { instanceId: "00000010-0000-7000-8000-000000000022", claim: "group mzk-curators" },
+      ],
       leavesNoManager: false,
     });
     expect((await getRoleImpact("admin")).leavesNoManager).toBe(true);
@@ -248,7 +277,11 @@ describe("roles", () => {
       status: 409,
       code: "access.last_manager",
     });
-    expect(await refusalOf(setHandRoles({ recordId: "u3", body: { roleIds: [] } }))).toMatchObject({
+    expect(
+      await refusalOf(
+        setHandRoles({ recordId: "00000001-0000-7000-8000-000000000003", body: { roleIds: [] } }),
+      ),
+    ).toMatchObject({
       status: 409,
       code: "access.last_manager",
     });
@@ -279,19 +312,25 @@ describe("roles", () => {
 
   it("deletes a role from everyone who held it, keeping the rest", async () => {
     signInAs("admin");
-    await setHandRoles({ recordId: "u6", body: { roleIds: ["reader", "maps-curator"] } });
+    await setHandRoles({
+      recordId: "00000001-0000-7000-8000-000000000006",
+      body: { roleIds: ["reader", "maps-curator"] },
+    });
     await deleteRole("maps-curator");
     const index = await getAccessIndex();
 
     expect(index.roles.some((role) => role.id === "maps-curator")).toBe(false);
-    expect(userOf(index, "u6")?.handRoleIds).toEqual(["reader"]);
+    expect(userOf(index, "00000001-0000-7000-8000-000000000006")?.handRoleIds).toEqual(["reader"]);
   });
 });
 
 describe("users", () => {
   it("sets roles by hand and leaves mapped ones as the provider gave them", async () => {
     signInAs("admin");
-    const user = await setHandRoles({ recordId: "u4", body: { roleIds: ["curator"] } });
+    const user = await setHandRoles({
+      recordId: "00000001-0000-7000-8000-000000000004",
+      body: { roleIds: ["curator"] },
+    });
 
     expect(heldRolesOf(user).map(({ roleId }) => roleId)).toEqual(["curator", "staff"]);
     expect(user.mappedRoles).toHaveLength(1);
@@ -299,9 +338,12 @@ describe("users", () => {
 
   it("puts a person in groups and takes them out of the others", async () => {
     signInAs("admin");
-    const user = await setUserGroups({ recordId: "u9", body: { groupIds: ["g3"] } });
+    const user = await setUserGroups({
+      recordId: "00000001-0000-7000-8000-000000000009",
+      body: { groupIds: ["00000003-0000-7000-8000-000000000003"] },
+    });
 
-    expect(user.groupIds).toEqual(["g3"]);
+    expect(user.groupIds).toEqual(["00000003-0000-7000-8000-000000000003"]);
   });
 
   it("links a second identity, refusing one somebody already has", async () => {
@@ -309,23 +351,39 @@ describe("users", () => {
 
     expect(
       await refusalOf(
-        linkIdentity({ userId: "u1", link: { instanceId: "pi24", externalId: "akolar" } }),
+        linkIdentity({
+          userId: "00000001-0000-7000-8000-000000000001",
+          link: { instanceId: "00000010-0000-7000-8000-000000000024", externalId: "akolar" },
+        }),
       ),
     ).toMatchObject({ status: 409, code: "access.identity_taken" });
     expect(
       await refusalOf(
-        linkIdentity({ userId: "a1", link: { instanceId: "pi24", externalId: "sweep" } }),
+        linkIdentity({
+          userId: "00000002-0000-7000-8000-000000000001",
+          link: { instanceId: "00000010-0000-7000-8000-000000000024", externalId: "sweep" },
+        }),
       ),
     ).toMatchObject({ status: 422 });
     expect(
-      await linkIdentity({ userId: "u1", link: { instanceId: "pi41", externalId: "jana@mzk.cz" } }),
-    ).toEqual({ instanceId: "pi41", externalId: "jana@mzk.cz", lastLoginAt: null });
+      await linkIdentity({
+        userId: "00000001-0000-7000-8000-000000000001",
+        link: { instanceId: "00000010-0000-7000-8000-000000000041", externalId: "jana@mzk.cz" },
+      }),
+    ).toEqual({
+      instanceId: "00000010-0000-7000-8000-000000000041",
+      externalId: "jana@mzk.cz",
+      lastLoginAt: null,
+    });
   });
 
   it("unlinks an identity, never the last one (ACCESS-link-identity)", async () => {
     signInAs("admin");
-    await linkIdentity({ userId: "u2", link: { instanceId: "pi41", externalId: "u2@mzk.cz" } });
-    const before = userOf(await getAccessIndex(), "u2");
+    await linkIdentity({
+      userId: "00000001-0000-7000-8000-000000000002",
+      link: { instanceId: "00000010-0000-7000-8000-000000000041", externalId: "u2@mzk.cz" },
+    });
+    const before = userOf(await getAccessIndex(), "00000001-0000-7000-8000-000000000002");
     const [first, second] = before?.identities ?? [];
     if (first === undefined || second === undefined) {
       throw new Error("u2 has two identities after the link");
@@ -333,12 +391,21 @@ describe("users", () => {
 
     expect(
       await refusalOf(
-        unlinkIdentity({ userId: "u2", identity: { instanceId: "pi41", externalId: "nobody" } }),
+        unlinkIdentity({
+          userId: "00000001-0000-7000-8000-000000000002",
+          identity: { instanceId: "00000010-0000-7000-8000-000000000041", externalId: "nobody" },
+        }),
       ),
     ).toMatchObject({ status: 404 });
-    await unlinkIdentity({ userId: "u2", identity: first });
-    expect(userOf(await getAccessIndex(), "u2")?.identities).toEqual([second]);
-    expect(await refusalOf(unlinkIdentity({ userId: "u2", identity: second }))).toMatchObject({
+    await unlinkIdentity({ userId: "00000001-0000-7000-8000-000000000002", identity: first });
+    expect(
+      userOf(await getAccessIndex(), "00000001-0000-7000-8000-000000000002")?.identities,
+    ).toEqual([second]);
+    expect(
+      await refusalOf(
+        unlinkIdentity({ userId: "00000001-0000-7000-8000-000000000002", identity: second }),
+      ),
+    ).toMatchObject({
       status: 409,
       code: "access.last_identity",
     });
@@ -346,24 +413,26 @@ describe("users", () => {
 
   it("suspends a person: login refused, roles kept, until restored (ACCESS-suspend)", async () => {
     signInAs("admin");
-    const suspended = await suspendUser("u4");
+    const suspended = await suspendUser("00000001-0000-7000-8000-000000000004");
 
     expect(suspended.suspendedAt).not.toBeNull();
     expect(suspended.handRoleIds).not.toHaveLength(0);
-    expect(await refusalOf(suspendUser("u4"))).toMatchObject({
+    expect(await refusalOf(suspendUser("00000001-0000-7000-8000-000000000004"))).toMatchObject({
       status: 409,
       code: "access.suspended",
     });
-    expect(await refusalOf(suspendUser("a1"))).toMatchObject({ status: 422 });
+    expect(await refusalOf(suspendUser("00000002-0000-7000-8000-000000000001"))).toMatchObject({
+      status: 422,
+    });
 
     signInAs("staff");
     expect(await refusalOf(getSession())).toMatchObject({ status: 401 });
 
     signInAs("admin");
-    const restored = await restoreUser("u4");
+    const restored = await restoreUser("00000001-0000-7000-8000-000000000004");
     expect(restored.suspendedAt).toBeNull();
     expect(restored.handRoleIds).toEqual(suspended.handRoleIds);
-    expect(await refusalOf(restoreUser("u4"))).toMatchObject({
+    expect(await refusalOf(restoreUser("00000001-0000-7000-8000-000000000004"))).toMatchObject({
       status: 409,
       code: "access.not_suspended",
     });
@@ -375,12 +444,14 @@ describe("users", () => {
   it("refuses to suspend the last person able to manage access (ACCESS-last-manager)", async () => {
     signInAs("admin");
     const index = await getAccessIndex();
-    const others = managersOf(index.users, index.roles).filter((user) => user.id !== "u3");
+    const others = managersOf(index.users, index.roles).filter(
+      (user) => user.id !== "00000001-0000-7000-8000-000000000003",
+    );
     for (const user of others) {
       await suspendUser(user.id);
     }
 
-    expect(await refusalOf(suspendUser("u3"))).toMatchObject({
+    expect(await refusalOf(suspendUser("00000001-0000-7000-8000-000000000003"))).toMatchObject({
       status: 409,
       code: "access.last_manager",
     });
@@ -400,7 +471,11 @@ describe("users", () => {
 
     expect(user).toMatchObject({ kind: "person", email: null, handRoleIds: ["reader"] });
     expect(user.identities).toEqual([
-      { instanceId: "pi24", externalId: "hmala", lastLoginAt: null },
+      {
+        instanceId: "00000010-0000-7000-8000-000000000024",
+        externalId: "hmala",
+        lastLoginAt: null,
+      },
     ]);
     expect(
       await refusalOf(
@@ -413,41 +488,73 @@ describe("users", () => {
 describe("ACT-identity-default-role", () => {
   it("sets a default role", async () => {
     signInAs("admin");
-    expect(await setIdentityDefaultRole({ instanceId: "pi22", roleId: "reader" })).toMatchObject({
+    expect(
+      await setIdentityDefaultRole({
+        instanceId: "00000010-0000-7000-8000-000000000022",
+        roleId: "reader",
+      }),
+    ).toMatchObject({
       defaultRoleId: "reader",
     });
   });
   it("sets no default role", async () => {
     signInAs("admin");
-    expect(await setIdentityDefaultRole({ instanceId: "pi41", roleId: null })).toMatchObject({
+    expect(
+      await setIdentityDefaultRole({
+        instanceId: "00000010-0000-7000-8000-000000000041",
+        roleId: null,
+      }),
+    ).toMatchObject({
       defaultRoleId: null,
     });
   });
   it("returns 404 for a missing instance", async () => {
     signInAs("admin");
     expect(
-      await refusalOf(setIdentityDefaultRole({ instanceId: "pi99", roleId: "reader" })),
+      await refusalOf(
+        setIdentityDefaultRole({
+          instanceId: "00000010-0000-7000-8000-000000000099",
+          roleId: "reader",
+        }),
+      ),
     ).toMatchObject({ status: 404 });
   });
   it("returns 422 for an unknown role", async () => {
     signInAs("admin");
     expect(
-      await refusalOf(setIdentityDefaultRole({ instanceId: "pi22", roleId: "missing" })),
+      await refusalOf(
+        setIdentityDefaultRole({
+          instanceId: "00000010-0000-7000-8000-000000000022",
+          roleId: "missing",
+        }),
+      ),
     ).toMatchObject({ status: 422 });
   });
   it("returns 403 without access.manage", async () => {
     signInAs("staff");
     expect(
-      await refusalOf(setIdentityDefaultRole({ instanceId: "pi22", roleId: "reader" })),
+      await refusalOf(
+        setIdentityDefaultRole({
+          instanceId: "00000010-0000-7000-8000-000000000022",
+          roleId: "reader",
+        }),
+      ),
     ).toMatchObject({ status: 403 });
   });
   it("leaves existing users' roles unchanged", async () => {
     signInAs("admin");
     const before = await getAccessIndex();
-    const existing = userOf(before, "u3");
-    await setIdentityDefaultRole({ instanceId: "pi22", roleId: "reader" });
-    expect(userOf(await getAccessIndex(), "u3")?.handRoleIds).toEqual(existing?.handRoleIds);
-    expect(userOf(await getAccessIndex(), "u3")?.mappedRoles).toEqual(existing?.mappedRoles);
+    const existing = userOf(before, "00000001-0000-7000-8000-000000000003");
+    await setIdentityDefaultRole({
+      instanceId: "00000010-0000-7000-8000-000000000022",
+      roleId: "reader",
+    });
+    expect(
+      userOf(await getAccessIndex(), "00000001-0000-7000-8000-000000000003")?.handRoleIds,
+    ).toEqual(existing?.handRoleIds);
+    expect(
+      userOf(await getAccessIndex(), "00000001-0000-7000-8000-000000000003")?.mappedRoles,
+    ).toEqual(existing?.mappedRoles);
   });
 });
 
@@ -458,8 +565,15 @@ describe("groups and custodies", () => {
 
     expect(group).toMatchObject({ memberIds: [], categoryIds: [] });
     expect(
-      await setGroupMembers({ recordId: group.id, body: { userIds: ["u1", "u4"] } }),
-    ).toMatchObject({ memberIds: ["u1", "u4"] });
+      await setGroupMembers({
+        recordId: group.id,
+        body: {
+          userIds: ["00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000004"],
+        },
+      }),
+    ).toMatchObject({
+      memberIds: ["00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000004"],
+    });
   });
 
   it("keeps the fallback's name and the fallback itself", async () => {
@@ -468,12 +582,14 @@ describe("groups and custodies", () => {
     expect(
       await refusalOf(
         saveCustody({
-          custodyId: "pc0",
+          custodyId: "00000004-0000-7000-8000-000000000000",
           draft: { names: { en: "Other", cs: "Jiná" }, description: "" },
         }),
       ),
     ).toMatchObject({ status: 422, code: "access.fallback" });
-    expect(await refusalOf(deleteCustody("pc0"))).toMatchObject({ status: 422 });
+    expect(await refusalOf(deleteCustody("00000004-0000-7000-8000-000000000000"))).toMatchObject({
+      status: 422,
+    });
   });
 
   it("takes people only as members of a custody", async () => {
@@ -481,7 +597,10 @@ describe("groups and custodies", () => {
 
     expect(
       await refusalOf(
-        setCustodyMembers({ recordId: "pc2", body: { userIds: ["a2"], groupIds: [] } }),
+        setCustodyMembers({
+          recordId: "00000004-0000-7000-8000-000000000002",
+          body: { userIds: ["00000002-0000-7000-8000-000000000002"], groupIds: [] },
+        }),
       ),
     ).toMatchObject({ status: 404 });
   });
@@ -503,10 +622,12 @@ describe("groups and custodies", () => {
   it("keeps a renamed custody's rule placing into it (ACCESS-custody-rename)", async () => {
     signInAs("admin");
     const countOf = async () =>
-      (await getAccessIndex()).custodies.find((custody) => custody.id === "pc2");
+      (await getAccessIndex()).custodies.find(
+        (custody) => custody.id === "00000004-0000-7000-8000-000000000002",
+      );
     const before = await countOf();
     await saveCustody({
-      custodyId: "pc2",
+      custodyId: "00000004-0000-7000-8000-000000000002",
       draft: {
         names: { en: "Prints 1800–1899", cs: "Tisky 1800–1899" },
         description: "Anything published 1800–1899.",
@@ -515,28 +636,37 @@ describe("groups and custodies", () => {
 
     expect(await countOf()).toMatchObject({
       name: "Prints 1800–1899",
-      placedByIds: ["pi34"],
+      placedByIds: ["00000010-0000-7000-8000-000000000034"],
       openCount: before?.openCount,
     });
   });
 
   it("places a deleted custody's proposals in the fallback", async () => {
     signInAs("admin");
-    const impact = await getCustodyImpact("pc1");
-    expect(impact.ruleIds).toEqual(["pi25"]);
+    const impact = await getCustodyImpact("00000004-0000-7000-8000-000000000001");
+    expect(impact.ruleIds).toEqual(["00000010-0000-7000-8000-000000000025"]);
     expect(impact.toFallbackCount).toBeGreaterThan(0);
     expect(impact.toFallbackCount).toBeLessThan(impact.openCount);
 
     const before = await getAccessIndex();
     const countOf = (index: AccessIndex, custodyId: string) =>
       index.custodies.find((custody) => custody.id === custodyId)?.openCount ?? 0;
-    await deleteCustody("pc1");
+    await deleteCustody("00000004-0000-7000-8000-000000000001");
     const after = await getAccessIndex();
 
-    expect(after.custodies.some((custody) => custody.id === "pc1")).toBe(false);
-    expect(countOf(after, "pc0")).toBe(countOf(before, "pc0") + impact.toFallbackCount);
+    expect(
+      after.custodies.some((custody) => custody.id === "00000004-0000-7000-8000-000000000001"),
+    ).toBe(false);
+    expect(countOf(after, "00000004-0000-7000-8000-000000000000")).toBe(
+      countOf(before, "00000004-0000-7000-8000-000000000000") + impact.toFallbackCount,
+    );
     // ACCESS-custody-delete: its rule still names it, and places nothing until another is picked.
-    const rule = (await getPluginIndex()).instances.find((instance) => instance.id === "pi25");
-    expect(rule?.settings).toEqual({ kind: "Custody", custodyId: "pc1" });
+    const rule = (await getPluginIndex()).instances.find(
+      (instance) => instance.id === "00000010-0000-7000-8000-000000000025",
+    );
+    expect(rule?.settings).toEqual({
+      kind: "Custody",
+      custodyId: "00000004-0000-7000-8000-000000000001",
+    });
   });
 });

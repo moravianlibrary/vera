@@ -45,8 +45,8 @@ describe("the camera way without the browser's reader", () => {
 // ACT-ways-in: with several photo readers the person picks one; the first reads until they do.
 describe("the photo way", () => {
   const readers = [
-    { id: "pi13", name: "OCR pilot" },
-    { id: "pi99", name: "Covers" },
+    { id: "00000010-0000-7000-8000-000000000013", name: "OCR pilot" },
+    { id: "00000010-0000-7000-8000-000000000099", name: "Covers" },
   ];
 
   it("offers the readers when there are several, and reads by the first", async () => {
@@ -74,7 +74,7 @@ describe("the photo way", () => {
     fireEvent.change(photo as HTMLInputElement, {
       target: { files: [new File(["jpeg"], "cover.jpg", { type: "image/jpeg" })] },
     });
-    await waitFor(() => expect(asked).toEqual(["pi13"]));
+    await waitFor(() => expect(asked).toEqual(["00000010-0000-7000-8000-000000000013"]));
   });
 
   it("offers no choice with one reader", () => {

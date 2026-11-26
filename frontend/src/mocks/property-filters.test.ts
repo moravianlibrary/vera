@@ -53,7 +53,11 @@ describe("filtering Documents on properties", () => {
 
   it("finds an enum's values, no value, and counts each", () => {
     const page = queryDocuments(admin, { properties: { "p.size": "A4" } });
-    expect(ids(page)).toEqual(["D36", "D4", "D47"]);
+    expect(ids(page)).toEqual([
+      "00000016-0000-7000-8000-000000000004",
+      "00000016-0000-7000-8000-000000000036",
+      "00000016-0000-7000-8000-000000000047",
+    ]);
     const unfiltered = queryDocuments(admin, {});
     expect(unfiltered.propertyFacets.size?.values).toContainEqual({ value: "A2", count: 3 });
     expect(unfiltered.propertyFacets.size?.noValue).toBe(unfiltered.total - 10);
@@ -63,7 +67,11 @@ describe("filtering Documents on properties", () => {
 
   it("matches a list when any of its values does, on the current attempt", () => {
     const page = queryDocuments(admin, { properties: { "p.machines": "zeutschel" } });
-    expect(ids(page)).toEqual(["D1", "D36", "D5"]);
+    expect(ids(page)).toEqual([
+      "00000016-0000-7000-8000-000000000001",
+      "00000016-0000-7000-8000-000000000005",
+      "00000016-0000-7000-8000-000000000036",
+    ]);
   });
 
   it("filters text on what it contains", () => {
@@ -101,7 +109,9 @@ describe("filtering the other pages on properties", () => {
 
   it("filters Documents Validations and Requests too", () => {
     const validations = queryValidations(admin, { properties: { "p.size": "A3" } });
-    expect(validations.items.map((row) => row.document.id)).toEqual(["D3"]);
+    expect(validations.items.map((row) => row.document.id)).toEqual([
+      "00000016-0000-7000-8000-000000000003",
+    ]);
     const requests = queryRequests(mockStore(), mockRequestPlugins, admin, {
       properties: { "p.size.none": "1" },
     });
@@ -118,7 +128,10 @@ describe("narrowing the list editor's pool on properties", () => {
   it("offers only what is ready with the value", async () => {
     const { queryPool } = await import("@/mocks/lists");
     const pool = queryPool({ properties: { "p.size": "A4" } });
-    expect(pool.items.map((item) => item.document.id).toSorted()).toEqual(["D4", "D47"]);
+    expect(pool.items.map((item) => item.document.id).toSorted()).toEqual([
+      "00000016-0000-7000-8000-000000000004",
+      "00000016-0000-7000-8000-000000000047",
+    ]);
     expect(queryPool({}).propertyFacets.size?.values).toContainEqual({ value: "A4", count: 2 });
   });
 });

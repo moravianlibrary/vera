@@ -22,11 +22,15 @@ describe("local sign-up and password reset", () => {
   it("advertises sign-up only on the configured local form", async () => {
     server.use(...createHandlers("reader"));
     const entries = await listLoginEntries();
-    expect(entries.find((x) => x.instanceId === "pi24")).toMatchObject({
+    expect(
+      entries.find((x) => x.instanceId === "00000010-0000-7000-8000-000000000024"),
+    ).toMatchObject({
       canSignUp: true,
       canResetPassword: true,
     });
-    expect(entries.find((x) => x.instanceId === "pi22")).toMatchObject({
+    expect(
+      entries.find((x) => x.instanceId === "00000010-0000-7000-8000-000000000022"),
+    ).toMatchObject({
       canSignUp: false,
       canResetPassword: false,
     });
@@ -37,7 +41,7 @@ describe("local sign-up and password reset", () => {
       mails = [...database.systemMail],
       users = [...database.users];
     try {
-      await signUp("pi24", {
+      await signUp("00000010-0000-7000-8000-000000000024", {
         name: "New Person",
         email: "new@example.org",
         username: "new-user",
@@ -59,7 +63,9 @@ describe("local sign-up and password reset", () => {
       if (created === undefined) throw new Error("Expected created account");
       expect(database.userAccess[created.id]).toMatchObject({
         handRoleIds: ["reader"],
-        identities: [{ instanceId: "pi24", externalId: "new-user" }],
+        identities: [
+          { instanceId: "00000010-0000-7000-8000-000000000024", externalId: "new-user" },
+        ],
       });
     } finally {
       database.pendingSignUps = prev;
@@ -76,7 +82,7 @@ describe("local sign-up and password reset", () => {
     try {
       database.pendingSignUps.push({
         token: "used",
-        instanceId: "pi24",
+        instanceId: "00000010-0000-7000-8000-000000000024",
         name: "N",
         email: "n@x.org",
         username: "n",
@@ -93,7 +99,7 @@ describe("local sign-up and password reset", () => {
     server.use(...createHandlers("reader"));
     expect(
       await statusOf(
-        signUp("pi24", {
+        signUp("00000010-0000-7000-8000-000000000024", {
           name: "N",
           email: "n@x.org",
           username: "admin",
@@ -103,7 +109,12 @@ describe("local sign-up and password reset", () => {
     ).toBe(422);
     expect(
       await statusOf(
-        signUp("pi24", { name: "N", email: "n@x.org", username: "new", password: "12345678901" }),
+        signUp("00000010-0000-7000-8000-000000000024", {
+          name: "N",
+          email: "n@x.org",
+          username: "new",
+          password: "12345678901",
+        }),
       ),
     ).toBe(422);
   });
@@ -112,7 +123,7 @@ describe("local sign-up and password reset", () => {
     const pending = [...database.pendingSignUps],
       mails = [...database.systemMail];
     try {
-      await signUp("pi24", {
+      await signUp("00000010-0000-7000-8000-000000000024", {
         name: "Reader",
         email: "tomas.marek@muni.cz",
         username: "another",
@@ -130,7 +141,7 @@ describe("local sign-up and password reset", () => {
     const pending = [...database.pendingSignUps],
       mails = [...database.systemMail];
     try {
-      await signUp("pi24", {
+      await signUp("00000010-0000-7000-8000-000000000024", {
         name: "N",
         email: "n@x.org",
         username: "new",
@@ -150,7 +161,7 @@ describe("local sign-up and password reset", () => {
       mails = [...database.systemMail];
     try {
       for (let i = 0; i < 3; i++)
-        await signUp("pi24", {
+        await signUp("00000010-0000-7000-8000-000000000024", {
           name: "N",
           email: "daily@example.org",
           username: `daily${i}`,
@@ -158,7 +169,7 @@ describe("local sign-up and password reset", () => {
         });
       expect(
         await statusOf(
-          signUp("pi24", {
+          signUp("00000010-0000-7000-8000-000000000024", {
             name: "N",
             email: "daily@example.org",
             username: "daily4",
@@ -176,7 +187,10 @@ describe("local sign-up and password reset", () => {
     const resets = [...database.passwordResets],
       mails = [...database.systemMail];
     try {
-      await requestPasswordReset("pi24", "lucie.benesova@gmail.com");
+      await requestPasswordReset(
+        "00000010-0000-7000-8000-000000000024",
+        "lucie.benesova@gmail.com",
+      );
       const mail = database.systemMail.at(-1);
       if (mail === undefined || mail.link === null) throw new Error("Expected reset mail link");
       expect(mail.link).toContain("/reset-password/");
@@ -185,7 +199,7 @@ describe("local sign-up and password reset", () => {
       await resetPassword({ token, password: "abcdefghijkl" });
       expect(await statusOf(resetPassword({ token, password: "abcdefghijkl" }))).toBe(410);
       const before = database.systemMail.length;
-      await requestPasswordReset("pi24", "unknown@example.org");
+      await requestPasswordReset("00000010-0000-7000-8000-000000000024", "unknown@example.org");
       expect(database.systemMail).toHaveLength(before);
     } finally {
       database.passwordResets = resets;

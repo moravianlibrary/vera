@@ -35,7 +35,7 @@ export const messageSubjectParams = { kind: "subject", id: "id" } as const;
 
 // An enabled Message plugin instance, offered in its configured order, the first preselected.
 export const messageChannelSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   // "Email", "MZK Slack".
   name: z.string(),
   // What opening it does: "opens your mail, pre-filled".
@@ -46,15 +46,15 @@ export const messageChannelSchema = z.object({
 
 export type MessageChannel = z.infer<typeof messageChannelSchema>;
 
-export const messageRecipientSchema = z.object({ userId: z.string(), name: z.string() });
+export const messageRecipientSchema = z.object({ userId: z.uuid(), name: z.string() });
 
 export type MessageRecipient = z.infer<typeof messageRecipientSchema>;
 
 // What one instance makes of the recipients: who it can reach, and where it hands off to; null
 // when it reaches nobody.
 export const channelHandOffSchema = z.object({
-  channelId: z.string(),
-  reachableIds: z.array(z.string()),
+  channelId: z.uuid(),
+  reachableIds: z.array(z.uuid()),
   href: z.string().url().nullable(),
 });
 
@@ -76,8 +76,8 @@ export type MessageHandOff = z.infer<typeof messageHandOffSchema>;
 // Refusals: message.not_sending, message.unreachable, message.refused.
 export const sendMessageBodySchema = z.object({
   // Both optional so a missing one answers its own refusal code, not the contract's.
-  channelId: z.string().optional(),
+  channelId: z.uuid().optional(),
   text: z.string().max(4000).optional(),
 });
 
-export const sendMessageResponseSchema = z.object({ reachedIds: z.array(z.string()) });
+export const sendMessageResponseSchema = z.object({ reachedIds: z.array(z.uuid()) });

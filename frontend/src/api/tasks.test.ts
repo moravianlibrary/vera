@@ -82,25 +82,28 @@ describe("listRuns", () => {
     signInAs("admin");
     const index = await listRuns({});
 
-    expect(idsOf(index.running)).toEqual(["T-9916", "T-9915"]);
+    expect(idsOf(index.running)).toEqual([
+      "00000013-0000-7000-8000-000000009916",
+      "00000013-0000-7000-8000-000000009915",
+    ]);
     expect(handIdsOf(index.finished)).toEqual([
-      "T-9912",
-      "T-9914",
-      "T-9909",
-      "T-9905",
-      "T-9893",
-      "T-9901",
-      "T-9890",
-      "T-9884",
-      "T-9897",
-      "T-9850",
+      "00000013-0000-7000-8000-000000009912",
+      "00000013-0000-7000-8000-000000009914",
+      "00000013-0000-7000-8000-000000009909",
+      "00000013-0000-7000-8000-000000009905",
+      "00000013-0000-7000-8000-000000009893",
+      "00000013-0000-7000-8000-000000009901",
+      "00000013-0000-7000-8000-000000009890",
+      "00000013-0000-7000-8000-000000009884",
+      "00000013-0000-7000-8000-000000009897",
+      "00000013-0000-7000-8000-000000009850",
     ]);
     expect(index.schedules).toEqual({ activeCount: 6, pausedCount: 1 });
     expect(index.retention).toEqual({ days: 90, failedDays: 365 });
   });
 
   it("keeps seeded progress fixed at the seed's moment", async () => {
-    const seeded = seededRuns.find((run) => run.id === "T-9915");
+    const seeded = seededRuns.find((run) => run.id === "00000013-0000-7000-8000-000000009915");
     if (seeded === undefined) throw new Error("Missing seeded running run T-9915");
     expect(publicRunOf(seeded, new Date(2026, 5, 25, 10, 40))).toEqual(
       publicRunOf(seeded, new Date(2026, 5, 26, 10, 40)),
@@ -110,7 +113,7 @@ describe("listRuns", () => {
   it("keeps a seeded running run at its stored progress", async () => {
     signInAs("admin");
     const { running, asOf } = await listRuns({});
-    const recheck = running.find((run) => run.id === "T-9915");
+    const recheck = running.find((run) => run.id === "00000013-0000-7000-8000-000000009915");
 
     expect(new Date(asOf)).toEqual(new Date(2026, 5, 25, 10, 40));
     expect(recheck).toMatchObject({
@@ -126,7 +129,9 @@ describe("listRuns", () => {
 
   it("calls a finished run with errors Done with errors and names what it changed", async () => {
     signInAs("admin");
-    const sweep = (await listRuns({})).finished.find((run) => run.id === "T-9905");
+    const sweep = (await listRuns({})).finished.find(
+      (run) => run.id === "00000013-0000-7000-8000-000000009905",
+    );
 
     expect(sweep).toMatchObject({ state: "DoneWithErrors", errorCount: 3 });
     expect(sweep?.changes?.[0]?.path).toBe("/review/documents?defect=pi9");
@@ -136,8 +141,8 @@ describe("listRuns", () => {
     signInAs("curator");
     const index = await listRuns({});
 
-    expect(idsOf(index.running)).toEqual(["T-9915"]);
-    expect(idsOf(index.finished)).toEqual(["T-9893"]);
+    expect(idsOf(index.running)).toEqual(["00000013-0000-7000-8000-000000009915"]);
+    expect(idsOf(index.finished)).toEqual(["00000013-0000-7000-8000-000000009893"]);
     expect(index.tiles.nextRun).toBeNull();
     expect(index.nextRuns).toEqual([]);
     expect(index.schedules).toBeNull();
@@ -151,13 +156,19 @@ describe("listRuns", () => {
   it("filters the finished runs, and a state leaves out the running ones", async () => {
     signInAs("admin");
     const failed = await listRuns({ states: ["Failed"] });
-    const kramerius = await listRuns({ instanceIds: ["pi4"] });
+    const kramerius = await listRuns({ instanceIds: ["00000010-0000-7000-8000-000000000004"] });
 
-    expect(handIdsOf(failed.finished)).toEqual(["T-9897"]);
+    expect(handIdsOf(failed.finished)).toEqual(["00000013-0000-7000-8000-000000009897"]);
     expect(failed.running).toEqual([]);
-    expect(idsOf(kramerius.running)).toEqual(["T-9916"]);
-    expect(handIdsOf(kramerius.finished)).toEqual(["T-9914", "T-9884"]);
-    expect(idsOf((await listRuns({ states: ["Running"] })).running)).toEqual(["T-9916", "T-9915"]);
+    expect(idsOf(kramerius.running)).toEqual(["00000013-0000-7000-8000-000000009916"]);
+    expect(handIdsOf(kramerius.finished)).toEqual([
+      "00000013-0000-7000-8000-000000009914",
+      "00000013-0000-7000-8000-000000009884",
+    ]);
+    expect(idsOf((await listRuns({ states: ["Running"] })).running)).toEqual([
+      "00000013-0000-7000-8000-000000009916",
+      "00000013-0000-7000-8000-000000009915",
+    ]);
     expect((await listRuns({ states: ["Running"] })).finished).toEqual([]);
     expect(
       (await listRuns({ states: ["Failed"], started: { preset: "last-7-days" } })).finished,
@@ -171,8 +182,8 @@ describe("listRuns", () => {
     expect(facets.triggers).toContainEqual({ value: "schedule", count: 6 + historicalRuns.length });
     expect(facets.startedBy).toEqual(
       expect.arrayContaining([
-        { value: "u8", count: 2 },
-        { value: "u3", count: 1 },
+        { value: "00000001-0000-7000-8000-000000000008", count: 2 },
+        { value: "00000001-0000-7000-8000-000000000003", count: 1 },
       ]),
     );
     expect(facets.states).toContainEqual({ value: "Cancelled", count: 1 });
@@ -181,8 +192,12 @@ describe("listRuns", () => {
   it("searches what ran and its number", async () => {
     signInAs("admin");
 
-    expect(handIdsOf((await listRuns({ search: "aleph" })).finished)).toEqual(["T-9912"]);
-    expect(idsOf((await listRuns({ search: "9897" })).finished)).toEqual(["T-9897"]);
+    expect(handIdsOf((await listRuns({ search: "aleph" })).finished)).toEqual([
+      "00000013-0000-7000-8000-000000009912",
+    ]);
+    expect(idsOf((await listRuns({ search: "9897" })).finished)).toEqual([
+      "00000013-0000-7000-8000-000000009897",
+    ]);
   });
 
   it("orders the next run of every active schedule and repeat", async () => {
@@ -199,7 +214,7 @@ describe("listRuns", () => {
     expect(new Date(tiles.lastFailureAt ?? "")).toEqual(new Date(2026, 5, 14, 10, 31));
     expect(nextRuns[0]).toMatchObject({
       name: "MZK Aleph — catalog resync",
-      path: "/schedules?s=s1",
+      path: "/schedules?s=00000012-0000-7000-8000-000000000001",
     });
     expect(nextRuns.map((run) => run.at)).toEqual(nextRuns.map((run) => run.at).toSorted());
   });
@@ -209,16 +224,20 @@ describe("listRunningRuns", () => {
   it("gives the sidebar's panel what is running in the caller's reach", async () => {
     signInAs("curator");
 
-    expect(idsOf((await listRunningRuns()).runs)).toEqual(["T-9915"]);
+    expect(idsOf((await listRunningRuns()).runs)).toEqual(["00000013-0000-7000-8000-000000009915"]);
   });
 });
 
 describe("getRun", () => {
   it("gives a run's errors, its first items and its log", async () => {
     signInAs("admin");
-    const detail = await getRun("T-9905");
+    const detail = await getRun("00000013-0000-7000-8000-000000009905");
 
-    expect(detail.errors.map((item) => item.iterationId)).toEqual(["IT10", "IT13", "IT12"]);
+    expect(detail.errors.map((item) => item.iterationId)).toEqual([
+      "00000018-0000-7000-8000-000000000010",
+      "00000018-0000-7000-8000-000000000013",
+      "00000018-0000-7000-8000-000000000012",
+    ]);
     expect(detail.errors[0]?.title).not.toBe("");
     expect(detail.items).toHaveLength(9);
     expect(detail.log.filter((line) => line.isError)).toHaveLength(3);
@@ -228,31 +247,41 @@ describe("getRun", () => {
   it("does not show a person a run they did not start", async () => {
     signInAs("curator");
 
-    expect(await refusalOf(getRun("T-9905"))).toMatchObject({ status: 404 });
+    expect(await refusalOf(getRun("00000013-0000-7000-8000-000000009905"))).toMatchObject({
+      status: 404,
+    });
   });
 
   it("serves the log as text", async () => {
     signInAs("admin");
 
-    expect(await getRunLog("T-9897")).toContain("Catalog adapter returned HTTP 502");
+    expect(await getRunLog("00000013-0000-7000-8000-000000009897")).toContain(
+      "Catalog adapter returned HTTP 502",
+    );
   });
 
   it("names plugin instances in the reference data", async () => {
     signInAs("staff");
 
-    expect((await listPluginInstances()).find((instance) => instance.id === "pi4")?.name).toBe(
-      "MZK Kramerius",
-    );
+    expect(
+      (await listPluginInstances()).find(
+        (instance) => instance.id === "00000010-0000-7000-8000-000000000004",
+      )?.name,
+    ).toBe("MZK Kramerius");
   });
 });
 
 describe("acts on a run", () => {
   it("lets whoever started a run cancel it, where it stands", async () => {
     signInAs("curator");
-    const cancelled = await cancelRun("T-9915");
+    const cancelled = await cancelRun("00000013-0000-7000-8000-000000009915");
 
-    expect(cancelled).toMatchObject({ state: "Cancelled", doneCount: 7, cancelledBy: "u8" });
-    expect(await refusalOf(cancelRun("T-9915"))).toMatchObject({
+    expect(cancelled).toMatchObject({
+      state: "Cancelled",
+      doneCount: 7,
+      cancelledBy: "00000001-0000-7000-8000-000000000008",
+    });
+    expect(await refusalOf(cancelRun("00000013-0000-7000-8000-000000009915"))).toMatchObject({
       status: 409,
       code: "task.not_running",
     });
@@ -261,36 +290,42 @@ describe("acts on a run", () => {
   it("does not let task.read_own reach another person's run", async () => {
     signInAs("digitization");
 
-    expect(await refusalOf(cancelRun("T-9916"))).toMatchObject({ status: 404 });
+    expect(await refusalOf(cancelRun("00000013-0000-7000-8000-000000009916"))).toMatchObject({
+      status: 404,
+    });
   });
 
   it("runs a failed plugin run again as a new run, leaving the old one", async () => {
     signInAs("admin");
-    const again = await runAgain("T-9897");
+    const again = await runAgain("00000013-0000-7000-8000-000000009897");
 
     expect(again).toMatchObject({
-      id: "T-9917",
       state: "Running",
       itemCount: 0,
       doneCount: 0,
       secondsLeft: null,
-      rerunOf: "T-9897",
-      startedBy: "u3",
+      rerunOf: "00000013-0000-7000-8000-000000009897",
+      startedBy: "00000001-0000-7000-8000-000000000003",
       trigger: { kind: "manual", from: { label: "Tasks" } },
     });
-    expect((await getRun("T-9897")).run.state).toBe("Failed");
+    expect(again.id).toMatch(/^[\da-f-]{36}$/i);
+    expect(again.number).toBe("T-9917");
+    expect((await getRun("00000013-0000-7000-8000-000000009897")).run.state).toBe("Failed");
   });
 
   it("lets the person run their own cancelled run again without plugin.run", async () => {
     signInAs("curator");
 
-    expect(await runAgain("T-9915")).toMatchObject({ rerunOf: "T-9915", startedBy: "u8" });
+    expect(await runAgain("00000013-0000-7000-8000-000000009915")).toMatchObject({
+      rerunOf: "00000013-0000-7000-8000-000000009915",
+      startedBy: "00000001-0000-7000-8000-000000000008",
+    });
   });
 
   it("never runs a core job again by hand", async () => {
     signInAs("admin");
 
-    expect(await refusalOf(runAgain("T-9850"))).toMatchObject({
+    expect(await refusalOf(runAgain("00000013-0000-7000-8000-000000009850"))).toMatchObject({
       status: 409,
       code: "task.not_rerunnable",
     });
@@ -319,15 +354,17 @@ describe("saveRetention", () => {
     signInAs("admin");
     await saveRetention({ days: 7, failedDays: 365 });
 
-    expect(idsOf((await listRuns({})).finished)).not.toContain("T-9850");
-    expect(idsOf((await listRuns({})).finished)).toContain("T-9897");
+    expect(idsOf((await listRuns({})).finished)).not.toContain(
+      "00000013-0000-7000-8000-000000009850",
+    );
+    expect(idsOf((await listRuns({})).finished)).toContain("00000013-0000-7000-8000-000000009897");
   });
 });
 
 describe("runs that start as real ones (PLG-run-items, L8)", () => {
   it("starts a run by hand over its set, with nothing done and no time left", async () => {
     signInAs("admin");
-    const run = await runPluginInstance("pi9");
+    const run = await runPluginInstance("00000010-0000-7000-8000-000000000009");
 
     expect(run).toMatchObject({ state: "Running", doneCount: 0, secondsLeft: null });
     expect(run.itemCount).toBeGreaterThan(0);
@@ -336,12 +373,15 @@ describe("runs that start as real ones (PLG-run-items, L8)", () => {
   it("starts a catalog adapter's run at 0, its set being what the first call answers", async () => {
     signInAs("admin");
 
-    expect(await runPluginInstance("pi1")).toMatchObject({ itemCount: 0, doneCount: 0 });
+    expect(await runPluginInstance("00000010-0000-7000-8000-000000000001")).toMatchObject({
+      itemCount: 0,
+      doneCount: 0,
+    });
   });
 
   it("places the open proposals again in a run after a custody is deleted", async () => {
     signInAs("admin");
-    await deleteCustody("pc1");
+    await deleteCustody("00000004-0000-7000-8000-000000000001");
     const { running } = await listRuns({});
 
     expect(running[0]).toMatchObject({
@@ -354,12 +394,15 @@ describe("runs that start as real ones (PLG-run-items, L8)", () => {
 
   it("places the open proposals again in a run after a Custody instance is disabled", async () => {
     signInAs("admin");
-    await disablePluginInstance("pi25");
+    await disablePluginInstance("00000010-0000-7000-8000-000000000025");
     const { running } = await listRuns({});
 
     expect(running[0]).toMatchObject({
       what: "Placing open proposals again",
-      trigger: { kind: "manual", from: { label: "Plugins", path: "/plugins?i=pi25" } },
+      trigger: {
+        kind: "manual",
+        from: { label: "Plugins", path: "/plugins?i=00000010-0000-7000-8000-000000000025" },
+      },
     });
   });
 });

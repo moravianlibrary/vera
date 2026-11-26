@@ -35,17 +35,17 @@ describe("retrying a batch", () => {
   it("is refused to a curator when what failed is outside their custody", async () => {
     signInAs("curator");
 
-    expect(await statusOf(retryBatch("B-0141"))).toBe(403);
+    expect(await statusOf(retryBatch("00000014-0000-7000-8000-000000000141"))).toBe(403);
   });
 
   it("sends every failed addition of the batch back to ingest and counts the attempt", async () => {
     signInAs("admin");
 
-    const result = await retryBatch("B-0141");
-    const detail = await findDocument("D17");
+    const result = await retryBatch("00000014-0000-7000-8000-000000000141");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000017");
     const retried = detail?.record.iterations.at(-1);
 
-    expect(result.retriedIds).toEqual(["IT17"]);
+    expect(result.retriedIds).toEqual(["00000018-0000-7000-8000-000000000017"]);
     expect(retried?.progress).toBe("Enqueued");
     expect(retried?.ingestFailure?.attempts).toBe(2);
     expect(eventEntry(detail?.log[0])).toMatchObject({
@@ -60,19 +60,20 @@ describe("retrying a batch", () => {
 
     const page = await listDocuments({}, { grouping: "batch", limit: maximumDocumentSliceSize });
     const header = page.groups.find(
-      (group) => group.kind === "batch" && group.batch?.id === "B-0141",
+      (group) =>
+        group.kind === "batch" && group.batch?.id === "00000014-0000-7000-8000-000000000141",
     );
 
     // IT17, retried, is being added; the other two of B-0141 are held by their review.
     expect(header).toMatchObject({
       additions: { failed: 0, adding: 1, reviewNeeded: 1, deniedInReview: 1 },
     });
-    expect(await statusOf(retryBatch("B-0141"))).toBe(409);
+    expect(await statusOf(retryBatch("00000014-0000-7000-8000-000000000141"))).toBe(409);
   });
 
   it("does not know a batch that is not there", async () => {
     signInAs("admin");
 
-    expect(await statusOf(retryBatch("B-9999"))).toBe(404);
+    expect(await statusOf(retryBatch("00000014-0000-7000-8000-000000009999"))).toBe(404);
   });
 });

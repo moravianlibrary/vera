@@ -8906,7 +8906,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000042",
-            "name": "harvest-2026-06-23"
+            "name": "harvest-2026-06-23",
+            "number": "B-0042"
           },
           "source": null
         }
@@ -9672,7 +9673,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000009",
-            "name": "proposals-2026-03-11"
+            "name": "proposals-2026-03-11",
+            "number": "B-0009"
           },
           "source": null
         }
@@ -9695,7 +9697,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000012",
-            "name": "proposals-2026-05-02"
+            "name": "proposals-2026-05-02",
+            "number": "B-0012"
           },
           "source": null
         }
@@ -9718,7 +9721,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000031",
-            "name": "proposals-2026-06-17"
+            "name": "proposals-2026-06-17",
+            "number": "B-0031"
           },
           "source": null
         }
@@ -9741,7 +9745,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000029",
-            "name": "proposals-2026-06-09"
+            "name": "proposals-2026-06-09",
+            "number": "B-0029"
           },
           "source": null
         }
@@ -9764,7 +9769,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000037",
-            "name": "harvest-2026-06-21"
+            "name": "harvest-2026-06-21",
+            "number": "B-0037"
           },
           "source": null
         }
@@ -9787,7 +9793,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000120",
-            "name": "proposals-2026-04-02.csv"
+            "name": "proposals-2026-04-02.csv",
+            "number": "B-0120"
           },
           "source": null
         }
@@ -9810,7 +9817,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000138",
-            "name": "harvest / Periodical gaps"
+            "name": "harvest / Periodical gaps",
+            "number": "B-0138"
           },
           "source": null
         }
@@ -9833,7 +9841,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000001",
-            "name": "proposals-2019-03-12"
+            "name": "proposals-2019-03-12",
+            "number": "B-0001"
           },
           "source": null
         }
@@ -9856,7 +9865,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000025",
-            "name": "harvest-2026-06-03"
+            "name": "harvest-2026-06-03",
+            "number": "B-0025"
           },
           "source": null
         }
@@ -9879,7 +9889,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000028",
-            "name": "proposals-2026-06-08"
+            "name": "proposals-2026-06-08",
+            "number": "B-0028"
           },
           "source": null
         }
@@ -9902,7 +9913,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000141",
-            "name": "proposals-2026-06-19.csv"
+            "name": "proposals-2026-06-19.csv",
+            "number": "B-0141"
           },
           "source": null
         }
@@ -9925,7 +9937,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000141",
-            "name": "proposals-2026-06-19.csv"
+            "name": "proposals-2026-06-19.csv",
+            "number": "B-0141"
           },
           "source": null
         }
@@ -9948,7 +9961,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000022",
-            "name": "proposals-2026-05-28"
+            "name": "proposals-2026-05-28",
+            "number": "B-0022"
           },
           "source": null
         }
@@ -9971,7 +9985,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000142",
-            "name": "proposals-2026-06-21.csv"
+            "name": "proposals-2026-06-21.csv",
+            "number": "B-0142"
           },
           "source": null
         }
@@ -9994,7 +10009,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000142",
-            "name": "proposals-2026-06-21.csv"
+            "name": "proposals-2026-06-21.csv",
+            "number": "B-0142"
           },
           "source": null
         }
@@ -10017,7 +10033,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000040",
-            "name": "proposals-2026-06-22"
+            "name": "proposals-2026-06-22",
+            "number": "B-0040"
           },
           "source": null
         }
@@ -10040,7 +10057,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000142",
-            "name": "proposals-2026-06-21.csv"
+            "name": "proposals-2026-06-21.csv",
+            "number": "B-0142"
           },
           "source": null
         }
@@ -10063,7 +10081,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000141",
-            "name": "proposals-2026-06-19.csv"
+            "name": "proposals-2026-06-19.csv",
+            "number": "B-0141"
           },
           "source": null
         }
@@ -10086,7 +10105,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000032",
-            "name": "proposals-2026-06-17"
+            "name": "proposals-2026-06-17",
+            "number": "B-0032"
           },
           "source": null
         }
@@ -10109,7 +10129,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000043",
-            "name": "harvest-2026-06-23"
+            "name": "harvest-2026-06-23",
+            "number": "B-0043"
           },
           "source": null
         }
@@ -10132,7 +10153,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000017",
-            "name": "proposals-2026-05-12"
+            "name": "proposals-2026-05-12",
+            "number": "B-0017"
           },
           "source": null
         }
@@ -10155,7 +10177,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000010",
-            "name": "harvest-2026-04-28"
+            "name": "harvest-2026-04-28",
+            "number": "B-0010"
           },
           "source": null
         }
@@ -10178,7 +10201,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000014",
-            "name": "proposals-2026-05-06"
+            "name": "proposals-2026-05-06",
+            "number": "B-0014"
           },
           "source": null
         }
@@ -10201,7 +10225,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000018",
-            "name": "proposals-2026-05-14"
+            "name": "proposals-2026-05-14",
+            "number": "B-0018"
           },
           "source": null
         }
@@ -10224,7 +10249,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000011",
-            "name": "proposals-2026-04-30"
+            "name": "proposals-2026-04-30",
+            "number": "B-0011"
           },
           "source": null
         }
@@ -10247,7 +10273,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000013",
-            "name": "harvest-2026-05-02"
+            "name": "harvest-2026-05-02",
+            "number": "B-0013"
           },
           "source": null
         }
@@ -10270,7 +10297,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000021",
-            "name": "proposals-2026-05-26"
+            "name": "proposals-2026-05-26",
+            "number": "B-0021"
           },
           "source": null
         }
@@ -10293,7 +10321,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000015",
-            "name": "proposals-2026-05-09"
+            "name": "proposals-2026-05-09",
+            "number": "B-0015"
           },
           "source": null
         }
@@ -10316,7 +10345,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000023",
-            "name": "harvest-2026-06-01"
+            "name": "harvest-2026-06-01",
+            "number": "B-0023"
           },
           "source": null
         }
@@ -10339,7 +10369,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000027",
-            "name": "proposals-2026-06-04"
+            "name": "proposals-2026-06-04",
+            "number": "B-0027"
           },
           "source": null
         }
@@ -10362,7 +10393,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000020",
-            "name": "proposals-2026-05-21"
+            "name": "proposals-2026-05-21",
+            "number": "B-0020"
           },
           "source": null
         }
@@ -10385,7 +10417,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000019",
-            "name": "proposals-2026-05-18"
+            "name": "proposals-2026-05-18",
+            "number": "B-0019"
           },
           "source": null
         }
@@ -10408,7 +10441,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000016",
-            "name": "proposals-2026-05-11"
+            "name": "proposals-2026-05-11",
+            "number": "B-0016"
           },
           "source": null
         }
@@ -10431,7 +10465,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000024",
-            "name": "proposals-2026-06-03"
+            "name": "proposals-2026-06-03",
+            "number": "B-0024"
           },
           "source": null
         }
@@ -10454,7 +10489,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000006",
-            "name": "proposals-2025-01-14"
+            "name": "proposals-2025-01-14",
+            "number": "B-0006"
           },
           "source": null
         }
@@ -10477,7 +10513,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000007",
-            "name": "proposals-2025-03-03"
+            "name": "proposals-2025-03-03",
+            "number": "B-0007"
           },
           "source": null
         }
@@ -10500,7 +10537,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000008",
-            "name": "proposals-2025-03-20"
+            "name": "proposals-2025-03-20",
+            "number": "B-0008"
           },
           "source": null
         }
@@ -10523,7 +10561,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000004",
-            "name": "proposals-2024-03-11"
+            "name": "proposals-2024-03-11",
+            "number": "B-0004"
           },
           "source": null
         }
@@ -10546,7 +10585,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000005",
-            "name": "proposals-2024-10-09"
+            "name": "proposals-2024-10-09",
+            "number": "B-0005"
           },
           "source": null
         }
@@ -10569,7 +10609,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000002",
-            "name": "proposals-2022-02-02"
+            "name": "proposals-2022-02-02",
+            "number": "B-0002"
           },
           "source": null
         }
@@ -10592,7 +10633,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000003",
-            "name": "proposals-2023-05-15"
+            "name": "proposals-2023-05-15",
+            "number": "B-0003"
           },
           "source": null
         }
@@ -10615,7 +10657,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000026",
-            "name": "proposals-2026-06-04"
+            "name": "proposals-2026-06-04",
+            "number": "B-0026"
           },
           "source": null
         }
@@ -10638,7 +10681,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000034",
-            "name": "proposals-2026-06-19"
+            "name": "proposals-2026-06-19",
+            "number": "B-0034"
           },
           "source": null
         }
@@ -10661,7 +10705,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000035",
-            "name": "proposals-2026-06-20"
+            "name": "proposals-2026-06-20",
+            "number": "B-0035"
           },
           "source": null
         }
@@ -10684,7 +10729,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000038",
-            "name": "proposals-2026-06-22"
+            "name": "proposals-2026-06-22",
+            "number": "B-0038"
           },
           "source": null
         }
@@ -10707,7 +10753,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000039",
-            "name": "proposals-2026-06-22"
+            "name": "proposals-2026-06-22",
+            "number": "B-0039"
           },
           "source": null
         }
@@ -10730,7 +10777,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000041",
-            "name": "proposals-2026-06-23"
+            "name": "proposals-2026-06-23",
+            "number": "B-0041"
           },
           "source": null
         }
@@ -10753,7 +10801,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000036",
-            "name": "proposals-2026-06-21"
+            "name": "proposals-2026-06-21",
+            "number": "B-0036"
           },
           "source": null
         }
@@ -10776,7 +10825,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000033",
-            "name": "proposals-2026-06-18"
+            "name": "proposals-2026-06-18",
+            "number": "B-0033"
           },
           "source": null
         }
@@ -10799,7 +10849,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000030",
-            "name": "proposals-2026-06-10"
+            "name": "proposals-2026-06-10",
+            "number": "B-0030"
           },
           "source": null
         }
@@ -10822,7 +10873,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000143",
-            "name": "shelf ST1-04"
+            "name": "shelf ST1-04",
+            "number": "B-0143"
           },
           "source": null
         }
@@ -10845,7 +10897,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000143",
-            "name": "shelf ST1-04"
+            "name": "shelf ST1-04",
+            "number": "B-0143"
           },
           "source": null
         }
@@ -10868,7 +10921,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000143",
-            "name": "shelf ST1-04"
+            "name": "shelf ST1-04",
+            "number": "B-0143"
           },
           "source": null
         }
@@ -10891,7 +10945,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000143",
-            "name": "shelf ST1-04"
+            "name": "shelf ST1-04",
+            "number": "B-0143"
           },
           "source": null
         }
@@ -10914,7 +10969,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000143",
-            "name": "shelf ST1-04"
+            "name": "shelf ST1-04",
+            "number": "B-0143"
           },
           "source": null
         }
@@ -10937,7 +10993,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000144",
-            "name": "brno-almanacs.txt"
+            "name": "brno-almanacs.txt",
+            "number": "B-0144"
           },
           "source": null
         }
@@ -10960,7 +11017,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000144",
-            "name": "brno-almanacs.txt"
+            "name": "brno-almanacs.txt",
+            "number": "B-0144"
           },
           "source": null
         }
@@ -10983,7 +11041,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000144",
-            "name": "brno-almanacs.txt"
+            "name": "brno-almanacs.txt",
+            "number": "B-0144"
           },
           "source": null
         }
@@ -11006,7 +11065,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000145",
-            "name": "ISSN sweep, 25 Jun"
+            "name": "ISSN sweep, 25 Jun",
+            "number": "B-0145"
           },
           "source": null
         }
@@ -11029,7 +11089,8 @@
         "data": {
           "batch": {
             "id": "00000014-0000-7000-8000-000000000145",
-            "name": "ISSN sweep, 25 Jun"
+            "name": "ISSN sweep, 25 Jun",
+            "number": "B-0145"
           },
           "source": null
         }

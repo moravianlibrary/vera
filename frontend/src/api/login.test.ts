@@ -19,28 +19,28 @@ describe("mock login", () => {
     server.use(...createHandlers("reader"));
     expect(await listLoginEntries()).toEqual([
       {
-        instanceId: "pi22",
+        instanceId: "00000010-0000-7000-8000-000000000022",
         label: "Log in with MZK account",
         entry: "redirect",
         canSignUp: false,
         canResetPassword: false,
       },
       {
-        instanceId: "pi24",
+        instanceId: "00000010-0000-7000-8000-000000000024",
         label: "Log in with a VERA account",
         entry: "form",
         canSignUp: true,
         canResetPassword: true,
       },
       {
-        instanceId: "pi41",
+        instanceId: "00000010-0000-7000-8000-000000000041",
         label: "Log in with Google",
         entry: "redirect",
         canSignUp: false,
         canResetPassword: false,
       },
       {
-        instanceId: "pi42",
+        instanceId: "00000010-0000-7000-8000-000000000042",
         label: "Log in with Seznam",
         entry: "redirect",
         canSignUp: false,
@@ -53,22 +53,27 @@ describe("mock login", () => {
     server.use(...createHandlers("reader"));
     await logout();
     await expect(getSession()).rejects.toMatchObject({ status: 401 } satisfies Partial<ApiError>);
-    await loginWithForm("pi24", { username: "reader", password: "x" });
-    expect((await getSession()).user.id).toBe("u5");
+    await loginWithForm("00000010-0000-7000-8000-000000000024", {
+      username: "reader",
+      password: "x",
+    });
+    expect((await getSession()).user.id).toBe("00000001-0000-7000-8000-000000000005");
   });
 
   it("does not accept a redirect identity as a form", async () => {
     server.use(...createHandlers("reader"));
-    await expect(loginWithForm("pi22", { username: "a", password: "x" })).rejects.toMatchObject({
+    await expect(
+      loginWithForm("00000010-0000-7000-8000-000000000022", { username: "a", password: "x" }),
+    ).rejects.toMatchObject({
       status: 404,
     } satisfies Partial<ApiError>);
   });
 
   it("leaves a disabled identity off the login page", async () => {
     server.use(...createHandlers("admin"));
-    await disablePluginInstance("pi41");
+    await disablePluginInstance("00000010-0000-7000-8000-000000000041");
     expect(await listLoginEntries()).not.toContainEqual(
-      expect.objectContaining({ instanceId: "pi41" }),
+      expect.objectContaining({ instanceId: "00000010-0000-7000-8000-000000000041" }),
     );
   });
 });

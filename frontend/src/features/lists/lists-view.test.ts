@@ -7,10 +7,19 @@ const paramsOf = (href: string) => new URLSearchParams(href.split("?")[1]);
 
 describe("generationHrefOf and generationStartOf", () => {
   it("carry the intention, the pages and a correcting run's allocation", () => {
-    const start = { intentionId: "i8", pages: 3000, allocation: { c21: 1650, c22: 1350 } };
+    const start = {
+      intentionId: "00000007-0000-7000-8000-000000000008",
+      pages: 3000,
+      allocation: {
+        "00000005-0000-7000-8000-000000000021": 1650,
+        "00000005-0000-7000-8000-000000000022": 1350,
+      },
+    };
     const href = generationHrefOf(start);
 
-    expect(href).toBe("/lists/new?generate&shape=i8&pages=3000&alloc=c21:1650,c22:1350");
+    expect(href).toBe(
+      "/lists/new?generate&shape=00000007-0000-7000-8000-000000000008&pages=3000&alloc=00000005-0000-7000-8000-000000000021:1650,00000005-0000-7000-8000-000000000022:1350",
+    );
     expect(generationStartOf(paramsOf(href))).toEqual(start);
   });
 

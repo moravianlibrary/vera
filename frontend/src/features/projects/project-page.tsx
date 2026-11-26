@@ -425,7 +425,7 @@ function ListsCard({ detail }: { detail: ProjectDetail }) {
             {list.name}
           </Link>
           <div className="text-xs text-muted-foreground">
-            {list.id} · {formatShortCalendarDay(list.startsOn)} →{" "}
+            {list.number} · {formatShortCalendarDay(list.startsOn)} →{" "}
             {formatShortCalendarDay(list.endsOn)}
           </div>
         </DetailRow>

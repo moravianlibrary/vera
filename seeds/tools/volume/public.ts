@@ -242,16 +242,18 @@ export function addPublic(
     }
     const batch = batchSchema.parse({
       id: batchId,
+      number: mapLegacy(batchNumber).number,
       name: "Public digitization request",
       submittedBy: requesterId,
       submittedAt: at.toISOString(),
       size: 1,
       source: { instanceId: uuid(`pi${43}`), name: "Tlačítko digitalizovat" },
     });
-    batches.push({ ...batch, number: mapLegacy(batchNumber).number });
+    batches.push(batch);
     const reason = random() < 0.05 ? null : pick(random, reasons);
     const request: any = {
       id,
+      number: mapLegacy(requestNumber).number,
       documentId,
       requesterId,
       at: at.toISOString(),
@@ -341,7 +343,7 @@ export function addPublic(
     } else if (decision === "Duplicate") {
       request.tracksIterationId = duplicateRef?.iterationId;
     }
-    requests.push({ ...requestSchema.parse(request), number: mapLegacy(requestNumber).number });
+    requests.push(requestSchema.parse(request));
     documentByRequestId.set(id, documentId);
     decisions.set(id, { at: decisionAt, actorId });
   }

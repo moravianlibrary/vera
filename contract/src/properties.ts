@@ -17,7 +17,7 @@ import { formatDayRange, formatRange, parseDayRange, parseRange } from "@vera/do
 import { z } from "zod";
 import { facetCountsOf } from "./facets";
 
-const id = z.string().min(1);
+const id = z.uuid();
 
 // ---------------------------------------------------------------- the page
 

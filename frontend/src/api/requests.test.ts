@@ -51,22 +51,29 @@ async function statusOf(call: Promise<unknown>): Promise<number | null> {
 // custody placement follows.
 function harvest(batchId: string, size: number): void {
   // The fixtures as they were, before any test decided them.
-  const document = documents.find(({ id }) => id === "D25");
-  const ask = requests.find(({ id }) => id === "R28");
+  const document = documents.find(({ id }) => id === "00000016-0000-7000-8000-000000000025");
+  const ask = requests.find(({ id }) => id === "00000017-0000-7000-8000-000000000028");
   if (document === undefined || ask === undefined) {
     throw new Error("D25 and its ask R28 are fixtures");
   }
 
   database.batches.push({
     id: batchId,
+    number: "B-1",
     name: "ISSN harvest",
-    submittedBy: "a2",
+    submittedBy: "00000002-0000-7000-8000-000000000002",
     submittedAt: "2026-06-25T06:00:00Z",
   });
   for (let index = 1; index <= size; index += 1) {
-    const documentId = `D25.${9000 + index}`;
+    const suffix = String(9000 + index).padStart(12, "0");
+    const documentId = `00000016-0000-7000-8000-${suffix}`;
     database.documents.push({ ...document, id: documentId });
-    database.requests.push({ ...ask, id: `R28.${9000 + index}`, documentId, batchId });
+    database.requests.push({
+      ...ask,
+      id: `00000017-0000-7000-8000-${suffix}`,
+      documentId,
+      batchId,
+    });
   }
 }
 
@@ -107,19 +114,35 @@ describe("listRequests", () => {
     const batchesBefore = [...database.batches];
     const documentsBefore = [...database.documents];
     const requestsBefore = [...database.requests];
-    harvest("B-SOURCE", 1);
+    const sourceBatchId = "00000014-0000-7000-8000-000000000998";
+    harvest(sourceBatchId, 1);
     database.batches = database.batches.map((batch) =>
-      batch.id === "B-SOURCE"
-        ? { ...batch, source: { instanceId: "pi43", name: "Tlačítko digitalizovat" } }
+      batch.id === sourceBatchId
+        ? {
+            ...batch,
+            source: {
+              instanceId: "00000010-0000-7000-8000-000000000043",
+              name: "Tlačítko digitalizovat",
+            },
+          }
         : batch,
     );
     try {
       const all = await listRequests({}, { limit: 200 });
-      const filtered = await listRequests({ sources: ["pi43"] }, { limit: 200 });
+      const filtered = await listRequests(
+        { sources: ["00000010-0000-7000-8000-000000000043"] },
+        { limit: 200 },
+      );
       expect(filtered.items.length).toBeGreaterThan(0);
       expect(filtered.items.length).toBeLessThan(all.items.length);
-      expect(filtered.items.some(({ record }) => record.document.id === "D25.9001")).toBe(true);
-      expect(toRequestSearchParams({ sources: ["pi43"] }).get("source")).toBe("pi43");
+      expect(
+        filtered.items.some(
+          ({ record }) => record.document.id === "00000016-0000-7000-8000-000000009001",
+        ),
+      ).toBe(true);
+      expect(
+        toRequestSearchParams({ sources: ["00000010-0000-7000-8000-000000000043"] }).get("source"),
+      ).toBe("00000010-0000-7000-8000-000000000043");
     } finally {
       database.batches = batchesBefore;
       database.documents = documentsBefore;
@@ -133,10 +156,11 @@ describe("listRequests", () => {
     const page = await listRequests({ decisions: ["Pending"] }, { limit: 200 });
     const ids = page.items.map((row) => row.record.document.id);
 
-    expect(ids).toContain("D31");
-    expect(ids.filter((id) => id === "D20")).toHaveLength(1);
+    expect(ids).toContain("00000016-0000-7000-8000-000000000031");
+    expect(ids.filter((id) => id === "00000016-0000-7000-8000-000000000020")).toHaveLength(1);
     expect(
-      page.items.find((row) => row.record.document.id === "D20")?.record.requests,
+      page.items.find((row) => row.record.document.id === "00000016-0000-7000-8000-000000000020")
+        ?.record.requests,
     ).toHaveLength(4);
     expect(page.items.every((row) => row.decision === "Pending")).toBe(true);
   });
@@ -148,19 +172,38 @@ describe("listRequests", () => {
     const open = page.items.find((row) => row.decision === "Pending");
 
     expect(page.items.length).toBeGreaterThan(0);
-    expect(page.items.every((row) => row.custodyIds.includes("pc1"))).toBe(true);
-    expect(page.items.map((row) => row.record.document.id)).not.toContain("D31");
-    expect(page.facets.custodyIds.map((facet) => facet.value)).not.toContain("pc0");
+    expect(
+      page.items.every((row) => row.custodyIds.includes("00000004-0000-7000-8000-000000000001")),
+    ).toBe(true);
+    expect(page.items.map((row) => row.record.document.id)).not.toContain(
+      "00000016-0000-7000-8000-000000000031",
+    );
+    expect(page.facets.custodyIds.map((facet) => facet.value)).not.toContain(
+      "00000004-0000-7000-8000-000000000000",
+    );
     expect(open && (await findRequest(open.record.document.id))?.canDecide).toBe(true);
   });
 
   it("shows every decision unfiltered, and only the open ones awaiting a decision", async () => {
     signInAs("admin");
 
-    expect(await documentIdsOf()).toEqual(expect.arrayContaining(["D20", "D23", "D24"]));
-    expect(await documentIdsOf({ decisions: ["Pending"] })).not.toContain("D23");
-    expect(await documentIdsOf({ decisions: ["Denied"] })).toEqual(["D23", "D29"]);
-    expect(await documentIdsOf({ decisions: ["Withdrawn"] })).toEqual(["D24"]);
+    expect(await documentIdsOf()).toEqual(
+      expect.arrayContaining([
+        "00000016-0000-7000-8000-000000000020",
+        "00000016-0000-7000-8000-000000000023",
+        "00000016-0000-7000-8000-000000000024",
+      ]),
+    );
+    expect(await documentIdsOf({ decisions: ["Pending"] })).not.toContain(
+      "00000016-0000-7000-8000-000000000023",
+    );
+    expect(await documentIdsOf({ decisions: ["Denied"] })).toEqual([
+      "00000016-0000-7000-8000-000000000023",
+      "00000016-0000-7000-8000-000000000029",
+    ]);
+    expect(await documentIdsOf({ decisions: ["Withdrawn"] })).toEqual([
+      "00000016-0000-7000-8000-000000000024",
+    ]);
   });
 
   it("lists a row in the batch of its earliest ask, and says what a bulk approve would take", async () => {
@@ -168,7 +211,8 @@ describe("listRequests", () => {
 
     const page = await listRequests({}, { grouping: "batch", limit: 200 });
     const shelf = page.groups.find(
-      (group) => group.kind === "batch" && group.batch?.id === "B-0143",
+      (group) =>
+        group.kind === "batch" && group.batch?.id === "00000014-0000-7000-8000-000000000143",
     );
 
     expect(shelf).toMatchObject({ elsewhereCount: 1, rescanCount: 1 });
@@ -178,20 +222,20 @@ describe("listRequests", () => {
   it("opens each row on the first classifier's leaf, once the checks have answered", async () => {
     signInAs("admin");
 
-    const regional = await findRequest("D25");
-    const national = await findRequest("D20");
+    const regional = await findRequest("00000016-0000-7000-8000-000000000025");
+    const national = await findRequest("00000016-0000-7000-8000-000000000020");
 
     expect(regional?.row.suggestion).toEqual({
-      categoryId: "c21",
+      categoryId: "00000005-0000-7000-8000-000000000021",
       reason: "Periodical, Moravian place of publication",
-      classifier: { id: "pi30", name: "Regional press" },
+      classifier: { id: "00000010-0000-7000-8000-000000000030", name: "Regional press" },
     });
     expect(national?.row.suggestion).toMatchObject({
-      categoryId: "c22",
+      categoryId: "00000005-0000-7000-8000-000000000022",
       classifier: { name: "Material type" },
     });
-    expect((await findRequest("D22"))?.row.suggestion).toBeNull(); // a monograph: no rule
-    expect((await findRequest("D21"))?.row.suggestion).toBeNull(); // still being checked
+    expect((await findRequest("00000016-0000-7000-8000-000000000022"))?.row.suggestion).toBeNull(); // a monograph: no rule
+    expect((await findRequest("00000016-0000-7000-8000-000000000021"))?.row.suggestion).toBeNull(); // still being checked
   });
 
   it("counts what a batch's classifiers suggested over what a bulk approve takes", async () => {
@@ -199,12 +243,13 @@ describe("listRequests", () => {
 
     const page = await listRequests({}, { grouping: "batch", limit: 200 });
     const shelf = page.groups.find(
-      (group) => group.kind === "batch" && group.batch?.id === "B-0143",
+      (group) =>
+        group.kind === "batch" && group.batch?.id === "00000014-0000-7000-8000-000000000143",
     );
 
     expect(shelf?.kind === "batch" && shelf.suggestedCounts.toSorted(byValue)).toEqual([
-      { value: "c21", count: 3 },
-      { value: "c22", count: 1 },
+      { value: "00000005-0000-7000-8000-000000000021", count: 3 },
+      { value: "00000005-0000-7000-8000-000000000022", count: 1 },
     ]);
   });
 
@@ -214,9 +259,19 @@ describe("listRequests", () => {
     const onTheDay = await documentIdsOf({ asked: { from: "2026-06-24", to: "2026-06-24" } });
     const before = await documentIdsOf({ asked: { to: "2026-06-21" } });
 
-    expect(onTheDay).toEqual(expect.arrayContaining(["D20", "D25", "D31"])); // D20 also on 22 Jun
-    expect(onTheDay).not.toContain("D21");
-    expect(before.toSorted()).toEqual(["D21", "D23", "D24"]);
+    expect(onTheDay).toEqual(
+      expect.arrayContaining([
+        "00000016-0000-7000-8000-000000000020",
+        "00000016-0000-7000-8000-000000000025",
+        "00000016-0000-7000-8000-000000000031",
+      ]),
+    ); // D20 also on 22 Jun
+    expect(onTheDay).not.toContain("00000016-0000-7000-8000-000000000021");
+    expect(before.toSorted()).toEqual([
+      "00000016-0000-7000-8000-000000000021",
+      "00000016-0000-7000-8000-000000000023",
+      "00000016-0000-7000-8000-000000000024",
+    ]);
   });
 
   it("refuses those without request.read (VIEW-requests)", async () => {
@@ -245,32 +300,47 @@ describe("deciding", () => {
   it("approves every asker of a document at once, the oldest ask originating", async () => {
     signInAs("admin");
 
-    const result = await approveProposal("D20", {
-      categoryId: "c22",
+    const result = await approveProposal("00000016-0000-7000-8000-000000000020", {
+      categoryId: "00000005-0000-7000-8000-000000000022",
       priority: "High",
       rescanNote: null,
     });
-    const detail = await findDocument("D20");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000020");
     const relations = detail?.record.requests.map(
       (request) => request.decision === "Approved" && request.iteration?.relation,
     );
 
-    expect(result).toEqual({ documentId: "D20", decision: "Approved", askCount: 4 });
+    expect(result).toEqual({
+      documentId: "00000016-0000-7000-8000-000000000020",
+      decision: "Approved",
+      askCount: 4,
+    });
     expect(detail?.record.iterations).toHaveLength(1);
     expect(relations).toEqual(["Originates", "Tracks", "Tracks", "Tracks"]);
-    expect(await findRequest("D20")).toBeNull();
-    expect(approvalEntryOf("D20")?.reason.internal).toBeNull();
+    expect(await findRequest("00000016-0000-7000-8000-000000000020")).toBeNull();
+    expect(approvalEntryOf("00000016-0000-7000-8000-000000000020")?.reason.internal).toBeNull();
   });
 
   it("asks why a document with a copy is scanned again", async () => {
     signInAs("admin");
-    const approval = { categoryId: "c21", priority: "Normal", rescanNote: null } as const;
+    const approval = {
+      categoryId: "00000005-0000-7000-8000-000000000021",
+      priority: "Normal",
+      rescanNote: null,
+    } as const;
 
-    expect(await statusOf(approveProposal("D30", approval))).toBe(422);
+    expect(await statusOf(approveProposal("00000016-0000-7000-8000-000000000030", approval))).toBe(
+      422,
+    );
     expect(
-      await approveProposal("D30", { ...approval, rescanNote: "The existing scan is 150 dpi." }),
+      await approveProposal("00000016-0000-7000-8000-000000000030", {
+        ...approval,
+        rescanNote: "The existing scan is 150 dpi.",
+      }),
     ).toMatchObject({ decision: "Approved" });
-    expect(approvalEntryOf("D30")?.reason.internal).toBe("The existing scan is 150 dpi.");
+    expect(approvalEntryOf("00000016-0000-7000-8000-000000000030")?.reason.internal).toBe(
+      "The existing scan is 150 dpi.",
+    );
   });
 
   it("waits for the checks, and approves only into a category with no subcategories", async () => {
@@ -278,12 +348,20 @@ describe("deciding", () => {
 
     expect(
       await statusOf(
-        approveProposal("D21", { categoryId: "c21", priority: "Normal", rescanNote: null }),
+        approveProposal("00000016-0000-7000-8000-000000000021", {
+          categoryId: "00000005-0000-7000-8000-000000000021",
+          priority: "Normal",
+          rescanNote: null,
+        }),
       ),
     ).toBe(409);
     expect(
       await statusOf(
-        approveProposal("D32", { categoryId: "c2", priority: "Normal", rescanNote: null }),
+        approveProposal("00000016-0000-7000-8000-000000000032", {
+          categoryId: "00000005-0000-7000-8000-000000000002",
+          priority: "Normal",
+          rescanNote: null,
+        }),
       ),
     ).toBe(422);
   });
@@ -291,51 +369,76 @@ describe("deciding", () => {
   it("declines with what every asker is told, never without it", async () => {
     signInAs("admin");
 
-    expect(await statusOf(declineProposal("D33", { publicText: " ", internalText: null }))).toBe(
-      422,
-    );
     expect(
-      await declineProposal("D33", {
+      await statusOf(
+        declineProposal("00000016-0000-7000-8000-000000000033", {
+          publicText: " ",
+          internalText: null,
+        }),
+      ),
+    ).toBe(422);
+    expect(
+      await declineProposal("00000016-0000-7000-8000-000000000033", {
         publicText: "Already published by the publisher.",
         internalText: null,
       }),
     ).toMatchObject({ decision: "Denied", askCount: 1 });
-    expect(await documentIdsOf({ decisions: ["Denied"] })).toContain("D33");
+    expect(await documentIdsOf({ decisions: ["Denied"] })).toContain(
+      "00000016-0000-7000-8000-000000000033",
+    );
   });
 
   it("bulk approves the batch but what was unticked, and leaves a rescan on its own", async () => {
     signInAs("admin");
-    const classification = { categoryId: "c22", priority: "Normal" } as const;
+    const classification = {
+      categoryId: "00000005-0000-7000-8000-000000000022",
+      priority: "Normal",
+    } as const;
 
-    const result = await bulkApproveProposals("B-0143", {
+    const result = await bulkApproveProposals("00000014-0000-7000-8000-000000000143", {
       ...classification,
-      excludedIds: ["D26"],
+      excludedIds: ["00000016-0000-7000-8000-000000000026"],
     });
-    const open = await documentIdsOf({ batchIds: ["B-0143"], decisions: ["Pending"] });
+    const open = await documentIdsOf({
+      batchIds: ["00000014-0000-7000-8000-000000000143"],
+      decisions: ["Pending"],
+    });
 
     expect(result).toEqual({ approvedCount: 2, rescanCount: 1, checkingCount: 0 });
-    expect(open.toSorted()).toEqual(["D26", "D27"]); // unticked, and the rescan
+    expect(open.toSorted()).toEqual([
+      "00000016-0000-7000-8000-000000000026",
+      "00000016-0000-7000-8000-000000000027",
+    ]); // unticked, and the rescan
     expect(
-      await bulkApproveProposals("B-0143", { ...classification, excludedIds: [] }),
+      await bulkApproveProposals("00000014-0000-7000-8000-000000000143", {
+        ...classification,
+        excludedIds: [],
+      }),
     ).toMatchObject({ approvedCount: 1 });
     expect(
-      await statusOf(bulkApproveProposals("B-0143", { ...classification, excludedIds: [] })),
+      await statusOf(
+        bulkApproveProposals("00000014-0000-7000-8000-000000000143", {
+          ...classification,
+          excludedIds: [],
+        }),
+      ),
     ).toBe(409);
   });
 
   it("approves a batch of any size, beyond what one slice lists", async () => {
     signInAs("admin");
     const harvestSize = maximumRequestSliceSize + 50;
-    harvest("B-HARVEST", harvestSize);
+    const harvestBatchId = "00000014-0000-7000-8000-000000000999";
+    harvest(harvestBatchId, harvestSize);
 
-    const result = await bulkApproveProposals("B-HARVEST", {
-      categoryId: "c22",
+    const result = await bulkApproveProposals(harvestBatchId, {
+      categoryId: "00000005-0000-7000-8000-000000000022",
       priority: "Low",
       excludedIds: [],
     });
 
     expect(result.approvedCount).toBe(harvestSize);
-    expect(await documentIdsOf({ batchIds: ["B-HARVEST"], decisions: ["Pending"] })).toEqual([]);
+    expect(await documentIdsOf({ batchIds: [harvestBatchId], decisions: ["Pending"] })).toEqual([]);
   });
 
   it("refuses an unknown batch", async () => {
@@ -343,7 +446,11 @@ describe("deciding", () => {
 
     expect(
       await statusOf(
-        bulkApproveProposals("B-9999", { categoryId: "c22", priority: "Low", excludedIds: [] }),
+        bulkApproveProposals("00000014-0000-7000-8000-000000009999", {
+          categoryId: "00000005-0000-7000-8000-000000000022",
+          priority: "Low",
+          excludedIds: [],
+        }),
       ),
     ).toBe(404);
   });
@@ -353,19 +460,27 @@ describe("deciding", () => {
 
     expect(
       await statusOf(
-        approveProposal("D31", { categoryId: "c4", priority: "Normal", rescanNote: null }),
+        approveProposal("00000016-0000-7000-8000-000000000031", {
+          categoryId: "00000005-0000-7000-8000-000000000004",
+          priority: "Normal",
+          rescanNote: null,
+        }),
       ),
     ).toBe(403);
-    expect(await findRequest("D31")).toBeNull();
+    expect(await findRequest("00000016-0000-7000-8000-000000000031")).toBeNull();
   });
 
   it("keeps classifier suggestions out of the approval reason", async () => {
     signInAs("admin");
 
-    await approveProposal("D32", { categoryId: "c21", priority: "Normal", rescanNote: null });
+    await approveProposal("00000016-0000-7000-8000-000000000032", {
+      categoryId: "00000005-0000-7000-8000-000000000021",
+      priority: "Normal",
+      rescanNote: null,
+    });
 
-    expect(approvalEntryOf("D32")?.reason.internal).toBeNull();
-    expect(approvalEntryOf("D28")?.reason.internal).toBeNull();
+    expect(approvalEntryOf("00000016-0000-7000-8000-000000000032")?.reason.internal).toBeNull();
+    expect(approvalEntryOf("00000016-0000-7000-8000-000000000028")?.reason.internal).toBeNull();
   });
 });
 
@@ -373,24 +488,29 @@ describe("ACT-withdraw", () => {
   it("takes back the caller's own ask while it waits, once", async () => {
     signInAs("reader");
 
-    const result = await withdrawAsk("D21");
-    const ask = database.requests.find((request) => request.id === "R19");
+    const result = await withdrawAsk("00000016-0000-7000-8000-000000000021");
+    const ask = database.requests.find(
+      (request) => request.id === "00000017-0000-7000-8000-000000000019",
+    );
 
-    expect(result.requestId).toBe("R19");
+    expect(result.requestId).toBe("00000017-0000-7000-8000-000000000019");
     expect(ask?.decision).toBe("Withdrawn");
-    expect(await statusOf(withdrawAsk("D21"))).toBe(409); // LC-REQ-final
+    expect(await statusOf(withdrawAsk("00000016-0000-7000-8000-000000000021"))).toBe(409); // LC-REQ-final
   });
 
   it("leaves other people's asks alone", async () => {
     signInAs("reader");
 
-    expect(await statusOf(withdrawAsk("D22"))).toBe(404); // a1's
-    expect(database.requests.find((request) => request.id === "R20")?.decision).toBe("Pending");
+    expect(await statusOf(withdrawAsk("00000016-0000-7000-8000-000000000022"))).toBe(404); // a1's
+    expect(
+      database.requests.find((request) => request.id === "00000017-0000-7000-8000-000000000020")
+        ?.decision,
+    ).toBe("Pending");
   });
 
   it("needs request.withdraw_own", async () => {
     signInAs("no-access");
 
-    expect(await statusOf(withdrawAsk("D30"))).toBe(403);
+    expect(await statusOf(withdrawAsk("00000016-0000-7000-8000-000000000030"))).toBe(403);
   });
 });

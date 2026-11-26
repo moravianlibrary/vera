@@ -51,8 +51,12 @@ describe("lossText", () => {
 
 describe("newerVersionOf", () => {
   const index = pluginIndex();
-  const implementation = index.implementations.find((candidate) => candidate.id === "pt6");
-  const instance = index.instances.find((candidate) => candidate.id === "pi9");
+  const implementation = index.implementations.find(
+    (candidate) => candidate.id === "cz.mzk.vera.catalog-validity",
+  );
+  const instance = index.instances.find(
+    (candidate) => candidate.id === "00000010-0000-7000-8000-000000000009",
+  );
 
   it("offers the newest version VERA can run, never one for another contract", () => {
     const current = implementation?.versions[0];

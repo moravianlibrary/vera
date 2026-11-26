@@ -12,7 +12,7 @@ export function endpointOf(call: Pick<RecordingCall, "method" | "path">): Endpoi
       endpointPath.length === callPath.length &&
       endpointPath.every(
         (part, index) =>
-          part.startsWith(":") || callPath[index] === "$NEW_DOCUMENT" || part === callPath[index],
+          part.startsWith(":") || callPath[index]?.startsWith("$NEW_") || part === callPath[index],
       )
     );
   });

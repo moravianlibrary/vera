@@ -7,7 +7,7 @@ import { namesSchema } from "./user-settings";
 
 // A group: everyone in it is a project member, or holds custody, while they are in it.
 export const groupSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   name: z.string(),
   peopleCount: z.number().int().nonnegative(),
 });

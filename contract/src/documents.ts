@@ -119,7 +119,7 @@ const mineValue = "1";
 
 const listSeparator = ",";
 
-const idValueSchema = z.string().min(1);
+const idValueSchema = z.uuid();
 
 const listFields = [
   "statuses",
@@ -307,11 +307,11 @@ export const documentPageSchema = z.object({
     validations: facetCountsOf(validationSchema),
     forbidden: facetCountsOf(answerSchema),
     cancelled: facetCountsOf(answerSchema),
-    categoryIds: facetCountsOf(z.string()),
-    projectIds: facetCountsOf(z.string()),
+    categoryIds: facetCountsOf(z.uuid()),
+    projectIds: facetCountsOf(z.uuid()),
     priorities: facetCountsOf(prioritySchema),
     existingCopies: facetCountsOf(existingCopyStateSchema),
-    askerIds: facetCountsOf(z.string()),
+    askerIds: facetCountsOf(z.uuid()),
   } satisfies Record<DocumentListField, z.ZodType>),
   // DOC-property-filter: the enum and yes/no properties' values, by key.
   propertyFacets: propertyFacetsSchema,

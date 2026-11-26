@@ -90,7 +90,7 @@ const index: IntentionIndex = {
         since: "2026-01-01",
         nextOn: "2026-11-01",
         isArchivingPrevious: true,
-        createdBy: "u1",
+        createdBy: "00000001-0000-7000-8000-000000000001",
       },
       mix: null,
     },
@@ -146,8 +146,8 @@ describe("Intentions board", () => {
           "grant",
           { verdict: "behindPace" },
           {
-            funding: { kind: "project", projectId: "p1" },
-            distributionId: "d1",
+            funding: { kind: "project", projectId: "00000006-0000-7000-8000-000000000001" },
+            distributionId: "00000009-0000-7000-8000-000000000001",
           },
         ),
         row("other", { verdict: "onPace" }, { distributionId: null }),
@@ -171,8 +171,8 @@ describe("Intentions board", () => {
     ).toEqual(["grant"]);
     expect(
       matchingIntentions(specific, {
-        mixes: ["d1"],
-        projects: ["p1"],
+        mixes: ["00000009-0000-7000-8000-000000000001"],
+        projects: ["00000006-0000-7000-8000-000000000001"],
       }).rows.map((value) => value.intention.id),
     ).toEqual(["grant"]);
     expect(

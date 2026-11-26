@@ -3,10 +3,20 @@ import { redactedUrl, routeTemplateOf, telemetryUserId, withoutQuery } from "./r
 
 describe("telemetry rules", () => {
   it("does not identify a reader", () => {
-    expect(telemetryUserId({ user: { id: "u1" }, roleIds: ["reader"] })).toBeNull();
+    expect(
+      telemetryUserId({
+        user: { id: "00000001-0000-7000-8000-000000000001" },
+        roleIds: ["reader"],
+      }),
+    ).toBeNull();
   });
   it("identifies a person with a role beyond reader", () => {
-    expect(telemetryUserId({ user: { id: "u1" }, roleIds: ["reader", "staff"] })).toBe("u1");
+    expect(
+      telemetryUserId({
+        user: { id: "00000001-0000-7000-8000-000000000001" },
+        roleIds: ["reader", "staff"],
+      }),
+    ).toBe("00000001-0000-7000-8000-000000000001");
   });
   it("does not identify a visitor", () => {
     expect(telemetryUserId(undefined)).toBeNull();

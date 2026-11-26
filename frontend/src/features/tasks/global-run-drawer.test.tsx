@@ -38,7 +38,9 @@ describe("UI-running", () => {
     );
 
     fireEvent.click(await screen.findByTitle("Re-check — 12 documents in Periodicals"));
-    expect(screen.getByTestId("location")).toHaveTextContent("/projects?state=Active&run=T-9915");
+    expect(screen.getByTestId("location")).toHaveTextContent(
+      "/projects?state=Active&run=00000013-0000-7000-8000-000000009915",
+    );
     await waitFor(() => expect(screen.getByRole("dialog")).toHaveTextContent("T-9915"));
     expect(screen.getByRole("heading", { name: "Projects" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));

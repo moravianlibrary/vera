@@ -119,7 +119,9 @@ describe("getPluginIndex", () => {
     const ranks = implementations.map((implementation) => pluginKinds.indexOf(implementation.kind));
     expect(ranks).toEqual(ranks.toSorted((first, second) => first - second));
     expect(implementations[0]?.kind).toBe("Identity");
-    expect(implementations.find((implementation) => implementation.id === "pt3")).toMatchObject({
+    expect(
+      implementations.find((implementation) => implementation.id === "cz.mzk.vera.rdczregistry"),
+    ).toMatchObject({
       kind: "Registry",
       versions: [
         {
@@ -136,7 +138,7 @@ describe("getPluginIndex", () => {
 
   it("never sends a secret back, only that it is set", async () => {
     signInAs("admin");
-    const slack = instanceOf(await getPluginIndex(), "pi18");
+    const slack = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000018");
 
     expect(slack?.configuration).toEqual({ workspace: "mzk", bot: "vera" });
     expect(slack?.secretsSet).toEqual(["token"]);
@@ -144,12 +146,19 @@ describe("getPluginIndex", () => {
 
   it("gives an instance its schedules, its recent runs and its last run", async () => {
     signInAs("admin");
-    const kramerius = instanceOf(await getPluginIndex(), "pi4");
+    const kramerius = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000004");
 
-    expect(kramerius?.schedules).toEqual([expect.objectContaining({ id: "s2", isPaused: false })]);
-    expect(kramerius?.recentRuns[0]).toMatchObject({ id: "T-9916", state: "Running" });
+    expect(kramerius?.schedules).toEqual([
+      expect.objectContaining({ id: "00000012-0000-7000-8000-000000000002", isPaused: false }),
+    ]);
+    expect(kramerius?.recentRuns[0]).toMatchObject({
+      id: "00000013-0000-7000-8000-000000009916",
+      state: "Running",
+    });
     expect(kramerius?.lastRunAt).toBe(kramerius?.recentRuns[0]?.startedAt);
-    expect(instanceOf(await getPluginIndex(), "pi22")?.settings).toMatchObject({
+    expect(
+      instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000022")?.settings,
+    ).toMatchObject({
       kind: "Identity",
       label: "Log in with MZK account",
       mappings: expect.arrayContaining([{ claim: "group mzk-staff", roleId: "staff" }]),
@@ -164,12 +173,14 @@ describe("an instance", () => {
     signInAs("admin");
     await i18n.changeLanguage("cs");
     try {
-      expect(instanceOf(await getPluginIndex(), "pi36")).toMatchObject({
+      expect(
+        instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000036"),
+      ).toMatchObject({
         name: "ID katalogového záznamu",
         names: { cs: "ID katalogového záznamu", en: "Catalog ID" },
       });
       const created = await createPluginInstance({
-        implementationId: "pt1",
+        implementationId: "cz.mzk.vera.aleph-catalog-adapter",
         names: { cs: "Katalog MZK", en: "MZK catalog" },
         configuration,
         linkedCategoryId: null,
@@ -194,7 +205,7 @@ describe("an instance", () => {
   it("enforces uniqueness separately within each language", async () => {
     signInAs("admin");
     const first = await createPluginInstance({
-      implementationId: "pt1",
+      implementationId: "cz.mzk.vera.aleph-catalog-adapter",
       names: { cs: "Místní Aleph", en: "Local Aleph" },
       configuration,
       linkedCategoryId: null,
@@ -204,7 +215,7 @@ describe("an instance", () => {
       expect(
         await refusalOf(
           createPluginInstance({
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Jiný Aleph", en: "Local Aleph" },
             configuration,
             linkedCategoryId: null,
@@ -215,7 +226,7 @@ describe("an instance", () => {
       expect(
         await refusalOf(
           createPluginInstance({
-            implementationId: "pt1",
+            implementationId: "cz.mzk.vera.aleph-catalog-adapter",
             names: { cs: "Místní Aleph", en: "Another Aleph" },
             configuration,
             linkedCategoryId: null,
@@ -224,7 +235,7 @@ describe("an instance", () => {
         ),
       ).toMatchObject({ status: 409, code: "plugin.name_taken" });
       const crossLanguage = await createPluginInstance({
-        implementationId: "pt1",
+        implementationId: "cz.mzk.vera.aleph-catalog-adapter",
         names: { cs: "Local Aleph", en: "Aleph elsewhere" },
         configuration,
         linkedCategoryId: null,
@@ -240,7 +251,7 @@ describe("an instance", () => {
   it("is made with every field its version requires", async () => {
     signInAs("admin");
     const draft = {
-      implementationId: "pt1",
+      implementationId: "cz.mzk.vera.aleph-catalog-adapter",
       names: { en: "SVKOS Aleph", cs: "SVKOS Aleph" },
       configuration: { base_url: "aleph.svkos.cz" },
       linkedCategoryId: null,
@@ -279,7 +290,7 @@ describe("an instance", () => {
     expect(
       await refusalOf(
         createPluginInstance({
-          implementationId: "pt1",
+          implementationId: "cz.mzk.vera.aleph-catalog-adapter",
           names: { en: "Elsewhere", cs: "Elsewhere" },
           configuration,
           linkedCategoryId: null,
@@ -298,35 +309,64 @@ describe("an instance", () => {
       settings: { kind: "Custody" as const, custodyId },
     });
 
-    expect(await refusalOf(savePluginInstance("pi35", draft("pc0")))).toMatchObject({
+    expect(
+      await refusalOf(
+        savePluginInstance(
+          "00000010-0000-7000-8000-000000000035",
+          draft("00000004-0000-7000-8000-000000000000"),
+        ),
+      ),
+    ).toMatchObject({
       status: 422,
       code: "plugin.no_such_custody",
     });
-    expect(await refusalOf(savePluginInstance("pi35", draft("pc9")))).toMatchObject({
+    expect(
+      await refusalOf(
+        savePluginInstance(
+          "00000010-0000-7000-8000-000000000035",
+          draft("00000004-0000-7000-8000-000000000009"),
+        ),
+      ),
+    ).toMatchObject({
       code: "plugin.no_such_custody",
     });
-    expect((await savePluginInstance("pi35", draft("pc1"))).settings).toEqual({
+    expect(
+      (
+        await savePluginInstance(
+          "00000010-0000-7000-8000-000000000035",
+          draft("00000004-0000-7000-8000-000000000001"),
+        )
+      ).settings,
+    ).toEqual({
       kind: "Custody",
-      custodyId: "pc1",
+      custodyId: "00000004-0000-7000-8000-000000000001",
     });
-    await savePluginInstance("pi35", draft("pc3"));
+    await savePluginInstance(
+      "00000010-0000-7000-8000-000000000035",
+      draft("00000004-0000-7000-8000-000000000003"),
+    );
   });
 
   // PLG-bases: the kinds that read records keep their bases, each once; others keep none.
   it("keeps catalog bases on the kinds that read records", async () => {
     signInAs("admin");
-    const copyright = instanceOf(await getPluginIndex(), "pi28");
+    const copyright = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000028");
     const draft = {
       names: copyright?.names ?? { en: "Czech copyright" },
       configuration: copyright?.configuration ?? {},
       linkedCategoryId: null,
       settings: null,
     };
-    const saved = await savePluginInstance("pi28", { ...draft, catalogBases: ["MZK01", "MZK01"] });
+    const saved = await savePluginInstance("00000010-0000-7000-8000-000000000028", {
+      ...draft,
+      catalogBases: ["MZK01", "MZK01"],
+    });
     expect(saved.catalogBases).toEqual(["MZK01"]);
-    expect((await savePluginInstance("pi28", draft)).catalogBases).toEqual(["MZK01"]);
+    expect(
+      (await savePluginInstance("00000010-0000-7000-8000-000000000028", draft)).catalogBases,
+    ).toEqual(["MZK01"]);
 
-    const slack = await savePluginInstance("pi18", {
+    const slack = await savePluginInstance("00000010-0000-7000-8000-000000000018", {
       names: { en: "MZK Slack bot", cs: "MZK Slack bot" },
       configuration: { workspace: "mzk", bot: "vera-bot" },
       linkedCategoryId: null,
@@ -339,7 +379,7 @@ describe("an instance", () => {
   // PLG-api-session: a limit set is kept until it is sent again; null goes back to the default.
   it("keeps an instance's request limit", async () => {
     signInAs("admin");
-    const copyright = instanceOf(await getPluginIndex(), "pi28");
+    const copyright = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000028");
     const draft = {
       names: copyright?.names ?? { en: "Czech copyright" },
       configuration: copyright?.configuration ?? {},
@@ -347,23 +387,30 @@ describe("an instance", () => {
       settings: null,
     };
     expect(copyright?.requestLimit).toBeNull();
-    const limited = await savePluginInstance("pi28", {
+    const limited = await savePluginInstance("00000010-0000-7000-8000-000000000028", {
       ...draft,
       requestLimit: { requests: 20, minutes: 5 },
     });
     expect(limited.requestLimit).toEqual({ requests: 20, minutes: 5 });
-    expect((await savePluginInstance("pi28", draft)).requestLimit).toEqual({
+    expect(
+      (await savePluginInstance("00000010-0000-7000-8000-000000000028", draft)).requestLimit,
+    ).toEqual({
       requests: 20,
       minutes: 5,
     });
     expect(
-      (await savePluginInstance("pi28", { ...draft, requestLimit: null })).requestLimit,
+      (
+        await savePluginInstance("00000010-0000-7000-8000-000000000028", {
+          ...draft,
+          requestLimit: null,
+        })
+      ).requestLimit,
     ).toBeNull();
   });
 
   it("keeps a secret that is not sent again", async () => {
     signInAs("admin");
-    const saved = await savePluginInstance("pi18", {
+    const saved = await savePluginInstance("00000010-0000-7000-8000-000000000018", {
       names: { en: "MZK Slack bot", cs: "MZK Slack bot" },
       configuration: { workspace: "mzk", bot: "vera-bot" },
       linkedCategoryId: null,
@@ -376,7 +423,7 @@ describe("an instance", () => {
 
   it("takes the settings of its kind, and keeps an identity's user id claim once people use it", async () => {
     signInAs("admin");
-    const keycloak = instanceOf(await getPluginIndex(), "pi22");
+    const keycloak = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000022");
     const draft = {
       names: keycloak?.names ?? { en: "MZK Keycloak", cs: "MZK Keycloak" },
       configuration: { issuer: "sso.mzk.cz/realms/mzk", client: "vera" },
@@ -384,22 +431,24 @@ describe("an instance", () => {
       settings: keycloak?.settings ?? null,
     };
 
-    expect(await refusalOf(savePluginInstance("pi22", { ...draft, settings: null }))).toMatchObject(
-      { status: 422, code: "plugin.settings" },
-    );
+    expect(
+      await refusalOf(
+        savePluginInstance("00000010-0000-7000-8000-000000000022", { ...draft, settings: null }),
+      ),
+    ).toMatchObject({ status: 422, code: "plugin.settings" });
     if (keycloak?.settings?.kind !== "Identity") {
       throw new Error("MZK Keycloak has identity settings");
     }
 
     expect(
       await refusalOf(
-        savePluginInstance("pi22", {
+        savePluginInstance("00000010-0000-7000-8000-000000000022", {
           ...draft,
           settings: { ...keycloak.settings, userIdClaim: "email" },
         }),
       ),
     ).toMatchObject({ status: 409, code: "plugin.user_claim_fixed" });
-    const saved = await savePluginInstance("pi22", {
+    const saved = await savePluginInstance("00000010-0000-7000-8000-000000000022", {
       ...draft,
       settings: { ...keycloak.settings, defaultRoleId: "reader" },
     });
@@ -410,7 +459,7 @@ describe("an instance", () => {
 describe("an instance's policy (PLG-upgrade)", () => {
   it("starts from its version's declarations, and is set on the instance", async () => {
     signInAs("admin");
-    const rdcz = instanceOf(await getPluginIndex(), "pi5");
+    const rdcz = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000005");
     if (rdcz === undefined) {
       throw new Error("RDCZ production is in the fixtures");
     }
@@ -422,30 +471,32 @@ describe("an instance's policy (PLG-upgrade)", () => {
       linkedCategoryId: null,
       settings: null,
     };
-    const saved = await savePluginInstance("pi5", {
+    const saved = await savePluginInstance("00000010-0000-7000-8000-000000000005", {
       ...draft,
       policy: { ...rdcz.policy, copyStates: ["Digitized", "Revision"] },
     });
     expect(saved.policy.copyStates).toEqual(["Digitized", "Revision"]);
-    expect((await savePluginInstance("pi5", draft)).policy.copyStates).toEqual([
-      "Digitized",
-      "Revision",
-    ]);
+    expect(
+      (await savePluginInstance("00000010-0000-7000-8000-000000000005", draft)).policy.copyStates,
+    ).toEqual(["Digitized", "Revision"]);
     expect(
       await refusalOf(
-        savePluginInstance("pi5", { ...draft, policy: { ...rdcz.policy, copyStates: ["Lost"] } }),
+        savePluginInstance("00000010-0000-7000-8000-000000000005", {
+          ...draft,
+          policy: { ...rdcz.policy, copyStates: ["Lost"] },
+        }),
       ),
     ).toMatchObject({ status: 422, code: "plugin.policy" });
   });
 
   it("gives a harvester's agent its own name and entry point", async () => {
     signInAs("admin");
-    const harvester = instanceOf(await getPluginIndex(), "pi8");
+    const harvester = instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000008");
     if (harvester === undefined) {
       throw new Error("Moravian periodicals is in the fixtures");
     }
 
-    const saved = await savePluginInstance("pi8", {
+    const saved = await savePluginInstance("00000010-0000-7000-8000-000000000008", {
       names: harvester.names,
       configuration: harvester.configuration,
       linkedCategoryId: harvester.linkedCategoryId,
@@ -460,20 +511,30 @@ describe("switching an instance off", () => {
   it("says what stops first", async () => {
     signInAs("admin");
 
-    expect(await getPluginImpact("pi14")).toMatchObject({
+    expect(await getPluginImpact("00000010-0000-7000-8000-000000000014")).toMatchObject({
       kind: "ListGenerator",
       otherEnabledCount: 1,
     });
-    expect(await getPluginImpact("pi41")).toMatchObject({ kind: "Identity", userCount: 1 });
-    expect((await getPluginImpact("pi25")).openProposalCount).toBeGreaterThan(0);
+    expect(await getPluginImpact("00000010-0000-7000-8000-000000000041")).toMatchObject({
+      kind: "Identity",
+      userCount: 1,
+    });
+    expect(
+      (await getPluginImpact("00000010-0000-7000-8000-000000000025")).openProposalCount,
+    ).toBeGreaterThan(0);
     // Two runs by hand, and the generated history.
-    const history = historicalRuns.filter((run) => run.instanceId === "pi1").length;
-    expect(await getPluginImpact("pi1")).toMatchObject({ scheduleCount: 1, runCount: 2 + history });
+    const history = historicalRuns.filter(
+      (run) => run.instanceId === "00000010-0000-7000-8000-000000000001",
+    ).length;
+    expect(await getPluginImpact("00000010-0000-7000-8000-000000000001")).toMatchObject({
+      scheduleCount: 1,
+      runCount: 2 + history,
+    });
   });
 
   it("names the active hooks a delivery channel stops (PLG-delivery-hooks)", async () => {
     signInAs("admin");
-    const impact = await getPluginImpact("pi20");
+    const impact = await getPluginImpact("00000010-0000-7000-8000-000000000020");
 
     expect(impact.kind).toBe("DeliveryChannel");
     expect(impact.hookCount).toBeGreaterThan(0);
@@ -483,24 +544,39 @@ describe("switching an instance off", () => {
 
   it("takes a list generator out of Generate until it is enabled again", async () => {
     signInAs("admin");
-    await disablePluginInstance("pi15");
+    await disablePluginInstance("00000010-0000-7000-8000-000000000015");
 
-    expect((await listGenerators()).map((generator) => generator.id)).toEqual(["pi14"]);
-    expect(await refusalOf(disablePluginInstance("pi15"))).toMatchObject({ status: 409 });
-    await enablePluginInstance("pi15");
-    expect((await listGenerators()).map((generator) => generator.id)).toEqual(["pi14", "pi15"]);
+    expect((await listGenerators()).map((generator) => generator.id)).toEqual([
+      "00000010-0000-7000-8000-000000000014",
+    ]);
+    expect(
+      await refusalOf(disablePluginInstance("00000010-0000-7000-8000-000000000015")),
+    ).toMatchObject({ status: 409 });
+    await enablePluginInstance("00000010-0000-7000-8000-000000000015");
+    expect((await listGenerators()).map((generator) => generator.id)).toEqual([
+      "00000010-0000-7000-8000-000000000014",
+      "00000010-0000-7000-8000-000000000015",
+    ]);
   });
 
   it("never switches off the last way to log in", async () => {
     signInAs("admin");
-    const others = ["pi24", "pi41", "pi42"];
+    const others = [
+      "00000010-0000-7000-8000-000000000024",
+      "00000010-0000-7000-8000-000000000041",
+      "00000010-0000-7000-8000-000000000042",
+    ];
     for (const instanceId of others) await disablePluginInstance(instanceId);
 
-    expect(await refusalOf(disablePluginInstance("pi22"))).toMatchObject({
+    expect(
+      await refusalOf(disablePluginInstance("00000010-0000-7000-8000-000000000022")),
+    ).toMatchObject({
       status: 409,
       code: "plugin.last_identity",
     });
-    expect(await refusalOf(deletePluginInstance("pi22"))).toMatchObject({ status: 409 });
+    expect(
+      await refusalOf(deletePluginInstance("00000010-0000-7000-8000-000000000022")),
+    ).toMatchObject({ status: 409 });
     for (const instanceId of others) await enablePluginInstance(instanceId);
   });
 });
@@ -535,12 +611,19 @@ describe("identifier types (DOC-identifiers)", () => {
       "Barcode",
     ]);
     expect(identifiers.every((instance) => instance.isPredefined)).toBe(true);
-    expect(await refusalOf(deletePluginInstance("pi38"))).toMatchObject({
+    expect(
+      await refusalOf(deletePluginInstance("00000010-0000-7000-8000-000000000038")),
+    ).toMatchObject({
       status: 409,
       code: "plugin.predefined",
     });
     expect(
-      (await savePluginInstance("pi38", isbnDraft({ label_cs: "ISBN-13" }))).configuration,
+      (
+        await savePluginInstance(
+          "00000010-0000-7000-8000-000000000038",
+          isbnDraft({ label_cs: "ISBN-13" }),
+        )
+      ).configuration,
     ).toMatchObject({ label_cs: "ISBN-13" });
   });
 
@@ -548,17 +631,21 @@ describe("identifier types (DOC-identifiers)", () => {
     signInAs("admin");
 
     expect(
-      await refusalOf(savePluginInstance("pi38", isbnDraft({ pattern: "97[89" }))),
+      await refusalOf(
+        savePluginInstance("00000010-0000-7000-8000-000000000038", isbnDraft({ pattern: "97[89" })),
+      ),
     ).toMatchObject({ status: 422, code: "plugin.identifier" });
     expect(
-      await refusalOf(savePluginInstance("pi38", isbnDraft({ checksum: "luhn" }))),
+      await refusalOf(
+        savePluginInstance("00000010-0000-7000-8000-000000000038", isbnDraft({ checksum: "luhn" })),
+      ),
     ).toMatchObject({ code: "plugin.identifier" });
     expect(
       await refusalOf(
         createPluginInstance({
           ...isbnDraft({}),
           names: { en: "ISBN again", cs: "ISBN again" },
-          implementationId: "pt31",
+          implementationId: "cz.mzk.vera.pattern",
         }),
       ),
     ).toMatchObject({ status: 409, code: "plugin.identifier_taken" });
@@ -568,14 +655,16 @@ describe("identifier types (DOC-identifiers)", () => {
 describe("running and deleting an instance", () => {
   it("runs a kind that runs by itself, as a run on Tasks", async () => {
     signInAs("admin");
-    const run = await runPluginInstance("pi9");
+    const run = await runPluginInstance("00000010-0000-7000-8000-000000000009");
 
     expect(run).toMatchObject({
       what: "Default ruleset — run by hand",
       state: "Running",
       trigger: { kind: "manual", from: { label: "Plugins" } },
     });
-    expect(await refusalOf(runPluginInstance("pi14"))).toMatchObject({
+    expect(
+      await refusalOf(runPluginInstance("00000010-0000-7000-8000-000000000014")),
+    ).toMatchObject({
       status: 422,
       code: "plugin.not_runnable",
     });
@@ -584,18 +673,32 @@ describe("running and deleting an instance", () => {
   it("is plugin.run's to run", async () => {
     signInAs("curator");
 
-    expect(await refusalOf(runPluginInstance("pi9"))).toMatchObject({ status: 403 });
+    expect(
+      await refusalOf(runPluginInstance("00000010-0000-7000-8000-000000000009")),
+    ).toMatchObject({ status: 403 });
   });
 
   it("deletes its schedules with it and keeps its runs", async () => {
     signInAs("admin");
-    await deletePluginInstance("pi3");
+    await deletePluginInstance("00000010-0000-7000-8000-000000000003");
 
-    expect(instanceOf(await getPluginIndex(), "pi3")).toBeUndefined();
-    expect((await listSchedules("day")).schedules.some((row) => row.id === "s7")).toBe(false);
-    expect((await listPluginInstances()).some((instance) => instance.id === "pi3")).toBe(false);
-    expect(await refusalOf(getPluginImpact("pi3"))).toMatchObject({ status: 404 });
-    const runs = await listRuns({ instanceIds: ["pi1"] });
+    expect(
+      instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000003"),
+    ).toBeUndefined();
+    expect(
+      (await listSchedules("day")).schedules.some(
+        (row) => row.id === "00000012-0000-7000-8000-000000000007",
+      ),
+    ).toBe(false);
+    expect(
+      (await listPluginInstances()).some(
+        (instance) => instance.id === "00000010-0000-7000-8000-000000000003",
+      ),
+    ).toBe(false);
+    expect(await refusalOf(getPluginImpact("00000010-0000-7000-8000-000000000003"))).toMatchObject({
+      status: 404,
+    });
+    const runs = await listRuns({ instanceIds: ["00000010-0000-7000-8000-000000000001"] });
     expect(runs.finished[0]?.source).toMatchObject({
       kind: "plugin",
       instance: { name: "MZK Aleph" },
@@ -608,7 +711,12 @@ describe("uploading a package", () => {
     signInAs("curator");
 
     expect(
-      await refusalOf(uploadPluginPackage(packageNamed("catalog-validity-3.2.0.jar"), "pt6")),
+      await refusalOf(
+        uploadPluginPackage(
+          packageNamed("catalog-validity-3.2.0.jar"),
+          "cz.mzk.vera.catalog-validity",
+        ),
+      ),
     ).toMatchObject({ status: 403 });
   });
 
@@ -623,37 +731,68 @@ describe("uploading a package", () => {
       await refusalOf(uploadPluginPackage(packageNamed("something-else-1.0.0.jar"), null)),
     ).toMatchObject({ status: 422, code: "plugin.no_descriptor" });
     expect(
-      await refusalOf(uploadPluginPackage(packageNamed("kramerius-registry-1.9.0.jar"), "pt6")),
+      await refusalOf(
+        uploadPluginPackage(
+          packageNamed("kramerius-registry-1.9.0.jar"),
+          "cz.mzk.vera.catalog-validity",
+        ),
+      ),
     ).toMatchObject({ status: 422, code: "plugin.other_implementation" });
     expect(
-      await refusalOf(uploadPluginPackage(packageNamed("catalog-validity-3.1.0.jar"), "pt6")),
+      await refusalOf(
+        uploadPluginPackage(
+          packageNamed("catalog-validity-3.1.0.jar"),
+          "cz.mzk.vera.catalog-validity",
+        ),
+      ),
     ).toMatchObject({ status: 409, code: "plugin.version_installed" });
   });
 
   it("says what a new version adds and retires, installs it, and moves an instance only when asked", async () => {
     signInAs("admin");
-    const reading = await uploadPluginPackage(packageNamed("catalog-validity-3.2.0.jar"), "pt6");
+    const reading = await uploadPluginPackage(
+      packageNamed("catalog-validity-3.2.0.jar"),
+      "cz.mzk.vera.catalog-validity",
+    );
 
     expect(reading).toMatchObject({
       name: "MarcComparator",
-      implementationId: "pt6",
+      implementationId: "cz.mzk.vera.catalog-validity",
       currentVersion: "3.1.0",
       isRunnable: true,
       difference: {
-        added: [{ kind: "rule", name: "R12", label: "shelf mark present" }],
-        retired: [{ kind: "rule", name: "R11", label: "extent matches what was delivered" }],
+        added: [
+          {
+            kind: "rule",
+            name: "R12",
+            label: "shelf mark present",
+          },
+        ],
+        retired: [
+          {
+            kind: "rule",
+            name: "R11",
+            label: "extent matches what was delivered",
+          },
+        ],
       },
     });
     const installed = await installPluginUpload(reading.id);
     expect(installed.versions.map((version) => version.version)).toEqual(["3.2.0", "3.1.0"]);
-    expect(instanceOf(await getPluginIndex(), "pi9")?.version).toBe("3.1.0");
+    expect(
+      instanceOf(await getPluginIndex(), "00000010-0000-7000-8000-000000000009")?.version,
+    ).toBe("3.1.0");
 
-    expect(await getInstanceUpgrade("pi9")).toMatchObject({
+    expect(await getInstanceUpgrade("00000010-0000-7000-8000-000000000009")).toMatchObject({
       fromVersion: "3.1.0",
       toVersion: "3.2.0",
     });
-    expect((await upgradePluginInstance("pi9")).version).toBe("3.2.0");
-    expect(await refusalOf(getInstanceUpgrade("pi9"))).toMatchObject({
+    expect((await upgradePluginInstance("00000010-0000-7000-8000-000000000009")).version).toBe(
+      "3.2.0",
+    );
+    expect(
+      await refusalOf(getInstanceUpgrade("00000010-0000-7000-8000-000000000009")),
+    ).toMatchObject({
       status: 409,
       code: "plugin.up_to_date",
     });

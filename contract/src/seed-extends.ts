@@ -34,7 +34,8 @@ function mergeRows(
 }
 
 function mergeCollection(parent: Json, child: Json): Json {
-  if (Array.isArray(parent) && Array.isArray(child)) return mergeRows(parent, child, idOf, (_, row) => row);
+  if (Array.isArray(parent) && Array.isArray(child))
+    return mergeRows(parent, child, idOf, (_, row) => row);
   return isRecord(parent) && isRecord(child) ? { ...parent, ...child } : child;
 }
 

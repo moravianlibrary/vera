@@ -11,10 +11,10 @@ function entry(
   return {
     id: "e1",
     subjectKind,
-    subjectId: "s1",
+    subjectId: "00000012-0000-7000-8000-000000000001",
     at: "2026-01-01T00:00:00Z",
     actor: { kind: "system" },
-    correlationId: "c1",
+    correlationId: "00000005-0000-7000-8000-000000000001",
     reason: { public: null, internal: null },
     code,
     data,
@@ -33,7 +33,7 @@ describe("event wording", () => {
     expect(
       wordingOf(
         entry("request.created", "request", {
-          batch: { id: "b1", name: "Batch one" },
+          batch: { id: "b1", name: "Batch one", number: "00000014-0000-7000-8000-000000000001" },
           source: null,
         }),
         () => "",

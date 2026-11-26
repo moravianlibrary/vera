@@ -5,6 +5,7 @@
 // (DOC-property-predefined).
 // TODO(rrandiak): log definition changes once the log has subjects other than records.
 
+import { newId } from "@vera/contract/ids";
 import type {
   PropertyEntry,
   PropertyEntryResult,
@@ -497,7 +498,7 @@ export function enterPropertyValue(
       ...logSubject,
       at: mockNow().toISOString(),
       actor: { kind: "user", userId: session.user.id },
-      correlationId: crypto.randomUUID(),
+      correlationId: newId(),
       code:
         logSubject.subjectKind === "document"
           ? "document.property_changed"
@@ -538,7 +539,7 @@ function recheckFor(
     subjectId: iteration.id,
     at: mockNow().toISOString(),
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "iteration.property_changed",
     data: { key, value },
     reason: {

@@ -17,6 +17,7 @@ const document = (id: string): Document => ({
 
 const ask = (id: string, documentId: string, at: string): Request => ({
   id,
+  number: "1",
   documentId,
   requesterId: "reader",
   at,
@@ -41,7 +42,7 @@ function store(): RecordStore {
     batches: [],
     requestCustodies: [
       {
-        id: "c1",
+        id: "00000005-0000-7000-8000-000000000001",
         name: "First",
         names: { en: "First" },
         description: "",
@@ -50,7 +51,7 @@ function store(): RecordStore {
         groupIds: [],
       },
       {
-        id: "c2",
+        id: "00000005-0000-7000-8000-000000000002",
         name: "Other",
         names: { en: "Other" },
         description: "",
@@ -68,12 +69,15 @@ function store(): RecordStore {
         groupIds: [],
       },
     ],
-    documents: [document("d1"), document("d2")],
+    documents: [
+      document("00000009-0000-7000-8000-000000000001"),
+      document("00000009-0000-7000-8000-000000000002"),
+    ],
     iterations: [],
     requests: [
-      ask("r-old", "d1", "2025-01-01T00:00:00Z"),
-      ask("r-new", "d1", "2025-02-01T00:00:00Z"),
-      ask("r-other", "d2", "2025-03-01T00:00:00Z"),
+      ask("r-old", "00000009-0000-7000-8000-000000000001", "2025-01-01T00:00:00Z"),
+      ask("r-new", "00000009-0000-7000-8000-000000000001", "2025-02-01T00:00:00Z"),
+      ask("r-other", "00000009-0000-7000-8000-000000000002", "2025-03-01T00:00:00Z"),
     ],
     statusLog: [],
     propertyDefinitions: [],
@@ -81,7 +85,10 @@ function store(): RecordStore {
 }
 
 const plugins: RequestPlugins = {
-  placementsOf: (request) => (request.id === "r-other" ? ["c2"] : ["c1"]),
+  placementsOf: (request) =>
+    request.id === "r-other"
+      ? ["00000005-0000-7000-8000-000000000002"]
+      : ["00000005-0000-7000-8000-000000000001"],
   suggestionFor: () => null,
 };
 const member: Session = {
@@ -95,16 +102,22 @@ const member: Session = {
 describe("Requests queries", () => {
   test("a custody member reaches rows placed in their custody only", () => {
     const records = store();
-    expect(findReachableRow(records, plugins, member, "d1")?.custodyIds).toEqual(["c1"]);
-    expect(findReachableRow(records, plugins, member, "d2")).toBeNull();
+    expect(
+      findReachableRow(records, plugins, member, "00000009-0000-7000-8000-000000000001")
+        ?.custodyIds,
+    ).toEqual(["00000005-0000-7000-8000-000000000001"]);
+    expect(
+      findReachableRow(records, plugins, member, "00000009-0000-7000-8000-000000000002"),
+    ).toBeNull();
   });
 
   test("the fallback custody takes a row no rule placed", () => {
     const records = store();
     const noPlacement: RequestPlugins = { ...plugins, placementsOf: () => [] };
     expect(
-      openProposalRows(records, noPlacement).find((row) => row.record.document.id === "d1")
-        ?.custodyIds,
+      openProposalRows(records, noPlacement).find(
+        (row) => row.record.document.id === "00000009-0000-7000-8000-000000000001",
+      )?.custodyIds,
     ).toEqual(["fallback"]);
   });
 
@@ -112,7 +125,9 @@ describe("Requests queries", () => {
     const rows = openProposalRows(store(), plugins);
     expect(rows).toHaveLength(2);
     expect(
-      rows.find((row) => row.record.document.id === "d1")?.record.requests.map(({ id }) => id),
+      rows
+        .find((row) => row.record.document.id === "00000009-0000-7000-8000-000000000001")
+        ?.record.requests.map(({ id }) => id),
     ).toEqual(["r-old", "r-new"]);
   });
 });

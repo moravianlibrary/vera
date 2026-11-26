@@ -70,7 +70,7 @@ export function useReferenceLabels(
     categories: (id) => categoryLabelOf(categories, id) || id,
     batches: (id) => {
       const batch = batches.find((candidate) => candidate.id === id);
-      return batch === undefined ? id : `${batch.id} · ${batch.name}`;
+      return batch === undefined ? id : `${batch.number} · ${batch.name}`;
     },
     requestCustodies: nameOf(custodies),
     pluginInstances: nameOf(instances),

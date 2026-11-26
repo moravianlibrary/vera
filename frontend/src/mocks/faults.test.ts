@@ -23,7 +23,7 @@ describe("mock faults", () => {
 
   it("keeps session and login available while data fails", async () => {
     server.use(...faultHandlers("data"), ...createHandlers("reader"));
-    expect((await getSession()).user.id).toBe("u5");
+    expect((await getSession()).user.id).toBe("00000001-0000-7000-8000-000000000005");
     expect(await listLoginEntries()).toEqual(expect.any(Array));
     await expect(listMixes()).rejects.toMatchObject({ status: 503 } satisfies Partial<ApiError>);
   });

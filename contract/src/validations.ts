@@ -66,15 +66,13 @@ export const validationQueryParams = {
   properties: "p.",
 } as const satisfies Record<keyof ValidationQuery, string>;
 
-const idValueSchema = z.string().min(1);
-
 const validationFieldSchemas = {
   reviews: reviewedStateSchema,
   forbidden: answerSchema,
-  categoryIds: idValueSchema,
-  instances: idValueSchema,
+  categoryIds: z.uuid(),
+  instances: z.uuid(),
   priorities: prioritySchema,
-  projectIds: idValueSchema,
+  projectIds: z.uuid(),
 } as const satisfies Record<ValidationListField, z.ZodType<string>>;
 
 const listFields = Object.keys(validationFieldSchemas) as ValidationListField[];
@@ -195,10 +193,10 @@ const groupCounts = {
 // under none of them but under "several", and one with none to rule on (forbidden, or accepted)
 // under null: a row is in one group only.
 export const validationGroupSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("category"), categoryId: z.string(), ...groupCounts }),
+  z.object({ kind: z.literal("category"), categoryId: z.uuid(), ...groupCounts }),
   z.object({
     kind: z.literal("defect"),
-    instanceId: z.union([z.string(), z.literal(severalInstances)]).nullable(),
+    instanceId: z.union([z.uuid(), z.literal(severalInstances)]).nullable(),
     ...groupCounts,
   }),
 ]);
@@ -217,10 +215,10 @@ export const validationPageSchema = z.object({
   facets: z.object({
     reviews: facetCountsOf(reviewedStateSchema),
     forbidden: facetCountsOf(answerSchema),
-    categoryIds: facetCountsOf(z.string()),
-    instances: facetCountsOf(z.string()),
+    categoryIds: facetCountsOf(z.uuid()),
+    instances: facetCountsOf(z.uuid()),
     priorities: facetCountsOf(prioritySchema),
-    projectIds: facetCountsOf(z.string()),
+    projectIds: facetCountsOf(z.uuid()),
   } satisfies Record<ValidationListField, z.ZodType>),
   propertyFacets: propertyFacetsSchema,
 });
@@ -242,7 +240,7 @@ export type ValidationDetail = z.infer<typeof validationDetailSchema>;
 
 // The outstanding set as the curator saw it; a set that changed meanwhile is refused (409).
 export const acceptanceSchema = z.object({
-  defectKeys: z.array(idValueSchema).min(1),
+  defectKeys: z.array(z.string().min(1)).min(1),
   note: z.string().trim().min(1).nullable(),
 });
 
@@ -250,7 +248,7 @@ export type Acceptance = z.infer<typeof acceptanceSchema>;
 
 export const denialSchema = z.object({
   // The defects ruled substantial.
-  defectKeys: z.array(idValueSchema).min(1),
+  defectKeys: z.array(z.string().min(1)).min(1),
   // Read by every asker, so it is about the document, never a motive.
   publicText: z.string().trim().min(1),
   internalText: z.string().trim().min(1).nullable(),
@@ -260,13 +258,13 @@ export type Denial = z.infer<typeof denialSchema>;
 
 // The acceptances taken back; they are outstanding again.
 export const revocationSchema = z.object({
-  defectKeys: z.array(idValueSchema).min(1),
+  defectKeys: z.array(z.string().min(1)).min(1),
 });
 
 export type Revocation = z.infer<typeof revocationSchema>;
 
 export const verdictResultSchema = z.object({
-  iterationId: z.string(),
+  iterationId: z.uuid(),
   // Where it stands now; null once nothing holds it here.
   review: reviewStateSchema.nullable(),
   progress: progressSchema,

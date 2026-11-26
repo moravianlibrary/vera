@@ -45,7 +45,7 @@ describe("WatchlistTabs", () => {
     const onOpen = vi.fn();
     const props = {
       view: "projects" as const,
-      openedId: "W-shared-9",
+      openedId: "ff000026-0000-7000-8000-47c7438d9f5d",
       canShare: false,
       onOpen,
       onDetach: vi.fn(),
@@ -81,7 +81,7 @@ describe("WatchlistTabs", () => {
       <WatchlistTabs
         view="projects"
         filter={{ state: "Proposed", q: "archive" }}
-        openedId="W-shared-9"
+        openedId="ff000026-0000-7000-8000-47c7438d9f5d"
         canShare
         onOpen={onOpen}
         onDetach={vi.fn()}
@@ -98,13 +98,15 @@ describe("WatchlistTabs", () => {
     await waitFor(() =>
       expect(onOpen).toHaveBeenCalledWith(
         expect.objectContaining({
-          id: "W-shared-9",
+          id: "ff000026-0000-7000-8000-47c7438d9f5d",
           filter: { state: "Proposed", q: "archive" },
         }),
       ),
     );
     expect(
-      (await listWatchlists("projects")).find((row) => row.id === "W-shared-9")?.filter,
+      (await listWatchlists("projects")).find(
+        (row) => row.id === "ff000026-0000-7000-8000-47c7438d9f5d",
+      )?.filter,
     ).toEqual({
       state: "Proposed",
       q: "archive",
@@ -179,7 +181,11 @@ describe("WatchlistTabs", () => {
       const created = (await listWatchlists("documents")).find(
         (row) => row.name === "Selected audience test",
       );
-      expect(created?.audience).toEqual({ kind: "some", groupIds: ["g3"], roleIds: ["reader"] });
+      expect(created?.audience).toEqual({
+        kind: "some",
+        groupIds: ["00000003-0000-7000-8000-000000000003"],
+        roleIds: ["reader"],
+      });
     });
     const created = (await listWatchlists("documents")).find(
       (row) => row.name === "Selected audience test",
@@ -242,7 +248,9 @@ describe("WatchlistTabs", () => {
 
   it("lets a viewer save a personal copy from a system tab", async () => {
     server.use(...createHandlers("curator"));
-    const source = (await listWatchlists("projects")).find((row) => row.id === "W-shared-9");
+    const source = (await listWatchlists("projects")).find(
+      (row) => row.id === "ff000026-0000-7000-8000-47c7438d9f5d",
+    );
     if (!source) throw new Error("Expected the Proposed system watchlist");
     const onOpen = vi.fn();
     render(

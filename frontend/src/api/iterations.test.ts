@@ -50,22 +50,33 @@ describe("reclassifying", () => {
   it("changes category and priority inside the curator's custody", async () => {
     signInAs("curator");
 
-    const result = await reclassifyIteration("IT3", { categoryId: "c22", priority: "High" });
-    const current = await currentIterationOf("D3");
+    const result = await reclassifyIteration("00000018-0000-7000-8000-000000000003", {
+      categoryId: "00000005-0000-7000-8000-000000000022",
+      priority: "High",
+    });
+    const current = await currentIterationOf("00000016-0000-7000-8000-000000000003");
 
     expect(result.isHandedOver).toBe(false);
-    expect(current?.categoryId).toBe("c22");
+    expect(current?.categoryId).toBe("00000005-0000-7000-8000-000000000022");
     expect(current?.priority).toBe("High");
   });
 
   it("hands an item over when its new category is outside the curator's custody", async () => {
     signInAs("curator");
 
-    const result = await reclassifyIteration("IT15", { categoryId: "c11", priority: "Normal" });
+    const result = await reclassifyIteration("00000018-0000-7000-8000-000000000015", {
+      categoryId: "00000005-0000-7000-8000-000000000011",
+      priority: "Normal",
+    });
 
     expect(result.isHandedOver).toBe(true); // Monographs are not Periodicals or Maps
     expect(
-      await statusOf(reclassifyIteration("IT15", { categoryId: "c23", priority: "Normal" })),
+      await statusOf(
+        reclassifyIteration("00000018-0000-7000-8000-000000000015", {
+          categoryId: "00000005-0000-7000-8000-000000000023",
+          priority: "Normal",
+        }),
+      ),
     ).toBe(403); // and cannot be moved back
   });
 
@@ -73,21 +84,41 @@ describe("reclassifying", () => {
     signInAs("curator");
 
     expect(
-      await statusOf(reclassifyIteration("IT33", { categoryId: "c21", priority: "Low" })),
+      await statusOf(
+        reclassifyIteration("00000018-0000-7000-8000-000000000033", {
+          categoryId: "00000005-0000-7000-8000-000000000021",
+          priority: "Low",
+        }),
+      ),
     ).toBe(403); // Early modern manuscripts are not the curator's
-    expect(await statusOf(reclassifyIteration("IT1", { categoryId: "c21", priority: "Low" }))).toBe(
-      409,
-    ); // Published
-    expect(await statusOf(reclassifyIteration("IT26", { categoryId: "c2", priority: "Low" }))).toBe(
-      422,
-    );
+    expect(
+      await statusOf(
+        reclassifyIteration("00000018-0000-7000-8000-000000000001", {
+          categoryId: "00000005-0000-7000-8000-000000000021",
+          priority: "Low",
+        }),
+      ),
+    ).toBe(409); // Published
+    expect(
+      await statusOf(
+        reclassifyIteration("00000018-0000-7000-8000-000000000026", {
+          categoryId: "00000005-0000-7000-8000-000000000002",
+          priority: "Low",
+        }),
+      ),
+    ).toBe(422);
   });
 
   it("is not staff's to do", async () => {
     signInAs("staff");
 
     expect(
-      await statusOf(reclassifyIteration("IT27", { categoryId: "c21", priority: "Low" })),
+      await statusOf(
+        reclassifyIteration("00000018-0000-7000-8000-000000000027", {
+          categoryId: "00000005-0000-7000-8000-000000000021",
+          priority: "Low",
+        }),
+      ),
     ).toBe(404);
   });
 });
@@ -96,18 +127,24 @@ describe("setting where it is available", () => {
   it("publishes a digitized item at its link", async () => {
     signInAs("admin");
 
-    const result = await addLink("IT12", {
+    const result = await addLink("00000018-0000-7000-8000-000000000012", {
       link: "https://kramerius.mzk.cz/view/uuid:d12",
     });
-    const second = await addLink("IT12", { link: "https://example.org/second" });
-    const detail = await findDocument("D12");
+    const second = await addLink("00000018-0000-7000-8000-000000000012", {
+      link: "https://example.org/second",
+    });
+    const detail = await findDocument("00000016-0000-7000-8000-000000000012");
 
     expect(result.links[0]?.isPrimary).toBe(true);
     expect(second.links[1]?.isPrimary).toBe(false);
     expect(detail?.record.iterations.at(-1)?.links[0]?.url).toBe(
       "https://kramerius.mzk.cz/view/uuid:d12",
     );
-    expect(await statusOf(addLink("IT12", { link: "https://example.org/second" }))).toBe(422);
+    expect(
+      await statusOf(
+        addLink("00000018-0000-7000-8000-000000000012", { link: "https://example.org/second" }),
+      ),
+    ).toBe(422);
     expect(
       eventEntries(detail?.log ?? []).some((entry) => entry.code === "iteration.published"),
     ).toBe(true);
@@ -115,9 +152,9 @@ describe("setting where it is available", () => {
 
   it("replaces a link in place and refuses an unknown link (ACT-link-replace)", async () => {
     signInAs("curator");
-    const before = (await currentIterationOf("D50"))?.links[0];
+    const before = (await currentIterationOf("00000016-0000-7000-8000-000000000050"))?.links[0];
     if (before === undefined) throw new Error("D50 has a link to replace");
-    const changed = await replaceLink("IT34", before.id, {
+    const changed = await replaceLink("00000018-0000-7000-8000-000000000034", before.id, {
       link: "https://example.org/replacement",
     });
     expect(changed.links[0]).toMatchObject({
@@ -125,41 +162,51 @@ describe("setting where it is available", () => {
       url: "https://example.org/replacement",
       isPrimary: true,
     });
-    expect(await statusOf(replaceLink("IT34", "missing", { link: "https://example.org/x" }))).toBe(
-      404,
-    );
+    expect(
+      await statusOf(
+        replaceLink("00000018-0000-7000-8000-000000000034", "missing", {
+          link: "https://example.org/x",
+        }),
+      ),
+    ).toBe(404);
   });
 
   it("changes the primary link and refuses making it primary twice (ACT-link-primary)", async () => {
     signInAs("curator");
-    const initial = await currentIterationOf("D1");
+    const initial = await currentIterationOf("00000016-0000-7000-8000-000000000001");
     const other = initial?.links.find((link) => !link.isPrimary);
     if (other === undefined) throw new Error("D1 has a second link to make primary");
-    const changed = await makeLinkPrimary("IT1", other.id);
+    const changed = await makeLinkPrimary("00000018-0000-7000-8000-000000000001", other.id);
     expect(changed.links.find((link) => link.id === other.id)?.isPrimary).toBe(true);
     expect(changed.links.find((link) => link.id !== other.id)?.isPrimary).toBe(false);
-    expect(await statusOf(makeLinkPrimary("IT1", other.id))).toBe(409);
+    expect(await statusOf(makeLinkPrimary("00000018-0000-7000-8000-000000000001", other.id))).toBe(
+      409,
+    );
   });
 
   it("removes the primary, promotes the oldest remaining link, and keeps Published (ACT-link-remove)", async () => {
     signInAs("curator");
-    const initial = await currentIterationOf("D1");
+    const initial = await currentIterationOf("00000016-0000-7000-8000-000000000001");
     const primary = initial?.links.find((link) => link.isPrimary);
     const remaining = initial?.links.find((link) => !link.isPrimary);
     if (primary === undefined) throw new Error("D1 has a primary link to remove");
     if (remaining === undefined) throw new Error("D1 has a remaining link to promote");
-    const changed = await removeLink("IT1", primary.id);
+    const changed = await removeLink("00000018-0000-7000-8000-000000000001", primary.id);
     expect(changed.links).toHaveLength(1);
     expect(changed.links[0]).toMatchObject({ id: remaining.id, isPrimary: true });
     expect(changed.progress).toBe("Published");
-    expect(await statusOf(removeLink("IT1", remaining.id))).toBe(409);
+    expect(await statusOf(removeLink("00000018-0000-7000-8000-000000000001", remaining.id))).toBe(
+      409,
+    );
   });
 
   it("adds a link to a published item without replacing its existing link", async () => {
     signInAs("curator");
 
-    await addLink("IT34", { link: "https://kramerius.mzk.cz/view/uuid:d50-new" });
-    const detail = await findDocument("D50");
+    await addLink("00000018-0000-7000-8000-000000000034", {
+      link: "https://kramerius.mzk.cz/view/uuid:d50-new",
+    });
+    const detail = await findDocument("00000016-0000-7000-8000-000000000050");
 
     expect(eventEntry(detail?.log[0]).code).toBe("iteration.link_added");
     expect(detail?.record.iterations.at(-1)?.links).toHaveLength(2);
@@ -168,25 +215,43 @@ describe("setting where it is available", () => {
   it("refuses an item not yet scanned, one outside the grant, and a link that is not a web address", async () => {
     signInAs("curator");
 
-    expect(await statusOf(addLink("IT28", { link: "https://a.cz/x" }))).toBe(409); // Ready, in custody
-    expect(await statusOf(addLink("IT37", { link: "https://a.cz/x" }))).toBe(403);
-    expect(await statusOf(addLink("IT36", { link: "ftp://a.cz/x" }))).toBe(422);
+    expect(
+      await statusOf(addLink("00000018-0000-7000-8000-000000000028", { link: "https://a.cz/x" })),
+    ).toBe(409); // Ready, in custody
+    expect(
+      await statusOf(addLink("00000018-0000-7000-8000-000000000037", { link: "https://a.cz/x" })),
+    ).toBe(403);
+    expect(
+      await statusOf(addLink("00000018-0000-7000-8000-000000000036", { link: "ftp://a.cz/x" })),
+    ).toBe(422);
   });
 
   it("refuses all four link acts without iteration.publish", async () => {
     signInAs("curator");
 
-    expect(await statusOf(addLink("IT37", { link: "https://example.org/new" }))).toBe(403);
     expect(
-      await statusOf(replaceLink("IT37", "missing", { link: "https://example.org/new" })),
+      await statusOf(
+        addLink("00000018-0000-7000-8000-000000000037", { link: "https://example.org/new" }),
+      ),
     ).toBe(403);
-    expect(await statusOf(makeLinkPrimary("IT37", "missing"))).toBe(403);
-    expect(await statusOf(removeLink("IT37", "missing"))).toBe(403);
+    expect(
+      await statusOf(
+        replaceLink("00000018-0000-7000-8000-000000000037", "missing", {
+          link: "https://example.org/new",
+        }),
+      ),
+    ).toBe(403);
+    expect(await statusOf(makeLinkPrimary("00000018-0000-7000-8000-000000000037", "missing"))).toBe(
+      403,
+    );
+    expect(await statusOf(removeLink("00000018-0000-7000-8000-000000000037", "missing"))).toBe(403);
   });
 
   it("records each link act in the log and fires its hook event", async () => {
     signInAs("admin");
-    const iterationIndex = database.iterations.findIndex((candidate) => candidate.id === "IT12");
+    const iterationIndex = database.iterations.findIndex(
+      (candidate) => candidate.id === "00000018-0000-7000-8000-000000000012",
+    );
     const original = database.iterations[iterationIndex];
     const hookTemplate = database.hooks[0];
     if (original === undefined || hookTemplate === undefined) {
@@ -222,13 +287,19 @@ describe("setting where it is available", () => {
     });
 
     try {
-      const first = await addLink("IT12", { link: "https://example.org/first" });
-      const second = await addLink("IT12", { link: "https://example.org/second" });
+      const first = await addLink("00000018-0000-7000-8000-000000000012", {
+        link: "https://example.org/first",
+      });
+      const second = await addLink("00000018-0000-7000-8000-000000000012", {
+        link: "https://example.org/second",
+      });
       const secondId = second.links.find((link) => !link.isPrimary)?.id;
       if (secondId === undefined) throw new Error("The second link is not primary");
-      await replaceLink("IT12", secondId, { link: "https://example.org/replaced" });
-      await makeLinkPrimary("IT12", secondId);
-      await removeLink("IT12", secondId);
+      await replaceLink("00000018-0000-7000-8000-000000000012", secondId, {
+        link: "https://example.org/replaced",
+      });
+      await makeLinkPrimary("00000018-0000-7000-8000-000000000012", secondId);
+      await removeLink("00000018-0000-7000-8000-000000000012", secondId);
 
       expect(first.links[0]?.isPrimary).toBe(true);
       expect(eventEntries(database.statusLog.slice(logStart)).map((entry) => entry.code)).toEqual([
@@ -265,21 +336,21 @@ describe("ACT-resume", () => {
   it("lifts the hold and returns the item to the pool", async () => {
     signInAs("admin");
 
-    const result = await resumeIteration("IT9");
-    const detail = await findDocument("D9");
+    const result = await resumeIteration("00000018-0000-7000-8000-000000000009");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000009");
     const current = detail?.record.iterations.at(-1);
 
     expect(result.progress).toBe("Ready");
     expect(current?.cancellation).toBeNull();
     expect(current?.listId).toBeNull(); // LC-ITER-resume
     expect(eventEntry(detail?.log[0]).code).toBe("iteration.resumed");
-    expect(await statusOf(resumeIteration("IT9"))).toBe(409); // no longer held
+    expect(await statusOf(resumeIteration("00000018-0000-7000-8000-000000000009"))).toBe(409); // no longer held
   });
 
   it("is not a reader's to do", async () => {
     signInAs("reader");
 
-    expect(await statusOf(resumeIteration("IT9"))).toBe(404);
+    expect(await statusOf(resumeIteration("00000018-0000-7000-8000-000000000009"))).toBe(404);
   });
 });
 
@@ -287,19 +358,29 @@ describe("ACT-overrule", () => {
   it("is an administrator's only, never custody", async () => {
     signInAs("curator");
 
-    expect(await statusOf(overruleRestriction("IT14", { note: "Rights cleared." }))).toBe(403);
+    expect(
+      await statusOf(
+        overruleRestriction("00000018-0000-7000-8000-000000000014", { note: "Rights cleared." }),
+      ),
+    ).toBe(403);
   });
 
   it("lifts the restriction with a note and keeps the rule's finding", async () => {
     signInAs("admin");
 
-    await overruleRestriction("IT14", { note: "Rights cleared in writing." });
-    const detail = await findDocument("D14");
+    await overruleRestriction("00000018-0000-7000-8000-000000000014", {
+      note: "Rights cleared in writing.",
+    });
+    const detail = await findDocument("00000016-0000-7000-8000-000000000014");
     const current = detail?.record.iterations.at(-1);
 
     expect(current?.restriction).not.toBeNull();
     expect(current?.restrictionOverride?.note).toBe("Rights cleared in writing.");
     expect(eventEntry(detail?.log[0]).code).toBe("iteration.restriction_overruled");
-    expect(await statusOf(overruleRestriction("IT14", { note: "Again." }))).toBe(409);
+    expect(
+      await statusOf(
+        overruleRestriction("00000018-0000-7000-8000-000000000014", { note: "Again." }),
+      ),
+    ).toBe(409);
   });
 });

@@ -528,25 +528,25 @@ export const roles: readonly Role[] = shippedRoles.map((role) => ({
 
 export const groups: readonly AccessGroup[] = [
   {
-    id: "g1",
+    id: "00000003-0000-7000-8000-000000000001",
     name: "Periodicals Curators",
     description: "Curators of the periodicals collection.",
-    categoryIds: ["c2"],
-    memberIds: ["u1", "u8"],
+    categoryIds: ["00000005-0000-7000-8000-000000000002"],
+    memberIds: ["00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000008"],
   },
   {
-    id: "g2",
+    id: "00000003-0000-7000-8000-000000000002",
     name: "Digitization Office",
     description: "Plans lists and runs the funded projects.",
     categoryIds: [],
-    memberIds: ["u2", "u9"],
+    memberIds: ["00000001-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000009"],
   },
   {
-    id: "g3",
+    id: "00000003-0000-7000-8000-000000000003",
     name: "Reading Room",
     description: "Reading-room staff.",
     categoryIds: [],
-    memberIds: ["u4"],
+    memberIds: ["00000001-0000-7000-8000-000000000004"],
   },
 ];
 
@@ -563,9 +563,9 @@ export interface UserAccess {
   readonly suspendedAt?: string | null;
 }
 
-const keycloak = "pi22";
-const google = "pi41";
-const localAccounts = "pi24";
+const keycloak = "00000010-0000-7000-8000-000000000022";
+const google = "00000010-0000-7000-8000-000000000041";
+const localAccounts = "00000010-0000-7000-8000-000000000024";
 
 function loginAt(month: number, day: number, hours = 9, minutes = 0): string {
   return new Date(2026, month - 1, day, hours, minutes).toISOString();
@@ -586,17 +586,17 @@ const mapped = (roleId: string, claim: string, instanceId = keycloak): MappedRol
 });
 
 export const userAccess: Readonly<Record<string, UserAccess>> = {
-  u1: person(
+  "00000001-0000-7000-8000-000000000001": person(
     [],
     [mapped("curator", "group mzk-curators")],
     [{ instanceId: keycloak, externalId: "jnovakova", lastLoginAt: loginAt(6, 25, 8, 12) }],
   ),
-  u2: person(
+  "00000001-0000-7000-8000-000000000002": person(
     [],
     [mapped("dig-curator", "group mzk-digitization")],
     [{ instanceId: keycloak, externalId: "msvoboda", lastLoginAt: loginAt(6, 25, 7, 55) }],
   ),
-  u3: person(
+  "00000001-0000-7000-8000-000000000003": person(
     ["admin"],
     [mapped("staff", "group mzk-staff")],
     [
@@ -604,48 +604,63 @@ export const userAccess: Readonly<Record<string, UserAccess>> = {
       { instanceId: localAccounts, externalId: "admin", lastLoginAt: loginAt(6, 2) },
     ],
   ),
-  u4: person(
+  "00000001-0000-7000-8000-000000000004": person(
     [],
     [mapped("staff", "group mzk-staff")],
     [{ instanceId: keycloak, externalId: "ehorakova", lastLoginAt: loginAt(6, 24, 16, 20) }],
   ),
-  u8: person(
+  "00000001-0000-7000-8000-000000000008": person(
     ["curator"],
     [mapped("staff", "group mzk-staff")],
     [{ instanceId: keycloak, externalId: "knovotna", lastLoginAt: loginAt(6, 19) }],
   ),
-  u9: person(
+  "00000001-0000-7000-8000-000000000009": person(
     ["project-user"],
     [mapped("staff", "group mzk-staff")],
     [{ instanceId: keycloak, externalId: "rsimek", lastLoginAt: loginAt(6, 21) }],
   ),
-  u5: person(
+  "00000001-0000-7000-8000-000000000005": person(
     [],
     [mapped("reader", "default role", google)],
     [{ instanceId: google, externalId: "marek@muni.cz", lastLoginAt: loginAt(6, 18) }],
   ),
-  u6: person(
+  "00000001-0000-7000-8000-000000000006": person(
     ["reader"],
     [],
     [{ instanceId: localAccounts, externalId: "lbenesova", lastLoginAt: loginAt(6, 12) }],
   ),
-  u7: person(
+  "00000001-0000-7000-8000-000000000007": person(
     ["reader"],
     [],
     [{ instanceId: localAccounts, externalId: "okrejci", lastLoginAt: loginAt(5, 3) }],
   ),
-  u10: person(
+  "00000001-0000-7000-8000-000000000010": person(
     [],
     [],
     [{ instanceId: localAccounts, externalId: "akolar", lastLoginAt: loginAt(6, 25, 8, 40) }],
   ),
-  a1: { handRoleIds: ["reader"], mappedRoles: [], identities: [], entry: "Additions" },
-  a2: { handRoleIds: ["reader"], mappedRoles: [], identities: [], entry: "Proposals" },
-  a3: { handRoleIds: ["reader"], mappedRoles: [], identities: [], entry: null },
+  "00000002-0000-7000-8000-000000000001": {
+    handRoleIds: ["reader"],
+    mappedRoles: [],
+    identities: [],
+    entry: "Additions",
+  },
+  "00000002-0000-7000-8000-000000000002": {
+    handRoleIds: ["reader"],
+    mappedRoles: [],
+    identities: [],
+    entry: "Proposals",
+  },
+  "00000002-0000-7000-8000-000000000003": {
+    handRoleIds: ["reader"],
+    mappedRoles: [],
+    identities: [],
+    entry: null,
+  },
 };
 
 // Custody granted to people directly, by category (the demo's `categoryMembers`); groups carry
 // theirs on the group. The mock database starts from both, and Grant custody… writes there.
 export const categoryMembers: Readonly<Record<string, readonly string[]>> = {
-  c4: ["u8"],
+  "00000005-0000-7000-8000-000000000004": ["00000001-0000-7000-8000-000000000008"],
 };

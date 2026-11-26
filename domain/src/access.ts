@@ -11,13 +11,13 @@ import { namesSchema } from "./names";
 import type { Grant, GrantScope, Permission } from "./permissions";
 import { catalogOrderOf, grantSchema } from "./permissions";
 
-const id = z.string().min(1);
+const id = z.uuid();
 const timestamp = z.iso.datetime();
 
 // ---------------------------------------------------------------- records
 
 export const roleSchema = z.object({
-  id,
+  id: z.string(),
   name: z.string().min(1),
   names: namesSchema,
   description: z.string(),
@@ -33,7 +33,7 @@ export type Role = z.infer<typeof roleSchema>;
 
 // A role an Identity instance gave at the person's last login, from one of their claims.
 export const mappedRoleSchema = z.object({
-  roleId: id,
+  roleId: z.string(),
   instanceId: id,
   // "group mzk-curators", or "default role".
   claim: z.string(),
@@ -51,7 +51,7 @@ export type Identity = z.infer<typeof identitySchema>;
 export const accessUserSchema = userSchema.extend({
   // Where an agent's proposals enter, which is why they go through review.
   entry: z.string().nullable(),
-  handRoleIds: z.array(id),
+  handRoleIds: z.array(z.string()),
   mappedRoles: z.array(mappedRoleSchema),
   groupIds: z.array(id),
   // None for an agent: it is created with its plugin and never logs in.
@@ -88,8 +88,8 @@ export const identityInstanceSchema = z.object({
   // The claim it returns as the user id; fixed once users exist (identity.md §1).
   userIdClaim: z.string(),
   // What a user first seen through it gets: null gives nothing, and they see "no access yet".
-  defaultRoleId: id.nullable(),
-  mappings: z.array(z.object({ claim: z.string(), roleId: id })),
+  defaultRoleId: z.string().nullable(),
+  mappings: z.array(z.object({ claim: z.string(), roleId: z.string() })),
   isLocal: z.boolean(),
   isEnabled: z.boolean(),
 });

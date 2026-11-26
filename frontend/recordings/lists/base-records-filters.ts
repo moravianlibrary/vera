@@ -75,7 +75,7 @@ function calls(profile: string, resource: "documents" | "requests", filters: rea
     {
       as: profile,
       method: "GET",
-      path: `${base}?limit=2&cursor=${resource === "documents" ? (profile === "reader" ? "D30" : "D3") : "D20"}`,
+      path: `${base}?limit=2&cursor=${resource === "documents" ? (profile === "reader" ? "00000016-0000-7000-8000-000000000030" : "00000016-0000-7000-8000-000000000003") : "00000016-0000-7000-8000-000000000020"}`,
       compare: "body",
     },
   ];

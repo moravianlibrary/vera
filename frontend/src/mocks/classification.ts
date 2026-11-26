@@ -20,7 +20,10 @@ const rules: Readonly<Record<string, (document: Document) => Answer | null>> = {
   PlaceOfPublication: (document) => {
     const title = document.title.toLocaleLowerCase("cs");
     return document.type === "Periodical" && moravianPlaces.some((place) => title.includes(place))
-      ? { categoryId: "c21", reason: "Periodical, Moravian place of publication" }
+      ? {
+          categoryId: "00000005-0000-7000-8000-000000000021",
+          reason: "Periodical, Moravian place of publication",
+        }
       : null;
   },
   MaterialType: (document) => materialLeaves[document.type] ?? null,

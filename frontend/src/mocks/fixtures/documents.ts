@@ -8,7 +8,7 @@ import { catalogPropertyValuesOf, documentPropertyValues } from "@/mocks/fixture
 
 const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[] = [
   {
-    id: "D1",
+    id: "00000016-0000-7000-8000-000000000001",
     catalogId: "MZK01-001284756",
     unit: {
       type: "volume-name",
@@ -57,7 +57,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D2",
+    id: "00000016-0000-7000-8000-000000000002",
     catalogId: "MZK01-001198432",
     unit: {
       type: "volume-number",
@@ -99,7 +99,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D3",
+    id: "00000016-0000-7000-8000-000000000003",
     catalogId: "MZK01-000998431",
     unit: {
       type: "volume-name",
@@ -114,7 +114,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         tier: 100,
         value: 1120,
         observedAt: "2026-06-18T09:00:00Z",
-        setBy: "u4",
+        setBy: "00000001-0000-7000-8000-000000000004",
       },
       {
         source: "catalog",
@@ -148,7 +148,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D4",
+    id: "00000016-0000-7000-8000-000000000004",
     catalogId: "MZK03-000112877",
     unit: null,
     title: "Kniha o Brně",
@@ -177,7 +177,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D5",
+    id: "00000016-0000-7000-8000-000000000005",
     catalogId: "MZK01-001452200",
     unit: {
       type: "barcode",
@@ -219,7 +219,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D6",
+    id: "00000016-0000-7000-8000-000000000006",
     catalogId: "MZK05-000004412",
     unit: null,
     title: "Graduál rajhradský",
@@ -231,7 +231,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         tier: 100,
         value: 244,
         observedAt: "2026-04-02T09:00:00Z",
-        setBy: "u1",
+        setBy: "00000001-0000-7000-8000-000000000001",
       },
     ],
     registryRecords: [
@@ -248,7 +248,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D7",
+    id: "00000016-0000-7000-8000-000000000007",
     catalogId: "MZK01-001300094",
     unit: {
       type: "volume-number",
@@ -280,7 +280,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D8",
+    id: "00000016-0000-7000-8000-000000000008",
     catalogId: "MZK01-001277001",
     unit: {
       type: "volume-name",
@@ -312,7 +312,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D9",
+    id: "00000016-0000-7000-8000-000000000009",
     catalogId: "MZK04-000067120",
     unit: null,
     title: "Mapa Moravy 1846",
@@ -330,7 +330,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D10",
+    id: "00000016-0000-7000-8000-000000000010",
     catalogId: "MZK03-000445012",
     unit: null,
     title: "Dějiny Velehradu",
@@ -359,7 +359,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D11",
+    id: "00000016-0000-7000-8000-000000000011",
     catalogId: "MZK01-001509888",
     unit: {
       type: "volume-number",
@@ -372,7 +372,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D12",
+    id: "00000016-0000-7000-8000-000000000012",
     catalogId: "MZK05-000009901",
     unit: null,
     title: "Kodex Gigas — fragment",
@@ -384,13 +384,13 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         tier: 100,
         value: 18,
         observedAt: "2026-05-28T09:00:00Z",
-        setBy: "u1",
+        setBy: "00000001-0000-7000-8000-000000000001",
       },
     ],
     registryRecords: [],
   },
   {
-    id: "D13",
+    id: "00000016-0000-7000-8000-000000000013",
     catalogId: "MZK01-001388120",
     unit: {
       type: "volume-name",
@@ -422,7 +422,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D14",
+    id: "00000016-0000-7000-8000-000000000014",
     catalogId: "MZK01-001290877",
     unit: {
       type: "volume-number",
@@ -454,7 +454,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D15",
+    id: "00000016-0000-7000-8000-000000000015",
     catalogId: "MZK01-001411903",
     unit: {
       type: "volume-number",
@@ -486,7 +486,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D16",
+    id: "00000016-0000-7000-8000-000000000016",
     catalogId: "MZK01-001355400",
     unit: {
       type: "volume-name",
@@ -518,7 +518,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D34",
+    id: "00000016-0000-7000-8000-000000000034",
     catalogId: "MZK01-001476310",
     unit: {
       type: "volume-number",
@@ -550,7 +550,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D35",
+    id: "00000016-0000-7000-8000-000000000035",
     catalogId: "MZK01-001502233",
     unit: {
       type: "volume-number",
@@ -563,7 +563,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D36",
+    id: "00000016-0000-7000-8000-000000000036",
     catalogId: "MZK03-000301144",
     unit: null,
     title: "Moravské hory a doly",
@@ -592,7 +592,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D37",
+    id: "00000016-0000-7000-8000-000000000037",
     catalogId: "MZK01-001250008",
     unit: {
       type: "volume-name",
@@ -624,7 +624,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D38",
+    id: "00000016-0000-7000-8000-000000000038",
     catalogId: "MZK01-001301550",
     unit: {
       type: "volume-number",
@@ -656,7 +656,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D39",
+    id: "00000016-0000-7000-8000-000000000039",
     catalogId: "MZK01-001420871",
     unit: {
       type: "volume-number",
@@ -688,7 +688,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D40",
+    id: "00000016-0000-7000-8000-000000000040",
     catalogId: "MZK01-001333912",
     unit: {
       type: "volume-name",
@@ -720,7 +720,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D41",
+    id: "00000016-0000-7000-8000-000000000041",
     catalogId: "MZK01-001345677",
     unit: {
       type: "volume-name",
@@ -752,7 +752,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D42",
+    id: "00000016-0000-7000-8000-000000000042",
     catalogId: "MZK01-001298430",
     unit: {
       type: "volume-name",
@@ -784,7 +784,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D43",
+    id: "00000016-0000-7000-8000-000000000043",
     catalogId: "MZK01-001180225",
     unit: {
       type: "volume-name",
@@ -816,7 +816,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D44",
+    id: "00000016-0000-7000-8000-000000000044",
     catalogId: "MZK01-001266104",
     unit: {
       type: "volume-number",
@@ -848,7 +848,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D45",
+    id: "00000016-0000-7000-8000-000000000045",
     catalogId: "MZK01-001401996",
     unit: {
       type: "volume-number",
@@ -880,7 +880,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D46",
+    id: "00000016-0000-7000-8000-000000000046",
     catalogId: "MZK03-000284560",
     unit: null,
     title: "Pověsti z Hané",
@@ -909,7 +909,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D47",
+    id: "00000016-0000-7000-8000-000000000047",
     catalogId: "MZK03-000512300",
     unit: null,
     title: "Brněnský průmysl 1900",
@@ -938,7 +938,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D48",
+    id: "00000016-0000-7000-8000-000000000048",
     catalogId: "MZK05-000006120",
     unit: null,
     title: "Žaltář olomoucký",
@@ -967,7 +967,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D49",
+    id: "00000016-0000-7000-8000-000000000049",
     catalogId: "MZK05-000007815",
     unit: null,
     title: "Kancionál brněnský",
@@ -996,7 +996,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D50",
+    id: "00000016-0000-7000-8000-000000000050",
     catalogId: "MZK01-000980112",
     unit: {
       type: "volume-name",
@@ -1028,7 +1028,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D51",
+    id: "00000016-0000-7000-8000-000000000051",
     catalogId: "MZK03-000120447",
     unit: null,
     title: "Moravský zemský zákoník",
@@ -1057,7 +1057,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D52",
+    id: "00000016-0000-7000-8000-000000000052",
     catalogId: "MZK01-000975530",
     unit: {
       type: "volume-name",
@@ -1089,7 +1089,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D53",
+    id: "00000016-0000-7000-8000-000000000053",
     catalogId: "MZK03-000044810",
     unit: null,
     title: "Herbář Mattioliho",
@@ -1118,7 +1118,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D54",
+    id: "00000016-0000-7000-8000-000000000054",
     catalogId: "MZK03-000051277",
     unit: null,
     title: "Kancionál Šamotulský",
@@ -1147,7 +1147,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D55",
+    id: "00000016-0000-7000-8000-000000000055",
     catalogId: "MZK04-000031002",
     unit: null,
     title: "Atlas Moravy 1890",
@@ -1176,7 +1176,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D56",
+    id: "00000016-0000-7000-8000-000000000056",
     catalogId: "MZK04-000029915",
     unit: null,
     title: "Plány města Brna 1825–1850",
@@ -1205,7 +1205,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D17",
+    id: "00000016-0000-7000-8000-000000000017",
     catalogId: "MZK03-000601877",
     unit: null,
     title: "Brno — plán regulace",
@@ -1215,7 +1215,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D20",
+    id: "00000016-0000-7000-8000-000000000020",
     catalogId: "MZK01-001622010",
     unit: {
       type: "volume-name",
@@ -1257,7 +1257,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D21",
+    id: "00000016-0000-7000-8000-000000000021",
     catalogId: "MZK01-001640055",
     unit: {
       type: "volume-number",
@@ -1289,7 +1289,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D22",
+    id: "00000016-0000-7000-8000-000000000022",
     catalogId: "MZK03-000556213",
     unit: null,
     title: "Průvodce Moravským krasem",
@@ -1318,7 +1318,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D23",
+    id: "00000016-0000-7000-8000-000000000023",
     catalogId: "MZK05-000011204",
     unit: null,
     title: "Herbář moravský",
@@ -1336,7 +1336,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D24",
+    id: "00000016-0000-7000-8000-000000000024",
     catalogId: "MZK01-001277001",
     unit: {
       type: "volume-name",
@@ -1349,7 +1349,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D25",
+    id: "00000016-0000-7000-8000-000000000025",
     catalogId: "MZK01-000998431",
     unit: {
       type: "volume-name",
@@ -1381,7 +1381,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D26",
+    id: "00000016-0000-7000-8000-000000000026",
     catalogId: "MZK01-000998431",
     unit: {
       type: "volume-name",
@@ -1413,7 +1413,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D27",
+    id: "00000016-0000-7000-8000-000000000027",
     catalogId: "MZK01-000998431",
     unit: {
       type: "volume-name",
@@ -1445,7 +1445,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D28",
+    id: "00000016-0000-7000-8000-000000000028",
     catalogId: "MZK01-000998431",
     unit: {
       type: "volume-name",
@@ -1477,7 +1477,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D29",
+    id: "00000016-0000-7000-8000-000000000029",
     catalogId: "MZK03-000556300",
     unit: {
       type: "volume-name",
@@ -1509,7 +1509,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D30",
+    id: "00000016-0000-7000-8000-000000000030",
     catalogId: "MZK03-000556300",
     unit: {
       type: "volume-name",
@@ -1541,7 +1541,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D31",
+    id: "00000016-0000-7000-8000-000000000031",
     catalogId: "MZK03-000612045",
     unit: {
       type: "volume-name",
@@ -1554,7 +1554,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     registryRecords: [],
   },
   {
-    id: "D32",
+    id: "00000016-0000-7000-8000-000000000032",
     catalogId: "MZK01-000211870",
     unit: {
       type: "volume-name",
@@ -1586,7 +1586,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
   },
   {
-    id: "D33",
+    id: "00000016-0000-7000-8000-000000000033",
     catalogId: "MZK01-000211870",
     unit: {
       type: "volume-name",
@@ -1628,9 +1628,9 @@ const catalogReadAt = (document: (typeof catalogDocuments)[number]) =>
 // DOC-relink: seed one dropped record and one replacement that has no matching unit in VERA.
 export const documents: readonly Document[] = catalogDocuments.map((document) => {
   const catalogState =
-    document.id === "D35"
+    document.id === "00000016-0000-7000-8000-000000000035"
       ? { kind: "gone" as const }
-      : document.id === "D1"
+      : document.id === "00000016-0000-7000-8000-000000000001"
         ? { kind: "replaced" as const, catalogId: "MZK01-001502234", documentId: null }
         : undefined;
   return {

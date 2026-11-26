@@ -66,12 +66,18 @@ describe("properties on the mock server", () => {
           }
         : role,
     );
-    expect(enterPropertyValue(admin(), "D4", "colour", { value: "red" })).toMatchObject({
+    expect(
+      enterPropertyValue(admin(), "00000016-0000-7000-8000-000000000004", "colour", {
+        value: "red",
+      }),
+    ).toMatchObject({
       value: { isRechecked: false },
     });
     deleteProperty(admin(), "colour");
     expect(
-      database.documents.find((document) => document.id === "D4")?.properties.map(({ key }) => key),
+      database.documents
+        .find((document) => document.id === "00000016-0000-7000-8000-000000000004")
+        ?.properties.map(({ key }) => key),
     ).not.toContain("colour");
     expect(
       database.roles.flatMap((role) => role.grants).map((grant) => grant.permission),
@@ -80,19 +86,34 @@ describe("properties on the mock server", () => {
 
   it("refuses an attempt's value once it is scanned (DOC-property-hand)", () => {
     // D12's current attempt is digitized.
-    expect(enterPropertyValue(admin(), "D12", "machines", { value: ["zeutschel"] })).toMatchObject({
+    expect(
+      enterPropertyValue(admin(), "00000016-0000-7000-8000-000000000012", "machines", {
+        value: ["zeutschel"],
+      }),
+    ).toMatchObject({
       refusal: { status: 409, code: "iteration.scanned" },
     });
-    expect(enterPropertyValue(admin(), "D5", "machines", { value: ["treventus"] })).toMatchObject({
+    expect(
+      enterPropertyValue(admin(), "00000016-0000-7000-8000-000000000005", "machines", {
+        value: ["treventus"],
+      }),
+    ).toMatchObject({
       value: { isRechecked: false },
     });
   });
 
   it("asks for property.<key>.edit and a value the property takes (PERM-property-edit)", () => {
     expect(
-      enterPropertyValue(resolveSession("curator"), "D4", "size", { value: "A4" }),
+      enterPropertyValue(
+        resolveSession("curator"),
+        "00000016-0000-7000-8000-000000000004",
+        "size",
+        { value: "A4" },
+      ),
     ).toMatchObject({ refusal: { status: 403 } });
-    expect(enterPropertyValue(admin(), "D4", "size", { value: "B7" })).toMatchObject({
+    expect(
+      enterPropertyValue(admin(), "00000016-0000-7000-8000-000000000004", "size", { value: "B7" }),
+    ).toMatchObject({
       refusal: { status: 422 },
     });
   });
@@ -102,22 +123,36 @@ describe("entering a property on several documents", () => {
   it("enters it document by document and says which refused (DOC-property-hand)", async () => {
     const { enterPropertyValues } = await import("@/mocks/properties");
     expect(
-      enterPropertyValues(resolveSession("admin"), ["D5", "D12"], "machines", {
-        value: ["bookeye"],
-      }),
+      enterPropertyValues(
+        resolveSession("admin"),
+        ["00000016-0000-7000-8000-000000000005", "00000016-0000-7000-8000-000000000012"],
+        "machines",
+        {
+          value: ["bookeye"],
+        },
+      ),
     ).toMatchObject({
-      value: { enteredCount: 1, refusals: [{ documentId: "D12" }] },
+      value: {
+        enteredCount: 1,
+        refusals: [{ documentId: "00000016-0000-7000-8000-000000000012" }],
+      },
     });
   });
 });
 
 describe("the predefined four's sources (DOC-property-predefined)", () => {
   it("holds what the catalog adapter read as sourced values", () => {
-    const document = database.documents.find((candidate) => candidate.id === "D1");
+    const document = database.documents.find(
+      (candidate) => candidate.id === "00000016-0000-7000-8000-000000000001",
+    );
     const titles = document?.properties.find((values) => values.key === "title");
     expect(titles?.sources).toEqual([
       expect.objectContaining({
-        source: { kind: "plugin", instanceId: "pi1", instanceName: "MZK Aleph" },
+        source: {
+          kind: "plugin",
+          instanceId: "00000010-0000-7000-8000-000000000001",
+          instanceName: "MZK Aleph",
+        },
         tier: 50,
         value: document?.title,
       }),
@@ -128,9 +163,13 @@ describe("the predefined four's sources (DOC-property-predefined)", () => {
   });
 
   it("records a recheck's reading with its own time, in place of the earlier one", () => {
-    const iteration = database.iterations.find((candidate) => candidate.id === "IT19");
+    const iteration = database.iterations.find(
+      (candidate) => candidate.id === "00000018-0000-7000-8000-000000000019",
+    );
     const before = new Date().toISOString();
-    expect(recheckIteration(admin(), "IT19", {})).toHaveProperty("value");
+    expect(recheckIteration(admin(), "00000018-0000-7000-8000-000000000019", {})).toHaveProperty(
+      "value",
+    );
     const document = database.documents.find((candidate) => candidate.id === iteration?.documentId);
     for (const key of ["title", "material_type", "shelf_mark"]) {
       const sources = document?.properties.find((values) => values.key === key)?.sources ?? [];

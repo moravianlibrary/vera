@@ -17,8 +17,9 @@ const document = (id: string): Document => ({
 });
 const request = (id: string, documentId: string): Request => ({
   id,
+  number: "1",
   documentId,
-  requesterId: "u1",
+  requesterId: "00000001-0000-7000-8000-000000000001",
   at: "2026-01-01T00:00:00Z",
   reason: null,
   batchId: "b1",
@@ -39,7 +40,7 @@ const store: RecordStore = {
   batches: [],
   requestCustodies: [
     {
-      id: "c1",
+      id: "00000005-0000-7000-8000-000000000001",
       name: "One",
       names: { en: "One" },
       description: "",
@@ -48,7 +49,7 @@ const store: RecordStore = {
       groupIds: [],
     },
     {
-      id: "c2",
+      id: "00000005-0000-7000-8000-000000000002",
       name: "Two",
       names: { en: "Two" },
       description: "",
@@ -66,14 +67,27 @@ const store: RecordStore = {
       groupIds: [],
     },
   ],
-  documents: [document("d1"), document("d2"), document("d3")],
+  documents: [
+    document("00000009-0000-7000-8000-000000000001"),
+    document("00000009-0000-7000-8000-000000000002"),
+    document("00000009-0000-7000-8000-000000000003"),
+  ],
   iterations: [],
-  requests: [request("r1", "d1"), request("r2", "d2"), request("r3", "d3")],
+  requests: [
+    request("r1", "00000009-0000-7000-8000-000000000001"),
+    request("r2", "00000009-0000-7000-8000-000000000002"),
+    request("r3", "00000009-0000-7000-8000-000000000003"),
+  ],
   statusLog: [],
   propertyDefinitions: [],
 };
 const plugins: RequestPlugins = {
-  placementsOf: (ask) => (ask.id === "r1" ? ["c1", "c2"] : ask.id === "r2" ? ["c1"] : []),
+  placementsOf: (ask) =>
+    ask.id === "r1"
+      ? ["00000005-0000-7000-8000-000000000001", "00000005-0000-7000-8000-000000000002"]
+      : ask.id === "r2"
+        ? ["00000005-0000-7000-8000-000000000001"]
+        : [],
   suggestionFor: () => null,
 };
 
@@ -82,8 +96,8 @@ describe("custody queries", () => {
     const counts = openProposalCountsByCustody(store, plugins);
     expect(counts).toEqual(
       new Map([
-        ["c1", 2],
-        ["c2", 1],
+        ["00000005-0000-7000-8000-000000000001", 2],
+        ["00000005-0000-7000-8000-000000000002", 1],
         ["fallback", 1],
       ]),
     );
@@ -94,9 +108,9 @@ describe("custody queries", () => {
           .placedByIds,
     ).toEqual([]);
     expect(
-      custodyImpactOf(store, plugins, "c1", [
-        { instanceId: "plugin-1", custodyId: "c1" },
-        { instanceId: "plugin-2", custodyId: "c2" },
+      custodyImpactOf(store, plugins, "00000005-0000-7000-8000-000000000001", [
+        { instanceId: "plugin-1", custodyId: "00000005-0000-7000-8000-000000000001" },
+        { instanceId: "plugin-2", custodyId: "00000005-0000-7000-8000-000000000002" },
       ]),
     ).toEqual({ openCount: 2, toFallbackCount: 1, ruleIds: ["plugin-1"] });
     expect(custodyImpactOf(store, plugins, "fallback", [])).toEqual({

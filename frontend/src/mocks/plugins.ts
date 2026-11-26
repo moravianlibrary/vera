@@ -9,6 +9,7 @@
 // `plugin.upload_code`'s: the package is read, by its file name here, and installed only when
 // asked; no instance moves with it.
 
+import { newId } from "@vera/contract/ids";
 import type {
   InstanceDraft,
   InstanceSettings,
@@ -379,12 +380,8 @@ export function createInstance(
     return configuration;
   }
 
-  const highest = Math.max(
-    0,
-    ...database.pluginInstances.map((instance) => Number.parseInt(instance.id.slice(2), 10) || 0),
-  );
   const instance: StoredPluginInstance = {
-    id: `pi${highest + 1}`,
+    id: newId(),
     name: draft.names.en ?? draft.names.cs ?? "",
     names: draft.names,
     implementationId: implementation.id,
@@ -828,7 +825,7 @@ export function readUpload(
 
   const upload: StoredUpload = {
     ...reading.value,
-    id: `up${database.pluginUploads.length + 1}`,
+    id: newId(),
     fileName,
     uploadedBy: session.user.id,
   };
@@ -949,14 +946,8 @@ export function installUpload(session: Session, uploadId: string): Outcome<Plugi
     return { value: publicImplementationOf(implementation) };
   }
 
-  const highest = Math.max(
-    0,
-    ...database.pluginImplementations.map((candidate) =>
-      Number.parseInt(candidate.id.slice(2), 10),
-    ),
-  );
   const implementation: StoredPluginImplementation = {
-    id: `pt${highest + 1}`,
+    id: upload.descriptorId,
     descriptorId: upload.descriptorId,
     name: upload.name,
     kind: upload.kind,

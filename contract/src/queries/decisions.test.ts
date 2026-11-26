@@ -18,6 +18,7 @@ const document = (id: string): Document => ({
 });
 const ask = (id: string, documentId: string, requesterId = "reader"): Request => ({
   id,
+  number: "1",
   documentId,
   requesterId,
   at: time,
@@ -40,15 +41,24 @@ const session: Session = {
   custodyCategoryIds: [],
   groupIds: [],
 };
-const plugins: RequestPlugins = { placementsOf: () => ["c1"], suggestionFor: () => null };
+const plugins: RequestPlugins = {
+  placementsOf: () => ["00000005-0000-7000-8000-000000000001"],
+  suggestionFor: () => null,
+};
 const approval = { categoryId: "leaf", priority: "Normal", rescanNote: null } as const;
-const bulk = { ...approval, excludedIds: ["d2"] };
+const bulk = { ...approval, excludedIds: ["00000009-0000-7000-8000-000000000002"] };
 let sequence = 0;
-const newId = (prefix: string) => `${prefix}-${++sequence}`;
+const newId = () => {
+  sequence += 1;
+  return `00000000-0000-7000-8000-${String(sequence).padStart(12, "0")}`;
+};
 
 function store(
-  requests: Request[] = [ask("r1", "d1"), ask("r2", "d1")],
-  documentIds = ["d1"],
+  requests: Request[] = [
+    ask("r1", "00000009-0000-7000-8000-000000000001"),
+    ask("r2", "00000009-0000-7000-8000-000000000001"),
+  ],
+  documentIds = ["00000009-0000-7000-8000-000000000001"],
 ): RecordStore {
   return {
     today: new Date(time),
@@ -61,7 +71,7 @@ function store(
     batches: [{ id: "b1" }],
     requestCustodies: [
       {
-        id: "c1",
+        id: "00000005-0000-7000-8000-000000000001",
         name: "Custody",
         description: "",
         isFallback: false,
@@ -79,7 +89,15 @@ function store(
 
 describe("decision plans", () => {
   test("approval plans one originating iteration and shared events for both asks", () => {
-    const planned = planApproval(store(), plugins, session, "d1", approval, new Date(time), newId);
+    const planned = planApproval(
+      store(),
+      plugins,
+      session,
+      "00000009-0000-7000-8000-000000000001",
+      approval,
+      new Date(time),
+      newId,
+    );
     expect("value" in planned).toBe(true);
     if (!("value" in planned)) return;
     const { writes } = planned.value;
@@ -109,10 +127,10 @@ describe("decision plans", () => {
       }),
     };
     const kept = planApproval(
-      store([ask("r1", "d1")]),
+      store([ask("r1", "00000009-0000-7000-8000-000000000001")]),
       suggestedPlugins,
       session,
-      "d1",
+      "00000009-0000-7000-8000-000000000001",
       approval,
       new Date(time),
       newId,
@@ -124,7 +142,7 @@ describe("decision plans", () => {
         kept: true,
       },
     });
-    const initial = store([ask("r1", "d1")]);
+    const initial = store([ask("r1", "00000009-0000-7000-8000-000000000001")]);
     const other = {
       ...initial,
       categories: [...initial.categories, { id: "other", name: "Other", parentId: null }],
@@ -133,7 +151,7 @@ describe("decision plans", () => {
       other,
       suggestedPlugins,
       session,
-      "d1",
+      "00000009-0000-7000-8000-000000000001",
       { ...approval, categoryId: "other" },
       new Date(time),
       newId,
@@ -142,10 +160,10 @@ describe("decision plans", () => {
       suggestion: { kept: false },
     });
     const absent = planApproval(
-      store([ask("r1", "d1")]),
+      store([ask("r1", "00000009-0000-7000-8000-000000000001")]),
       plugins,
       session,
-      "d1",
+      "00000009-0000-7000-8000-000000000001",
       approval,
       new Date(time),
       newId,
@@ -163,27 +181,56 @@ describe("decision plans", () => {
         { permission: "request.decide", scope: "custody" },
       ],
     };
-    const outsidePlugins: RequestPlugins = { ...plugins, placementsOf: () => ["c2"] };
+    const outsidePlugins: RequestPlugins = {
+      ...plugins,
+      placementsOf: () => ["00000005-0000-7000-8000-000000000002"],
+    };
     expect(
-      planApproval(store(), outsidePlugins, outside, "d1", approval, new Date(time), newId),
+      planApproval(
+        store(),
+        outsidePlugins,
+        outside,
+        "00000009-0000-7000-8000-000000000001",
+        approval,
+        new Date(time),
+        newId,
+      ),
     ).toMatchObject({ refusal: { status: 403, code: "proposal.outside_request_custody" } });
     const decided = store([
       {
-        ...ask("r1", "d1"),
+        ...ask("r1", "00000009-0000-7000-8000-000000000001"),
         decision: "Denied",
         decline: { actorId: "reader", at: time, publicText: "No", internalText: null },
       } as Request,
     ]);
     expect(
-      planApproval(decided, plugins, session, "d1", approval, new Date(time), newId),
+      planApproval(
+        decided,
+        plugins,
+        session,
+        "00000009-0000-7000-8000-000000000001",
+        approval,
+        new Date(time),
+        newId,
+      ),
     ).toMatchObject({ refusal: { status: 409, code: "proposal.decided" } });
-    const checking = store([{ ...ask("r1", "d1"), checkedAt: null }]);
+    const checking = store([
+      { ...ask("r1", "00000009-0000-7000-8000-000000000001"), checkedAt: null },
+    ]);
     expect(
-      planApproval(checking, plugins, session, "d1", approval, new Date(time), newId),
+      planApproval(
+        checking,
+        plugins,
+        session,
+        "00000009-0000-7000-8000-000000000001",
+        approval,
+        new Date(time),
+        newId,
+      ),
     ).toMatchObject({ refusal: { status: 409, code: "proposal.checks_pending" } });
     const rescan = store([
       {
-        ...ask("r1", "d1"),
+        ...ask("r1", "00000009-0000-7000-8000-000000000001"),
         existingCopies: [
           {
             source: "A",
@@ -197,7 +244,15 @@ describe("decision plans", () => {
       },
     ]);
     expect(
-      planApproval(rescan, plugins, session, "d1", approval, new Date(time), newId),
+      planApproval(
+        rescan,
+        plugins,
+        session,
+        "00000009-0000-7000-8000-000000000001",
+        approval,
+        new Date(time),
+        newId,
+      ),
     ).toMatchObject({ refusal: { status: 422, code: "proposal.rescan_reason_missing" } });
   });
 
@@ -206,7 +261,7 @@ describe("decision plans", () => {
       store(),
       plugins,
       session,
-      "d1",
+      "00000009-0000-7000-8000-000000000001",
       { publicText: "Public", internalText: "Internal" },
       new Date(time),
     );
@@ -218,14 +273,30 @@ describe("decision plans", () => {
 
   test("withdrawal distinguishes another person's ask from the caller's pending ask", () => {
     expect(
-      planWithdrawal(store([ask("r1", "d1", "someone")]), session, "d1", new Date(time)),
+      planWithdrawal(
+        store([ask("r1", "00000009-0000-7000-8000-000000000001", "someone")]),
+        session,
+        "00000009-0000-7000-8000-000000000001",
+        new Date(time),
+      ),
     ).toMatchObject({ refusal: { status: 404, code: "request.not_asked" } });
-    const planned = planWithdrawal(store([ask("r1", "d1")]), session, "d1", new Date(time));
+    const planned = planWithdrawal(
+      store([ask("r1", "00000009-0000-7000-8000-000000000001")]),
+      session,
+      "00000009-0000-7000-8000-000000000001",
+      new Date(time),
+    );
     expect("value" in planned && planned.value.writes.requests[0]?.decision).toBe("Withdrawn");
   });
 
   test("bulk approval plans eligible rows, skips an excluded row, and leaves the store unchanged", () => {
-    const records = store([ask("r1", "d1"), ask("r2", "d2")], ["d1", "d2"]);
+    const records = store(
+      [
+        ask("r1", "00000009-0000-7000-8000-000000000001"),
+        ask("r2", "00000009-0000-7000-8000-000000000002"),
+      ],
+      ["00000009-0000-7000-8000-000000000001", "00000009-0000-7000-8000-000000000002"],
+    );
     const before = structuredClone(records);
     const planned = planBulkApproval(records, plugins, session, "b1", bulk, new Date(time), newId);
     expect("value" in planned && planned.value.result.approvedCount).toBe(1);

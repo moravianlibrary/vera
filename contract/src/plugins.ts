@@ -36,7 +36,7 @@ export const pluginVersionSchema = z.object({
   contractVersion: z.string(),
   signer: z.string(),
   installedAt: day,
-  installedBy: id,
+  installedBy: z.uuid(),
   triggers: z.array(pluginTriggerSchema),
   declares: declarationsSchema,
   configFields: z.array(configFieldSchema),
@@ -116,7 +116,7 @@ export const instanceSettingsSchema = z.discriminatedUnion("kind", [
 export type InstanceSettings = z.infer<typeof instanceSettingsSchema>;
 
 export const pluginInstanceDetailSchema = z.object({
-  id,
+  id: z.uuid(),
   name: z.string(),
   names: namesSchema,
   implementationId: id,
@@ -128,7 +128,7 @@ export const pluginInstanceDetailSchema = z.object({
   configuration: z.record(z.string(), z.string()),
   secretsSet: z.array(z.string()),
   // The category subtree it serves; null for all of them.
-  linkedCategoryId: id.nullable(),
+  linkedCategoryId: z.uuid().nullable(),
   // PLG-bases: the catalog bases whose records it reads; none for every record.
   catalogBases: z.array(catalogBaseSchema),
   // PLG-api-session; null for VERA's default.
@@ -140,11 +140,11 @@ export const pluginInstanceDetailSchema = z.object({
   isPredefined: z.boolean(),
   // Its tiers, copy states and agent (PLG-upgrade).
   policy: instancePolicySchema,
-  createdBy: id,
+  createdBy: z.uuid(),
   createdAt: day,
   schedules: z.array(
     z.object({
-      id,
+      id: z.uuid(),
       name: z.string(),
       names: namesSchema,
       cadence: cadenceSchema,
@@ -152,7 +152,7 @@ export const pluginInstanceDetailSchema = z.object({
     }),
   ),
   // Hooks tied to this Delivery channel, including paused subscriptions.
-  hooks: z.array(z.object({ id, name: z.string(), state: z.enum(["active", "paused"]) })),
+  hooks: z.array(z.object({ id: z.uuid(), name: z.string(), state: z.enum(["active", "paused"]) })),
   // The latest few on Tasks, newest first.
   recentRuns: z.array(
     runSchema.pick({
@@ -219,7 +219,7 @@ export const pluginImpactSchema = z.object({
   // A Delivery channel: active hooks whose sending stops while it is off, counted for anyone and
   // named for whoever may read hooks (PLG-delivery-hooks).
   hookCount: count,
-  hooks: z.array(z.object({ id: z.string(), name: z.string() })),
+  hooks: z.array(z.object({ id: z.uuid(), name: z.string() })),
 });
 
 export type PluginImpact = z.infer<typeof pluginImpactSchema>;
@@ -252,7 +252,7 @@ export type InstanceUpgrade = z.infer<typeof instanceUpgradeSchema>;
 
 // What the server read from an uploaded package, before anything is installed (§2.1, §2.6).
 export const uploadReadingSchema = z.object({
-  id,
+  id: z.uuid(),
   fileName: z.string(),
   descriptorId: z.string(),
   name: z.string(),

@@ -5,9 +5,9 @@ import { describe, expect, it } from "vitest";
 import { groupsOf } from "@/components/data-table";
 
 const rows = [
-  { id: "pi1", kind: "Catalog", implementation: "Aleph" },
-  { id: "pi2", kind: "Catalog", implementation: "Aleph" },
-  { id: "pi4", kind: "Registry", implementation: "Kramerius" },
+  { id: "00000010-0000-7000-8000-000000000001", kind: "Catalog", implementation: "Aleph" },
+  { id: "00000010-0000-7000-8000-000000000002", kind: "Catalog", implementation: "Aleph" },
+  { id: "00000010-0000-7000-8000-000000000004", kind: "Registry", implementation: "Kramerius" },
 ];
 
 describe("groupsOf", () => {

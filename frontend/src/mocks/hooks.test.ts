@@ -33,14 +33,18 @@ describe("hook event collection", () => {
 
   it("matches a Documents category subtree using the subject, without caller access", () => {
     const template = database.hooks[0];
-    const inside = database.iterations.find((iteration) => iteration.categoryId === "c21");
-    const outside = database.iterations.find((iteration) => iteration.categoryId === "c11");
+    const inside = database.iterations.find(
+      (iteration) => iteration.categoryId === "00000005-0000-7000-8000-000000000021",
+    );
+    const outside = database.iterations.find(
+      (iteration) => iteration.categoryId === "00000005-0000-7000-8000-000000000011",
+    );
     if (!template || !inside || !outside) throw new Error("Missing category fixtures");
     const hook = {
       ...template,
       id: "condition-test",
       events: ["iteration.published" as const],
-      conditions: { documents: { category: "c2" } },
+      conditions: { documents: { category: "00000005-0000-7000-8000-000000000002" } },
       batch: null,
     };
     database.hooks.push(hook);
@@ -88,7 +92,7 @@ describe("hook event collection", () => {
     const added = database.hookDeliveries.slice(before);
     expect(added).toHaveLength(1);
     expect(added[0]).toMatchObject({
-      hookId: "H-02",
+      hookId: "00000020-0000-7000-8000-aaaaaaaaaa02",
       subjects: ["R-new-1", "R-new-2"],
       events: ["request.approved", "request.declined"],
       state: "waiting",
@@ -100,7 +104,9 @@ describe("hook event collection", () => {
     const before = database.hookDeliveries.length;
     recordHookEvent("list.created", "L-new", "/incoming", "A new list");
     expect(
-      database.hookDeliveries.slice(before).some((delivery) => delivery.hookId === "H-04"),
+      database.hookDeliveries
+        .slice(before)
+        .some((delivery) => delivery.hookId === "00000020-0000-7000-8000-aaaaaaaaaa04"),
     ).toBe(false);
   });
 });

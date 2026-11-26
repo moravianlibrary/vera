@@ -21,6 +21,7 @@ import type {
   RoleImpact,
   UserGroups,
 } from "@vera/contract/access";
+import { newId } from "@vera/contract/ids";
 import {
   accessProposalsOf,
   custodyImpactOf,
@@ -351,10 +352,7 @@ export function addLocalAccountUser(
   username: string,
   roleIds: string[],
 ): AccessUser {
-  const id = nextIdOf(
-    "u",
-    database.users.map((user) => user.id),
-  );
+  const id = newId();
   database.users = [...database.users, { id, name, kind: "person", email: email || null }];
   database.userAccess = {
     ...database.userAccess,
@@ -671,10 +669,7 @@ export function createGroup(session: Session, draft: RecordDraft): Outcome<Acces
   }
 
   const group: AccessGroup = {
-    id: nextIdOf(
-      "g",
-      database.groups.map(({ id }) => id),
-    ),
+    id: newId(),
     ...draft,
     memberIds: [],
     categoryIds: [],
@@ -748,10 +743,7 @@ export function createCustody(session: Session, draft: CustodyDraft): Outcome<Cu
   }
 
   const custody: StoredRequestCustody = {
-    id: nextIdOf(
-      "pc",
-      database.requestCustodies.map(({ id }) => id),
-    ),
+    id: newId(),
     ...draft,
     name: storedName(draft.names),
     isFallback: false,

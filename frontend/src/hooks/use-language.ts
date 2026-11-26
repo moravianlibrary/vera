@@ -4,7 +4,6 @@ import type { Language } from "@vera/contract/user-settings";
 import { useEffect } from "react";
 import { useUserSettingsMutation, useUserSettingsQuery } from "@/hooks/use-user-settings-query";
 import { i18n } from "@/i18n";
-import { queryClient } from "@/lib/query-client";
 import {
   forgetLoginLanguagePick,
   keepLanguage,
@@ -12,6 +11,7 @@ import {
   languageToSave,
   loginLanguagePick,
 } from "@/i18n/language";
+import { queryClient } from "@/lib/query-client";
 
 export function useLanguage() {
   const { data: settings } = useUserSettingsQuery();

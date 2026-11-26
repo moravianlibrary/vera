@@ -9,9 +9,9 @@ export default {
         {
           as: "curator",
           method: "POST",
-          path: "/api/requests/D20/approve",
+          path: "/api/requests/00000016-0000-7000-8000-000000000020/approve",
           requestBody: {
-            categoryId: "c21",
+            categoryId: "00000005-0000-7000-8000-000000000021",
             priority: "Normal",
             rescanNote: null,
           },
@@ -20,7 +20,7 @@ export default {
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests/D20",
+          path: "/api/requests/00000016-0000-7000-8000-000000000020",
           compare: "body",
         },
         {
@@ -32,7 +32,7 @@ export default {
         {
           as: "reader",
           method: "GET",
-          path: "/api/documents/D20?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000020?perspective=my",
           compare: "body",
         },
       ],
@@ -43,7 +43,7 @@ export default {
         {
           as: "curator",
           method: "POST",
-          path: "/api/requests/D25/decline",
+          path: "/api/requests/00000016-0000-7000-8000-000000000025/decline",
           requestBody: {
             publicText: "This title is already being digitized.",
             internalText: "The archive confirmed the planned run.",
@@ -53,13 +53,13 @@ export default {
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests/D25",
+          path: "/api/requests/00000016-0000-7000-8000-000000000025",
           compare: "body",
         },
         {
           as: "staff",
           method: "GET",
-          path: "/api/documents/D25?perspective=my",
+          path: "/api/documents/00000016-0000-7000-8000-000000000025?perspective=my",
           compare: "body",
         },
       ],
@@ -70,7 +70,7 @@ export default {
         {
           as: "reader",
           method: "POST",
-          path: "/api/requests/D21/withdraw",
+          path: "/api/requests/00000016-0000-7000-8000-000000000021/withdraw",
           compare: "body",
         },
         {
@@ -82,13 +82,13 @@ export default {
         {
           as: "reader",
           method: "POST",
-          path: "/api/requests/D21/withdraw",
+          path: "/api/requests/00000016-0000-7000-8000-000000000021/withdraw",
           compare: "body",
         },
         {
           as: "reader",
           method: "POST",
-          path: "/api/requests/D2/withdraw",
+          path: "/api/requests/00000016-0000-7000-8000-000000000002/withdraw",
           compare: "body",
         },
       ],
@@ -99,18 +99,18 @@ export default {
         {
           as: "curator",
           method: "POST",
-          path: "/api/requests/batches/B-0143/approve",
+          path: "/api/requests/batches/00000014-0000-7000-8000-000000000143/approve",
           requestBody: {
-            categoryId: "c21",
+            categoryId: "00000005-0000-7000-8000-000000000021",
             priority: "Normal",
-            excludedIds: ["D28"],
+            excludedIds: ["00000016-0000-7000-8000-000000000028"],
           },
           compare: "body",
         },
         {
           as: "curator",
           method: "GET",
-          path: "/api/requests?group=batch&batch=B-0143",
+          path: "/api/requests?group=batch&batch=00000014-0000-7000-8000-000000000143",
           compare: "body",
         },
       ],
@@ -121,9 +121,9 @@ export default {
         {
           as: "curator",
           method: "POST",
-          path: "/api/requests/D22/approve",
+          path: "/api/requests/00000016-0000-7000-8000-000000000022/approve",
           requestBody: {
-            categoryId: "c21",
+            categoryId: "00000005-0000-7000-8000-000000000021",
             priority: "Normal",
             rescanNote: null,
           },
@@ -132,9 +132,9 @@ export default {
         {
           as: "curator",
           method: "POST",
-          path: "/api/requests/D24/approve",
+          path: "/api/requests/00000016-0000-7000-8000-000000000024/approve",
           requestBody: {
-            categoryId: "c21",
+            categoryId: "00000005-0000-7000-8000-000000000021",
             priority: "Normal",
             rescanNote: null,
           },
@@ -143,9 +143,9 @@ export default {
         {
           as: "reader",
           method: "POST",
-          path: "/api/requests/D25/approve",
+          path: "/api/requests/00000016-0000-7000-8000-000000000025/approve",
           requestBody: {
-            categoryId: "c21",
+            categoryId: "00000005-0000-7000-8000-000000000021",
             priority: "Normal",
             rescanNote: null,
           },

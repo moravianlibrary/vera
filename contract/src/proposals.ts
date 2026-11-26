@@ -8,7 +8,7 @@ import { identifierTypeRuleSchema, identifierTypeSchema } from "@vera/domain/ide
 import { z } from "zod";
 import { recordStatusSchema } from "./documents";
 
-const namedSchema = z.object({ id: z.string(), name: z.string() });
+const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 
 // What the server returns about rate limits for the current user.
 export const rateLimitStatusSchema = z.object({
@@ -54,12 +54,12 @@ export const proposalCheckSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("inVera"),
     ...found,
-    documentId: z.string(),
+    documentId: z.uuid(),
     status: recordStatusSchema,
     preview: proposalPreview,
   }),
   // The caller already asks for it; skipped.
-  z.object({ kind: z.literal("mine"), ...found, documentId: z.string() }),
+  z.object({ kind: z.literal("mine"), ...found, documentId: z.uuid() }),
   // A record of several volumes or issues, and none given: nothing until one is picked.
   z.object({
     kind: z.literal("whichUnit"),
@@ -85,12 +85,12 @@ export const proposalDraftSchema = z.object({
   items: z.array(proposalItemSchema.extend({ reason: z.string().nullable() })).min(1),
   // For every item without its own.
   reason: z.string().nullable(),
-  projectId: z.string().nullable(),
+  projectId: z.uuid().nullable(),
   // Null leaves the name to the server: when the batch was submitted (ENT-batch).
   batchName: z.string().nullable(),
   // Approve the new items with no copy at once; `request.decide` (LC-REQ-approve-now).
-  approval: z.object({ categoryId: z.string(), priority: prioritySchema }).nullable(),
-  entrySourceId: z.string().nullable().default(null),
+  approval: z.object({ categoryId: z.uuid(), priority: prioritySchema }).nullable(),
+  entrySourceId: z.uuid().nullable().default(null),
 });
 
 export type ProposalDraft = z.infer<typeof proposalDraftSchema>;
@@ -164,7 +164,7 @@ export const proposalSettingsSchema = z.object({
   linkCatalogs: z.array(namedSchema.extend({ opacUrl: z.url().nullable() })),
   // Enabled EntryLink instances and the origins *Back to …* may return to (ACT-entry-link).
   entrySources: z.array(
-    z.object({ id: z.string(), name: z.string(), allowedOrigins: z.array(z.string()) }),
+    z.object({ id: z.uuid(), name: z.string(), allowedOrigins: z.array(z.string()) }),
   ),
   // An enabled Input instance reads barcodes from the camera; a hardware scanner needs none.
   canScanWithCamera: z.boolean(),
@@ -182,14 +182,14 @@ export const entryAskSchema = z.object({
   identifier: z.object({ value: z.string(), type: z.string() }).nullable(),
   unit: z.string().nullable(),
   reason: z.string().nullable(),
-  sourceId: z.string().nullable(),
+  sourceId: z.uuid().nullable(),
   returnTo: z.string().nullable(),
 });
 
 export type EntryAsk = z.infer<typeof entryAskSchema>;
 export const entryAnswerSchema = z.object({ ask: entryAskSchema, returnTo: z.url().nullable() });
 export const entryRequestSchema = z.object({
-  sourceId: z.string(),
+  sourceId: z.uuid(),
   parameters: z.record(z.string(), z.string()),
   page: z.url().nullable(),
 });

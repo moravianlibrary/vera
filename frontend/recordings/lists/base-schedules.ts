@@ -50,17 +50,18 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "RDCZ — nightly check" },
-            instanceId: "pi5",
+            instanceId: "00000010-0000-7000-8000-000000000005",
             cadence: { every: "day", at: "03:30" },
             overlap: "wait",
           },
           compare: "body",
+          capture: "$NEW_SCHEDULE",
         },
         { as: "admin", method: "GET", path: "/api/schedules?range=day", compare: "body" },
         {
           as: "admin",
           method: "PUT",
-          path: "/api/schedules/s8",
+          path: "/api/schedules/$NEW_SCHEDULE",
           requestBody: {
             names: { en: "RDCZ — weekly check" },
             cadence: { every: "week", weekday: 0, at: "04:00" },
@@ -69,11 +70,17 @@ export default {
           compare: "body",
         },
         { as: "admin", method: "GET", path: "/api/schedules?range=day", compare: "body" },
-        { as: "admin", method: "PUT", path: "/api/schedules/s8", requestBody: {}, compare: "code" },
         {
           as: "admin",
           method: "PUT",
-          path: "/api/schedules/s8",
+          path: "/api/schedules/$NEW_SCHEDULE",
+          requestBody: {},
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "PUT",
+          path: "/api/schedules/$NEW_SCHEDULE",
           requestBody: {
             names: { en: "Quarterly" },
             cadence: { every: "quarter", at: "00:00" },
@@ -84,7 +91,7 @@ export default {
         {
           as: "admin",
           method: "PUT",
-          path: "/api/schedules/s8",
+          path: "/api/schedules/$NEW_SCHEDULE",
           requestBody: {
             names: { en: "Too frequent" },
             cadence: { every: "minutes", interval: 3 },
@@ -98,7 +105,7 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "Too frequent" },
-            instanceId: "pi5",
+            instanceId: "00000010-0000-7000-8000-000000000005",
             cadence: { every: "minutes", interval: 3 },
             overlap: "wait",
           },
@@ -110,7 +117,7 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "Quarterly" },
-            instanceId: "pi5",
+            instanceId: "00000010-0000-7000-8000-000000000005",
             cadence: { every: "quarter", at: "00:00" },
             overlap: "wait",
           },
@@ -122,7 +129,7 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "Not schedulable" },
-            instanceId: "pi14",
+            instanceId: "00000010-0000-7000-8000-000000000014",
             cadence: { every: "day", at: "03:30" },
             overlap: "wait",
           },
@@ -134,7 +141,7 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "Invalid" },
-            instanceId: "pi5",
+            instanceId: "00000010-0000-7000-8000-000000000005",
             cadence: {},
             overlap: "wait",
           },
@@ -146,7 +153,7 @@ export default {
           path: "/api/schedules",
           requestBody: {
             names: { en: "Denied" },
-            instanceId: "pi5",
+            instanceId: "00000010-0000-7000-8000-000000000005",
             cadence: { every: "day", at: "03:30" },
             overlap: "wait",
           },
@@ -160,7 +167,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/schedules/s3/pause",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000003/pause",
           requestBody: { reason: "RDCZ maintenance window." },
           compare: "body",
         },
@@ -168,7 +175,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/schedules/s3/resume",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000003/resume",
           requestBody: {},
           compare: "body",
         },
@@ -176,14 +183,14 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/schedules/s7/pause",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000007/pause",
           requestBody: { reason: "Already paused." },
           compare: "code",
         },
         {
           as: "admin",
           method: "POST",
-          path: "/api/schedules/s3/resume",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000003/resume",
           requestBody: {},
           compare: "code",
         },
@@ -195,7 +202,7 @@ export default {
         {
           as: "admin",
           method: "POST",
-          path: "/api/schedules/s3/run",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000003/run",
           requestBody: {},
           compare: "body",
         },
@@ -203,7 +210,7 @@ export default {
         {
           as: "reader",
           method: "POST",
-          path: "/api/schedules/s3/run",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000003/run",
           requestBody: {},
           compare: "code",
         },
@@ -212,9 +219,19 @@ export default {
     {
       name: "delete-schedule",
       calls: [
-        { as: "admin", method: "DELETE", path: "/api/schedules/s4", compare: "body" },
+        {
+          as: "admin",
+          method: "DELETE",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000004",
+          compare: "body",
+        },
         { as: "admin", method: "GET", path: "/api/schedules?range=day", compare: "body" },
-        { as: "curator", method: "DELETE", path: "/api/schedules/s4", compare: "code" },
+        {
+          as: "curator",
+          method: "DELETE",
+          path: "/api/schedules/00000012-0000-7000-8000-000000000004",
+          compare: "code",
+        },
       ],
     },
   ],

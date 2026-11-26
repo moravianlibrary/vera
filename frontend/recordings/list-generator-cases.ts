@@ -8,8 +8,22 @@ const base: GenerateInput = {
   intention: { id: "I1", name: "Case intention" },
   hasMix: true,
   leaves: [
-    { id: "c1", name: "North", parentId: "top", topCategoryId: "top", share: 50, nodeId: null },
-    { id: "c2", name: "South", parentId: "top", topCategoryId: "top", share: 50, nodeId: null },
+    {
+      id: "00000005-0000-7000-8000-000000000001",
+      name: "North",
+      parentId: "top",
+      topCategoryId: "top",
+      share: 50,
+      nodeId: null,
+    },
+    {
+      id: "00000005-0000-7000-8000-000000000002",
+      name: "South",
+      parentId: "top",
+      topCategoryId: "top",
+      share: 50,
+      nodeId: null,
+    },
   ],
   nodes: [],
   pool: [],
@@ -31,13 +45,26 @@ const cases: Array<{
 }> = [
   {
     name: "no-mix-slack",
-    input: { ...base, hasMix: false, pool: [item("a", "c1", 40), item("b", "c2", 30)] },
+    input: {
+      ...base,
+      hasMix: false,
+      pool: [
+        item("a", "00000005-0000-7000-8000-000000000001", 40),
+        item("b", "00000005-0000-7000-8000-000000000002", 30),
+      ],
+    },
     configuration: {},
     isAdvisor: false,
   },
   {
     name: "mix-filled",
-    input: { ...base, pool: [item("a", "c1", 50), item("b", "c2", 50)] },
+    input: {
+      ...base,
+      pool: [
+        item("a", "00000005-0000-7000-8000-000000000001", 50),
+        item("b", "00000005-0000-7000-8000-000000000002", 50),
+      ],
+    },
     configuration: {},
     isAdvisor: false,
   },
@@ -47,16 +74,30 @@ const cases: Array<{
       ...base,
       leaves: [
         ...base.leaves,
-        { id: "c3", name: "East", parentId: "top", topCategoryId: "top", share: 0, nodeId: null },
+        {
+          id: "00000005-0000-7000-8000-000000000003",
+          name: "East",
+          parentId: "top",
+          topCategoryId: "top",
+          share: 0,
+          nodeId: null,
+        },
       ],
-      pool: [item("a", "c1", 20), item("b", "c2", 30)],
+      pool: [
+        item("a", "00000005-0000-7000-8000-000000000001", 20),
+        item("b", "00000005-0000-7000-8000-000000000002", 30),
+      ],
     },
     configuration: {},
     isAdvisor: false,
   },
   {
     name: "top-category-left-out",
-    input: { ...base, topCategoryIds: ["other"], pool: [item("a", "c1", 40)] },
+    input: {
+      ...base,
+      topCategoryIds: ["other"],
+      pool: [item("a", "00000005-0000-7000-8000-000000000001", 40)],
+    },
     configuration: {},
     isAdvisor: false,
   },
@@ -67,7 +108,7 @@ const cases: Array<{
       nodes: [{ id: "n1", share: 100 }],
       leaves: base.leaves.map((leaf) => ({ ...leaf, nodeId: "n1" })),
       allocation: { n1: 80 },
-      pool: [item("a", "c1", 20)],
+      pool: [item("a", "00000005-0000-7000-8000-000000000001", 20)],
     },
     configuration: {},
     isAdvisor: false,
@@ -76,27 +117,38 @@ const cases: Array<{
     name: "members-count-toward-goal",
     input: {
       ...base,
-      members: [{ iteration: iteration("m", "c1"), pages: 50 }],
-      pool: [item("a", "c2", 50)],
+      members: [{ iteration: iteration("m", "00000005-0000-7000-8000-000000000001"), pages: 50 }],
+      pool: [item("a", "00000005-0000-7000-8000-000000000002", 50)],
     },
     configuration: {},
     isAdvisor: false,
   },
   {
     name: "tolerance-ten-percent",
-    input: { ...base, pool: [item("a", "c1", 55), item("b", "c2", 55)] },
+    input: {
+      ...base,
+      pool: [
+        item("a", "00000005-0000-7000-8000-000000000001", 55),
+        item("b", "00000005-0000-7000-8000-000000000002", 55),
+      ],
+    },
     configuration: { tolerance: "10%" },
     isAdvisor: false,
   },
   {
     name: "advisor-with-reason",
-    input: { ...base, pool: [item("IT3", "c1", 50)] },
+    input: {
+      ...base,
+      pool: [
+        item("00000018-0000-7000-8000-000000000003", "00000005-0000-7000-8000-000000000001", 50),
+      ],
+    },
     configuration: {},
     isAdvisor: true,
   },
   {
     name: "advisor-without-reason",
-    input: { ...base, pool: [item("unknown", "c1", 50)] },
+    input: { ...base, pool: [item("unknown", "00000005-0000-7000-8000-000000000001", 50)] },
     configuration: {},
     isAdvisor: true,
   },

@@ -6,25 +6,25 @@
       "name": "a-curator-approves-multi-ask-row",
       "calls": [
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "POST",
-          "path": "/api/requests/D20/approve",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000020/approve",
           "status": 200,
           "requestBody": {
-            "categoryId": "c21",
+            "categoryId": "00000005-0000-7000-8000-000000000021",
             "priority": "Normal",
             "rescanNote": null
           },
           "body": {
-            "documentId": "<D1>",
+            "documentId": "<U1>",
             "decision": "Approved",
             "askCount": 4
           }
         },
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "GET",
-          "path": "/api/requests/D20",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000020",
           "status": 404,
           "body": {
             "type": "https://vera.mzk.cz/problems/not_found",
@@ -35,7 +35,7 @@
           }
         },
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "GET",
           "path": "/api/requests?decision=Approved",
           "status": 200,
@@ -44,7 +44,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D2>",
+                    "id": "<U2>",
                     "catalogId": "MZK01-001640055",
                     "unit": {
                       "type": "volume-number",
@@ -81,7 +81,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -97,7 +97,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -113,7 +113,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -128,12 +128,13 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R1>",
-                      "documentId": "<D2>",
-                      "requesterId": "u5",
+                      "id": "<U4>",
+                      "number": "<R1>",
+                      "documentId": "<U2>",
+                      "requesterId": "<U5>",
                       "at": "<time>",
                       "reason": "Regional history project, would like the full run.",
-                      "batchId": "<B1>",
+                      "batchId": "<U6>",
                       "projectId": null,
                       "existingCopies": [],
                       "checkedAt": null,
@@ -144,14 +145,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": null
               },
               {
                 "record": {
                   "document": {
-                    "id": "<D3>",
+                    "id": "<U8>",
                     "catalogId": "MZK03-000556300",
                     "unit": {
                       "type": "volume-name",
@@ -188,7 +189,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -204,7 +205,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -220,7 +221,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -235,13 +236,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R2>",
-                      "documentId": "<D3>",
-                      "requesterId": "u5",
+                      "id": "<U9>",
+                      "number": "<R2>",
+                      "documentId": "<U8>",
+                      "requesterId": "<U5>",
                       "at": "<time>",
                       "reason": "The local history society is indexing Brno almanacs.",
-                      "batchId": "<B2>",
-                      "projectId": "p8",
+                      "batchId": "<U10>",
+                      "projectId": "<U11>",
                       "existingCopies": [
                         {
                           "source": "Kramerius",
@@ -260,13 +262,13 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -274,7 +276,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D4>",
+                    "id": "<U14>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -311,7 +313,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -327,7 +329,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -343,7 +345,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -358,13 +360,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R3>",
-                      "documentId": "<D4>",
-                      "requesterId": "u4",
+                      "id": "<U15>",
+                      "number": "<R3>",
+                      "documentId": "<U14>",
+                      "requesterId": "<U16>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B3>",
-                      "projectId": "p1",
+                      "batchId": "<U17>",
+                      "projectId": "<U18>",
                       "existingCopies": [],
                       "checkedAt": "<time>",
                       "decision": "Pending",
@@ -374,14 +377,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U19>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -389,7 +392,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D5>",
+                    "id": "<U20>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -426,7 +429,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -442,7 +445,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -458,7 +461,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -473,13 +476,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R4>",
-                      "documentId": "<D5>",
-                      "requesterId": "u4",
+                      "id": "<U21>",
+                      "number": "<R4>",
+                      "documentId": "<U20>",
+                      "requesterId": "<U16>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B3>",
-                      "projectId": "p1",
+                      "batchId": "<U17>",
+                      "projectId": "<U18>",
                       "existingCopies": [],
                       "checkedAt": "<time>",
                       "decision": "Pending",
@@ -489,14 +493,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U19>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -504,7 +508,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D6>",
+                    "id": "<U22>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -541,7 +545,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -557,7 +561,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -573,7 +577,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -588,13 +592,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R5>",
-                      "documentId": "<D6>",
-                      "requesterId": "u4",
+                      "id": "<U23>",
+                      "number": "<R5>",
+                      "documentId": "<U22>",
+                      "requesterId": "<U16>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B3>",
-                      "projectId": "p1",
+                      "batchId": "<U17>",
+                      "projectId": "<U18>",
                       "existingCopies": [
                         {
                           "source": "Kramerius",
@@ -613,14 +618,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U19>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -628,7 +633,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D7>",
+                    "id": "<U24>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -665,7 +670,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -681,7 +686,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -697,7 +702,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -712,13 +717,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R6>",
-                      "documentId": "<D7>",
-                      "requesterId": "u4",
+                      "id": "<U25>",
+                      "number": "<R6>",
+                      "documentId": "<U24>",
+                      "requesterId": "<U16>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B3>",
-                      "projectId": "p1",
+                      "batchId": "<U17>",
+                      "projectId": "<U18>",
                       "existingCopies": [],
                       "checkedAt": "<time>",
                       "decision": "Pending",
@@ -728,14 +734,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U19>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -743,7 +749,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D8>",
+                    "id": "<U26>",
                     "catalogId": "MZK01-000211870",
                     "unit": {
                       "type": "volume-name",
@@ -780,7 +786,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -796,7 +802,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -812,7 +818,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -827,12 +833,13 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R7>",
-                      "documentId": "<D8>",
-                      "requesterId": "a2",
+                      "id": "<U27>",
+                      "number": "<R7>",
+                      "documentId": "<U26>",
+                      "requesterId": "<U28>",
                       "at": "<time>",
                       "reason": null,
-                      "batchId": "<B4>",
+                      "batchId": "<U29>",
                       "projectId": null,
                       "existingCopies": [],
                       "checkedAt": "<time>",
@@ -843,13 +850,13 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": {
-                  "categoryId": "c22",
+                  "categoryId": "<U30>",
                   "reason": "Periodical, national unless a place says otherwise",
                   "classifier": {
-                    "id": "pi31",
+                    "id": "<U31>",
                     "name": "Material type"
                   }
                 }
@@ -857,7 +864,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D9>",
+                    "id": "<U32>",
                     "catalogId": "MZK01-000211870",
                     "unit": {
                       "type": "volume-name",
@@ -894,7 +901,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -910,7 +917,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -926,7 +933,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -941,12 +948,13 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R8>",
-                      "documentId": "<D9>",
-                      "requesterId": "a2",
+                      "id": "<U33>",
+                      "number": "<R8>",
+                      "documentId": "<U32>",
+                      "requesterId": "<U28>",
                       "at": "<time>",
                       "reason": null,
-                      "batchId": "<B4>",
+                      "batchId": "<U29>",
                       "projectId": null,
                       "existingCopies": [],
                       "checkedAt": "<time>",
@@ -957,13 +965,13 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": {
-                  "categoryId": "c22",
+                  "categoryId": "<U30>",
                   "reason": "Periodical, national unless a place says otherwise",
                   "classifier": {
-                    "id": "pi31",
+                    "id": "<U31>",
                     "name": "Material type"
                   }
                 }
@@ -971,7 +979,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D10>",
+                    "id": "<U34>",
                     "catalogId": "MZK01-001277001",
                     "unit": {
                       "type": "volume-name",
@@ -989,7 +997,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1005,7 +1013,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1021,7 +1029,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1036,12 +1044,13 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R9>",
-                      "documentId": "<D10>",
-                      "requesterId": "u5",
+                      "id": "<U35>",
+                      "number": "<R9>",
+                      "documentId": "<U34>",
+                      "requesterId": "<U5>",
                       "at": "<time>",
                       "reason": "Wrong volume — I meant 1937.",
-                      "batchId": "<B5>",
+                      "batchId": "<U36>",
                       "projectId": null,
                       "existingCopies": [],
                       "checkedAt": "<time>",
@@ -1052,13 +1061,13 @@
                 },
                 "decision": "Withdrawn",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -1066,7 +1075,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D11>",
+                    "id": "<U37>",
                     "catalogId": "MZK03-000556300",
                     "unit": {
                       "type": "volume-name",
@@ -1103,7 +1112,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1119,7 +1128,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1135,7 +1144,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U3>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -1150,18 +1159,19 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R10>",
-                      "documentId": "<D11>",
-                      "requesterId": "u5",
+                      "id": "<U38>",
+                      "number": "<R10>",
+                      "documentId": "<U37>",
+                      "requesterId": "<U5>",
                       "at": "<time>",
                       "reason": "The local history society is indexing Brno almanacs.",
-                      "batchId": "<B2>",
-                      "projectId": "p8",
+                      "batchId": "<U10>",
+                      "projectId": "<U11>",
                       "existingCopies": [],
                       "checkedAt": "<time>",
                       "decision": "Denied",
                       "decline": {
-                        "actorId": "u1",
+                        "actorId": "<U39>",
                         "at": "<time>",
                         "publicText": "This almanac is already being digitized by the Brno City Archives.",
                         "internalText": "AMB confirmed the run 1880–1940 in their 2026 plan; ask them for the files."
@@ -1171,13 +1181,13 @@
                 },
                 "decision": "Denied",
                 "custodyIds": [
-                  "pc1"
+                  "<U7>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U12>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U13>",
                     "name": "Regional press"
                   }
                 }
@@ -1204,11 +1214,11 @@
               ],
               "custodyIds": [
                 {
-                  "value": "pc1",
+                  "value": "<U7>",
                   "count": 10
                 },
                 {
-                  "value": "pc2",
+                  "value": "<U19>",
                   "count": 4
                 }
               ],
@@ -1220,11 +1230,11 @@
               ],
               "projectIds": [
                 {
-                  "value": "p1",
+                  "value": "<U18>",
                   "count": 4
                 },
                 {
-                  "value": "p8",
+                  "value": "<U11>",
                   "count": 2
                 }
               ],
@@ -1240,29 +1250,29 @@
               ],
               "askerIds": [
                 {
-                  "value": "u5",
+                  "value": "<U5>",
                   "count": 4
                 },
                 {
-                  "value": "u4",
+                  "value": "<U16>",
                   "count": 4
                 },
                 {
-                  "value": "a2",
+                  "value": "<U28>",
                   "count": 2
                 }
               ],
               "batchIds": [
                 {
-                  "value": "<B3>",
+                  "value": "<U17>",
                   "count": 4
                 },
                 {
-                  "value": "<B2>",
+                  "value": "<U10>",
                   "count": 2
                 },
                 {
-                  "value": "<B4>",
+                  "value": "<U29>",
                   "count": 2
                 }
               ],
@@ -1297,15 +1307,15 @@
           }
         },
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "GET",
-          "path": "/api/documents/D20?perspective=my",
+          "path": "/api/documents/00000016-0000-7000-8000-000000000020?perspective=my",
           "status": 200,
           "body": {
             "audience": "public",
             "record": {
               "document": {
-                "id": "<D1>",
+                "id": "<U1>",
                 "catalogId": "MZK01-001622010",
                 "unit": {
                   "type": "volume-name",
@@ -1352,7 +1362,7 @@
                       {
                         "source": {
                           "kind": "plugin",
-                          "instanceId": "pi1",
+                          "instanceId": "<U3>",
                           "instanceName": "MZK Aleph"
                         },
                         "tier": 50,
@@ -1368,7 +1378,7 @@
                       {
                         "source": {
                           "kind": "plugin",
-                          "instanceId": "pi1",
+                          "instanceId": "<U3>",
                           "instanceName": "MZK Aleph"
                         },
                         "tier": 50,
@@ -1382,11 +1392,11 @@
               },
               "iterations": [
                 {
-                  "id": "<IT1>",
-                  "documentId": "<D1>",
+                  "id": "<U40>",
+                  "documentId": "<U1>",
                   "attempt": 1,
-                  "requestId": "<R11>",
-                  "categoryId": "c21",
+                  "requestId": "<U41>",
+                  "categoryId": "<U12>",
                   "priority": "Normal",
                   "projectId": null,
                   "progress": "Enqueued",
@@ -1406,19 +1416,20 @@
               ],
               "requests": [
                 {
-                  "id": "<R12>",
-                  "documentId": "<D1>",
-                  "requesterId": "u5",
+                  "id": "<U42>",
+                  "number": "<R11>",
+                  "documentId": "<U1>",
+                  "requesterId": "<U5>",
                   "at": "<time>",
                   "reason": "Citation chasing — referenced in a 1954 bibliography.",
-                  "batchId": "<B6>",
+                  "batchId": "<U43>",
                   "projectId": null,
                   "existingCopies": [],
                   "checkedAt": "<time>",
                   "decision": "Approved",
                   "iteration": {
                     "relation": "Tracks",
-                    "id": "<IT1>"
+                    "id": "<U40>"
                   },
                   "rescan": null
                 }
@@ -1427,29 +1438,29 @@
             "log": [
               {
                 "subjectKind": "request",
-                "subjectId": "<R12>",
+                "subjectId": "<U42>",
                 "at": "<time>",
                 "actor": {
                   "kind": "undisclosed"
                 },
-                "correlationId": "<C1>",
+                "correlationId": "<U44>",
                 "code": "request.approved",
                 "data": null,
                 "reason": {
                   "public": null,
                   "internal": null
                 },
-                "id": "<E1>"
+                "id": "<U45>"
               },
               {
-                "id": "<E2>",
+                "id": "<U46>",
                 "subjectKind": "request",
-                "subjectId": "<R12>",
+                "subjectId": "<U42>",
                 "at": "<time>",
                 "actor": {
                   "kind": "undisclosed"
                 },
-                "correlationId": "<B6>",
+                "correlationId": "<U43>",
                 "reason": {
                   "public": null,
                   "internal": null
@@ -1466,30 +1477,30 @@
       "name": "b-curator-declines-with-both-texts",
       "calls": [
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "POST",
-          "path": "/api/requests/D25/decline",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000025/decline",
           "status": 200,
           "requestBody": {
             "publicText": "This title is already being digitized.",
             "internalText": "The archive confirmed the planned run."
           },
           "body": {
-            "documentId": "<D1>",
+            "documentId": "<U1>",
             "decision": "Denied",
             "askCount": 1
           }
         },
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "GET",
-          "path": "/api/requests/D25",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000025",
           "status": 200,
           "body": {
             "row": {
               "record": {
                 "document": {
-                  "id": "<D1>",
+                  "id": "<U1>",
                   "catalogId": "MZK01-000998431",
                   "unit": {
                     "type": "volume-name",
@@ -1526,7 +1537,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U2>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1542,7 +1553,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U2>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1558,7 +1569,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U2>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1573,18 +1584,19 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R1>",
-                    "documentId": "<D1>",
-                    "requesterId": "u4",
+                    "id": "<U3>",
+                    "number": "<R1>",
+                    "documentId": "<U1>",
+                    "requesterId": "<U4>",
                     "at": "<time>",
                     "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                    "batchId": "<B1>",
-                    "projectId": "p1",
+                    "batchId": "<U5>",
+                    "projectId": "<U6>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Denied",
                     "decline": {
-                      "actorId": "u8",
+                      "actorId": "<U7>",
                       "at": "<time>",
                       "publicText": "This title is already being digitized.",
                       "internalText": "The archive confirmed the planned run."
@@ -1594,14 +1606,14 @@
               },
               "decision": "Denied",
               "custodyIds": [
-                "pc1",
-                "pc2"
+                "<U8>",
+                "<U9>"
               ],
               "suggestion": {
-                "categoryId": "c21",
+                "categoryId": "<U10>",
                 "reason": "Periodical, Moravian place of publication",
                 "classifier": {
-                  "id": "pi30",
+                  "id": "<U11>",
                   "name": "Regional press"
                 }
               }
@@ -1609,13 +1621,13 @@
             "log": [
               {
                 "subjectKind": "request",
-                "subjectId": "<R1>",
+                "subjectId": "<U3>",
                 "at": "<time>",
                 "actor": {
                   "kind": "user",
-                  "userId": "u8"
+                  "userId": "<U7>"
                 },
-                "correlationId": "<U1>",
+                "correlationId": "<U12>",
                 "code": "request.declined",
                 "data": {
                   "batchSize": null
@@ -1624,18 +1636,18 @@
                   "public": "This title is already being digitized.",
                   "internal": "The archive confirmed the planned run."
                 },
-                "id": "<E1>"
+                "id": "<U13>"
               },
               {
-                "id": "<E2>",
+                "id": "<U14>",
                 "subjectKind": "request",
-                "subjectId": "<R1>",
+                "subjectId": "<U3>",
                 "at": "<time>",
                 "actor": {
                   "kind": "user",
-                  "userId": "u4"
+                  "userId": "<U4>"
                 },
-                "correlationId": "<B1>",
+                "correlationId": "<U5>",
                 "reason": {
                   "public": null,
                   "internal": null
@@ -1643,7 +1655,8 @@
                 "code": "request.created",
                 "data": {
                   "batch": {
-                    "id": "<B1>",
+                    "id": "<U5>",
+                    "number": "<B1>",
                     "name": "shelf ST1-04"
                   },
                   "source": null
@@ -1654,15 +1667,15 @@
           }
         },
         {
-          "as": "u4",
+          "as": "00000001-0000-7000-8000-000000000004",
           "method": "GET",
-          "path": "/api/documents/D25?perspective=my",
+          "path": "/api/documents/00000016-0000-7000-8000-000000000025?perspective=my",
           "status": 200,
           "body": {
             "audience": "public",
             "record": {
               "document": {
-                "id": "<D1>",
+                "id": "<U1>",
                 "catalogId": "MZK01-000998431",
                 "unit": {
                   "type": "volume-name",
@@ -1699,7 +1712,7 @@
                       {
                         "source": {
                           "kind": "plugin",
-                          "instanceId": "pi1",
+                          "instanceId": "<U2>",
                           "instanceName": "MZK Aleph"
                         },
                         "tier": 50,
@@ -1715,7 +1728,7 @@
                       {
                         "source": {
                           "kind": "plugin",
-                          "instanceId": "pi1",
+                          "instanceId": "<U2>",
                           "instanceName": "MZK Aleph"
                         },
                         "tier": 50,
@@ -1730,18 +1743,19 @@
               "iterations": [],
               "requests": [
                 {
-                  "id": "<R1>",
-                  "documentId": "<D1>",
-                  "requesterId": "u4",
+                  "id": "<U3>",
+                  "number": "<R1>",
+                  "documentId": "<U1>",
+                  "requesterId": "<U4>",
                   "at": "<time>",
                   "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                  "batchId": "<B1>",
-                  "projectId": "p1",
+                  "batchId": "<U5>",
+                  "projectId": "<U6>",
                   "existingCopies": [],
                   "checkedAt": "<time>",
                   "decision": "Denied",
                   "decline": {
-                    "actorId": "u8",
+                    "actorId": "<U7>",
                     "at": "<time>",
                     "publicText": "This title is already being digitized.",
                     "internalText": null
@@ -1752,29 +1766,29 @@
             "log": [
               {
                 "subjectKind": "request",
-                "subjectId": "<R1>",
+                "subjectId": "<U3>",
                 "at": "<time>",
                 "actor": {
                   "kind": "undisclosed"
                 },
-                "correlationId": "<U1>",
+                "correlationId": "<U12>",
                 "code": "request.declined",
                 "data": null,
                 "reason": {
                   "public": "This title is already being digitized.",
                   "internal": null
                 },
-                "id": "<E1>"
+                "id": "<U13>"
               },
               {
-                "id": "<E2>",
+                "id": "<U14>",
                 "subjectKind": "request",
-                "subjectId": "<R1>",
+                "subjectId": "<U3>",
                 "at": "<time>",
                 "actor": {
                   "kind": "undisclosed"
                 },
-                "correlationId": "<B1>",
+                "correlationId": "<U5>",
                 "reason": {
                   "public": null,
                   "internal": null
@@ -1791,17 +1805,17 @@
       "name": "c-reader-withdraws-and-refusals",
       "calls": [
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
-          "path": "/api/requests/D21/withdraw",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000021/withdraw",
           "status": 200,
           "body": {
-            "documentId": "<D1>",
-            "requestId": "<R1>"
+            "documentId": "<U1>",
+            "requestId": "<U2>"
           }
         },
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "GET",
           "path": "/api/documents?perspective=my",
           "status": 200,
@@ -1810,7 +1824,7 @@
             "items": [
               {
                 "document": {
-                  "id": "<D2>",
+                  "id": "<U3>",
                   "catalogId": "MZK03-000556300",
                   "unit": {
                     "type": "volume-name",
@@ -1847,7 +1861,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1863,7 +1877,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1878,18 +1892,19 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R2>",
-                    "documentId": "<D2>",
-                    "requesterId": "u5",
+                    "id": "<U5>",
+                    "number": "<R1>",
+                    "documentId": "<U3>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "The local history society is indexing Brno almanacs.",
-                    "batchId": "<B1>",
-                    "projectId": "p8",
+                    "batchId": "<U7>",
+                    "projectId": "<U8>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Denied",
                     "decline": {
-                      "actorId": "u1",
+                      "actorId": "<U9>",
                       "at": "<time>",
                       "publicText": "This almanac is already being digitized by the Brno City Archives.",
                       "internalText": null
@@ -1899,7 +1914,7 @@
               },
               {
                 "document": {
-                  "id": "<D3>",
+                  "id": "<U10>",
                   "catalogId": "MZK03-000556300",
                   "unit": {
                     "type": "volume-name",
@@ -1936,7 +1951,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1952,7 +1967,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -1967,13 +1982,14 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R3>",
-                    "documentId": "<D3>",
-                    "requesterId": "u5",
+                    "id": "<U11>",
+                    "number": "<R2>",
+                    "documentId": "<U10>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "The local history society is indexing Brno almanacs.",
-                    "batchId": "<B1>",
-                    "projectId": "p8",
+                    "batchId": "<U7>",
+                    "projectId": "<U8>",
                     "existingCopies": [
                       {
                         "source": "Kramerius",
@@ -1992,7 +2008,7 @@
               },
               {
                 "document": {
-                  "id": "<D4>",
+                  "id": "<U12>",
                   "catalogId": "MZK03-000612045",
                   "unit": {
                     "type": "volume-name",
@@ -2010,7 +2026,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2026,7 +2042,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2041,13 +2057,14 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R4>",
-                    "documentId": "<D4>",
-                    "requesterId": "u5",
+                    "id": "<U13>",
+                    "number": "<R3>",
+                    "documentId": "<U12>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Street plans for a walking-history project.",
-                    "batchId": "<B1>",
-                    "projectId": "p8",
+                    "batchId": "<U7>",
+                    "projectId": "<U8>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Pending",
@@ -2057,7 +2074,7 @@
               },
               {
                 "document": {
-                  "id": "<D5>",
+                  "id": "<U14>",
                   "catalogId": "MZK01-001622010",
                   "unit": {
                     "type": "volume-name",
@@ -2104,7 +2121,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2120,7 +2137,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2135,12 +2152,13 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R5>",
-                    "documentId": "<D5>",
-                    "requesterId": "u5",
+                    "id": "<U15>",
+                    "number": "<R4>",
+                    "documentId": "<U14>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Citation chasing — referenced in a 1954 bibliography.",
-                    "batchId": "<B2>",
+                    "batchId": "<U16>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": "<time>",
@@ -2151,7 +2169,7 @@
               },
               {
                 "document": {
-                  "id": "<D1>",
+                  "id": "<U1>",
                   "catalogId": "MZK01-001640055",
                   "unit": {
                     "type": "volume-number",
@@ -2188,7 +2206,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2204,7 +2222,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2219,12 +2237,13 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R1>",
-                    "documentId": "<D1>",
-                    "requesterId": "u5",
+                    "id": "<U2>",
+                    "number": "<R5>",
+                    "documentId": "<U1>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Regional history project, would like the full run.",
-                    "batchId": "<B3>",
+                    "batchId": "<U17>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": null,
@@ -2235,7 +2254,7 @@
               },
               {
                 "document": {
-                  "id": "<D6>",
+                  "id": "<U18>",
                   "catalogId": "MZK01-000998431",
                   "unit": {
                     "type": "volume-name",
@@ -2250,7 +2269,7 @@
                       "tier": 100,
                       "value": 1120,
                       "observedAt": "<time>",
-                      "setBy": "u4"
+                      "setBy": "<U19>"
                     },
                     {
                       "source": "catalog",
@@ -2289,7 +2308,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2305,7 +2324,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2333,13 +2352,13 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT3",
-                    "documentId": "<D6>",
+                    "id": "<U20>",
+                    "documentId": "<U18>",
                     "attempt": 1,
-                    "requestId": "<R6>",
-                    "categoryId": "c21",
+                    "requestId": "<U21>",
+                    "categoryId": "<U22>",
                     "priority": "Urgent",
-                    "projectId": "p3",
+                    "projectId": "<U23>",
                     "progress": "Ready",
                     "listId": null,
                     "formerListName": null,
@@ -2349,8 +2368,8 @@
                     "defects": [
                       {
                         "key": "pi9:R02:pages",
-                        "instanceId": "pi9",
-                        "ruleCode": "<R7>",
+                        "instanceId": "<U24>",
+                        "ruleCode": "<R6>",
                         "subject": "pages",
                         "publicText": "The page count on file differs from the catalogue.",
                         "internalText": null,
@@ -2363,7 +2382,7 @@
                           "pi9:R02:pages"
                         ],
                         "verdict": "Approved",
-                        "actorId": "u1",
+                        "actorId": "<U9>",
                         "at": "<time>",
                         "note": "accepted, 22-page difference is not material.",
                         "publicText": null
@@ -2378,23 +2397,24 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R8>",
-                    "documentId": "<D6>",
-                    "requesterId": "u5",
+                    "id": "<U25>",
+                    "number": "<R7>",
+                    "documentId": "<U18>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Same exhibition — I am writing the catalogue text.",
-                    "batchId": "<B4>",
+                    "batchId": "<U26>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Duplicate",
-                    "tracksIterationId": "IT3"
+                    "tracksIterationId": "<U20>"
                   }
                 ]
               },
               {
                 "document": {
-                  "id": "<D7>",
+                  "id": "<U27>",
                   "catalogId": "MZK03-000445012",
                   "unit": null,
                   "title": "Dějiny Velehradu",
@@ -2428,7 +2448,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2444,7 +2464,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2472,13 +2492,13 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT10",
-                    "documentId": "<D7>",
+                    "id": "<U28>",
+                    "documentId": "<U27>",
                     "attempt": 1,
-                    "requestId": "<R9>",
-                    "categoryId": "c12",
+                    "requestId": "<U29>",
+                    "categoryId": "<U30>",
                     "priority": "Normal",
-                    "projectId": "p2",
+                    "projectId": "<U31>",
                     "progress": "Enqueued",
                     "listId": null,
                     "formerListName": null,
@@ -2488,8 +2508,8 @@
                     "defects": [
                       {
                         "key": "pi9:R03:245$a",
-                        "instanceId": "pi9",
-                        "ruleCode": "<R10>",
+                        "instanceId": "<U24>",
+                        "ruleCode": "<R8>",
                         "subject": "245$a",
                         "publicText": "The title on the record needs checking.",
                         "internalText": null,
@@ -2497,8 +2517,8 @@
                       },
                       {
                         "key": "pi10:R01:041$a",
-                        "instanceId": "pi10",
-                        "ruleCode": "<R11>",
+                        "instanceId": "<U32>",
+                        "ruleCode": "<R9>",
                         "subject": "041$a",
                         "publicText": "The language of the item is not recorded.",
                         "internalText": null,
@@ -2515,19 +2535,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R9>",
-                    "documentId": "<D7>",
-                    "requesterId": "u5",
+                    "id": "<U29>",
+                    "number": "<R10>",
+                    "documentId": "<U27>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Local history society is preparing an anniversary publication.",
-                    "batchId": "<B5>",
-                    "projectId": "p2",
+                    "batchId": "<U33>",
+                    "projectId": "<U31>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT10"
+                      "id": "<U28>"
                     },
                     "rescan": null
                   }
@@ -2535,7 +2556,7 @@
               },
               {
                 "document": {
-                  "id": "<D8>",
+                  "id": "<U34>",
                   "catalogId": "MZK03-000601877",
                   "unit": null,
                   "title": "Brno — plán regulace",
@@ -2550,7 +2571,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2566,7 +2587,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2580,11 +2601,11 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT17",
-                    "documentId": "<D8>",
+                    "id": "<U35>",
+                    "documentId": "<U34>",
                     "attempt": 1,
-                    "requestId": "<R12>",
-                    "categoryId": "c12",
+                    "requestId": "<U36>",
+                    "categoryId": "<U30>",
                     "priority": "Normal",
                     "projectId": null,
                     "progress": "IngestFailed",
@@ -2607,19 +2628,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R12>",
-                    "documentId": "<D8>",
-                    "requesterId": "u5",
+                    "id": "<U36>",
+                    "number": "<R11>",
+                    "documentId": "<U34>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Cited in a paper on interwar town planning.",
-                    "batchId": "<B5>",
+                    "batchId": "<U33>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT17"
+                      "id": "<U35>"
                     },
                     "rescan": null
                   }
@@ -2627,7 +2649,7 @@
               },
               {
                 "document": {
-                  "id": "<D9>",
+                  "id": "<U37>",
                   "catalogId": "MZK01-001277001",
                   "unit": {
                     "type": "volume-name",
@@ -2645,7 +2667,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2661,7 +2683,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2676,12 +2698,13 @@
                 "iterations": [],
                 "requests": [
                   {
-                    "id": "<R13>",
-                    "documentId": "<D9>",
-                    "requesterId": "u5",
+                    "id": "<U38>",
+                    "number": "<R12>",
+                    "documentId": "<U37>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Wrong volume — I meant 1937.",
-                    "batchId": "<B6>",
+                    "batchId": "<U39>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": "<time>",
@@ -2692,7 +2715,7 @@
               },
               {
                 "document": {
-                  "id": "<D10>",
+                  "id": "<U40>",
                   "catalogId": "MZK03-000112877",
                   "unit": null,
                   "title": "Kniha o Brně",
@@ -2726,7 +2749,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2742,7 +2765,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2770,11 +2793,11 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT4",
-                    "documentId": "<D10>",
+                    "id": "<U41>",
+                    "documentId": "<U40>",
                     "attempt": 1,
-                    "requestId": "<R14>",
-                    "categoryId": "c12",
+                    "requestId": "<U42>",
+                    "categoryId": "<U30>",
                     "priority": "Normal",
                     "projectId": null,
                     "progress": "Ready",
@@ -2794,19 +2817,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R14>",
-                    "documentId": "<D10>",
-                    "requesterId": "u5",
+                    "id": "<U42>",
+                    "number": "<R13>",
+                    "documentId": "<U40>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Came across it in the catalogue, looked interesting.",
-                    "batchId": "<B7>",
+                    "batchId": "<U43>",
                     "projectId": null,
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT4"
+                      "id": "<U41>"
                     },
                     "rescan": null
                   }
@@ -2814,7 +2838,7 @@
               },
               {
                 "document": {
-                  "id": "<D11>",
+                  "id": "<U44>",
                   "catalogId": "MZK03-000284560",
                   "unit": null,
                   "title": "Pověsti z Hané",
@@ -2848,7 +2872,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2864,7 +2888,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2892,13 +2916,13 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT30",
-                    "documentId": "<D11>",
+                    "id": "<U45>",
+                    "documentId": "<U44>",
                     "attempt": 1,
-                    "requestId": "<R15>",
-                    "categoryId": "c11",
+                    "requestId": "<U46>",
+                    "categoryId": "<U47>",
                     "priority": "Normal",
-                    "projectId": "p2",
+                    "projectId": "<U31>",
                     "progress": "Ready",
                     "listId": null,
                     "formerListName": null,
@@ -2916,19 +2940,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R15>",
-                    "documentId": "<D11>",
-                    "requesterId": "u5",
+                    "id": "<U46>",
+                    "number": "<R14>",
+                    "documentId": "<U44>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": null,
-                    "batchId": "<B8>",
-                    "projectId": "p2",
+                    "batchId": "<U48>",
+                    "projectId": "<U31>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT30"
+                      "id": "<U45>"
                     },
                     "rescan": null
                   }
@@ -2936,7 +2961,7 @@
               },
               {
                 "document": {
-                  "id": "<D12>",
+                  "id": "<U49>",
                   "catalogId": "MZK03-000301144",
                   "unit": null,
                   "title": "Moravské hory a doly",
@@ -2970,7 +2995,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -2986,7 +3011,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -3014,15 +3039,15 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT20",
-                    "documentId": "<D12>",
+                    "id": "<U50>",
+                    "documentId": "<U49>",
                     "attempt": 1,
-                    "requestId": "<R16>",
-                    "categoryId": "c11",
+                    "requestId": "<U51>",
+                    "categoryId": "<U47>",
                     "priority": "Normal",
-                    "projectId": "p3",
+                    "projectId": "<U23>",
                     "progress": "Published",
-                    "listId": "L-2026-012",
+                    "listId": "<U52>",
                     "formerListName": null,
                     "restriction": null,
                     "restrictionOverride": null,
@@ -3033,10 +3058,10 @@
                     "digitizedAt": "<time>",
                     "links": [
                       {
-                        "id": "IT20-L1",
+                        "id": "<U53>",
                         "url": "https://kramerius.mzk.cz/view/uuid:demo36",
                         "instanceId": null,
-                        "setBy": "u1",
+                        "setBy": "<U9>",
                         "setAt": "<time>",
                         "isPrimary": true
                       }
@@ -3047,19 +3072,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R16>",
-                    "documentId": "<D12>",
-                    "requesterId": "u5",
+                    "id": "<U51>",
+                    "number": "<R15>",
+                    "documentId": "<U49>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": null,
-                    "batchId": "<B9>",
-                    "projectId": "p3",
+                    "batchId": "<U54>",
+                    "projectId": "<U23>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT20"
+                      "id": "<U50>"
                     },
                     "rescan": null
                   }
@@ -3067,7 +3093,7 @@
               },
               {
                 "document": {
-                  "id": "<D13>",
+                  "id": "<U55>",
                   "catalogId": "MZK01-001180225",
                   "unit": {
                     "type": "volume-name",
@@ -3104,7 +3130,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -3120,7 +3146,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -3134,13 +3160,13 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT27",
-                    "documentId": "<D13>",
+                    "id": "<U56>",
+                    "documentId": "<U55>",
                     "attempt": 1,
-                    "requestId": "<R17>",
-                    "categoryId": "c22",
+                    "requestId": "<U57>",
+                    "categoryId": "<U58>",
                     "priority": "High",
-                    "projectId": "p1",
+                    "projectId": "<U59>",
                     "progress": "Ready",
                     "listId": null,
                     "formerListName": null,
@@ -3158,19 +3184,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R17>",
-                    "documentId": "<D13>",
-                    "requesterId": "u5",
+                    "id": "<U57>",
+                    "number": "<R16>",
+                    "documentId": "<U55>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": null,
-                    "batchId": "<B10>",
-                    "projectId": "p1",
+                    "batchId": "<U60>",
+                    "projectId": "<U59>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT27"
+                      "id": "<U56>"
                     },
                     "rescan": null
                   }
@@ -3178,7 +3205,7 @@
               },
               {
                 "document": {
-                  "id": "<D14>",
+                  "id": "<U61>",
                   "catalogId": "MZK01-001284756",
                   "unit": {
                     "type": "volume-name",
@@ -3237,7 +3264,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -3253,7 +3280,7 @@
                         {
                           "source": {
                             "kind": "plugin",
-                            "instanceId": "pi1",
+                            "instanceId": "<U4>",
                             "instanceName": "MZK Aleph"
                           },
                           "tier": 50,
@@ -3281,15 +3308,15 @@
                 },
                 "iterations": [
                   {
-                    "id": "IT1",
-                    "documentId": "<D14>",
+                    "id": "<U62>",
+                    "documentId": "<U61>",
                     "attempt": 1,
-                    "requestId": "<R18>",
-                    "categoryId": "c22",
+                    "requestId": "<U63>",
+                    "categoryId": "<U58>",
                     "priority": "High",
-                    "projectId": "p1",
+                    "projectId": "<U59>",
                     "progress": "Published",
-                    "listId": "L-2026-012",
+                    "listId": "<U52>",
                     "formerListName": null,
                     "restriction": null,
                     "restrictionOverride": null,
@@ -3297,8 +3324,8 @@
                     "defects": [
                       {
                         "key": "pi9:R07:260$c",
-                        "instanceId": "pi9",
-                        "ruleCode": "<R19>",
+                        "instanceId": "<U24>",
+                        "ruleCode": "<R17>",
                         "subject": "260$c",
                         "publicText": "Publication year is unclear on the record.",
                         "internalText": null,
@@ -3310,18 +3337,18 @@
                     "digitizedAt": "<time>",
                     "links": [
                       {
-                        "id": "IT1-L1",
+                        "id": "<U64>",
                         "url": "https://kramerius.mzk.cz/view/uuid:demo",
                         "instanceId": null,
-                        "setBy": "u1",
+                        "setBy": "<U9>",
                         "setAt": "<time>",
                         "isPrimary": true
                       },
                       {
-                        "id": "IT1-L2",
+                        "id": "<U65>",
                         "url": "https://www.digitalniknihovna.cz/mzk/uuid/it1",
                         "instanceId": null,
-                        "setBy": "u1",
+                        "setBy": "<U9>",
                         "setAt": "<time>",
                         "isPrimary": false
                       }
@@ -3332,19 +3359,20 @@
                 ],
                 "requests": [
                   {
-                    "id": "<R18>",
-                    "documentId": "<D14>",
-                    "requesterId": "u5",
+                    "id": "<U63>",
+                    "number": "<R18>",
+                    "documentId": "<U61>",
+                    "requesterId": "<U6>",
                     "at": "<time>",
                     "reason": "Researching interwar press coverage of Brno for a dissertation chapter.",
-                    "batchId": "<B11>",
-                    "projectId": "p1",
+                    "batchId": "<U66>",
+                    "projectId": "<U59>",
                     "existingCopies": [],
                     "checkedAt": "<time>",
                     "decision": "Approved",
                     "iteration": {
                       "relation": "Originates",
-                      "id": "IT1"
+                      "id": "<U62>"
                     },
                     "rescan": null
                   }
@@ -3439,9 +3467,9 @@
           }
         },
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
-          "path": "/api/requests/D21/withdraw",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000021/withdraw",
           "status": 409,
           "body": {
             "type": "https://vera.mzk.cz/problems/proposal.decided",
@@ -3452,9 +3480,9 @@
           }
         },
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
-          "path": "/api/requests/D2/withdraw",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000002/withdraw",
           "status": 404,
           "body": {
             "type": "https://vera.mzk.cz/problems/request.not_asked",
@@ -3470,15 +3498,15 @@
       "name": "d-curator-bulk-approves-batch-with-exclusion",
       "calls": [
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "POST",
-          "path": "/api/requests/batches/B-0143/approve",
+          "path": "/api/requests/batches/00000014-0000-7000-8000-000000000143/approve",
           "status": 200,
           "requestBody": {
-            "categoryId": "c21",
+            "categoryId": "00000005-0000-7000-8000-000000000021",
             "priority": "Normal",
             "excludedIds": [
-              "D28"
+              "00000016-0000-7000-8000-000000000028"
             ]
           },
           "body": {
@@ -3488,16 +3516,16 @@
           }
         },
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "GET",
-          "path": "/api/requests?group=batch&batch=B-0143",
+          "path": "/api/requests?group=batch&batch=00000014-0000-7000-8000-000000000143",
           "status": 200,
           "body": {
             "items": [
               {
                 "record": {
                   "document": {
-                    "id": "<D1>",
+                    "id": "<U1>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -3534,7 +3562,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3550,7 +3578,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3566,7 +3594,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3581,13 +3609,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R1>",
-                      "documentId": "<D1>",
-                      "requesterId": "u4",
+                      "id": "<U3>",
+                      "number": "<R1>",
+                      "documentId": "<U1>",
+                      "requesterId": "<U4>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B1>",
-                      "projectId": "p1",
+                      "batchId": "<U5>",
+                      "projectId": "<U6>",
                       "existingCopies": [
                         {
                           "source": "Kramerius",
@@ -3606,14 +3635,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U8>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U9>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U10>",
                     "name": "Regional press"
                   }
                 }
@@ -3621,7 +3650,7 @@
               {
                 "record": {
                   "document": {
-                    "id": "<D2>",
+                    "id": "<U11>",
                     "catalogId": "MZK01-000998431",
                     "unit": {
                       "type": "volume-name",
@@ -3658,7 +3687,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3674,7 +3703,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3690,7 +3719,7 @@
                           {
                             "source": {
                               "kind": "plugin",
-                              "instanceId": "pi1",
+                              "instanceId": "<U2>",
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
@@ -3705,13 +3734,14 @@
                   "iterations": [],
                   "requests": [
                     {
-                      "id": "<R2>",
-                      "documentId": "<D2>",
-                      "requesterId": "u4",
+                      "id": "<U12>",
+                      "number": "<R2>",
+                      "documentId": "<U11>",
+                      "requesterId": "<U4>",
                       "at": "<time>",
                       "reason": "Reading room: the run is requested weekly and the paper is brittle.",
-                      "batchId": "<B1>",
-                      "projectId": "p1",
+                      "batchId": "<U5>",
+                      "projectId": "<U6>",
                       "existingCopies": [],
                       "checkedAt": "<time>",
                       "decision": "Pending",
@@ -3721,14 +3751,14 @@
                 },
                 "decision": "Pending",
                 "custodyIds": [
-                  "pc1",
-                  "pc2"
+                  "<U7>",
+                  "<U8>"
                 ],
                 "suggestion": {
-                  "categoryId": "c21",
+                  "categoryId": "<U9>",
                   "reason": "Periodical, Moravian place of publication",
                   "classifier": {
-                    "id": "pi30",
+                    "id": "<U10>",
                     "name": "Regional press"
                   }
                 }
@@ -3741,9 +3771,10 @@
               {
                 "kind": "batch",
                 "batch": {
-                  "id": "<B1>",
+                  "id": "<U5>",
+                  "number": "<B1>",
                   "name": "shelf ST1-04",
-                  "submittedBy": "u4",
+                  "submittedBy": "<U4>",
                   "submittedAt": "<time>",
                   "source": null,
                   "size": 5
@@ -3753,7 +3784,7 @@
                 "approvableCount": 1,
                 "suggestedCounts": [
                   {
-                    "value": "c21",
+                    "value": "<U9>",
                     "count": 1
                   }
                 ],
@@ -3772,11 +3803,11 @@
               ],
               "custodyIds": [
                 {
-                  "value": "pc1",
+                  "value": "<U7>",
                   "count": 2
                 },
                 {
-                  "value": "pc2",
+                  "value": "<U8>",
                   "count": 2
                 }
               ],
@@ -3788,7 +3819,7 @@
               ],
               "projectIds": [
                 {
-                  "value": "p1",
+                  "value": "<U6>",
                   "count": 2
                 }
               ],
@@ -3804,21 +3835,21 @@
               ],
               "askerIds": [
                 {
-                  "value": "u4",
+                  "value": "<U4>",
                   "count": 2
                 }
               ],
               "batchIds": [
                 {
-                  "value": "<B1>",
+                  "value": "<U5>",
                   "count": 2
                 },
                 {
-                  "value": "<B2>",
+                  "value": "<U13>",
                   "count": 2
                 },
                 {
-                  "value": "<B3>",
+                  "value": "<U14>",
                   "count": 2
                 }
               ],
@@ -3854,12 +3885,12 @@
       "name": "e-decision-refusals",
       "calls": [
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "POST",
-          "path": "/api/requests/D22/approve",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000022/approve",
           "status": 403,
           "requestBody": {
-            "categoryId": "c21",
+            "categoryId": "00000005-0000-7000-8000-000000000021",
             "priority": "Normal",
             "rescanNote": null
           },
@@ -3872,12 +3903,12 @@
           }
         },
         {
-          "as": "u8",
+          "as": "00000001-0000-7000-8000-000000000008",
           "method": "POST",
-          "path": "/api/requests/D24/approve",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000024/approve",
           "status": 409,
           "requestBody": {
-            "categoryId": "c21",
+            "categoryId": "00000005-0000-7000-8000-000000000021",
             "priority": "Normal",
             "rescanNote": null
           },
@@ -3890,12 +3921,12 @@
           }
         },
         {
-          "as": "u5",
+          "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
-          "path": "/api/requests/D25/approve",
+          "path": "/api/requests/00000016-0000-7000-8000-000000000025/approve",
           "status": 403,
           "requestBody": {
-            "categoryId": "c21",
+            "categoryId": "00000005-0000-7000-8000-000000000021",
             "priority": "Normal",
             "rescanNote": null
           },

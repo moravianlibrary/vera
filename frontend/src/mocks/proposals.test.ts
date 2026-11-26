@@ -67,7 +67,7 @@ describe("proposal checks", () => {
   it("holds approve-now, then approves without a copy and leaves a rescan pending with one", () => {
     const report = submitProposal(
       resolveSession("admin"),
-      draft({ categoryId: "c21", priority: "Normal" }),
+      draft({ categoryId: "00000005-0000-7000-8000-000000000021", priority: "Normal" }),
     );
     const request = database.requests.find(({ batchId }) => batchId === report.batch?.id);
     expect(request?.decision).toBe("Pending");
@@ -82,7 +82,7 @@ describe("proposal checks", () => {
 
   it("keeps approve-now pending when its check finds an existing copy", () => {
     const report = submitProposal(resolveSession("admin"), {
-      ...draft({ categoryId: "c21", priority: "Normal" }),
+      ...draft({ categoryId: "00000005-0000-7000-8000-000000000021", priority: "Normal" }),
       items: [{ ...itemWithCopy, reason: null }],
     });
     const request = database.requests.find(({ batchId }) => batchId === report.batch?.id);

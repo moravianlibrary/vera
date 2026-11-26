@@ -29,7 +29,7 @@ afterAll(() => server.close());
 describe("document detail publication links", () => {
   it("shows a defect by its plugin instance name and rule code", async () => {
     server.use(...createHandlers("curator"));
-    const detail = await findDocument("D1");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000001");
     if (detail === null) throw new Error("D1 is in the fixtures");
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -46,7 +46,7 @@ describe("document detail publication links", () => {
 
   it("shows both fixture links with the primary first and marked", async () => {
     server.use(...createHandlers("curator"));
-    const detail = await findDocument("D1");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000001");
     if (detail === null) throw new Error("D1 is in the fixtures");
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -71,7 +71,7 @@ describe("document detail publication links", () => {
 describe("document detail scoped links", () => {
   async function renderD1(session: ReturnType<typeof resolveSession>) {
     server.use(...createHandlers("admin"));
-    const detail = await findDocument("D1");
+    const detail = await findDocument("00000016-0000-7000-8000-000000000001");
     if (detail === null) throw new Error("D1 is in the fixtures");
     const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     render(
@@ -87,7 +87,7 @@ describe("document detail scoped links", () => {
     const session = {
       ...resolveSession("curator"),
       grants: [{ permission: "list.read" as const, scope: "custody" as const }],
-      custodyCategoryIds: ["c22"],
+      custodyCategoryIds: ["00000005-0000-7000-8000-000000000022"],
     };
     await renderD1(session);
     expect(await screen.findByRole("link", { name: "Moravica — June" })).toBeInTheDocument();
@@ -97,7 +97,7 @@ describe("document detail scoped links", () => {
     const session = {
       ...resolveSession("curator"),
       grants: [{ permission: "list.read" as const, scope: "custody" as const }],
-      custodyCategoryIds: ["c1"],
+      custodyCategoryIds: ["00000005-0000-7000-8000-000000000001"],
     };
     await renderD1(session);
     const name = await screen.findByText("Moravica — June");
@@ -121,8 +121,8 @@ describe("document detail scoped links", () => {
 describe("catalog state in the document drawer", () => {
   it("shows the gone and replacement notices and opens the relink dialog for staff", async () => {
     server.use(...createHandlers("admin"));
-    const gone = await findDocument("D35");
-    const replacedDetail = await findDocument("D1");
+    const gone = await findDocument("00000016-0000-7000-8000-000000000035");
+    const replacedDetail = await findDocument("00000016-0000-7000-8000-000000000001");
     const replaced =
       replacedDetail === null
         ? null
@@ -135,7 +135,7 @@ describe("catalog state in the document drawer", () => {
                 catalogState: {
                   kind: "replaced" as const,
                   catalogId: "MZK01-001502234",
-                  documentId: "D35",
+                  documentId: "00000016-0000-7000-8000-000000000035",
                 },
               },
             },
@@ -170,7 +170,7 @@ describe("catalog state in the document drawer", () => {
     expect(await screen.findByText(/Replaced in the catalog/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open the document already in VERA" })).toHaveAttribute(
       "href",
-      "/documents?id=D35",
+      "/documents?id=00000016-0000-7000-8000-000000000035",
     );
     fireEvent.click(screen.getByRole("button", { name: "Relink…" }));
     expect(screen.getByLabelText("Catalog ID")).toHaveValue("MZK01-001502234");

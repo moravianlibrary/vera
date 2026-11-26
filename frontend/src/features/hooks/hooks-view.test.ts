@@ -12,11 +12,36 @@ const index: HookIndex = {
   deliveries: hookDeliveries,
   attempts: [],
   channels: [
-    { id: "pi17", name: "Mailgun", interface: "Email", isEnabled: true },
-    { id: "pi18", name: "Slack", interface: "Chat", isEnabled: true },
-    { id: "pi18", name: "MZK Slack", interface: "Chat", isEnabled: true },
-    { id: "pi20", name: "Webhook", interface: "Webhook", isEnabled: true },
-    { id: "pi21", name: "SFTP", interface: "File", isEnabled: true },
+    {
+      id: "00000010-0000-7000-8000-000000000017",
+      name: "Mailgun",
+      interface: "Email",
+      isEnabled: true,
+    },
+    {
+      id: "00000010-0000-7000-8000-000000000018",
+      name: "Slack",
+      interface: "Chat",
+      isEnabled: true,
+    },
+    {
+      id: "00000010-0000-7000-8000-000000000018",
+      name: "MZK Slack",
+      interface: "Chat",
+      isEnabled: true,
+    },
+    {
+      id: "00000010-0000-7000-8000-000000000020",
+      name: "Webhook",
+      interface: "Webhook",
+      isEnabled: true,
+    },
+    {
+      id: "00000010-0000-7000-8000-000000000021",
+      name: "SFTP",
+      interface: "File",
+      isEnabled: true,
+    },
   ],
 };
 
@@ -37,7 +62,11 @@ describe("Hooks view", () => {
     expect(hookGroupOf({ ...hooks[0], events: ["document.relinked", "list.created"] })).toBe(
       "Records",
     );
-    expect(shownHooksOf(index, { states: ["gave_up"] }).map((hook) => hook.id)).toEqual(["H-03"]);
-    expect(shownHooksOf(index, { kinds: ["Email"] }).map((hook) => hook.id)).toEqual(["H-02"]);
+    expect(shownHooksOf(index, { states: ["gave_up"] }).map((hook) => hook.id)).toEqual([
+      "00000020-0000-7000-8000-aaaaaaaaaa03",
+    ]);
+    expect(shownHooksOf(index, { kinds: ["Email"] }).map((hook) => hook.id)).toEqual([
+      "00000020-0000-7000-8000-aaaaaaaaaa02",
+    ]);
   });
 });

@@ -164,9 +164,9 @@ export const listRowSchema = z.object({
   notDigitizableCount: count,
   cancelledCount: count,
   // What it counts towards, Overall last; worked out from what is on it and when it starts.
-  countsTowards: z.array(z.object({ id: z.string(), name: z.string(), isOverall: z.boolean() })),
+  countsTowards: z.array(z.object({ id: z.uuid(), name: z.string(), isOverall: z.boolean() })),
   // The intention it was generated with, provenance only.
-  generatedWith: z.object({ id: z.string(), name: z.string() }).nullable(),
+  generatedWith: z.object({ id: z.uuid(), name: z.string() }).nullable(),
 });
 
 export type ListRow = z.infer<typeof listRowSchema>;
@@ -202,7 +202,7 @@ export type ListPage = z.infer<typeof listPageSchema>;
 
 // Where a list stands against intentions (intentions.md §5): worked out, never attached.
 export const countsTowardsRowSchema = z.object({
-  intentionId: z.string(),
+  intentionId: z.uuid(),
   name: z.string(),
   isOverall: z.boolean(),
   itemCount: count,
@@ -213,7 +213,7 @@ export type CountsTowardsRow = z.infer<typeof countsTowardsRowSchema>;
 
 // One of the scope's categories: its share, the pages on the list in it, and its goal.
 export const listMixRowSchema = z.object({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   name: z.string(),
   share: z.number().nullable(),
   pages: count,
@@ -224,7 +224,7 @@ export type ListMixRow = z.infer<typeof listMixRowSchema>;
 
 // The list's fill read against one intention's mix, inside its scope.
 export const listMixSchema = z.object({
-  intention: z.object({ id: z.string(), name: z.string() }),
+  intention: z.object({ id: z.uuid(), name: z.string() }),
   scope: z.string().nullable(),
   // Read against a correcting run's allocation rather than the shares.
   isAllocation: z.boolean(),
@@ -235,7 +235,7 @@ export type ListMix = z.infer<typeof listMixSchema>;
 
 // An intention a draft can be shaped by: not archived, not ended. Overall first.
 export const listShapeSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   name: z.string(),
   isOverall: z.boolean(),
   countsFrom: z.iso.date(),
@@ -256,11 +256,11 @@ const allocationSchema = z.record(z.string(), count);
 // what it would stop counting towards against the saved one (flows.md L10), and its fill read
 // against the intention picked. No start means it starts now.
 export const listReadingRequestSchema = z.object({
-  listId: z.string().nullable(),
+  listId: z.uuid().nullable(),
   startsOn: z.iso.date().nullable(),
-  memberIds: z.array(z.string().min(1)),
+  memberIds: z.array(z.uuid()),
   // Null reads it against Overall.
-  intentionId: z.string().nullable(),
+  intentionId: z.uuid().nullable(),
   targetPages: z.number().int().positive().nullable(),
   allocation: allocationSchema.nullable(),
 });
@@ -271,7 +271,7 @@ export const listReadingSchema = z.object({
   startsOn: z.iso.date(),
   countsTowards: z.array(countsTowardsRowSchema),
   // Counted with the saved start and members, no longer with the draft's.
-  stopsCountingTowards: z.array(z.object({ id: z.string(), name: z.string() })),
+  stopsCountingTowards: z.array(z.object({ id: z.uuid(), name: z.string() })),
   mix: listMixSchema,
 });
 
@@ -337,7 +337,7 @@ export const poolPageSchema = z.object({
   nextCursor: z.string().nullable(),
   // What review still holds back, so a short pool explains itself (decided 2026-09-26): approved
   // items a defect holds, by top-level category, and documents nobody has decided on yet.
-  inReview: z.array(z.object({ categoryId: z.string(), itemCount: count, pages: count })),
+  inReview: z.array(z.object({ categoryId: z.uuid(), itemCount: count, pages: count })),
   undecidedCount: count,
   // Ready but cancelled: not offered until someone resumes it.
   cancelledCount: count,
@@ -351,7 +351,7 @@ export type PoolPage = z.infer<typeof poolPageSchema>;
 
 // A configured list generator plugin instance (plugins.md §4.9). None configured, no Generate.
 export const listGeneratorSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   // The instance: "Priority, then age".
   name: z.string(),
   // The plugin and its version: "PriorityThenMix", "1.2.0".
@@ -369,13 +369,13 @@ export type ListGenerator = z.infer<typeof listGeneratorSchema>;
 // towards the pages. No categories means all of them. One intention shapes it, supplying the
 // scope and the mix; a correcting run's allocation fixes the pages per category instead.
 export const generationRequestSchema = z.object({
-  generatorId: z.string().min(1),
+  generatorId: z.uuid(),
   pages: z.number().int().positive(),
   // Top-level categories to draw from.
-  categoryIds: z.array(z.string().min(1)),
-  memberIds: z.array(z.string().min(1)),
+  categoryIds: z.array(z.uuid()),
+  memberIds: z.array(z.uuid()),
   // Null shapes it by Overall.
-  intentionId: z.string().nullable(),
+  intentionId: z.uuid().nullable(),
   // By the categories the intention's mix is read across.
   allocation: allocationSchema.nullable(),
 });
@@ -391,7 +391,7 @@ export type ShortfallCause = z.infer<typeof shortfallCauseSchema>;
 // A draft, never a list (intentions.md §4.3): the picks, each with its reason, and the report.
 export const generationDraftSchema = z.object({
   generator: listGeneratorSchema,
-  shapedBy: z.object({ intentionId: z.string(), name: z.string() }),
+  shapedBy: z.object({ intentionId: z.uuid(), name: z.string() }),
   picks: z.array(z.object({ item: listItemSchema, reason: z.string() })),
   requestedPages: count,
   // The current members and the picks together.
@@ -401,7 +401,7 @@ export const generationDraftSchema = z.object({
   // Leaf categories, in tree order.
   shortfalls: z.array(
     z.object({
-      categoryId: z.string(),
+      categoryId: z.uuid(),
       pages: count,
       cause: shortfallCauseSchema,
       // Approved for it but still held in review: why a short category may fill later.
@@ -424,7 +424,7 @@ export const listDraftSchema = z.object({
   startsOn: z.iso.date().nullable(),
   endsOn: z.iso.date(),
   targetPages: z.number().int().positive().nullable(),
-  memberIds: z.array(z.string().min(1)),
+  memberIds: z.array(z.uuid()),
   generated: listGenerationSchema.optional(),
 });
 
@@ -439,7 +439,7 @@ export const markDoneDryRunSchema = z.object({
   alreadyScannedCount: count,
   notDigitizableCount: count,
   // Blocked since listing and about to move anyway: perhaps never scanned.
-  blocked: z.array(z.object({ iterationId: z.string(), title: z.string() })),
+  blocked: z.array(z.object({ iterationId: z.uuid(), title: z.string() })),
 });
 
 export type MarkDoneDryRun = z.infer<typeof markDoneDryRunSchema>;

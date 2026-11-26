@@ -9,7 +9,7 @@ import { prioritySchema, progressSchema, publicationLinkSchema } from "@vera/dom
 import { reviewStateSchema } from "@vera/domain/validations";
 import { z } from "zod";
 
-const idValueSchema = z.string().trim().min(1);
+const idValueSchema = z.uuid();
 
 // ---------------------------------------------------------------- reclassify
 
@@ -22,7 +22,7 @@ export const reclassificationSchema = z.object({
 export type Reclassification = z.infer<typeof reclassificationSchema>;
 
 export const reclassificationResultSchema = z.object({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   priority: prioritySchema,
   // Moved out of the caller's custody: it leaves their queues and they cannot move it back.
   isHandedOver: z.boolean(),

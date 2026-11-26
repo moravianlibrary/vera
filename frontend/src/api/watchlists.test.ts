@@ -71,7 +71,7 @@ describe("listWatchlists", () => {
     await i18n.changeLanguage("cs");
     try {
       const watchlist = (await listWatchlists("documents")).find(
-        (item) => item.id === "W-shared-1",
+        (item) => item.id === "ff000026-0000-7000-8000-b4c877cae7f2",
       );
       expect(watchlist).toMatchObject({
         name: "Čeká na rozhodnutí",
@@ -140,14 +140,16 @@ describe("listWatchlists", () => {
     if (original === undefined || second === undefined) return;
     try {
       await listWatchlists("documents");
-      await updateWatchlistViewer(watchlist.id, { channels: { pi16: true } });
+      await updateWatchlistViewer(watchlist.id, {
+        channels: { "00000010-0000-7000-8000-000000000016": true },
+      });
       database.documents[0] = { ...original, title: `${original.title} mail-entry-unique` };
       await listWatchlists("documents");
       const future = new Date(Date.now() + 16 * 60_000);
       const sent = flushWatchlistMail(future);
       expect(
         sent
-          .filter((mail) => mail.userId === "u3")
+          .filter((mail) => mail.userId === "00000001-0000-7000-8000-000000000003")
           .flatMap((mail) => mail.records)
           .some((record) => record.watchlistIds.includes(watchlist.id)),
       ).toBe(true);
@@ -183,9 +185,15 @@ describe("listWatchlists", () => {
     if (original === undefined) return;
     try {
       await listWatchlists("documents");
-      await updateWatchlistViewer(watchlist.id, { channels: { pi18: true } });
-      changeUserSettings("u3", {
-        notifications: { doNotSend: false, hooks: {}, channelsOff: ["pi18"] },
+      await updateWatchlistViewer(watchlist.id, {
+        channels: { "00000010-0000-7000-8000-000000000018": true },
+      });
+      changeUserSettings("00000001-0000-7000-8000-000000000003", {
+        notifications: {
+          doNotSend: false,
+          hooks: {},
+          channelsOff: ["00000010-0000-7000-8000-000000000018"],
+        },
       });
       database.documents[0] = { ...original, title: `${original.title} chat-entry-unique` };
       await listWatchlists("documents");
@@ -195,9 +203,11 @@ describe("listWatchlists", () => {
           .map((chat) => chat.channelId);
       flushWatchlistChat();
       expect(sentTo()).toEqual([]);
-      changeUserSettings("u3", { notifications: { doNotSend: false, hooks: {}, channelsOff: [] } });
+      changeUserSettings("00000001-0000-7000-8000-000000000003", {
+        notifications: { doNotSend: false, hooks: {}, channelsOff: [] },
+      });
       flushWatchlistChat();
-      expect(sentTo()).toEqual(["pi18"]);
+      expect(sentTo()).toEqual(["00000010-0000-7000-8000-000000000018"]);
     } finally {
       database.documents[0] = original;
       await deleteWatchlist(watchlist.id);
@@ -246,11 +256,15 @@ describe("listWatchlists", () => {
       // Do not send notifications stops push too (WATCH-do-not-send).
       database.documents[0] = original;
       await listWatchlists("documents");
-      changeUserSettings("u3", { notifications: { doNotSend: true, hooks: {} } });
+      changeUserSettings("00000001-0000-7000-8000-000000000003", {
+        notifications: { doNotSend: true, hooks: {} },
+      });
       await entering();
       expect(pushesFor(flushWatchlistPush(new Date(Date.now() + 60_000)))).toEqual([]);
     } finally {
-      changeUserSettings("u3", { notifications: { doNotSend: false, hooks: {} } });
+      changeUserSettings("00000001-0000-7000-8000-000000000003", {
+        notifications: { doNotSend: false, hooks: {} },
+      });
       forgetPushDevices();
       database.documents[0] = original;
       await deleteWatchlist(watchlist.id);
@@ -315,10 +329,10 @@ describe("listWatchlists", () => {
   it("reads a selected independent mix for Categories", async () => {
     signInAs("admin");
     const overall = await getCategoryIndex();
-    const selected = await getCategoryIndex("d2");
+    const selected = await getCategoryIndex("00000009-0000-7000-8000-000000000002");
 
-    expect(overall.mix?.mixId).toBe("d1");
-    expect(selected.mix?.mixId).toBe("d2");
+    expect(overall.mix?.mixId).toBe("00000009-0000-7000-8000-000000000001");
+    expect(selected.mix?.mixId).toBe("00000009-0000-7000-8000-000000000002");
     expect(selected.mix?.intention.scopeCategoryId).toBeNull();
   });
   it("counts Categories tabs by matching categories rather than their ancestor rows", async () => {
@@ -706,7 +720,14 @@ describe("an audience of some groups and roles", () => {
       await getWatchlistReach({
         view: "requests",
         filter: { decision: "Pending", askers: "Several" },
-        audience: { kind: "some", groupIds: ["g1", "g3"], roleIds: [] },
+        audience: {
+          kind: "some",
+          groupIds: [
+            "00000003-0000-7000-8000-000000000001",
+            "00000003-0000-7000-8000-000000000003",
+          ],
+          roleIds: [],
+        },
         watchlistId: null,
       }),
     ).toEqual({ userCount: 3, outOfViewCount: 1, duplicateCount: 3 });

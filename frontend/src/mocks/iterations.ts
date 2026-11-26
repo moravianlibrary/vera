@@ -7,6 +7,7 @@
 // it now; a defect they no longer find needs no verdict, and the gates move progress
 // (flows.md V14).
 
+import { newId } from "@vera/contract/ids";
 import type {
   CancellationRequest,
   CancellationResult,
@@ -95,7 +96,7 @@ export function reclassifyIteration(
     subjectId: iteration.id,
     at: new Date().toISOString(),
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "iteration.reclassified",
     data: {
       category:
@@ -403,7 +404,7 @@ export function relinkDocument(
     subjectId: document.id,
     at,
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "document.relinked",
     data: { catalogId: { from: document.catalogId, to: input.catalogId } },
     reason: { public: null, internal: null },
@@ -479,7 +480,7 @@ function applyRecheck(
     subjectId: iteration.id,
     at: new Date().toISOString(),
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: entry.code,
     data: entry.data as never,
     reason: {
@@ -552,7 +553,7 @@ export function cancelIteration(
     subjectId: iteration.id,
     at: now,
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "iteration.cancelled",
     data: {
       list:
@@ -610,7 +611,7 @@ export function resumeIteration(
     subjectId: iteration.id,
     at: new Date().toISOString(),
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "iteration.resumed",
     data: {},
     reason: {
@@ -665,7 +666,7 @@ export function overruleRestriction(
     subjectId: iteration.id,
     at: now,
     actor: { kind: "user", userId: session.user.id },
-    correlationId: crypto.randomUUID(),
+    correlationId: newId(),
     code: "iteration.restriction_overruled",
     data: {
       rule: {

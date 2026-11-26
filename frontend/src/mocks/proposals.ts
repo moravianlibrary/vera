@@ -13,6 +13,7 @@ export {
   submittableProposalItemCount,
 } from "@vera/contract/queries/proposals";
 
+import { newId } from "@vera/contract/ids";
 import type { ProposalPlugins } from "@vera/contract/queries/proposals";
 import type { Session } from "@vera/domain/entities";
 import { database, mockStore } from "@/mocks/database";
@@ -35,7 +36,7 @@ export function submitProposal(session: Session, draft: ProposalDraft): Proposal
     session,
     draft,
     new Date(),
-    (prefix) => `${prefix}-${crypto.randomUUID()}`,
+    newId,
   );
   if (writes.batch !== null) database.batches.push(writes.batch);
   database.documents.push(...writes.documents);
@@ -54,13 +55,7 @@ export function runProposalChecks(): { ran: number; failed: number } {
   const now = new Date();
   const pending = database.pendingProposalChecks.splice(0);
   for (const requestId of pending) {
-    const writes = planProposalCheck(
-      mockStore(),
-      mockProposalPlugins,
-      requestId,
-      now,
-      () => `IT-${crypto.randomUUID()}`,
-    );
+    const writes = planProposalCheck(mockStore(), mockProposalPlugins, requestId, now, newId);
     if (writes === null) continue;
     for (const document of writes.documents) {
       const index = database.documents.findIndex(({ id }) => id === document.id);

@@ -11,13 +11,13 @@ import type { MockUserProfile } from "@/config/env";
 import { database } from "@/mocks/database";
 
 const userIdsByProfile = {
-  admin: "u3",
-  curator: "u8",
-  digitization: "u2",
-  staff: "u4",
-  reader: "u5",
-  "no-access": "u10",
-  "project-user": "u9",
+  admin: "00000001-0000-7000-8000-000000000003",
+  curator: "00000001-0000-7000-8000-000000000008",
+  digitization: "00000001-0000-7000-8000-000000000002",
+  staff: "00000001-0000-7000-8000-000000000004",
+  reader: "00000001-0000-7000-8000-000000000005",
+  "no-access": "00000001-0000-7000-8000-000000000010",
+  "project-user": "00000001-0000-7000-8000-000000000009",
 } as const satisfies Record<MockUserProfile, string>;
 
 export function resolveSession(profile: MockUserProfile): Session {

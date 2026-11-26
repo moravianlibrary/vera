@@ -22,7 +22,7 @@ describe("MessageDialog sending instances", () => {
           <MessageDialog
             isOpen
             onClose={() => {}}
-            subject={{ kind: "proposal", id: "D20" }}
+            subject={{ kind: "proposal", id: "00000016-0000-7000-8000-000000000020" }}
             label="Herbář"
             recipientLabel="the askers"
           />

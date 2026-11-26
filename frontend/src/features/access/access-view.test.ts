@@ -16,7 +16,7 @@ describe("selectionOf", () => {
     });
     expect(selectionOf(new URLSearchParams("g=nowhere"), index)).toEqual({
       kind: "users",
-      id: "u1",
+      id: "00000001-0000-7000-8000-000000000001",
     });
   });
 });
@@ -25,13 +25,15 @@ describe("filteredIndex", () => {
   it("narrows every column by the search, and users by Show", () => {
     const shown = filteredIndex(index, { search: "period", show: undefined });
 
-    expect(shown.groups.map(({ id }) => id)).toEqual(["g1"]);
-    expect(shown.custodies.map(({ id }) => id)).toEqual(["pc1"]);
-    expect(filteredIndex(index, { show: ["none"] }).users.map(({ id }) => id)).toEqual(["u10"]);
+    expect(shown.groups.map(({ id }) => id)).toEqual(["00000003-0000-7000-8000-000000000001"]);
+    expect(shown.custodies.map(({ id }) => id)).toEqual(["00000004-0000-7000-8000-000000000001"]);
+    expect(filteredIndex(index, { show: ["none"] }).users.map(({ id }) => id)).toEqual([
+      "00000001-0000-7000-8000-000000000010",
+    ]);
     expect(filteredIndex(index, { show: ["agent"] }).users.map(({ id }) => id)).toEqual([
-      "a1",
-      "a2",
-      "a3",
+      "00000002-0000-7000-8000-000000000001",
+      "00000002-0000-7000-8000-000000000002",
+      "00000002-0000-7000-8000-000000000003",
     ]);
   });
 
@@ -46,20 +48,40 @@ describe("filteredIndex", () => {
 
 describe("linksOf", () => {
   it("draws a person's roles from the left, dashed when only mapped, and their groups to the right", () => {
-    const { tags, lines } = linksOf(index, { kind: "users", id: "u3" });
+    const { tags, lines } = linksOf(index, {
+      kind: "users",
+      id: "00000001-0000-7000-8000-000000000003",
+    });
 
     expect(tags.get("roles:admin")).toEqual({ text: "by hand", isDirect: true });
     expect(tags.get("roles:staff")).toEqual({ text: "mapped", isDirect: false });
-    expect(lines).toContainEqual({ from: "roles:staff", to: "users:u3", isDashed: true });
-    expect(lines).toContainEqual({ from: "users:u3", to: "custodies:pc0", isDashed: false });
+    expect(lines).toContainEqual({
+      from: "roles:staff",
+      to: "users:00000001-0000-7000-8000-000000000003",
+      isDashed: true,
+    });
+    expect(lines).toContainEqual({
+      from: "users:00000001-0000-7000-8000-000000000003",
+      to: "custodies:00000004-0000-7000-8000-000000000000",
+      isDashed: false,
+    });
   });
 
   it("names how each member reaches a custody, dashing the way through a group", () => {
-    const { tags, lines } = linksOf(index, { kind: "custodies", id: "pc1" });
+    const { tags, lines } = linksOf(index, {
+      kind: "custodies",
+      id: "00000004-0000-7000-8000-000000000001",
+    });
 
-    expect(tags.get("users:u8")?.text).toBe("member");
-    expect(tags.get("users:u1")?.text).toBe("via Periodicals Curators");
-    expect(tags.get("groups:g1")?.text).toBe("member of it");
-    expect(lines).toContainEqual({ from: "users:u1", to: "groups:g1", isDashed: true });
+    expect(tags.get("users:00000001-0000-7000-8000-000000000008")?.text).toBe("member");
+    expect(tags.get("users:00000001-0000-7000-8000-000000000001")?.text).toBe(
+      "via Periodicals Curators",
+    );
+    expect(tags.get("groups:00000003-0000-7000-8000-000000000001")?.text).toBe("member of it");
+    expect(lines).toContainEqual({
+      from: "users:00000001-0000-7000-8000-000000000001",
+      to: "groups:00000003-0000-7000-8000-000000000001",
+      isDashed: true,
+    });
   });
 });

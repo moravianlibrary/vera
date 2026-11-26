@@ -27,73 +27,93 @@ export default {
           get("/api/projects", person),
           get("/api/projects/overview", person),
         ]),
-        get("/api/projects/p1", "digitization"),
-        get("/api/projects/p1", "reader"),
-        get("/api/projects/p404", "curator"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001", "digitization"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001", "reader"),
+        get("/api/projects/00000006-0000-7000-8000-000000000404", "curator"),
       ],
     },
     {
       name: "create-project",
       calls: [
-        project("POST", "/api/projects", "curator", draft),
+        { ...project("POST", "/api/projects", "curator", draft), capture: "$NEW_PROJECT" },
         get("/api/projects", "curator"),
         get("/api/projects/overview", "curator"),
-        get("/api/projects/p10", "curator"),
+        get("/api/projects/$NEW_PROJECT", "curator"),
       ],
     },
     {
       name: "preview-project-change",
       calls: [
-        project("POST", "/api/projects/p1/preview", "digitization", {
-          ...draft,
-          name: "Updated project",
-        }),
+        project(
+          "POST",
+          "/api/projects/00000006-0000-7000-8000-000000000001/preview",
+          "digitization",
+          {
+            ...draft,
+            name: "Updated project",
+          },
+        ),
         get("/api/projects/overview", "digitization"),
-        get("/api/projects/p1", "digitization"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001", "digitization"),
       ],
     },
     {
       name: "save-project",
       calls: [
-        project("PUT", "/api/projects/p1", "digitization", { ...draft, name: "Updated project" }),
+        project("PUT", "/api/projects/00000006-0000-7000-8000-000000000001", "digitization", {
+          ...draft,
+          name: "Updated project",
+        }),
         get("/api/projects/overview", "digitization"),
-        get("/api/projects/p1", "digitization"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001", "digitization"),
       ],
     },
     {
       name: "set-project-members",
       calls: [
-        project("PUT", "/api/projects/p1/members", "digitization", {
-          managerId: "u2",
-          memberIds: ["u2", "u4"],
-          memberGroupIds: ["g3"],
-        }),
+        project(
+          "PUT",
+          "/api/projects/00000006-0000-7000-8000-000000000001/members",
+          "digitization",
+          {
+            managerId: "00000001-0000-7000-8000-000000000002",
+            memberIds: [
+              "00000001-0000-7000-8000-000000000002",
+              "00000001-0000-7000-8000-000000000004",
+            ],
+            memberGroupIds: ["00000003-0000-7000-8000-000000000003"],
+          },
+        ),
         get("/api/projects/overview", "digitization"),
-        get("/api/projects/p1", "digitization"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001", "digitization"),
       ],
     },
     {
       name: "decide-project",
       calls: [
-        get("/api/projects/p8/decision", "curator"),
-        project("POST", "/api/projects/p8/approve", "curator", { priority: "High" }),
+        get("/api/projects/00000006-0000-7000-8000-000000000008/decision", "curator"),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000008/approve", "curator", {
+          priority: "High",
+        }),
         get("/api/projects/overview", "curator"),
-        get("/api/projects/p8", "curator"),
+        get("/api/projects/00000006-0000-7000-8000-000000000008", "curator"),
       ],
     },
     {
       name: "reject-project",
       calls: [
-        project("POST", "/api/projects/p4/reject", "curator", { reason: "The call was not won." }),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000004/reject", "curator", {
+          reason: "The call was not won.",
+        }),
         get("/api/projects/overview", "curator"),
-        get("/api/projects/p4", "curator"),
+        get("/api/projects/00000006-0000-7000-8000-000000000004", "curator"),
       ],
     },
     {
       name: "delete-project",
       calls: [
-        project("POST", "/api/projects", "digitization", draft),
-        project("DELETE", "/api/projects/p10", "digitization"),
+        { ...project("POST", "/api/projects", "digitization", draft), capture: "$NEW_PROJECT" },
+        project("DELETE", "/api/projects/$NEW_PROJECT", "digitization"),
         get("/api/projects", "digitization"),
         get("/api/projects/overview", "digitization"),
       ],
@@ -104,30 +124,65 @@ export default {
         project("POST", "/api/projects", "staff", draft),
         project("POST", "/api/projects", "curator", { ...draft, endsOn: "2026-01-01" }),
         project("POST", "/api/projects", "curator", { ...draft, name: " " }),
-        project("PUT", "/api/projects/p1/members", "digitization", {
-          managerId: "u999",
-          memberIds: ["u999"],
-          memberGroupIds: [],
+        project(
+          "PUT",
+          "/api/projects/00000006-0000-7000-8000-000000000001/members",
+          "digitization",
+          {
+            managerId: "00000001-0000-7000-8000-000000000999",
+            memberIds: ["00000001-0000-7000-8000-000000000999"],
+            memberGroupIds: [],
+          },
+        ),
+        project(
+          "PUT",
+          "/api/projects/00000006-0000-7000-8000-000000000001/members",
+          "digitization",
+          {
+            managerId: "00000001-0000-7000-8000-000000000002",
+            memberIds: ["00000001-0000-7000-8000-000000000002"],
+            memberGroupIds: ["00000003-0000-7000-8000-000000000404"],
+          },
+        ),
+        project(
+          "POST",
+          "/api/projects/00000006-0000-7000-8000-000000000001/preview",
+          "staff",
+          draft,
+        ),
+        project(
+          "POST",
+          "/api/projects/00000006-0000-7000-8000-000000000001/preview",
+          "digitization",
+          { ...draft, targetPages: 0 },
+        ),
+        project("PUT", "/api/projects/00000006-0000-7000-8000-000000000001", "staff", draft),
+        project("PUT", "/api/projects/00000006-0000-7000-8000-000000000001", "digitization", {
+          ...draft,
+          name: " ",
         }),
-        project("PUT", "/api/projects/p1/members", "digitization", {
-          managerId: "u2",
-          memberIds: ["u2"],
-          memberGroupIds: ["g404"],
+        get("/api/projects/00000006-0000-7000-8000-000000000001/decision", "staff"),
+        get("/api/projects/00000006-0000-7000-8000-000000000001/decision", "curator"),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000001/approve", "staff", {
+          priority: "High",
         }),
-        project("POST", "/api/projects/p1/preview", "staff", draft),
-        project("POST", "/api/projects/p1/preview", "digitization", { ...draft, targetPages: 0 }),
-        project("PUT", "/api/projects/p1", "staff", draft),
-        project("PUT", "/api/projects/p1", "digitization", { ...draft, name: " " }),
-        get("/api/projects/p1/decision", "staff"),
-        get("/api/projects/p1/decision", "curator"),
-        project("POST", "/api/projects/p1/approve", "staff", { priority: "High" }),
-        project("POST", "/api/projects/p4/approve", "curator", { priority: "Unknown" }),
-        project("POST", "/api/projects/p1/approve", "curator", { priority: "High" }),
-        project("POST", "/api/projects/p4/reject", "staff", { reason: "Denied" }),
-        project("POST", "/api/projects/p4/reject", "curator", { reason: " " }),
-        project("POST", "/api/projects/p1/reject", "curator", { reason: "Already decided" }),
-        project("DELETE", "/api/projects/p9", "staff"),
-        project("DELETE", "/api/projects/p1", "digitization"),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000004/approve", "curator", {
+          priority: "Unknown",
+        }),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000001/approve", "curator", {
+          priority: "High",
+        }),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000004/reject", "staff", {
+          reason: "Denied",
+        }),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000004/reject", "curator", {
+          reason: " ",
+        }),
+        project("POST", "/api/projects/00000006-0000-7000-8000-000000000001/reject", "curator", {
+          reason: "Already decided",
+        }),
+        project("DELETE", "/api/projects/00000006-0000-7000-8000-000000000009", "staff"),
+        project("DELETE", "/api/projects/00000006-0000-7000-8000-000000000001", "digitization"),
       ],
     },
   ],

@@ -27,11 +27,11 @@ export const targetVerdictSchema = z.enum(targetVerdicts);
 
 export const mixFlagSchema = z.enum(mixFlags);
 
-const namedSchema = z.object({ id: z.string(), name: z.string() });
+const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 
 // The mix it chose, which any number of intentions may share (PLAN-mix), and the revision read.
 export const intentionMixSummarySchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   name: z.string(),
   revision: z.number().int().positive(),
 });
@@ -40,7 +40,7 @@ export type IntentionMix = z.infer<typeof intentionMixSummarySchema>;
 
 // One category the mix is read across: the scope's children, or the top of the tree.
 export const mixRowSchema = z.object({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   name: z.string(),
   // Within the scope; null with no share.
   intended: percent.nullable(),
@@ -57,7 +57,7 @@ export type MixRowView = z.infer<typeof mixRowSchema>;
 
 // One leaf of a target's scope.
 export const fillRowSchema = z.object({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   // From under the scope down: ["Regional"] inside Periodicals, the whole path without one.
   path: z.array(z.string()),
   share: percent.nullable(),
@@ -72,7 +72,8 @@ export type FillRowView = z.infer<typeof fillRowSchema>;
 
 // A list starting in the window that carries something it counts.
 export const intentionListSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
+  number: z.string(),
   name: z.string(),
   itemCount: count,
   pages,
@@ -102,7 +103,7 @@ export const intentionRowSchema = z.object({
   noPagesCount: count,
   project: namedSchema.nullable(),
   // The scope node's path from the root.
-  scope: z.object({ id: z.string(), path: z.array(z.string()) }).nullable(),
+  scope: z.object({ id: z.uuid(), path: z.array(z.string()) }).nullable(),
   mix: intentionMixSummarySchema.nullable(),
   mixRows: z.array(mixRowSchema),
   unallocated: percent,
@@ -145,7 +146,7 @@ export const mixChoiceSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("primary") }),
   z.object({
     kind: z.literal("use"),
-    mixId: z.string(),
+    mixId: z.uuid(),
     revision: z.number().int().positive().nullable(),
   }),
 ]);
@@ -155,7 +156,7 @@ export type MixChoice = z.infer<typeof mixChoiceSchema>;
 // What decides which items it counts; the counting start is fixed once it exists (§3).
 export const intentionScopeSchema = z.object({
   funding: intentionFundingSchema,
-  scopeCategoryId: z.string().nullable(),
+  scopeCategoryId: z.uuid().nullable(),
   // PLAN-scope: conditions on the items' properties, all of which hold; absent is none.
   scopeConditions: z.array(propertyConditionSchema).optional(),
   countsFrom: calendarDate,
@@ -181,7 +182,7 @@ export type IntentionDraft = z.infer<typeof intentionDraftSchema>;
 // What the editor asks before saving: the draft's scope and mix choice, on the intention it
 // edits (none for a new one).
 export const intentionPreviewRequestSchema = intentionScopeSchema.extend({
-  intentionId: z.string().nullable(),
+  intentionId: z.uuid().nullable(),
   mix: mixChoiceSchema,
 });
 
@@ -195,7 +196,7 @@ export const intentionPreviewSchema = z.object({
   outputPages: pages,
   mix: z.array(
     z.object({
-      categoryId: z.string(),
+      categoryId: z.uuid(),
       name: z.string(),
       // Null with no share; before is null throughout for a new intention.
       before: percent.nullable(),
@@ -224,7 +225,7 @@ export const correctionPreviewSchema = z.object({
   unallocated: percent,
   rows: z.array(
     z.object({
-      categoryId: z.string(),
+      categoryId: z.uuid(),
       name: z.string(),
       intended: percent.nullable(),
       // Its share of the output now.
@@ -249,7 +250,7 @@ export const intentionTemplateDraftSchema = z.object({
   description: z.string().trim(),
   every: repeatEverySchema,
   funding: intentionFundingSchema,
-  scopeCategoryId: z.string().nullable(),
+  scopeCategoryId: z.uuid().nullable(),
   scopeConditions: z.array(propertyConditionSchema).optional(),
   mix: mixChoiceSchema,
   targetPages: z.number().int().positive().nullable(),

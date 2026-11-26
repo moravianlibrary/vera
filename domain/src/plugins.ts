@@ -56,7 +56,7 @@ export function operationsMatchKind(kind: PluginKind, operations: readonly strin
 
 // An instance as other records name it: what a run, a schedule or a filter points at.
 export const pluginInstanceSchema = z.object({
-  id: z.string(),
+  id: z.uuid(),
   name: z.string(),
   names: z.object({ cs: z.string().optional(), en: z.string().optional() }),
   // The implementation it runs: "AlephOaiCatalogAdapter".

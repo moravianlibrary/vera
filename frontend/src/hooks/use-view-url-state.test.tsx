@@ -29,10 +29,10 @@ describe("useViewUrlState", () => {
     tier.value = "phone";
     const { result } = renderAt("/documents?q=listy");
     const listEntryKey = result.current.location.key;
-    act(() => result.current.state.select("D3"));
-    expect(result.current.location.search).toBe("?q=listy&id=D3");
-    act(() => result.current.state.select("D4"));
-    expect(result.current.location.search).toBe("?q=listy&id=D4");
+    act(() => result.current.state.select("00000016-0000-7000-8000-000000000003"));
+    expect(result.current.location.search).toBe("?q=listy&id=00000016-0000-7000-8000-000000000003");
+    act(() => result.current.state.select("00000016-0000-7000-8000-000000000004"));
+    expect(result.current.location.search).toBe("?q=listy&id=00000016-0000-7000-8000-000000000004");
     act(() => result.current.state.select(null));
     expect(result.current.location.search).toBe("?q=listy");
     expect(result.current.location.key).toBe(listEntryKey);
@@ -40,7 +40,7 @@ describe("useViewUrlState", () => {
 
   it("replaces a directly linked phone record when it closes", () => {
     tier.value = "phone";
-    const { result } = renderAt("/documents?id=D3");
+    const { result } = renderAt("/documents?id=00000016-0000-7000-8000-000000000003");
     act(() => result.current.state.select(null));
     expect(result.current.location.search).toBe("");
   });
@@ -48,19 +48,21 @@ describe("useViewUrlState", () => {
   it("keeps replacing the selected record on large", () => {
     tier.value = "large";
     const { result } = renderAt("/documents?q=listy");
-    act(() => result.current.state.select("D3"));
-    expect(result.current.location.search).toBe("?q=listy&id=D3");
-    act(() => result.current.state.select("D4"));
-    expect(result.current.location.search).toBe("?q=listy&id=D4");
+    act(() => result.current.state.select("00000016-0000-7000-8000-000000000003"));
+    expect(result.current.location.search).toBe("?q=listy&id=00000016-0000-7000-8000-000000000003");
+    act(() => result.current.state.select("00000016-0000-7000-8000-000000000004"));
+    expect(result.current.location.search).toBe("?q=listy&id=00000016-0000-7000-8000-000000000004");
   });
 
   it("reads the filter, the open record, the grouping and the tab from the URL", () => {
-    const { result } = renderAt("/documents?q=listy&id=D3&group=batch&watchlist=W1");
+    const { result } = renderAt(
+      "/documents?q=listy&id=00000016-0000-7000-8000-000000000003&group=batch&watchlist=W1",
+    );
 
     const { state } = result.current;
 
     expect(state.query.search).toBe("listy");
-    expect(state.selectedId).toBe("D3");
+    expect(state.selectedId).toBe("00000016-0000-7000-8000-000000000003");
     expect(state.grouping).toBe("batch");
     expect(state.watchlistId).toBe("W1");
   });
@@ -72,14 +74,16 @@ describe("useViewUrlState", () => {
   });
 
   it("keeps the open record, grouping and tab when the filter changes", () => {
-    const { result } = renderAt("/documents?q=listy&id=D3&group=batch&watchlist=W1");
+    const { result } = renderAt(
+      "/documents?q=listy&id=00000016-0000-7000-8000-000000000003&group=batch&watchlist=W1",
+    );
 
     act(() => result.current.state.setQuery({ decisions: ["Pending"] }));
 
     const params = new URLSearchParams(result.current.location.search);
     expect(Object.fromEntries(params)).toEqual({
       decision: "Pending",
-      id: "D3",
+      id: "00000016-0000-7000-8000-000000000003",
       group: "batch",
       watchlist: "W1",
     });

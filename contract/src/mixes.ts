@@ -12,12 +12,12 @@ const percent = z.number();
 // A sibling set: the part of the parent's share no child has, and the children with none.
 const siblingSetSchema = z.object({
   unallocated: percent,
-  noShareIds: z.array(z.string()),
+  noShareIds: z.array(z.uuid()),
 });
 
 // One category, with the set of its children.
 export const mixNodeSchema = siblingSetSchema.extend({
-  categoryId: z.string(),
+  categoryId: z.uuid(),
   // Stored: its share of its parent; null with none, and outside the scope.
   share: percent.nullable(),
   // Of the whole, or of the intention's scope; null outside it or with no share on the way.
@@ -30,7 +30,7 @@ export type MixNode = z.infer<typeof mixNodeSchema>;
 
 // The mix one intention reads; the top-level set on the root.
 export const mixTreeSchema = siblingSetSchema.extend({
-  mixId: z.string(),
+  mixId: z.uuid(),
   mixName: z.string(),
   intention: intentionSchema,
   outputPages: pages,

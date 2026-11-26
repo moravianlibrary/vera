@@ -29,7 +29,9 @@ describe("volume seed", () => {
       fakes: { catalogRecords: [] },
     });
     expect(database.documents).toHaveLength(documentCount + 1);
-    expect(database.documents.some((document) => document.id === "D1")).toBe(true);
+    expect(
+      database.documents.some((document) => document.id === "00000016-0000-7000-8000-000000000001"),
+    ).toBe(true);
     expect(database.documents.some((document) => document.id === "V-D-test")).toBe(true);
   });
 });
