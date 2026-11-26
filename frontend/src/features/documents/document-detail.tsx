@@ -225,7 +225,16 @@ function StaffRecord({ detail, session }: DocumentDetailPaneProps) {
   );
 }
 
-function StaffFacts({ record, session }: { record: DocumentRecord; session: Session }) {
+// On My Documents the public status is already shown, and the record lives elsewhere.
+function StaffFacts({
+  record,
+  session,
+  isElsewhere = false,
+}: {
+  record: DocumentRecord;
+  session: Session;
+  isElsewhere?: boolean;
+}) {
   const current = currentIterationOf(record);
   const { data: categories = [] } = useCategoriesQuery();
   const status = recordStatusOf(record);
@@ -234,14 +243,14 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
     value: status === null ? "—" : <StatusBadge status={status} />,
     isText: true,
   };
-  const where = whereNowOf(record, session);
+  const where = whereNowOf(record, session, isElsewhere);
 
   if (current === null) {
     const askerCount = new Set(record.requests.map((request) => request.requesterId)).size;
     return (
       <StatTiles
         stats={[
-          statusStat,
+          ...(isElsewhere ? [] : [statusStat]),
           { label: i18n.t("list.askers", { ns: "documents" }), value: askerCount },
           where,
         ]}
@@ -256,7 +265,7 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
   return (
     <StatTiles
       stats={[
-        statusStat,
+        ...(isElsewhere ? [] : [statusStat]),
         {
           label: i18n.t("field.category", { ns: "documents" }),
           value: categoryPath || current.categoryId,
@@ -286,16 +295,18 @@ function StaffFacts({ record, session }: { record: DocumentRecord; session: Sess
   );
 }
 
-// The view whose queue holds it, as a link only for whoever may open that view.
-function whereNowOf(record: DocumentRecord, session: Session): Stat {
+// The view where its next step happens, linked to the record there for whoever may open that
+// view. From My Documents (elsewhere), Documents itself is such a view too.
+function whereNowOf(record: DocumentRecord, session: Session, isElsewhere = false): Stat {
   const label = i18n.t("detail.whereNow", { ns: "documents" });
   const desk = deskOf(record);
   if (desk === null) {
     return { label, value: i18n.t("detail.nobody", { ns: "documents" }), isText: true };
   }
 
-  if (desk === "documents") {
-    const isFailed = currentIterationOf(record)?.progress === "IngestFailed";
+  const current = currentIterationOf(record);
+  if (desk === "documents" && !isElsewhere) {
+    const isFailed = current?.progress === "IngestFailed";
     return {
       label,
       value: i18n.t("detail.here", { ns: "documents" }),
@@ -304,6 +315,21 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
     };
   }
 
+  const id = encodeURIComponent(record.document.id);
+  const listId = current?.listId ?? null;
+  const target =
+    desk === "validations" && current !== null
+      ? `?id=${encodeURIComponent(current.id)}`
+      : desk === "lists"
+        ? listId === null
+          ? ""
+          : `?id=${encodeURIComponent(listId)}`
+        : `?id=${id}`;
+  // Ready but on no list yet: the lists are where it will go, not where it is.
+  const foot =
+    desk === "lists" && listId === null
+      ? i18n.t("detail.waitingForList", { ns: "documents" })
+      : undefined;
   const reachable = visibleNavigation(session).find((entry) => entry.id === desk);
   // Navigation labels are translation keys.
   const entry = navigationEntries.find((candidate) => candidate.id === desk);
@@ -315,13 +341,14 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
         name
       ) : (
         <Link
-          to={reachable.path}
+          to={`${reachable.path}${target}`}
           className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
         >
           {i18n.t(reachable.visibleLabel)}
           <ArrowRight className="size-3.5" />
         </Link>
       ),
+    foot,
     isText: true,
   };
 }
@@ -888,11 +915,10 @@ function MyDocumentsStaffExtras({ detail, session }: DocumentDetailPaneProps) {
     ...cancellations.map(({ publicText, internalText }) => ({ publicText, internalText })),
     ...defects.map(({ publicText, internalText }) => ({ publicText, internalText })),
   ];
-  const documentsEntry = visibleNavigation(session).find((entry) => entry.id === "documents");
 
   return (
     <div className="mt-4 grid gap-4">
-      <StaffFacts record={record} session={session} />
+      <StaffFacts record={record} session={session} isElsewhere />
       {list !== undefined && current !== null && (
         <DetailCard title={t("detail.list")}>
           <p>
@@ -923,16 +949,6 @@ function MyDocumentsStaffExtras({ detail, session }: DocumentDetailPaneProps) {
             </DetailRow>
           ))}
         </DetailCard>
-      )}
-      {documentsEntry !== undefined && (
-        <div className="text-right">
-          <Link
-            to={`/documents?id=${encodeURIComponent(record.document.id)}`}
-            className="underline underline-offset-4"
-          >
-            {t("detail.openDocuments")}
-          </Link>
-        </div>
       )}
     </div>
   );

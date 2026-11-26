@@ -133,7 +133,8 @@ describe("deskOf", () => {
     ["IT10", "validations"],
     ["IT5", "lists"],
     ["IT7", "documents"],
-    ["IT14", null],
+    // Forbidden: it waits in review, where it may be overruled.
+    ["IT14", "validations"],
     ["IT20", null],
     // A defect found after the scan sends it back to review.
     ["IT1", "validations"],

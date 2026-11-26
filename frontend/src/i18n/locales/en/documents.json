@@ -328,6 +328,7 @@
   "detail.iteration": "Iteration",
   "detail.whereNow": "Where it is now",
   "detail.nobody": "Nobody",
+  "detail.waitingForList": "waiting to be put on a list",
   "detail.here": "Here",
   "detail.batch": "Batch",
   "detail.submitted": "Submitted",
@@ -441,7 +442,6 @@
   "detail.resolveInValidations": "Resolve in Documents Validations",
   "page.addProposal": "Add…",
   "page.propose": "Propose…",
-  "detail.openDocuments": "Open in Documents",
   "detail.stoppedReasons": "Why it is stopped",
   "detail.plannedStart": "Planned start"
 }

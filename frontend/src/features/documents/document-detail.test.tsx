@@ -94,18 +94,17 @@ describe("staff detail alongside My Documents", () => {
     return () => staffRequests;
   }
 
-  it("shows the staff summary, list, stopped reasons and Documents link when reachable", async () => {
+  it("shows the staff summary, list and stopped reasons when reachable, with one status", async () => {
     const requestCount = await renderOwn(resolveSession("curator"));
     await waitFor(() => expect(requestCount()).toBe(1));
-    expect(await screen.findByRole("link", { name: "Open in Documents" })).toBeInTheDocument();
+    expect(await screen.findByText("Where it is now")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Moravica — June/ })).toHaveAttribute(
       "href",
       "/lists?id=L-2026-012",
     );
-    expect(screen.getByRole("link", { name: "Open in Documents" })).toHaveAttribute(
-      "href",
-      "/documents?id=D1",
-    );
+    // The public status only; where it is now opens the record where it waits.
+    expect(screen.getAllByText("Status")).toHaveLength(1);
+    expect(screen.queryByRole("link", { name: "Open in Documents" })).not.toBeInTheDocument();
     expect(
       screen.getByText('MARC 260$c reads "19uu"; publication year cannot be resolved.'),
     ).toBeInTheDocument();
