@@ -220,10 +220,15 @@ hand. To build:
   (`.env` or `values.yaml` and the secret command, the seed) and its commands to copy, then the
   first start, the checks, the first login and what follows it (plugin secrets on Plugins,
   resuming the catalog mirror, the observability ingestion key).
-- **The wizard never handles a secret**: the files hold the placeholder `__SET_ME__`, and a step
-  lists each one with its file and how to fill it (`openssl rand -base64 32`, a password of 12
-  characters or more). **VERA refuses to start while a required secret still reads
-  `__SET_ME__`**, naming the variable. Plugin secrets are set on Plugins after the first login.
+- **The wizard never handles a secret**: the files leave each one empty, and a step lists each
+  with its file and how to fill it (`openssl rand -base64 32`, a password of 12 characters or
+  more). Plugin secrets are set on Plugins after the first login.
+- **Empty or weak secrets are refused before VERA runs**: Compose already stops on an empty one
+  (`${…:?}`); the chart uses `required` and gains a `values.schema.json` that Helm checks on every
+  install and upgrade (the first administrator's password at least 12 characters, the watchlist
+  link key at least 32, an email, a public URL with `https://` or `http://localhost`). With
+  `vera.existingSecret` Helm cannot see them, so **the backend checks at start-up** that each
+  required secret is present and long enough, and refuses to start naming the variable.
 - **Checked before download**: the seed against the seed schema, required fields from the plugin
   descriptors.
 - **Helm takes a custom seed file**: `vera.installationSeedFile`, mounted from a ConfigMap; Compose
