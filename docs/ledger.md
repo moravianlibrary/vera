@@ -15,7 +15,21 @@ When the change is made and checked, the entry moves to *Done*.
 
 Each of these waits for a decision first.
 
-None.
+### L97: Plugin texts are in one language
+
+Rules: [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[UI-language](reference/ui/navigation.md#ui-language),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds).
+
+Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded does not match what
+was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
+in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
+the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
+a photo reading says. An Identity instance's login label (*Log in with MZK account*) is one string
+too, so the Czech login page shows it in English. DEC-0021 gives names a text per language, but
+not these. Needs a decision: plugins answer each text per language (a plugin API minor version,
+with one language as the fallback), or plugins answer codes that VERA words, as refusals are
+worded ([DEC-0020](decisions/DEC-0020-refusals-are-worded-by-code.md)). → decision.
 
 ## Not built yet
 
