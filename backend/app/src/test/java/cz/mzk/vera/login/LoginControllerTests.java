@@ -35,7 +35,7 @@ class LoginControllerTests {
         SessionCommands sessions = mock(SessionCommands.class);
         PluginCalls plugins = mock(PluginCalls.class);
         Instance instance = new Instance("00000010-0000-7000-8000-000000000022", "MZK", true, "cz.mzk.vera.oidc-identity", "redirect",
-                JsonMapper.builder().build().nullNode(), new Settings("MZK", 1, "preferred_username",
+                JsonMapper.builder().build().nullNode(), new Settings(Map.of("en", "MZK"), 1, "preferred_username",
                         null, false, List.of()));
         Map<String, String> flowData = Map.of("verifier", "pkce-verifier", "nonce", "login-nonce");
         AtomicReference<Map<String, String>> storedFlowData = new AtomicReference<>();

@@ -60,10 +60,10 @@ public class FakeProviderPage {
         }
         StringBuilder html = new StringBuilder("<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\">")
                 .append("<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>")
-                .append(escape(instance.settings().label())).append("</title><style>").append(STYLE)
+                .append(escape(labelOf(instance))).append("</title><style>").append(STYLE)
                 .append("</style></head><body><main><p class=\"provider\">")
                 .append(escape(issuerOf(instance))).append(" · test provider</p><h1>")
-                .append(escape(instance.settings().label())).append("</h1><p class=\"muted\">Signing in to <b>")
+                .append(escape(labelOf(instance))).append("</h1><p class=\"muted\">Signing in to <b>")
                 .append(escape(clientId == null ? "" : clientId)).append("</b> with <code>")
                 .append(escape(scope == null ? "" : scope))
                 .append("</code>. Pick an account; nobody is asked for a password.</p>")
@@ -231,4 +231,10 @@ public class FakeProviderPage {
             .none { background: transparent; border: 1px dashed var(--line); color: var(--muted); }
             .cancel { border: 0; background: none; color: var(--muted); font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
             """;
+
+    // The fake provider's page speaks English: the label in English, else in any language it has.
+    private static String labelOf(IdentityInstances.Instance instance) {
+        var labels = instance.settings().labels();
+        return labels.getOrDefault("en", labels.values().stream().findFirst().orElse(""));
+    }
 }
