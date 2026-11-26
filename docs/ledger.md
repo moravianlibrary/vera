@@ -15,26 +15,7 @@ When the change is made and checked, the entry moves to *Done*.
 
 Each of these waits for a decision first.
 
-### L97: Plugin texts are in one language
-
-Rules: [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
-[UI-language](reference/ui/navigation.md#ui-language),
-[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds).
-
-Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded does not match what
-was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
-in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
-the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
-a photo reading says. A plugin's configuration fields have no text at all: the descriptor gives
-each only `key`, `isSecret` and `isRequired`, so the instance editor labels them with the raw key
-(`oai_url`, `password_min`) and explains nothing; each wants a label and a short help with an
-example, in each language, written in the descriptor by the plugin's author (typed fields with
-pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
-language, but not these. (An Identity
-instance's login label is a name an administrator gives, not a plugin text: see
-[L101](#l101-login-labels-are-in-one-language).) Needs a decision: plugins answer each text per language (a plugin API minor version,
-with one language as the fallback), or plugins answer codes that VERA words, as refusals are
-worded ([DEC-0020](decisions/DEC-0020-refusals-are-worded-by-code.md)). → decision.
+None.
 
 ## Not built yet
 
@@ -194,6 +175,32 @@ Decided on 2026-11-26. VERA exports nothing. To build:
   project, status, pages, list). An MZK scanner work order as its own implementation waits for
   what MZK's scanner operators expect.
 → backend, frontend, after L98 and L97.
+
+### L97: Plugin texts are in one language
+
+Rules: [DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md), [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[UI-language](reference/ui/navigation.md#ui-language),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds).
+
+Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded does not match what
+was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
+in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
+the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
+a photo reading says. A plugin's configuration fields have no text at all: the descriptor gives
+each only `key`, `isSecret` and `isRequired`, so the instance editor labels them with the raw key
+(`oai_url`, `password_min`) and explains nothing; each wants a label and a short help with an
+example, in each language, written in the descriptor by the plugin's author (typed fields with
+pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
+language, but not these. (An Identity instance's login label is a name an administrator gives,
+not a plugin text: see [L101](#l101-login-labels-are-in-one-language).)
+
+Decided on 2026-11-26 ([DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md)): plugins
+write each text as a map of language to text, English always among them (a package without it
+is refused on upload); VERA shows the viewer's language, else English, else the first it has.
+Names an administrator gives take the same fallback. The rules to change:
+[UI-names](reference/ui/navigation.md#ui-names) (the fallback),
+[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds) and the descriptor (texts as
+maps). → backend, frontend, after L96.
 
 ## For the frontend, the backend and deployment
 
