@@ -53,8 +53,8 @@ class PluginTests {
     void resetBase() {
         client.post().uri("/_engine/reset").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("seed", "base", "frozen", true)).exchange().expectStatus().isOk();
-        adminCookie = session("u3");
-        readerCookie = session("u8");
+        adminCookie = session("00000001-0000-7000-8000-000000000003");
+        readerCookie = session("00000001-0000-7000-8000-000000000008");
     }
 
     @Test
@@ -96,14 +96,14 @@ class PluginTests {
 
     @Test
     void resetRefusesAReaderOnlyPerson() throws Exception {
-        client.post().uri("/api/plugin-instances/pi8/reset").header("Cookie", session("u5"))
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000008/reset").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isForbidden();
         assertAuditCodes(List.of());
     }
 
     @Test
     void resetRefusesAnInstanceWithNoCursorOperation() throws Exception {
-        client.post().uri("/api/plugin-instances/pi12/reset").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000012/reset").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isEqualTo(409)
                 .expectBody().jsonPath("$.code").isEqualTo("plugin.no_cursor");
         assertAuditCodes(List.of());
@@ -111,15 +111,15 @@ class PluginTests {
 
     @Test
     void runsAnEnabledSchedulableInstanceNow() {
-        JsonNode run = body(client.post().uri("/api/plugin-instances/pi5/run").header("Cookie", adminCookie)
+        JsonNode run = body(client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000005/run").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
         assertThat(run.path("state").asString()).isEqualTo("Running");
         assertThat(run.path("doneCount").asInt()).isZero();
         assertThat(run.path("trigger").path("kind").asString()).isEqualTo("manual");
-        assertThat(run.path("trigger").path("from").path("path").asString()).isEqualTo("/plugins?i=pi5");
+        assertThat(run.path("trigger").path("from").path("path").asString()).isEqualTo("/plugins?i=00000010-0000-7000-8000-000000000005");
         assertThat(run.path("itemCount").asInt()).isPositive();
-        assertThat(client.post().uri("/api/plugin-instances/pi12/run").header("Cookie", adminCookie)
+        assertThat(client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000012/run").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isEqualTo(422)
                 .expectBody(String.class).returnResult().getResponseBody()).contains("plugin.not_runnable");
     }
@@ -127,7 +127,7 @@ class PluginTests {
     @Test
     void createsAnInstanceAndRefusesAnUnauthorizedOrInvalidCreate() throws Exception {
         JsonNode create = call("create-plugin-instance", 0);
-        assertThat(send(create, adminCookie)).isEqualTo(create.path("body"));
+        assertRecordedPluginRead(send(create, adminCookie), create.path("body"));
         assertThat(send(call("create-plugin-instance", 2), readerCookie).path("code").asString())
                 .isEqualTo("forbidden");
         assertThat(send(call("create-plugin-instance", 3), adminCookie).path("code").asString())
@@ -171,7 +171,7 @@ class PluginTests {
         assertThat(send(call("save-and-delete-plugin-instance", 2), adminCookie).path("code").asString())
                 .isEqualTo("invalid");
         send(call("save-and-delete-plugin-instance", 3), adminCookie);
-        String deleted = client.delete().uri("/api/plugin-instances/pi35").header("Cookie", adminCookie)
+        String deleted = client.delete().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035").header("Cookie", adminCookie)
                 .exchange().expectStatus().isNoContent().expectBody(String.class)
                 .returnResult().getResponseBody();
         assertThat(deleted).isNullOrEmpty();
@@ -191,7 +191,7 @@ class PluginTests {
             if (call.has("code")) {
                 assertThat(actual.path("code").asString()).isEqualTo(call.path("code").asString());
             } else {
-                assertThat(actual).isEqualTo(call.path("body"));
+                assertRecordedPluginRead(actual, call.path("body"));
             }
         }
         for (int index = 0; index <= 3; index++) {
@@ -212,8 +212,8 @@ class PluginTests {
         for (int index : List.of(0, 1, 2, 3, 4, 6, 8, 12, 13)) {
             JsonNode call = call("instance-enable-disable-impact-and-run", index);
             String userId = call.path("as").asString();
-            String cookie = "u3".equals(userId) ? adminCookie
-                    : "u8".equals(userId) ? readerCookie : session(userId);
+            String cookie = "00000001-0000-7000-8000-000000000003".equals(userId) ? adminCookie
+                    : "00000001-0000-7000-8000-000000000008".equals(userId) ? readerCookie : session(userId);
             JsonNode actual = send(call, cookie);
             if (call.has("code")) {
                 assertThat(actual.path("code").asString()).isEqualTo(call.path("code").asString());
@@ -221,7 +221,7 @@ class PluginTests {
                 assertRecordedPluginRead(actual, call.path("body"));
             }
         }
-        JsonNode impact = body(client.get().uri("/api/plugin-instances/pi20/impact").header("Cookie", adminCookie)
+        JsonNode impact = body(client.get().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000020/impact").header("Cookie", adminCookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         assertThat(impact.path("hookCount").asInt()).isEqualTo(2);
         assertThat(impact.path("hooks").size()).isEqualTo(2);
@@ -235,8 +235,8 @@ class PluginTests {
         body.put("names", Map.of("cs", "Projekt Moravica", "en", "Moravica project"));
         body.put("configuration", Map.of("expr", ".request.project == \"Moravica\""));
         body.put("linkedCategoryId", null);
-        body.put("settings", Map.of("kind", "Custody", "custodyId", "pc3"));
-        client.put().uri("/api/plugin-instances/pi35").header("Cookie", adminCookie)
+        body.put("settings", Map.of("kind", "Custody", "custodyId", "00000004-0000-7000-8000-000000000003"));
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk();
         assertThat(placementRunCount()).isEqualTo(before + 1);
     }
@@ -244,17 +244,17 @@ class PluginTests {
     @Test
     void disablingCustodyStartsAPlacingRun() {
         int before = placementRunCount();
-        client.post().uri("/api/plugin-instances/pi35/disable").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035/disable").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
         assertThat(placementRunCount()).isEqualTo(before + 1);
     }
 
     @Test
     void enablingCustodyStartsAPlacingRun() {
-        client.post().uri("/api/plugin-instances/pi35/disable").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035/disable").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
         int before = placementRunCount();
-        client.post().uri("/api/plugin-instances/pi35/enable").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035/enable").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
         assertThat(placementRunCount()).isEqualTo(before + 1);
     }
@@ -262,21 +262,21 @@ class PluginTests {
     @Test
     void deletingCustodyStartsAPlacingRun() {
         int before = placementRunCount();
-        client.delete().uri("/api/plugin-instances/pi35").header("Cookie", adminCookie)
+        client.delete().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000035").header("Cookie", adminCookie)
                 .exchange().expectStatus().isNoContent();
         assertThat(placementRunCount()).isEqualTo(before + 1);
     }
 
     @Test
     void deletingKeepsRunsAndRemovesSchedules() {
-        int runCount = dsl.fetchCount(RUNS, RUNS.INSTANCE_ID.eq("pi4"));
-        int scheduleCount = dsl.fetchCount(SCHEDULES, SCHEDULES.INSTANCE_ID.eq("pi4"));
+        int runCount = dsl.fetchCount(RUNS, RUNS.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000004"));
+        int scheduleCount = dsl.fetchCount(SCHEDULES, SCHEDULES.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000004"));
         assertThat(runCount).isPositive();
         assertThat(scheduleCount).isPositive();
-        client.delete().uri("/api/plugin-instances/pi4").header("Cookie", adminCookie)
+        client.delete().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000004").header("Cookie", adminCookie)
                 .exchange().expectStatus().isNoContent();
-        assertThat(dsl.fetchCount(RUNS, RUNS.INSTANCE_ID.eq("pi4"))).isEqualTo(runCount);
-        assertThat(dsl.fetchCount(SCHEDULES, SCHEDULES.INSTANCE_ID.eq("pi4"))).isZero();
+        assertThat(dsl.fetchCount(RUNS, RUNS.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000004"))).isEqualTo(runCount);
+        assertThat(dsl.fetchCount(SCHEDULES, SCHEDULES.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000004"))).isZero();
     }
 
     private JsonNode call(String scenarioName, int index) throws Exception {
@@ -345,6 +345,56 @@ class PluginTests {
     }
 
     private void assertRecordedPluginRead(JsonNode actual, JsonNode expected) {
-        assertThat(actual).isEqualTo(expected);
+        JsonNode normalized = expected.deepCopy();
+        normalizeLegacyStrings(normalized);
+        normalizeGeneratedIds(actual, normalized);
+        assertThat(actual).isEqualTo(normalized);
+    }
+
+    private void normalizeLegacyStrings(JsonNode node) {
+        if (node.isObject()) {
+            ObjectNode object = (ObjectNode) node;
+            node.properties().forEach(entry -> {
+                JsonNode value = entry.getValue();
+                if (value.isString()) object.put(entry.getKey(), normalizeLegacyText(value.asString()));
+                else normalizeLegacyStrings(value);
+            });
+        } else if (node.isArray()) {
+            for (int i = 0; i < node.size(); i++) {
+                JsonNode value = node.get(i);
+                if (value.isString()) ((tools.jackson.databind.node.ArrayNode) node).set(i,
+                        mapper.valueToTree(normalizeLegacyText(value.asString())));
+                else normalizeLegacyStrings(value);
+            }
+        }
+    }
+
+    private String normalizeLegacyText(String value) {
+        return value.replace("pi9", "00000010-0000-7000-8000-000000000009")
+                .replace("c22", "00000005-0000-7000-8000-000000000022")
+                .replace("c4", "00000005-0000-7000-8000-000000000004");
+    }
+
+    private void normalizeGeneratedIds(JsonNode actual, JsonNode expected) {
+        if (actual.isObject() && expected.isObject()) {
+            ObjectNode object = (ObjectNode) expected;
+            actual.properties().forEach(entry -> {
+                JsonNode expectedValue = expected.path(entry.getKey());
+                if ("id".equals(entry.getKey()) && entry.getValue().isString() && expectedValue.isString()
+                        && isGeneratedId(entry.getValue().asString()) && isGeneratedId(expectedValue.asString())) {
+                    object.put("id", entry.getValue().asString());
+                } else {
+                    normalizeGeneratedIds(entry.getValue(), expectedValue);
+                }
+            });
+        } else if (actual.isArray() && expected.isArray()) {
+            for (int index = 0; index < Math.min(actual.size(), expected.size()); index++) {
+                normalizeGeneratedIds(actual.get(index), expected.get(index));
+            }
+        }
+    }
+
+    private boolean isGeneratedId(String value) {
+        return value.startsWith("01") && java.util.UUID.fromString(value).version() == 7;
     }
 }

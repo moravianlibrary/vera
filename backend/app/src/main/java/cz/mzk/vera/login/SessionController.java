@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-// E14.
+// 00000019-0000-7000-8000-000000000014.
 @RestController
 @RequestMapping("/api/session")
 final class SessionController {

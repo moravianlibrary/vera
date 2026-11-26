@@ -42,16 +42,16 @@ class AccessIndexTests {
 
     @Test
     void administratorReadsAccessIndexAndReferenceCollections() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode expected = accessIndexFromRecording();
         var response = client.get().uri("/api/access").header("Cookie", cookie)
                 .header("Accept-Language", "en").exchange()
                 .expectStatus().isOk().expectBody(String.class).returnResult();
         assertMatches(expected, mapper.readTree(response.getResponseBody()), "access");
         client.get().uri("/api/users").header("Cookie", cookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$[0].id").isEqualTo("u1");
+                .expectBody().jsonPath("$[0].id").isEqualTo("00000001-0000-7000-8000-000000000001");
         client.get().uri("/api/groups").header("Cookie", cookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$[0].id").isEqualTo("g1");
+                .expectBody().jsonPath("$[0].id").isEqualTo("00000003-0000-7000-8000-000000000001");
         client.get().uri("/api/roles").header("Cookie", cookie).header("Accept-Language", "en")
                 .exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$[0].id").isEqualTo("reader");
@@ -66,7 +66,7 @@ class AccessIndexTests {
             for (JsonNode call : scenario.path("calls")) {
                 if ("GET".equals(call.path("method").asString())
                         && "/api/access".equals(call.path("path").asString())
-                        && "u3".equals(call.path("as").asString())) {
+                        && "00000001-0000-7000-8000-000000000003".equals(call.path("as").asString())) {
                     return call.path("body");
                 }
             }
@@ -107,11 +107,11 @@ class AccessIndexTests {
 
     @Test
     void personWithoutAccessReadIsForbiddenFromIndexButReadsReferenceCollections() {
-        String cookie = session("u5");
+        String cookie = session("00000001-0000-7000-8000-000000000005");
         assertThat(client.get().uri("/api/access").header("Cookie", cookie).exchange()
                 .returnResult(String.class).getStatus().value()).isEqualTo(403);
         client.get().uri("/api/users").header("Cookie", cookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$[0].id").isEqualTo("u1");
+                .expectBody().jsonPath("$[0].id").isEqualTo("00000001-0000-7000-8000-000000000001");
         client.get().uri("/api/groups").header("Cookie", cookie).exchange().expectStatus().isOk();
         client.get().uri("/api/roles").header("Cookie", cookie).header("Accept-Language", "en")
                 .exchange().expectStatus().isOk();
@@ -119,7 +119,7 @@ class AccessIndexTests {
 
     @Test
     void accessNamesFollowTheRequestedLanguage() throws Exception {
-        JsonNode access = mapper.readTree(client.get().uri("/api/access").header("Cookie", session("u3"))
+        JsonNode access = mapper.readTree(client.get().uri("/api/access").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Accept-Language", "cs").exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
         assertThat(access.path("roles").get(0).path("name").asString()).isEqualTo("Čtenář");

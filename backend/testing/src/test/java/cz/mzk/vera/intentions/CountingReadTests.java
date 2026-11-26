@@ -52,38 +52,38 @@ class CountingReadTests {
         assertThat(data.rules().lists()).hasSize(4);
         assertThat(data.rules().iterations()).hasSize(41);
         assertThat(data.pagesOf().apply(data.rules().iterations().stream()
-                .filter(item -> item.id().equals("IT1")).findFirst().orElseThrow())).isEqualTo(2847);
+                .filter(item -> item.id().equals("00000018-0000-7000-8000-000000000001")).findFirst().orElseThrow())).isEqualTo(2847);
 
         Intentions.IntentionCount projectCount = Intentions.countIntention(
-                reads.intentionOf(data, "p2").rule(), data.rules());
+                reads.intentionOf(data, "00000006-0000-7000-8000-000000000002").rule(), data.rules());
         Intentions.IntentionCount targetCount = Intentions.countIntention(
-                data.intentions().stream().filter(item -> item.rule().id().equals("i3"))
+                data.intentions().stream().filter(item -> item.rule().id().equals("00000007-0000-7000-8000-000000000003"))
                         .findFirst().orElseThrow().rule(), data.rules());
         // These are countIntention's answers over the base mock seed, read from TypeScript for BK5c2.
         assertThat(projectCount.plannedPages()).isZero();
         assertThat(projectCount.deliveredPages()).isZero();
         assertThat(targetCount.plannedPages()).isEqualTo(4280);
         assertThat(targetCount.deliveredPages()).isZero();
-        assertThat(targetCount.planned()).containsExactly("IT2", "IT5", "IT22", "IT24", "IT25");
+        assertThat(targetCount.planned()).containsExactly("00000018-0000-7000-8000-000000000002", "00000018-0000-7000-8000-000000000005", "00000018-0000-7000-8000-000000000022", "00000018-0000-7000-8000-000000000024", "00000018-0000-7000-8000-000000000025");
     }
 
     @Test
     void readsTheOverallIntentionAndThePinnedMixRevision() {
         reset.reset("bk5c-mix-revisions", true);
-        // The seed has no pinned intention; pin the seeded i6 row to d1's earlier stored revision.
-        dsl.update(INTENTIONS).set(INTENTIONS.MIX_REVISION, 4).where(INTENTIONS.ID.eq("i6")).execute();
+        // The seed has no pinned intention; pin the seeded 00000007-0000-7000-8000-000000000006 row to 00000009-0000-7000-8000-000000000001's earlier stored revision.
+        dsl.update(INTENTIONS).set(INTENTIONS.MIX_REVISION, 4).where(INTENTIONS.ID.eq("00000007-0000-7000-8000-000000000006")).execute();
         CountingSnapshot data = reads.countingData();
 
-        assertThat(reads.overallIntention(data).rule().id()).isEqualTo("i4");
+        assertThat(reads.overallIntention(data).rule().id()).isEqualTo("00000007-0000-7000-8000-000000000004");
         StoredIntention pinned = data.intentions().stream()
-                .filter(item -> item.rule().id().equals("i6")).findFirst().orElseThrow();
+                .filter(item -> item.rule().id().equals("00000007-0000-7000-8000-000000000006")).findFirst().orElseThrow();
         assertThat(pinned.mixRevision()).isEqualTo(4);
         StoredDistribution distribution = reads.distributionOf(data, pinned);
 
-        assertThat(distribution.id()).isEqualTo("d1");
+        assertThat(distribution.id()).isEqualTo("00000009-0000-7000-8000-000000000001");
         assertThat(distribution.revision()).isEqualTo(4);
         assertThat(distribution.countingShares().shares())
-                .containsEntry("c1", 30.0).containsEntry("c2", 45.0);
+                .containsEntry("00000005-0000-7000-8000-000000000001", 30.0).containsEntry("00000005-0000-7000-8000-000000000002", 45.0);
     }
 
     @Test
@@ -99,11 +99,11 @@ class CountingReadTests {
         reset.reset("bk5c2-scope-condition", true);
         CountingSnapshot data = reads.countingData();
         StoredIntention intention = data.intentions().stream()
-                .filter(item -> item.rule().id().equals("i-scope-test")).findFirst().orElseThrow();
+                .filter(item -> item.rule().id().equals("00000007-0000-7000-8000-000000000099")).findFirst().orElseThrow();
 
         Intentions.IntentionCount counted = Intentions.countIntention(intention.rule(), data.rules());
 
-        assertThat(counted.planned()).containsExactly("IT5");
+        assertThat(counted.planned()).containsExactly("00000018-0000-7000-8000-000000000005");
         assertThat(counted.plannedPages()).isEqualTo(780);
     }
 

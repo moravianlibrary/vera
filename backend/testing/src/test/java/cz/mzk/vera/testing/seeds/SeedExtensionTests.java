@@ -37,10 +37,10 @@ class SeedExtensionTests {
                        "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1}
                     ],
                     "groups": [
-                      {"id":"g1","name":"Group","description":"group","memberIds":[],"categoryIds":[]}
+                      {"id":"00000003-0000-7000-8000-000000000001","name":"Group","description":"group","memberIds":[],"categoryIds":[]}
                     ],
                     "userAccess": {
-                      "u1": {"handRoleIds":[],"mappedRoles":[],"identities":[],"entry":null}
+                      "00000001-0000-7000-8000-000000000001": {"handRoleIds":[],"mappedRoles":[],"identities":[],"entry":null}
                     },
                     "categories": [],
                     "categoryMembers": {}
@@ -55,8 +55,8 @@ class SeedExtensionTests {
                   "now": "2026-06-25T08:40:00Z",
                   "collections": {
                     "groups": [
-                      {"id":"g1","name":"Changed","description":"group","memberIds":[],"categoryIds":[]},
-                      {"id":"g2","name":"Other","description":"other","memberIds":[],"categoryIds":[]}
+                      {"id":"00000003-0000-7000-8000-000000000001","name":"Changed","description":"group","memberIds":[],"categoryIds":[]},
+                      {"id":"00000003-0000-7000-8000-000000000002","name":"Other","description":"other","memberIds":[],"categoryIds":[]}
                     ],
                     "roles": [
                       {"id":"admin","name":"Changed Admin","names":{"cs":"Změněný správce","en":"Changed Admin"},"description":"admin","isShipped":true,
@@ -123,7 +123,7 @@ class SeedExtensionTests {
                   "now":"2026-06-25T08:40:00Z",
                   "collections":{
                     "users":[],"roles":[],
-                    "userAccess":{"u2":{"handRoleIds":[],"mappedRoles":[],"identities":[],
+                    "userAccess":{"00000001-0000-7000-8000-000000000002":{"handRoleIds":[],"mappedRoles":[],"identities":[],
                                     "entry":null}},
                     "categories":[],"groups":[],"categoryMembers":{}
                   },
@@ -136,15 +136,15 @@ class SeedExtensionTests {
                   "name":"child",
                   "extends":"install",
                   "now":"2026-06-25T08:40:00Z",
-                  "collections":{"userAccess":{"u1":{"handRoleIds":[],"mappedRoles":[],"identities":[],"entry":null}}},
+                  "collections":{"userAccess":{"00000001-0000-7000-8000-000000000001":{"handRoleIds":[],"mappedRoles":[],"identities":[],"entry":null}}},
                   "fakes":{"slackWorkspace":"library"}
                 }
                 """);
 
         JsonNode result = reader().read("child");
         JsonNode access = result.path("collections").path("userAccess");
-        assertTrue(access.has("u1"));
-        assertTrue(access.has("u2"));
+        assertTrue(access.has("00000001-0000-7000-8000-000000000001"));
+        assertTrue(access.has("00000001-0000-7000-8000-000000000002"));
         assertEquals("local", result.path("fakes").path("catalogAdapter").path("name").asString());
         assertEquals("library", result.path("fakes").path("slackWorkspace").asString());
     }

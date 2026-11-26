@@ -96,98 +96,98 @@ class TasksTests {
 
     @Test
     void indexSupportsEachFilterFacetAndAnInclusiveDayRange() throws Exception {
-        JsonNode running = get("/api/tasks?state=Running", "u3");
+        JsonNode running = get("/api/tasks?state=Running", "00000001-0000-7000-8000-000000000003");
         assertThat(running.path("running").size()).isEqualTo(2);
-        assertThat(get("/api/tasks?trigger=schedule", "u3").path("facets").path("triggers").toString())
+        assertThat(get("/api/tasks?trigger=schedule", "00000001-0000-7000-8000-000000000003").path("facets").path("triggers").toString())
                 .contains("schedule");
-        assertThat(get("/api/tasks?plugin=pi4", "u3").path("facets").path("instanceIds").toString())
-                .contains("pi4");
-        assertThat(get("/api/tasks?by=u8", "u3").path("facets").path("startedBy").toString())
-                .contains("u8");
-        JsonNode day = get("/api/tasks?started=2026-06-25..2026-06-25", "u3");
+        assertThat(get("/api/tasks?plugin=00000010-0000-7000-8000-000000000004", "00000001-0000-7000-8000-000000000003").path("facets").path("instanceIds").toString())
+                .contains("00000010-0000-7000-8000-000000000004");
+        assertThat(get("/api/tasks?by=00000001-0000-7000-8000-000000000008", "00000001-0000-7000-8000-000000000003").path("facets").path("startedBy").toString())
+                .contains("00000001-0000-7000-8000-000000000008");
+        JsonNode day = get("/api/tasks?started=2026-06-25..2026-06-25", "00000001-0000-7000-8000-000000000003");
         assertThat(day.path("running").size() + day.path("finished").size()).isEqualTo(6);
-        assertThat(get("/api/tasks?q=Kramerius", "u3").path("finished").toString()).contains("Kramerius");
-        JsonNode own = get("/api/tasks", "u8");
+        assertThat(get("/api/tasks?q=Kramerius", "00000001-0000-7000-8000-000000000003").path("finished").toString()).contains("Kramerius");
+        JsonNode own = get("/api/tasks", "00000001-0000-7000-8000-000000000008");
         assertThat(own.path("visibleCount").asInt()).isEqualTo(2);
-        assertThat(own.path("running").get(0).path("id").asString()).isEqualTo("T-9915");
+        assertThat(own.path("running").get(0).path("id").asString()).isEqualTo("00000013-0000-7000-8000-000000009915");
         assertThat(own.path("schedules").isNull()).isTrue();
     }
 
     @Test
     void seededRunningAndFinishedRunDetailsAndLogsAreStored() throws Exception {
-        JsonNode running = get("/api/tasks/T-9916", "u3");
+        JsonNode running = get("/api/tasks/00000013-0000-7000-8000-000000009916", "00000001-0000-7000-8000-000000000003");
         assertThat(running.path("run").path("doneCount").asInt()).isEqualTo(88);
         assertThat(running.path("items").size()).isEqualTo(6);
         JsonNode runningLog = running.path("log");
         assertThat(runningLog.get(runningLog.size() - 1).path("text").asString()).isEqualTo("… running");
-        JsonNode finished = get("/api/tasks/T-9905", "u3");
+        JsonNode finished = get("/api/tasks/00000013-0000-7000-8000-000000009905", "00000001-0000-7000-8000-000000000003");
         assertThat(finished.path("errors").size()).isEqualTo(3);
         JsonNode finishedLog = finished.path("log");
         assertThat(finishedLog.get(finishedLog.size() - 1).path("text").asString())
                 .isEqualTo("finished — done with errors");
-        JsonNode skipped = get("/api/tasks/T-9914", "u3");
+        JsonNode skipped = get("/api/tasks/00000013-0000-7000-8000-000000009914", "00000001-0000-7000-8000-000000000003");
         assertThat(skipped.path("log").size()).isEqualTo(2);
         assertThat(skipped.path("log").get(1).path("text").asString())
                 .startsWith("skipped — ");
-        String text = client.get().uri("/api/tasks/T-9916/log").header("Cookie", session("u3"))
+        String text = client.get().uri("/api/tasks/00000013-0000-7000-8000-000000009916/log").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         assertThat(text).contains("T-9916 started", "… running");
     }
 
     @Test
     void ordinaryRunsExpireAtDaysAndFailedRunsAtFailedDays() throws Exception {
-        int before = get("/api/tasks", "u3").path("visibleCount").asInt();
-        jdbc.update("UPDATE runs SET started_at='2026-03-01T00:00:00Z' WHERE id='T-9912'");
-        jdbc.update("UPDATE runs SET started_at='2025-07-01T00:00:00Z' WHERE id='T-9897'");
-        JsonNode index = get("/api/tasks", "u3");
+        int before = get("/api/tasks", "00000001-0000-7000-8000-000000000003").path("visibleCount").asInt();
+        jdbc.update("UPDATE runs SET started_at='2026-03-01T00:00:00Z' WHERE id='00000013-0000-7000-8000-000000009912'");
+        jdbc.update("UPDATE runs SET started_at='2025-07-01T00:00:00Z' WHERE id='00000013-0000-7000-8000-000000009897'");
+        JsonNode index = get("/api/tasks", "00000001-0000-7000-8000-000000000003");
         assertThat(index.path("visibleCount").asInt()).isEqualTo(before - 1);
-        assertThat(client.get().uri("/api/tasks/T-9912").header("Cookie", session("u3"))
+        assertThat(client.get().uri("/api/tasks/00000013-0000-7000-8000-000000009912").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isNotFound()).isNotNull();
-        assertThat(client.get().uri("/api/tasks/T-9897").header("Cookie", session("u3"))
+        assertThat(client.get().uri("/api/tasks/00000013-0000-7000-8000-000000009897").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk()).isNotNull();
     }
 
     @Test
     void retentionActUpdatesTheStoredValueAndRefusesShorterFailureRetention() throws Exception {
-        client.put().uri("/api/tasks/retention").header("Cookie", session("u3"))
+        client.put().uri("/api/tasks/retention").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("days", 60, "failedDays", 120))
                 .exchange().expectStatus().isOk().expectBody().json("{\"days\":60,\"failedDays\":120}");
-        client.put().uri("/api/tasks/retention").header("Cookie", session("u3"))
+        client.put().uri("/api/tasks/retention").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("days", 120, "failedDays", 90))
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.code").isEqualTo("retention.failed_shorter");
         jdbc.update("DELETE FROM role_grants WHERE permission='task.schedule'");
-        client.put().uri("/api/tasks/retention").header("Cookie", session("u3"))
+        client.put().uri("/api/tasks/retention").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("days", 60, "failedDays", 120))
                 .exchange().expectStatus().isForbidden();
     }
 
     @Test
     void cancelWritesTheCancelledStateNoteAndLogAndReturnsEachRefusal() throws Exception {
-        client.post().uri("/api/tasks/T-9915/cancel").header("Cookie", session("u8"))
+        client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009915/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000008"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.state").isEqualTo("Cancelled")
                 .jsonPath("$.note").isEqualTo("Stopped after 7 of 12; what it had already done stays.")
-                .jsonPath("$.cancelledBy").isEqualTo("u8");
-        String log = client.get().uri("/api/tasks/T-9915/log").header("Cookie", session("u8"))
+                .jsonPath("$.cancelledBy").isEqualTo("00000001-0000-7000-8000-000000000008");
+        String log = client.get().uri("/api/tasks/00000013-0000-7000-8000-000000009915/log").header("Cookie", session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         assertThat(log).contains("cancelled by Kateřina Novotná");
         assertThat(log).contains("7 of 12 processed", "finished — cancelled");
         assertThat(log.split("7 of 12 processed", -1)).hasSize(2);
-        client.post().uri("/api/tasks/T-missing/cancel").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/T-missing/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isNotFound();
-        client.post().uri("/api/tasks/T-9905/cancel").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009905/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isEqualTo(409)
                 .expectBody().jsonPath("$.code").isEqualTo("task.not_running");
         jdbc.update("DELETE FROM role_grants WHERE permission='task.cancel'");
-        client.post().uri("/api/tasks/T-9916/cancel").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009916/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isForbidden();
     }
 
     @Test
     void failedRegistryRunAgainWorksItsFixedSetInChunks() throws Exception {
         String runId = startAgain("Registry");
-        JsonNode initial = get("/api/tasks/" + runId, "u3");
+        JsonNode initial = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         int itemCount = initial.path("run").path("itemCount").asInt();
         assertThat(itemCount).isGreaterThan(25);
         jdbc.update("INSERT INTO run_targets(run_id,position,document_id,iteration_id) "
@@ -198,7 +198,7 @@ class TasksTests {
         jdbc.update("UPDATE runs SET item_count=75 WHERE id=?", runId);
         assertThat(initial.path("run").path("state").asString()).isEqualTo("Running");
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
-        JsonNode afterFirstChunk = get("/api/tasks/" + runId, "u3");
+        JsonNode afterFirstChunk = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         assertThat(afterFirstChunk.path("run").path("doneCount").asInt()).isEqualTo(25);
         assertThat(jdbc.queryForObject("SELECT items_per_minute FROM runs WHERE id=?", Double.class, runId))
                 .isNull();
@@ -206,7 +206,7 @@ class TasksTests {
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"advance\":{\"minutes\":1}}")
                 .exchange().expectStatus().isOk();
-        JsonNode afterSecondChunk = get("/api/tasks/" + runId, "u3");
+        JsonNode afterSecondChunk = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         assertThat(afterSecondChunk.path("run").path("doneCount").asInt()).isEqualTo(50);
         assertThat(jdbc.queryForObject("SELECT items_per_minute FROM runs WHERE id=?", Double.class, runId))
                 .isEqualTo(50);
@@ -214,7 +214,7 @@ class TasksTests {
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"advance\":{\"minutes\":1}}")
                 .exchange().expectStatus().isOk();
-        JsonNode finished = get("/api/tasks/" + runId, "u3");
+        JsonNode finished = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         assertThat(finished.path("run").path("state").asString()).isEqualTo("Done");
         assertThat(finished.path("run").path("doneCount").asInt()).isEqualTo(75);
         assertThat(finished.path("run").path("changes").get(0).path("label").asString())
@@ -240,7 +240,7 @@ class TasksTests {
     @Test
     void propertySourceRunWritesValuesForItsMissingPropertySet() throws Exception {
         String runId = startAgain("PropertySource");
-        int itemCount = get("/api/tasks/" + runId, "u3").path("run").path("itemCount").asInt();
+        int itemCount = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003").path("run").path("itemCount").asInt();
         assertThat(itemCount).isGreaterThan(0);
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
         JsonNode finished = finishRun(runId);
@@ -256,7 +256,7 @@ class TasksTests {
         jdbc.update("UPDATE plugin_implementations SET descriptor_id='missing-test-plugin' "
                 + "WHERE id=(SELECT implementation_id FROM plugin_instances WHERE id=?)", instanceId);
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
-        JsonNode failed = get("/api/tasks/" + runId, "u3");
+        JsonNode failed = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         assertThat(failed.path("run").path("state").asString()).isEqualTo("Failed");
         assertThat(failed.path("run").path("failure").asString()).isEqualTo("The source did not answer.");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM hook_events WHERE code='run.failed' "
@@ -269,60 +269,60 @@ class TasksTests {
         String instanceId = jdbc.queryForObject("SELECT instance_id FROM runs WHERE id=?", String.class, runId);
         jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id=?", instanceId);
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
-        JsonNode failed = get("/api/tasks/" + runId, "u3");
+        JsonNode failed = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         assertThat(failed.path("run").path("state").asString()).isEqualTo("Failed");
         assertThat(failed.path("run").path("failure").asString()).isEqualTo("The plugin was switched off.");
     }
 
     @Test
     void catalogSyncKeepsPagesRechecksHeldDocumentsResumesAndDoesNotAdvanceOnFailure() throws Exception {
-        declareOperation("pi1", "sync");
-        fakeRecords.failCatalogPage("pi1", 1);
-        String firstRun = startPluginRun("pi1", "Catalog sync");
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
+        fakeRecords.failCatalogPage("00000010-0000-7000-8000-000000000001", 1);
+        String firstRun = startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog sync");
         runOneJob();
         runOneJob();
-        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND operation='sync'", String.class)).isEqualTo("1");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='pi1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001'", Integer.class))
                 .isGreaterThan(0);
         JsonNode failed = finishRun(firstRun);
         assertThat(failed.path("run").path("state").asString()).isEqualTo("Failed");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_kind='iteration' "
-                + "AND subject_id='IT8' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
-        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='pi1' "
+                + "AND subject_id='00000018-0000-7000-8000-000000000008' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
+        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND operation='sync'", String.class)).isEqualTo("1");
 
-        fakeRecords.clearCatalogFailure("pi1");
-        String resumedRun = startPluginRun("pi1", "Catalog sync again");
+        fakeRecords.clearCatalogFailure("00000010-0000-7000-8000-000000000001");
+        String resumedRun = startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog sync again");
         JsonNode done = finishRun(resumedRun);
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='pi1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001'", Integer.class))
                 .isGreaterThan(2);
     }
 
     @Test
     void syncingDetailShowsTheStoredMirrorTimeAndCountAndOtherKindsHaveNoMirror() throws Exception {
-        declareOperation("pi1", "sync");
-        startPluginRun("pi1", "Catalog freshness");
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
+        startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog freshness");
         runOneJob();
-        JsonNode index = get("/api/plugins", "u3");
-        JsonNode catalog = pluginDetail(index, "pi1");
+        JsonNode index = get("/api/plugins", "00000001-0000-7000-8000-000000000003");
+        JsonNode catalog = pluginDetail(index, "00000010-0000-7000-8000-000000000001");
         assertThat(catalog.path("mirror").path("records").asInt()).isEqualTo(jdbc.queryForObject(
-                "SELECT count(*) FROM catalog_mirror WHERE instance_id='pi1'", Integer.class));
+                "SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001'", Integer.class));
         assertThat(catalog.path("mirror").path("syncedAt").asString()).isEqualTo("2026-06-25T08:40:00.000Z");
         assertThat(catalog.path("canReset").asBoolean()).isTrue();
-        assertThat(pluginDetail(index, "pi8").path("mirror").isNull()).isTrue();
-        assertThat(pluginDetail(index, "pi12").path("mirror").isNull()).isTrue();
+        assertThat(pluginDetail(index, "00000010-0000-7000-8000-000000000008").path("mirror").isNull()).isTrue();
+        assertThat(pluginDetail(index, "00000010-0000-7000-8000-000000000012").path("mirror").isNull()).isTrue();
     }
 
     @Test
     void resetClearsTheHarvestCursorSoTheNextRunReadsItsFirstPage() throws Exception {
-        jdbc.update("INSERT INTO plugin_cursors(instance_id,operation,cursor) VALUES ('pi8','harvest','1')");
-        resetPlugin("pi8");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='pi8'",
+        jdbc.update("INSERT INTO plugin_cursors(instance_id,operation,cursor) VALUES ('00000010-0000-7000-8000-000000000008','harvest','1')");
+        resetPlugin("00000010-0000-7000-8000-000000000008");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000008'",
                 Integer.class)).isZero();
         advanceClock();
-        String runId = startPluginRun("pi8", "Harvest after reset");
+        String runId = startPluginRun("00000010-0000-7000-8000-000000000008", "Harvest after reset");
         JsonNode done = finishRun(runId);
         assertThat(done.path("run").path("state").asString()).isIn("Done", "DoneWithErrors");
         assertThat(done.path("run").path("itemCount").asInt()).isEqualTo(4);
@@ -332,27 +332,27 @@ class TasksTests {
 
     @Test
     void resetRebuildKeepsOldRecordsSearchableUntilTheLastPageThenDropsThem() throws Exception {
-        declareOperation("pi1", "sync");
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
         jdbc.update("INSERT INTO catalog_mirror(instance_id,catalog_id,title,type,record,fetched_at,position) "
-                + "VALUES ('pi1','MZK01-retired','Retired catalog record','Unknown','{}'::jsonb,"
+                + "VALUES ('00000010-0000-7000-8000-000000000001','MZK01-retired','Retired catalog record','Unknown','{}'::jsonb,"
                 + "'2026-06-24T08:40:00Z',999)");
-        resetPlugin("pi1");
-        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=pi1", "u3").toString())
+        resetPlugin("00000010-0000-7000-8000-000000000001");
+        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=00000010-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000003").toString())
                 .contains("MZK01-retired");
         advanceClock();
-        String runId = startPluginRun("pi1", "Rebuild catalog");
+        String runId = startPluginRun("00000010-0000-7000-8000-000000000001", "Rebuild catalog");
         runOneJob();
-        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=pi1", "u3").toString())
+        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=00000010-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000003").toString())
                 .contains("MZK01-retired");
-        assertThat(jdbc.queryForObject("SELECT rebuild_after IS NOT NULL FROM plugin_instances WHERE id='pi1'",
+        assertThat(jdbc.queryForObject("SELECT rebuild_after IS NOT NULL FROM plugin_instances WHERE id='00000010-0000-7000-8000-000000000001'",
                 Boolean.class)).isTrue();
         JsonNode done = finishRun(runId);
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
-        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=pi1", "u3").toString())
+        assertThat(get("/api/proposals/catalog-search?q=Retired&catalog=00000010-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000003").toString())
                 .doesNotContain("MZK01-retired");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND catalog_id='MZK01-retired'", Integer.class)).isZero();
-        assertThat(jdbc.queryForObject("SELECT rebuild_after IS NULL FROM plugin_instances WHERE id='pi1'",
+        assertThat(jdbc.queryForObject("SELECT rebuild_after IS NULL FROM plugin_instances WHERE id='00000010-0000-7000-8000-000000000001'",
                 Boolean.class)).isTrue();
     }
 
@@ -360,36 +360,36 @@ class TasksTests {
     // stays in the mirror for its document, out of search and lookups.
     @Test
     void aPassReadsHeldRecordsAgainAndKeepsADroppedOneForItsDocument() throws Exception {
-        declareOperation("pi1", "sync");
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
         String goneId = "MZK01-001284756";
         String goneDocument = jdbc.queryForObject("SELECT id FROM documents WHERE catalog_id=?", String.class, goneId);
         String keptDocument = jdbc.queryForObject("SELECT id FROM documents WHERE catalog_id='MZK01-001452200'",
                 String.class);
         jdbc.update("INSERT INTO catalog_mirror(instance_id,catalog_id,title,type,record,fetched_at,position) "
-                + "VALUES ('pi1',?,'Withdrawn from the catalog','Monograph','{}'::jsonb,'2026-06-24T08:40:00Z',998)",
+                + "VALUES ('00000010-0000-7000-8000-000000000001',?,'Withdrawn from the catalog','Monograph','{}'::jsonb,'2026-06-24T08:40:00Z',998)",
                 goneId);
         jdbc.update("INSERT INTO catalog_mirror_keys(instance_id,catalog_id,kind,value,normalized,position) "
-                + "VALUES ('pi1',?,'barcode','2610999999','2610999999',0)", goneId);
+                + "VALUES ('00000010-0000-7000-8000-000000000001',?,'barcode','2610999999','2610999999',0)", goneId);
 
-        JsonNode done = finishRun(startPluginRun("pi1", "Catalog sync with held check"));
+        JsonNode done = finishRun(startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog sync with held check"));
 
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
         assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id=?", String.class,
                 goneDocument)).isEqualTo("gone");
         assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id=?", String.class,
                 keptDocument)).isNull();
-        assertThat(jdbc.queryForObject("SELECT dropped_at IS NOT NULL FROM catalog_mirror WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT dropped_at IS NOT NULL FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND catalog_id=?", Boolean.class, goneId)).isTrue();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror_keys WHERE catalog_id=?",
                 Integer.class, goneId)).isZero();
-        assertThat(get("/api/proposals/catalog-search?q=Withdrawn&catalog=pi1", "u3").toString())
+        assertThat(get("/api/proposals/catalog-search?q=Withdrawn&catalog=00000010-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000003").toString())
                 .doesNotContain(goneId);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND operation='sync:held'", Integer.class)).isZero();
-        assertThat(jdbc.queryForObject("SELECT type FROM catalog_mirror WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT type FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND catalog_id='MZK01-001277001'", String.class)).isEqualTo("Periodical");
-        assertThat(pluginDetail(get("/api/plugins", "u3"), "pi1").path("mirror").path("records").asInt())
-                .isEqualTo(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='pi1' "
+        assertThat(pluginDetail(get("/api/plugins", "00000001-0000-7000-8000-000000000003"), "00000010-0000-7000-8000-000000000001").path("mirror").path("records").asInt())
+                .isEqualTo(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                         + "AND dropped_at IS NULL", Integer.class));
     }
 
@@ -403,7 +403,7 @@ class TasksTests {
     }
 
     private void resetPlugin(String instanceId) {
-        client.post().uri("/api/plugin-instances/" + instanceId + "/reset").header("Cookie", session("u3"))
+        client.post().uri("/api/plugin-instances/" + instanceId + "/reset").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
     }
 
@@ -415,57 +415,57 @@ class TasksTests {
 
     @Test
     void catalogChangesOnlyRechecksHeldDocumentsAmongChanges() throws Exception {
-        declareOperation("pi1", "changes");
-        String runId = startPluginRun("pi1", "Catalog changes");
+        declareOperation("00000010-0000-7000-8000-000000000001", "changes");
+        String runId = startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog changes");
         JsonNode done = finishRun(runId);
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='pi1' "
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND operation='changes'", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_kind='iteration' "
-                + "AND subject_id='IT8' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
+                + "AND subject_id='00000018-0000-7000-8000-000000000008' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
     }
 
     @Test
     void catalogRunRelinksReplacementsMarksConflictsAndDropsAndKeepsRequestsAndIterations() throws Exception {
         reset.reset("l78d-catalog-replacements", true);
-        declareOperation("pi1", "sync");
-        int d1Requests = jdbc.queryForObject("SELECT count(*) FROM requests WHERE document_id='D1'", Integer.class);
-        int d1Iterations = jdbc.queryForObject("SELECT count(*) FROM iterations WHERE document_id='D1'", Integer.class);
-        JsonNode done = finishRun(startPluginRun("pi1", "Catalog replacement"));
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
+        int d1Requests = jdbc.queryForObject("SELECT count(*) FROM requests WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class);
+        int d1Iterations = jdbc.queryForObject("SELECT count(*) FROM iterations WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class);
+        JsonNode done = finishRun(startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog replacement"));
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
 
-        assertThat(jdbc.queryForObject("SELECT catalog_id FROM documents WHERE id='D1'", String.class))
+        assertThat(jdbc.queryForObject("SELECT catalog_id FROM documents WHERE id='00000016-0000-7000-8000-000000000001'", String.class))
                 .isEqualTo("MZK01-001777777");
-        assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id='D1'", String.class)).isNull();
-        assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id='D2'", String.class))
+        assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id='00000016-0000-7000-8000-000000000001'", String.class)).isNull();
+        assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id='00000016-0000-7000-8000-000000000002'", String.class))
                 .isEqualTo("replaced");
-        assertThat(jdbc.queryForObject("SELECT catalog_state->>'documentId' FROM documents WHERE id='D7'",
-                String.class)).isEqualTo("D35");
-        assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id='D3'", String.class))
+        assertThat(jdbc.queryForObject("SELECT catalog_state->>'documentId' FROM documents WHERE id='00000016-0000-7000-8000-000000000007'",
+                String.class)).isEqualTo("00000016-0000-7000-8000-000000000035");
+        assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id='00000016-0000-7000-8000-000000000003'", String.class))
                 .isEqualTo("gone");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM requests WHERE document_id='D1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM requests WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class))
                 .isEqualTo(d1Requests);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM iterations WHERE document_id='D1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iterations WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class))
                 .isEqualTo(d1Iterations);
         JsonNode actor = mapper.readTree(jdbc.queryForObject("SELECT actor::text FROM events WHERE subject_kind="
-                + "'document' AND subject_id='D1' AND code='document.relinked'", String.class));
+                + "'document' AND subject_id='00000016-0000-7000-8000-000000000001' AND code='document.relinked'", String.class));
         assertThat(actor.path("kind").asString()).isEqualTo("system");
         JsonNode cause = mapper.readTree(jdbc.queryForObject("SELECT cause::text FROM hook_events WHERE code="
-                + "'document.relinked' AND subject_id='D1'", String.class));
+                + "'document.relinked' AND subject_id='00000016-0000-7000-8000-000000000001'", String.class));
         assertThat(cause.path("kind").asString()).isEqualTo("run");
         assertThat(cause.path("run").path("id").asString()).isEqualTo(done.path("run").path("id").asString());
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_kind='iteration' "
-                + "AND subject_id='IT1' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
+                + "AND subject_id='00000018-0000-7000-8000-000000000001' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
     }
 
     @Test
     void pi8HarvestProposesAsItsAgentAndPi29EmptyHarvestFinishesWithNoItems() throws Exception {
-        String harvestRun = startPluginRun("pi8", "Periodical gaps");
+        String harvestRun = startPluginRun("00000010-0000-7000-8000-000000000008", "Periodical gaps");
         JsonNode harvested = finishRun(harvestRun);
         assertThat(harvested.path("run").path("state").asString()).isIn("Done", "DoneWithErrors");
-        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='pi8' "
+        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000008' "
                 + "AND operation='harvest'", String.class)).isNull();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='pi8' "
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000008' "
                 + "AND operation='harvest'", Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT item_count FROM runs WHERE id=?", Integer.class, harvestRun))
                 .isEqualTo(4);
@@ -475,7 +475,7 @@ class TasksTests {
                 + "(SELECT id FROM users WHERE kind='agent' AND name='Periodical gaps')", Integer.class))
                 .isGreaterThan(0);
 
-        String emptyRun = startPluginRun("pi29", "Kramerius sweep");
+        String emptyRun = startPluginRun("00000010-0000-7000-8000-000000000029", "Kramerius sweep");
         JsonNode empty = finishRun(emptyRun);
         assertThat(empty.path("run").path("state").asString()).isEqualTo("Done");
         assertThat(empty.path("run").path("itemCount").asInt()).isZero();
@@ -485,19 +485,19 @@ class TasksTests {
     @Test
     void pi33AddsDetectedLinksAsA3WithHistoryAndDoesNotRemoveOrRepeatThem() throws Exception {
         List<String> linksBefore = jdbc.queryForList("SELECT id FROM iteration_links", String.class);
-        String firstRun = startPluginRun("pi33", "Publication detection");
+        String firstRun = startPluginRun("00000010-0000-7000-8000-000000000033", "Publication detection");
         JsonNode first = finishRun(firstRun);
         assertThat(first.path("run").path("state").asString()).isEqualTo("Done");
         List<String> linksAfterFirst = jdbc.queryForList("SELECT id FROM iteration_links", String.class);
         assertThat(linksAfterFirst).containsAll(linksBefore).hasSizeGreaterThan(linksBefore.size());
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_links WHERE set_by='a3'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_links WHERE set_by='00000002-0000-7000-8000-000000000003'", Integer.class))
                 .isGreaterThan(0);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE code IN "
-                + "('iteration.published','iteration.link_added') AND actor->>'userId'='a3'", Integer.class))
+                + "('iteration.published','iteration.link_added') AND actor->>'userId'='00000002-0000-7000-8000-000000000003'", Integer.class))
                 .isGreaterThan(0);
         int linksAfter = linksAfterFirst.size();
 
-        JsonNode second = finishRun(startPluginRun("pi33", "Publication detection again"));
+        JsonNode second = finishRun(startPluginRun("00000010-0000-7000-8000-000000000033", "Publication detection again"));
         assertThat(second.path("run").path("state").asString()).isEqualTo("Done");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_links", Integer.class)).isEqualTo(linksAfter);
     }
@@ -509,7 +509,7 @@ class TasksTests {
                 + "ORDER BY at,id LIMIT 1", String.class);
         jdbc.update("DELETE FROM request_placements WHERE request_id=?", requestId);
         // Runs.startPlacing is the small test-only path; the worker itself is reached over HTTP.
-        String runId = runs.startPlacing("u3", Map.of("label", "Custody", "path", "/access"));
+        String runId = runs.startPlacing("00000001-0000-7000-8000-000000000003", Map.of("label", "Custody", "path", "/access"));
         assertThat(jdbc.queryForObject("SELECT item_count FROM runs WHERE id=?", Integer.class, runId)).isEqualTo(open);
         JsonNode done = finishRun(runId);
         assertThat(jdbc.queryForObject("SELECT core_name FROM runs WHERE id=?", String.class, runId))
@@ -523,7 +523,7 @@ class TasksTests {
     private String startPluginRun(String instanceId, String what) {
         return runs.start(what, instanceId, null,
                 Map.of("kind", "manual", "from", Map.of("label", "Plugins", "path", "/plugins")),
-                "u3", null);
+                "00000001-0000-7000-8000-000000000003", null);
     }
 
     private void declareOperation(String instanceId, String operation) {
@@ -538,14 +538,14 @@ class TasksTests {
 
     @Test
     void recordedCatalogRerunStartsWithAnEmptySet() throws Exception {
-        JsonNode started = mapper.readTree(client.post().uri("/api/tasks/T-9897/rerun")
-                .header("Cookie", session("u3")).contentType(MediaType.APPLICATION_JSON).body(Map.of())
+        JsonNode started = mapper.readTree(client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009897/rerun")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
-        assertThat(started.path("id").asString()).isEqualTo("T-9917");
+        assertThat(started.path("id").asString()).matches("[0-9a-f-]{36}");
         assertThat(started.path("itemCount").asInt()).isZero();
         assertThat(started.path("doneCount").asInt()).isZero();
         assertThat(started.path("secondsLeft").isNull()).isTrue();
-        assertThat(started.path("rerunOf").asString()).isEqualTo("T-9897");
+        assertThat(started.path("rerunOf").asString()).isEqualTo("00000013-0000-7000-8000-000000009897");
     }
 
     @Test
@@ -565,14 +565,14 @@ class TasksTests {
 
     @Test
     void rerunReturnsNotFoundForMissingRun() {
-        client.post().uri("/api/tasks/not-there/rerun").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/not-there/rerun").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isNotFound();
     }
 
     @Test
     void rerunRefusesCoreRuns() {
-        client.post().uri("/api/tasks/T-9905/rerun").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009905/rerun").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isEqualTo(409)
                 .expectBody().jsonPath("$.code").isEqualTo("task.not_rerunnable");
     }
@@ -581,7 +581,7 @@ class TasksTests {
     void rerunRefusesWhenCallerCannotRunThePlugin() {
         String id = insertFailedRun("Registry");
         jdbc.update("DELETE FROM role_grants WHERE permission='plugin.run'");
-        client.post().uri("/api/tasks/" + id + "/rerun").header("Cookie", session("u3"))
+        client.post().uri("/api/tasks/" + id + "/rerun").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isForbidden();
     }
@@ -589,7 +589,7 @@ class TasksTests {
     private String startAgain(String kind) throws Exception {
         String failedId = insertFailedRun(kind);
         String body = client.post().uri("/api/tasks/" + failedId + "/rerun")
-                .header("Cookie", session("u3")).contentType(MediaType.APPLICATION_JSON).body(Map.of())
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         JsonNode started = mapper.readTree(body);
         assertThat(started.path("rerunOf").asString()).isEqualTo(failedId);
@@ -597,12 +597,12 @@ class TasksTests {
     }
 
     private JsonNode finishRun(String runId) throws Exception {
-        JsonNode found = get("/api/tasks/" + runId, "u3");
+        JsonNode found = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         for (int chunk = 0; chunk < 50 && "Running".equals(found.path("run").path("state").asString()); chunk++) {
             client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                     .body("{\"advance\":{\"minutes\":1}}")
                     .exchange().expectStatus().isOk();
-            found = get("/api/tasks/" + runId, "u3");
+            found = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
         }
         return found;
     }
@@ -612,10 +612,10 @@ class TasksTests {
                         + "JOIN plugin_implementations p ON p.id=pi.implementation_id "
                         + "WHERE p.kind=? AND pi.is_enabled AND NOT pi.is_deleted ORDER BY pi.position LIMIT 1",
                 String.class, kind);
-        String id = "T-99999";
+        String id = "00000013-0000-7000-8000-000000099999";
         jdbc.update("INSERT INTO runs(id,what,instance_id,trigger,started_by,state,started_at,item_count,done_count,"
                         + "changes,failure) VALUES(?, 'BK7d test run', ?, '{\"kind\":\"manual\",\"from\":{"
-                        + "\"label\":\"Tasks\",\"path\":\"/tasks\"}}'::jsonb, 'u1', 'Failed', "
+                        + "\"label\":\"Tasks\",\"path\":\"/tasks\"}}'::jsonb, '00000001-0000-7000-8000-000000000001', 'Failed', "
                         + "'2026-06-25T08:00:00Z', 0, 0, '[]'::jsonb, 'Plugin did not answer')",
                 id, instanceId);
         return id;
@@ -653,7 +653,10 @@ class TasksTests {
         } else if (expected.isNumber() && actual.isNumber()) {
             assertThat(actual.asDouble()).as(path).isEqualTo(expected.asDouble());
         } else {
-            assertThat(actual).as(path).isEqualTo(expected);
+            String expectedValue = expected.isString()
+                    ? expected.asString().replace("defect=pi9", "defect=00000010-0000-7000-8000-000000000009")
+                    : null;
+            assertThat(actual).as(path).isEqualTo(expectedValue == null ? expected : mapper.valueToTree(expectedValue));
         }
     }
 }

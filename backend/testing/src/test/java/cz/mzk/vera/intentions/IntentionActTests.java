@@ -56,7 +56,7 @@ class IntentionActTests {
         runRecording("preview-create-save");
         assertThat(
                         jdbc.queryForObject(
-                                "SELECT count(*) FROM intentions WHERE id='i20'", Integer.class))
+                                "SELECT count(*) FROM intentions WHERE name='Recording intention'", Integer.class))
                 .isEqualTo(1);
         assertThat(
                         jdbc.queryForObject(
@@ -72,7 +72,7 @@ class IntentionActTests {
         assertThat(
                         jdbc.queryForObject(
                                 "SELECT count(*) FROM archived_intention_snapshots WHERE"
-                                        + " intention_id='i8'",
+                                        + " intention_id='00000007-0000-7000-8000-000000000008'",
                                 Integer.class))
                 .isEqualTo(1);
         assertThat(
@@ -88,7 +88,7 @@ class IntentionActTests {
         runRecording("repeat-create-save");
         assertThat(
                         jdbc.queryForObject(
-                                "SELECT count(*) FROM intention_templates WHERE id='t2'",
+                                "SELECT count(*) FROM intention_templates WHERE name_pattern='Weekly maps — {period}'",
                                 Integer.class))
                 .isEqualTo(1);
         assertThat(
@@ -106,7 +106,7 @@ class IntentionActTests {
 
     @Test
     void projectOwnedIntentionUsesTheSharedWriterAndCannotBeSavedDirectly() {
-        String cookie = session("u8");
+        String cookie = session("00000001-0000-7000-8000-000000000008");
         String project =
                 "{\"name\":\"Shared writer\",\"description\":\"\","
                     + "\"startsOn\":\"2026-09-01\",\"endsOn\":\"2027-08-31\",\"targetPages\":1000}";
@@ -137,7 +137,7 @@ class IntentionActTests {
 
         String response = client.post()
                 .uri("/api/intentions")
-                .header("Cookie", session("u2"))
+                .header("Cookie", session("00000001-0000-7000-8000-000000000002"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(draft)
                 .exchange()
@@ -169,27 +169,27 @@ class IntentionActTests {
                 .expectStatus()
                 .isUnauthorized();
         client.put()
-                .uri("/api/intentions/i8")
+                .uri("/api/intentions/00000007-0000-7000-8000-000000000008")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(draft)
                 .exchange()
                 .expectStatus()
                 .isUnauthorized();
         client.post()
-                .uri("/api/intentions/i8/archive")
+                .uri("/api/intentions/00000007-0000-7000-8000-000000000008/archive")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{}")
                 .exchange()
                 .expectStatus()
                 .isUnauthorized();
         client.post()
-                .uri("/api/intentions/i8/unarchive")
+                .uri("/api/intentions/00000007-0000-7000-8000-000000000008/unarchive")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{}")
                 .exchange()
                 .expectStatus()
                 .isUnauthorized();
-        client.delete().uri("/api/intentions/i8").exchange().expectStatus().isUnauthorized();
+        client.delete().uri("/api/intentions/00000007-0000-7000-8000-000000000008").exchange().expectStatus().isUnauthorized();
         client.post()
                 .uri("/api/intention-templates")
                 .contentType(MediaType.APPLICATION_JSON)
@@ -198,7 +198,7 @@ class IntentionActTests {
                 .expectStatus()
                 .isUnauthorized();
         client.put()
-                .uri("/api/intention-templates/t1")
+                .uri("/api/intention-templates/00000008-0000-7000-8000-000000000001")
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(repeat)
                 .exchange()
@@ -215,11 +215,12 @@ class IntentionActTests {
                         .findFirst()
                         .orElseThrow();
         if ("intention-refusals".equals(name)) {
-            jdbc.update("UPDATE mixes SET archived_at='2026-06-25T08:40:00Z' WHERE id='d2'");
+            jdbc.update("UPDATE mixes SET archived_at='2026-06-25T08:40:00Z' WHERE id='00000009-0000-7000-8000-000000000002'");
         }
+        Map<String, String> captures = new LinkedHashMap<>();
         for (JsonNode call : scenario.path("calls")) {
             String method = call.path("method").asString();
-            String path = call.path("path").asString();
+            String path = substitute(call.path("path").asString(), captures);
             if (!path.startsWith("/api/intentions")
                     && !path.startsWith("/api/intention-templates")) {
                 continue;
@@ -232,7 +233,7 @@ class IntentionActTests {
                             .header("Accept-Language", "en");
             if (call.has("requestBody")) {
                 request.contentType(MediaType.APPLICATION_JSON)
-                        .body(call.path("requestBody").toString());
+                        .body(substitute(call.path("requestBody").toString(), captures));
             }
             var response = request.exchange().expectBody(String.class).returnResult();
             int status = response.getStatus().value();
@@ -244,10 +245,20 @@ class IntentionActTests {
                 assertThat(mapper.readTree(response.getResponseBody()).path("code").asString())
                         .isEqualTo(call.path("code").asString());
             }
+            if (call.has("capture") && response.getResponseBody() != null) {
+                captures.put(call.path("capture").asString(), mapper.readTree(response.getResponseBody())
+                        .path("template").path("id").asString());
+            }
             if (call.has("body") && status != 204) {
                 assertMatches(call.path("body"), mapper.readTree(response.getResponseBody()), path);
             }
         }
+    }
+
+    private String substitute(String value, Map<String, String> captures) {
+        String result = value;
+        for (Map.Entry<String, String> entry : captures.entrySet()) result = result.replace(entry.getKey(), entry.getValue());
+        return result;
     }
 
     private Map<String, Integer> counts() {

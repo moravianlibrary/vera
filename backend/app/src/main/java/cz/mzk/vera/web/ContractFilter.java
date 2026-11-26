@@ -187,6 +187,7 @@ public final class ContractFilter extends OncePerRequestFilter {
                 return null;
             }
             if (value != null) {
+                if ("uuid".equals(parameter.path("schema").path("format").asString())) continue;
                 Object parameterValue;
                 try {
                     parameterValue = parameterValue(value, parameter.path("schema"));

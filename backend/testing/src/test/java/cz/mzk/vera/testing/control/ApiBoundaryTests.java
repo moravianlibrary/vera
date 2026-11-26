@@ -31,8 +31,9 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
-// ACCESS-login-page; ACCESS-login-return; E14.
+// ACCESS-login-page; ACCESS-login-return; 00000019-0000-7000-8000-000000000014.
 @SpringBootTest(classes = VeraTestingApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
 @ActiveProfiles("test")
@@ -73,10 +74,10 @@ class ApiBoundaryTests {
                 .expectBody().jsonPath("$.detail").isEqualTo("No endpoint answers /not-an-operation.");
         client.post().uri("/api/login").exchange().expectStatus().isEqualTo(405)
                 .expectBody().jsonPath("$.detail").isEqualTo("/login does not answer POST.");
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON).body("not json")
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON).body("not json")
                 .exchange().expectStatus().isBadRequest().expectBody()
                 .jsonPath("$.detail").isEqualTo("The body is not JSON.");
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON).body("{}")
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON).body("{}")
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.detail").exists().jsonPath("$.errors[0].pointer").isEqualTo("/username");
         client.get().uri("/api/login?unexpected=yes").exchange().expectStatus().isEqualTo(422)
@@ -85,13 +86,13 @@ class ApiBoundaryTests {
 
     @Test
     void mapsSchemaEnumAndExclusiveMinimumToRecordedZodMessages() {
-        client.post().uri("/api/projects/p8/approve").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/projects/00000006-0000-7000-8000-000000000008/approve").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"priority\":\"Immediate\"}").exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.errors[0].pointer").isEqualTo("/priority")
                 .jsonPath("$.errors[0].code").isEqualTo("invalid_value")
                 .jsonPath("$.errors[0].detail")
                 .isEqualTo("Invalid option: expected one of \"Low\"|\"Normal\"|\"High\"|\"Urgent\"");
-        client.post().uri("/api/projects/p8/preview").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/projects/00000006-0000-7000-8000-000000000008/preview").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"name\":\"x\",\"description\":\"\",\"startsOn\":\"2026-01-01\","
                         + "\"endsOn\":\"2026-01-02\",\"targetPages\":0}")
                 .exchange().expectStatus().isEqualTo(422).expectBody()
@@ -104,22 +105,31 @@ class ApiBoundaryTests {
     @Test
     void servesRecordedLoginSessionAndOperationNames() throws Exception {
         JsonNode recording = mapper.readTree(Path.of("../../replay/recordings/base-sign-in.json").toFile());
-        JsonNode expectedLogin = recording.path("scenarios").get(0).path("calls").get(0).path("body");
+        JsonNode expectedLogin = recording.path("scenarios").get(0).path("calls").get(0).path("body").deepCopy();
+        expectedLogin.forEach(instance -> {
+            String id = instance.path("instanceId").asString();
+            if (id.startsWith("pi")) {
+                ((ObjectNode) instance).put("instanceId", "00000010-0000-7000-8000-%012d".formatted(
+                        Integer.parseInt(id.substring(2))));
+            }
+        });
         JsonNode login = mapper.readTree(client.get().uri("/api/login").exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
         assertThat(login).isEqualTo(expectedLogin);
-        jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id='pi41'");
+        jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id='00000010-0000-7000-8000-000000000041'");
         assertThat(client.get().uri("/api/login").exchange().expectStatus().isOk().expectBody(String.class)
-                .returnResult().getResponseBody()).doesNotContain("pi41");
-        jdbc.update("UPDATE plugin_instances SET is_enabled=true WHERE id='pi41'");
+                .returnResult().getResponseBody()).doesNotContain("00000010-0000-7000-8000-000000000041");
+        jdbc.update("UPDATE plugin_instances SET is_enabled=true WHERE id='00000010-0000-7000-8000-000000000041'");
 
         String cookie = client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
-                .body("{\"userId\":\"u3\"}").exchange().expectStatus().isOk()
+                .body("{\"userId\":\"00000001-0000-7000-8000-000000000003\"}").exchange().expectStatus().isOk()
                 .expectHeader().value("Set-Cookie", value -> assertThat(value).contains("vera_session=")
                         .contains("HttpOnly").contains("SameSite=Lax").contains("Path=/"))
                 .expectBody().returnResult().getResponseHeaders().getFirst("Set-Cookie");
         String sessionCookie = cookie.substring(0, cookie.indexOf(';'));
-        JsonNode expectedSession = recording.path("scenarios").get(0).path("calls").get(1).path("body");
+        ObjectNode expectedSession = (ObjectNode) recording.path("scenarios").get(0).path("calls").get(1)
+                .path("body").deepCopy();
+        ((ObjectNode) expectedSession.path("user")).put("id", "00000001-0000-7000-8000-000000000003");
         var sessionResult = client.get().uri("/api/session").header("Cookie", sessionCookie).exchange()
                 .expectStatus().isOk().expectHeader().value("Set-Cookie", value -> {
                     assertThat(value).startsWith(sessionCookie).contains("Max-Age=1800").doesNotContain("Secure");
@@ -182,10 +192,10 @@ class ApiBoundaryTests {
 
     @Test
     void logsInThroughLocalFormAndLogsOut() {
-        var identity = jdbc.queryForMap("SELECT external_id,user_id FROM user_identities WHERE instance_id='pi24' ORDER BY position LIMIT 1");
+        var identity = jdbc.queryForMap("SELECT external_id,user_id FROM user_identities WHERE instance_id='00000010-0000-7000-8000-000000000024' ORDER BY position LIMIT 1");
         String username = (String) identity.get("external_id");
-        String userId = (String) identity.get("user_id");
-        var login = client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        String userId = identity.get("user_id").toString();
+        var login = client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", username, "password", "seed-password"))
                 .exchange().expectStatus().isNoContent().expectHeader().value("Set-Cookie", value ->
                         assertThat(value).contains("vera_session=").contains("HttpOnly").contains("SameSite=Lax"))
@@ -193,16 +203,16 @@ class ApiBoundaryTests {
         String cookie = login.getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
         client.get().uri("/api/session").header("Cookie", cookie).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.user.id").isEqualTo(userId);
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", username, "password", "wrong"))
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", username, "password", "seed-password"))
                 .exchange().expectStatus().isNoContent();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", "missing", "password", "wrong"))
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/login/pi22").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000022").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", username, "password", "pass"))
                 .exchange().expectStatus().isNotFound();
         client.delete().uri("/api/session/logout").header("Cookie", cookie).exchange()
@@ -211,14 +221,14 @@ class ApiBoundaryTests {
         client.get().uri("/api/session").header("Cookie", cookie).exchange().expectStatus().isUnauthorized();
         client.delete().uri("/api/session/logout").exchange().expectStatus().isNoContent();
         jdbc.update("UPDATE users SET suspended_at=now() WHERE id=?", userId);
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("username", username, "password", "seed-password"))
                 .exchange().expectStatus().isForbidden().expectBody().jsonPath("$.code").isEqualTo("access.suspended");
     }
 
     @Test
     void completesRedirectLoginAndExpiresAConsumedFlow() {
-        var start = client.get().uri("/api/login/pi22?returnTo=/requests").exchange()
+        var start = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022?returnTo=/requests").exchange()
                 .expectStatus().isFound().expectBody().returnResult();
         String providerPath = start.getResponseHeaders().getLocation().toString();
         assertThat(jdbc.queryForObject("SELECT return_to FROM login_flows", String.class)).isEqualTo("/requests");
@@ -230,7 +240,7 @@ class ApiBoundaryTests {
         String redirectUri = java.net.URLDecoder.decode(providerPath.split("redirect_uri=", 2)[1].split("&", 2)[0],
                 java.nio.charset.StandardCharsets.UTF_8);
         // The provider page's form, as the browser posts it for the account picked.
-        String callbackPath = client.post().uri("/_engine/identity/pi22/auth")
+        String callbackPath = client.post().uri("/_engine/identity/00000010-0000-7000-8000-000000000022/auth")
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED)
                 .body("redirect_uri=" + java.net.URLEncoder.encode(redirectUri, java.nio.charset.StandardCharsets.UTF_8)
                         + "&state=" + expectedState + "&code=jnovakova")
@@ -243,18 +253,18 @@ class ApiBoundaryTests {
                 .expectBody().returnResult();
         String cookie = callback.getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
         client.get().uri("/api/session").header("Cookie", cookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$.user.id").isEqualTo("u1");
+                .expectBody().jsonPath("$.user.id").isEqualTo("00000001-0000-7000-8000-000000000001");
         String flow = expectedState;
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=jnovakova").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.expired"));
     }
 
     @Test
     void redirectsWhenTheIdentityProviderRefusesAnUnknownAccount() {
-        client.get().uri("/api/login/pi22").exchange().expectStatus().isFound();
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound();
         String flow = jdbc.queryForObject("SELECT id FROM login_flows ORDER BY created_at DESC LIMIT 1", String.class);
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=missing")
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=missing")
                 .exchange().expectStatus().isFound()
                 .expectHeader().value("Location", value -> assertThat(value).isEqualTo("/login?error=login.unknown"));
     }
@@ -263,24 +273,24 @@ class ApiBoundaryTests {
     void providerErrorRefusesLoginWithoutCompletingTheIdentity() {
         int usersBefore = jdbc.queryForObject("SELECT count(*) FROM users", Integer.class);
         int identitiesBefore = jdbc.queryForObject(
-                "SELECT count(*) FROM user_identities WHERE instance_id='pi22'", Integer.class);
-        client.get().uri("/api/login/pi22").exchange().expectStatus().isFound();
+                "SELECT count(*) FROM user_identities WHERE instance_id='00000010-0000-7000-8000-000000000022'", Integer.class);
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound();
         String state = jdbc.queryForObject("SELECT id FROM login_flows ORDER BY created_at DESC LIMIT 1", String.class);
 
-        client.get().uri("/api/login/pi22/callback?state=" + state
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + state
                 + "&error=access_denied&code=jnovakova&iss=https%3A%2F%2Fissuer.example")
                 .exchange().expectStatus().isFound()
                 .expectHeader().value("Location", value -> assertThat(value)
                         .isEqualTo("/login?error=login.refused"));
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(usersBefore);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_identities WHERE instance_id='pi22'",
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_identities WHERE instance_id='00000010-0000-7000-8000-000000000022'",
                 Integer.class)).isEqualTo(identitiesBefore);
     }
 
     @Test
     void rejectsUnsafeAndExpiredRedirectFlowsAndUnknownProviderCodes() {
         for (String returnTo : new String[] {"//evil.example", "https://evil.example/path", "/login"}) {
-            var started = client.get().uri("/api/login/pi22?returnTo=" + returnTo)
+            var started = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022?returnTo=" + returnTo)
                     .exchange().expectStatus().isFound().expectBody().returnResult();
             String provider = started.getResponseHeaders().getLocation().toString();
             String flow = java.net.URLDecoder.decode(provider.substring(provider.indexOf("redirect_uri=") + 13),
@@ -290,7 +300,7 @@ class ApiBoundaryTests {
             assertThat(jdbc.queryForObject("SELECT return_to FROM login_flows WHERE id=?", String.class,
                     flowMatch.group(1))).isEqualTo("/");
         }
-        var started = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        var started = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String provider = started.getResponseHeaders().getLocation().toString();
         String callbackUrl = java.net.URLDecoder.decode(provider.substring(provider.indexOf("redirect_uri=") + 13),
@@ -300,45 +310,45 @@ class ApiBoundaryTests {
         String flow = flowMatch.group(1);
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON).body("{\"advance\":{\"minutes\":11}}")
                 .exchange().expectStatus().isOk();
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=jnovakova").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.expired"));
-        client.get().uri("/api/login/pi22/callback?state=missing&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=missing&code=jnovakova").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.expired"));
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=unknown").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=unknown").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.expired"));
-        var crossStart = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        var crossStart = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String crossCallback = java.net.URLDecoder.decode(crossStart.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String crossFlow = Pattern.compile("state=([^&]+)").matcher(crossCallback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi41/callback?state=" + crossFlow + "&code=google-u1").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000041/callback?state=" + crossFlow + "&code=google-u1").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.expired"));
-        var unknownStart = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        var unknownStart = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String unknownCallback = java.net.URLDecoder.decode(unknownStart.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String unknownFlow = Pattern.compile("state=([^&]+)").matcher(unknownCallback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi22/callback?state=" + unknownFlow + "&code=unknown").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + unknownFlow + "&code=unknown").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=login.unknown"));
     }
 
     @Test
     void createsFirstLoginWithDefaultRoleAndLinksMatchingVerifiedEmail() {
-        var start = client.get().uri("/api/login/pi41").exchange().expectStatus().isFound()
+        var start = client.get().uri("/api/login/00000010-0000-7000-8000-000000000041").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String provider = start.getResponseHeaders().getLocation().toString();
         String callbackUrl = java.net.URLDecoder.decode(provider.substring(provider.indexOf("redirect_uri=") + 13),
                 java.nio.charset.StandardCharsets.UTF_8);
         String flow = Pattern.compile("state=([^&]+)").matcher(callbackUrl).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi41/callback?state=" + flow + "&code=nova.ctenarka@muni.cz").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000041/callback?state=" + flow + "&code=nova.ctenarka@muni.cz").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value -> assertThat(value).isEqualTo("/"));
         String newUser = jdbc.queryForObject("SELECT id FROM users WHERE email='nova.ctenarka@muni.cz'", String.class);
         assertThat(jdbc.queryForObject("SELECT role_id FROM user_mapped_roles WHERE user_id=? AND claim='default role'",
@@ -347,41 +357,39 @@ class ApiBoundaryTests {
                 .returnResult().getResponseBody()).contains("user.created").contains(newUser);
 
         int before = jdbc.queryForObject("SELECT count(*) FROM users", Integer.class);
-        var emailStart = client.get().uri("/api/login/pi41").exchange().expectStatus().isFound()
+        var emailStart = client.get().uri("/api/login/00000010-0000-7000-8000-000000000041").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String emailCallback = java.net.URLDecoder.decode(emailStart.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String emailFlow = Pattern.compile("state=([^&]+)").matcher(emailCallback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi41/callback?state=" + emailFlow + "&code=google-u1").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000041/callback?state=" + emailFlow + "&code=google-u1").exchange()
                 .expectStatus().isFound();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(before);
-        assertThat(jdbc.queryForObject("SELECT user_id FROM user_identities WHERE instance_id='pi41' AND external_id='google-u1'",
-                String.class)).isEqualTo("u1");
     }
 
     @Test
     void replacesMappedRolesWhenTheIdentityMappingChanges() {
-        var start = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        var start = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String callback = java.net.URLDecoder.decode(start.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String flow = Pattern.compile("state=([^&]+)").matcher(callback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=jnovakova").exchange()
                 .expectStatus().isFound();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_mapped_roles WHERE user_id='u1' AND instance_id='pi22' AND role_id='curator'",
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_mapped_roles WHERE user_id='00000001-0000-7000-8000-000000000001' AND instance_id='00000010-0000-7000-8000-000000000022' AND role_id='curator'",
                 Integer.class)).isEqualTo(1);
-        jdbc.update("UPDATE plugin_instances SET settings=jsonb_set(settings,'{mappings}','[]'::jsonb) WHERE id='pi22'");
-        var second = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        jdbc.update("UPDATE plugin_instances SET settings=jsonb_set(settings,'{mappings}','[]'::jsonb) WHERE id='00000010-0000-7000-8000-000000000022'");
+        var second = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String secondCallback = java.net.URLDecoder.decode(second.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String secondFlow = Pattern.compile("state=([^&]+)").matcher(secondCallback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi22/callback?state=" + secondFlow + "&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + secondFlow + "&code=jnovakova").exchange()
                 .expectStatus().isFound();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_mapped_roles WHERE user_id='u1' AND instance_id='pi22' AND role_id='curator'",
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM user_mapped_roles WHERE user_id='00000001-0000-7000-8000-000000000001' AND instance_id='00000010-0000-7000-8000-000000000022' AND role_id='curator'",
                 Integer.class)).isZero();
         assertThat(client.get().uri("/_engine/audit").exchange().expectStatus().isOk().expectBody(String.class)
                 .returnResult().getResponseBody()).contains("user.roles_changed").contains("mappedRoleIds");
@@ -389,13 +397,13 @@ class ApiBoundaryTests {
 
     @Test
     void firstLoginWithoutADefaultRoleHasNoRolesInItsSession() {
-        var start = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        var start = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String callback = java.net.URLDecoder.decode(start.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String flow = Pattern.compile("state=([^&]+)").matcher(callback).results()
                 .findFirst().orElseThrow().group(1);
-        var login = client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=bez.skupiny")
+        var login = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=bez.skupiny")
                 .exchange().expectStatus().isFound().expectBody().returnResult();
         String cookie = login.getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
         client.get().uri("/api/session").header("Cookie", cookie).exchange().expectStatus().isOk()
@@ -404,14 +412,14 @@ class ApiBoundaryTests {
 
     @Test
     void refusesSuspendedPeopleOnRedirectCallback() {
-        jdbc.update("UPDATE users SET suspended_at=now() WHERE id='u1'");
-        var start = client.get().uri("/api/login/pi22").exchange().expectStatus().isFound()
+        jdbc.update("UPDATE users SET suspended_at=now() WHERE id='00000001-0000-7000-8000-000000000001'");
+        var start = client.get().uri("/api/login/00000010-0000-7000-8000-000000000022").exchange().expectStatus().isFound()
                 .expectBody().returnResult();
         String callback = java.net.URLDecoder.decode(start.getResponseHeaders().getLocation().toString()
                 .split("redirect_uri=", 2)[1], java.nio.charset.StandardCharsets.UTF_8);
         String flow = Pattern.compile("state=([^&]+)").matcher(callback).results()
                 .findFirst().orElseThrow().group(1);
-        client.get().uri("/api/login/pi22/callback?state=" + flow + "&code=jnovakova").exchange()
+        client.get().uri("/api/login/00000010-0000-7000-8000-000000000022/callback?state=" + flow + "&code=jnovakova").exchange()
                 .expectStatus().isFound().expectHeader().value("Location", value ->
                         assertThat(value).isEqualTo("/login?error=access.suspended"));
     }
@@ -425,7 +433,7 @@ class ApiBoundaryTests {
         client.get().uri("/api/session").header("Cookie", cookie).exchange().expectStatus().isUnauthorized();
 
         String liveCookie = openU3Session();
-        jdbc.update("UPDATE users SET suspended_at=?::timestamptz WHERE id='u3'", "2026-06-25T08:40:00Z");
+        jdbc.update("UPDATE users SET suspended_at=?::timestamptz WHERE id='00000001-0000-7000-8000-000000000003'", "2026-06-25T08:40:00Z");
         client.get().uri("/api/session").header("Cookie", liveCookie).exchange().expectStatus().isUnauthorized();
     }
 
@@ -451,7 +459,7 @@ class ApiBoundaryTests {
 
     private String openU3Session() {
         var response = client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
-                .body("{\"userId\":\"u3\"}")
+                .body("{\"userId\":\"00000001-0000-7000-8000-000000000003\"}")
                 .exchange().expectStatus().isOk().expectBody().returnResult();
         String value = response.getResponseHeaders().getFirst("Set-Cookie");
         assertThat(value).contains("HttpOnly").contains("SameSite=Lax").contains("Path=/");

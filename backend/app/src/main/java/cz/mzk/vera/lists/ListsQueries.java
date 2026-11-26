@@ -100,7 +100,7 @@ public class ListsQueries {
         dsl.selectFrom(DIGITIZATION_LISTS).orderBy(DIGITIZATION_LISTS.POSITION).fetch().forEach(row -> {
             Map<String, Object> done = row.getDoneAt() == null ? null : ListQuerySupport.map(
                     "actorId", row.getDoneActorId(), "at", Instants.format(row.getDoneAt().toInstant()));
-            result.add(ListQuerySupport.map("id", row.getId(), "name", row.getName(),
+            result.add(ListQuerySupport.map("id", row.getId(), "number", row.getNumber(), "name", row.getName(),
                     "startsOn", row.getStartsOn().toString(),
                     "endsOn", row.getEndsOn().toString(), "targetPages", row.getTargetPages(),
                     "generated", readJson(row.getGenerated()), "createdBy", row.getCreatedBy(),

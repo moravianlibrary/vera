@@ -52,83 +52,83 @@ class ValidationActTests {
 
     @Test
     void acceptingLastOutstandingDefectMovesEnqueuedToReadyAndStoresEvent() throws Exception {
-        JsonNode answer = post("/api/validations/IT16/accept", session("u8"),
-                Map.of("defectKeys", new String[] {"pi9:R03:pages"}, "note", "An estimate is enough here."), 200);
+        JsonNode answer = post("/api/validations/00000018-0000-7000-8000-000000000016/accept", session("00000001-0000-7000-8000-000000000008"),
+                Map.of("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R03:pages"}, "note", "An estimate is enough here."), 200);
         assertThat(answer.path("review").asString()).isEqualTo("Approved");
         assertThat(answer.path("progress").asString()).isEqualTo("Ready");
-        assertThat(dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT16")).fetchOne().getProgress())
+        assertThat(dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000016")).fetchOne().getProgress())
                 .isEqualTo("Ready");
-        assertThat(dsl.selectFrom(ITERATION_STATES).where(ITERATION_STATES.ITERATION_ID.eq("IT16"))
+        assertThat(dsl.selectFrom(ITERATION_STATES).where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000016"))
                 .fetchOne().getReviewState()).isEqualTo("Approved");
         assertThat(dsl.selectCount().from(ITERATION_VERDICTS)
-                .where(ITERATION_VERDICTS.ITERATION_ID.eq("IT16")).fetchOne(0, int.class)).isEqualTo(1);
-        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT16")
+                .where(ITERATION_VERDICTS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000016")).fetchOne(0, int.class)).isEqualTo(1);
+        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000016")
                 .and(EVENTS.CODE.eq("iteration.verdict_accepted"))).fetchOne()).isNotNull();
     }
 
     @Test
     void denialRecordsPublicTextAndDeniedReview() throws Exception {
         Map<String, Object> denial = new LinkedHashMap<>();
-        denial.put("defectKeys", new String[] {"pi9:R07:260$c"});
+        denial.put("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R07:260$c"});
         denial.put("publicText", "The publication years are unclear on the record.");
         denial.put("internalText", null);
-        JsonNode answer = post("/api/validations/IT13/deny", session("u8"), denial, 200);
+        JsonNode answer = post("/api/validations/00000018-0000-7000-8000-000000000013/deny", session("00000001-0000-7000-8000-000000000008"), denial, 200);
         assertThat(answer.path("review").asString()).isEqualTo("Denied");
-        var verdict = dsl.selectFrom(ITERATION_VERDICTS).where(ITERATION_VERDICTS.ITERATION_ID.eq("IT13"))
+        var verdict = dsl.selectFrom(ITERATION_VERDICTS).where(ITERATION_VERDICTS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000013"))
                 .orderBy(ITERATION_VERDICTS.POSITION.desc()).limit(1).fetchOne();
         assertThat(verdict.getVerdict()).isEqualTo("Denied");
         assertThat(verdict.getPublicText()).isEqualTo("The publication years are unclear on the record.");
-        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT13")
+        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000013")
                 .and(EVENTS.CODE.eq("iteration.verdict_denied"))).fetchOne()).isNotNull();
     }
 
     @Test
     void revokingAcceptanceMakesTheDefectOutstandingAgain() throws Exception {
-        JsonNode answer = post("/api/validations/IT3/revoke", session("u8"),
-                Map.of("defectKeys", new String[] {"pi9:R02:pages"}), 200);
+        JsonNode answer = post("/api/validations/00000018-0000-7000-8000-000000000003/revoke", session("00000001-0000-7000-8000-000000000008"),
+                Map.of("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R02:pages"}), 200);
         assertThat(answer.path("review").asString()).isEqualTo("Needed");
         assertThat(answer.path("progress").asString()).isEqualTo("Enqueued");
-        assertThat(dsl.selectFrom(ITERATION_STATES).where(ITERATION_STATES.ITERATION_ID.eq("IT3"))
+        assertThat(dsl.selectFrom(ITERATION_STATES).where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000003"))
                 .fetchOne().getReviewState()).isEqualTo("Needed");
-        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT3")
+        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000003")
                 .and(EVENTS.CODE.eq("iteration.verdict_revoked"))).fetchOne()).isNotNull();
     }
 
     @Test
     void refusalsLeaveVerdictsAndEventsUntouched() throws Exception {
-        String cookie = session("u8");
-        int originalEvents = dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT3"))
+        String cookie = session("00000001-0000-7000-8000-000000000008");
+        int originalEvents = dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000003"))
                 .fetchOne(0, int.class);
         Map<String, Object> changedBody = new LinkedHashMap<>();
-        changedBody.put("defectKeys", new String[] {"pi9:R01:pages"});
+        changedBody.put("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R01:pages"});
         changedBody.put("note", null);
-        post("/api/validations/IT19/accept", cookie,
+        post("/api/validations/00000018-0000-7000-8000-000000000019/accept", cookie,
                 changedBody, 409);
         Map<String, Object> forbiddenBody = new LinkedHashMap<>();
-        forbiddenBody.put("defectKeys", new String[] {"pi10:R01:041$a"});
+        forbiddenBody.put("defectKeys", new String[] {"00000010-0000-7000-8000-000000000010:R01:041$a"});
         forbiddenBody.put("note", null);
-        JsonNode forbidden = post("/api/validations/IT14/accept", cookie, forbiddenBody, 409);
+        JsonNode forbidden = post("/api/validations/00000018-0000-7000-8000-000000000014/accept", cookie, forbiddenBody, 409);
         assertThat(forbidden.path("code").asString()).isEqualTo("validation.forbidden_by_rule");
-        JsonNode changed = post("/api/validations/IT3/revoke", cookie,
+        JsonNode changed = post("/api/validations/00000018-0000-7000-8000-000000000003/revoke", cookie,
                 Map.of("defectKeys", new String[] {"missing"}), 409);
         assertThat(changed.path("code").asString()).isEqualTo("validation.defects_not_accepted");
-        assertThat(dsl.selectCount().from(ITERATION_VERDICTS).where(ITERATION_VERDICTS.ITERATION_ID.eq("IT3"))
+        assertThat(dsl.selectCount().from(ITERATION_VERDICTS).where(ITERATION_VERDICTS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000003"))
                 .fetchOne(0, int.class)).isEqualTo(1);
-        assertThat(dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT3"))
+        assertThat(dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000003"))
                 .fetchOne(0, int.class)).isEqualTo(originalEvents);
     }
 
     @Test
     void allFourActsRequireASession() {
-        client.post().uri("/api/validations/IT16/accept").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("defectKeys", new String[] {"pi9:R03:pages"}, "note", "Enough"))
+        client.post().uri("/api/validations/00000018-0000-7000-8000-000000000016/accept").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R03:pages"}, "note", "Enough"))
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/validations/IT13/deny").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("defectKeys", new String[] {"pi9:R07:260$c"}, "publicText", "Reason",
+        client.post().uri("/api/validations/00000018-0000-7000-8000-000000000013/deny").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R07:260$c"}, "publicText", "Reason",
                         "internalText", "Internal reason"))
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/validations/IT3/revoke").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("defectKeys", new String[] {"pi9:R02:pages"}))
+        client.post().uri("/api/validations/00000018-0000-7000-8000-000000000003/revoke").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("defectKeys", new String[] {"00000010-0000-7000-8000-000000000009:R02:pages"}))
                 .exchange().expectStatus().isUnauthorized();
         client.post().uri("/api/batches/B1/retry").contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isUnauthorized();
@@ -136,10 +136,10 @@ class ValidationActTests {
 
     @Test
     void retriesOnlyFailedBatchItemsAndKeepsFailureDetails() throws Exception {
-        JsonNode answer = post("/api/batches/B-0141/retry", session("u3"), Map.of(), 200);
-        assertThat(answer.path("batchId").asString()).isEqualTo("B-0141");
-        assertThat(answer.path("retriedIds").get(0).asString()).isEqualTo("IT17");
-        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT17")).fetchOne();
+        JsonNode answer = post("/api/batches/00000014-0000-7000-8000-000000000141/retry", session("00000001-0000-7000-8000-000000000003"), Map.of(), 200);
+        assertThat(answer.path("batchId").asString()).isEqualTo("00000014-0000-7000-8000-000000000141");
+        assertThat(answer.path("retriedIds").get(0).asString()).isEqualTo("00000018-0000-7000-8000-000000000017");
+        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000017")).fetchOne();
         assertThat(iteration.getProgress()).isEqualTo("Enqueued");
         assertThat(iteration.getIngestFailureAttempts()).isEqualTo(2);
         assertThat(iteration.getIngestFailureError())
@@ -149,19 +149,19 @@ class ValidationActTests {
                 .and(EVENTS.CODE.eq("request.ingest_retried"))).fetchOne();
         assertThat(event).isNotNull();
         assertThat(event.getCorrelationId()).isNotBlank();
-        assertThat(post("/api/batches/B-0141/retry", session("u3"), Map.of(), 409)
+        assertThat(post("/api/batches/00000014-0000-7000-8000-000000000141/retry", session("00000001-0000-7000-8000-000000000003"), Map.of(), 409)
                 .path("code").asString()).isEqualTo("batch.no_failed_items");
     }
 
     @Test
     void retryRefusalsCoverPermissionBatchAndCustody() throws Exception {
-        assertThat(post("/api/batches/B-0141/retry", session("u5"), Map.of(), 403)
+        assertThat(post("/api/batches/00000014-0000-7000-8000-000000000141/retry", session("00000001-0000-7000-8000-000000000005"), Map.of(), 403)
                 .path("detail").asString()).isEqualTo("You may not retry additions");
-        assertThat(post("/api/batches/missing/retry", session("u3"), Map.of(), 404)
+        assertThat(post("/api/batches/missing/retry", session("00000001-0000-7000-8000-000000000003"), Map.of(), 404)
                 .path("detail").asString()).isEqualTo("No such batch");
-        assertThat(post("/api/batches/B-0141/retry", session("u8"), Map.of(), 403)
+        assertThat(post("/api/batches/00000014-0000-7000-8000-000000000141/retry", session("00000001-0000-7000-8000-000000000008"), Map.of(), 403)
                 .path("code").asString()).isEqualTo("batch.outside_custody");
-        assertThat(dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT17")).fetchOne().getProgress())
+        assertThat(dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000017")).fetchOne().getProgress())
                 .isEqualTo("IngestFailed");
     }
 

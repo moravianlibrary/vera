@@ -42,29 +42,30 @@ class AccessCustodyTests {
 
     @Test
     void createsChangesAndAddsCustodyMembersWithAuditRows() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/access/custodies").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "description", "Review"))
-                .exchange().expectStatus().isOk().expectBody().jsonPath("$.id").isEqualTo("pc4");
-        client.put().uri("/api/access/custodies/pc4").header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody().jsonPath("$.id").value(value -> assertThat(value.toString()).matches("[0-9a-f-]{36}"));
+        String custodyId = jdbc.queryForObject("SELECT id::text FROM request_custodies WHERE name='New desk'", String.class);
+        client.put().uri("/api/access/custodies/" + custodyId).header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "description", "Updated"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.description").isEqualTo("Updated");
-        client.put().uri("/api/access/custodies/pc4/members").header("Cookie", cookie)
+        client.put().uri("/api/access/custodies/" + custodyId + "/members").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("userIds", java.util.List.of("u1"), "groupIds", java.util.List.of("g1")))
-                .exchange().expectStatus().isOk().expectBody().jsonPath("$.memberIds[0]").isEqualTo("u1")
-                .jsonPath("$.groupIds[0]").isEqualTo("g1");
+                .body(Map.of("userIds", java.util.List.of("00000001-0000-7000-8000-000000000001"), "groupIds", java.util.List.of("00000003-0000-7000-8000-000000000001")))
+                .exchange().expectStatus().isOk().expectBody().jsonPath("$.memberIds[0]").isEqualTo("00000001-0000-7000-8000-000000000001")
+                .jsonPath("$.groupIds[0]").isEqualTo("00000003-0000-7000-8000-000000000001");
         assertThat(jdbc.queryForList("SELECT record->>'code' FROM audit_outbox ORDER BY at", String.class))
                 .contains("custody.created", "custody.changed", "custody.members_changed");
     }
 
     @Test
     void refusesFallbackRenameAndDeleteAndReportsUnknownImpact() {
-        String cookie = session("u3");
-        client.put().uri("/api/access/custodies/pc0").header("Cookie", cookie)
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.put().uri("/api/access/custodies/00000004-0000-7000-8000-000000000000").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "Changed"), "description", ""))
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("access.fallback");
-        client.delete().uri("/api/access/custodies/pc0").header("Cookie", cookie)
+        client.delete().uri("/api/access/custodies/00000004-0000-7000-8000-000000000000").header("Cookie", cookie)
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("access.fallback");
         client.get().uri("/api/access/custodies/missing/impact").header("Cookie", cookie)
                 .exchange().expectStatus().isNotFound();
@@ -72,7 +73,7 @@ class AccessCustodyTests {
 
     @Test
     void fallbackImpactIncludesProposalsWithoutCustodyRules() {
-        client.get().uri("/api/access/custodies/pc0/impact").header("Cookie", session("u3"))
+        client.get().uri("/api/access/custodies/00000004-0000-7000-8000-000000000000/impact").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.openCount").isEqualTo(1)
                 .jsonPath("$.toFallbackCount").isEqualTo(1);
@@ -80,12 +81,12 @@ class AccessCustodyTests {
 
     @Test
     void deletingCustodyStartsPlacingRunWithoutPlacingImmediately() {
-        String cookie = session("u3");
-        client.delete().uri("/api/access/custodies/pc2").header("Cookie", cookie)
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.delete().uri("/api/access/custodies/00000004-0000-7000-8000-000000000002").header("Cookie", cookie)
                 .exchange().expectStatus().isNoContent();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM runs WHERE what='Placing open proposals again'",
                 Integer.class)).isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM request_placements WHERE custody_id='pc2'",
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM request_placements WHERE custody_id='00000004-0000-7000-8000-000000000002'",
                 Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM audit_outbox WHERE record->>'code'='custody.deleted'",
                 Integer.class)).isEqualTo(1);
@@ -93,14 +94,14 @@ class AccessCustodyTests {
 
     @Test
     void deniesCustodyChangesToPersonWithoutAccessManage() {
-        client.post().uri("/api/access/custodies").header("Cookie", session("u5"))
+        client.post().uri("/api/access/custodies").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "No"), "description", ""))
                 .exchange().expectStatus().isForbidden();
     }
 
     @Test
     void custodyNamesRoundTripAndConflictWithinOneLanguage() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/access/custodies").header("Cookie", cookie)
                 .header("Accept-Language", "cs").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("names", Map.of("cs", "Nová kontrola", "en", "New review"), "description", ""))

@@ -1,5 +1,6 @@
 package cz.mzk.vera.projects;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.GROUPS;
@@ -25,7 +26,6 @@ import cz.mzk.vera.intentions.ProjectIntentionWrites;
 import cz.mzk.vera.requests.RequestDecisions;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -82,7 +82,7 @@ class ProjectCommands {
         if (!access.scopesHeldBy(caller.userId()).hasPermission(PROJECT_CREATE)) {
             return ActResult.refused(403, "You may not start projects", null);
         }
-        String id = RecordIds.next("p", dsl.select(PROJECTS.ID).from(PROJECTS).fetch(PROJECTS.ID));
+        String id = Ids.next();
         int position = dsl.select(coalesce(max(PROJECTS.POSITION), -1).add(1))
                 .from(PROJECTS).fetchOne(0, int.class);
         OffsetDateTime at = clock.instant().atOffset(ZoneOffset.UTC);
@@ -103,7 +103,7 @@ class ProjectCommands {
                 .set(PROJECT_MEMBERS.POSITION, 0)
                 .execute();
         intentions.create(id, draft.name(), draft.startsOn(), draft.endsOn(), draft.targetPages());
-        record(EventCode.PROJECT_CREATED, id, caller, UUID.randomUUID().toString(), at.toInstant(),
+        record(EventCode.PROJECT_CREATED, id, caller, Ids.next(), at.toInstant(),
                 Map.of(), null, null);
         return new ActResult(201, null, null, reads.detail(caller.userId(), id));
     }
@@ -157,7 +157,7 @@ class ProjectCommands {
                 .where(PROJECTS.ID.eq(id))
                 .execute();
         intentions.follow(intentionId, id, draft.name(), draft.startsOn(), draft.endsOn(), draft.targetPages());
-        String correlation = UUID.randomUUID().toString();
+        String correlation = Ids.next();
         Instant at = clock.instant();
         if (!dateChanges.isEmpty()) {
             record(EventCode.PROJECT_DATES_CHANGED, id, caller, correlation, at,
@@ -200,7 +200,7 @@ class ProjectCommands {
         insertGroups(id, groups);
         dsl.update(PROJECTS).set(PROJECTS.MANAGER_ID, requested.managerId())
                 .where(PROJECTS.ID.eq(id)).execute();
-        String correlation = UUID.randomUUID().toString();
+        String correlation = Ids.next();
         Instant at = clock.instant();
         for (String user : users) {
             if (!beforeUsers.contains(user)) {
@@ -251,7 +251,7 @@ class ProjectCommands {
         }
         List<String> pending = pendingDocuments(id);
         List<String> taken = pending.stream().filter(document -> !skipDocument(document)).toList();
-        String correlation = UUID.randomUUID().toString();
+        String correlation = Ids.next();
         Instant at = clock.instant();
         for (String documentId : taken) {
             requestDecisions.markProjectAsksAfterApproval(id, documentId);
@@ -276,7 +276,7 @@ class ProjectCommands {
                 .where(REQUESTS.PROJECT_ID.eq(id).and(REQUESTS.DECISION.eq("Pending")))
                 .orderBy(REQUESTS.AT, REQUESTS.ID).fetch(REQUESTS.ID);
         OffsetDateTime at = clock.instant().atOffset(ZoneOffset.UTC);
-        String correlation = UUID.randomUUID().toString();
+        String correlation = Ids.next();
         requestDecisions.declineProjectAsks(caller.userId(), id, rejection.reason(), at.toInstant(), correlation);
         dsl.update(PROJECTS).set(PROJECTS.STATE, "Rejected").set(PROJECTS.REASON, rejection.reason())
                 .set(PROJECTS.ACTED_BY, caller.userId()).set(PROJECTS.ACTED_AT, at)
@@ -302,7 +302,7 @@ class ProjectCommands {
         dsl.deleteFrom(PROJECT_MEMBER_GROUPS).where(PROJECT_MEMBER_GROUPS.PROJECT_ID.eq(id)).execute();
         dsl.deleteFrom(PROJECT_MEMBERS).where(PROJECT_MEMBERS.PROJECT_ID.eq(id)).execute();
         dsl.deleteFrom(PROJECTS).where(PROJECTS.ID.eq(id)).execute();
-        record(EventCode.PROJECT_DELETED, id, caller, UUID.randomUUID().toString(), at.toInstant(),
+        record(EventCode.PROJECT_DELETED, id, caller, Ids.next(), at.toInstant(),
                 Map.of(), null, "It had no proposals.");
         return ActResult.noContent();
     }

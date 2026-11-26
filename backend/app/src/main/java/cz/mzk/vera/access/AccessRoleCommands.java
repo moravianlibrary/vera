@@ -1,5 +1,6 @@
 package cz.mzk.vera.access;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
@@ -20,7 +21,6 @@ import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.web.RequestLanguage;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -66,7 +66,10 @@ class AccessRoleCommands {
             return ActResult.nameTaken(name);
         }
         List<String> ids = heldAccess.roles().stream().map(Role::id).toList();
-        String id = ids.contains(name) ? RecordIds.next(name + "-", ids) : name;
+        String id = name;
+        for (int suffix = 2; ids.contains(id); suffix++) {
+            id = name + "-" + suffix;
+        }
         int position = dsl.select(coalesce(max(ROLES.POSITION), -1).add(1))
                 .from(ROLES).fetchOne(0, int.class);
         dsl.insertInto(ROLES)

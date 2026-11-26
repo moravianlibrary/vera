@@ -77,36 +77,36 @@ class IngestPluginCallsTests {
 
     @Test
     void registryAnswersD1FromPi4() {
-        Document document = document("D1", "MZK01-001284756", "Lidové noviny", "Periodical");
-        assertThat(registry("pi4", document)).isEqualTo(new LookupAnswer(List.of(
+        Document document = document("00000016-0000-7000-8000-000000000001", "MZK01-001284756", "Lidové noviny", "Periodical");
+        assertThat(registry("00000010-0000-7000-8000-000000000004", document)).isEqualTo(new LookupAnswer(List.of(
                 new LookupAnswer.RegistryRecord("published", "https://kramerius.mzk.cz/view/uuid:demo"))));
     }
 
     @Test
     void propertySourceAnswersD1FromPi6() {
-        assertThat(propertySource("pi6", document("D1", "MZK01-001284756", "Lidové noviny", "Periodical")))
+        assertThat(propertySource("00000010-0000-7000-8000-000000000006", document("00000016-0000-7000-8000-000000000001", "MZK01-001284756", "Lidové noviny", "Periodical")))
                 .isEqualTo(new ValuesAnswer(List.of()));
     }
 
     @Test
     void validationAnswersD1FromPi9() {
-        assertThat(validation("pi9", document("D1", "MZK01-001284756", "Lidové noviny", "Periodical")))
+        assertThat(validation("00000010-0000-7000-8000-000000000009", document("00000016-0000-7000-8000-000000000001", "MZK01-001284756", "Lidové noviny", "Periodical")))
                 .isEqualTo(new ValidationCheckAnswer(List.of(new ValidationCheckAnswer.Defect(
                         "R07", "260$c", "MARC 260$c reads \"19uu\"; publication year cannot be resolved."))));
     }
 
     @Test
     void validationExcludesRepairedDefectAndKeepsOtherDefects() {
-        Document repaired = document("D10", "MZK03-000445012", "Dějiny Velehradu", "Monograph");
-        assertThat(validation("pi9", repaired)).isEqualTo(new ValidationCheckAnswer(List.of()));
-        assertThat(validation("pi10", repaired))
+        Document repaired = document("00000016-0000-7000-8000-000000000010", "MZK03-000445012", "Dějiny Velehradu", "Monograph");
+        assertThat(validation("00000010-0000-7000-8000-000000000009", repaired)).isEqualTo(new ValidationCheckAnswer(List.of()));
+        assertThat(validation("00000010-0000-7000-8000-000000000010", repaired))
                 .isEqualTo(new ValidationCheckAnswer(List.of(new ValidationCheckAnswer.Defect(
                         "R01", "041$a", "MARC 041$a absent; language could not be determined from 008/35-37."))));
     }
 
     @Test
     void restrictionAnswersD6FromPi28() {
-        assertThat(restriction("pi28", document("D6", "MZK05-000004412", "", "Monograph")))
+        assertThat(restriction("00000010-0000-7000-8000-000000000028", document("00000016-0000-7000-8000-000000000006", "MZK05-000004412", "", "Monograph")))
                 .isEqualTo(new RestrictionCheckAnswer(List.of(new RestrictionCheckAnswer.Finding(
                         "Conservation hold", true, null,
                         "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
@@ -116,9 +116,9 @@ class IngestPluginCallsTests {
 
     @Test
     void registryAnswersIngestData() {
-        resetIngest("\"registryRecords\":[{\"instanceId\":\"pi4\",\"identifiers\":[\"isbn1\",\"isbn2\"],"
+        resetIngest("\"registryRecords\":[{\"instanceId\":\"00000010-0000-7000-8000-000000000004\",\"identifiers\":[\"isbn1\",\"isbn2\"],"
                 + "\"rawState\":\"Unknown\",\"link\":\"https://registry.test/item\"}]");
-        assertThat(registry("pi4", document("NEW", "INGEST-NEW", "New item", "Map")))
+        assertThat(registry("00000010-0000-7000-8000-000000000004", document("NEW", "INGEST-NEW", "New item", "Map")))
                 .isEqualTo(new LookupAnswer(List.of(new LookupAnswer.RegistryRecord(
                         "Unknown", "https://registry.test/item"))));
     }
@@ -126,18 +126,18 @@ class IngestPluginCallsTests {
     @Test
     void propertySourceAnswersIngestData() {
         resetIngest("\"properties\":[{\"key\":\"page_count\",\"value\":42,\"tier\":50,"
-                + "\"instanceId\":\"pi6\"}]");
-        assertThat(propertySource("pi6", document("NEW", "INGEST-NEW", "New item", "Map")))
+                + "\"instanceId\":\"00000010-0000-7000-8000-000000000006\"}]");
+        assertThat(propertySource("00000010-0000-7000-8000-000000000006", document("NEW", "INGEST-NEW", "New item", "Map")))
                 .isEqualTo(new ValuesAnswer(List.of(new ValuesAnswer.PropertyValue("page_count", 42L, 50))));
     }
 
     @Test
     void validationAnswersIngestData() {
-        resetIngest("\"defects\":[{\"instanceId\":\"pi9\",\"rule\":\"R77\","
+        resetIngest("\"defects\":[{\"instanceId\":\"00000010-0000-7000-8000-000000000009\",\"rule\":\"00000017-0000-7000-8000-000000000077\","
                 + "\"field\":\"title\",\"detail\":\"Title needs review.\"}]");
-        assertThat(validation("pi9", document("NEW", "INGEST-NEW", "New item", "Map")))
+        assertThat(validation("00000010-0000-7000-8000-000000000009", document("NEW", "INGEST-NEW", "New item", "Map")))
                 .isEqualTo(new ValidationCheckAnswer(List.of(
-                        new ValidationCheckAnswer.Defect("R77", "title", "Title needs review."))));
+                        new ValidationCheckAnswer.Defect("00000017-0000-7000-8000-000000000077", "title", "Title needs review."))));
     }
 
     @Test
@@ -145,7 +145,7 @@ class IngestPluginCallsTests {
         resetIngest("\"restriction\":{\"rule\":\"R-NEW\",\"forbidden\":true,"
                 + "\"until\":\"2027-01-01T00:00:00Z\",\"why\":\"Review the rights.\","
                 + "\"publicText\":{\"cs\":\"Zatím nelze.\"}}");
-        assertThat(restriction("pi28", document("NEW", "INGEST-NEW", "New item", "Map")))
+        assertThat(restriction("00000010-0000-7000-8000-000000000028", document("NEW", "INGEST-NEW", "New item", "Map")))
                 .isEqualTo(new RestrictionCheckAnswer(List.of(new RestrictionCheckAnswer.Finding(
                         "R-NEW", true, java.time.Instant.parse("2027-01-01T00:00:00Z"), "Review the rights.",
                         java.util.Map.of("cs", "Zatím nelze.")))));
@@ -153,44 +153,44 @@ class IngestPluginCallsTests {
 
     @Test
     void registryDefaultsForUnseededCatalog() {
-        assertThat(registry("pi4", document("NEW", "NO-INGEST", "New item", "Map")))
+        assertThat(registry("00000010-0000-7000-8000-000000000004", document("NEW", "NO-INGEST", "New item", "Map")))
                 .isEqualTo(new LookupAnswer(List.of()));
     }
 
     @Test
     void propertySourceDefaultsForUnseededCatalog() {
-        assertThat(propertySource("pi6", document("NEW", "NO-INGEST", "New item", "Map")))
+        assertThat(propertySource("00000010-0000-7000-8000-000000000006", document("NEW", "NO-INGEST", "New item", "Map")))
                 .isEqualTo(new ValuesAnswer(List.of()));
     }
 
     @Test
     void validationDefaultsForUnseededCatalog() {
-        assertThat(validation("pi9", document("NEW", "NO-INGEST", "New item", "Map")))
+        assertThat(validation("00000010-0000-7000-8000-000000000009", document("NEW", "NO-INGEST", "New item", "Map")))
                 .isEqualTo(new ValidationCheckAnswer(List.of()));
     }
 
     @Test
     void restrictionDefaultsForUnseededCatalog() {
-        assertThat(restriction("pi28", document("NEW", "NO-INGEST", "New item", "Map")))
+        assertThat(restriction("00000010-0000-7000-8000-000000000028", document("NEW", "NO-INGEST", "New item", "Map")))
                 .isEqualTo(new RestrictionCheckAnswer(List.of()));
     }
 
     @Test
     void registryUnavailableFault() {
         fault("registry", "unavailable");
-        assertThat(registryOutcome("pi4")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(registryOutcome("00000010-0000-7000-8000-000000000004")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void registryMalformedFault() {
         fault("registry", "malformed");
-        assertThat(registryOutcome("pi4")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(registryOutcome("00000010-0000-7000-8000-000000000004")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void registryTimeoutFault() {
         fault("registry", "timeout");
-        assertThat(shortCalls().call("pi4", Registry.class, "lookup", (plugin, context) ->
+        assertThat(shortCalls().call("00000010-0000-7000-8000-000000000004", Registry.class, "lookup", (plugin, context) ->
                 plugin.lookup(context, new LookupInput(document("NEW", "FAULT-NEW", "", "Map"), List.of()))))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
     }
@@ -198,19 +198,19 @@ class IngestPluginCallsTests {
     @Test
     void propertySourceUnavailableFault() {
         fault("propertySource", "unavailable");
-        assertThat(propertyOutcome("pi6")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(propertyOutcome("00000010-0000-7000-8000-000000000006")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void propertySourceMalformedFault() {
         fault("propertySource", "malformed");
-        assertThat(propertyOutcome("pi6")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(propertyOutcome("00000010-0000-7000-8000-000000000006")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void propertySourceTimeoutFault() {
         fault("propertySource", "timeout");
-        assertThat(shortCalls().call("pi6", PropertySource.class, "values", (plugin, context) ->
+        assertThat(shortCalls().call("00000010-0000-7000-8000-000000000006", PropertySource.class, "values", (plugin, context) ->
                 plugin.values(context, valuesInput())))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
     }
@@ -218,19 +218,19 @@ class IngestPluginCallsTests {
     @Test
     void validationUnavailableFault() {
         fault("validation", "unavailable");
-        assertThat(validationOutcome("pi9")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(validationOutcome("00000010-0000-7000-8000-000000000009")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void validationMalformedFault() {
         fault("validation", "malformed");
-        assertThat(validationOutcome("pi9")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(validationOutcome("00000010-0000-7000-8000-000000000009")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void validationTimeoutFault() {
         fault("validation", "timeout");
-        assertThat(shortCalls().call("pi9", Validation.class, "check", (plugin, context) ->
+        assertThat(shortCalls().call("00000010-0000-7000-8000-000000000009", Validation.class, "check", (plugin, context) ->
                 plugin.check(context, validationInput())))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
     }
@@ -238,19 +238,19 @@ class IngestPluginCallsTests {
     @Test
     void restrictionUnavailableFault() {
         fault("restriction", "unavailable");
-        assertThat(restrictionOutcome("pi28")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(restrictionOutcome("00000010-0000-7000-8000-000000000028")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void restrictionMalformedFault() {
         fault("restriction", "malformed");
-        assertThat(restrictionOutcome("pi28")).isInstanceOf(PluginOutcome.Unavailable.class);
+        assertThat(restrictionOutcome("00000010-0000-7000-8000-000000000028")).isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void restrictionTimeoutFault() {
         fault("restriction", "timeout");
-        assertThat(shortCalls().call("pi28", Restriction.class, "check", (plugin, context) ->
+        assertThat(shortCalls().call("00000010-0000-7000-8000-000000000028", Restriction.class, "check", (plugin, context) ->
                 plugin.check(context, restrictionInput())))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
     }
@@ -259,12 +259,12 @@ class IngestPluginCallsTests {
     void disabledRegistryInstanceIsNotCalled() {
         dsl.update(PLUGIN_INSTANCES)
                 .set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi4"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000004"))
                 .execute();
         AtomicInteger invocations = new AtomicInteger();
-        PluginOutcome<LookupAnswer> outcome = calls.call("pi4", Registry.class, "lookup", (plugin, context) -> {
+        PluginOutcome<LookupAnswer> outcome = calls.call("00000010-0000-7000-8000-000000000004", Registry.class, "lookup", (plugin, context) -> {
             invocations.incrementAndGet();
-            return plugin.lookup(context, new LookupInput(document("D1", "MZK01-001284756", "", "Periodical"),
+            return plugin.lookup(context, new LookupInput(document("00000016-0000-7000-8000-000000000001", "MZK01-001284756", "", "Periodical"),
                     List.of()));
         });
         assertThat(outcome).isInstanceOf(PluginOutcome.Unavailable.class);
@@ -278,7 +278,7 @@ class IngestPluginCallsTests {
     }
 
     private ValuesAnswer propertySource(String instanceId, Document document) {
-        Iteration iteration = new Iteration("IT-NEW", document.id(), 1, "R-NEW", "c1", "Normal", null,
+        Iteration iteration = new Iteration("IT-NEW", document.id(), 1, "R-NEW", "00000005-0000-7000-8000-000000000001", "Normal", null,
                 "Enqueued", null, null);
         return answered(calls.call(instanceId, PropertySource.class, "values",
                 (plugin, context) -> plugin.values(context, new ValuesInput(document, iteration))));
@@ -316,7 +316,7 @@ class IngestPluginCallsTests {
 
     private ValuesInput valuesInput() {
         Document document = document("NEW", "FAULT-NEW", "", "Map");
-        return new ValuesInput(document, new Iteration("IT-NEW", "NEW", 1, "R-NEW", "c1", "Normal", null,
+        return new ValuesInput(document, new Iteration("IT-NEW", "NEW", 1, "R-NEW", "00000005-0000-7000-8000-000000000001", "Normal", null,
                 "Enqueued", null, null));
     }
 

@@ -1,4 +1,4 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {
+@org.springframework.modulith.ApplicationModule(allowedDependencies = { "ids",
     "web", "session", "access", "db :: tables", "events", "account", "documents", "requests",
     "lists", "validations", "projects", "categories", "mixes", "intentions", "tasks", "jobs",
     "pluginhost"

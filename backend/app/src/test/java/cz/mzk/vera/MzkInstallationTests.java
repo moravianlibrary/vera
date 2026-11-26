@@ -68,17 +68,17 @@ class MzkInstallationTests {
 
         assertThat(dsl.selectCount().from(ROLES).fetchOne(0, int.class)).isEqualTo(6);
         assertThat(dsl.select(PLUGIN_INSTANCES.ID).from(PLUGIN_INSTANCES).orderBy(PLUGIN_INSTANCES.POSITION)
-                .fetch(PLUGIN_INSTANCES.ID)).containsExactly("local-accounts-installation",
-                        "mailto-message-installation", "smtp-mailer-installation", "aleph-mzk01", "aleph-mzk03");
+                .fetch(PLUGIN_INSTANCES.ID)).containsExactly("ff000010-0000-7000-8000-95c374429e5c",
+                        "ff000010-0000-7000-8000-216a9e80eb31", "ff000010-0000-7000-8000-de3bf745b4bf", "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9");
         assertThat(json.readTree(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
-                .where(PLUGIN_INSTANCES.ID.eq("aleph-mzk03")).fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data())
+                .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-f47ae49c80f9")).fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data())
                 .path("set").asString()).isEqualTo("MZK03-VDK");
 
         String admin = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE external_id = ?",
                 String.class, "admin@example.org");
         var schedules = dsl.selectFrom(SCHEDULES).orderBy(SCHEDULES.POSITION).fetch();
         assertThat(schedules).extracting(row -> row.get(SCHEDULES.INSTANCE_ID))
-                .containsExactly("aleph-mzk01", "aleph-mzk03");
+                .containsExactly("ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9");
         assertThat(schedules).allSatisfy(row -> {
             assertThat(row.get(SCHEDULES.CREATED_BY)).isEqualTo(admin);
             assertThat(row.get(SCHEDULES.PAUSED_BY)).isEqualTo(admin);

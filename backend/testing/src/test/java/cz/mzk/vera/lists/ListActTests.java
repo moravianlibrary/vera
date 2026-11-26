@@ -60,27 +60,29 @@ class ListActTests {
 
     @Test
     void createsFutureListAndStartsMembersThroughTheDueJob() throws Exception {
-        String cookie = session("u2");
+        String cookie = session("00000001-0000-7000-8000-000000000002");
         JsonNode created = post("/api/digitization-lists", cookie, Map.of(
                 "name", "Next Monday", "startsOn", "2026-06-29", "endsOn", "2026-07-03",
-                "targetPages", 1000, "memberIds", List.of("IT31")), 201);
-        assertThat(created.path("row").path("list").path("id").asString()).isEqualTo("L-2026-017");
+                "targetPages", 1000, "memberIds", List.of("00000018-0000-7000-8000-000000000031")), 201);
+        String listId = created.path("row").path("list").path("id").asString();
+        assertThat(java.util.UUID.fromString(listId).version()).isEqualTo(7);
+        assertThat(created.path("row").path("list").path("number").asString()).isEqualTo("L-2026-017");
         assertThat(created.path("members").get(0).path("iteration").path("progress").asString())
                 .isEqualTo("Planned");
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS)
-                .where(EVENTS.SUBJECT_ID.eq("L-2026-017").and(EVENTS.CODE.eq("list.created"))))).isTrue();
+                .where(EVENTS.SUBJECT_ID.eq(listId).and(EVENTS.CODE.eq("list.created"))))).isTrue();
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("at", "2026-06-29T00:00:00.000Z")).exchange().expectStatus().isOk();
         client.post().uri("/_engine/jobs/run").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of()).exchange().expectStatus().isOk();
-        assertThat(dsl.select(ITERATIONS.PROGRESS).from(ITERATIONS).where(ITERATIONS.ID.eq("IT31"))
+        assertThat(dsl.select(ITERATIONS.PROGRESS).from(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000031"))
                 .fetchOne(ITERATIONS.PROGRESS)).isEqualTo("InProgress");
-        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("L-2026-017")
+        assertThat(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq(listId)
                 .and(EVENTS.CODE.eq("list.started"))).fetch()).isEmpty();
-        HookEventsRecord hookEvent = dsl.selectFrom(HOOK_EVENTS).where(HOOK_EVENTS.SUBJECT_ID.eq("L-2026-017")
+        HookEventsRecord hookEvent = dsl.selectFrom(HOOK_EVENTS).where(HOOK_EVENTS.SUBJECT_ID.eq(listId)
                 .and(HOOK_EVENTS.CODE.eq("list.started"))).fetchOne();
         assertThat(hookEvent).isNotNull();
-        hookPayloads.validate(hookPayloads.build("H-test", "Test", "D-test", 1,
+        hookPayloads.validate(hookPayloads.build("00000020-0000-7000-8000-000000000001", "Test", "00000023-0000-7000-8000-000000000001", 1,
                 List.of(hookEvent.getId()), false));
     }
 
@@ -126,7 +128,7 @@ class ListActTests {
 
     @Test
     void createsListStartingTodayWithoutQueueingAJob() throws Exception {
-        String cookie = session("u2");
+        String cookie = session("00000001-0000-7000-8000-000000000002");
         int jobsBefore = dsl.selectCount().from(JOBS).fetchOne(0, int.class);
         JsonNode created = post("/api/digitization-lists", cookie, Map.of(
                 "name", "Starts today", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
@@ -142,7 +144,7 @@ class ListActTests {
         HookEventsRecord createdHook = dsl.selectFrom(HOOK_EVENTS).where(HOOK_EVENTS.SUBJECT_ID.eq(id)
                 .and(HOOK_EVENTS.CODE.eq("list.created"))).fetchOne();
         assertThat(started.getCorrelationId()).isEqualTo(createdHook.getCorrelationId());
-        tools.jackson.databind.node.ObjectNode payload = hookPayloads.build("H-test", "Test", "D-test", 1,
+        tools.jackson.databind.node.ObjectNode payload = hookPayloads.build("00000020-0000-7000-8000-000000000001", "Test", "00000023-0000-7000-8000-000000000002", 1,
                 List.of(started.getId()), false);
         hookPayloads.validate(payload);
         assertThat(payload.path("events").get(0).path("subject").path("url").asString())
@@ -151,22 +153,22 @@ class ListActTests {
 
     @Test
     void startsMarksAndDeletesLists() throws Exception {
-        String cookie = session("u2");
-        JsonNode started = post("/api/digitization-lists/L-2026-015/start", cookie, Map.of(), 200);
+        String cookie = session("00000001-0000-7000-8000-000000000002");
+        JsonNode started = post("/api/digitization-lists/00000015-0000-7000-8000-000002026015/start", cookie, Map.of(), 200);
         assertThat(started.path("row").path("state").asString()).isEqualTo("InProgress");
-        JsonNode marked = post("/api/digitization-lists/L-2026-015/items/IT25/not-digitizable", cookie,
+        JsonNode marked = post("/api/digitization-lists/00000015-0000-7000-8000-000002026015/items/00000018-0000-7000-8000-000000000025/not-digitizable", cookie,
                 Map.of("message", "Cannot safely scan"), 200);
         assertThat(marked.path("row").path("notDigitizableCount").asInt()).isEqualTo(1);
-        JsonNode preview = get("/api/digitization-lists/L-2026-015/done", cookie, 200);
+        JsonNode preview = get("/api/digitization-lists/00000015-0000-7000-8000-000002026015/done", cookie, 200);
         assertThat(preview.path("notDigitizableCount").asInt()).isEqualTo(1);
 
-        JsonNode done = post("/api/digitization-lists/L-2026-014/done", cookie, Map.of(), 200);
+        JsonNode done = post("/api/digitization-lists/00000015-0000-7000-8000-000002026014/done", cookie, Map.of(), 200);
         assertThat(done.path("row").path("state").asString()).isEqualTo("Done");
-        get("/api/digitization-lists/L-2026-015/deletion", cookie, 200);
-        client.delete().uri("/api/digitization-lists/L-2026-016").header("Cookie", cookie)
+        get("/api/digitization-lists/00000015-0000-7000-8000-000002026015/deletion", cookie, 200);
+        client.delete().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026016").header("Cookie", cookie)
                 .exchange().expectStatus().isNoContent();
         assertThat(dsl.fetchExists(dsl.selectOne().from(DIGITIZATION_LISTS)
-                .where(DIGITIZATION_LISTS.ID.eq("L-2026-016")))).isFalse();
+                .where(DIGITIZATION_LISTS.ID.eq("00000015-0000-7000-8000-000002026016")))).isFalse();
     }
 
     @Test
@@ -174,19 +176,25 @@ class ListActTests {
         client.post().uri("/api/digitization-lists").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("name", "x", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
                         "targetPages", 1, "memberIds", List.of())).exchange().expectStatus().isUnauthorized();
-        client.put().uri("/api/digitization-lists/L-2026-014").contentType(MediaType.APPLICATION_JSON)
+        client.put().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("name", "x", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
                         "targetPages", 1, "memberIds", List.of())).exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/digitization-lists/L-2026-014/start").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014/start").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of()).exchange().expectStatus().isUnauthorized();
-        client.get().uri("/api/digitization-lists/L-2026-014/done").exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/digitization-lists/L-2026-014/done").contentType(MediaType.APPLICATION_JSON)
+        client.get().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014/done").exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014/done").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of()).exchange().expectStatus().isUnauthorized();
-        client.get().uri("/api/digitization-lists/L-2026-014/deletion").exchange().expectStatus().isUnauthorized();
-        client.delete().uri("/api/digitization-lists/L-2026-014").exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/digitization-lists/L-2026-014/items/IT5/not-digitizable")
+        client.get().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014/deletion").exchange().expectStatus().isUnauthorized();
+        client.delete().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014").exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/digitization-lists/00000015-0000-7000-8000-000002026014/items/00000018-0000-7000-8000-000000000005/not-digitizable")
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("message", "x"))
                 .exchange().expectStatus().isUnauthorized();
+    }
+
+    @Test
+    void malformedListIdDoesNotPrecedeAuthentication() {
+        client.post().uri("/api/digitization-lists/not-a-uuid/start").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of()).exchange().expectStatus().isUnauthorized();
     }
 
     private void replay(String scenarioName) throws Exception {

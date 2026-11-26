@@ -94,10 +94,10 @@ class RecordSeedTests {
     @Test
     void storesD1DocumentState() {
         var document = dsl.selectFrom(DOCUMENT_STATES)
-                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("D1"))
+                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001"))
                 .fetchOne();
-        assertThat(document.getCurrentIterationId()).isEqualTo("IT1");
-        assertThat(document.getProjectId()).isEqualTo("p1");
+        assertThat(document.getCurrentIterationId()).isEqualTo("00000018-0000-7000-8000-000000000001");
+        assertThat(document.getProjectId()).isEqualTo("00000006-0000-7000-8000-000000000001");
         assertThat(document.getPageCount()).isEqualTo(2847);
         assertThat(document.getExistingCopyState()).isEqualTo("Published");
     }
@@ -105,7 +105,7 @@ class RecordSeedTests {
     @Test
     void storesNeededValidationForIT1() {
         var needed = dsl.selectFrom(ITERATION_STATES)
-                .where(ITERATION_STATES.ITERATION_ID.eq("IT1"))
+                .where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000001"))
                 .fetchOne();
         assertThat(needed.getValidation()).isEqualTo("Needed");
     }
@@ -113,7 +113,7 @@ class RecordSeedTests {
     @Test
     void storesRestrictionForIT6() {
         var restricted = dsl.selectFrom(ITERATION_STATES)
-                .where(ITERATION_STATES.ITERATION_ID.eq("IT6"))
+                .where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000006"))
                 .fetchOne();
         assertThat(restricted.getIsRestricted()).isTrue();
     }
@@ -121,7 +121,7 @@ class RecordSeedTests {
     @Test
     void storesR1PublicStatus() {
         var request = dsl.selectFrom(REQUEST_STATES)
-                .where(REQUEST_STATES.REQUEST_ID.eq("R1"))
+                .where(REQUEST_STATES.REQUEST_ID.eq("00000017-0000-7000-8000-000000000001"))
                 .fetchOne();
         assertThat(request.getPublicStatus()).isEqualTo("Available");
     }
@@ -129,7 +129,7 @@ class RecordSeedTests {
     @Test
     void earlierAttemptR0IsNotAnAsker() {
         var priorAttempt = dsl.selectFrom(REQUEST_STATES)
-                .where(REQUEST_STATES.REQUEST_ID.eq("R0"))
+                .where(REQUEST_STATES.REQUEST_ID.eq("00000017-0000-7000-8000-000000000000"))
                 .fetchOne();
         assertThat(priorAttempt.getIsAsker()).isFalse();
     }
@@ -137,34 +137,34 @@ class RecordSeedTests {
     @Test
     void recomputingTwiceLeavesTheSameStoredRows() {
         var documentBefore = dsl.selectFrom(DOCUMENT_STATES)
-                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("D1")).fetchOne();
+                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetchOne();
         var iterationsBefore = dsl.selectFrom(ITERATION_STATES)
-                .where(ITERATION_STATES.DOCUMENT_ID.eq("D1")).fetch();
+                .where(ITERATION_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetch();
         var requestsBefore = dsl.selectFrom(REQUEST_STATES)
-                .where(REQUEST_STATES.DOCUMENT_ID.eq("D1")).fetch();
+                .where(REQUEST_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetch();
 
-        states.recompute(dsl, "D1");
-        states.recompute(dsl, "D1");
+        states.recompute(dsl, "00000016-0000-7000-8000-000000000001");
+        states.recompute(dsl, "00000016-0000-7000-8000-000000000001");
 
         assertThat(dsl.selectFrom(DOCUMENT_STATES)
-                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("D1")).fetchOne()).isEqualTo(documentBefore);
+                .where(DOCUMENT_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetchOne()).isEqualTo(documentBefore);
         assertThat(dsl.selectFrom(ITERATION_STATES)
-                .where(ITERATION_STATES.DOCUMENT_ID.eq("D1")).fetch()).containsExactlyElementsOf(iterationsBefore);
+                .where(ITERATION_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetch()).containsExactlyElementsOf(iterationsBefore);
         assertThat(dsl.selectFrom(REQUEST_STATES)
-                .where(REQUEST_STATES.DOCUMENT_ID.eq("D1")).fetch()).containsExactlyElementsOf(requestsBefore);
+                .where(REQUEST_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).fetch()).containsExactlyElementsOf(requestsBefore);
     }
 
     @Test
     void approvedRequestCannotHaveOnlyAnIterationId() {
         assertThatThrownBy(() -> dsl.insertInto(REQUESTS)
-                .set(REQUESTS.ID, "constraint-check")
-                .set(REQUESTS.DOCUMENT_ID, "D1")
-                .set(REQUESTS.REQUESTER_ID, "u1")
-                .set(REQUESTS.AT, dsl.select(REQUESTS.AT).from(REQUESTS).where(REQUESTS.ID.eq("R1"))
+                .set(REQUESTS.ID, "00000017-0000-7000-8000-000000009999")
+                .set(REQUESTS.DOCUMENT_ID, "00000016-0000-7000-8000-000000000001")
+                .set(REQUESTS.REQUESTER_ID, "00000001-0000-7000-8000-000000000001")
+                .set(REQUESTS.AT, dsl.select(REQUESTS.AT).from(REQUESTS).where(REQUESTS.ID.eq("00000017-0000-7000-8000-000000000001"))
                         .fetchOne(REQUESTS.AT))
-                .set(REQUESTS.BATCH_ID, "B-0009")
+                .set(REQUESTS.BATCH_ID, "00000014-0000-7000-8000-000000000009")
                 .set(REQUESTS.DECISION, "Approved")
-                .set(REQUESTS.ITERATION_ID, "IT1")
+                .set(REQUESTS.ITERATION_ID, "00000018-0000-7000-8000-000000000001")
                 .execute())
                 .isInstanceOf(DataIntegrityViolationException.class);
     }

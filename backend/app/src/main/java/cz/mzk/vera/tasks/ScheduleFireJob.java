@@ -91,9 +91,8 @@ public class ScheduleFireJob implements JobKind<Void> {
     }
 
     private void skipped(DSLContext tx, Record schedule, Instant occurrence) {
-        int highest = tx.select(RUNS.ID).from(RUNS).fetch(RUNS.ID).stream()
-                .mapToInt(value -> Integer.parseInt(value.substring(2))).max().orElse(0);
-        String id = "T-" + (highest + 1);
+        String id = cz.mzk.vera.ids.Ids.next();
+        long number = (Long) tx.fetchValue("select nextval('run_numbers')");
         String scheduleId = schedule.get(SCHEDULES.ID);
         String name = RunLabels.ofSchedule(schedule.get(SCHEDULES.NAMES), json);
         Map<String, Object> trigger = new LinkedHashMap<>();
@@ -104,6 +103,7 @@ public class ScheduleFireJob implements JobKind<Void> {
         String note = "The previous run was still going.";
         tx.insertInto(RUNS)
                 .set(RUNS.ID, id)
+                .set(RUNS.NUMBER, number)
                 .set(RUNS.WHAT, name)
                 .set(RUNS.INSTANCE_ID, schedule.get(SCHEDULES.INSTANCE_ID))
                 .set(RUNS.TRIGGER, JSONB.valueOf(json.writeValueAsString(trigger)))
@@ -119,7 +119,7 @@ public class ScheduleFireJob implements JobKind<Void> {
         tx.insertInto(RUN_LOG)
                 .set(RUN_LOG.RUN_ID, id)
                 .set(RUN_LOG.AT, at)
-                .set(RUN_LOG.TEXT, id + " started — " + name + " (schedule " + scheduleId + ")")
+                .set(RUN_LOG.TEXT, "T-%d started — %s (schedule %s)".formatted(number, name, scheduleId))
                 .set(RUN_LOG.IS_ERROR, false)
                 .set(RUN_LOG.POSITION, 0)
                 .execute();

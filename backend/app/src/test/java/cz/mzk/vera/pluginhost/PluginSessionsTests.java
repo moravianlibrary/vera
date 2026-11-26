@@ -34,40 +34,40 @@ class PluginSessionsTests {
 
     @Test
     void anInstanceKeepsOneSessionAndItsCookies() {
-        Opened first = sessionOf("pi1");
+        Opened first = sessionOf("00000010-0000-7000-8000-000000000001");
         first.answers.add(answer(200, Map.of("set-cookie", List.of("ALEPH_SESSION_ID=abc; Path=/"))));
         first.answers.add(answer(200, Map.of()));
 
-        send("pi1", RequestLimit.DEFAULT);
-        send("pi1", RequestLimit.DEFAULT);
+        send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT);
+        send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT);
 
         assertThat(opened).hasSize(1);
         assertThat(first.requests.get(0).headers()).doesNotContainKey("Cookie");
         assertThat(first.requests.get(1).headers()).containsEntry("Cookie", List.of("ALEPH_SESSION_ID=abc"));
 
-        sessionOf("pi2");
+        sessionOf("00000010-0000-7000-8000-000000000002");
         assertThat(opened).hasSize(2);
     }
 
     @Test
     void aCookieThePluginSetsComesFirst() {
-        Opened transport = sessionOf("pi1");
-        transport.answers.add(answer(200, Map.of("Set-Cookie", List.of("session=s1"))));
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
+        transport.answers.add(answer(200, Map.of("Set-Cookie", List.of("session=00000012-0000-7000-8000-000000000001"))));
         transport.answers.add(answer(200, Map.of()));
-        send("pi1", RequestLimit.DEFAULT);
+        send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT);
 
-        sessions.http("pi1", RequestLimit.DEFAULT, TIMEOUT, new AtomicLong()).send(
+        sessions.http("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT, TIMEOUT, new AtomicLong()).send(
                 new PluginHttp.Request("GET", CATALOG, Map.of("cookie", List.of("own=1")), null));
 
-        assertThat(transport.requests.get(1).headers()).containsEntry("Cookie", List.of("own=1; session=s1"));
+        assertThat(transport.requests.get(1).headers()).containsEntry("Cookie", List.of("own=1; session=00000012-0000-7000-8000-000000000001"));
     }
 
     @Test
     void aFullWindowWaitsForRoomAndTheWaitIsCounted() {
-        Opened transport = sessionOf("pi1");
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
         RequestLimit twoAMinute = new RequestLimit(2, Duration.ofMinutes(1));
         AtomicLong waited = new AtomicLong();
-        PluginHttp http = sessions.http("pi1", twoAMinute, TIMEOUT, waited);
+        PluginHttp http = sessions.http("00000010-0000-7000-8000-000000000001", twoAMinute, TIMEOUT, waited);
 
         http.send(get());
         time.advance(Duration.ofSeconds(10));
@@ -91,53 +91,53 @@ class PluginSessionsTests {
 
     @Test
     void a503WaitsAsRetryAfterSaysAndTriesAgain() {
-        Opened transport = sessionOf("pi1");
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
         transport.answers.add(answer(503, Map.of("Retry-After", List.of("7"))));
         transport.answers.add(answer(200, Map.of()));
 
-        assertThat(send("pi1", RequestLimit.DEFAULT).status()).isEqualTo(200);
+        assertThat(send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT).status()).isEqualTo(200);
         assertThat(time.slept).containsExactly(Duration.ofSeconds(7));
     }
 
     @Test
     void aRetryAfterDateIsReadAgainstTheMachinesTime() {
-        Opened transport = sessionOf("pi1");
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
         transport.answers.add(answer(429, Map.of("retry-after", List.of("Wed, 25 Nov 2026 10:00:30 GMT"))));
         transport.answers.add(answer(200, Map.of()));
 
-        send("pi1", RequestLimit.DEFAULT);
+        send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT);
 
         assertThat(time.slept).containsExactly(Duration.ofSeconds(30));
     }
 
     @Test
     void refusalsThatGoOnEndTheCallAsUnavailableAndTheNextCallStillWaits() {
-        Opened transport = sessionOf("pi1");
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
         for (int i = 0; i < 3; i++) transport.answers.add(answer(429, Map.of()));
 
-        assertThatThrownBy(() -> send("pi1", RequestLimit.DEFAULT)).isInstanceOf(PluginUnavailable.class);
+        assertThatThrownBy(() -> send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT)).isInstanceOf(PluginUnavailable.class);
         // Doubling from a second: it waited one and two, and the third pause holds for the next call.
         assertThat(time.slept).containsExactly(Duration.ofSeconds(1), Duration.ofSeconds(2));
 
         transport.answers.add(answer(200, Map.of()));
-        send("pi1", RequestLimit.DEFAULT);
+        send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT);
         assertThat(time.slept).containsExactly(Duration.ofSeconds(1), Duration.ofSeconds(2), Duration.ofSeconds(4));
     }
 
     @Test
     void aRetryAfterLongerThanAMinuteEndsTheCallAtOnce() {
-        Opened transport = sessionOf("pi1");
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
         transport.answers.add(answer(503, Map.of("Retry-After", List.of("600"))));
 
-        assertThatThrownBy(() -> send("pi1", RequestLimit.DEFAULT)).isInstanceOf(PluginUnavailable.class);
+        assertThatThrownBy(() -> send("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT)).isInstanceOf(PluginUnavailable.class);
         assertThat(transport.requests).hasSize(1);
         assertThat(time.slept).isEmpty();
     }
 
     @Test
     void theInstanceTimeoutReachesTheTransport() {
-        Opened transport = sessionOf("pi1");
-        sessions.http("pi1", RequestLimit.DEFAULT, Duration.ofSeconds(45), new AtomicLong()).send(get());
+        Opened transport = sessionOf("00000010-0000-7000-8000-000000000001");
+        sessions.http("00000010-0000-7000-8000-000000000001", RequestLimit.DEFAULT, Duration.ofSeconds(45), new AtomicLong()).send(get());
 
         assertThat(transport.timeouts).containsExactly(Duration.ofSeconds(45));
     }

@@ -528,6 +528,8 @@ public class IntentionReads {
 
     private List<Map<String, Object>> lists(IntentionCount count, CountingSnapshot data) {
         List<Map<String, Object>> result = new ArrayList<>();
+        Map<String, String> numbers = dsl.select(DIGITIZATION_LISTS.ID, DIGITIZATION_LISTS.NUMBER)
+                .from(DIGITIZATION_LISTS).fetchMap(DIGITIZATION_LISTS.ID, DIGITIZATION_LISTS.NUMBER);
         Map<String, List<Iteration>> plannedByList = new HashMap<>();
         for (Iteration item : selected(count.planned(), data.rules())) {
             if (item.listId() != null) {
@@ -539,6 +541,7 @@ public class IntentionReads {
             if (!items.isEmpty()) {
                 Map<String, Object> row = new LinkedHashMap<>();
                 row.put("id", list.id());
+                row.put("number", numbers.get(list.id()));
                 row.put("name", list.name());
                 row.put("itemCount", items.size());
                 row.put("pages",

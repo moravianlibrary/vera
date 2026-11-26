@@ -3,7 +3,7 @@
   "extends": "base",
   "fakes": {
     "ingest": {
-      "pi14": {
+      "00000010-0000-7000-8000-000000000014": {
         "faults": {
           "registry": "unavailable",
           "propertySource": "unavailable",

@@ -55,21 +55,21 @@ class ListPlanningTests {
 
     @Test
     void readsEnabledGeneratorsAndShapesForListBuilders() throws Exception {
-        JsonNode generators = get("/api/digitization-lists/generators", session("u2"));
+        JsonNode generators = get("/api/digitization-lists/generators", session("00000001-0000-7000-8000-000000000002"));
         assertThat(generators.size()).isEqualTo(2);
-        assertThat(generators.get(0).path("id").asString()).isEqualTo("pi14");
+        assertThat(generators.get(0).path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000014");
         assertThat(generators.get(0).path("plugin").asString()).isEqualTo("PriorityThenMix");
         assertThat(generators.get(0).path("generatorClass").asString()).isEqualTo("RuleBased");
         assertThat(generators.get(0).path("description").asString())
                 .contains("highest priority first");
         assertThat(generators.get(0).path("tolerance").asDouble()).isEqualTo(0.05);
-        assertThat(generators.get(1).path("id").asString()).isEqualTo("pi15");
-        assertThat(get("/api/digitization-lists/shapes", session("u2")).get(0).path("id").asString())
-                .isEqualTo("i4");
+        assertThat(generators.get(1).path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000015");
+        assertThat(get("/api/digitization-lists/shapes", session("00000001-0000-7000-8000-000000000002")).get(0).path("id").asString())
+                .isEqualTo("00000007-0000-7000-8000-000000000004");
         status("GET", "/api/digitization-lists/generators", null, null, 401);
         status("GET", "/api/digitization-lists/shapes", null, null, 401);
-        status("GET", "/api/digitization-lists/generators", session("u8"), null, 403);
-        status("GET", "/api/digitization-lists/shapes", session("u8"), null, 403);
+        status("GET", "/api/digitization-lists/generators", session("00000001-0000-7000-8000-000000000008"), null, 403);
+        status("GET", "/api/digitization-lists/shapes", session("00000001-0000-7000-8000-000000000008"), null, 403);
     }
 
     @Test
@@ -81,10 +81,10 @@ class ListPlanningTests {
     @Test
     void refusesReadingAnUnknownIntentionAndRequiresListBuildPermission() throws Exception {
         String request = "{\"listId\":null,\"startsOn\":null,\"memberIds\":[],"
-                + "\"intentionId\":\"missing\",\"targetPages\":null,\"allocation\":null}";
-        JsonNode missing = post("/api/digitization-lists/reading", session("u2"), mapper.readTree(request), 422);
+                + "\"intentionId\":\"01900000-0000-7000-8000-000000000404\",\"targetPages\":null,\"allocation\":null}";
+        JsonNode missing = post("/api/digitization-lists/reading", session("00000001-0000-7000-8000-000000000002"), mapper.readTree(request), 422);
         assertThat(missing.path("code").asString()).isEqualTo("list.intention_not_found");
-        status("POST", "/api/digitization-lists/reading", session("u8"),
+        status("POST", "/api/digitization-lists/reading", session("00000001-0000-7000-8000-000000000008"),
                 mapper.readTree("{\"listId\":null,\"startsOn\":null,\"memberIds\":[],"
                         + "\"intentionId\":null,\"targetPages\":null,\"allocation\":null}"), 403);
         status("POST", "/api/digitization-lists/reading", null,
@@ -100,58 +100,58 @@ class ListPlanningTests {
 
     @Test
     void generatesForTheAdvisorAndKeepsCurrentMembers() throws Exception {
-        String cookie = session("u2");
+        String cookie = session("00000001-0000-7000-8000-000000000002");
         JsonNode advisor = post("/api/digitization-lists/generate", cookie, mapper.readTree(
-                "{\"generatorId\":\"pi15\",\"pages\":1000,\"categoryIds\":[],"
-                        + "\"memberIds\":[\"IT30\"],\"intentionId\":\"i4\",\"allocation\":null}"), 200);
+                "{\"generatorId\":\"00000010-0000-7000-8000-000000000015\",\"pages\":1000,\"categoryIds\":[],"
+                        + "\"memberIds\":[\"00000018-0000-7000-8000-000000000030\"],\"intentionId\":\"00000007-0000-7000-8000-000000000004\",\"allocation\":null}"), 200);
         assertThat(advisor.path("picks").isArray()).isTrue();
-        assertThat(advisor.path("picks")).noneMatch(pick -> "IT30".equals(
+        assertThat(advisor.path("picks")).noneMatch(pick -> "00000018-0000-7000-8000-000000000030".equals(
                 pick.path("item").path("iteration").path("id").asString()));
         assertThat(advisor.path("totalPages").asInt())
                 .isGreaterThanOrEqualTo(advisor.path("picks").size());
         JsonNode noMix = post("/api/digitization-lists/generate", cookie, mapper.readTree(
-                "{\"generatorId\":\"pi14\",\"pages\":500,\"categoryIds\":[],"
-                        + "\"memberIds\":[],\"intentionId\":\"i2\",\"allocation\":null}"), 200);
-        assertThat(noMix.path("generator").path("id").asString()).isEqualTo("pi14");
+                "{\"generatorId\":\"00000010-0000-7000-8000-000000000014\",\"pages\":500,\"categoryIds\":[],"
+                        + "\"memberIds\":[],\"intentionId\":\"00000007-0000-7000-8000-000000000002\",\"allocation\":null}"), 200);
+        assertThat(noMix.path("generator").path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000014");
         assertThat(noMix.path("picks").size()).isGreaterThan(0);
     }
 
     @Test
     void generatesWithACorrectingAllocation() throws Exception {
-        JsonNode draft = post("/api/digitization-lists/generate", session("u2"), mapper.readTree(
-                "{\"generatorId\":\"pi14\",\"pages\":1000,\"categoryIds\":[],"
-                        + "\"memberIds\":[],\"intentionId\":\"i4\","
-                        + "\"allocation\":{\"c1\":500,\"c2\":500}}"), 200);
-        assertThat(draft.path("generator").path("id").asString()).isEqualTo("pi14");
-        assertThat(draft.path("provenance").path("allocation").path("c1").asInt()).isEqualTo(500);
+        JsonNode draft = post("/api/digitization-lists/generate", session("00000001-0000-7000-8000-000000000002"), mapper.readTree(
+                "{\"generatorId\":\"00000010-0000-7000-8000-000000000014\",\"pages\":1000,\"categoryIds\":[],"
+                        + "\"memberIds\":[],\"intentionId\":\"00000007-0000-7000-8000-000000000004\","
+                        + "\"allocation\":{\"00000005-0000-7000-8000-000000000001\":500,\"00000005-0000-7000-8000-000000000002\":500}}"), 200);
+        assertThat(draft.path("generator").path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000014");
+        assertThat(draft.path("provenance").path("allocation").path("00000005-0000-7000-8000-000000000001").asInt()).isEqualTo(500);
     }
 
     @Test
     void refusesEachGenerationCaseAndUnauthenticatedCalls() throws Exception {
-        String cookie = session("u2");
-        post("/api/digitization-lists/generate", cookie, generation("missing", null, null), 404);
+        String cookie = session("00000001-0000-7000-8000-000000000002");
+        post("/api/digitization-lists/generate", cookie, generation("01900000-0000-7000-8000-000000000404", null, null), 404);
         assertProblemCode(post("/api/digitization-lists/generate", cookie,
-                generation("pi14", "i10", null), 422), "list.intention_ended");
+                generation("00000010-0000-7000-8000-000000000014", "00000007-0000-7000-8000-000000000010", null), 422), "list.intention_ended");
         assertProblemCode(post("/api/digitization-lists/generate", cookie,
-                generation("pi14", "i3", Map.of("c1", 1)), 422), "list.allocation_outside_mix");
+                generation("00000010-0000-7000-8000-000000000014", "00000007-0000-7000-8000-000000000003", Map.of("00000005-0000-7000-8000-000000000001", 1)), 422), "list.allocation_outside_mix");
         assertProblemCode(post("/api/digitization-lists/generate", cookie,
-                generation("pi14", "i2", Map.of("c1", 1)), 422), "list.correction_needs_mix");
-        status("POST", "/api/digitization-lists/generate", session("u8"),
-                generation("pi14", null, null), 403);
+                generation("00000010-0000-7000-8000-000000000014", "00000007-0000-7000-8000-000000000002", Map.of("00000005-0000-7000-8000-000000000001", 1)), 422), "list.correction_needs_mix");
+        status("POST", "/api/digitization-lists/generate", session("00000001-0000-7000-8000-000000000008"),
+                generation("00000010-0000-7000-8000-000000000014", null, null), 403);
         status("POST", "/api/digitization-lists/generate", null,
-                generation("pi14", null, null), 401);
+                generation("00000010-0000-7000-8000-000000000014", null, null), 401);
     }
 
     @Test
     void generatorUnavailableAndMalformedAnswersAre503WithoutWrites() throws Exception {
         for (String seed : List.of("bk6i-listgenerator-unavailable", "bk6i-listgenerator-malformed")) {
             reset.reset(seed, true);
-            String cookie = session("u2");
+            String cookie = session("00000001-0000-7000-8000-000000000002");
             String listsBefore = dsl.selectFrom(DIGITIZATION_LISTS).fetch().toString();
             String iterationsBefore = dsl.selectFrom(ITERATIONS).fetch().toString();
             int eventsBefore = dsl.selectCount().from(EVENTS).fetchOne(0, int.class);
             JsonNode problem = post("/api/digitization-lists/generate", cookie,
-                    generation("pi14", "i4", null), 503);
+                    generation("00000010-0000-7000-8000-000000000014", "00000007-0000-7000-8000-000000000004", null), 503);
             assertThat(problem.path("detail").asString()).isEqualTo("The list generator did not answer.");
             assertThat(dsl.selectFrom(DIGITIZATION_LISTS).fetch().toString()).isEqualTo(listsBefore);
             assertThat(dsl.selectFrom(ITERATIONS).fetch().toString()).isEqualTo(iterationsBefore);
@@ -258,7 +258,9 @@ class ListPlanningTests {
             assertThat(actual.decimalValue().compareTo(expected.decimalValue()))
                     .as("number at %s", pointer).isZero();
         } else {
-            assertThat(actual).as("value at %s", pointer).isEqualTo(expected);
+            String value = expected.isString() ? expected.asString()
+                    .replace("pi9:", "00000010-0000-7000-8000-000000000009:") : null;
+            assertThat(actual).as("value at %s", pointer).isEqualTo(value == null ? expected : mapper.valueToTree(value));
         }
     }
 }

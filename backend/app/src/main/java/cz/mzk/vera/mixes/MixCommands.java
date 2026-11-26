@@ -1,7 +1,7 @@
 package cz.mzk.vera.mixes;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
-import static cz.mzk.vera.db.tables.Tables.DELETED_MIX_IDS;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
 import static cz.mzk.vera.db.tables.Tables.INTENTION_TEMPLATES;
@@ -19,7 +19,6 @@ import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -83,8 +82,7 @@ class MixCommands {
             shares = json.readTree(version.getShares().data());
         }
         List<String> ids = new ArrayList<>(dsl.select(MIXES.ID).from(MIXES).fetch(MIXES.ID));
-        ids.addAll(dsl.select(DELETED_MIX_IDS.ID).from(DELETED_MIX_IDS).fetch(DELETED_MIX_IDS.ID));
-        String id = RecordIds.next("d", ids);
+        String id = Ids.next();
         OffsetDateTime at = now();
         int position = dsl.select(coalesce(max(MIXES.POSITION), -1).add(1))
                 .from(MIXES).fetchOne(0, int.class);
@@ -247,11 +245,10 @@ class MixCommands {
                 || dsl.selectFrom(DIGITIZATION_LISTS).where(DIGITIZATION_LISTS.GENERATED.isNotNull()).fetch()
                         .stream().map(row -> json.readTree(row.getGenerated().data()))
                         .anyMatch(generated -> generated.path("mixId").asString().equals(id));
-        if (used || dsl.fetchExists(dsl.selectOne().from(DELETED_MIX_IDS).where(DELETED_MIX_IDS.ID.eq(id)))) {
+        if (used) {
             return ActResult.refused(409, "A mix that has been used cannot be removed; archive it instead",
                     "mix.in_use");
         }
-        dsl.insertInto(DELETED_MIX_IDS).set(DELETED_MIX_IDS.ID, id).execute();
         dsl.deleteFrom(MIX_REVISIONS).where(MIX_REVISIONS.MIX_ID.eq(id)).execute();
         dsl.deleteFrom(MIXES).where(MIXES.ID.eq(id)).execute();
         events.recordAct(EventCode.MIX_DELETED, "mix", id, caller,

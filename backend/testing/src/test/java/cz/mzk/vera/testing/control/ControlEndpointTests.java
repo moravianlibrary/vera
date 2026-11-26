@@ -132,7 +132,7 @@ class ControlEndpointTests {
     void readsOutboxByChannelAndRejectsUnknownChannel() {
         reset("base", true);
         outbox.send("mail", "reader@example.test", mapper.createObjectNode().put("subject", "Hello"));
-        outbox.send("chat", "u3", mapper.createObjectNode().put("text", "Hello"));
+        outbox.send("chat", "00000001-0000-7000-8000-000000000003", mapper.createObjectNode().put("text", "Hello"));
         client.get().uri("/_engine/outbox").exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[0].channel").isEqualTo("mail")
                 .jsonPath("$[1].channel").isEqualTo("chat");
@@ -150,7 +150,7 @@ class ControlEndpointTests {
     void readsAuditRecordsOldestFirstAndResetEmptiesIt() {
         reset("base", true);
         var changes = mapper.createObjectNode().set("changes", mapper.createArrayNode());
-        eventRecorder.record(new EventInput(EventCode.USER_SUSPENDED, "user", "u-a", null,
+        eventRecorder.record(new EventInput(EventCode.USER_SUSPENDED, "user", "00000001-0000-7000-8000-000000000001", null,
                 new EventInput.System(), "first", null, changes, null));
         eventRecorder.record(new EventInput(EventCode.USER_SUSPENDED, "user", "u-b", null,
                 new EventInput.System(), "second", null, changes, null));

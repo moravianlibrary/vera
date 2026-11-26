@@ -1,4 +1,4 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {
+@org.springframework.modulith.ApplicationModule(allowedDependencies = { "ids",
     "db :: tables", "session", "access", "web", "events", "pluginhost", "tasks"
 })
 // PLG-model; PLG-secrets; PLG-run-items; ACT-instance-create; ACT-instance-save; ACT-instance-disable;

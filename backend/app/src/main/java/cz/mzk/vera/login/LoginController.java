@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-// ACCESS-login-page; ACCESS-login-return; E15.
+// ACCESS-login-page; ACCESS-login-return; 00000019-0000-7000-8000-000000000015.
 @RestController
 @RequestMapping("/api/login")
 final class LoginController {

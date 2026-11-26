@@ -256,7 +256,7 @@ public class ValidationQueries {
         Field<Integer> countInstances = DSL.select(countDistinct(ITERATION_DEFECTS.INSTANCE_ID))
                 .from(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.eq(ITERATIONS.ID)
                         .and(currentDefect)).asField();
-        Field<String> instance = DSL.select(DSL.min(ITERATION_DEFECTS.INSTANCE_ID))
+        Field<String> instance = DSL.select(DSL.min(ITERATION_DEFECTS.INSTANCE_ID.cast(String.class)))
                 .from(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.eq(ITERATIONS.ID)
                         .and(DSL.or(ITERATION_STATES.REVIEW_STATE.ne("Needed"),
                                 ValidationField.notAccepted(ITERATION_DEFECTS.KEY))))

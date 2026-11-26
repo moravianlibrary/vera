@@ -3,21 +3,28 @@
   "extends": "base",
   "collections": {
     "archivedIntentionRows": {
-      "i10": {
+      "00000007-0000-7000-8000-000000000010": {
         "intention": {
-          "id": "i10",
+          "id": "00000007-0000-7000-8000-000000000010",
           "name": "Monthly output — May 2026",
           "description": "What the scanning room should deliver this month.",
-          "funding": { "kind": "any" },
+          "funding": {
+            "kind": "any"
+          },
           "projectId": null,
           "scopeCategoryId": null,
-          "distributionId": "d1",
+          "distributionId": "00000009-0000-7000-8000-000000000001",
           "targetPages": 3000,
           "countsFrom": "2026-05-01",
           "endsOn": "2026-05-31",
           "isOverall": false,
-          "templateId": "t1",
-          "archived": { "actor": { "kind": "system" }, "at": "2026-06-01T00:00:00Z" }
+          "templateId": "00000008-0000-7000-8000-000000000001",
+          "archived": {
+            "actor": {
+              "kind": "system"
+            },
+            "at": "2026-06-01T00:00:00Z"
+          }
         },
         "state": "Ended",
         "timeElapsed": 1,
@@ -34,7 +41,11 @@
         "noPagesCount": 0,
         "project": null,
         "scope": null,
-        "mix": { "id": "d1", "name": "House mix", "revision": 4 },
+        "mix": {
+          "id": "00000009-0000-7000-8000-000000000001",
+          "name": "House mix",
+          "revision": 4
+        },
         "mixRows": [],
         "unallocated": 0,
         "outOfBandCount": 0,
@@ -43,23 +54,30 @@
       }
     },
     "archivedIntentionMixes": {
-      "i10": {
-        "mixId": "d1",
+      "00000007-0000-7000-8000-000000000010": {
+        "mixId": "00000009-0000-7000-8000-000000000001",
         "mixName": "House mix",
         "intention": {
-          "id": "i10",
+          "id": "00000007-0000-7000-8000-000000000010",
           "name": "Monthly output — May 2026",
           "description": "What the scanning room should deliver this month.",
-          "funding": { "kind": "any" },
+          "funding": {
+            "kind": "any"
+          },
           "projectId": null,
           "scopeCategoryId": null,
-          "distributionId": "d1",
+          "distributionId": "00000009-0000-7000-8000-000000000001",
           "targetPages": 3000,
           "countsFrom": "2026-05-01",
           "endsOn": "2026-05-31",
           "isOverall": false,
-          "templateId": "t1",
-          "archived": { "actor": { "kind": "system" }, "at": "2026-06-01T00:00:00Z" }
+          "templateId": "00000008-0000-7000-8000-000000000001",
+          "archived": {
+            "actor": {
+              "kind": "system"
+            },
+            "at": "2026-06-01T00:00:00Z"
+          }
         },
         "outputPages": 0,
         "nodes": [],
@@ -68,7 +86,17 @@
       }
     },
     "archivedIntentionCategories": {
-      "i10": [{ "id": "c1", "name": "Periodicals", "names": { "cs": "Periodika", "en": "Periodicals" }, "parentId": null }]
+      "00000007-0000-7000-8000-000000000010": [
+        {
+          "id": "00000005-0000-7000-8000-000000000001",
+          "name": "Periodicals",
+          "names": {
+            "cs": "Periodika",
+            "en": "Periodicals"
+          },
+          "parentId": null
+        }
+      ]
     }
   }
 }

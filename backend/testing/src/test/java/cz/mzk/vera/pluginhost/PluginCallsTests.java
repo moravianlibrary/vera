@@ -69,45 +69,45 @@ class PluginCallsTests {
 
     @Test
     void mapsAnswersRefusalsUnavailableFaultsNullsAndTimeouts(CapturedOutput output) {
-        assertThat(call("pi22", (kind, context) -> "answer"))
+        assertThat(call("00000010-0000-7000-8000-000000000022", (kind, context) -> "answer"))
                 .isEqualTo(new PluginOutcome.Answered<>("answer"));
-        assertThat(call("pi24", (kind, context) -> "answer"))
+        assertThat(call("00000010-0000-7000-8000-000000000024", (kind, context) -> "answer"))
                 .isEqualTo(new PluginOutcome.Answered<>("answer"));
 
-        assertThat(call("pi22", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000022", (kind, context) -> {
             throw new TestRefused("denied");
         })).isEqualTo(new PluginOutcome.Refused<>("test_refused", "denied"));
-        assertThat(call("pi24", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000024", (kind, context) -> {
             throw new TestRefused("denied");
         })).isEqualTo(new PluginOutcome.Refused<>("test_refused", "denied"));
 
-        assertThat(call("pi22", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000022", (kind, context) -> {
             throw new PluginUnavailable("offline");
         })).isInstanceOf(PluginOutcome.Unavailable.class);
-        assertThat(call("pi24", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000024", (kind, context) -> {
             throw new PluginUnavailable("offline");
         })).isInstanceOf(PluginOutcome.Unavailable.class);
 
-        assertThat(call("pi22", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000022", (kind, context) -> {
             throw new IllegalStateException("plugin fault");
         })).isInstanceOf(PluginOutcome.Unavailable.class);
-        assertThat(call("pi24", (kind, context) -> {
+        assertThat(call("00000010-0000-7000-8000-000000000024", (kind, context) -> {
             throw new IllegalStateException("plugin fault");
         })).isInstanceOf(PluginOutcome.Unavailable.class);
         assertThat(output.getOut() + output.getErr())
-                .contains("instance=pi22")
+                .contains("instance=00000010-0000-7000-8000-000000000022")
                 .doesNotContain("kc-3f1d9a7e")
                 .doesNotContain("sso.mzk.cz");
 
-        assertThat(call("pi22", (kind, context) -> null))
+        assertThat(call("00000010-0000-7000-8000-000000000022", (kind, context) -> null))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
-        assertThat(call("pi24", (kind, context) -> null))
+        assertThat(call("00000010-0000-7000-8000-000000000024", (kind, context) -> null))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
 
         PluginCalls shortTimeout = new PluginCalls(
                 dsl, installed, sessions, clock, observations, instanceId -> (username, password) ->
                         PasswordCheck.NONE, Duration.ofMillis(100));
-        assertThat(shortTimeout.call("pi22", Identity.class, "slow", (kind, context) -> {
+        assertThat(shortTimeout.call("00000010-0000-7000-8000-000000000022", Identity.class, "slow", (kind, context) -> {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException exception) {
@@ -115,7 +115,7 @@ class PluginCallsTests {
             }
             return "late";
         })).isInstanceOf(PluginOutcome.Unavailable.class);
-        assertThat(shortTimeout.call("pi24", Identity.class, "slow", (kind, context) -> {
+        assertThat(shortTimeout.call("00000010-0000-7000-8000-000000000024", Identity.class, "slow", (kind, context) -> {
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException exception) {
@@ -131,15 +131,15 @@ class PluginCallsTests {
                 .isInstanceOf(PluginOutcome.Unavailable.class);
         dsl.update(PLUGIN_INSTANCES)
                 .set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi22"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000022"))
                 .execute();
-        assertThat(calls.call("pi22", Identity.class, "begin", (kind, context) -> "answer"))
+        assertThat(calls.call("00000010-0000-7000-8000-000000000022", Identity.class, "begin", (kind, context) -> "answer"))
                 .isInstanceOf(PluginOutcome.Unavailable.class);
     }
 
     @Test
     void separatesPi22SecretAndNonSecretConfiguration() {
-        PluginOutcome<List<Map<String, String>>> outcome = calls.call("pi22", Identity.class, "inspect",
+        PluginOutcome<List<Map<String, String>>> outcome = calls.call("00000010-0000-7000-8000-000000000022", Identity.class, "inspect",
                 (kind, context) -> {
                     assertThat(context.secrets()).containsOnlyKeys("client_secret");
                     assertThat(context.configuration()).containsOnlyKeys("issuer", "client");

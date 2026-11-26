@@ -1,5 +1,6 @@
 package cz.mzk.vera.hooks;
 
+import cz.mzk.vera.ids.Ids;
 import static org.jooq.impl.DSL.coalesce;
 import static org.jooq.impl.DSL.max;
 import static cz.mzk.vera.db.tables.Tables.HOOK_ATTEMPTS;
@@ -163,7 +164,7 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
             next = attempt.at().plus(Duration.ofMinutes(minutes));
         }
         String state = attempt.sent() ? "sent" : next == null ? "gave_up" : "waiting";
-        tx.insertInto(HOOK_ATTEMPTS).set(HOOK_ATTEMPTS.ID, "HX-" + UUID.randomUUID())
+        tx.insertInto(HOOK_ATTEMPTS).set(HOOK_ATTEMPTS.ID, Ids.next())
                 .set(HOOK_ATTEMPTS.DELIVERY_ID, attempt.deliveryId())
                 .set(HOOK_ATTEMPTS.AT, attempt.at().atOffset(ZoneOffset.UTC))
                 .set(HOOK_ATTEMPTS.RESULT, attempt.sent() ? "sent" : "failed")
@@ -261,9 +262,9 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 : type.startsWith("request.") ? "request" : type.startsWith("document.")
                         ? "document" : "iteration";
         ObjectNode event = envelope.putArray("events").addObject()
-                .put("id", "SEED-" + deliveryId).put("type", type)
+                .put("id", Ids.next()).put("type", type)
                 .put("occurredAt", Instants.format(row.get(HOOK_DELIVERIES.FIRST_AT).toInstant()))
-                .put("correlationId", "seed-" + deliveryId);
+                .put("correlationId", Ids.next());
         event.putObject("subject").put("kind", kind).put("id", subjectId)
                 .put("url", publicUrl.value().replaceAll("/$", "") + "/" + kind + "s/" + subjectId);
         event.putArray("changes");

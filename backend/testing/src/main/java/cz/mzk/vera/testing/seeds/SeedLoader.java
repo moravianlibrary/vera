@@ -117,7 +117,7 @@ public class SeedLoader {
                     .set(PLUGIN_INSTANCES.IS_PREDEFINED, instance.path("isPredefined").asBoolean())
                     .set(PLUGIN_INSTANCES.CREATED_BY, instance.path("createdBy").isMissingNode()
                             || instance.path("createdBy").isNull()
-                            ? "u3" : string(instance, "createdBy"))
+                            ? "00000001-0000-7000-8000-000000000003" : string(instance, "createdBy"))
                     .set(PLUGIN_INSTANCES.TRIGGERS, JSONB.valueOf(instance.path("triggers").toString()))
                     .set(PLUGIN_INSTANCES.IS_ENABLED, instance.path("isEnabled").asBoolean())
                     .set(PLUGIN_INSTANCES.IS_DELETED, instance.path("isDeleted").asBoolean())
@@ -137,6 +137,13 @@ public class SeedLoader {
         tasks(transaction, seed, collections);
         hooks(transaction, collections);
         watchlists(transaction, collections);
+        transaction.execute("SELECT setval('batch_numbers', COALESCE(MAX(number), 1), MAX(number) IS NOT NULL) FROM batches");
+        transaction.execute("SELECT setval('run_numbers', COALESCE(MAX(number), 1), MAX(number) IS NOT NULL) FROM runs");
+        transaction.execute("SELECT setval('request_numbers', COALESCE(MAX(number), 1), MAX(number) IS NOT NULL) FROM requests");
+        transaction.execute("INSERT INTO list_numbers(year, last) "
+                + "SELECT EXTRACT(YEAR FROM starts_on)::integer, MAX(split_part(number, '-', 3)::integer) "
+                + "FROM digitization_lists GROUP BY EXTRACT(YEAR FROM starts_on) "
+                + "ON CONFLICT (year) DO UPDATE SET last = EXCLUDED.last");
     }
 
     private JsonNode withFakeIdentityClaims(JsonNode seed) {
@@ -171,7 +178,7 @@ public class SeedLoader {
                     eventCodes.add("request.declined");
                 } else if ("task.failed".equals(event)) {
                     eventCodes.add("run.failed");
-                } else if ("list.created".equals(event) && "H-07".equals(string(row, "id"))) {
+                } else if ("list.created".equals(event) && "00000020-0000-7000-8000-aaaaaaaaaa07".equals(string(row, "id"))) {
                     eventCodes.add("list.created");
                     eventCodes.add("list.started");
                     eventCodes.add("list.marked_done");
@@ -293,7 +300,11 @@ public class SeedLoader {
                     .execute();
         }
         for (JsonNode baseline : collections.path("watchlistBaselines")) {
-            target.insertInto(WATCHLIST_BASELINES).set(WATCHLIST_BASELINES.ID, baseline.asString()).execute();
+            String[] key = baseline.asString().split(":");
+            target.insertInto(WATCHLIST_BASELINES)
+                    .set(WATCHLIST_BASELINES.USER_ID, key[0])
+                    .set(WATCHLIST_BASELINES.WATCHLIST_ID, key[1])
+                    .set(WATCHLIST_BASELINES.FILTER_VERSION, Integer.parseInt(key[2])).execute();
         }
     }
 
@@ -315,6 +326,7 @@ public class SeedLoader {
             }
             target.insertInto(RUNS)
                     .set(RUNS.ID, string(run, "id"))
+                    .set(RUNS.NUMBER, Long.parseLong(string(run, "number").substring(2)))
                     .set(RUNS.WHAT, string(run, "what"))
                     .set(RUNS.INSTANCE_ID, nullableString(run, "instanceId"))
                     .set(RUNS.CORE_NAME, nullableString(run, "coreName"))
@@ -396,7 +408,7 @@ public class SeedLoader {
         Instant ended = run.path("ending").isNull() ? seedAt
                 : Instant.parse(string(run.path("ending"), "finishedAt"));
         int logPosition = 0;
-        log(target, string(run, "id"), started, string(run, "id") + " started — "
+        log(target, string(run, "id"), started, string(run, "number") + " started — "
                 + string(run, "what") + " (" + triggerWords(target, run) + ")", false, logPosition++);
         if (state.equals("Skipped")) {
             log(target, string(run, "id"), started, "skipped — " + nullableString(run, "note"),

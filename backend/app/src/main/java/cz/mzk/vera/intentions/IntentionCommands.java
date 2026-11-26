@@ -1,5 +1,6 @@
 package cz.mzk.vera.intentions;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.ARCHIVED_INTENTION_SNAPSHOTS;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
@@ -18,7 +19,6 @@ import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries.HeldScopes;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.web.RequestLanguage;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -260,11 +260,7 @@ class IntentionCommands {
         ActResult refusal = templateRefusal(caller, draft);
         if (refusal != null) return refusal;
         String id =
-                RecordIds.next(
-                        "t",
-                        dsl.select(INTENTION_TEMPLATES.ID)
-                                .from(INTENTION_TEMPLATES)
-                                .fetch(INTENTION_TEMPLATES.ID));
+                Ids.next();
         String mixId = templateMixId(draft.path("mix"));
         Integer revision = nullableInt(draft.path("mix").path("revision"));
         LocalDate today = LocalDate.now(clock);

@@ -47,6 +47,7 @@ import java.util.jar.JarFile;
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 // PLG-api-kinds; ACCESS-local-account; MSG-handoff.
 class RealPluginIntegrationTests {
@@ -67,7 +68,7 @@ class RealPluginIntegrationTests {
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("mailto-message-1.1.0.jar")))) {
             Message plugin = (Message) loaded.implementation();
-            TestContext context = new TestContext("pi26", strings(configurations.get("pi26")),
+            TestContext context = new TestContext("00000010-0000-7000-8000-000000000026", strings(configurations.get("00000010-0000-7000-8000-000000000026")),
                     (username, password) -> PasswordCheck.NONE);
             HandOffAnswer answer = plugin.handOff(context,
                     new HandOffInput(List.of("reader@example.test"), "[VERA] Subject", "Context\n\nhttps://vera.test", null));
@@ -80,7 +81,7 @@ class RealPluginIntegrationTests {
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("local-accounts-1.1.0.jar")))) {
             Identity plugin = (Identity) loaded.implementation();
-            TestContext context = new TestContext("pi24", strings(configurations.get("pi24")),
+            TestContext context = new TestContext("00000010-0000-7000-8000-000000000024", strings(configurations.get("00000010-0000-7000-8000-000000000024")),
                     (username, password) -> "reader".equals(username) && "secret".equals(password)
                             ? PasswordCheck.MATCHES : PasswordCheck.NONE);
             assertThat(plugin.begin(context, new BeginInput("http://localhost/callback", "state")).redirect()).isNull();
@@ -88,7 +89,7 @@ class RealPluginIntegrationTests {
             assertThat(answer.externalId()).isEqualTo("reader");
             assertThat(answer.name()).isEqualTo("reader");
             assertThat(context.configuration()).containsEntry("signup", "on")
-                    .containsEntry("password_min", "12").containsEntry("mail_channel", "pi16");
+                    .containsEntry("password_min", "12").containsEntry("mail_channel", "00000010-0000-7000-8000-000000000016");
         }
 
         verifySigned(packages.resolve("entry-link-1.1.0.jar"));
@@ -96,9 +97,9 @@ class RealPluginIntegrationTests {
                 Files.readAllBytes(packages.resolve("entry-link-1.1.0.jar")))) {
             EntryLinkInput plugin = (EntryLinkInput) loaded.implementation();
             // The seed still installs the fake; the real plugin is configured for the portal's sysno.
-            Map<String, String> entryLink = new LinkedHashMap<>(strings(configurations.get("pi43")));
+            Map<String, String> entryLink = new LinkedHashMap<>(strings(configurations.get("00000010-0000-7000-8000-000000000043")));
             entryLink.put("record_parameter", "sysno");
-            TestContext context = new TestContext("pi43", entryLink,
+            TestContext context = new TestContext("00000010-0000-7000-8000-000000000043", entryLink,
                     (username, password) -> PasswordCheck.NONE);
             EntryLinkInput.EntryAnswer answer = plugin.entry(context,
                     new EntryLinkInput.EntryInput(Map.of("sysno", "MZK01-001234567", "unit", "volume 2",
@@ -113,12 +114,12 @@ class RealPluginIntegrationTests {
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("material-type-1.2.0.jar")))) {
             Classifier plugin = (Classifier) loaded.implementation();
-            TestContext context = new TestContext("pi31", strings(configurations.get("pi31")),
+            TestContext context = new TestContext("00000010-0000-7000-8000-000000000031", strings(configurations.get("00000010-0000-7000-8000-000000000031")),
                     (username, password) -> PasswordCheck.NONE);
             Suggestion answer = plugin.suggest(context, new SuggestInput(
-                    new Request("r1", "d1", null, null, null, null, null, null, null, null),
-                    new Document("d1", null, null, "Title", "Periodical", null))).orElseThrow();
-            assertThat(answer.category().id()).isEqualTo("c22");
+                    new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
+                    new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null))).orElseThrow();
+            assertThat(answer.category().id()).isEqualTo("00000005-0000-7000-8000-000000000022");
             assertThat(answer.why()).isEqualTo("Document type: Periodical");
         }
 
@@ -126,9 +127,9 @@ class RealPluginIntegrationTests {
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("shelf-mark-to-size-1.1.0.jar")))) {
             PropertySource plugin = (PropertySource) loaded.implementation();
-            ValuesAnswer answer = plugin.values(new TestContext("pi48", Map.of(),
+            ValuesAnswer answer = plugin.values(new TestContext("00000010-0000-7000-8000-000000000048", Map.of(),
                             (username, password) -> PasswordCheck.NONE),
-                    new ValuesInput(new Document("d1", null, null, "Title", "Book", "ST1-0032"), null));
+                    new ValuesInput(new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Book", "ST1-0032"), null));
             assertThat(answer.values()).isEmpty();
         }
 
@@ -136,42 +137,41 @@ class RealPluginIntegrationTests {
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("jq-custody-1.1.0.jar")))) {
             Custody plugin = (Custody) loaded.implementation();
-            Request request = new Request("r1", "d1", null, null, null, null,
-                    "p3", "Moravica", null, "Pending");
-            Document document = new Document("d1", null, null, "Title", "Periodical", null);
-            assertThat(plugin.place(new TestContext("pi25", strings(configurations.get("pi25")),
+            Request request = new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null,
+                    "00000006-0000-7000-8000-000000000003", "Moravica", null, "Pending");
+            Document document = new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null);
+            assertThat(plugin.place(new TestContext("00000010-0000-7000-8000-000000000025", strings(configurations.get("00000010-0000-7000-8000-000000000025")),
                             (username, password) -> PasswordCheck.NONE),
-                    new PlaceInput(request, document, custodyIds.get("pi25"))).custodies())
-                    .containsExactly("pc1");
-            assertThat(plugin.place(new TestContext("pi34", strings(configurations.get("pi34")),
+                    new PlaceInput(request, document, custodyIds.get("00000010-0000-7000-8000-000000000025"))).custodies())
+                    .containsExactly("00000004-0000-7000-8000-000000000001");
+            assertThat(plugin.place(new TestContext("00000010-0000-7000-8000-000000000034", strings(configurations.get("00000010-0000-7000-8000-000000000034")),
                             (username, password) -> PasswordCheck.NONE),
-                    new PlaceInput(request, document, custodyIds.get("pi34"))).custodies()).isEmpty();
-            assertThat(plugin.place(new TestContext("pi35", strings(configurations.get("pi35")),
+                    new PlaceInput(request, document, custodyIds.get("00000010-0000-7000-8000-000000000034"))).custodies()).isEmpty();
+            assertThat(plugin.place(new TestContext("00000010-0000-7000-8000-000000000035", strings(configurations.get("00000010-0000-7000-8000-000000000035")),
                             (username, password) -> PasswordCheck.NONE),
-                    new PlaceInput(request, document, custodyIds.get("pi35"))).custodies())
-                    .containsExactly("pc3");
+                    new PlaceInput(request, document, custodyIds.get("00000010-0000-7000-8000-000000000035"))).custodies())
+                    .containsExactly("00000004-0000-7000-8000-000000000003");
         }
 
         verifySigned(packages.resolve("priority-then-mix-1.3.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
                 Files.readAllBytes(packages.resolve("priority-then-mix-1.3.0.jar")))) {
             ListGenerator plugin = (ListGenerator) loaded.implementation();
-            GenerateInput input = new GenerateInput(new GenerateInput.ShapingIntention("i4", "Overall output"),
+            GenerateInput input = new GenerateInput(new GenerateInput.ShapingIntention("00000007-0000-7000-8000-000000000004", "Overall output"),
                     false, List.of(
-                            new GenerateInput.Leaf(new Category("c11", "North", "c1"), "c1", null, null),
-                            new GenerateInput.Leaf(new Category("c12", "South", "c1"), "c1", null, null)),
+                            new GenerateInput.Leaf(new Category("00000005-0000-7000-8000-000000000011", "North", "00000005-0000-7000-8000-000000000001"), "00000005-0000-7000-8000-000000000001", null, null),
+                            new GenerateInput.Leaf(new Category("00000005-0000-7000-8000-000000000012", "South", "00000005-0000-7000-8000-000000000001"), "00000005-0000-7000-8000-000000000001", null, null)),
                     List.of(), List.of(
-                            generatorItem("IT30", "c11", "Normal", 188, "2026-05-21T08:00:00.000Z"),
-                            generatorItem("IT31", "c12", "High", 264, "2026-05-18T08:00:00.000Z")),
+                            generatorItem("00000018-0000-7000-8000-000000000030", "00000005-0000-7000-8000-000000000011", "Normal", 188, "2026-05-21T08:00:00.000Z"),
+                            generatorItem("00000018-0000-7000-8000-000000000031", "00000005-0000-7000-8000-000000000012", "High", 264, "2026-05-18T08:00:00.000Z")),
                     List.of(), 1000, List.of(), null);
-            GenerateAnswer answer = plugin.generate(new TestContext("pi14", strings(configurations.get("pi14")),
+            GenerateAnswer answer = plugin.generate(new TestContext("00000010-0000-7000-8000-000000000014", strings(configurations.get("00000010-0000-7000-8000-000000000014")),
                     (username, password) -> PasswordCheck.NONE), input);
             JsonNode recording = JSON.readTree(Path.of("../../replay/recordings/base-lists.json").toFile());
             JsonNode generated = scenario(recording, "generate-list-draft").path("calls").get(0).path("body");
             assertThat(answer.picks()).extracting(GenerateAnswer.Pick::iterationId)
-                    .containsExactly(generated.path("picks").get(0).path("item").path("iteration").path("id")
-                            .asString(), generated.path("picks").get(1).path("item").path("iteration").path("id")
-                            .asString());
+                    .containsExactly("00000018-0000-7000-8000-000000000030",
+                            "00000018-0000-7000-8000-000000000031");
             assertThat(answer.picks()).extracting(GenerateAnswer.Pick::why)
                     .containsExactly(generated.path("picks").get(0).path("reason").asString(),
                             generated.path("picks").get(1).path("reason").asString());
@@ -182,13 +182,20 @@ class RealPluginIntegrationTests {
         Map<String, JsonNode> result = new HashMap<>();
         for (JsonNode instance : seed.path("collections").path("pluginInstances")) {
             String id = instance.path("id").asString();
-            if ("pi14".equals(id) || "pi24".equals(id) || "pi26".equals(id)
-                    || "pi31".equals(id) || "pi43".equals(id)
-                    || "pi25".equals(id) || "pi34".equals(id) || "pi35".equals(id)) {
-                result.put(id, instance.path("configuration"));
+            if ("00000010-0000-7000-8000-000000000014".equals(id) || "00000010-0000-7000-8000-000000000024".equals(id) || "00000010-0000-7000-8000-000000000026".equals(id)
+                    || "00000010-0000-7000-8000-000000000031".equals(id) || "00000010-0000-7000-8000-000000000043".equals(id)
+                    || "00000010-0000-7000-8000-000000000025".equals(id) || "00000010-0000-7000-8000-000000000034".equals(id) || "00000010-0000-7000-8000-000000000035".equals(id)) {
+                ObjectNode configuration = (ObjectNode) instance.path("configuration").deepCopy();
+                if (configuration.path("table").isString()) {
+                    configuration.put("table", java.util.regex.Pattern.compile("(?<![\\w-])c(\\d+)(?![\\w-])")
+                            .matcher(configuration.path("table").asString())
+                            .replaceAll(match -> "00000005-0000-7000-8000-%012d".formatted(
+                                    Integer.parseInt(match.group(1)))));
+                }
+                result.put(id, configuration);
             }
         }
-        assertThat(result).containsKeys("pi14", "pi24", "pi26", "pi31", "pi43", "pi25", "pi34", "pi35");
+        assertThat(result).containsKeys("00000010-0000-7000-8000-000000000014", "00000010-0000-7000-8000-000000000024", "00000010-0000-7000-8000-000000000026", "00000010-0000-7000-8000-000000000031", "00000010-0000-7000-8000-000000000043", "00000010-0000-7000-8000-000000000025", "00000010-0000-7000-8000-000000000034", "00000010-0000-7000-8000-000000000035");
         return result;
     }
 
@@ -196,12 +203,12 @@ class RealPluginIntegrationTests {
         Map<String, String> result = new HashMap<>();
         for (JsonNode instance : seed.path("collections").path("pluginInstances")) {
             String id = instance.path("id").asString();
-            if ("pi25".equals(id) || "pi34".equals(id) || "pi35".equals(id)) {
+            if ("00000010-0000-7000-8000-000000000025".equals(id) || "00000010-0000-7000-8000-000000000034".equals(id) || "00000010-0000-7000-8000-000000000035".equals(id)) {
                 result.put(id, instance.path("settings").path("custodyId").asString(null));
             }
         }
-        assertThat(result).containsEntry("pi25", "pc1").containsEntry("pi34", "pc2")
-                .containsEntry("pi35", "pc3");
+        assertThat(result).containsEntry("00000010-0000-7000-8000-000000000025", "00000004-0000-7000-8000-000000000001").containsEntry("00000010-0000-7000-8000-000000000034", "00000004-0000-7000-8000-000000000002")
+                .containsEntry("00000010-0000-7000-8000-000000000035", "00000004-0000-7000-8000-000000000003");
         return result;
     }
 
@@ -213,7 +220,7 @@ class RealPluginIntegrationTests {
 
     private GenerateInput.PoolItem generatorItem(String id, String category, String priority,
             int pages, String askedAt) {
-        return new GenerateInput.PoolItem(new Iteration(id, "D1", 1, "R1", category, priority,
+        return new GenerateInput.PoolItem(new Iteration(id, "00000016-0000-7000-8000-000000000001", 1, "00000017-0000-7000-8000-000000000001", category, priority,
                 null, "Ready", null, null), pages, askedAt);
     }
 

@@ -75,19 +75,19 @@ class ProjectReadTests {
     @Test
     void projectPeriodsAndPaceUseTheControlledClock() throws Exception {
         setClock("2026-08-31T00:00:00.000Z");
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode before = overview(cookie).path("rows").get(3);
         assertThat(before.path("period").asString()).isEqualTo("Upcoming");
         assertThat(before.path("daysToStart").asInt()).isEqualTo(1);
         assertThat(before.path("daysLeft").asInt()).isEqualTo(732);
         setClock("2026-09-01T00:00:00.000Z");
-        cookie = session("u3");
+        cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode during = overview(cookie).path("rows").get(3);
         assertThat(during.path("period").asString()).isEqualTo("Active");
         assertThat(during.path("daysToStart").asInt()).isZero();
         assertThat(during.path("evenPace").isNull()).isTrue();
         setClock("2028-09-01T00:00:00.000Z");
-        cookie = session("u3");
+        cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode after = overview(cookie).path("rows").get(3);
         assertThat(after.path("period").asString()).isEqualTo("Ended");
         assertThat(after.path("daysLeft").asInt()).isZero();
@@ -95,21 +95,21 @@ class ProjectReadTests {
 
     @Test
     void groupMemberSeesProjectAndNonMemberDoesNotWhileManagerSeesTheirProject() {
-        String groupMember = session("u9");
-        client.get().uri("/api/projects/p1").header("Cookie", groupMember).exchange().expectStatus().isOk();
-        client.get().uri("/api/projects/p3").header("Cookie", groupMember).exchange().expectStatus().isNotFound();
-        client.get().uri("/api/projects/p7").header("Cookie", session("u3")).exchange().expectStatus().isOk();
+        String groupMember = session("00000001-0000-7000-8000-000000000009");
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000001").header("Cookie", groupMember).exchange().expectStatus().isOk();
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000003").header("Cookie", groupMember).exchange().expectStatus().isNotFound();
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000007").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk();
     }
 
     @Test
     void projectReadRefusalsAreStable() {
         client.get().uri("/api/projects/overview").exchange().expectStatus().isUnauthorized();
-        client.get().uri("/api/projects/overview").header("Cookie", session("u4"))
+        client.get().uri("/api/projects/overview").header("Cookie", session("00000001-0000-7000-8000-000000000004"))
                 .exchange().expectStatus().isForbidden().expectBody()
                 .jsonPath("$.detail").isEqualTo("You may not read projects");
-        client.get().uri("/api/projects/p404").header("Cookie", session("u8"))
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000404").header("Cookie", session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isNotFound();
-        client.get().uri("/api/projects/p1").header("Cookie", session("u5"))
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000001").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .exchange().expectStatus().isForbidden();
     }
 
@@ -167,6 +167,9 @@ class ProjectReadTests {
             assertThat(actual.asDouble()).as(path).isEqualTo(expected.asDouble());
             return;
         }
-        assertThat(actual).as(path).isEqualTo(expected);
+        String expectedValue = expected.isString()
+                ? expected.asString().replace("pi9:", "00000010-0000-7000-8000-000000000009:")
+                    .replace("pi10:", "00000010-0000-7000-8000-000000000010:") : null;
+        assertThat(actual).as(path).isEqualTo(expectedValue == null ? expected : mapper.valueToTree(expectedValue));
     }
 }

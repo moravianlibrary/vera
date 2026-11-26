@@ -156,7 +156,8 @@ public class DocumentRecords {
         }
         dsl.selectFrom(REQUESTS).where(requestCondition)
             .orderBy(REQUESTS.DOCUMENT_ID, REQUESTS.AT, REQUESTS.ID).fetch().forEach(row -> {
-                Map<String, Object> base = map("id", row.getId(), "documentId", row.getDocumentId(),
+                Map<String, Object> base = map("id", row.getId(), "number", row.getNumber().toString(),
+                    "documentId", row.getDocumentId(),
                     "requesterId", row.getRequesterId(), "at", time(row.getAt()), "reason", row.getReason(),
                     "batchId", row.getBatchId(), "projectId", row.getProjectId(),
                     "existingCopies", new ArrayList<>(),

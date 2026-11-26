@@ -15,6 +15,8 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
@@ -111,10 +113,70 @@ public class SeedReader {
 
     private JsonNode parse(String name) {
         try {
-            return mapper.readTree(seedBytes(name));
+            return convertEmbeddedIds(mapper.readTree(seedBytes(name)), null);
         } catch (IOException exception) {
             throw new IllegalArgumentException("Could not read seed " + name + ".", exception);
         }
+    }
+
+    private JsonNode convertEmbeddedIds(JsonNode node, String key) {
+        if (node.isObject()) {
+            var object = mapper.createObjectNode();
+            node.properties().forEach(field -> object.set(field.getKey(),
+                    List.of("code", "rule", "ruleCode", "externalId").contains(field.getKey())
+                            ? field.getValue() : convertEmbeddedIds(field.getValue(), field.getKey())));
+            return object;
+        } else if (node.isArray()) {
+            var array = mapper.createArrayNode();
+            node.forEach(value -> array.add(convertEmbeddedIds(value, key)));
+            return array;
+        } else if (node.isString()) {
+            return mapper.valueToTree(embeddedIds(node.asString(), key));
+        }
+        return node;
+    }
+
+    private String embeddedIds(String value, String key) {
+        if ("number".equals(key)) return value;
+        String converted = replace(value,
+                Pattern.compile("(?<![A-Za-z0-9])(?:pi|pc|p|c|u|g|i|t|d|s|D|E|k)\\d+(?![A-Za-z0-9])"),
+                token -> legacyUuid(token.group()));
+        if ("path".equals(key)) {
+            converted = replace(converted, Pattern.compile("(?<=id=)L-(\\d{4})-(\\d{3})"), match ->
+                    "00000015-0000-7000-8000-%012d".formatted(
+                            Integer.parseInt(match.group(1) + match.group(2))));
+        }
+        return converted;
+    }
+
+    private String replace(String value, Pattern pattern, java.util.function.Function<Matcher, String> convert) {
+        Matcher matcher = pattern.matcher(value);
+        StringBuffer result = new StringBuffer();
+        while (matcher.find()) matcher.appendReplacement(result, Matcher.quoteReplacement(convert.apply(matcher)));
+        return matcher.appendTail(result).toString();
+    }
+
+    private String legacyUuid(String token) {
+        String code = switch (token.replaceAll("\\d+", "")) {
+            case "u" -> "00000001";
+            case "g" -> "00000003";
+            case "c" -> "00000005";
+            case "p" -> "00000006";
+            case "i" -> "00000007";
+            case "t" -> "00000008";
+            case "d" -> "00000009";
+            case "pi" -> "00000010";
+            case "pc" -> "00000004";
+            case "s" -> "00000012";
+            case "D" -> "00000016";
+            case "E" -> "00000019";
+            case "k" -> "00000024";
+            default -> null;
+        };
+        if (code == null) return token;
+        String digits = token.replaceAll("^\\D+", "");
+        String pad = digits.length() > 1 && digits.startsWith("0") ? "a" : "0";
+        return code + "-0000-7000-8000-" + (pad.repeat(Math.max(0, 12 - digits.length()))) + digits;
     }
 
     private boolean hasSeed(String name) {

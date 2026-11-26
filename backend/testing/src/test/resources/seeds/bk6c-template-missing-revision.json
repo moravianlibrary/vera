@@ -4,21 +4,24 @@
   "collections": {
     "intentionTemplates": [
       {
-        "id": "t1",
+        "id": "00000008-0000-7000-8000-000000000001",
         "description": "",
-        "namePatterns": { "cs": "Měsíční výstup — {period}", "en": "Monthly output — {period}" },
+        "namePatterns": {
+          "cs": "Měsíční výstup — {period}",
+          "en": "Monthly output — {period}"
+        },
         "namePattern": "Monthly output — {period}",
         "every": "month",
         "funding": {
           "kind": "any"
         },
         "scopeCategoryId": null,
-        "distributionId": "d1",
+        "distributionId": "00000009-0000-7000-8000-000000000001",
         "targetPages": 3000,
         "isArchivingPrevious": true,
         "since": "2026-05-01",
         "nextOn": "2026-07-01",
-        "createdBy": "u3",
+        "createdBy": "00000001-0000-7000-8000-000000000003",
         "mixRevision": 99
       }
     ]

@@ -54,7 +54,7 @@ public class FakeWorld {
     }
 
     public Map<String, JsonNode> accountsForInstance(String instanceId) {
-        String prefix = instanceId + "\u0000";
+        String prefix = instanceId + "\00000001-0000-7000-8000-aaaaaaaa0000";
         Map<String, JsonNode> result = new java.util.LinkedHashMap<>();
         accounts.forEach((key, account) -> {
             if (key.startsWith(prefix)) result.put(key.substring(prefix.length()), account.deepCopy());
@@ -68,6 +68,6 @@ public class FakeWorld {
     }
 
     private String accountKey(String instanceId, String id) {
-        return instanceId + "\u0000" + id;
+        return instanceId + "\00000001-0000-7000-8000-aaaaaaaa0000" + id;
     }
 }

@@ -83,7 +83,7 @@ class HookTests {
     @Test
     void retryOfExhaustedDeliveryMatchesTheRecording() throws Exception {
         runScenario("admin-retries-an-exhausted-delivery");
-        assertThat(jdbc.queryForObject("SELECT detail FROM hook_attempts WHERE delivery_id='DL-14' "
+        assertThat(jdbc.queryForObject("SELECT detail FROM hook_attempts WHERE delivery_id='00000023-0000-7000-8000-000000000014' "
                 + "ORDER BY position DESC LIMIT 1", String.class))
                 .isEqualTo("connect ETIMEDOUT ops.internal:443");
     }
@@ -108,7 +108,7 @@ class HookTests {
     @Test
     void fixedRetryWaitsFiveMinutes() throws Exception {
         runScenario("admin-retries-an-exhausted-delivery");
-        jdbc.update("UPDATE hooks SET retry=?::jsonb WHERE id='H-03'",
+        jdbc.update("UPDATE hooks SET retry=?::jsonb WHERE id='00000020-0000-7000-8000-aaaaaaaaaa03'",
                 "{\"attempts\":3,\"backoff\":\"fixed\"}");
         advanceMinutes(1);
         runJobs();
@@ -152,7 +152,7 @@ class HookTests {
 
     @Test
     void pausedHookAndDisabledChannelHoldDeliveriesUntilResumed() {
-        String adminCookie = session("u3");
+        String adminCookie = session("00000001-0000-7000-8000-000000000003");
         String hookId = createHook("Held list hook", null, Map.of());
         client.post().uri("/api/hooks/" + hookId + "/pause").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("reason", "test pause"))
@@ -163,14 +163,14 @@ class HookTests {
                 .isZero();
         client.post().uri("/api/hooks/" + hookId + "/resume").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
-        jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id='pi18'");
+        jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id='00000010-0000-7000-8000-000000000018'");
         createList("List while channel disabled");
         runJobs();
         assertThat(jdbc.queryForObject("SELECT state FROM hook_deliveries WHERE hook_id=?", String.class, hookId))
                 .isEqualTo("waiting");
         assertThat(jdbc.queryForObject("SELECT attempts FROM hook_deliveries WHERE hook_id=?", Integer.class, hookId))
                 .isZero();
-        jdbc.update("UPDATE plugin_instances SET is_enabled=true WHERE id='pi18'");
+        jdbc.update("UPDATE plugin_instances SET is_enabled=true WHERE id='00000010-0000-7000-8000-000000000018'");
         client.post().uri("/api/hooks/" + hookId + "/pause").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("reason", "channel enabled"))
                 .exchange().expectStatus().isOk();
@@ -184,13 +184,13 @@ class HookTests {
     @Test
     void documentsConditionMatchesCategorySubtreeAndRejectsOutside() throws Exception {
         String hookId = createHook("Filtered document hook", null,
-                Map.of("documents", Map.of("category", "c2")));
+                Map.of("documents", Map.of("category", "00000005-0000-7000-8000-000000000002")));
         String insideIteration = jdbc.queryForObject("WITH RECURSIVE descendants(id) AS ("
-                + "SELECT 'c2' UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
+                + "SELECT '00000005-0000-7000-8000-000000000002'::uuid UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
                 + "SELECT i.id FROM iterations i JOIN descendants d ON d.id=i.category_id "
                 + "ORDER BY i.id LIMIT 1", String.class);
         String outsideIteration = jdbc.queryForObject("WITH RECURSIVE descendants(id) AS ("
-                + "SELECT 'c2' UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
+                + "SELECT '00000005-0000-7000-8000-000000000002'::uuid UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
                 + "SELECT i.id FROM iterations i WHERE i.category_id NOT IN (SELECT id FROM descendants) "
                 + "ORDER BY i.id LIMIT 1", String.class);
         record(EventCode.ITERATION_PUBLISHED, "iteration", insideIteration, "condition-inside");
@@ -207,10 +207,10 @@ class HookTests {
     @Test
     void documentsConditionMatchesARecordEventOnTheDocument() throws Exception {
         String hookId = createHook("Filtered record hook", null,
-                Map.of("documents", Map.of("category", "c2")));
+                Map.of("documents", Map.of("category", "00000005-0000-7000-8000-000000000002")));
         jdbc.update("UPDATE hooks SET events='[\"document.relinked\"]'::jsonb WHERE id=?", hookId);
         String insideDocument = jdbc.queryForObject("WITH RECURSIVE descendants(id) AS ("
-                + "SELECT 'c2' UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
+                + "SELECT '00000005-0000-7000-8000-000000000002'::uuid UNION ALL SELECT c.id FROM categories c JOIN descendants d ON c.parent_id=d.id) "
                 + "SELECT i.document_id FROM iterations i JOIN descendants d ON d.id=i.category_id "
                 + "ORDER BY i.id LIMIT 1", String.class);
         record(EventCode.DOCUMENT_RELINKED, "document", insideDocument, "condition-record");
@@ -225,7 +225,7 @@ class HookTests {
                 Map.of("requests", Map.of("decision", "Denied")));
         String requestId = jdbc.queryForObject("SELECT id FROM requests WHERE decision='Denied' ORDER BY id LIMIT 1",
                 String.class);
-        record(EventCode.REQUEST_DECLINED, "request", requestId, "condition-declined");
+        record(EventCode.REQUEST_DECLINED, "request", requestId, "00000024-0000-7000-8000-000000000001");
         runJobs();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM hook_deliveries WHERE hook_id=?", Integer.class, hookId))
                 .isEqualTo(1);
@@ -243,7 +243,7 @@ class HookTests {
     @Test
     void unknownConditionParameterIsRefused() {
         Map<String, Object> invalid = draft(Map.of("tasks", Map.of("unknown", "value")));
-        client.post().uri("/api/hooks").header("Cookie", session("u3"))
+        client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(invalid).exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.code").isEqualTo("hook.condition_invalid");
     }
@@ -261,7 +261,7 @@ class HookTests {
     void conditionWithoutAnEventOfItsKindIsRefused() {
         Map<String, Object> invalid = draft(Map.of("lists", Map.of("state", "Planned")));
         invalid.put("events", List.of("request.created"));
-        client.post().uri("/api/hooks").header("Cookie", session("u3"))
+        client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(invalid).exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.code").isEqualTo("hook.condition_kind");
     }
@@ -269,7 +269,7 @@ class HookTests {
     private void record(EventCode code, String kind, String subjectId, String correlation) throws Exception {
         String data = code == EventCode.REQUEST_DECLINED ? "{\"batchSize\":null}"
                 : code == EventCode.DOCUMENT_RELINKED ? "{\"catalogId\":{\"from\":\"old\",\"to\":\"new\"}}"
-                : "{\"link\":{\"id\":\"link-test\",\"url\":\"https://example.test/item\"}}";
+                : "{\"link\":{\"id\":\"00000025-0000-7000-8000-000000000001\",\"url\":\"https://example.test/item\"}}";
         events.record(new EventInput(code, kind, subjectId, null, new EventInput.System(), correlation,
                 clock.instant(), json.readTree(data), null));
     }
@@ -277,8 +277,8 @@ class HookTests {
     @Test
     void userAddressedDeliveryIsSuppressedByRecipientPreference() {
         Map<String, Object> request = jdbc.queryForMap("SELECT id, requester_id FROM requests ORDER BY id LIMIT 1");
-        String requestId = (String) request.get("id");
-        String requesterId = (String) request.get("requester_id");
+        String requestId = request.get("id").toString();
+        String requesterId = request.get("requester_id").toString();
         client.patch().uri("/api/session/settings").header("Cookie", session(requesterId))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("notifications",
                         Map.of("doNotSend", true, "hooks", Map.of())))
@@ -287,13 +287,13 @@ class HookTests {
         draft.put("name", "User-addressed hook");
         draft.put("events", List.of("request.declined"));
         draft.put("conditions", Map.of());
-        draft.put("channelId", "pi17");
+        draft.put("channelId", "00000010-0000-7000-8000-000000000017");
         draft.put("recipient", "ignored@example.test");
         draft.put("message", "");
         draft.put("batch", null);
         draft.put("retry", Map.of("attempts", 1, "backoff", "fixed"));
         draft.put("recipientPreference", Map.of("label", "Requests", "defaultEnabled", true));
-        String hookId = client.post().uri("/api/hooks").header("Cookie", session("u3"))
+        String hookId = client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
         events.record(new EventInput(EventCode.REQUEST_DECLINED, "request", requestId, null,
@@ -392,7 +392,7 @@ class HookTests {
                 : conditions.containsKey("requests") ? "request.declined" : "list.created";
         draft.put("events", List.of(event));
         draft.put("batch", batch);
-        return client.post().uri("/api/hooks").header("Cookie", session("u3"))
+        return client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
     }
@@ -402,7 +402,7 @@ class HookTests {
         draft.put("name", "Test hook");
         draft.put("events", List.of("run.failed"));
         draft.put("conditions", conditions);
-        draft.put("channelId", "pi18");
+        draft.put("channelId", "00000010-0000-7000-8000-000000000018");
         draft.put("recipient", "#hook-tests");
         draft.put("message", "");
         draft.put("batch", null);
@@ -411,7 +411,7 @@ class HookTests {
     }
 
     private void createList(String name) {
-        client.post().uri("/api/digitization-lists").header("Cookie", session("u2"))
+        client.post().uri("/api/digitization-lists").header("Cookie", session("00000001-0000-7000-8000-000000000002"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of(
                         "name", name, "startsOn", "2026-06-29", "endsOn", "2026-06-30",
                         "targetPages", 1, "memberIds", List.of()))
@@ -424,9 +424,9 @@ class HookTests {
     }
 
     private void assertDelivery(String state, int attempts) {
-        assertThat(jdbc.queryForObject("SELECT state FROM hook_deliveries WHERE id='DL-14'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM hook_deliveries WHERE id='00000023-0000-7000-8000-000000000014'", String.class))
                 .isEqualTo(state);
-        assertThat(jdbc.queryForObject("SELECT attempts FROM hook_deliveries WHERE id='DL-14'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT attempts FROM hook_deliveries WHERE id='00000023-0000-7000-8000-000000000014'", Integer.class))
                 .isEqualTo(attempts);
     }
 }

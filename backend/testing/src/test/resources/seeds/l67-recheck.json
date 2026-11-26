@@ -4,7 +4,7 @@
   "collections": {
     "documents": [
       {
-        "id": "D1",
+        "id": "00000016-0000-7000-8000-000000000001",
         "catalogId": "MZK01-001284756",
         "catalogState": {
           "kind": "replaced",
@@ -38,7 +38,7 @@
             "tier": 100,
             "value": 3333,
             "observedAt": "2026-03-11T09:00:00Z",
-            "setBy": "u2"
+            "setBy": "00000001-0000-7000-8000-000000000002"
           }
         ],
         "registryRecords": [
@@ -70,7 +70,7 @@
               {
                 "source": {
                   "kind": "plugin",
-                  "instanceId": "l67-adapter",
+                  "instanceId": "ff000010-0000-7000-8000-000000000067",
                   "instanceName": "Recheck catalog"
                 },
                 "tier": 50,
@@ -86,7 +86,7 @@
               {
                 "source": {
                   "kind": "plugin",
-                  "instanceId": "l67-adapter",
+                  "instanceId": "ff000010-0000-7000-8000-000000000067",
                   "instanceName": "Recheck catalog"
                 },
                 "tier": 50,
@@ -102,7 +102,7 @@
               {
                 "source": {
                   "kind": "plugin",
-                  "instanceId": "l67-adapter",
+                  "instanceId": "ff000010-0000-7000-8000-000000000067",
                   "instanceName": "Recheck catalog"
                 },
                 "tier": 50,
@@ -122,7 +122,7 @@
                 "tier": 100,
                 "value": "A2",
                 "observedAt": "2026-05-12T09:00:00Z",
-                "setBy": "u2"
+                "setBy": "00000001-0000-7000-8000-000000000002"
               }
             ]
           }
@@ -131,13 +131,13 @@
     ],
     "iterations": [
       {
-        "id": "IT1",
-        "documentId": "D1",
+        "id": "00000018-0000-7000-8000-000000000001",
+        "documentId": "00000016-0000-7000-8000-000000000001",
         "attempt": 1,
-        "requestId": "R1",
-        "categoryId": "c22",
+        "requestId": "00000017-0000-7000-8000-000000000001",
+        "categoryId": "00000005-0000-7000-8000-000000000022",
         "priority": "High",
-        "projectId": "p1",
+        "projectId": "00000006-0000-7000-8000-000000000001",
         "progress": "Digitized",
         "listId": null,
         "formerListName": null,
@@ -152,7 +152,7 @@
             "publicText": "Publication year is unclear on the record.",
             "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
             "firstSeenAt": "2026-06-19T09:00:00Z",
-            "instanceId": "pi9"
+            "instanceId": "00000010-0000-7000-8000-000000000009"
           }
         ],
         "verdicts": [],
@@ -168,11 +168,9 @@
                   "kind": "hand"
                 },
                 "tier": 100,
-                "value": [
-                  "zeutschel"
-                ],
+                "value": ["zeutschel"],
                 "observedAt": "2026-06-01T09:00:00Z",
-                "setBy": "u2"
+                "setBy": "00000001-0000-7000-8000-000000000002"
               }
             ]
           },
@@ -182,7 +180,7 @@
               {
                 "source": {
                   "kind": "plugin",
-                  "instanceId": "pi6",
+                  "instanceId": "00000010-0000-7000-8000-000000000006",
                   "instanceName": "Periodicals model"
                 },
                 "tier": 20,
@@ -193,7 +191,7 @@
               {
                 "source": {
                   "kind": "plugin",
-                  "instanceId": "pi7",
+                  "instanceId": "00000010-0000-7000-8000-000000000007",
                   "instanceName": "Monographs model"
                 },
                 "tier": 20,
@@ -209,41 +207,43 @@
     ],
     "pluginInstances": [
       {
-        "id": "l67-adapter",
+        "id": "ff000010-0000-7000-8000-000000000067",
         "name": "Recheck catalog",
-        "names": { "cs": "Kontrolní katalog", "en": "Recheck catalog" },
-        "implementationId": "pt1",
+        "names": {
+          "cs": "Kontrolní katalog",
+          "en": "Recheck catalog"
+        },
+        "implementationId": "cz.mzk.vera.aleph-catalog-adapter",
         "configuration": {
           "base_url": "aleph.mzk.cz",
           "protocol": "REST",
           "timeout": "30s"
         },
-        "triggers": [
-          "OnDemand"
-        ],
+        "triggers": ["OnDemand"],
         "createdAt": "2026-01-15",
         "lastRunAt": null,
         "version": "2.4.1",
         "isEnabled": true,
         "linkedCategoryId": null,
         "settings": null,
-        "createdBy": "u3",
+        "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },
       {
-        "id": "pi6",
+        "id": "00000010-0000-7000-8000-000000000006",
         "name": "Periodicals model",
-        "names": { "cs": "Model periodik", "en": "Periodicals model" },
-        "implementationId": "pt4",
+        "names": {
+          "cs": "Model periodik",
+          "en": "Periodicals model"
+        },
+        "implementationId": "cz.mzk.vera.page-count-predictor",
         "configuration": {
           "model": "periodical-v3",
           "min_confidence": "0.6"
         },
-        "linkedCategoryId": "c2",
-        "triggers": [
-          "OnRecordChange"
-        ],
-        "createdBy": "u2",
+        "linkedCategoryId": "00000005-0000-7000-8000-000000000002",
+        "triggers": ["OnRecordChange"],
+        "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",
         "lastRunAt": "2026-06-21T12:12:00.000Z",
         "version": "0.9.2",
@@ -252,19 +252,20 @@
         "isDeleted": false
       },
       {
-        "id": "pi7",
+        "id": "00000010-0000-7000-8000-000000000007",
         "name": "Monographs model",
-        "names": { "cs": "Model monografií", "en": "Monographs model" },
-        "implementationId": "pt4",
+        "names": {
+          "cs": "Model monografií",
+          "en": "Monographs model"
+        },
+        "implementationId": "cz.mzk.vera.page-count-predictor",
         "configuration": {
           "model": "monograph-v1",
           "min_confidence": "0.75"
         },
-        "linkedCategoryId": "c1",
-        "triggers": [
-          "OnIngest"
-        ],
-        "createdBy": "u2",
+        "linkedCategoryId": "00000005-0000-7000-8000-000000000001",
+        "triggers": ["OnIngest"],
+        "createdBy": "00000001-0000-7000-8000-000000000002",
         "createdAt": "2026-03-03",
         "lastRunAt": "2026-06-19T07:05:00.000Z",
         "version": "0.9.2",
@@ -280,9 +281,7 @@
         "catalogId": "MZK01-001284756",
         "title": "Rechecked title",
         "type": "Periodical",
-        "units": [
-          "1918–1925"
-        ],
+        "units": ["1918–1925"],
         "identifiers": [],
         "shelfMarks": {
           "ST1-0032": "1918–1925"

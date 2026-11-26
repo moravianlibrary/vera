@@ -1,5 +1,6 @@
 package cz.mzk.vera.tasks;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
@@ -239,7 +240,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                     .set(RUNS.FINISHED_AT, now)
                     .where(RUNS.ID.eq(chunk.runId())).execute();
             events.fire(new EventInput(EventCode.RUN_FINISHED, "run", chunk.runId(), null,
-                    new EventInput.System(), "C-" + UUID.randomUUID(), now.toInstant(),
+                    new EventInput.System(), Ids.next(), now.toInstant(),
                     json.createObjectNode(), null));
         } else {
             enqueueNext(tx, chunk.runId(), done);
@@ -292,7 +293,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                 .set(RUNS.FINISHED_AT, now).set(RUNS.ITEMS_PER_MINUTE, (Double) null)
                 .where(RUNS.ID.eq(id)).execute();
         events.fire(new EventInput(EventCode.RUN_FAILED, "run", id, null,
-                new EventInput.System(), "C-" + UUID.randomUUID(), now.toInstant(),
+                new EventInput.System(), Ids.next(), now.toInstant(),
                 json.createObjectNode(), new EventInput.Reason(message, null)));
     }
 

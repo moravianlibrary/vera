@@ -17,7 +17,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
-// E15; fakes.md Identity.
+// 00000019-0000-7000-8000-000000000015; fakes.md Identity.
 public final class FakeLocalAccounts implements Identity {
     @Override
     public BeginAnswer begin(PluginContext context, BeginInput input) {

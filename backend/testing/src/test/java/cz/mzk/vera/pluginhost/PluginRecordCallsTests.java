@@ -78,7 +78,7 @@ class PluginRecordCallsTests {
 
     @Test
     void catalogReadAnswersRecord() {
-        ReadAnswer read = answer(calls.call("pi1", CatalogAdapter.class, "read",
+        ReadAnswer read = answer(calls.call("00000010-0000-7000-8000-000000000001", CatalogAdapter.class, "read",
                 (plugin, context) -> plugin.read(context, new ReadInput("MZK03-000112877"))),
                 cz.mzk.vera.plugin.catalog.ReadAnswer.class);
         assertThat(read.fields().get("title")).isEqualTo("Kniha o Brně");
@@ -90,14 +90,14 @@ class PluginRecordCallsTests {
 
     @Test
     void catalogReadRefusesUnknownIdAsNotFound() {
-        PluginOutcome<ReadAnswer> refused = calls.call("pi1", CatalogAdapter.class, "read",
+        PluginOutcome<ReadAnswer> refused = calls.call("00000010-0000-7000-8000-000000000001", CatalogAdapter.class, "read",
                 (plugin, context) -> plugin.read(context, new ReadInput("MZK03-000000000")));
         assertThat(refused).isEqualTo(new PluginOutcome.Refused<>("not_found", "not_found"));
     }
 
     @Test
     void catalogLinkReaderAnswersLink() {
-        ReadLinkAnswer answer = answer(calls.call("pi1", CatalogAdapter.class, "readLink",
+        ReadLinkAnswer answer = answer(calls.call("00000010-0000-7000-8000-000000000001", CatalogAdapter.class, "readLink",
                 (plugin, context) -> ((LinkReader) plugin).readLink(context,
                         new ReadLinkInput("https://aleph.mzk.cz/F?func=find-b&doc_number=000556300&base=MZK03"))),
                 cz.mzk.vera.plugin.catalog.ReadLinkAnswer.class);
@@ -106,14 +106,14 @@ class PluginRecordCallsTests {
 
     @Test
     void catalogLinkReaderRefusesMalformedLink() {
-        PluginOutcome<ReadLinkAnswer> refused = calls.call("pi1", CatalogAdapter.class, "readLink",
+        PluginOutcome<ReadLinkAnswer> refused = calls.call("00000010-0000-7000-8000-000000000001", CatalogAdapter.class, "readLink",
                 (plugin, context) -> ((LinkReader) plugin).readLink(context, new ReadLinkInput("no record id here")));
         assertThat(refused).isEqualTo(new PluginOutcome.Refused<>("malformed", "malformed"));
     }
 
     @Test
     void catalogSearchStaysWithinItsBase() {
-        SearchAnswer answer = answer(calls.call("pi1", CatalogAdapter.class, "search",
+        SearchAnswer answer = answer(calls.call("00000010-0000-7000-8000-000000000001", CatalogAdapter.class, "search",
                 (plugin, context) -> ((SearchableCatalog) plugin).search(context, new SearchInput("Morav"))),
                 cz.mzk.vera.plugin.catalog.SearchAnswer.class);
         assertThat(answer.hits()).extracting("catalogId").contains("MZK03-000778120")
@@ -122,14 +122,14 @@ class PluginRecordCallsTests {
 
     @Test
     void barcodeReadsAdvanceOnlyForNonEmptyPhotos() {
-        ReadBarcodeAnswer first = answer(calls.call("pi12", Input.class, "readBarcode",
+        ReadBarcodeAnswer first = answer(calls.call("00000010-0000-7000-8000-000000000012", Input.class, "readBarcode",
                 (plugin, context) -> ((BarcodeReader) plugin).readBarcode(context,
                         new ReadBarcodeInput("photo one"))),
                 cz.mzk.vera.plugin.input.ReadBarcodeAnswer.class);
-        ReadBarcodeAnswer empty = answer(calls.call("pi12", Input.class, "readBarcode",
+        ReadBarcodeAnswer empty = answer(calls.call("00000010-0000-7000-8000-000000000012", Input.class, "readBarcode",
                 (plugin, context) -> ((BarcodeReader) plugin).readBarcode(context, new ReadBarcodeInput(""))),
                 cz.mzk.vera.plugin.input.ReadBarcodeAnswer.class);
-        ReadBarcodeAnswer second = answer(calls.call("pi12", Input.class, "readBarcode",
+        ReadBarcodeAnswer second = answer(calls.call("00000010-0000-7000-8000-000000000012", Input.class, "readBarcode",
                 (plugin, context) -> ((BarcodeReader) plugin).readBarcode(context,
                         new ReadBarcodeInput("photo two"))),
                 cz.mzk.vera.plugin.input.ReadBarcodeAnswer.class);
@@ -140,7 +140,7 @@ class PluginRecordCallsTests {
 
     @Test
     void photoReaderReturnsSampleAndBothCandidates() {
-        ReadPhotoAnswer answer = answer(calls.call("pi13", Input.class, "readPhoto",
+        ReadPhotoAnswer answer = answer(calls.call("00000010-0000-7000-8000-000000000013", Input.class, "readPhoto",
                 (plugin, context) -> ((PhotoReader) plugin).readPhoto(context, new ReadPhotoInput("image"))),
                 cz.mzk.vera.plugin.input.ReadPhotoAnswer.class);
         assertThat(answer.seen()).isEqualTo("a catalog card");
@@ -155,65 +155,65 @@ class PluginRecordCallsTests {
 
     @Test
     void custodyAnswersSeededPlacements() {
-        Document document = new Document("D20", "MZK01-001622010",
+        Document document = new Document("00000016-0000-7000-8000-000000000020", "MZK01-001622010",
                 new Document.Unit("volume-name", "1889"), "Národní listy", "Periodical", "ST1-0901");
-        Request request = new Request("R16", "D20", "u6", Instant.parse("2026-06-22T09:00:00Z"),
-                "Needed for a seminar in October.", "B-0038", null, null,
+        Request request = new Request("00000017-0000-7000-8000-000000000016", "00000016-0000-7000-8000-000000000020", "00000001-0000-7000-8000-000000000006", Instant.parse("2026-06-22T09:00:00Z"),
+                "Needed for a seminar in October.", "00000014-0000-7000-8000-000000000038", null, null,
                 Instant.parse("2026-06-22T09:00:00Z"), "Pending");
-        PlaceAnswer placed = answer(calls.call("pi25", Custody.class, "place",
-                (plugin, context) -> plugin.place(context, new PlaceInput(request, document, "pc1"))),
+        PlaceAnswer placed = answer(calls.call("00000010-0000-7000-8000-000000000025", Custody.class, "place",
+                (plugin, context) -> plugin.place(context, new PlaceInput(request, document, "00000004-0000-7000-8000-000000000001"))),
                 cz.mzk.vera.plugin.custody.PlaceAnswer.class);
-        assertThat(placed.custodies()).containsExactly("pc1", "pc2");
+        assertThat(placed.custodies()).containsExactly("00000004-0000-7000-8000-000000000001", "00000004-0000-7000-8000-000000000002");
     }
 
     @Test
     void custodyAppliesPeriodicalRuleWithoutSeededPlacement() {
-        Document document = new Document("D20", "MZK01-001622010",
+        Document document = new Document("00000016-0000-7000-8000-000000000020", "MZK01-001622010",
                 new Document.Unit("volume-name", "1889"), "Národní listy", "Periodical", "ST1-0901");
-        Request request = new Request("new-request", "D20", "u6", Instant.parse("2026-06-22T09:00:00Z"),
-                null, "B-0038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
-        PlaceAnswer fallback = answer(calls.call("pi25", Custody.class, "place",
-                (plugin, context) -> plugin.place(context, new PlaceInput(request, document, "pc1"))),
+        Request request = new Request("new-request", "00000016-0000-7000-8000-000000000020", "00000001-0000-7000-8000-000000000006", Instant.parse("2026-06-22T09:00:00Z"),
+                null, "00000014-0000-7000-8000-000000000038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
+        PlaceAnswer fallback = answer(calls.call("00000010-0000-7000-8000-000000000025", Custody.class, "place",
+                (plugin, context) -> plugin.place(context, new PlaceInput(request, document, "00000004-0000-7000-8000-000000000001"))),
                 cz.mzk.vera.plugin.custody.PlaceAnswer.class);
-        assertThat(fallback.custodies()).containsExactly("pc1");
+        assertThat(fallback.custodies()).containsExactly("00000004-0000-7000-8000-000000000001");
     }
 
     @Test
     void classifierSuggestsRegionalPlaceForPeriodical() {
-        Request request = new Request("new-request", "D20", "u6", Instant.parse("2026-06-22T09:00:00Z"),
-                null, "B-0038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
-        Document periodical = new Document("D20", "MZK01-001622010", null,
+        Request request = new Request("new-request", "00000016-0000-7000-8000-000000000020", "00000001-0000-7000-8000-000000000006", Instant.parse("2026-06-22T09:00:00Z"),
+                null, "00000014-0000-7000-8000-000000000038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
+        Document periodical = new Document("00000016-0000-7000-8000-000000000020", "MZK01-001622010", null,
                 "Brno regional gazette", "Periodical", null);
-        Optional<Suggestion> regional = suggestion("pi30", request, periodical);
-        assertThat(regional).contains(new Suggestion(new Category("c21", "Regional", "c2"),
+        Optional<Suggestion> regional = suggestion("00000010-0000-7000-8000-000000000030", request, periodical);
+        assertThat(regional).contains(new Suggestion(new Category("00000005-0000-7000-8000-000000000021", "Regional", "00000005-0000-7000-8000-000000000002"),
                 "Periodical, Moravian place of publication"));
     }
 
     @Test
     void classifierSuggestsMaterialLeafForMap() {
-        Request request = new Request("new-request", "D20", "u6", Instant.parse("2026-06-22T09:00:00Z"),
-                null, "B-0038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
+        Request request = new Request("new-request", "00000016-0000-7000-8000-000000000020", "00000001-0000-7000-8000-000000000006", Instant.parse("2026-06-22T09:00:00Z"),
+                null, "00000014-0000-7000-8000-000000000038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
         Document map = new Document("D-map", "", null, "Map", "Map", null);
-        assertThat(suggestion("pi31", request, map)).contains(new Suggestion(new Category("c4", "Maps", null),
+        assertThat(suggestion("00000010-0000-7000-8000-000000000031", request, map)).contains(new Suggestion(new Category("00000005-0000-7000-8000-000000000004", "Maps", null),
                 "Map"));
     }
 
     @Test
     void classifierHasNoSuggestionForMonograph() {
-        Request request = new Request("new-request", "D20", "u6", Instant.parse("2026-06-22T09:00:00Z"),
-                null, "B-0038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
+        Request request = new Request("new-request", "00000016-0000-7000-8000-000000000020", "00000001-0000-7000-8000-000000000006", Instant.parse("2026-06-22T09:00:00Z"),
+                null, "00000014-0000-7000-8000-000000000038", null, null, Instant.parse("2026-06-22T09:00:00Z"), "Pending");
         Document monograph = new Document("D-book", "", null, "Book", "Monograph", null);
-        assertThat(suggestion("pi31", request, monograph)).isEmpty();
+        assertThat(suggestion("00000010-0000-7000-8000-000000000031", request, monograph)).isEmpty();
     }
 
     @Test
     void seededPlacementR16HasCustodies() {
-        assertThat(placements("R16")).containsExactly("pc1", "pc2");
+        assertThat(placements("00000017-0000-7000-8000-000000000016")).containsExactly("00000004-0000-7000-8000-000000000001", "00000004-0000-7000-8000-000000000002");
     }
 
     @Test
     void seededPlacementR35HasNoCustodies() {
-        assertThat(placements("R35")).isEmpty();
+        assertThat(placements("00000017-0000-7000-8000-000000000035")).isEmpty();
     }
 
     @Test
@@ -223,10 +223,10 @@ class PluginRecordCallsTests {
 
     @Test
     void placingTwiceKeepsPlacementRowsOnce() {
-        requestPlacements.place(dsl, "R16");
-        List<String> first = placements("R16");
-        requestPlacements.place(dsl, "R16");
-        assertThat(placements("R16")).isEqualTo(first);
+        requestPlacements.place(dsl, "00000017-0000-7000-8000-000000000016");
+        List<String> first = placements("00000017-0000-7000-8000-000000000016");
+        requestPlacements.place(dsl, "00000017-0000-7000-8000-000000000016");
+        assertThat(placements("00000017-0000-7000-8000-000000000016")).isEqualTo(first);
     }
 
     private Optional<Suggestion> suggestion(String id, Request request, Document document) {

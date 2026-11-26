@@ -19,7 +19,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-// E15; fakes.md Identity.
+// 00000019-0000-7000-8000-000000000015; fakes.md Identity.
 public final class FakeOidcIdentity implements Identity {
     // As OidcIdentity sends the browser to the provider's authorization endpoint, this sends it to
     // the test provider's sign-in page, which redirects back to the callback with a code.

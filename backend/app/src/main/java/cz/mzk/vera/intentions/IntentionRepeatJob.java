@@ -1,5 +1,6 @@
 package cz.mzk.vera.intentions;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.ARCHIVED_INTENTION_SNAPSHOTS;
 import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
 import static cz.mzk.vera.db.tables.Tables.INTENTION_TEMPLATES;
@@ -111,7 +112,7 @@ class IntentionRepeatJob implements JobKind<Void> {
                     occurrenceId,
                     null,
                     new EventInput.System(),
-                    UUID.randomUUID().toString(),
+                    Ids.next(),
                     at,
                     EventChanges.configurationOf(json, List.of()),
                     null));
@@ -169,7 +170,7 @@ class IntentionRepeatJob implements JobKind<Void> {
                 id,
                 null,
                 new EventInput.System(),
-                UUID.randomUUID().toString(),
+                Ids.next(),
                 at,
                 EventChanges.configurationOf(
                         json,

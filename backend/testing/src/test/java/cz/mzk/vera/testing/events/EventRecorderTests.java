@@ -79,21 +79,21 @@ class EventRecorderTests {
 
     @Test
     void recordsHookableHistoryWithTheSameEventId() {
-        recorder.record(new EventInput(EventCode.ITERATION_INGESTED, "iteration", "IT-test", null,
-                new EventInput.System(), "correlation-hook", clock.instant(), json.createObjectNode(), null));
+        recorder.record(new EventInput(EventCode.ITERATION_INGESTED, "iteration", "00000018-0000-7000-8000-000000000001", null,
+                new EventInput.System(), "00000024-0000-7000-8000-000000000001", clock.instant(), json.createObjectNode(), null));
 
         EventsRecord history = dsl.selectFrom(EVENTS).fetchOne();
         HookEventsRecord hook = dsl.selectFrom(HOOK_EVENTS).fetchOne();
         assertThat(hook.getId()).isEqualTo(history.getId());
         assertThat(hook.getCode()).isEqualTo("iteration.ingested");
-        assertThat(hook.getCorrelationId()).isEqualTo("correlation-hook");
+        assertThat(hook.getCorrelationId()).isEqualTo("00000024-0000-7000-8000-000000000001");
         assertThat(hook.getMatchedAt()).isNull();
     }
 
     @Test
     void firesDerivedHookEventWithoutHistory() {
-        recorder.fire(new EventInput(EventCode.LIST_STARTED, "list", "L-test", null,
-                new EventInput.System(), "correlation-derived", clock.instant(), json.createObjectNode(), null));
+        recorder.fire(new EventInput(EventCode.LIST_STARTED, "list", "00000015-0000-7000-8000-000002026015", null,
+                new EventInput.System(), "00000024-0000-7000-8000-000000000002", clock.instant(), json.createObjectNode(), null));
 
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isZero();
         assertThat(dsl.selectCount().from(HOOK_EVENTS).fetchOne(0, int.class)).isEqualTo(1);
@@ -102,19 +102,20 @@ class EventRecorderTests {
 
     @Test
     void buildsAndValidatesIterationListAndRunPayloadsWithBothPrivacySettings() {
-        recorder.record(new EventInput(EventCode.ITERATION_INGESTED, "iteration", "IT1", null,
-                new EventInput.System(), "C-hook-iteration", clock.instant(), json.createObjectNode(),
+        recorder.record(new EventInput(EventCode.ITERATION_INGESTED, "iteration", "00000018-0000-7000-8000-000000000001", null,
+                new EventInput.System(), "00000024-0000-7000-8000-000000000003", clock.instant(), json.createObjectNode(),
                 new EventInput.Reason(null, "private note")));
-        recorder.fire(new EventInput(EventCode.LIST_STARTED, "list", "L-2026-015", null,
-                new EventInput.System(), "C-hook-list", clock.instant(), json.createObjectNode(), null));
-        dsl.insertInto(RUNS).set(RUNS.ID, "T-hook-payload").set(RUNS.WHAT, "Catalog sync")
+        recorder.fire(new EventInput(EventCode.LIST_STARTED, "list", "00000015-0000-7000-8000-000002026015", null,
+                new EventInput.System(), "00000024-0000-7000-8000-000000000004", clock.instant(), json.createObjectNode(), null));
+        dsl.insertInto(RUNS).set(RUNS.ID, "00000013-0000-7000-8000-000000000001").set(RUNS.NUMBER, 9999L)
+                .set(RUNS.INSTANCE_ID, "00000010-0000-7000-8000-000000000004").set(RUNS.WHAT, "Catalog sync")
                 .set(RUNS.CORE_NAME, "Catalog sync").set(RUNS.TRIGGER, JSONB.valueOf("{\"kind\":\"manual\"}"))
-                .set(RUNS.STARTED_BY, "u3").set(RUNS.STATE, "Done")
+                .set(RUNS.STARTED_BY, "00000001-0000-7000-8000-000000000003").set(RUNS.STATE, "Done")
                 .set(RUNS.STARTED_AT, clock.instant().atOffset(java.time.ZoneOffset.UTC))
                 .set(RUNS.FINISHED_AT, clock.instant().atOffset(java.time.ZoneOffset.UTC))
                 .set(RUNS.ITEM_COUNT, 1).set(RUNS.DONE_COUNT, 1).execute();
-        recorder.fire(new EventInput(EventCode.RUN_FINISHED, "run", "T-hook-payload", null,
-                new EventInput.System(), "C-hook-run", clock.instant(), json.createObjectNode(), null));
+        recorder.fire(new EventInput(EventCode.RUN_FINISHED, "run", "00000013-0000-7000-8000-000000000001", null,
+                new EventInput.System(), "00000024-0000-7000-8000-000000000005", clock.instant(), json.createObjectNode(), null));
 
         String iterationId = dsl.select(HOOK_EVENTS.ID).from(HOOK_EVENTS)
                 .where(HOOK_EVENTS.CODE.eq("iteration.ingested")).fetchOne(HOOK_EVENTS.ID);
@@ -122,7 +123,7 @@ class EventRecorderTests {
                 .where(HOOK_EVENTS.CODE.eq("list.started")).fetchOne(HOOK_EVENTS.ID);
         String runId = dsl.select(HOOK_EVENTS.ID).from(HOOK_EVENTS)
                 .where(HOOK_EVENTS.CODE.eq("run.finished")).fetchOne(HOOK_EVENTS.ID);
-        ObjectNode publicPayload = payloads.build("H-test", "Test", "D-public", 1,
+        ObjectNode publicPayload = payloads.build("00000020-0000-7000-8000-000000000001", "Test", "00000023-0000-7000-8000-000000000001", 1,
                 java.util.List.of(iterationId, listId, runId), false);
         payloads.validate(publicPayload);
         JsonNode iterationEvent = null;
@@ -141,7 +142,7 @@ class EventRecorderTests {
         assertThat(runEvent.path("run").path("instance").isObject()).isTrue();
         assertThat(iterationEvent.path("cause").path("reason").has("internal")).isFalse();
 
-        ObjectNode privatePayload = payloads.build("H-test", "Test", "D-private", 1,
+        ObjectNode privatePayload = payloads.build("00000020-0000-7000-8000-000000000001", "Test", "00000023-0000-7000-8000-000000000002", 1,
                 java.util.List.of(iterationId), true);
         payloads.validate(privatePayload);
         assertThat(privatePayload.path("events").get(0).path("cause").path("reason")
@@ -154,21 +155,21 @@ class EventRecorderTests {
         recorder.record(new EventInput(
                 EventCode.REQUEST_WITHDRAWN,
                 "request",
-                "request-test",
+                "00000017-0000-7000-8000-000000000001",
                 null,
-                new EventInput.User("u3"),
-                "correlation-history",
+                new EventInput.User("00000001-0000-7000-8000-000000000003"),
+                "00000024-0000-7000-8000-000000000006",
                 null,
                 json.createObjectNode(),
                 null));
 
         var row = dsl.selectFrom(EVENTS).fetchOne();
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isEqualTo(1);
-        assertThat(row.getCorrelationId()).isEqualTo("correlation-history");
+        assertThat(row.getCorrelationId()).isEqualTo("00000024-0000-7000-8000-000000000006");
         assertThat(row.getAt().toInstant()).isEqualTo(at);
         assertThat(read(row.getActor().data())).isEqualTo(json.createObjectNode()
                 .put("kind", "user")
-                .put("userId", "u3"));
+                .put("userId", "00000001-0000-7000-8000-000000000003"));
     }
 
     @Test
@@ -176,10 +177,10 @@ class EventRecorderTests {
         assertThatThrownBy(() -> recorder.record(new EventInput(
                 EventCode.REQUEST_CREATED,
                 "request",
-                "request-test",
+                "00000017-0000-7000-8000-000000000001",
                 null,
                 new EventInput.System(),
-                "correlation-invalid",
+                "00000024-0000-7000-8000-000000000007",
                 null,
                 json.createObjectNode(),
                 null)))
@@ -190,21 +191,21 @@ class EventRecorderTests {
 
     @Test
     void recordsAdminAuditActorAndSubjectNamesWithoutHistory() {
-        recorder.record(userSuspended("u3", new EventInput.User("u3"), "correlation-admin"));
+        recorder.record(userSuspended("00000001-0000-7000-8000-000000000003", new EventInput.User("00000001-0000-7000-8000-000000000003"), "00000024-0000-7000-8000-000000000008"));
 
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isZero();
         assertThat(dsl.selectCount().from(AUDIT_OUTBOX).fetchOne(0, int.class)).isEqualTo(1);
         JsonNode record = read(dsl.selectFrom(AUDIT_OUTBOX).fetchOne().getRecord().data());
         assertThat(record.path("actor")).isEqualTo(json.createObjectNode()
                 .put("kind", "user")
-                .put("userId", "u3")
+                .put("userId", "00000001-0000-7000-8000-000000000003")
                 .put("name", "Petr Dvořák"));
         assertThat(record.path("subject").path("name").asString()).isEqualTo("Petr Dvořák");
     }
 
     @Test
     void recordsReaderActorAndOmitsReaderSubjectName() {
-        recorder.record(userSuspended("u6", new EventInput.User("u6"), "correlation-reader"));
+        recorder.record(userSuspended("00000001-0000-7000-8000-000000000006", new EventInput.User("00000001-0000-7000-8000-000000000006"), "00000024-0000-7000-8000-000000000009"));
 
         JsonNode record = read(dsl.selectFrom(AUDIT_OUTBOX).fetchOne().getRecord().data());
         assertThat(record.path("actor")).isEqualTo(json.createObjectNode().put("kind", "reader"));
@@ -213,8 +214,8 @@ class EventRecorderTests {
 
     @Test
     void recordsUndisclosedAndSystemAuditActors() {
-        recorder.record(userSuspended("u3", new EventInput.Undisclosed(), "correlation-undisclosed"));
-        recorder.record(userSuspended("u3", new EventInput.System(), "correlation-system"));
+        recorder.record(userSuspended("00000001-0000-7000-8000-000000000003", new EventInput.Undisclosed(), "00000024-0000-7000-8000-000000000010"));
+        recorder.record(userSuspended("00000001-0000-7000-8000-000000000003", new EventInput.System(), "00000024-0000-7000-8000-000000000011"));
 
         var records = dsl.selectFrom(AUDIT_OUTBOX).orderBy(AUDIT_OUTBOX.ID).fetch();
         assertThat(read(records.get(0).getRecord().data()).path("actor"))
@@ -226,9 +227,9 @@ class EventRecorderTests {
     @Test
     void rejectsAnAuditActorWhoseUserDoesNotExist() {
         assertThatThrownBy(() -> recorder.record(userSuspended(
-                "u3", new EventInput.User("missing-user"), "correlation-missing")))
+                "00000001-0000-7000-8000-000000000003", new EventInput.User("00000001-0000-7000-8000-ffffffffffff"), "00000024-0000-7000-8000-000000000012")))
                 .isInstanceOf(IllegalStateException.class)
-                .hasMessage("Cannot record audit actor: no user missing-user");
+                .hasMessage("Cannot record audit actor: no user 00000001-0000-7000-8000-ffffffffffff");
         assertThat(dsl.selectCount().from(AUDIT_OUTBOX).fetchOne(0, int.class)).isZero();
     }
 
@@ -246,15 +247,15 @@ class EventRecorderTests {
             recorder.record(new EventInput(
                     EventCode.REQUEST_WITHDRAWN,
                     "request",
-                    "request-test",
+                    "00000017-0000-7000-8000-000000000001",
                     null,
                     new EventInput.System(),
-                    "correlation-rollback-history",
+                    "00000024-0000-7000-8000-000000000013",
                     null,
                     json.createObjectNode(),
                     null));
-            recorder.record(userSuspended("u3", new EventInput.System(), "correlation-rollback-audit"));
-            outbox.send("mail", "u3@example.test", json.createObjectNode().put("subject", "Reset"));
+            recorder.record(userSuspended("00000001-0000-7000-8000-000000000003", new EventInput.System(), "00000024-0000-7000-8000-000000000014"));
+            outbox.send("mail", "00000001-0000-7000-8000-000000000003@example.test", json.createObjectNode().put("subject", "Reset"));
             throw new IllegalStateException("rollback");
         })).isInstanceOf(IllegalStateException.class).hasMessage("rollback");
 
@@ -270,7 +271,7 @@ class EventRecorderTests {
                 "subject-test",
                 null,
                 new EventInput.System(),
-                "correlation-refused",
+                "00000024-0000-7000-8000-000000000015",
                 null,
                 json.createObjectNode(),
                 null)))

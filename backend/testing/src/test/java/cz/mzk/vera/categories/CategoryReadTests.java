@@ -77,26 +77,26 @@ class CategoryReadTests {
 
     @Test
     void custodianReadsTheirCategoryReach() throws Exception {
-        JsonNode overview = get("/api/categories/overview", "u8");
-        JsonNode periodicals = node(overview, "c2");
-        JsonNode maps = node(overview, "c4");
-        assertThat(periodicals.path("reach").get(0).path("userId").asString()).isEqualTo("u1");
-        assertThat(periodicals.path("reach").get(0).path("group").path("id").asString()).isEqualTo("g1");
-        assertThat(maps.path("reach").get(0).path("userId").asString()).isEqualTo("u8");
+        JsonNode overview = get("/api/categories/overview", "00000001-0000-7000-8000-000000000008");
+        JsonNode periodicals = node(overview, "00000005-0000-7000-8000-000000000002");
+        JsonNode maps = node(overview, "00000005-0000-7000-8000-000000000004");
+        assertThat(periodicals.path("reach").get(0).path("userId").asString()).isEqualTo("00000001-0000-7000-8000-000000000001");
+        assertThat(periodicals.path("reach").get(0).path("group").path("id").asString()).isEqualTo("00000003-0000-7000-8000-000000000001");
+        assertThat(maps.path("reach").get(0).path("userId").asString()).isEqualTo("00000001-0000-7000-8000-000000000008");
         assertThat(maps.path("reach").get(0).path("group").isNull()).isTrue();
     }
 
     @Test
     void categoryReadRefusalsIncludeUnauthorizedForbiddenAndOutOfReach() {
         client.get().uri("/api/categories/overview").exchange().expectStatus().isUnauthorized();
-        client.get().uri("/api/categories/overview").header("Cookie", session("u5"))
+        client.get().uri("/api/categories/overview").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .exchange().expectStatus().isForbidden().expectBody().jsonPath("$.detail")
                 .isEqualTo("You may not read categories");
-        client.get().uri("/api/categories/c22/impact").header("Cookie", session("u10"))
+        client.get().uri("/api/categories/00000005-0000-7000-8000-000000000022/impact").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
                 .exchange().expectStatus().isNotFound();
-        client.get().uri("/api/categories/c404/impact").header("Cookie", session("u3"))
+        client.get().uri("/api/categories/00000005-0000-7000-8000-000000000404/impact").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isNotFound();
-        client.get().uri("/api/categories/c22/impact").exchange().expectStatus().isUnauthorized();
+        client.get().uri("/api/categories/00000005-0000-7000-8000-000000000022/impact").exchange().expectStatus().isUnauthorized();
     }
 
     private boolean isRead(String path) {

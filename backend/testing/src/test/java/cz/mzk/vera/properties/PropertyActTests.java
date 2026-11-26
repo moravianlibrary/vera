@@ -52,7 +52,7 @@ class PropertyActTests {
 
     @Test
     void propertyIndexShowsReadableDefinitionsAndValueCounts() throws Exception {
-        JsonNode result = get("/api/properties", session("u3"), 200);
+        JsonNode result = get("/api/properties", session("00000001-0000-7000-8000-000000000003"), 200);
         assertThat(result.path("definitions").size()).isGreaterThan(4);
         assertThat(result.path("definitions").get(0).path("key").asString()).isEqualTo("page_count");
         assertThat(result.path("valueCounts").path("material_type").asInt()).isEqualTo(54);
@@ -61,7 +61,7 @@ class PropertyActTests {
 
     @Test
     void definesSavesAndDeletesAPropertyWithAuditEvents() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         Map<String, Object> draft = draft("Archive note", "text", null, false, "document", 100);
         JsonNode created = post("/api/properties", cookie, Map.of("key", "archive_note", "draft", draft), 200);
         assertThat(created.path("key").asString()).isEqualTo("archive_note");
@@ -88,7 +88,7 @@ class PropertyActTests {
 
     @Test
     void changesOnlyMutableFieldsAndWritesChangedEvent() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         Map<String, Object> draft = draft("Large size", "enum", List.of(
                 Map.of("value", "A5", "names", names("A5")),
                 Map.of("value", "A4", "names", names("A4")),
@@ -102,7 +102,7 @@ class PropertyActTests {
 
     @Test
     void refusedDefinitionActsWriteNoRowsOrEvents() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         int auditBefore = dsl.fetchCount(dsl.selectFrom(AUDIT_OUTBOX));
         post("/api/properties", cookie, Map.of("key", "size", "draft",
                 draft("Duplicate", "text", null, false, "document", 100)), 409);
@@ -111,7 +111,7 @@ class PropertyActTests {
                         Map.of("value", "A", "names", names("A")),
                         Map.of("value", "A", "names", names("Again"))), false, "document", null)), 422);
         assertThat(duplicate.path("code").asString()).isEqualTo("property.duplicate_value");
-        JsonNode forbidden = post("/api/properties", session("u4"), Map.of("key", "reader_note", "draft",
+        JsonNode forbidden = post("/api/properties", session("00000001-0000-7000-8000-000000000004"), Map.of("key", "reader_note", "draft",
                 draft("Reader note", "text", null, false, "document", 100)), 403);
         assertThat(forbidden.path("code").asString()).isEqualTo("forbidden");
         JsonNode inUse = put("/api/properties/size", cookie,
@@ -133,20 +133,20 @@ class PropertyActTests {
 
     @Test
     void refusesSavingAnUnknownProperty() throws Exception {
-        JsonNode refused = put("/api/properties/missing", session("u3"),
+        JsonNode refused = put("/api/properties/missing", session("00000001-0000-7000-8000-000000000003"),
                 draft("Missing", "text", null, false, "document", 100), 404);
         assertThat(refused.path("detail").asString()).isEqualTo("No such property");
     }
 
     @Test
     void refusesImpactForAnUnknownProperty() throws Exception {
-        JsonNode refused = get("/api/properties/missing/impact", session("u3"), 404);
+        JsonNode refused = get("/api/properties/missing/impact", session("00000001-0000-7000-8000-000000000003"), 404);
         assertThat(refused.path("detail").asString()).isEqualTo("No such property");
     }
 
     @Test
     void refusesDeletingAnUnknownProperty() throws Exception {
-        JsonNode refused = delete("/api/properties/missing", session("u3"), 404);
+        JsonNode refused = delete("/api/properties/missing", session("00000001-0000-7000-8000-000000000003"), 404);
         assertThat(refused.path("detail").asString()).isEqualTo("No such property");
     }
 

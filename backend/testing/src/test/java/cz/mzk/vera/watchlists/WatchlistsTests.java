@@ -70,14 +70,14 @@ class WatchlistsTests {
 
     @Test
     void readsSeededWatchlistsAndDeliveryChannelsForCurator() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].id").isEqualTo("W-shared-1")
+                .jsonPath("$[0].id").isEqualTo("ff000026-0000-7000-8000-b4c877cae7f2")
                 .jsonPath("$[0].viewer.push").isEqualTo(true);
         client.get().uri("/api/session/watchlist-channels").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].id").isEqualTo("pi16")
+                .jsonPath("$[0].id").isEqualTo("00000010-0000-7000-8000-000000000016")
                 .jsonPath("$[0].canReach").isEqualTo(true)
                 .jsonPath("$[2].reach.claim").isEqualTo("slack_id")
                 .jsonPath("$[2].canReach").isEqualTo(true);
@@ -88,9 +88,9 @@ class WatchlistsTests {
 
     @Test
     void administratorReadsItsSharedWatchlistsAgainstDocumentQueries() {
-        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("u2"))
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002"))
                 .exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].id").isEqualTo("W-shared-1")
+                .jsonPath("$[0].id").isEqualTo("ff000026-0000-7000-8000-b4c877cae7f2")
                 .jsonPath("$[1].itemCount").isEqualTo(2)
                 .jsonPath("$[2].itemCount").isEqualTo(10)
                 .jsonPath("$[3].itemCount").isEqualTo(9)
@@ -99,8 +99,8 @@ class WatchlistsTests {
 
     @Test
     void claimBasedDeliveryReportsUnreachableWhenIdentityHasNoClaim() {
-        jdbc.update("UPDATE user_identities SET claims = '{}' WHERE user_id = 'u3'");
-        client.get().uri("/api/session/watchlist-channels").header(HttpHeaders.COOKIE, session("u3"))
+        jdbc.update("UPDATE user_identities SET claims = '{}' WHERE user_id = '00000001-0000-7000-8000-000000000003'");
+        client.get().uri("/api/session/watchlist-channels").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[2].canReach").isEqualTo(false)
                 .jsonPath("$[2].reach.claim").isEqualTo("slack_id");
@@ -108,7 +108,7 @@ class WatchlistsTests {
 
     @Test
     void registersPushDeviceIdempotentlyForItsOwner() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String body = "{\"endpoint\":\"https://push.example/device-a\","
                 + "\"keys\":{\"p256dh\":\"key\",\"auth\":\"secret\"}}";
         client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
@@ -117,23 +117,23 @@ class WatchlistsTests {
         client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.deviceCount").isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='u3'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='00000001-0000-7000-8000-000000000003'", Integer.class))
                 .isEqualTo(1);
     }
 
     @Test
     void manageLinkIsSignedForItsPersonAndWatchlist() {
-        String token = manageLinks.issue("u3", "W-u3-documents-1");
+        String token = manageLinks.issue("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33");
         WatchlistManageLinks.Link verified = manageLinks.verify(token);
 
         assertThat(verified).isNotNull();
-        assertThat(verified.userId()).isEqualTo("u3");
-        assertThat(verified.watchlistId()).isEqualTo("W-u3-documents-1");
+        assertThat(verified.userId()).isEqualTo("00000001-0000-7000-8000-000000000003");
+        assertThat(verified.watchlistId()).isEqualTo("ff000026-0000-7000-8000-10322b9e2b33");
     }
 
     @Test
     void tamperedManageLinkIsRefused() {
-        String token = manageLinks.issue("u3", "W-u3-documents-1");
+        String token = manageLinks.issue("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33");
         String tampered = token.substring(0, token.length() - 1) + (token.endsWith("A") ? "B" : "A");
 
         assertThat(manageLinks.verify(tampered)).isNull();
@@ -141,91 +141,91 @@ class WatchlistsTests {
 
     @Test
     void recordedDocumentEventQueuesMatchingAndAddsDurableEntries() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String documentId = client.get().uri("/api/documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody()
                 .path("items").get(0).path("document").path("id").asString();
         events.record(new EventInput(EventCode.DOCUMENT_RELINKED, "document", documentId, null,
-                new EventInput.User("u3"), "watchlist-match-test", null,
+                new EventInput.User("00000001-0000-7000-8000-000000000003"), "watchlist-match-test", null,
                 json.readTree("{\"catalogId\":{\"from\":\"old\",\"to\":\"new\"}}"), null));
 
         client.post().uri("/_engine/jobs/run").contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isOk();
 
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='u3' "
-                + "AND watchlist_id='W-u3-documents-1' AND record_id=? AND baseline=false", Integer.class,
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000003' "
+                + "AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33' AND record_id=? AND baseline=false", Integer.class,
                 documentId)).isEqualTo(1);
     }
 
     @Test
     void requestMatchCreatesAnEntryOnlyForAudienceMembers() {
-        events.record(new EventInput(EventCode.REQUEST_CREATED, "request", "R19", null,
-                new EventInput.User("u5"), "watchlist-audience-test", null,
+        events.record(new EventInput(EventCode.REQUEST_CREATED, "request", "00000017-0000-7000-8000-000000000019", null,
+                new EventInput.User("00000001-0000-7000-8000-000000000005"), "watchlist-audience-test", null,
                 json.readTree("{\"batch\":null,\"source\":null}"), null));
 
         client.post().uri("/_engine/jobs/run").contentType(MediaType.APPLICATION_JSON).body(Map.of())
                 .exchange().expectStatus().isOk();
 
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='u8' "
-                + "AND watchlist_id='W-shared-4' AND record_id='D21' AND baseline=false", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000008' "
+                + "AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b' AND record_id='00000016-0000-7000-8000-000000000021' AND baseline=false", Integer.class))
                 .isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='u4' "
-                + "AND watchlist_id='W-shared-4' AND record_id='D21'", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000004' "
+                + "AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b' AND record_id='00000016-0000-7000-8000-000000000021'", Integer.class)).isZero();
     }
 
     @Test
     void mailWindowWithNoUnopenedEntriesSendsNothing() {
         OffsetDateTime now = currentTime();
         jdbc.update("INSERT INTO watchlist_mail_windows (id,user_id,send_at,state) VALUES (?,?,?,'waiting')",
-                "WM-empty", "u3", now.minusSeconds(1));
-        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "WM-empty"));
+                "00000026-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000003", now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "00000026-0000-7000-8000-000000000001"));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='WM-empty'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='00000026-0000-7000-8000-000000000001'", String.class))
                 .isEqualTo("empty");
         assertThat(outboxCount()).isZero();
     }
 
     @Test
     void mailWindowLeavesOutAnEntrySeenBeforeItCloses() {
-        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("u3"))
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk();
         OffsetDateTime now = currentTime();
-        jdbc.update("UPDATE watchlist_viewers SET channels='{" + "\"pi16\":{\"isOn\":true}}'::jsonb, "
-                + "seen_at=? WHERE user_id='u3' AND watchlist_id='W-u3-documents-1'", now);
-        insertEntry("u3", "W-u3-documents-1", "D1", now.minusMinutes(1));
+        jdbc.update("UPDATE watchlist_viewers SET channels='{" + "\"00000010-0000-7000-8000-000000000016\":{\"isOn\":true}}'::jsonb, "
+                + "seen_at=? WHERE user_id='00000001-0000-7000-8000-000000000003' AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33'", now);
+        insertEntry("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33", "00000016-0000-7000-8000-000000000001", now.minusMinutes(1));
         jdbc.update("INSERT INTO watchlist_mail_windows (id,user_id,send_at,state) VALUES (?,?,?,'waiting')",
-                "WM-seen", "u3", now.minusSeconds(1));
-        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "WM-seen"));
+                "00000026-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000003", now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "00000026-0000-7000-8000-000000000002"));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='WM-seen'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='00000026-0000-7000-8000-000000000002'", String.class))
                 .isEqualTo("empty");
         assertThat(outboxCount()).isZero();
     }
 
     @Test
     void mailWindowGroupsTwoWatchlistsAndListsEachRecordOnce() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String firstId = createDocumentWatchlist(cookie, "Mail Lidove", "Lidové");
         String secondId = createDocumentWatchlist(cookie, "Mail MZK", "MZK");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk();
-        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('pi16',"
-                + "jsonb_build_object('isOn',true)) WHERE user_id='u3' AND watchlist_id IN (?,?)", firstId, secondId);
+        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('00000010-0000-7000-8000-000000000016',"
+                + "jsonb_build_object('isOn',true)) WHERE user_id='00000001-0000-7000-8000-000000000003' AND watchlist_id IN (?,?)", firstId, secondId);
         OffsetDateTime now = currentTime();
-        insertEntry("u3", firstId, "D1", now.minusMinutes(2));
-        insertEntry("u3", secondId, "D1", now.minusMinutes(2));
-        insertEntry("u3", secondId, "D2", now.minusMinutes(1));
+        insertEntry("00000001-0000-7000-8000-000000000003", firstId, "00000016-0000-7000-8000-000000000001", now.minusMinutes(2));
+        insertEntry("00000001-0000-7000-8000-000000000003", secondId, "00000016-0000-7000-8000-000000000001", now.minusMinutes(2));
+        insertEntry("00000001-0000-7000-8000-000000000003", secondId, "00000016-0000-7000-8000-000000000002", now.minusMinutes(1));
         jdbc.update("INSERT INTO watchlist_mail_windows (id,user_id,send_at,state) VALUES (?,?,?,'waiting')",
-                "WM-grouped", "u3", now.minusSeconds(1));
-        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "WM-grouped"));
+                "00000026-0000-7000-8000-000000000003", "00000001-0000-7000-8000-000000000003", now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "00000026-0000-7000-8000-000000000003"));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='WM-grouped'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='00000026-0000-7000-8000-000000000003'", String.class))
                 .isEqualTo("sent");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox", Integer.class)).isEqualTo(1);
         JsonNode payload = jdbc.queryForObject("SELECT payload FROM outbox LIMIT 1", (rs, row) ->
@@ -233,7 +233,7 @@ class WatchlistsTests {
         assertThat(payload.path("records").size()).isEqualTo(2);
         int groupedWatchlists = 0;
         for (JsonNode record : payload.path("records")) {
-            if ("D1".equals(record.path("recordId").asString())) {
+            if ("00000016-0000-7000-8000-000000000001".equals(record.path("recordId").asString())) {
                 groupedWatchlists = record.path("watchlistIds").size();
             }
         }
@@ -242,33 +242,33 @@ class WatchlistsTests {
 
     @Test
     void mailWindowRechecksAudienceBeforeSending() {
-        String cookie = session("u4");
+        String cookie = session("00000001-0000-7000-8000-000000000004");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk();
-        jdbc.update("UPDATE watchlists SET audience = '{\"kind\":\"some\",\"groupIds\":[\"g1\"],"
-                + "\"roleIds\":[]}'::jsonb WHERE id='W-shared-1'");
-        jdbc.update("UPDATE watchlist_viewers SET channels = '{\"pi16\":{\"isOn\":true}}'::jsonb "
-                + "WHERE user_id='u4' AND watchlist_id='W-shared-1'");
+        jdbc.update("UPDATE watchlists SET audience = '{\"kind\":\"some\",\"groupIds\":[\"00000003-0000-7000-8000-000000000001\"],"
+                + "\"roleIds\":[]}'::jsonb WHERE id='ff000026-0000-7000-8000-b4c877cae7f2'");
+        jdbc.update("UPDATE watchlist_viewers SET channels = '{\"00000010-0000-7000-8000-000000000016\":{\"isOn\":true}}'::jsonb "
+                + "WHERE user_id='00000001-0000-7000-8000-000000000004' AND watchlist_id='ff000026-0000-7000-8000-b4c877cae7f2'");
         OffsetDateTime now = currentTime();
-        insertEntry("u4", "W-shared-1", "D1", now.minusMinutes(2));
+        insertEntry("00000001-0000-7000-8000-000000000004", "ff000026-0000-7000-8000-b4c877cae7f2", "00000016-0000-7000-8000-000000000001", now.minusMinutes(2));
         jdbc.update("INSERT INTO watchlist_mail_windows (id,user_id,send_at,state) VALUES (?,?,?,'waiting')",
-                "WM-access", "u4", now.minusSeconds(1));
-        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "WM-access"));
+                "00000026-0000-7000-8000-000000000004", "00000001-0000-7000-8000-000000000004", now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(), Map.of("windowId", "00000026-0000-7000-8000-000000000004"));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='WM-access'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_mail_windows WHERE id='00000026-0000-7000-8000-000000000004'", String.class))
                 .isEqualTo("empty");
         assertThat(outboxCount()).isZero();
     }
 
     @Test
     void changedSystemFilterSendsAReviewNotice() {
-        client.get().uri("/api/watchlists?view=requests").header(HttpHeaders.COOKIE, session("u8"))
+        client.get().uri("/api/watchlists?view=requests").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk();
-        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('pi16',"
-                + "jsonb_build_object('isOn',true)) WHERE user_id='u8' AND watchlist_id='W-shared-4'");
-        client.patch().uri("/api/watchlists/W-shared-4").header(HttpHeaders.COOKIE, session("u3"))
+        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('00000010-0000-7000-8000-000000000016',"
+                + "jsonb_build_object('isOn',true)) WHERE user_id='00000001-0000-7000-8000-000000000008' AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b'");
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-97239db3d73b").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body("{\"filter\":{\"decision\":\"Denied\"}}")
                 .exchange().expectStatus().isOk();
 
@@ -281,13 +281,13 @@ class WatchlistsTests {
 
     @Test
     void removedAudienceMemberReceivesAStopNotice() {
-        client.get().uri("/api/watchlists?view=requests").header(HttpHeaders.COOKIE, session("u8"))
+        client.get().uri("/api/watchlists?view=requests").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk();
-        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('pi16',"
-                + "jsonb_build_object('isOn',true)) WHERE user_id='u8' AND watchlist_id='W-shared-4'");
-        client.patch().uri("/api/watchlists/W-shared-4").header(HttpHeaders.COOKIE, session("u3"))
+        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('00000010-0000-7000-8000-000000000016',"
+                + "jsonb_build_object('isOn',true)) WHERE user_id='00000001-0000-7000-8000-000000000008' AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b'");
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-97239db3d73b").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"audience\":{\"kind\":\"some\",\"groupIds\":[\"g2\"],\"roleIds\":[]}}")
+                .body("{\"audience\":{\"kind\":\"some\",\"groupIds\":[\"00000003-0000-7000-8000-000000000002\"],\"roleIds\":[]}}")
                 .exchange().expectStatus().isOk();
 
         runJobs();
@@ -299,20 +299,20 @@ class WatchlistsTests {
 
     @Test
     void chatEntryUsesThePersonChannelSwitch() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk();
         JsonNode channels = client.get().uri("/api/session/watchlist-channels")
                 .header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody();
         String channelId = channels.get(2).path("id").asString();
-        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object(?,"
-                + "jsonb_build_object('isOn',true)) WHERE user_id='u3' AND watchlist_id='W-u3-documents-1'",
+        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object(?::text,"
+                + "jsonb_build_object('isOn',true)) WHERE user_id='00000001-0000-7000-8000-000000000003' AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33'",
                 channelId);
         OffsetDateTime now = currentTime();
-        insertEntry("u3", "W-u3-documents-1", "D1", now.minusMinutes(1));
+        insertEntry("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33", "00000016-0000-7000-8000-000000000001", now.minusMinutes(1));
         jobs.enqueue(dsl, "watchlist.chat", now.toInstant(),
-                Map.of("userId", "u3", "watchlistId", "W-u3-documents-1", "recordId", "D1"));
+                Map.of("userId", "00000001-0000-7000-8000-000000000003", "watchlistId", "ff000026-0000-7000-8000-10322b9e2b33", "recordId", "00000016-0000-7000-8000-000000000001"));
         int before = outboxCount();
 
         runJobs();
@@ -322,69 +322,69 @@ class WatchlistsTests {
 
     @Test
     void requestsMatchTheRequestIdentityThroughTheRequestsPageQuery() {
-        JsonNode page = client.get().uri("/api/requests").header(HttpHeaders.COOKIE, session("u3"))
+        JsonNode page = client.get().uri("/api/requests").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String requestId = page.path("items").get(0).path("record").path("requests").get(0).path("id").asString();
 
-        assertThat(watchlists.matchesRecord("requests", json.readTree("{}"), "u3", requestId))
+        assertThat(watchlists.matchesRecord("requests", json.readTree("{}"), "00000001-0000-7000-8000-000000000003", requestId))
                 .isTrue();
     }
 
     @Test
     void validationsUseTheValidationsPageQueryAndIterationIdentity() {
-        JsonNode page = client.get().uri("/api/validations").header(HttpHeaders.COOKIE, session("u8"))
+        JsonNode page = client.get().uri("/api/validations").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String iterationId = page.path("items").get(0).path("iteration").path("id").asString();
 
-        assertThat(watchlists.matchesRecord("validations", json.readTree("{}"), "u8", iterationId)).isTrue();
+        assertThat(watchlists.matchesRecord("validations", json.readTree("{}"), "00000001-0000-7000-8000-000000000008", iterationId)).isTrue();
     }
 
     @Test
     void listsUseTheDigitizationListIndexQueryAndListIdentity() {
-        JsonNode page = client.get().uri("/api/digitization-lists").header(HttpHeaders.COOKIE, session("u2"))
+        JsonNode page = client.get().uri("/api/digitization-lists").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String listId = page.path("items").get(0).path("list").path("id").asString();
 
-        assertThat(watchlists.matchesRecord("lists", json.readTree("{}"), "u2", listId)).isTrue();
+        assertThat(watchlists.matchesRecord("lists", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", listId)).isTrue();
     }
 
     @Test
     void projectsCategoriesMixesIntentionsAndTasksUseTheirPageQueries() {
         JsonNode projectsPage = client.get().uri("/api/projects/overview")
-                .header(HttpHeaders.COOKIE, session("u2")).exchange().expectStatus().isOk()
+                .header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002")).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody();
         String projectId = projectsPage.path("rows").get(0).path("project").path("id").asString();
-        assertThat(watchlists.matchesRecord("projects", json.readTree("{}"), "u2", projectId)).isTrue();
+        assertThat(watchlists.matchesRecord("projects", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", projectId)).isTrue();
 
         JsonNode categoriesPage = client.get().uri("/api/categories/overview")
-                .header(HttpHeaders.COOKIE, session("u2")).exchange().expectStatus().isOk()
+                .header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002")).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody();
         String categoryId = categoriesPage.path("nodes").get(0).path("categoryId").asString();
-        assertThat(watchlists.matchesRecord("categories", json.readTree("{}"), "u2", categoryId)).isTrue();
+        assertThat(watchlists.matchesRecord("categories", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", categoryId)).isTrue();
 
-        JsonNode mixesPage = client.get().uri("/api/mixes").header(HttpHeaders.COOKIE, session("u2"))
+        JsonNode mixesPage = client.get().uri("/api/mixes").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String mixId = mixesPage.get(0).path("id").asString();
-        assertThat(watchlists.matchesRecord("mixes", json.readTree("{}"), "u2", mixId)).isTrue();
+        assertThat(watchlists.matchesRecord("mixes", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", mixId)).isTrue();
 
         JsonNode intentionsPage = client.get().uri("/api/intentions/overview")
-                .header(HttpHeaders.COOKIE, session("u2")).exchange().expectStatus().isOk()
+                .header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002")).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody();
         String intentionId = intentionsPage.path("rows").get(0).path("intention").path("id").asString();
-        assertThat(watchlists.matchesRecord("intentions", json.readTree("{}"), "u2", intentionId)).isTrue();
+        assertThat(watchlists.matchesRecord("intentions", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", intentionId)).isTrue();
 
-        JsonNode tasksPage = client.get().uri("/api/tasks").header(HttpHeaders.COOKIE, session("u2"))
+        JsonNode tasksPage = client.get().uri("/api/tasks").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000002"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         JsonNode taskRun = tasksPage.path("running").isEmpty()
                 ? tasksPage.path("finished").get(0) : tasksPage.path("running").get(0);
         String runId = taskRun.path("id").asString();
-        assertThat(watchlists.matchesRecord("tasks", json.readTree("{}"), "u2", runId)).isTrue();
+        assertThat(watchlists.matchesRecord("tasks", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", runId)).isTrue();
     }
 
     // WATCH-model: a watchlist counts what its page shows under its filter now, entered or not.
     @Test
     void countsWhatEachPageMatchesNow() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String primary = createWatchlist(cookie, "Primary mix", "mixes", "{\"primary\":\"Primary\"}");
         String archived = createWatchlist(cookie, "Archived mixes", "mixes", "{\"state\":\"Archived\"}");
         JsonNode all = client.get().uri("/api/watchlists").header(HttpHeaders.COOKIE, cookie).exchange()
@@ -392,26 +392,26 @@ class WatchlistsTests {
         Map<String, Integer> counts = new java.util.LinkedHashMap<>();
         all.forEach(watchlist -> counts.put(watchlist.path("id").asString(), watchlist.path("itemCount").asInt()));
 
-        assertThat(counts).containsEntry("W-shared-5", 8)
-                .containsEntry("W-shared-7", 1)
-                .containsEntry("W-shared-8", 3)
-                .containsEntry("W-shared-9", 2)
-                .containsEntry("W-shared-10", 3)
-                .containsEntry("W-shared-11", 3)
-                .containsEntry("W-shared-12", 1)
-                .containsEntry("W-shared-13", 1)
-                .containsEntry("W-shared-14", 13)
-                .containsEntry("W-shared-15", 4)
-                .containsEntry("W-shared-17", 0)
-                .containsEntry("W-shared-18", 6)
-                .containsEntry("W-shared-19", 0)
+        assertThat(counts).containsEntry("ff000026-0000-7000-8000-9ed1130ef088", 8)
+                .containsEntry("ff000026-0000-7000-8000-74be0e49f9c9", 1)
+                .containsEntry("ff000026-0000-7000-8000-6b3e3957d937", 3)
+                .containsEntry("ff000026-0000-7000-8000-47c7438d9f5d", 2)
+                .containsEntry("ff000026-0000-7000-8000-f04fefd67757", 3)
+                .containsEntry("ff000026-0000-7000-8000-ad502550c0ef", 3)
+                .containsEntry("ff000026-0000-7000-8000-7b165fcf9aa9", 1)
+                .containsEntry("ff000026-0000-7000-8000-c1091ab07c45", 1)
+                .containsEntry("ff000026-0000-7000-8000-b05c107c588e", 13)
+                .containsEntry("ff000026-0000-7000-8000-7fafcee03e31", 4)
+                .containsEntry("ff000026-0000-7000-8000-781d0fe2ae7a", 0)
+                .containsEntry("ff000026-0000-7000-8000-0e55d2be4945", 6)
+                .containsEntry("ff000026-0000-7000-8000-ffce0e384d10", 0)
                 .containsEntry(primary, 1)
                 .containsEntry(archived, 0);
     }
 
     @Test
     void projectCategoryMixIntentionAndTaskEventsCreateTheirViewEntries() {
-        String cookie = session("u2");
+        String cookie = session("00000001-0000-7000-8000-000000000002");
         JsonNode projectsPage = client.get().uri("/api/projects/overview").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String projectId = projectsPage.path("rows").get(0).path("project").path("id").asString();
@@ -436,11 +436,11 @@ class WatchlistsTests {
                 "mixes", createOtherViewWatchlist(cookie, "Mix arrivals", "mixes"),
                 "intentions", createOtherViewWatchlist(cookie, "Intention arrivals", "intentions"),
                 "tasks", createOtherViewWatchlist(cookie, "Task arrivals", "tasks"));
-        recordMatchEvent("test-project-match", "project", projectId);
-        recordMatchEvent("test-category-match", "category", categoryId);
-        recordMatchEvent("test-mix-match", "mix", mixId);
-        recordMatchEvent("test-intention-match", "intention", intentionId);
-        recordMatchEvent("test-task-match", "run", runId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000001", "project", projectId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000002", "category", categoryId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000003", "mix", mixId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000004", "intention", intentionId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000005", "run", runId);
 
         runJobs();
 
@@ -453,23 +453,23 @@ class WatchlistsTests {
 
     @Test
     void iterationEventCreatesAValidationViewEntry() {
-        JsonNode page = client.get().uri("/api/validations").header(HttpHeaders.COOKIE, session("u8"))
+        JsonNode page = client.get().uri("/api/validations").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String iterationId = page.path("items").get(0).path("iteration").path("id").asString();
         events.record(new EventInput(EventCode.ITERATION_VERDICT_ACCEPTED, "iteration", iterationId, null,
-                new EventInput.User("u8"), "watchlist-validation-match", null,
+                new EventInput.User("00000001-0000-7000-8000-000000000008"), "watchlist-validation-match", null,
                 json.readTree("{\"defects\":[]}"), null));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='u8' "
-                + "AND watchlist_id='W-shared-5' AND record_id=? AND baseline=false", Integer.class,
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000008' "
+                + "AND watchlist_id='ff000026-0000-7000-8000-9ed1130ef088' AND record_id=? AND baseline=false", Integer.class,
                 iterationId)).isEqualTo(1);
     }
 
     @Test
     void listEventCreatesAListViewEntry() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode page = client.get().uri("/api/digitization-lists").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
         String listId = page.path("items").get(0).path("list").path("id").asString();
@@ -480,14 +480,14 @@ class WatchlistsTests {
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='u3' "
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000003' "
                 + "AND watchlist_id=? AND record_id=? AND baseline=false", Integer.class, watchlistId, listId))
                 .isEqualTo(1);
     }
 
     @Test
     void pushDeviceAnsweredGoneIsRemovedAfterThePushJob() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk();
         client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
@@ -499,17 +499,17 @@ class WatchlistsTests {
                 .path("items").get(0).path("document").path("id").asString();
         OffsetDateTime now = jdbc.queryForObject("SELECT at FROM test_clock WHERE id=true", OffsetDateTime.class);
         OffsetDateTime enteredAt = now.minusSeconds(31);
-        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id='u3'", now.minusSeconds(60));
+        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id='00000001-0000-7000-8000-000000000003'", now.minusSeconds(60));
         jdbc.update("INSERT INTO watchlist_entries (user_id,watchlist_id,record_id,entered_at,baseline,"
-                        + "filter_version,delivered_at) VALUES ('u3','W-u3-documents-1',?,?,false,1,'{}'::jsonb)",
+                        + "filter_version,delivered_at) VALUES ('00000001-0000-7000-8000-000000000003','ff000026-0000-7000-8000-10322b9e2b33',?,?,false,1,'{}'::jsonb)",
                 documentId, enteredAt);
         jdbc.update("UPDATE watchlist_viewers SET push=true,push_since=NULL,seen_at=NULL "
-                + "WHERE user_id='u3' AND watchlist_id='W-u3-documents-1'");
+                + "WHERE user_id='00000001-0000-7000-8000-000000000003' AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33'");
         jdbc.update("INSERT INTO watchlist_push_batches (id,user_id,watchlist_id,first_at,send_at,state) "
-                        + "VALUES ('WP-test','u3','W-u3-documents-1',?,?, 'waiting')",
+                        + "VALUES ('00000026-0000-7000-8000-000000000005','00000001-0000-7000-8000-000000000003','ff000026-0000-7000-8000-10322b9e2b33',?,?, 'waiting')",
                 enteredAt, now.minusSeconds(1));
         jdbc.update("INSERT INTO jobs (kind,due_at,payload,state,attempt) "
-                        + "VALUES ('watchlist.push',?,'{\"batchId\":\"WP-test\"}'::jsonb,'due',0)",
+                        + "VALUES ('watchlist.push',?,'{\"batchId\":\"00000026-0000-7000-8000-000000000005\"}'::jsonb,'due',0)",
                 now.minusSeconds(1));
 
         client.post().uri("/_engine/jobs/run").contentType(MediaType.APPLICATION_JSON).body(Map.of())
@@ -517,15 +517,15 @@ class WatchlistsTests {
 
         assertThat(jdbc.queryForMap("SELECT state,error FROM jobs WHERE kind='watchlist.push' ORDER BY id DESC LIMIT 1"))
                 .containsEntry("state", "done");
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_push_batches WHERE id='WP-test'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_push_batches WHERE id='00000026-0000-7000-8000-000000000005'", String.class))
                 .isEqualTo("sent");
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='u3'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='00000001-0000-7000-8000-000000000003'", Integer.class))
                 .isZero();
     }
 
     @Test
     void pushIsCapturedWithItsDevice() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk();
         client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
@@ -538,50 +538,50 @@ class WatchlistsTests {
                 .path("items").get(0).path("document").path("id").asString();
         OffsetDateTime now = currentTime();
         OffsetDateTime enteredAt = now.minusSeconds(31);
-        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id='u3'", now.minusSeconds(60));
-        insertEntry("u3", "W-u3-documents-1", documentId, enteredAt);
+        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id='00000001-0000-7000-8000-000000000003'", now.minusSeconds(60));
+        insertEntry("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33", documentId, enteredAt);
         jdbc.update("UPDATE watchlist_viewers SET push=true,push_since=NULL,seen_at=NULL "
-                + "WHERE user_id='u3' AND watchlist_id='W-u3-documents-1'");
+                + "WHERE user_id='00000001-0000-7000-8000-000000000003' AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33'");
         jdbc.update("INSERT INTO watchlist_push_batches (id,user_id,watchlist_id,first_at,send_at,state) "
-                        + "VALUES ('WP-live','u3','W-u3-documents-1',?,?, 'waiting')",
+                        + "VALUES ('00000026-0000-7000-8000-000000000006','00000001-0000-7000-8000-000000000003','ff000026-0000-7000-8000-10322b9e2b33',?,?, 'waiting')",
                 enteredAt, now.minusSeconds(1));
-        jobs.enqueue(dsl, "watchlist.push", now.minusSeconds(1).toInstant(), Map.of("batchId", "WP-live"));
+        jobs.enqueue(dsl, "watchlist.push", now.minusSeconds(1).toInstant(), Map.of("batchId", "00000026-0000-7000-8000-000000000006"));
 
         runJobs();
 
-        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_push_batches WHERE id='WP-live'", String.class))
+        assertThat(jdbc.queryForObject("SELECT state FROM watchlist_push_batches WHERE id='00000026-0000-7000-8000-000000000006'", String.class))
                 .isEqualTo("sent");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox WHERE channel='push'", Integer.class))
                 .isEqualTo(1);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='u3'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='00000001-0000-7000-8000-000000000003'", Integer.class))
                 .isEqualTo(1);
     }
 
     @Test
     void createsChangesViewsAndDeletesPersonalWatchlist() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String body = "{\"names\":{\"cs\":\"Osobní test\",\"en\":\"Personal test\"},\"view\":\"documents\","
                 + "\"filter\":{\"q\":\"unique-watchlist-test\"},\"audience\":{\"kind\":\"personal\"}}";
         client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, cookie).header("Accept-Language", "cs")
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isCreated()
                 .expectBody().jsonPath("$.name").isEqualTo("Osobní test").jsonPath("$.names.en")
                 .isEqualTo("Personal test").jsonPath("$.id").exists();
-        client.patch().uri("/api/watchlists/W-u3-documents-1/viewer").header(HttpHeaders.COOKIE, cookie)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/viewer").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"position\":2,\"channels\":{\"pi18\":true}}")
+                .body("{\"position\":2,\"channels\":{\"00000010-0000-7000-8000-000000000018\":true}}")
                 .exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$.channels.pi18.isOn").isEqualTo(true)
-                .jsonPath("$.channels.pi18.since").exists();
-        client.post().uri("/api/watchlists/W-u3-documents-1/seen").header(HttpHeaders.COOKIE, cookie)
+                .jsonPath("$.channels.00000010-0000-7000-8000-000000000018.isOn").isEqualTo(true)
+                .jsonPath("$.channels.00000010-0000-7000-8000-000000000018.since").exists();
+        client.post().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/seen").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.seenAt").exists();
-        client.delete().uri("/api/watchlists/W-u3-documents-1").header(HttpHeaders.COOKIE, cookie)
+        client.delete().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isNoContent();
     }
 
     @Test
     void newWatchlistTakesTheLastViewerPosition() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String body = "{\"names\":{\"en\":\"Last position test\"},\"view\":\"documents\","
                 + "\"filter\":{\"q\":\"last-position-test\"},"
                 + "\"audience\":{\"kind\":\"personal\"}}";
@@ -596,14 +596,14 @@ class WatchlistsTests {
 
     @Test
     void recordedReadsUsePositionsAfterEarlierUsersWatchlistsWereMaterialized() {
-        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("u3"))
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk();
 
-        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("u8"))
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[0].viewer.position").isEqualTo(0)
                 .jsonPath("$[1].viewer.position").isEqualTo(1)
-                .jsonPath("$[2].id").isEqualTo("W-u8-documents-1")
+                .jsonPath("$[2].id").isEqualTo("ff000026-0000-7000-8000-150c755ab27b")
                 .jsonPath("$[2].viewer.position").isEqualTo(15)
                 .jsonPath("$[3].viewer.position").isEqualTo(16)
                 .jsonPath("$[4].viewer.position").isEqualTo(17);
@@ -611,25 +611,25 @@ class WatchlistsTests {
 
     @Test
     void recordedAdminActionsKeepTheViewerPositionsCreatedBySeen() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String draft = "{\"names\":{\"en\":\"Recording watchlist\"},\"view\":\"documents\","
                 + "\"filter\":{\"q\":\"recording-watchlist-unique\"},"
                 + "\"audience\":{\"kind\":\"personal\"}}";
         client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isCreated();
-        client.patch().uri("/api/watchlists/W-u3-documents-1/viewer").header(HttpHeaders.COOKIE, cookie)
-                .contentType(MediaType.APPLICATION_JSON).body("{\"position\":2,\"channels\":{\"pi18\":true}}")
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/viewer").header(HttpHeaders.COOKIE, cookie)
+                .contentType(MediaType.APPLICATION_JSON).body("{\"position\":2,\"channels\":{\"00000010-0000-7000-8000-000000000018\":true}}")
                 .exchange().expectStatus().isOk();
-        client.post().uri("/api/watchlists/W-u3-documents-1/seen").header(HttpHeaders.COOKIE, cookie)
+        client.post().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/seen").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk();
 
         client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].id").isEqualTo("W-shared-1")
+                .jsonPath("$[0].id").isEqualTo("ff000026-0000-7000-8000-b4c877cae7f2")
                 .jsonPath("$[0].viewer.position").isEqualTo(1)
-                .jsonPath("$[1].id").isEqualTo("W-shared-2")
+                .jsonPath("$[1].id").isEqualTo("ff000026-0000-7000-8000-c831c8e53d5c")
                 .jsonPath("$[1].viewer.position").isEqualTo(2)
-                .jsonPath("$[2].id").isEqualTo("W-u3-documents-1")
+                .jsonPath("$[2].id").isEqualTo("ff000026-0000-7000-8000-10322b9e2b33")
                 .jsonPath("$[2].viewer.position").isEqualTo(2)
                 .jsonPath("$[3].viewer.position").isEqualTo(3)
                 .jsonPath("$[4].viewer.position").isEqualTo(4)
@@ -652,7 +652,7 @@ class WatchlistsTests {
         dsl.configuration().set(instrumented);
         try {
             long startedAt = System.nanoTime();
-            for (String userId : List.of("u3", "u8", "u2", "u4", "u5", "u10", "u9")) {
+            for (String userId : List.of("00000001-0000-7000-8000-000000000003", "00000001-0000-7000-8000-000000000008", "00000001-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000004", "00000001-0000-7000-8000-000000000005", "00000001-0000-7000-8000-000000000010", "00000001-0000-7000-8000-000000000009")) {
                 queries.set(0);
                 readDocumentWatchlists(userId, queries);
                 System.out.printf("watchlist GET %s: %d ms, %d SQL executions%n", userId,
@@ -670,14 +670,14 @@ class WatchlistsTests {
 
     @Test
     void rejectsBadPageFilterAndKeepsAudienceAndPermissionRefusals() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, cookie)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"names\":{\"en\":\"Bad\"},\"view\":\"documents\",\"filter\":{"
                         + "\"status\":\"Available\"},\"audience\":{\"kind\":\"personal\"}}")
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.type").isEqualTo("https://vera.mzk.cz/problems/watchlist.invalid_filter");
-        client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, session("u5"))
+        client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"names\":{\"en\":\"Personal\"},\"view\":\"documents\",\"filter\":{},"
                         + "\"audience\":{\"kind\":\"personal\"}}")
@@ -687,7 +687,7 @@ class WatchlistsTests {
 
     @Test
     void checksAudienceReachDuplicateAndEveryWatchlistActRefusal() {
-        String admin = session("u3");
+        String admin = session("00000001-0000-7000-8000-000000000003");
         String personal = "{\"names\":{\"en\":\"Recording watchlist\"},\"view\":\"documents\","
                 + "\"filter\":{\"q\":\"recording-watchlist-unique\"},"
                 + "\"audience\":{\"kind\":\"personal\"}}";
@@ -696,8 +696,8 @@ class WatchlistsTests {
                 + "\"audience\":{\"kind\":\"everyone\"}}";
         String reachSystem = system.substring(0, system.length() - 1) + ",\"watchlistId\":null}";
         client.get().uri("/api/watchlists?view=documents&mode=manage-system")
-                .header(HttpHeaders.COOKIE, session("u5")).exchange().expectStatus().isForbidden();
-        client.post().uri("/api/watchlists/reach").header(HttpHeaders.COOKIE, session("u5"))
+                .header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005")).exchange().expectStatus().isForbidden();
+        client.post().uri("/api/watchlists/reach").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(reachSystem).exchange().expectStatus().isForbidden();
         client.post().uri("/api/watchlists/reach").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON)
@@ -706,7 +706,7 @@ class WatchlistsTests {
                         + "\"audience\":{\"kind\":\"personal\"},\"watchlistId\":null}")
                 .exchange().expectStatus().isOk().expectBody().json("{\"userCount\":0,"
                         + "\"outOfViewCount\":0,\"duplicateCount\":0}");
-        client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, session("u5"))
+        client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(system).exchange()
                 .expectStatus().isForbidden().expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.manager_required");
@@ -723,43 +723,43 @@ class WatchlistsTests {
                         "\"audience\":{\"kind\":\"personal\"},\"copyOf\":\"missing\""))
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.source_unavailable");
-        client.patch().uri("/api/watchlists/W-u3-documents-1").header(HttpHeaders.COOKIE, admin)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON).body("{\"filter\":{\"status\":\"Available\"}}")
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.invalid_filter");
-        client.patch().uri("/api/watchlists/W-u3-documents-1").header(HttpHeaders.COOKIE, admin)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk();
-        client.patch().uri("/api/watchlists/W-u3-documents-1/viewer").header(HttpHeaders.COOKIE, admin)
-                .contentType(MediaType.APPLICATION_JSON).body("{\"channels\":{\"pi18\":\"yes\"}}")
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33/viewer").header(HttpHeaders.COOKIE, admin)
+                .contentType(MediaType.APPLICATION_JSON).body("{\"channels\":{\"00000010-0000-7000-8000-000000000018\":\"yes\"}}")
                 .exchange().expectStatus().isEqualTo(422);
-        client.patch().uri("/api/watchlists/W-shared-1").header(HttpHeaders.COOKIE, admin)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-b4c877cae7f2").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"audience\":{\"kind\":\"personal\"}}")
                 .exchange().expectStatus().isEqualTo(409).expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.system_to_personal");
-        client.patch().uri("/api/watchlists/W-u3-documents-1").header(HttpHeaders.COOKIE, admin)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-10322b9e2b33").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"audience\":{\"kind\":\"everyone\"}}")
                 .exchange().expectStatus().isEqualTo(409).expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.personal_to_system");
-        client.patch().uri("/api/watchlists/W-u3-documents-2").header(HttpHeaders.COOKIE, admin)
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-49dcd7a68e21").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body("{\"filter\":{\"priority\":\"Urgent,High\",\"copy\":\"None\"}}")
                 .exchange().expectStatus().isEqualTo(409).expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.already_saved");
-        client.patch().uri("/api/watchlists/W-shared-2").header(HttpHeaders.COOKIE, session("u8"))
+        client.patch().uri("/api/watchlists/ff000026-0000-7000-8000-c831c8e53d5c").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .contentType(MediaType.APPLICATION_JSON).body("{\"names\":{\"en\":\"Changed\"}}")
                 .exchange().expectStatus().isForbidden().expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.manager_required");
-        client.delete().uri("/api/watchlists/W-shared-2").header(HttpHeaders.COOKIE, session("u8"))
+        client.delete().uri("/api/watchlists/ff000026-0000-7000-8000-c831c8e53d5c").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isForbidden().expectBody().jsonPath("$.type")
                 .isEqualTo("https://vera.mzk.cz/problems/watchlist.manager_required");
     }
 
     @Test
     void sharedWatchlistIsOnlyListedForItsAudience() {
-        jdbc.update("UPDATE watchlists SET audience = '{\"kind\":\"some\",\"groupIds\":[\"g1\"],\"roleIds\":[]}'::jsonb WHERE id='W-shared-1'");
-        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("u4"))
+        jdbc.update("UPDATE watchlists SET audience = '{\"kind\":\"some\",\"groupIds\":[\"00000003-0000-7000-8000-000000000001\"],\"roleIds\":[]}'::jsonb WHERE id='ff000026-0000-7000-8000-b4c877cae7f2'");
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000004"))
                 .exchange().expectStatus().isOk().expectBody().json("[]");
     }
 
@@ -787,8 +787,8 @@ class WatchlistsTests {
         jdbc.update("INSERT INTO hook_events (id,code,subject_kind,subject_id,occurred_at,correlation_id,"
                         + "cause,actor,changes) VALUES (?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?::jsonb)",
                 eventId, "test." + subjectKind + ".matched", subjectKind, subjectId, at,
-                "test-match-" + eventId, "{\"kind\":\"act\",\"act\":\"test\",\"run\":null}",
-                "{\"kind\":\"person\",\"id\":\"u2\",\"name\":null}", "[]");
+                eventId, "{\"kind\":\"act\",\"act\":\"test\",\"run\":null}",
+                "{\"kind\":\"person\",\"id\":\"00000001-0000-7000-8000-000000000002\",\"name\":null}", "[]");
         jobs.enqueue(dsl, "watchlist.match", at.toInstant(), Map.of("eventId", eventId));
     }
 

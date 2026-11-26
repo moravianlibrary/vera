@@ -88,7 +88,7 @@ class ListGeneratorFakesTests {
 
     @Test
     void tenPercentToleranceIsReadFromConfiguration() throws IOException {
-        jdbc.update("UPDATE plugin_instances SET configuration=?::jsonb WHERE id='pi14'",
+        jdbc.update("UPDATE plugin_instances SET configuration=?::jsonb WHERE id='00000010-0000-7000-8000-000000000014'",
                 "{\"tolerance\":\"10%\",\"order\":\"priority,asked\"}");
         assertCase("tolerance-ten-percent");
     }
@@ -105,13 +105,13 @@ class ListGeneratorFakesTests {
 
     @Test
     void bothBaseGeneratorInstancesAreEnabledAndLoadable() {
-        assertThat(jdbc.queryForObject("SELECT is_enabled FROM plugin_instances WHERE id='pi14'",
+        assertThat(jdbc.queryForObject("SELECT is_enabled FROM plugin_instances WHERE id='00000010-0000-7000-8000-000000000014'",
                 Boolean.class)).isTrue();
-        assertThat(jdbc.queryForObject("SELECT is_enabled FROM plugin_instances WHERE id='pi15'",
+        assertThat(jdbc.queryForObject("SELECT is_enabled FROM plugin_instances WHERE id='00000010-0000-7000-8000-000000000015'",
                 Boolean.class)).isTrue();
-        GenerateAnswer priority = answer(calls.call("pi14", ListGenerator.class, "generate",
+        GenerateAnswer priority = answer(calls.call("00000010-0000-7000-8000-000000000014", ListGenerator.class, "generate",
                 (plugin, context) -> plugin.generate(context, emptyInput())));
-        GenerateAnswer advisor = answer(calls.call("pi15", ListGenerator.class, "generate",
+        GenerateAnswer advisor = answer(calls.call("00000010-0000-7000-8000-000000000015", ListGenerator.class, "generate",
                 (plugin, context) -> plugin.generate(context, emptyInput())));
         assertThat(priority).isNotNull();
         assertThat(advisor).isNotNull();
@@ -128,7 +128,7 @@ class ListGeneratorFakesTests {
         }
         GenerateInput input = input(root.path("input"));
         boolean advisor = root.path("isAdvisor").asBoolean();
-        String instance = advisor ? "pi15" : "pi14";
+        String instance = advisor ? "00000010-0000-7000-8000-000000000015" : "00000010-0000-7000-8000-000000000014";
         GenerateAnswer expected = answer(root.path("answer"));
         GenerateAnswer actual = answer(calls.call(instance, ListGenerator.class, "generate",
                 (plugin, context) -> plugin.generate(context, input)));
@@ -175,7 +175,7 @@ class ListGeneratorFakesTests {
     }
 
     private Iteration iteration(JsonNode value) {
-        return new Iteration(value.path("id").asString(), "D1", 1, "R1",
+        return new Iteration(value.path("id").asString(), "00000016-0000-7000-8000-000000000001", 1, "00000017-0000-7000-8000-000000000001",
                 value.path("categoryId").asString(), value.path("priority").asString(), null,
                 "Ready", null, null);
     }

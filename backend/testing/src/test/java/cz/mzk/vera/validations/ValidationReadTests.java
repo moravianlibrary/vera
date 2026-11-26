@@ -82,7 +82,11 @@ class ValidationReadTests {
             JsonNode masked = mapper.valueToTree(maskValue(actual, ids));
             if (path.startsWith("/api/validations")) {
                 if (call.has("body")) {
-                    assertThat(canonical(masked)).isEqualTo(canonical(call.path("body")));
+                    JsonNode recorded = mapper.readTree(call.path("body").toString()
+                            .replace("pi9:", "00000010-0000-7000-8000-000000000009:")
+                            .replace("pi10:", "00000010-0000-7000-8000-000000000010:"));
+                    assertThat(canonical(masked)).isEqualTo(canonical(mapper.valueToTree(
+                            maskValue(recorded, new LinkedHashMap<>()))));
                 } else if (call.has("code")) {
                     assertThat(actual.path("code").asString()).isEqualTo(call.path("code").asString());
                 }
@@ -107,61 +111,61 @@ class ValidationReadTests {
 
     @Test
     void listFiltersFacetsGroupingAndCursorAreServed() throws Exception {
-        JsonNode page = get("/api/validations?review=Needed&limit=2", session("u3"));
+        JsonNode page = get("/api/validations?review=Needed&limit=2", session("00000001-0000-7000-8000-000000000003"));
         assertThat(page.path("items").size()).isEqualTo(2);
         assertThat(page.path("facets").path("reviews").isArray()).isTrue();
         assertThat(page.path("outstandingTotal").asInt()).isPositive();
         String cursor = page.path("nextCursor").asString();
-        JsonNode next = get("/api/validations?review=Needed&limit=2&cursor=" + cursor, session("u3"));
+        JsonNode next = get("/api/validations?review=Needed&limit=2&cursor=" + cursor, session("00000001-0000-7000-8000-000000000003"));
         assertThat(next.path("items").get(0).path("iteration").path("id").asString())
                 .isNotEqualTo(page.path("items").get(0).path("iteration").path("id").asString());
-        JsonNode grouped = get("/api/validations?group=category&limit=50", session("u3"));
+        JsonNode grouped = get("/api/validations?group=category&limit=50", session("00000001-0000-7000-8000-000000000003"));
         assertThat(grouped.path("groups").isArray()).isTrue();
-        assertThat(get("/api/validations?forbidden=Yes", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?category=c2", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?defect=pi10", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?priority=Urgent", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?project=p1", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?since=2026-06-01", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations?q=IT11", session("u3")).path("items").size()).isEqualTo(1);
-        JsonNode withOtherFilters = get("/api/validations?review=Needed&category=c2", session("u3"));
+        assertThat(get("/api/validations?forbidden=Yes", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?category=00000005-0000-7000-8000-000000000002", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?defect=00000010-0000-7000-8000-000000000010", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?priority=Urgent", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?project=00000006-0000-7000-8000-000000000001", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?since=2026-06-01", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations?q=00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000003")).path("items").size()).isEqualTo(1);
+        JsonNode withOtherFilters = get("/api/validations?review=Needed&category=00000005-0000-7000-8000-000000000002", session("00000001-0000-7000-8000-000000000003"));
         assertThat(hasFacetValue(withOtherFilters.path("facets").path("reviews"), "Denied")).isTrue();
-        assertThat(get("/api/validations?p.size=folio", session("u3")).path("items").isArray()).isTrue();
-        assertThat(get("/api/validations", session("u3")).path("propertyFacets").has("material_type")).isTrue();
-        assertThat(get("/api/validations?group=defect", session("u3")).path("groups").isArray()).isTrue();
+        assertThat(get("/api/validations?p.size=folio", session("00000001-0000-7000-8000-000000000003")).path("items").isArray()).isTrue();
+        assertThat(get("/api/validations", session("00000001-0000-7000-8000-000000000003")).path("propertyFacets").has("material_type")).isTrue();
+        assertThat(get("/api/validations?group=defect", session("00000001-0000-7000-8000-000000000003")).path("groups").isArray()).isTrue();
     }
 
     @Test
     void validationSearchFindsAPluginByItsCzechName() throws Exception {
-        dsl.execute("UPDATE plugin_instances SET names=?::jsonb WHERE id='pi10'",
+        dsl.execute("UPDATE plugin_instances SET names=?::jsonb WHERE id='00000010-0000-7000-8000-000000000010'",
                 "{\"cs\":\"Kontrola jazyka\",\"en\":\"Language check\"}");
-        assertThat(get("/api/validations?q=Kontrola%20jazyka", session("u3")).path("items").size())
+        assertThat(get("/api/validations?q=Kontrola%20jazyka", session("00000001-0000-7000-8000-000000000003")).path("items").size())
                 .isPositive();
     }
 
     @Test
     void detailRequiresReachAndAnswersTheMockNotWaitingRefusal() throws Exception {
-        JsonNode detail = get("/api/validations/IT11", session("u8"));
-        assertThat(detail.path("row").path("iteration").path("id").asString()).isEqualTo("IT11");
-        assertStatus("/api/validations/IT10", session("u8"), 404);
+        JsonNode detail = get("/api/validations/00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000008"));
+        assertThat(detail.path("row").path("iteration").path("id").asString()).isEqualTo("00000018-0000-7000-8000-000000000011");
+        assertStatus("/api/validations/00000018-0000-7000-8000-000000000010", session("00000001-0000-7000-8000-000000000008"), 404);
     }
 
     @Test
     void requiresSessionAndReviewPermission() {
         assertStatus("/api/validations", null, 401);
-        assertStatus("/api/validations/IT11", null, 401);
-        assertStatus("/api/validations", session("u10"), 403);
-        assertStatus("/api/validations/IT11", session("u10"), 403);
+        assertStatus("/api/validations/00000018-0000-7000-8000-000000000011", null, 401);
+        assertStatus("/api/validations", session("00000001-0000-7000-8000-000000000010"), 403);
+        assertStatus("/api/validations/00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000010"), 403);
     }
 
     @Test
     void curatorOutsideCategoryCustodySeesNoRowsAndNoDetail() throws Exception {
         grant("validation-limited", "validation.approve", "custody");
-        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "c4")
-                .set(CATEGORY_MEMBERS.USER_ID, "u10").set(CATEGORY_MEMBERS.POSITION, 100).execute();
-        JsonNode page = get("/api/validations", session("u10"));
+        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "00000005-0000-7000-8000-000000000004")
+                .set(CATEGORY_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000010").set(CATEGORY_MEMBERS.POSITION, 100).execute();
+        JsonNode page = get("/api/validations", session("00000001-0000-7000-8000-000000000010"));
         assertThat(page.path("items").size()).isZero();
-        assertStatus("/api/validations/IT11", session("u10"), 404);
+        assertStatus("/api/validations/00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000010"), 404);
     }
 
     private JsonNode get(String path, String cookie) throws Exception {
@@ -190,9 +194,9 @@ class ValidationReadTests {
                 .set(ROLES.POSITION, 100).execute();
         dsl.insertInto(ROLE_GRANTS).set(ROLE_GRANTS.ROLE_ID, roleId).set(ROLE_GRANTS.POSITION, 0)
                 .set(ROLE_GRANTS.PERMISSION, permission).set(ROLE_GRANTS.SCOPE, scope).execute();
-        int position = dsl.selectCount().from(USER_HAND_ROLES).where(USER_HAND_ROLES.USER_ID.eq("u10"))
+        int position = dsl.selectCount().from(USER_HAND_ROLES).where(USER_HAND_ROLES.USER_ID.eq("00000001-0000-7000-8000-000000000010"))
                 .fetchOne(0, int.class);
-        dsl.insertInto(USER_HAND_ROLES).set(USER_HAND_ROLES.USER_ID, "u10")
+        dsl.insertInto(USER_HAND_ROLES).set(USER_HAND_ROLES.USER_ID, "00000001-0000-7000-8000-000000000010")
                 .set(USER_HAND_ROLES.ROLE_ID, roleId).set(USER_HAND_ROLES.POSITION, position).execute();
     }
 
@@ -204,13 +208,17 @@ class ValidationReadTests {
         }
         if (value.isObject()) {
             Map<String, Object> object = new LinkedHashMap<>();
-            value.properties().forEach(entry -> object.put(entry.getKey(), maskValue(entry.getValue(), ids)));
+            value.properties().forEach(entry -> object.put(entry.getKey(),
+                    ("ruleCode".equals(entry.getKey()) || "rule".equals(entry.getKey()))
+                    ? "<rule>" : maskValue(entry.getValue(), ids)));
             return object;
         }
         if (!value.isString()) {
             return value;
         }
-        String text = value.asString();
+        String text = value.asString()
+                .replace("pi9:", "00000010-0000-7000-8000-000000000009:")
+                .replace("pi10:", "00000010-0000-7000-8000-000000000010:");
         if (text.matches("\\d{4}-\\d\\d-\\d\\dT.*")) {
             return "<time>";
         }

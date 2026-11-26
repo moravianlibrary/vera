@@ -16,32 +16,32 @@ import java.util.Map;
 import org.junit.jupiter.api.Test;
 
 class JqCustodyTests {
-    private static final Request REQUEST = new Request("r1", "d1", "u1", Instant.parse("2026-01-01T00:00:00Z"),
-            "reason", "b1", "p3", "Moravica", null, "Pending");
-    private static final Document DOCUMENT = new Document("d1", "MZK01-001", null,
+    private static final Request REQUEST = new Request("r1", "00000009-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000001", Instant.parse("2026-01-01T00:00:00Z"),
+            "reason", "b1", "00000006-0000-7000-8000-000000000003", "Moravica", null, "Pending");
+    private static final Document DOCUMENT = new Document("00000009-0000-7000-8000-000000000001", "MZK01-001", null,
             "A title", "Periodical", null);
 
     @Test
     void trueConditionAnswersThePickedCustody() {
-        PlaceAnswer answer = evaluate(".document.type == \"Periodical\"", "pc1");
+        PlaceAnswer answer = evaluate(".document.type == \"Periodical\"", "00000004-0000-7000-8000-000000000001");
 
-        assertEquals(java.util.List.of("pc1"), answer.custodies());
+        assertEquals(java.util.List.of("00000004-0000-7000-8000-000000000001"), answer.custodies());
     }
 
     @Test
     void falseConditionAnswersNoCustody() {
-        PlaceAnswer answer = evaluate(".document.type == \"Map\"", "pc1");
+        PlaceAnswer answer = evaluate(".document.type == \"Map\"", "00000004-0000-7000-8000-000000000001");
 
         assertEquals(java.util.List.of(), answer.custodies());
     }
 
     @Test
     void projectNameIsAvailableAsProjectAndRecordIsNull() {
-        PlaceAnswer project = evaluate(".request.project == \"Moravica\"", "pc3");
-        PlaceAnswer record = evaluate(".record == null", "pc1");
+        PlaceAnswer project = evaluate(".request.project == \"Moravica\"", "00000004-0000-7000-8000-000000000003");
+        PlaceAnswer record = evaluate(".record == null", "00000004-0000-7000-8000-000000000001");
 
-        assertEquals(java.util.List.of("pc3"), project.custodies());
-        assertEquals(java.util.List.of("pc1"), record.custodies());
+        assertEquals(java.util.List.of("00000004-0000-7000-8000-000000000003"), project.custodies());
+        assertEquals(java.util.List.of("00000004-0000-7000-8000-000000000001"), record.custodies());
     }
 
     @Test
@@ -54,7 +54,7 @@ class JqCustodyTests {
     @Test
     void invalidExpressionFailsTheCall() {
         assertThrows(IllegalArgumentException.class, () ->
-                evaluate(".document.type ==", "pc1"));
+                evaluate(".document.type ==", "00000004-0000-7000-8000-000000000001"));
     }
 
     private PlaceAnswer evaluate(String expression, String custodyId) {
@@ -64,7 +64,7 @@ class JqCustodyTests {
 
     private record TestContext(Map<String, String> configuration) implements PluginContext {
         @Override
-        public String instanceId() { return "pi25"; }
+        public String instanceId() { return "00000010-0000-7000-8000-000000000025"; }
         @Override
         public Map<String, String> secrets() { return Map.of(); }
         @Override

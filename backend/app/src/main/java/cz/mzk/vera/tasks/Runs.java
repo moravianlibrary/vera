@@ -56,13 +56,12 @@ public class Runs {
     private String start(String what, String instanceId, String coreName,
             Map<String, Object> trigger, String startedBy, String rerunOf,
             List<RunSets.Target> targets, List<RunSets.PlacementTarget> placementTargets) {
-        int highest = dsl.select(RUNS.ID).from(RUNS).fetch(RUNS.ID).stream()
-                .map(idValue -> Integer.parseInt(idValue.substring(2)))
-                .mapToInt(Integer::intValue).max().orElse(0);
-        String id = "T-" + (highest + 1);
+        String id = cz.mzk.vera.ids.Ids.next();
+        long number = (Long) dsl.fetchValue("select nextval('run_numbers')");
         OffsetDateTime now = clock.instant().atOffset(ZoneOffset.UTC);
         dsl.insertInto(RUNS)
                 .set(RUNS.ID, id)
+                .set(RUNS.NUMBER, number)
                 .set(RUNS.WHAT, what)
                 .set(RUNS.INSTANCE_ID, instanceId)
                 .set(RUNS.CORE_NAME, coreName)
@@ -105,7 +104,7 @@ public class Runs {
         dsl.insertInto(RUN_LOG)
                 .set(RUN_LOG.RUN_ID, id)
                 .set(RUN_LOG.AT, now)
-                .set(RUN_LOG.TEXT, id + " started — " + what + " (" + triggerWords + ")")
+                .set(RUN_LOG.TEXT, "T-%d started — %s (%s)".formatted(number, what, triggerWords))
                 .set(RUN_LOG.IS_ERROR, false)
                 .set(RUN_LOG.POSITION, 0)
                 .execute();

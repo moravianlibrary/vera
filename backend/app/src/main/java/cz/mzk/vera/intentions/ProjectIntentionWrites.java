@@ -1,11 +1,11 @@
 package cz.mzk.vera.intentions;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
 
 import static org.jooq.impl.DSL.coalesce;
 import static org.jooq.impl.DSL.max;
 
-import cz.mzk.vera.session.RecordIds;
 
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
@@ -27,7 +27,7 @@ public class ProjectIntentionWrites {
     public String create(
             String projectId, String name, String startsOn, String endsOn, Integer targetPages) {
         List<String> ids = dsl.select(INTENTIONS.ID).from(INTENTIONS).fetch(INTENTIONS.ID);
-        String id = RecordIds.next("i", ids);
+        String id = Ids.next();
         int position =
                 dsl.select(coalesce(max(INTENTIONS.POSITION), -1).add(1))
                         .from(INTENTIONS)
@@ -93,7 +93,7 @@ public class ProjectIntentionWrites {
             Integer mixRevision,
             String templateId) {
         List<String> ids = tx.select(INTENTIONS.ID).from(INTENTIONS).fetch(INTENTIONS.ID);
-        String id = RecordIds.next("i", ids);
+        String id = Ids.next();
         int position =
                 tx.select(coalesce(max(INTENTIONS.POSITION), -1).add(1))
                         .from(INTENTIONS)

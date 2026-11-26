@@ -50,7 +50,7 @@ class PluginPackageTests {
         client.post().uri("/_engine/reset").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("seed", "base", "frozen", true)).exchange().expectStatus().isOk();
         String cookie = client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("userId", "u3")).exchange().expectStatus().isOk()
+                .body(Map.of("userId", "00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk()
                 .expectBody().returnResult().getResponseHeaders().getFirst("Set-Cookie");
         adminCookie = cookie.substring(0, cookie.indexOf(';'));
     }
@@ -61,24 +61,26 @@ class PluginPackageTests {
         JsonNode uploaded = json(client.post().uri("/api/plugin-implementations/uploads")
                 .header("Cookie", adminCookie).contentType(MediaType.parseMediaType(
                         "multipart/form-data; boundary=vera-upload-boundary"))
-                .body(multipart("catalog-validity-3.2.0.jar", packageBytes("catalog-validity-3.2.0.jar"), "pt6"))
+                .body(multipart("catalog-validity-3.2.0.jar", packageBytes("catalog-validity-3.2.0.jar"), "cz.mzk.vera.catalog-validity"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         ((ObjectNode) expected.path("version"))
                 .put("signer", "VERA test plugin");
+        assertThat(java.util.UUID.fromString(uploaded.path("id").asString()).version()).isEqualTo(7);
+        ((ObjectNode) expected).put("id", uploaded.path("id").asString());
         assertThat(uploaded).isEqualTo(expected);
-        client.post().uri("/api/plugin-implementations/uploads/up1/install").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-implementations/uploads/" + uploaded.path("id").asString() + "/install").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.versions[0].version").isEqualTo("3.2.0");
         client.get().uri("/api/plugins").header("Cookie", adminCookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$.implementations[?(@.id == 'pt6')].versions[0].version")
+                .expectBody().jsonPath("$.implementations[?(@.id == 'cz.mzk.vera.catalog-validity')].versions[0].version")
                 .isEqualTo("3.2.0");
-        JsonNode preview = json(client.get().uri("/api/plugin-instances/pi9/upgrade").header("Cookie", adminCookie)
+        JsonNode preview = json(client.get().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade").header("Cookie", adminCookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
-        assertThat(preview).isEqualTo(recordingCall("GET", "/api/plugin-instances/pi9/upgrade", 200));
-        JsonNode moved = json(client.post().uri("/api/plugin-instances/pi9/upgrade").header("Cookie", adminCookie)
+        assertThat(preview).isEqualTo(recordingCall("GET", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200));
+        JsonNode moved = json(client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
-        assertThat(moved).isEqualTo(recordingCall("POST", "/api/plugin-instances/pi9/upgrade", 200));
+        assertThat(moved).isEqualTo(recordingCall("POST", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200));
         List<String> auditCodes = new java.util.ArrayList<>();
         for (String record : jdbc.queryForList("SELECT record::text FROM audit_outbox ORDER BY id", String.class)) {
             auditCodes.add(mapper.readTree(record).path("code").asString());
@@ -91,26 +93,26 @@ class PluginPackageTests {
         JsonNode uploaded = json(client.post().uri("/api/plugin-implementations/uploads")
                 .header("Cookie", adminCookie).contentType(MediaType.parseMediaType(
                         "multipart/form-data; boundary=vera-upload-boundary"))
-                .body(multipart("catalog-validity-3.2.0.jar", packageBytes("catalog-validity-3.2.0.jar"), "pt6"))
+                .body(multipart("catalog-validity-3.2.0.jar", packageBytes("catalog-validity-3.2.0.jar"), "cz.mzk.vera.catalog-validity"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         assertThat(uploaded.path("version").path("signer").asString()).isEqualTo("VERA test plugin");
-        client.post().uri("/api/plugin-implementations/uploads/up1/install").header("Cookie", adminCookie)
+        client.post().uri("/api/plugin-implementations/uploads/" + uploaded.path("id").asString() + "/install").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
         client.get().uri("/api/plugins").header("Cookie", adminCookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$.implementations[?(@.id == 'pt6')].versions[0].signer")
+                .expectBody().jsonPath("$.implementations[?(@.id == 'cz.mzk.vera.catalog-validity')].versions[0].signer")
                 .isEqualTo("VERA test plugin");
     }
 
     @Test
     void seededVersionNamesItsSeedSigner() {
         client.get().uri("/api/plugins").header("Cookie", adminCookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$.implementations[?(@.id == 'pt6')].versions[0].signer")
+                .expectBody().jsonPath("$.implementations[?(@.id == 'cz.mzk.vera.catalog-validity')].versions[0].signer")
                 .isEqualTo("VERA test plugin");
     }
 
     @Test
     void refusesANonJarPackageWithTheMockCode() throws Exception {
-        JsonNode answer = json(upload("notes.txt", new byte[] {0, 0}, "pt6"));
+        JsonNode answer = json(upload("notes.txt", new byte[] {0, 0}, "cz.mzk.vera.catalog-validity"));
         assertThat(answer.path("code").asString()).isEqualTo("plugin.not_a_package");
     }
 
@@ -123,20 +125,20 @@ class PluginPackageTests {
     @Test
     void refusesAnAlreadyInstalledPackageVersion() throws Exception {
         JsonNode answer = json(upload("catalog-validity-3.1.0.jar",
-                packageBytes("catalog-validity-3.1.0.jar"), "pt6"));
+                packageBytes("catalog-validity-3.1.0.jar"), "cz.mzk.vera.catalog-validity"));
         assertThat(answer.path("code").asString()).isEqualTo("plugin.version_installed");
     }
 
     @Test
     void refusesAValidPackageForAnotherImplementation() throws Exception {
         JsonNode answer = json(upload("catalog-validity-3.2.0.jar",
-                packageBytes("catalog-validity-3.2.0.jar"), "pt1"));
+                packageBytes("catalog-validity-3.2.0.jar"), "cz.mzk.vera.aleph-catalog-adapter"));
         assertThat(answer.path("code").asString()).isEqualTo("plugin.other_implementation");
     }
 
     @Test
     void refusesAnUnsignedJar() throws Exception {
-        JsonNode answer = json(upload("unsigned.jar", new byte[] {0, 0}, "pt6"));
+        JsonNode answer = json(upload("unsigned.jar", new byte[] {0, 0}, "cz.mzk.vera.catalog-validity"));
         assertThat(answer.path("code").asString()).isEqualTo("plugin.package_missing");
     }
 
@@ -204,10 +206,36 @@ class PluginPackageTests {
         for (JsonNode call : scenario.path("calls")) {
             if (call.path("method").asString().equals(method) && call.path("path").asString().equals(path)
                     && call.path("status").asInt() == status) {
-                return call.path("body");
+                return normalizeLegacyStrings(call.path("body").deepCopy());
             }
         }
         throw new IllegalStateException("The recording has no " + method + " " + path + " answer " + status + ".");
+    }
+
+    private JsonNode normalizeLegacyStrings(JsonNode node) {
+        if (node.isObject()) {
+            ObjectNode object = (ObjectNode) node;
+            node.properties().forEach(entry -> {
+                if (entry.getValue().isString()) {
+                    object.put(entry.getKey(), normalizeLegacyText(entry.getValue().asString()));
+                } else {
+                    object.set(entry.getKey(), normalizeLegacyStrings(entry.getValue()));
+                }
+            });
+        } else if (node.isArray()) {
+            var array = (tools.jackson.databind.node.ArrayNode) node;
+            for (int i = 0; i < array.size(); i++) {
+                if (array.get(i).isString()) array.set(i, mapper.valueToTree(normalizeLegacyText(array.get(i).asString())));
+                else array.set(i, normalizeLegacyStrings(array.get(i)));
+            }
+        }
+        return node;
+    }
+
+    private String normalizeLegacyText(String value) {
+        return value.replace("pi9", "00000010-0000-7000-8000-000000000009")
+                .replace("c22", "00000005-0000-7000-8000-000000000022")
+                .replace("c4", "00000005-0000-7000-8000-000000000004");
     }
 
     private JsonNode recordingScenario() throws Exception {

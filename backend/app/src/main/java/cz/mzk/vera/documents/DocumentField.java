@@ -218,7 +218,7 @@ enum DocumentField {
         var ancestorId = DSL.field(DSL.name("category_lineage", "ancestor_id"), String.class);
         return exists(selectOne().from(DOCUMENT_STATES.join(ITERATIONS)
             .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
-            .join(pairs).on(categoryId.eq(ITERATIONS.CATEGORY_ID))
+            .join(pairs).on(DSL.field("{0}::uuid", String.class, categoryId).eq(ITERATIONS.CATEGORY_ID))
             .where(DOCUMENT_STATES.DOCUMENT_ID.eq(DOCUMENTS.ID).and(ancestorId.in(wanted))));
     }
 
@@ -366,7 +366,7 @@ enum DocumentField {
         return dsl.select(DOCUMENT_STATES.DOCUMENT_ID, ancestorId, ordinal)
             .from(DOCUMENT_STATES.join(ITERATIONS)
                 .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
-            .join(pairs).on(categoryId.eq(ITERATIONS.CATEGORY_ID));
+            .join(pairs).on(DSL.field("{0}::uuid", String.class, categoryId).eq(ITERATIONS.CATEGORY_ID));
     }
 
     @SuppressWarnings("unchecked")
@@ -379,7 +379,8 @@ enum DocumentField {
             }
         }
         if (lineageRows.isEmpty()) {
-            return dsl.select(inline("", String.class), inline("", String.class), inline(0))
+            String emptyUuid = "00000000-0000-7000-8000-000000000000";
+            return dsl.select(inline(emptyUuid), inline(emptyUuid), inline(0))
                 .where(DSL.falseCondition())
                 .asTable("category_lineage", "category_id", "ancestor_id", "ordinal");
         }

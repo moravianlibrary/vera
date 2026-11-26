@@ -482,10 +482,15 @@ public class WatchlistQueries {
         for (WatchlistsRecord row : rows) {
             baselineByWatchlist.put(row.getId(), userId + ":" + row.getId() + ":" + row.getFilterVersion());
         }
-        Set<String> baselineIds = new HashSet<>(baselineByWatchlist.values());
-        Set<String> existingBaselines = new HashSet<>(dsl.select(WATCHLIST_BASELINES.ID)
-                .from(WATCHLIST_BASELINES).where(WATCHLIST_BASELINES.ID.in(baselineIds))
-                .fetch(WATCHLIST_BASELINES.ID));
+        Set<String> existingBaselines = new HashSet<>();
+        for (WatchlistsRecord row : rows) {
+            if (dsl.fetchExists(dsl.selectOne().from(WATCHLIST_BASELINES)
+                    .where(WATCHLIST_BASELINES.USER_ID.eq(userId))
+                    .and(WATCHLIST_BASELINES.WATCHLIST_ID.eq(row.getId()))
+                    .and(WATCHLIST_BASELINES.FILTER_VERSION.eq(row.getFilterVersion())))) {
+                existingBaselines.add(baselineByWatchlist.get(row.getId()));
+            }
+        }
         Map<String, OffsetDateTime> seenAtByWatchlist = new HashMap<>();
         viewerRows.stream().filter(row -> row.getUserId().equals(userId))
                 .forEach(row -> seenAtByWatchlist.put(row.getWatchlistId(), row.getSeenAt()));

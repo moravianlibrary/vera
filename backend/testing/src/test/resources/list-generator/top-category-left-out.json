@@ -8,7 +8,7 @@
     "hasMix": true,
     "leaves": [
       {
-        "id": "c1",
+        "id": "00000005-0000-7000-8000-000000000001",
         "name": "North",
         "parentId": "top",
         "topCategoryId": "top",
@@ -16,7 +16,7 @@
         "nodeId": null
       },
       {
-        "id": "c2",
+        "id": "00000005-0000-7000-8000-000000000002",
         "name": "South",
         "parentId": "top",
         "topCategoryId": "top",
@@ -29,7 +29,7 @@
       {
         "iteration": {
           "id": "a",
-          "categoryId": "c1",
+          "categoryId": "00000005-0000-7000-8000-000000000001",
           "priority": "Normal"
         },
         "pages": 40,
@@ -50,12 +50,12 @@
     "spreadCount": 0,
     "shortfalls": [
       {
-        "categoryId": "c1",
+        "categoryId": "00000005-0000-7000-8000-000000000001",
         "pages": 50,
         "cause": "leftOut"
       },
       {
-        "categoryId": "c2",
+        "categoryId": "00000005-0000-7000-8000-000000000002",
         "pages": 50,
         "cause": "leftOut"
       }

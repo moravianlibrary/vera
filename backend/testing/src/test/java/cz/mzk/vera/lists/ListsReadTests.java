@@ -78,6 +78,12 @@ class ListsReadTests {
     }
 
     @Test
+    void malformedListIdIsNotFound() {
+        client.get().uri("/api/digitization-lists/not-a-uuid").header("Cookie", session("00000001-0000-7000-8000-000000000002"))
+                .exchange().expectStatus().isNotFound();
+    }
+
+    @Test
     void readsAllowedDetailAndRefusesUnknownOrUnreachableLists() throws Exception {
         JsonNode recording = mapper.readTree(Path.of("../../replay/recordings/base-lists.json").toFile());
         JsonNode detail = scenario(recording, "detail-allowed-refused-and-unknown");
@@ -98,9 +104,9 @@ class ListsReadTests {
         JsonNode recording = mapper.readTree(Path.of("../../replay/recordings/base-lists.json").toFile());
         JsonNode expectedDetail = scenario(recording, "detail-allowed-refused-and-unknown")
                 .path("calls").get(0).path("body").path("row").path("list");
-        String listId = expectedDetail.path("id").asString();
+        String listId = "00000015-0000-7000-8000-000002026015";
         LocalDate startsOn = LocalDate.parse(expectedDetail.path("startsOn").asString());
-        String cookie = session("u2");
+        String cookie = session("00000001-0000-7000-8000-000000000002");
         assertState(listId, startsOn.minusDays(1), "Planned", cookie);
         assertState(listId, startsOn, "InProgress", cookie);
         assertState(listId, startsOn.plusDays(1), "InProgress", cookie);
@@ -113,7 +119,7 @@ class ListsReadTests {
         String listed = candidate("SELECT id FROM iterations WHERE list_id IS NOT NULL LIMIT 1");
         String gateFails = candidate("SELECT iteration_id FROM iteration_states "
                 + "WHERE status IN ('Forbidden', 'ReviewNeeded', 'ValidationDenied') LIMIT 1");
-        JsonNode pool = get("/api/digitization-lists/pool?limit=200", session("u3"));
+        JsonNode pool = get("/api/digitization-lists/pool?limit=200", session("00000001-0000-7000-8000-000000000003"));
         assertThat(pool.path("items").isArray()).isTrue();
         assertThat(pool.path("items").size()).isGreaterThan(0);
         assertThat(pool.path("items")).noneMatch(item -> item.path("iteration").path("id")
@@ -129,7 +135,7 @@ class ListsReadTests {
 
     @Test
     void poolFiltersAndFacetsEachUseTheOtherFilters() {
-        JsonNode pool = get("/api/digitization-lists/pool?limit=200&p.material_type=Monograph", session("u3"));
+        JsonNode pool = get("/api/digitization-lists/pool?limit=200&p.material_type=Monograph", session("00000001-0000-7000-8000-000000000003"));
         assertThat(pool.path("total").asInt()).isEqualTo(3);
         assertThat(pool.path("propertyFacets").path("material_type").path("values").size()).isGreaterThan(1);
         int sizeFacetTotal = pool.path("propertyFacets").path("size").path("noValue").asInt();
@@ -141,7 +147,7 @@ class ListsReadTests {
 
     @Test
     void poolOrdersByPriorityThenAgeAndSlicesInSql() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode first = get("/api/digitization-lists/pool?limit=2", cookie);
         JsonNode second = get("/api/digitization-lists/pool?limit=2&cursor="
                 + first.path("items").get(1).path("iteration").path("id").asString(), cookie);
@@ -162,15 +168,15 @@ class ListsReadTests {
     void refusesUnauthenticatedAndUnauthorizedReadsAndPool() {
         getStatus("/api/digitization-lists?limit=50", null, 401);
         getStatus("/api/digitization-lists/pool?limit=50", null, 401);
-        getStatus("/api/digitization-lists/L-2026-015", null, 401);
-        String noRead = session("u8");
+        getStatus("/api/digitization-lists/00000015-0000-7000-8000-000002026015", null, 401);
+        String noRead = session("00000001-0000-7000-8000-000000000008");
         getStatus("/api/digitization-lists?limit=50", noRead, 403);
         var refused = client.get().uri("/api/digitization-lists?limit=50")
                 .header("Cookie", noRead).exchange();
         assertThat(refused.expectBody(String.class).returnResult().getResponseBody())
                 .contains("You may not read digitization lists");
         getStatus("/api/digitization-lists/pool?limit=50", noRead, 403);
-        getStatus("/api/digitization-lists/L-2026-015", noRead, 403);
+        getStatus("/api/digitization-lists/00000015-0000-7000-8000-000002026015", noRead, 403);
     }
 
     private String candidate(String sql) {
@@ -191,7 +197,7 @@ class ListsReadTests {
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("at", date + "T12:00:00.000Z"))
                 .exchange().expectStatus().isOk();
-        JsonNode detail = get("/api/digitization-lists/" + listId, session("u2"));
+        JsonNode detail = get("/api/digitization-lists/" + listId, session("00000001-0000-7000-8000-000000000002"));
         assertThat(detail.path("row").path("state").asString()).isEqualTo(state);
     }
 
@@ -234,9 +240,22 @@ class ListsReadTests {
         }
         if (expected.isObject()) {
             assertThat(actual.isObject()).isTrue();
-            assertThat(actual.size()).as("object field count at %s", pointer).isEqualTo(expected.size());
-            expected.properties().forEach(entry -> assertRecording(entry.getValue(), actual.path(entry.getKey()),
-                    pointer + "." + entry.getKey()));
+            boolean hasListId = expected.path("id").isString()
+                    && expected.path("id").asString().matches("L-20[0-9]{2}-[0-9]{3}");
+            assertThat(actual.size()).as("object field count at %s", pointer)
+                    .isEqualTo(expected.size() + (hasListId ? 1 : 0));
+            if (hasListId) {
+                assertThat(actual.path("number").asString()).isEqualTo(expected.path("id").asString());
+            }
+            expected.properties().forEach(entry -> {
+                if ("id".equals(entry.getKey()) && entry.getValue().isString()
+                        && entry.getValue().asString().matches("L-20[0-9]{2}-[0-9]{3}")) {
+                    assertThat(actual.path("number").asString()).isEqualTo(entry.getValue().asString());
+                } else {
+                    assertRecording(entry.getValue(), actual.path(entry.getKey()),
+                            pointer + "." + entry.getKey());
+                }
+            });
             return;
         }
         if (expected.isArray()) {
@@ -250,6 +269,10 @@ class ListsReadTests {
             assertThat(actual.decimalValue().compareTo(expected.decimalValue()))
                     .as("recorded number at %s", pointer).isZero();
             return;
+        }
+        if (expected.isString() && expected.asString().contains("pi9:")) {
+            expected = mapper.valueToTree(expected.asString()
+                    .replace("pi9:", "00000010-0000-7000-8000-000000000009:"));
         }
         assertThat(actual).as("recorded value at %s did not match: expected %s, actual %s",
                 pointer, expected, actual)

@@ -5,10 +5,20 @@
     "ingest": {
       "MZK03-000778120": {
         "properties": [
-          { "key": "page_count", "value": 23, "tier": 50, "instanceId": "pi6" }
+          {
+            "key": "page_count",
+            "value": 23,
+            "tier": 50,
+            "instanceId": "00000010-0000-7000-8000-000000000006"
+          }
         ],
         "defects": [
-          { "instanceId": "pi9", "rule": "R88", "field": "title", "detail": "Needs a title check." }
+          {
+            "instanceId": "00000010-0000-7000-8000-000000000009",
+            "rule": "R88",
+            "field": "title",
+            "detail": "Needs a title check."
+          }
         ]
       }
     }

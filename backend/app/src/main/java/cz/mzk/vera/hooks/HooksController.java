@@ -1,5 +1,6 @@
 package cz.mzk.vera.hooks;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.HOOK_ATTEMPTS;
 import static cz.mzk.vera.db.tables.Tables.HOOK_DELIVERIES;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
@@ -112,7 +113,7 @@ class HooksController {
         if (denied != null) return denied;
         ResponseEntity<?> invalid = validateDraft(body);
         if (invalid != null) return invalid;
-        String id = "H-" + UUID.randomUUID();
+        String id = Ids.next();
         Instant at = clock.instant();
         dsl.insertInto(HOOKS).set(HOOKS.ID, id).set(HOOKS.NAME, text(body, "name"))
                 .set(HOOKS.EVENTS, JSONB.valueOf(body.path("events").toString()))
@@ -289,8 +290,8 @@ class HooksController {
                 .filter(entry -> text(body, "channelId").equals(entry.get("id")))
                 .findFirst().orElseThrow();
         String event = body.path("events").get(0).asString();
-        String subject = event.startsWith("run.") ? "T-9897" : event.startsWith("list.") ? "L-2026-015"
-                : event.startsWith("request.") ? "R21" : "IT7";
+        String subject = event.startsWith("run.") ? "00000013-0000-7000-8000-000000009897" : event.startsWith("list.") ? "00000015-0000-7000-8000-000002026015"
+                : event.startsWith("request.") ? "00000017-0000-7000-8000-000000000021" : "00000018-0000-7000-8000-000000000007";
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("channel", channel);
         response.put("recipient", text(body, "recipient"));

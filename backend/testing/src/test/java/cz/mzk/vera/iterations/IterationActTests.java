@@ -54,15 +54,15 @@ class IterationActTests {
 
     @Test
     void cancellingAndResumingAListedIterationLeavesFormerListNameEmptyAndReturnsItToThePool() throws Exception {
-        String cookie = session("u8");
-        post("/api/iterations/IT21/cancel", cookie,
+        String cookie = session("00000001-0000-7000-8000-000000000008");
+        post("/api/iterations/00000018-0000-7000-8000-000000000021/cancel", cookie,
                 Map.of("publicText", "Not needed", "internalText", "Hold for now"), 200);
-        var cancelled = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT21")).fetchOne();
+        var cancelled = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000021")).fetchOne();
         assertThat(cancelled.getListId()).isNull();
         assertThat(cancelled.getFormerListName()).isNull();
         assertThat(cancelled.getProgress()).isEqualTo("Ready");
-        post("/api/iterations/IT21/resume", cookie, Map.of(), 200);
-        var resumed = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT21")).fetchOne();
+        post("/api/iterations/00000018-0000-7000-8000-000000000021/resume", cookie, Map.of(), 200);
+        var resumed = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000021")).fetchOne();
         assertThat(resumed.getListId()).isNull();
         assertThat(resumed.getFormerListName()).isNull();
         assertThat(resumed.getProgress()).isEqualTo("Ready");
@@ -70,50 +70,50 @@ class IterationActTests {
 
     @Test
     void reclassifiesTheRecordedIterationAndRecomputesItsStates() throws Exception {
-        JsonNode result = post("/api/iterations/IT3/reclassify", session("u8"),
-                Map.of("categoryId", "c22", "priority", "High"), 200);
-        assertThat(result.path("categoryId").asString()).isEqualTo("c22");
+        JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000003/reclassify", session("00000001-0000-7000-8000-000000000008"),
+                Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "High"), 200);
+        assertThat(result.path("categoryId").asString()).isEqualTo("00000005-0000-7000-8000-000000000022");
         assertThat(result.path("priority").asString()).isEqualTo("High");
         assertThat(result.path("isHandedOver").asBoolean()).isFalse();
-        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT3")).fetchOne();
-        assertThat(iteration.getCategoryId()).isEqualTo("c22");
+        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000003")).fetchOne();
+        assertThat(iteration.getCategoryId()).isEqualTo("00000005-0000-7000-8000-000000000022");
         assertThat(iteration.getPriority()).isEqualTo("High");
-        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT3")
+        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000003")
                 .and(EVENTS.CODE.eq("iteration.reclassified"))).fetchOne();
         assertThat(event).isNotNull();
         JsonNode data = mapper.readTree(event.getData().data());
-        assertThat(data.path("category").path("from").path("id").asString()).isEqualTo("c21");
-        assertThat(data.path("category").path("to").path("id").asString()).isEqualTo("c22");
+        assertThat(data.path("category").path("from").path("id").asString()).isEqualTo("00000005-0000-7000-8000-000000000021");
+        assertThat(data.path("category").path("to").path("id").asString()).isEqualTo("00000005-0000-7000-8000-000000000022");
         assertThat(data.path("priority").path("from").asString()).isEqualTo("Urgent");
         assertThat(dsl.fetchExists(dsl.selectOne().from(DOCUMENT_STATES)
-                .where(DOCUMENT_STATES.CURRENT_ITERATION_ID.eq("IT3")))).isTrue();
+                .where(DOCUMENT_STATES.CURRENT_ITERATION_ID.eq("00000018-0000-7000-8000-000000000003")))).isTrue();
         assertThat(dsl.fetchExists(dsl.selectOne().from(ITERATION_STATES)
-                .where(ITERATION_STATES.ITERATION_ID.eq("IT3")))).isTrue();
+                .where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000003")))).isTrue();
         assertThat(dsl.fetchExists(dsl.selectOne().from(REQUEST_STATES)
                 .where(REQUEST_STATES.DOCUMENT_ID.eq(iteration.getDocumentId())))).isTrue();
-        JsonNode page = get("/api/documents?q=IT3&limit=50", session("u8"));
+        JsonNode page = get("/api/documents?q=00000018-0000-7000-8000-000000000003&limit=50", session("00000001-0000-7000-8000-000000000008"));
         assertThat(page.path("items").get(0).path("iterations").get(0).path("categoryId").asString())
-                .isEqualTo("c22");
+                .isEqualTo("00000005-0000-7000-8000-000000000022");
     }
 
     @Test
     void publishingAddsTheRecordedLinkAndMovesTheStoredProgress() throws Exception {
-        JsonNode result = post("/api/iterations/IT34/publish", session("u8"),
+        JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000034/publish", session("00000001-0000-7000-8000-000000000008"),
                 Map.of("link", "https://example.org/recording"), 200);
         assertThat(result.path("links").size()).isEqualTo(2);
         assertThat(result.path("links").get(1).path("url").asString())
                 .isEqualTo("https://example.org/recording");
         assertThat(result.path("links").get(1).path("isPrimary").asBoolean()).isFalse();
         assertThat(result.path("progress").asString()).isEqualTo("Published");
-        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT34")).fetchOne();
+        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000034")).fetchOne();
         assertThat(iteration.getProgress()).isEqualTo("Published");
-        assertThat(dsl.selectCount().from(ITERATION_LINKS).where(ITERATION_LINKS.ITERATION_ID.eq("IT34"))
+        assertThat(dsl.selectCount().from(ITERATION_LINKS).where(ITERATION_LINKS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000034"))
                 .fetchOne(0, int.class)).isEqualTo(2);
-        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT34")
+        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000034")
                 .and(EVENTS.CODE.eq("iteration.link_added"))))).isTrue();
         assertThat(dsl.fetchExists(dsl.selectOne().from(ITERATION_STATES)
-                .where(ITERATION_STATES.ITERATION_ID.eq("IT34")))).isTrue();
-        JsonNode page = get("/api/documents?q=IT34&limit=50", session("u8"));
+                .where(ITERATION_STATES.ITERATION_ID.eq("00000018-0000-7000-8000-000000000034")))).isTrue();
+        JsonNode page = get("/api/documents?q=00000018-0000-7000-8000-000000000034&limit=50", session("00000001-0000-7000-8000-000000000008"));
         assertThat(page.path("items").get(0).path("iterations").get(0).path("progress").asString())
                 .isEqualTo("Published");
         assertThat(page.path("items").get(0).path("iterations").get(0).path("links").size()).isEqualTo(2);
@@ -121,129 +121,129 @@ class IterationActTests {
 
     @Test
     void replacesTheRecordedLinkInPlaceAndWritesItsChangeEvent() throws Exception {
-        JsonNode result = post("/api/iterations/IT34/links/IT34-L1/replace", session("u8"),
+        JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521/replace", session("00000001-0000-7000-8000-000000000008"),
                 Map.of("link", "https://example.org/replaced"), 200);
         assertThat(result.path("links").size()).isEqualTo(1);
-        assertThat(result.path("links").get(0).path("id").asString()).isEqualTo("IT34-L1");
+        assertThat(result.path("links").get(0).path("id").asString()).isEqualTo("ff000025-0000-7000-8000-eeae108bb521");
         assertThat(result.path("links").get(0).path("url").asString())
                 .isEqualTo("https://example.org/replaced");
-        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT34")
+        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000034")
                 .and(EVENTS.CODE.eq("iteration.link_changed"))).fetchOne();
         assertThat(event).isNotNull();
         JsonNode data = mapper.readTree(event.getData().data());
         assertThat(data.path("url").path("from").asString())
                 .isEqualTo("https://kramerius.mzk.cz/view/uuid:demo50");
         assertThat(data.path("url").path("to").asString()).isEqualTo("https://example.org/replaced");
-        JsonNode page = get("/api/documents?q=IT34&limit=50", session("u8"));
+        JsonNode page = get("/api/documents?q=00000018-0000-7000-8000-000000000034&limit=50", session("00000001-0000-7000-8000-000000000008"));
         assertThat(page.path("items").get(0).path("iterations").get(0).path("links")
                 .get(0).path("url").asString()).isEqualTo("https://example.org/replaced");
     }
 
     @Test
     void makesTheRecordedLinkPrimary() throws Exception {
-        JsonNode result = post("/api/iterations/IT1/links/IT1-L2/primary", session("u8"), Map.of(), 200);
+        JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-55c6ce28a661/primary", session("00000001-0000-7000-8000-000000000008"), Map.of(), 200);
         assertThat(result.path("links").get(0).path("isPrimary").asBoolean()).isFalse();
         assertThat(result.path("links").get(1).path("isPrimary").asBoolean()).isTrue();
-        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT1")
+        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000001")
                 .and(EVENTS.CODE.eq("iteration.link_made_primary"))))).isTrue();
-        JsonNode page = get("/api/documents?q=IT1&limit=50", session("u8"));
+        JsonNode page = get("/api/documents?q=00000018-0000-7000-8000-000000000001&limit=50", session("00000001-0000-7000-8000-000000000008"));
         assertThat(page.path("items").get(0).path("iterations").get(0).path("links")
                 .get(1).path("isPrimary").asBoolean()).isTrue();
     }
 
     @Test
     void removesTheRecordedPrimaryAndPromotesTheOldestRemainingLink() throws Exception {
-        JsonNode result = delete("/api/iterations/IT1/links/IT1-L1", session("u8"), 200);
+        JsonNode result = delete("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-2ece1ed609af", session("00000001-0000-7000-8000-000000000008"), 200);
         assertThat(result.path("links").size()).isEqualTo(1);
-        assertThat(result.path("links").get(0).path("id").asString()).isEqualTo("IT1-L2");
+        assertThat(result.path("links").get(0).path("id").asString()).isEqualTo("ff000025-0000-7000-8000-55c6ce28a661");
         assertThat(result.path("links").get(0).path("isPrimary").asBoolean()).isTrue();
-        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("IT1")
+        var event = dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000001")
                 .and(EVENTS.CODE.eq("iteration.link_removed"))).fetchOne();
         assertThat(event).isNotNull();
         JsonNode data = mapper.readTree(event.getData().data());
-        assertThat(data.path("primary").path("id").asString()).isEqualTo("IT1-L2");
-        JsonNode page = get("/api/documents?q=IT1&limit=50", session("u8"));
+        assertThat(data.path("primary").path("id").asString()).isEqualTo("ff000025-0000-7000-8000-55c6ce28a661");
+        JsonNode page = get("/api/documents?q=00000018-0000-7000-8000-000000000001&limit=50", session("00000001-0000-7000-8000-000000000008"));
         assertThat(page.path("items").get(0).path("iterations").get(0).path("links").size()).isEqualTo(1);
     }
 
     @Test
     void refusesEveryNonCurrentActWithoutWriting() throws Exception {
-        String cookie = session("u8");
+        String cookie = session("00000001-0000-7000-8000-000000000008");
         int eventCount = dsl.selectCount().from(EVENTS).fetchOne(0, int.class);
         int linkCount = dsl.selectCount().from(ITERATION_LINKS).fetchOne(0, int.class);
-        post("/api/iterations/IT0/reclassify", cookie,
-                Map.of("categoryId", "c22", "priority", "High"), 409);
-        post("/api/iterations/IT0/publish", cookie, Map.of("link", "https://example.org/new"), 409);
-        post("/api/iterations/IT0/links/IT0-L2/replace", cookie,
+        post("/api/iterations/00000018-0000-7000-8000-000000000000/reclassify", cookie,
+                Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "High"), 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000000/publish", cookie, Map.of("link", "https://example.org/new"), 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000000/links/ff000025-0000-7000-8000-96ec0fa0346c/replace", cookie,
                 Map.of("link", "https://example.org/new"), 409);
-        post("/api/iterations/IT0/links/IT0-L2/primary", cookie, Map.of(), 409);
-        delete("/api/iterations/IT0/links/IT0-L2", cookie, 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000000/links/ff000025-0000-7000-8000-96ec0fa0346c/primary", cookie, Map.of(), 409);
+        delete("/api/iterations/00000018-0000-7000-8000-000000000000/links/ff000025-0000-7000-8000-96ec0fa0346c", cookie, 409);
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isEqualTo(eventCount);
         assertThat(dsl.selectCount().from(ITERATION_LINKS).fetchOne(0, int.class)).isEqualTo(linkCount);
     }
 
     @Test
     void refusesReclassificationAndPublicationFailuresWithoutWrites() throws Exception {
-        String cookie = session("u8");
+        String cookie = session("00000001-0000-7000-8000-000000000008");
         int eventCount = dsl.selectCount().from(EVENTS).fetchOne(0, int.class);
-        dsl.update(ITERATIONS).set(ITERATIONS.CATEGORY_ID, "c22").set(ITERATIONS.PRIORITY, "High")
-                .where(ITERATIONS.ID.eq("IT3")).execute();
-        post("/api/iterations/IT1/reclassify", cookie, Map.of("categoryId", "c21", "priority", "Low"), 409);
-        post("/api/iterations/IT26/reclassify", cookie, Map.of("categoryId", "c2", "priority", "Low"), 422);
-        post("/api/iterations/IT3/reclassify", cookie, Map.of("categoryId", "c22", "priority", "High"), 422);
-        post("/api/iterations/IT28/publish", cookie, Map.of("link", "https://example.org/new"), 409);
-        post("/api/iterations/IT34/publish", cookie, Map.of("link", "not-a-link"), 422);
-        post("/api/iterations/IT34/publish", cookie,
+        dsl.update(ITERATIONS).set(ITERATIONS.CATEGORY_ID, "00000005-0000-7000-8000-000000000022").set(ITERATIONS.PRIORITY, "High")
+                .where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000003")).execute();
+        post("/api/iterations/00000018-0000-7000-8000-000000000001/reclassify", cookie, Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Low"), 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000026/reclassify", cookie, Map.of("categoryId", "00000005-0000-7000-8000-000000000002", "priority", "Low"), 422);
+        post("/api/iterations/00000018-0000-7000-8000-000000000003/reclassify", cookie, Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "High"), 422);
+        post("/api/iterations/00000018-0000-7000-8000-000000000028/publish", cookie, Map.of("link", "https://example.org/new"), 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000034/publish", cookie, Map.of("link", "not-a-link"), 422);
+        post("/api/iterations/00000018-0000-7000-8000-000000000034/publish", cookie,
                 Map.of("link", "https://kramerius.mzk.cz/view/uuid:demo50"), 422);
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isEqualTo(eventCount);
     }
 
     @Test
     void refusesInvalidLinkActsAndLeavesTheirRowsAndEventsUnchanged() throws Exception {
-        String cookie = session("u8");
+        String cookie = session("00000001-0000-7000-8000-000000000008");
         int eventCount = dsl.selectCount().from(EVENTS).fetchOne(0, int.class);
         int linkCount = dsl.selectCount().from(ITERATION_LINKS).fetchOne(0, int.class);
-        post("/api/iterations/IT34/links/missing/replace", cookie,
+        post("/api/iterations/00000018-0000-7000-8000-000000000034/links/missing/replace", cookie,
                 Map.of("link", "https://example.org/replaced"), 404);
-        post("/api/iterations/IT34/links/IT34-L1/replace", cookie, Map.of("link", "not-a-link"), 422);
-        post("/api/iterations/IT1/links/IT1-L1/replace", cookie,
+        post("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521/replace", cookie, Map.of("link", "not-a-link"), 422);
+        post("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-2ece1ed609af/replace", cookie,
                 Map.of("link", "https://www.digitalniknihovna.cz/mzk/uuid/it1"), 422);
-        post("/api/iterations/IT1/links/missing/primary", cookie, Map.of(), 404);
-        post("/api/iterations/IT1/links/IT1-L1/primary", cookie, Map.of(), 409);
-        delete("/api/iterations/IT34/links/missing", cookie, 404);
-        delete("/api/iterations/IT34/links/IT34-L1", cookie, 409);
+        post("/api/iterations/00000018-0000-7000-8000-000000000001/links/missing/primary", cookie, Map.of(), 404);
+        post("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-2ece1ed609af/primary", cookie, Map.of(), 409);
+        delete("/api/iterations/00000018-0000-7000-8000-000000000034/links/missing", cookie, 404);
+        delete("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521", cookie, 409);
         assertThat(dsl.selectCount().from(EVENTS).fetchOne(0, int.class)).isEqualTo(eventCount);
         assertThat(dsl.selectCount().from(ITERATION_LINKS).fetchOne(0, int.class)).isEqualTo(linkCount);
     }
 
     @Test
     void rejectsInvalidActBodiesAsTheContractDoes() throws Exception {
-        String cookie = session("u8");
-        assertThat(post("/api/iterations/IT3/reclassify", cookie, Map.of(), 422)
+        String cookie = session("00000001-0000-7000-8000-000000000008");
+        assertThat(post("/api/iterations/00000018-0000-7000-8000-000000000003/reclassify", cookie, Map.of(), 422)
                 .path("code").asString()).isEqualTo("invalid");
-        assertThat(post("/api/iterations/IT34/publish", cookie, Map.of(), 422)
+        assertThat(post("/api/iterations/00000018-0000-7000-8000-000000000034/publish", cookie, Map.of(), 422)
                 .path("code").asString()).isEqualTo("invalid");
-        assertThat(post("/api/iterations/IT34/links/IT34-L1/replace", cookie, Map.of(), 422)
+        assertThat(post("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521/replace", cookie, Map.of(), 422)
                 .path("code").asString()).isEqualTo("invalid");
     }
 
     @Test
     void allFiveActsRequireASession() {
-        client.post().uri("/api/iterations/IT3/reclassify").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("categoryId", "c22", "priority", "High")).exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/iterations/IT34/publish").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/iterations/00000018-0000-7000-8000-000000000003/reclassify").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "High")).exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/iterations/00000018-0000-7000-8000-000000000034/publish").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("link", "https://example.org/new")).exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/iterations/IT34/links/IT34-L1/replace").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521/replace").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("link", "https://example.org/new")).exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/iterations/IT1/links/IT1-L2/primary").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-55c6ce28a661/primary").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of()).exchange().expectStatus().isUnauthorized();
-        client.delete().uri("/api/iterations/IT1/links/IT1-L1").exchange().expectStatus().isUnauthorized();
+        client.delete().uri("/api/iterations/00000018-0000-7000-8000-000000000001/links/ff000025-0000-7000-8000-2ece1ed609af").exchange().expectStatus().isUnauthorized();
     }
 
     @Test
     void publicAudienceCannotActOnAnIteration() throws Exception {
-        JsonNode result = post("/api/iterations/IT3/reclassify", session("u5"),
-                Map.of("categoryId", "c22", "priority", "High"), 404);
+        JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000003/reclassify", session("00000001-0000-7000-8000-000000000005"),
+                Map.of("categoryId", "00000005-0000-7000-8000-000000000022", "priority", "High"), 404);
         assertThat(result.path("detail").asString()).isEqualTo("No such iteration");
     }
 

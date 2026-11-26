@@ -1,5 +1,6 @@
 package cz.mzk.vera.account;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.PUSH_DEVICES;
 
 import java.time.Clock;
@@ -36,7 +37,7 @@ public class PushDeviceCommands {
                 .and(PUSH_DEVICES.ENDPOINT.eq(subscription.endpoint())));
         if (!exists) {
             dsl.insertInto(PUSH_DEVICES)
-                    .set(PUSH_DEVICES.ID, UUID.randomUUID().toString())
+                    .set(PUSH_DEVICES.ID, Ids.next())
                     .set(PUSH_DEVICES.USER_ID, userId)
                     .set(PUSH_DEVICES.ENDPOINT, subscription.endpoint())
                     .set(PUSH_DEVICES.P256DH, subscription.keys().p256dh())

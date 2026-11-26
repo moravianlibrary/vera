@@ -1,5 +1,6 @@
 package cz.mzk.vera.access;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUPS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
@@ -10,7 +11,6 @@ import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
-import cz.mzk.vera.session.RecordIds;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -38,7 +38,7 @@ class AccessGroupCommands {
             return ActResult.nameTaken(body.name());
         }
         List<String> ids = dsl.select(GROUPS.ID).from(GROUPS).fetch(GROUPS.ID);
-        String id = RecordIds.next("g", ids);
+        String id = Ids.next();
         int position = dsl.select(coalesce(max(GROUPS.POSITION), -1).add(1))
                 .from(GROUPS).fetchOne(0, int.class);
         dsl.insertInto(GROUPS)

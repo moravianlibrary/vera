@@ -203,7 +203,8 @@ class ListDetailQueries {
             Object generatedWith = generated.intentionId() == null ? null
                     : ListQuerySupport.map("id", generated.intentionId(),
                     "name", intentions.getOrDefault(generated.intentionId(), generated.intentionId()));
-            Map<String, Object> wire = ListQuerySupport.map("id", list.getId(), "name", list.getName(),
+            Map<String, Object> wire = ListQuerySupport.map("id", list.getId(), "number", list.getNumber(),
+                    "name", list.getName(),
                     "startsOn", value.startsOn(), "endsOn", value.endsOn(),
                     "targetPages", value.targetPages(), "generated", readJson(list.getGenerated()),
                     "createdBy", list.getCreatedBy(),

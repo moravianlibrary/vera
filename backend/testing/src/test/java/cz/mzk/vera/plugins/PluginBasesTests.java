@@ -56,8 +56,8 @@ class PluginBasesTests {
 
     @Test
     void anInstanceReadsEveryRecordOrOnlyItsBases() {
-        assertThat(new PluginInstances.Instance("pi1", "Any", List.of()).reads(null)).isTrue();
-        PluginInstances.Instance limited = new PluginInstances.Instance("pi1", "MZK", List.of("MZK01", "MZK03"));
+        assertThat(new PluginInstances.Instance("00000010-0000-7000-8000-000000000001", "Any", List.of()).reads(null)).isTrue();
+        PluginInstances.Instance limited = new PluginInstances.Instance("00000010-0000-7000-8000-000000000001", "MZK", List.of("MZK01", "MZK03"));
         assertThat(limited.reads("MZK03-000120447")).isTrue();
         assertThat(limited.reads("MZK05-000004412")).isFalse();
         assertThat(limited.reads("NKC01-002345678")).isFalse();
@@ -66,21 +66,21 @@ class PluginBasesTests {
 
     @Test
     void aRestrictionLimitedToOtherBasesIsNotCalled() {
-        Document record = new Document("D6", "MZK05-000004412", null, "", "Monograph", null);
-        assertThat(restrictionInstances(record)).contains("pi28");
+        Document record = new Document("00000016-0000-7000-8000-000000000006", "MZK05-000004412", null, "", "Monograph", null);
+        assertThat(restrictionInstances(record)).contains("00000010-0000-7000-8000-000000000028");
 
-        limit("pi28", "[\"NKC01\"]");
-        assertThat(restrictionInstances(record)).doesNotContain("pi28");
+        limit("00000010-0000-7000-8000-000000000028", "[\"NKC01\"]");
+        assertThat(restrictionInstances(record)).doesNotContain("00000010-0000-7000-8000-000000000028");
 
-        limit("pi28", "[\"MZK05\"]");
-        assertThat(restrictionInstances(record)).contains("pi28");
+        limit("00000010-0000-7000-8000-000000000028", "[\"MZK05\"]");
+        assertThat(restrictionInstances(record)).contains("00000010-0000-7000-8000-000000000028");
     }
 
     @Test
     void aLimitedInstanceRunsOnlyOnItsBases() {
-        int every = runSets.forInstance(dsl, "pi9").size();
-        limit("pi9", "[\"MZK05\"]");
-        List<RunSets.Target> limited = runSets.forInstance(dsl, "pi9");
+        int every = runSets.forInstance(dsl, "00000010-0000-7000-8000-000000000009").size();
+        limit("00000010-0000-7000-8000-000000000009", "[\"MZK05\"]");
+        List<RunSets.Target> limited = runSets.forInstance(dsl, "00000010-0000-7000-8000-000000000009");
 
         assertThat(limited.size()).isLessThan(every);
         assertThat(limited).allSatisfy(target -> assertThat(dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
@@ -89,25 +89,25 @@ class PluginBasesTests {
 
     @Test
     void basesAreSavedOnTheKindsThatReadRecordsAndShownInTheDetail() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("names", Map.of("cs", "Česká autorská práva", "en", "Czech copyright"));
         body.put("configuration", Map.of("years", "70", "authority", "NKC", "unknown_after", "1900"));
         body.put("linkedCategoryId", null);
         body.put("catalogBases", List.of("MZK01", "MZK03", "MZK01"));
         body.put("settings", null);
-        client.put().uri("/api/plugin-instances/pi28").header("Cookie", cookie)
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000028").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.catalogBases.length()").isEqualTo(2)
                 .jsonPath("$.catalogBases[1]").isEqualTo("MZK03");
 
         body.remove("catalogBases");
-        client.put().uri("/api/plugin-instances/pi28").header("Cookie", cookie)
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000028").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.catalogBases.length()").isEqualTo(2);
 
         body.put("catalogBases", List.of("mzk01"));
-        client.put().uri("/api/plugin-instances/pi28").header("Cookie", cookie)
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000028").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isEqualTo(422);
     }
 

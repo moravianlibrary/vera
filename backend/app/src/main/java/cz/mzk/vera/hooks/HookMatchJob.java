@@ -1,5 +1,6 @@
 package cz.mzk.vera.hooks;
 
+import cz.mzk.vera.ids.Ids;
 import static org.jooq.impl.DSL.coalesce;
 import static org.jooq.impl.DSL.max;
 import static cz.mzk.vera.db.tables.Tables.HOOK_DELIVERIES;
@@ -124,7 +125,7 @@ public class HookMatchJob implements JobKind<JsonNode> {
                                 .set(HOOK_DELIVERIES.SEND_AT, sendAt.atOffset(ZoneOffset.UTC))
                                 .where(HOOK_DELIVERIES.ID.eq(id)).execute();
                     } else {
-                        id = "HD-" + UUID.randomUUID();
+                        id = Ids.next();
                         firstAt = at;
                         sendAt = batch == null ? at
                                 : at.plusSeconds(Math.min(batch.path("waitMinutes").asLong(),

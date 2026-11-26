@@ -518,6 +518,7 @@ public class ProjectReads {
                     Map<String, Object> value = new LinkedHashMap<>();
                     Map<String, Object> listValue = new LinkedHashMap<>();
                     listValue.put("id", list.getId());
+                    listValue.put("number", list.getNumber());
                     listValue.put("name", list.getName());
                     listValue.put("startsOn", list.getStartsOn().toString());
                     listValue.put("endsOn", list.getEndsOn().toString());

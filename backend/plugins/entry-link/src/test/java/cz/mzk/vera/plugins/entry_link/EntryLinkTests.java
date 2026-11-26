@@ -44,7 +44,7 @@ class EntryLinkTests {
     private record TestContext(Map<String, String> configuration) implements PluginContext {
         @Override
         public String instanceId() {
-            return "pi43";
+            return "00000010-0000-7000-8000-000000000043";
         }
 
         @Override

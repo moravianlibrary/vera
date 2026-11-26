@@ -57,57 +57,57 @@ class ProposalReadTests {
 
     @Test
     void settingsDescribeCatalogsInputsAndIdentifierTypesForU3() {
-        client.get().uri("/api/proposals/settings").header("Cookie", session("u3")).exchange()
+        client.get().uri("/api/proposals/settings").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
                 .expectStatus().isOk().expectBody()
                 .jsonPath("$.maxAtOnce").isEmpty()
                 .jsonPath("$.searchCatalogs.length()").isEqualTo(2)
                 .jsonPath("$.linkCatalogs.length()").isEqualTo(3)
                 .jsonPath("$.canScanWithCamera").isEqualTo(true)
                 .jsonPath("$.photoReaders.length()").isEqualTo(1)
-                .jsonPath("$.photoReaders[0].id").isEqualTo("pi13")
+                .jsonPath("$.photoReaders[0].id").isEqualTo("00000010-0000-7000-8000-000000000013")
                 .jsonPath("$.identifierTypes.length()").isEqualTo(6);
     }
 
     @Test
     void rateLimitIsUnlimitedForU3() {
-        client.get().uri("/api/proposals/rate-limit").header("Cookie", session("u3")).exchange()
+        client.get().uri("/api/proposals/rate-limit").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
                 .expectStatus().isOk().expectBody().json("{\"perDay\":null}");
     }
 
     @Test
     void effectiveBatchLimitUsesTheLargestHeldRequestRole() {
-        clearRoles("u5");
+        clearRoles("00000001-0000-7000-8000-000000000005");
         createProposalRole("limit-small", 2, 2, 50);
         createProposalRole("limit-large", 7, 7, 51);
-        assignRole("u5", "limit-small", 0);
-        assignRole("u5", "limit-large", 1);
-        client.get().uri("/api/proposals/settings").header("Cookie", session("u5"))
+        assignRole("00000001-0000-7000-8000-000000000005", "limit-small", 0);
+        assignRole("00000001-0000-7000-8000-000000000005", "limit-large", 1);
+        client.get().uri("/api/proposals/settings").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.maxAtOnce").isEqualTo(7);
     }
 
     @Test
     void anyUnlimitedRequestRoleMakesTheBatchLimitUnlimited() {
-        clearRoles("u5");
+        clearRoles("00000001-0000-7000-8000-000000000005");
         createProposalRole("limit-small", 2, 2, 50);
         createProposalRole("limit-unlimited", null, null, 51);
-        assignRole("u5", "limit-small", 0);
-        assignRole("u5", "limit-unlimited", 1);
-        client.get().uri("/api/proposals/settings").header("Cookie", session("u5"))
+        assignRole("00000001-0000-7000-8000-000000000005", "limit-small", 0);
+        assignRole("00000001-0000-7000-8000-000000000005", "limit-unlimited", 1);
+        client.get().uri("/api/proposals/settings").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.maxAtOnce").isEmpty();
     }
 
     @Test
     void rateLimitCountsThePreviousUtcEveningWithinPragueToday() {
-        clearRoles("u5");
+        clearRoles("00000001-0000-7000-8000-000000000005");
         createProposalRole("limit-daily", null, 3, 50);
-        assignRole("u5", "limit-daily", 0);
+        assignRole("00000001-0000-7000-8000-000000000005", "limit-daily", 0);
         dsl.update(REQUESTS).set(REQUESTS.AT, OffsetDateTime.parse("2026-06-23T23:30:00Z"))
-                .where(REQUESTS.REQUESTER_ID.eq("u5")).execute();
+                .where(REQUESTS.REQUESTER_ID.eq("00000001-0000-7000-8000-000000000005")).execute();
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
-                .where(REQUESTS.REQUESTER_ID.eq("u5")).limit(1).fetchOne(REQUESTS.ID);
+                .where(REQUESTS.REQUESTER_ID.eq("00000001-0000-7000-8000-000000000005")).limit(1).fetchOne(REQUESTS.ID);
         dsl.update(REQUESTS).set(REQUESTS.AT, OffsetDateTime.parse("2026-06-24T23:30:00Z"))
                 .where(REQUESTS.ID.eq(requestId)).execute();
-        client.get().uri("/api/proposals/rate-limit").header("Cookie", session("u5"))
+        client.get().uri("/api/proposals/rate-limit").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.perDay").isEqualTo(2);
     }
 
@@ -117,27 +117,27 @@ class ProposalReadTests {
         assertThat(dsl.select(CATALOG_MIRROR.TITLE).from(CATALOG_MIRROR)
                 .fetch(CATALOG_MIRROR.TITLE)).contains("Moravské kostely");
         assertThat(dsl.fetchCount(CATALOG_MIRROR,
-                CATALOG_MIRROR.INSTANCE_ID.eq("pi1").and(CATALOG_MIRROR.TITLE.containsIgnoreCase("Moravské"))))
+                CATALOG_MIRROR.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000001").and(CATALOG_MIRROR.TITLE.containsIgnoreCase("Moravské"))))
                 .isGreaterThan(0);
         client.get().uri(URI.create("/api/proposals/catalog-search?q=Moravsk%C3%A9"))
-                .header("Cookie", session("u3")).exchange().expectStatus().isOk().expectBody()
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[0].catalogId").isEqualTo("MZK03-000778120")
-                .jsonPath("$[0].catalog.id").isEqualTo("pi1");
-        client.get().uri("/api/proposals/catalog-search").header("Cookie", session("u3"))
+                .jsonPath("$[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001");
+        client.get().uri("/api/proposals/catalog-search").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody().json("[]");
-        client.get().uri(URI.create("/api/proposals/catalog-search?q=Brn%C4%9Bnsk%C3%BD&catalog=pi1"))
-                .header("Cookie", session("u3")).exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].catalog.id").isEqualTo("pi1");
+        client.get().uri(URI.create("/api/proposals/catalog-search?q=Brn%C4%9Bnsk%C3%BD&catalog=00000010-0000-7000-8000-000000000001"))
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001");
     }
 
     @Test
     void lookupReportsAPendingCurrentAskAsMineForU6() {
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u6"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000006"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("items", List.of(item("catalogId", "MZK01-001622010", "1889"))))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[0].kind").isEqualTo("mine")
-                .jsonPath("$[0].documentId").isEqualTo("D20");
+                .jsonPath("$[0].documentId").isEqualTo("00000016-0000-7000-8000-000000000020");
     }
 
     @Test
@@ -155,12 +155,12 @@ class ProposalReadTests {
                 item("isbn", "978-80-7325-456-8", null),
                 item("barcode", "MZK-2801-000341", null),
                 item("shelfMark", "ST2-0950", null)));
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$[0].kind").isEqualTo("new")
                 .jsonPath("$[0].isAskedBefore").isEqualTo(true)
                 .jsonPath("$[1].kind").isEqualTo("inVera")
-                .jsonPath("$[1].documentId").isEqualTo("D8")
+                .jsonPath("$[1].documentId").isEqualTo("00000016-0000-7000-8000-000000000008")
                 .jsonPath("$[1].status").isEqualTo("Ready")
                 .jsonPath("$[3].kind").isEqualTo("whichUnit")
                 .jsonPath("$[4].kind").isEqualTo("whichRecord")
@@ -174,12 +174,12 @@ class ProposalReadTests {
     @Test
     void lookupPreviewShowsLiveCopiesToReadersAndRestrictionsOnlyToStaff() {
         Map<String, Object> body = Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1939")));
-        String readerAnswer = client.post().uri("/api/proposals/lookup").header("Cookie", session("u5"))
+        String readerAnswer = client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody();
         assertThat(readerAnswer).contains("demo-new-volume");
         assertThat(readerAnswer).doesNotContain("restrictions");
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$[0].preview.copies[0].source").isEqualTo("Kramerius")
                 .jsonPath("$[0].preview.restrictions").isArray();
@@ -187,7 +187,7 @@ class ProposalReadTests {
 
     @Test
     void lookupPreviewKeepsStoredRegistryAndVeraCopiesInOrder() {
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1936–1938"))))
                 .exchange().expectStatus().isOk().expectBody()
@@ -206,7 +206,7 @@ class ProposalReadTests {
     void lookupPreviewUsesNullCopiesWhenRegistryTimesOut() {
         reset.reset("l78b-registry-timeout", true);
         Map<String, Object> body = Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1939")));
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u5"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$[0].preview.copies").isEqualTo(null);
     }
@@ -222,7 +222,7 @@ class ProposalReadTests {
                 item("catalogId", "MZK01-001277001", "1939"),
                 item("catalogId", "MZK01-001277001", "1940"));
         long started = System.nanoTime();
-        String answer = client.post().uri("/api/proposals/lookup").header("Cookie", session("u5"))
+        String answer = client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("items", items)).exchange()
                 .expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         long elapsedMillis = java.time.Duration.ofNanos(System.nanoTime() - started).toMillis();
@@ -232,7 +232,7 @@ class ProposalReadTests {
 
     @Test
     void publicLookupUsesTheCurrentIterationStatusForU4() {
-        client.post().uri("/api/proposals/lookup").header("Cookie", session("u4"))
+        client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000004"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1936–1938"))))
                 .exchange().expectStatus().isOk().expectBody()
@@ -244,17 +244,17 @@ class ProposalReadTests {
     void disabledCameraInputUpdatesProposalSettings() {
         dsl.update(PLUGIN_INSTANCES)
                 .set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi12")).execute();
-        client.get().uri("/api/proposals/settings").header("Cookie", session("u3"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000012")).execute();
+        client.get().uri("/api/proposals/settings").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.canScanWithCamera").isEqualTo(false);
     }
 
     @Test
     void recordLinkCallsTheEnabledCatalogPlugin() {
-        client.post().uri("/api/proposals/record-link").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/record-link").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("catalogInstanceId", "pi1", "link",
+                .body(Map.of("catalogInstanceId", "00000010-0000-7000-8000-000000000001", "link",
                         "https://vufind.mzk.cz/Record/MZK01-001277001"))
                 .exchange().expectStatus().isOk().expectBody()
                 .json("{\"catalogId\":\"MZK01-001277001\"}");
@@ -262,9 +262,9 @@ class ProposalReadTests {
 
     @Test
     void unreadableRecordLinkUsesTheCatalogNameInItsMessage() {
-        client.post().uri("/api/proposals/record-link").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/record-link").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("catalogInstanceId", "pi1", "link", "unreadable"))
+                .body(Map.of("catalogInstanceId", "00000010-0000-7000-8000-000000000001", "link", "unreadable"))
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.detail").isEqualTo("MZK Aleph reads no record in that")
                 .jsonPath("$.code").isEqualTo("proposal.link_unread");
@@ -273,10 +273,10 @@ class ProposalReadTests {
     @Test
     void recordLinkWithoutAnEnabledCatalogRefuses() {
         dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi1")).execute();
-        client.post().uri("/api/proposals/record-link").header("Cookie", session("u3"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000001")).execute();
+        client.post().uri("/api/proposals/record-link").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("catalogInstanceId", "pi1", "link", "https://example.test/record"))
+                .body(Map.of("catalogInstanceId", "00000010-0000-7000-8000-000000000001", "link", "https://example.test/record"))
                 .exchange().expectStatus().isNotFound().expectBody()
                 .jsonPath("$.detail").isEqualTo("No such catalog to read a link in");
     }
@@ -284,11 +284,11 @@ class ProposalReadTests {
     @Test
     void photoReadWithoutAReaderRefuses() {
         dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi13")).execute();
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000013")).execute();
         String multipart = "--proposal-boundary\r\n"
                 + "Content-Disposition: form-data; name=\"photo\"; filename=\"photo.jpg\"\r\n"
                 + "Content-Type: image/jpeg\r\n\r\nimage\r\n--proposal-boundary--\r\n";
-        client.post().uri("/api/proposals/photo").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/photo").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Content-Type", "multipart/form-data; boundary=proposal-boundary")
                 .body(multipart).exchange()
                 .expectStatus().isNotFound().expectBody()
@@ -303,13 +303,13 @@ class ProposalReadTests {
                 + "--proposal-boundary\r\n"
                 + "Content-Disposition: form-data; name=\"photo\"; filename=\"photo.jpg\"\r\n"
                 + "Content-Type: image/jpeg\r\n\r\nimage\r\n--proposal-boundary--\r\n";
-        client.post().uri("/api/proposals/photo").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/photo").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Content-Type", "multipart/form-data; boundary=proposal-boundary")
-                .body(multipart.formatted("pi13")).exchange()
+                .body(multipart.formatted("00000010-0000-7000-8000-000000000013")).exchange()
                 .expectStatus().isOk().expectBody().jsonPath("$.seen").exists();
-        client.post().uri("/api/proposals/photo").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/photo").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Content-Type", "multipart/form-data; boundary=proposal-boundary")
-                .body(multipart.formatted("pi12")).exchange()
+                .body(multipart.formatted("00000010-0000-7000-8000-000000000012")).exchange()
                 .expectStatus().isNotFound().expectBody()
                 .jsonPath("$.code").isEqualTo("proposal.no_photo_reader");
     }
@@ -317,7 +317,7 @@ class ProposalReadTests {
     @Test
     void photoReadWithoutAFileRefuses() {
         String multipart = "--proposal-boundary--\r\n";
-        client.post().uri("/api/proposals/photo").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/photo").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Content-Type", "multipart/form-data; boundary=proposal-boundary")
                 .body(multipart).exchange()
                 .expectStatus().isEqualTo(422).expectBody()
@@ -328,7 +328,7 @@ class ProposalReadTests {
     @Test
     void barcodeReadWithoutAFileRefuses() {
         String multipart = "--proposal-boundary--\r\n";
-        client.post().uri("/api/proposals/barcode").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/barcode").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Content-Type", "multipart/form-data; boundary=proposal-boundary")
                 .body(multipart).exchange()
                 .expectStatus().isEqualTo(422).expectBody()
@@ -338,10 +338,10 @@ class ProposalReadTests {
 
     @Test
     void entryLinkFakeReadsSysnoAndAllowsItsConfiguredOrigin() {
-        Map<String, Object> parameters = Map.of("source", "pi43", "sysno", "MZK01-001622010");
-        client.post().uri("/api/proposals/entry").header("Cookie", session("u3"))
+        Map<String, Object> parameters = Map.of("source", "00000010-0000-7000-8000-000000000043", "sysno", "MZK01-001622010");
+        client.post().uri("/api/proposals/entry").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "pi43", "parameters", parameters, "page", "https://www.mzk.cz/portal"))
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-000000000043", "parameters", parameters, "page", "https://www.mzk.cz/portal"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.ask.record").isEqualTo("MZK01-001622010")
                 .jsonPath("$.returnTo").isEqualTo("https://www.mzk.cz");
@@ -349,9 +349,9 @@ class ProposalReadTests {
 
     @Test
     void entryLinkDropsForeignReturnOrigin() {
-        client.post().uri("/api/proposals/entry").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/entry").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "pi43", "parameters", Map.of("source", "pi43", "sysno", "MZK01-1"),
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-000000000043", "parameters", Map.of("source", "00000010-0000-7000-8000-000000000043", "sysno", "MZK01-1"),
                         "page", "https://elsewhere.example/path"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.ask.record").isEqualTo("MZK01-1").jsonPath("$.returnTo").isEmpty();
@@ -359,26 +359,26 @@ class ProposalReadTests {
 
     @Test
     void unknownOrDisabledEntryLinkFallsBackToVeraParameters() {
-        client.post().uri("/api/proposals/entry").header("Cookie", session("u3"))
+        client.post().uri("/api/proposals/entry").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "unknown", "parameters", Map.of("record", "MZK01-1"), "page", "https://www.mzk.cz"))
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-ffffffffffff", "parameters", Map.of("record", "MZK01-1"), "page", "https://www.mzk.cz"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.ask.record").isEqualTo("MZK01-1")
                 .jsonPath("$.returnTo").isEmpty();
         dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi43")).execute();
-        client.post().uri("/api/proposals/entry").header("Cookie", session("u3"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000043")).execute();
+        client.post().uri("/api/proposals/entry").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "pi43", "parameters", Map.of("record", "MZK01-2"), "page", "https://www.mzk.cz"))
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-000000000043", "parameters", Map.of("record", "MZK01-2"), "page", "https://www.mzk.cz"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.ask.record").isEqualTo("MZK01-2")
                 .jsonPath("$.returnTo").isEmpty();
     }
 
     @Test
     void entryRequiresRequestCreate() {
-        clearRoles("u3");
-        client.post().uri("/api/proposals/entry").header("Cookie", session("u3"))
+        clearRoles("00000001-0000-7000-8000-000000000003");
+        client.post().uri("/api/proposals/entry").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "pi43", "parameters", Map.of(), "page", "https://www.mzk.cz"))
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-000000000043", "parameters", Map.of(), "page", "https://www.mzk.cz"))
                 .exchange().expectStatus().isForbidden();
     }
 
@@ -390,12 +390,12 @@ class ProposalReadTests {
                 .body(Map.of("items", List.of(item("catalogId", "MZK01-001277001", null))))
                 .exchange().expectStatus().isUnauthorized();
         client.post().uri("/api/proposals/entry").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("sourceId", "pi43", "parameters", Map.of(), "page", "https://www.mzk.cz"))
+                .body(Map.of("sourceId", "00000010-0000-7000-8000-000000000043", "parameters", Map.of(), "page", "https://www.mzk.cz"))
                 .exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/proposals/catalog-search?q=test").exchange()
                 .expectStatus().isUnauthorized();
         client.post().uri("/api/proposals/record-link").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("catalogInstanceId", "pi1", "link", "x"))
+                .body(Map.of("catalogInstanceId", "00000010-0000-7000-8000-000000000001", "link", "x"))
                 .exchange().expectStatus().isUnauthorized();
         String multipart = "--proposal-boundary\r\n"
                 + "Content-Disposition: form-data; name=\"photo\"; filename=\"photo.jpg\"\r\n"

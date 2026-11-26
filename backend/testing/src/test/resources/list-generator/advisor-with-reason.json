@@ -8,7 +8,7 @@
     "hasMix": true,
     "leaves": [
       {
-        "id": "c1",
+        "id": "00000005-0000-7000-8000-000000000001",
         "name": "North",
         "parentId": "top",
         "topCategoryId": "top",
@@ -16,7 +16,7 @@
         "nodeId": null
       },
       {
-        "id": "c2",
+        "id": "00000005-0000-7000-8000-000000000002",
         "name": "South",
         "parentId": "top",
         "topCategoryId": "top",
@@ -28,8 +28,8 @@
     "pool": [
       {
         "iteration": {
-          "id": "IT3",
-          "categoryId": "c1",
+          "id": "00000018-0000-7000-8000-000000000003",
+          "categoryId": "00000005-0000-7000-8000-000000000001",
           "priority": "Normal"
         },
         "pages": 50,
@@ -46,14 +46,14 @@
   "answer": {
     "picks": [
       {
-        "iterationId": "IT3",
+        "iterationId": "00000018-0000-7000-8000-000000000003",
         "why": "Urgent and asked for an exhibition; its page count was reviewed and accepted."
       }
     ],
     "spreadCount": 0,
     "shortfalls": [
       {
-        "categoryId": "c2",
+        "categoryId": "00000005-0000-7000-8000-000000000002",
         "pages": 50,
         "cause": "noSupply"
       }

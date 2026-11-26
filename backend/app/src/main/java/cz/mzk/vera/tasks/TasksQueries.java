@@ -160,6 +160,7 @@ public class TasksQueries {
     public Map<String, Object> run(Record row, Instant now) {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", row.get(RUNS.ID));
+        result.put("number", "T-%d".formatted(row.get(RUNS.NUMBER)));
         result.put("what", row.get(RUNS.WHAT));
         JsonNode trigger = read(row.get(RUNS.TRIGGER).data());
         String instanceId = row.get(RUNS.INSTANCE_ID);

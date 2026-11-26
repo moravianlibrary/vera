@@ -63,13 +63,13 @@ class RestrictionTextsTests {
     }
 
     private void write(RestrictionCheckAnswer.Finding finding) {
-        dsl.transaction(configuration -> writes.restriction(configuration.dsl(), "IT6", "pi28", "Copyright rule",
+        dsl.transaction(configuration -> writes.restriction(configuration.dsl(), "00000018-0000-7000-8000-000000000006", "00000010-0000-7000-8000-000000000028", "Copyright rule",
                 new RestrictionCheckAnswer(List.of(finding)), null));
     }
 
     private JsonNode publicText() {
         JSONB stored = dsl.select(ITERATIONS.RESTRICTION_PUBLIC_TEXT).from(ITERATIONS)
-                .where(ITERATIONS.ID.eq("IT6")).fetchOne(ITERATIONS.RESTRICTION_PUBLIC_TEXT);
+                .where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000006")).fetchOne(ITERATIONS.RESTRICTION_PUBLIC_TEXT);
         return stored == null ? null : json.readTree(stored.data());
     }
 }

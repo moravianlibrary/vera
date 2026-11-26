@@ -125,9 +125,9 @@ class JobRunnerTests {
     void applyFailureRollsBackItsWritesAndMarksTheJobFailed() {
         probe.failApply = true;
         long id = jobs.enqueue(dsl, "probe", clock.instant(), null);
-        String name = dsl.select(USERS.NAME).from(USERS).where(USERS.ID.eq("u1")).fetchOne(USERS.NAME);
+        String name = dsl.select(USERS.NAME).from(USERS).where(USERS.ID.eq("00000001-0000-7000-8000-000000000001")).fetchOne(USERS.NAME);
         assertThat(runner.runDue().failed()).isEqualTo(1);
-        assertThat(dsl.select(USERS.NAME).from(USERS).where(USERS.ID.eq("u1")).fetchOne(USERS.NAME))
+        assertThat(dsl.select(USERS.NAME).from(USERS).where(USERS.ID.eq("00000001-0000-7000-8000-000000000001")).fetchOne(USERS.NAME))
                 .isEqualTo(name);
         assertThat(dsl.select(JOBS.ERROR).from(JOBS).where(JOBS.ID.eq(id)).fetchOne(JOBS.ERROR))
                 .isEqualTo("apply broke");
@@ -187,7 +187,7 @@ class JobRunnerTests {
 
         @Override
         public void apply(DSLContext tx, Job job, Void found) {
-            tx.update(USERS).set(USERS.NAME, "changed").where(USERS.ID.eq("u1")).execute();
+            tx.update(USERS).set(USERS.NAME, "changed").where(USERS.ID.eq("00000001-0000-7000-8000-000000000001")).execute();
             applied.incrementAndGet();
             if (failApply) {
                 throw new IllegalStateException("apply broke");

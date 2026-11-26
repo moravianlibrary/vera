@@ -13,7 +13,7 @@ import cz.mzk.vera.events.EventInput;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.login.IdentityInstances.Instance;
 import cz.mzk.vera.plugin.identity.CompleteAnswer;
-import cz.mzk.vera.session.UserIds;
+import cz.mzk.vera.ids.Ids;
 import java.security.SecureRandom;
 import java.time.Clock;
 import java.time.Duration;
@@ -45,16 +45,13 @@ public class LoginCommands {
     private final Clock clock;
     private final EventRecorder events;
     private final JsonMapper json;
-    private final UserIds userIds;
     private final SecureRandom random = new SecureRandom();
 
-    public LoginCommands(DSLContext dsl, Clock clock, EventRecorder events, JsonMapper json,
-            UserIds userIds) {
+    public LoginCommands(DSLContext dsl, Clock clock, EventRecorder events, JsonMapper json) {
         this.dsl = dsl;
         this.clock = clock;
         this.events = events;
         this.json = json;
-        this.userIds = userIds;
     }
 
     @Transactional
@@ -122,7 +119,7 @@ public class LoginCommands {
     @Transactional
     public String createLinkedPerson(Instance instance, CompleteAnswer answer, Instant now,
             boolean firstLogin) {
-        String userId = userIds.next();
+        String userId = Ids.next();
         int userPosition = dsl.select(DSL.coalesce(DSL.max(USERS.POSITION), -1).add(1))
                 .from(USERS)
                 .fetchOne(0, int.class);

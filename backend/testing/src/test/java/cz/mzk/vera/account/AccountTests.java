@@ -67,20 +67,20 @@ class AccountTests {
 
     @Test
     void signedInPersonGetsTheirAccount() {
-        client.get().uri("/api/session/account").header(HttpHeaders.COOKIE, session("u3"))
-            .exchange().expectStatus().isOk().expectBody().jsonPath("$.id").isEqualTo("u3")
+        client.get().uri("/api/session/account").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
+            .exchange().expectStatus().isOk().expectBody().jsonPath("$.id").isEqualTo("00000001-0000-7000-8000-000000000003")
             .jsonPath("$.handRoleIds[0]").isEqualTo("admin");
     }
 
     @Test
     void settingsStartWithDefault() {
-        client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, session("u3"))
+        client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
             .exchange().expectStatus().isOk().expectBody().json("{\"lastOpenedWatchlists\":{}}");
     }
 
     @Test
     void lastOpenedWatchlistsPatchKeepsOtherViews() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         patch(cookie, "{\"lastOpenedWatchlists\":{\"documents\":\"w1\",\"requests\":\"w2\"}}")
             .expectStatus().isOk();
         patch(cookie, "{\"lastOpenedWatchlists\":{\"documents\":null}}")
@@ -93,7 +93,7 @@ class AccountTests {
 
     @Test
     void fixedOpeningWatchlistsPatchMergesNamedViews() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         patch(cookie, "{\"fixedOpeningWatchlists\":{\"documents\":\"w1\",\"requests\":\"w2\"}}")
             .expectStatus().isOk();
         patch(cookie, "{\"fixedOpeningWatchlists\":{\"documents\":null}}")
@@ -117,7 +117,7 @@ class AccountTests {
 
     @Test
     void notificationsHooksPatchKeepsDoNotSendAndOtherHooks() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         patch(cookie, "{\"notifications\":{\"doNotSend\":true,\"hooks\":{\"h1\":true}}}")
             .expectStatus().isOk();
         patch(cookie, "{\"notifications\":{\"doNotSend\":true,\"hooks\":{\"h2\":false}}}")
@@ -130,31 +130,31 @@ class AccountTests {
 
     @Test
     void notificationChannelOptionsStayWhenLaterPatchOmitsThem() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         patch(cookie, "{\"notifications\":{\"doNotSend\":false,\"hooks\":{},"
-            + "\"channelsOff\":[\"pi22\",\"push\"],\"noHookEmail\":true}}")
+            + "\"channelsOff\":[\"00000010-0000-7000-8000-000000000022\",\"push\"],\"noHookEmail\":true}}")
             .expectStatus().isOk();
         patch(cookie, "{\"notifications\":{\"doNotSend\":false,"
             + "\"hooks\":{\"h1\":true}}}")
             .expectStatus().isOk();
         client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, cookie).exchange()
             .expectStatus().isOk().expectBody().jsonPath("$.notifications.channelsOff[0]")
-            .isEqualTo("pi22").jsonPath("$.notifications.channelsOff[1]").isEqualTo("push")
+            .isEqualTo("00000010-0000-7000-8000-000000000022").jsonPath("$.notifications.channelsOff[1]").isEqualTo("push")
             .jsonPath("$.notifications.noHookEmail").isEqualTo(true);
     }
 
     @Test
     void openSectionsMergeWithinEachBoard() {
-        String cookie = session("u3");
-        patch(cookie, "{\"openSections\":{\"projects\":{\"p1\":true,\"p2\":false}}}")
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        patch(cookie, "{\"openSections\":{\"projects\":{\"00000006-0000-7000-8000-000000000001\":true,\"00000006-0000-7000-8000-000000000002\":false}}}")
             .expectStatus().isOk();
-        patch(cookie, "{\"openSections\":{\"projects\":{\"p1\":false},"
-            + "\"intentions\":{\"i1\":true}}}")
+        patch(cookie, "{\"openSections\":{\"projects\":{\"00000006-0000-7000-8000-000000000001\":false},"
+            + "\"intentions\":{\"00000007-0000-7000-8000-000000000001\":true}}}")
             .expectStatus().isOk();
         client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, cookie).exchange()
-            .expectStatus().isOk().expectBody().jsonPath("$.openSections.projects.p1").isEqualTo(false)
-            .jsonPath("$.openSections.projects.p2").isEqualTo(false)
-            .jsonPath("$.openSections.intentions.i1").isEqualTo(true);
+            .expectStatus().isOk().expectBody().jsonPath("$.openSections.projects.00000006-0000-7000-8000-000000000001").isEqualTo(false)
+            .jsonPath("$.openSections.projects.00000006-0000-7000-8000-000000000002").isEqualTo(false)
+            .jsonPath("$.openSections.intentions.00000007-0000-7000-8000-000000000001").isEqualTo(true);
     }
 
     @Test
@@ -170,45 +170,45 @@ class AccountTests {
 
     @Test
     void settingsFollowPersonIntoNewSession() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         patch(cookie, "{\"appearance\":\"dark\"}").expectStatus().isOk();
-        client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, session("u3"))
+        client.get().uri("/api/session/settings").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000003"))
             .exchange().expectStatus().isOk().expectBody().jsonPath("$.appearance").isEqualTo("dark");
     }
 
     @Test
     void publicNotificationTokenChangesPreference() {
-        insertHook("h-pref");
+        insertHook("00000020-0000-7000-8000-000000000001");
         String token = "valid-notification-token";
         jdbc.update("INSERT INTO notification_tokens(token_hash,user_id,hook_id,created_at,expires_at) VALUES (?,?,?,?,?)",
-                SessionFilter.hashOf(token), "u3", "h-pref", OffsetDateTime.parse("2026-01-01T00:00:00Z"), OffsetDateTime.parse("2099-01-01T00:00:00Z"));
+                SessionFilter.hashOf(token), "00000001-0000-7000-8000-000000000003", "00000020-0000-7000-8000-000000000001", OffsetDateTime.parse("2026-01-01T00:00:00Z"), OffsetDateTime.parse("2099-01-01T00:00:00Z"));
         client.patch().uri("/api/notification-preferences/{token}", token)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"notifications\":{\"doNotSend\":true,\"hooks\":{\"h-pref\":false}}}")
+                .body("{\"notifications\":{\"doNotSend\":true,\"hooks\":{\"00000020-0000-7000-8000-000000000001\":false}}}")
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.notifications.doNotSend").isEqualTo(true)
-                .jsonPath("$.notifications.hooks.h-pref").isEqualTo(false);
+                .jsonPath("$.notifications.hooks['00000020-0000-7000-8000-000000000001']").isEqualTo(false);
         client.get().uri("/api/notification-preferences/{token}", token).exchange()
-                .expectStatus().isOk().expectBody().jsonPath("$.notifications.hooks.h-pref").isEqualTo(false);
+                .expectStatus().isOk().expectBody().jsonPath("$.notifications.hooks['00000020-0000-7000-8000-000000000001']").isEqualTo(false);
     }
 
     @Test
     void expiredNotificationTokenIsRefused() {
-        insertHook("h-expired");
+        insertHook("00000020-0000-7000-8000-000000000002");
         String token = "expired-notification-token";
         jdbc.update("INSERT INTO notification_tokens(token_hash,user_id,hook_id,created_at,expires_at) VALUES (?,?,?,?,?)",
-                SessionFilter.hashOf(token), "u3", "h-expired", OffsetDateTime.parse("2020-01-01T00:00:00Z"), OffsetDateTime.parse("2020-01-02T00:00:00Z"));
+                SessionFilter.hashOf(token), "00000001-0000-7000-8000-000000000003", "00000020-0000-7000-8000-000000000002", OffsetDateTime.parse("2020-01-01T00:00:00Z"), OffsetDateTime.parse("2020-01-02T00:00:00Z"));
         client.get().uri("/api/notification-preferences/{token}", token).exchange()
                 .expectStatus().isNotFound().expectBody().jsonPath("$.code").isEqualTo("notification.link_expired");
     }
 
     private void insertHook(String id) {
         jdbc.update("INSERT INTO hooks(id,name,events,conditions,channel_id,recipient,message,retry,recipient_preference,state,created_by,created_at,position) "
-                + "VALUES (?, ?, '[\"request.declined\"]'::jsonb, '{}'::jsonb, 'pi22', 'u3', '', '{}'::jsonb, '{\"label\":\"Requests\",\"defaultEnabled\":true}'::jsonb, 'active', 'u3', now(), 0)", id, id);
+                + "VALUES (?, ?, '[\"request.declined\"]'::jsonb, '{}'::jsonb, '00000010-0000-7000-8000-000000000022', '00000001-0000-7000-8000-000000000003', '', '{}'::jsonb, '{\"label\":\"Requests\",\"defaultEnabled\":true}'::jsonb, 'active', '00000001-0000-7000-8000-000000000003', now(), 0)", id, id);
     }
 
     @Test
     void contractRejectsInvalidSettingsBody() {
-        patch(session("u3"), "{\"appearance\":\"sepia\"}").expectStatus().isEqualTo(422);
+        patch(session("00000001-0000-7000-8000-000000000003"), "{\"appearance\":\"sepia\"}").expectStatus().isEqualTo(422);
     }
 
     private RestTestClient.ResponseSpec patch(String cookie, String body) {

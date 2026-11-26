@@ -26,7 +26,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 import org.slf4j.MDC;
 
-// E14. Resolves and slides the vera_session cookie for each request.
+// 00000019-0000-7000-8000-000000000014. Resolves and slides the vera_session cookie for each request.
 @Component
 @Order(Ordered.HIGHEST_PRECEDENCE + 10)
 public final class SessionFilter extends OncePerRequestFilter {

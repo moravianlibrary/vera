@@ -1,5 +1,6 @@
 package cz.mzk.vera.events;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.AUDIT_OUTBOX;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.HOOK_EVENTS;
@@ -96,7 +97,7 @@ public class EventRecorder {
 
         Instant at = input.at() == null ? clock.instant() : input.at();
         String formattedAt = Instants.format(at);
-        String eventId = "E-" + UUID.randomUUID();
+        String eventId = Ids.next();
         if (code.history()) {
             Schema schema = historySchemas.get(code.code());
             if (schema == null || !schema.validate(input.data()).isEmpty()) {
@@ -211,7 +212,7 @@ public class EventRecorder {
         ObjectNode actor = json.createObjectNode().put("kind", "system");
         actor.putNull("id");
         actor.putNull("name");
-        String eventId = "E-" + UUID.randomUUID();
+        String eventId = Ids.next();
         dsl.insertInto(HOOK_EVENTS)
                 .set(HOOK_EVENTS.ID, eventId)
                 .set(HOOK_EVENTS.CODE, code.code())
@@ -248,7 +249,7 @@ public class EventRecorder {
             actor.putNull("id");
             actor.putNull("name");
         }
-        String eventId = "E-" + UUID.randomUUID();
+        String eventId = Ids.next();
         dsl.insertInto(HOOK_EVENTS)
                 .set(HOOK_EVENTS.ID, eventId)
                 .set(HOOK_EVENTS.CODE, input.code().code())
@@ -296,7 +297,7 @@ public class EventRecorder {
         Telemetry.setAct(span, code.code(), caller.userId(), isReader(caller.userId()));
         MDC.put("vera.act", code.code());
         record(new EventInput(code, subjectKind, subjectId, null, new EventInput.User(caller.userId()),
-                UUID.randomUUID().toString(), at, EventChanges.configurationOf(json, changes), null));
+                Ids.next(), at, EventChanges.configurationOf(json, changes), null));
     }
 
     private ObjectNode historyActor(EventInput.Actor actor) {

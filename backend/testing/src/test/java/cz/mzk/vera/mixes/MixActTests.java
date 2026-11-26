@@ -53,28 +53,28 @@ class MixActTests {
     void loadBase() {
         reset.reset("base", true);
         cookie = client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("userId", "u3")).exchange().expectStatus().isOk()
+                .body(Map.of("userId", "00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk()
                 .expectBody().returnResult().getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
     }
 
     @Test
     void createsReadsRevisesAndLabelsARecord() {
         client.get().uri("/api/mixes").header("Cookie", cookie).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$[0].id").isEqualTo("d1");
+                .expectBody().jsonPath("$[0].id").isEqualTo("00000009-0000-7000-8000-000000000001");
         client.post().uri("/api/mixes").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
-                .body("{\"names\":{\"en\":\"Session mix\"},\"fromMixId\":\"d2\",\"fromRevision\":2}")
+                .body("{\"names\":{\"en\":\"Session mix\"},\"fromMixId\":\"00000009-0000-7000-8000-000000000002\",\"fromRevision\":2}")
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.name").isEqualTo("Session mix")
                 .jsonPath("$.revision").isEqualTo(1);
-        client.put().uri("/api/mixes/d1/sets").header("Cookie", cookie)
+        client.put().uri("/api/mixes/00000009-0000-7000-8000-000000000001/sets").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"parentId\":null,\"shares\":{\"c1\":25,\"c2\":65,\"c3\":10,\"c4\":0},\"revision\":4}")
+                .body("{\"parentId\":null,\"shares\":{\"00000005-0000-7000-8000-000000000001\":25,\"00000005-0000-7000-8000-000000000002\":65,\"00000005-0000-7000-8000-000000000003\":10,\"00000005-0000-7000-8000-000000000004\":0},\"revision\":4}")
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.revision").isEqualTo(5)
                 .jsonPath("$.revisions.length()").isEqualTo(2);
-        client.post().uri("/api/mixes/d1/snapshots").header("Cookie", cookie)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000001/snapshots").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body("{\"revision\":5,\"label\":\"Approved\"}")
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.revisions[1].label").isEqualTo("Approved");
-        client.get().uri("/api/mixes/d1").header("Cookie", cookie).exchange().expectStatus().isOk()
+        client.get().uri("/api/mixes/00000009-0000-7000-8000-000000000001").header("Cookie", cookie).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.revisions[1].revision").isEqualTo(5);
     }
 
@@ -83,22 +83,22 @@ class MixActTests {
         client.post().uri("/api/mixes").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"names\":{\"en\":\"No session\"},\"fromMixId\":null,\"fromRevision\":null}")
                 .exchange().expectStatus().isUnauthorized();
-        client.put().uri("/api/mixes/d1/sets").contentType(MediaType.APPLICATION_JSON)
-                .body("{\"parentId\":null,\"shares\":{\"c1\":25,\"c2\":65,\"c3\":10,\"c4\":0},\"revision\":4}")
+        client.put().uri("/api/mixes/00000009-0000-7000-8000-000000000001/sets").contentType(MediaType.APPLICATION_JSON)
+                .body("{\"parentId\":null,\"shares\":{\"00000005-0000-7000-8000-000000000001\":25,\"00000005-0000-7000-8000-000000000002\":65,\"00000005-0000-7000-8000-000000000003\":10,\"00000005-0000-7000-8000-000000000004\":0},\"revision\":4}")
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/mixes/d1/snapshots").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000001/snapshots").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"revision\":1,\"label\":\"No session\"}")
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/mixes/d1/primary").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000001/primary").contentType(MediaType.APPLICATION_JSON)
                 .body("{}").exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/mixes/d1/archive").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000001/archive").contentType(MediaType.APPLICATION_JSON)
                 .body("{}").exchange().expectStatus().isUnauthorized();
-        client.delete().uri("/api/mixes/d1").exchange().expectStatus().isUnauthorized();
-        client.put().uri("/api/mixes/d1/sets").header("Cookie", cookie)
+        client.delete().uri("/api/mixes/00000009-0000-7000-8000-000000000001").exchange().expectStatus().isUnauthorized();
+        client.put().uri("/api/mixes/00000009-0000-7000-8000-000000000001/sets").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"parentId\":null,\"shares\":{\"c1\":25},\"revision\":4}")
+                .body("{\"parentId\":null,\"shares\":{\"00000005-0000-7000-8000-000000000001\":25},\"revision\":4}")
                 .exchange().expectStatus().isEqualTo(422);
-        client.get().uri("/api/mixes/d1").header("Cookie", cookie).exchange().expectStatus().isOk()
+        client.get().uri("/api/mixes/00000009-0000-7000-8000-000000000001").header("Cookie", cookie).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.revision").isEqualTo(4)
                 .jsonPath("$.revisions.length()").isEqualTo(1);
     }
@@ -108,13 +108,13 @@ class MixActTests {
         Map<String, Object> names = Map.of("cs", "Nový mix", "en", "New mix");
         client.post().uri("/api/mixes").header("Cookie", cookie).header("Accept-Language", "cs")
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("names", names, "fromMixId", "d2", "fromRevision", 2))
+                .body(Map.of("names", names, "fromMixId", "00000009-0000-7000-8000-000000000002", "fromRevision", 2))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.name").isEqualTo("Nový mix")
                 .jsonPath("$.names.en").isEqualTo("New mix");
         client.post().uri("/api/mixes").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("names", Map.of("cs", "Nový mix", "en", "Another mix"),
-                        "fromMixId", "d2", "fromRevision", 2))
+                        "fromMixId", "00000009-0000-7000-8000-000000000002", "fromRevision", 2))
                 .exchange().expectStatus().isEqualTo(409).expectBody().jsonPath("$.code")
                 .isEqualTo("mix.name_taken");
     }
@@ -141,17 +141,17 @@ class MixActTests {
 
     @Test
     void archivePinsAnIntentionAndRepeatAtTheFinalRevision() {
-        client.post().uri("/api/mixes/d2/primary").header("Cookie", cookie)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000002/primary").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk();
-        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intentions WHERE id='i4'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intentions WHERE id='00000007-0000-7000-8000-000000000004'", Integer.class))
                 .isNull();
-        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intention_templates WHERE id='t1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intention_templates WHERE id='00000008-0000-7000-8000-000000000001'", Integer.class))
                 .isNull();
-        client.post().uri("/api/mixes/d1/archive").header("Cookie", cookie)
+        client.post().uri("/api/mixes/00000009-0000-7000-8000-000000000001/archive").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk();
-        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intentions WHERE id='i4'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intentions WHERE id='00000007-0000-7000-8000-000000000004'", Integer.class))
                 .isEqualTo(4);
-        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intention_templates WHERE id='t1'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT mix_revision FROM intention_templates WHERE id='00000008-0000-7000-8000-000000000001'", Integer.class))
                 .isEqualTo(4);
         assertThat(auditCodes()).contains("mix.made_primary", "mix.archived");
     }
@@ -161,22 +161,24 @@ class MixActTests {
         JsonNode scenario = findScenario(recording, name);
         assertThat(scenario).as(name).isNotNull();
         Map<String, String> cookies = new HashMap<>();
+        Map<String, String> captures = new HashMap<>();
         for (JsonNode call : scenario.path("calls")) {
             String method = call.path("method").asString();
-            String path = call.path("path").asString();
+            String path = substitute(call.path("path").asString(), captures);
             String userId = call.path("as").asString();
             String sessionCookie = cookies.computeIfAbsent(userId, this::session);
             Map<String, Object> before = storedState();
             RestTestClient.RequestBodySpec request = client.method(HttpMethod.valueOf(method))
                     .uri(URI.create(path)).header("Cookie", sessionCookie).header("Accept-Language", "en");
             if (call.has("requestBody")) {
-                request.contentType(MediaType.APPLICATION_JSON).body(call.path("requestBody").toString());
+                request.contentType(MediaType.APPLICATION_JSON).body(substitute(call.path("requestBody").toString(), captures));
             }
             var response = request.exchange().expectBody(String.class).returnResult();
             int status = call.path("status").asInt();
             assertThat(response.getStatus().value()).as(name + " " + method + " " + path).isEqualTo(status);
             JsonNode actual = response.getResponseBody() == null || response.getResponseBody().isBlank()
                     ? mapper.nullNode() : mapper.readTree(response.getResponseBody());
+            if (call.has("capture") && actual.has("id")) captures.put(call.path("capture").asString(), actual.path("id").asString());
             if (call.has("body")) {
                 assertMatches(call.path("body"), actual, name + " " + path);
             } else if (call.has("code")) {
@@ -203,6 +205,12 @@ class MixActTests {
                 }
             }
         }
+    }
+
+    private String substitute(String value, Map<String, String> captures) {
+        String result = value;
+        for (Map.Entry<String, String> entry : captures.entrySet()) result = result.replace(entry.getKey(), entry.getValue());
+        return result;
     }
 
     private JsonNode findScenario(JsonNode recording, String name) {

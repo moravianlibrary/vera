@@ -45,6 +45,8 @@ import org.jooq.JSONB;
 import org.jooq.Record;
 import org.jooq.Table;
 import org.jooq.TableField;
+import org.jooq.impl.SQLDataType;
+import cz.mzk.vera.db.UuidStringConverter;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -195,6 +197,7 @@ class RecordsSeedLoader {
             JsonNode done = row.path("done");
             dsl.insertInto(DIGITIZATION_LISTS)
                     .set(DIGITIZATION_LISTS.ID, string(row, "id"))
+                    .set(DIGITIZATION_LISTS.NUMBER, string(row, "number"))
                     .set(DIGITIZATION_LISTS.NAME, string(row, "name"))
                     .set(DIGITIZATION_LISTS.STARTS_ON, LocalDate.parse(string(row, "startsOn")))
                     .set(DIGITIZATION_LISTS.ENDS_ON, LocalDate.parse(string(row, "endsOn")))
@@ -366,6 +369,7 @@ class RecordsSeedLoader {
             JsonNode source = row.path("source");
             dsl.insertInto(BATCHES)
                     .set(BATCHES.ID, string(row, "id"))
+                    .set(BATCHES.NUMBER, Long.parseLong(string(row, "number").substring(2)))
                     .set(BATCHES.NAME, string(row, "name"))
                     .set(BATCHES.SUBMITTED_BY, string(row, "submittedBy"))
                     .set(BATCHES.SUBMITTED_AT, instant(row, "submittedAt"))
@@ -402,7 +406,7 @@ class RecordsSeedLoader {
                         .set(DOCUMENT_PAGE_SOURCES.TIER, source.path("tier").asInt())
                         .set(DOCUMENT_PAGE_SOURCES.VALUE, source.path("value").asInt())
                         .set(DOCUMENT_PAGE_SOURCES.OBSERVED_AT, instant(source, "observedAt"))
-                        .set(DOCUMENT_PAGE_SOURCES.SET_BY, nullableString(source, "setBy"))
+                        .set(DOCUMENT_PAGE_SOURCES.field("set_by", SQLDataType.UUID.asConvertedDataType(new UuidStringConverter())), nullableString(source, "setBy"))
                         .execute();
             }
             position = 0;
@@ -464,7 +468,7 @@ class RecordsSeedLoader {
                 dsl.insertInto(ITERATION_DEFECTS)
                         .set(ITERATION_DEFECTS.ITERATION_ID, id)
                         .set(ITERATION_DEFECTS.POSITION, position++)
-                        .set(ITERATION_DEFECTS.KEY, string(defect, "key"))
+                        .set(ITERATION_DEFECTS.KEY, defectKey(string(defect, "key")))
                         .set(ITERATION_DEFECTS.INSTANCE_ID, string(defect, "instanceId"))
                         .set(ITERATION_DEFECTS.RULE_CODE, string(defect, "ruleCode"))
                         .set(ITERATION_DEFECTS.SUBJECT, string(defect, "subject"))
@@ -494,13 +498,21 @@ class RecordsSeedLoader {
                         .set(ITERATION_LINKS.ID, string(link, "id"))
                         .set(ITERATION_LINKS.URL, string(link, "url"))
                         .set(ITERATION_LINKS.INSTANCE_ID, nullableString(link, "instanceId"))
-                        .set(ITERATION_LINKS.SET_BY, string(link, "setBy"))
+                        .set(ITERATION_LINKS.field("set_by", SQLDataType.UUID.asConvertedDataType(new UuidStringConverter())), string(link, "setBy"))
                         .set(ITERATION_LINKS.SET_AT, instant(link, "setAt"))
                         .set(ITERATION_LINKS.IS_PRIMARY, link.path("isPrimary").asBoolean())
                         .execute();
             }
             propertySources(dsl, ITERATION_PROPERTY_SOURCES.ITERATION_ID, id, row.path("properties"));
         }
+    }
+
+    private String defectKey(String key) {
+        if (!key.startsWith("pi")) return key;
+        int separator = key.indexOf(":R");
+        if (separator < 3) return key;
+        int pluginNumber = Integer.parseInt(key.substring(2, separator));
+        return "00000010-0000-7000-8000-%012d:%s".formatted(pluginNumber, key.substring(separator + 1));
     }
 
     private void requests(DSLContext dsl, JsonNode rows) {
@@ -512,6 +524,7 @@ class RecordsSeedLoader {
             JsonNode decline = row.path("decline");
             dsl.insertInto(REQUESTS)
                     .set(REQUESTS.ID, id)
+                    .set(REQUESTS.NUMBER, Long.parseLong(string(row, "number")))
                     .set(REQUESTS.DOCUMENT_ID, string(row, "documentId"))
                     .set(REQUESTS.REQUESTER_ID, string(row, "requesterId"))
                     .set(REQUESTS.AT, instant(row, "at"))
@@ -582,7 +595,8 @@ class RecordsSeedLoader {
                     .set(table.field("position", Integer.class), position++)
                     .set(table.field(table == PROJECT_MEMBERS ? "user_id" :
                             table == PROJECT_MEMBER_GROUPS ? "group_id" :
-                            table == REQUEST_CUSTODY_MEMBERS ? "user_id" : "group_id", String.class),
+                            table == REQUEST_CUSTODY_MEMBERS ? "user_id" : "group_id",
+                            SQLDataType.UUID.asConvertedDataType(new UuidStringConverter())),
                             value.asString())
                     .execute();
         }
@@ -604,7 +618,7 @@ class RecordsSeedLoader {
                         .set(table.field("tier", Integer.class), source.path("tier").asInt())
                         .set(table.field("value", JSONB.class), JSONB.valueOf(source.path("value").toString()))
                         .set(table.field("observed_at", OffsetDateTime.class), instant(source, "observedAt"))
-                        .set(table.field("set_by", String.class), nullableString(source, "setBy"))
+                        .set(table.field("set_by", SQLDataType.UUID.asConvertedDataType(new UuidStringConverter())), nullableString(source, "setBy"))
                         .execute();
             }
             keyPosition++;

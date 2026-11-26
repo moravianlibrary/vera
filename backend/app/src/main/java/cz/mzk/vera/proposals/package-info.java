@@ -1,4 +1,4 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {
+@org.springframework.modulith.ApplicationModule(allowedDependencies = { "ids",
     "web", "session", "db :: tables", "access", "pluginhost", "documents", "requests", "events", "jobs"
 })
 // B9. Proposal submissions and their batches.

@@ -1,5 +1,6 @@
 package cz.mzk.vera.watchlists;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.HOOK_EVENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
@@ -102,7 +103,9 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
                 String id = (String) summary.get("id");
                 int filterVersion = (Integer) summary.get("filterVersion");
                 tx.insertInto(WATCHLIST_BASELINES)
-                        .set(WATCHLIST_BASELINES.ID, userId + ":" + id + ":" + filterVersion)
+                        .set(WATCHLIST_BASELINES.USER_ID, userId)
+                        .set(WATCHLIST_BASELINES.WATCHLIST_ID, id)
+                        .set(WATCHLIST_BASELINES.FILTER_VERSION, filterVersion)
                         .onConflictDoNothing().execute();
                 JsonNode filter = json.valueToTree(summary.get("filter"));
                 boolean matches = watchlists.matchesRecord(view, filter, userId, recordId, event.subjectId());
@@ -160,7 +163,7 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
         if (existing != null) {
             return;
         }
-        String id = "WM-" + UUID.randomUUID();
+        String id = Ids.next();
         boolean inserted = tx.insertInto(WATCHLIST_MAIL_WINDOWS)
                 .set(WATCHLIST_MAIL_WINDOWS.ID, id)
                 .set(WATCHLIST_MAIL_WINDOWS.USER_ID, userId)
@@ -194,7 +197,7 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
         Instant sendAt;
         String batchId;
         if (batch == null) {
-            batchId = "WP-" + UUID.randomUUID();
+            batchId = Ids.next();
             sendAt = at.plusSeconds(5);
             tx.insertInto(WATCHLIST_PUSH_BATCHES).set(WATCHLIST_PUSH_BATCHES.ID, batchId)
                     .set(WATCHLIST_PUSH_BATCHES.USER_ID, userId)

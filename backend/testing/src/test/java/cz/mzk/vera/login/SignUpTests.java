@@ -66,10 +66,10 @@ class SignUpTests {
     void keepsExistingLoginEntryFlagsOnTheBaseSeed() {
         String entries = client.get().uri("/api/login").exchange()
                 .expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
-        assertThat(entries).contains("\"instanceId\":\"pi24\"")
+        assertThat(entries).contains("\"instanceId\":\"00000010-0000-7000-8000-000000000024\"")
                 .contains("\"canSignUp\":true")
                 .contains("\"canResetPassword\":true")
-                .contains("\"instanceId\":\"pi22\"")
+                .contains("\"instanceId\":\"00000010-0000-7000-8000-000000000022\"")
                 .contains("\"canSignUp\":false");
     }
 
@@ -85,12 +85,12 @@ class SignUpTests {
         String cookie = confirmed.getResponseHeaders().getFirst(HttpHeaders.SET_COOKIE);
         assertThat(cookie).contains("vera_session=");
         String userId = dsl.select(USER_IDENTITIES.USER_ID).from(USER_IDENTITIES)
-                .where(USER_IDENTITIES.INSTANCE_ID.eq("pi24")).and(USER_IDENTITIES.EXTERNAL_ID.eq("newuser"))
+                .where(USER_IDENTITIES.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000024")).and(USER_IDENTITIES.EXTERNAL_ID.eq("newuser"))
                 .fetchOne(USER_IDENTITIES.USER_ID);
         assertThat(userId).isNotNull();
         assertThat(dsl.fetchExists(dsl.selectOne().from(LOCAL_PASSWORDS)
-                .where(LOCAL_PASSWORDS.INSTANCE_ID.eq("pi24")).and(LOCAL_PASSWORDS.USERNAME.eq("newuser")))).isTrue();
-        assertThat(passwordStore.check("pi24", "newuser", "abcdefghijkl")).isEqualTo(PasswordCheck.MATCHES);
+                .where(LOCAL_PASSWORDS.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000024")).and(LOCAL_PASSWORDS.USERNAME.eq("newuser")))).isTrue();
+        assertThat(passwordStore.check("00000010-0000-7000-8000-000000000024", "newuser", "abcdefghijkl")).isEqualTo(PasswordCheck.MATCHES);
         assertThat(dsl.fetchExists(dsl.selectOne().from(USER_MAPPED_ROLES)
                 .where(USER_MAPPED_ROLES.USER_ID.eq(userId)).and(USER_MAPPED_ROLES.ROLE_ID.eq("reader"))
                 .and(USER_MAPPED_ROLES.CLAIM.eq("default role")))).isTrue();
@@ -140,7 +140,7 @@ class SignUpTests {
     void rejectsTakenUsernameAndShortPassword() {
         String usernameTaken = signUp("admin", "admin-new@example.org")
                 .expectStatus().isEqualTo(422).expectBody(String.class).returnResult().getResponseBody();
-        String passwordShort = client.post().uri("/api/signup/pi24").contentType(MediaType.APPLICATION_JSON)
+        String passwordShort = client.post().uri("/api/signup/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(signUpBody("short", "short@example.org", "12345678901")).exchange()
                 .expectStatus().isEqualTo(422).expectBody(String.class).returnResult().getResponseBody();
         assertThat(usernameTaken).contains("access.username_taken").contains("That username is taken.");
@@ -149,7 +149,7 @@ class SignUpTests {
 
     @Test
     void refusesSignUpWhenTheIdentityInstanceDoesNotOfferIt() {
-        client.post().uri("/api/signup/pi22").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/signup/00000010-0000-7000-8000-000000000022").contentType(MediaType.APPLICATION_JSON)
                 .body(signUpBody("newuser", "new@example.org", "abcdefghijkl"))
                 .exchange().expectStatus().isNotFound();
     }
@@ -164,7 +164,7 @@ class SignUpTests {
     @Test
     void silentlyIgnoresAFilledHoneypot() {
         long before = dsl.selectCount().from(OUTBOX).fetchOne(0, long.class);
-        client.post().uri("/api/signup/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/signup/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"name\":\"Robot\",\"email\":\"bot@example.org\",\"username\":\"bot\",\"password\":\"abcdefghijkl\",\"website\":\"bot\"}").exchange()
                 .expectStatus().isAccepted();
         assertThat(dsl.selectCount().from(OUTBOX).fetchOne(0, long.class)).isEqualTo(before);
@@ -191,7 +191,7 @@ class SignUpTests {
 
     @Test
     void mailsAndConsumesAResetToken() {
-        client.post().uri("/api/password-reset/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/password-reset/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"lucie.benesova@gmail.com\"}").exchange().expectStatus().isAccepted();
         String token = token("Set a new password");
         client.post().uri("/api/password-reset/confirm").contentType(MediaType.APPLICATION_JSON)
@@ -204,11 +204,11 @@ class SignUpTests {
 
     @Test
     void endsEarlierSessionsWhenPasswordIsReset() {
-        String oldCookie = client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        String oldCookie = client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"lbenesova\",\"password\":\"first\"}").exchange()
                 .expectStatus().isNoContent().returnResult(String.class)
                 .getResponseHeaders().getFirst(HttpHeaders.SET_COOKIE);
-        client.post().uri("/api/password-reset/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/password-reset/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"lucie.benesova@gmail.com\"}").exchange().expectStatus().isAccepted();
         String token = token("Set a new password");
         client.post().uri("/api/password-reset/confirm").contentType(MediaType.APPLICATION_JSON)
@@ -216,7 +216,7 @@ class SignUpTests {
                 .expectStatus().isNoContent();
         client.get().uri("/api/session").header(HttpHeaders.COOKIE, oldCookie.split(";", 2)[0]).exchange()
                 .expectStatus().isUnauthorized();
-        var newLogin = client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        var newLogin = client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"lbenesova\",\"password\":\"newpassword123\"}").exchange()
                 .expectStatus().isNoContent().expectBody().returnResult();
         String newCookie = newLogin.getResponseHeaders().getFirst(HttpHeaders.SET_COOKIE);
@@ -227,14 +227,14 @@ class SignUpTests {
     @Test
     void asksForUnknownEmailResetWithoutSendingMail() {
         long before = dsl.selectCount().from(OUTBOX).fetchOne(0, long.class);
-        client.post().uri("/api/password-reset/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/password-reset/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"unknown@example.org\"}").exchange().expectStatus().isAccepted();
         assertThat(dsl.selectCount().from(OUTBOX).fetchOne(0, long.class)).isEqualTo(before);
     }
 
     @Test
     void expiresResetLinkOlderThanOneHour() {
-        client.post().uri("/api/password-reset/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/password-reset/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"lucie.benesova@gmail.com\"}").exchange().expectStatus().isAccepted();
         String token = token("Set a new password");
         client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
@@ -248,10 +248,10 @@ class SignUpTests {
     void logsInWithSignedUpPasswordAfterConfirmingAndRejectsWrongPassword() {
         signUp("confirmed", "confirmed@example.org").expectStatus().isAccepted();
         confirm(token("Verify your email")).expectStatus().isOk();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"confirmed\",\"password\":\"abcdefghijkl\"}")
                 .exchange().expectStatus().isNoContent();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"confirmed\",\"password\":\"wrongpassword\"}")
                 .exchange().expectStatus().isUnauthorized();
     }
@@ -259,18 +259,18 @@ class SignUpTests {
     @Test
     void resetsBaseAccountWithoutSavedPassword() {
         assertThat(dsl.fetchExists(dsl.selectOne().from(LOCAL_PASSWORDS)
-                .where(LOCAL_PASSWORDS.INSTANCE_ID.eq("pi24"))
+                .where(LOCAL_PASSWORDS.INSTANCE_ID.eq("00000010-0000-7000-8000-000000000024"))
                 .and(LOCAL_PASSWORDS.USERNAME.eq("lbenesova")))).isFalse();
-        client.post().uri("/api/password-reset/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/password-reset/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"lucie.benesova@gmail.com\"}").exchange().expectStatus().isAccepted();
         String token = token("Set a new password");
         client.post().uri("/api/password-reset/confirm").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"token\":\"" + token + "\",\"password\":\"newpassword123\"}")
                 .exchange().expectStatus().isNoContent();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"lbenesova\",\"password\":\"first\"}")
                 .exchange().expectStatus().isUnauthorized();
-        client.post().uri("/api/login/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/login/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"username\":\"lbenesova\",\"password\":\"newpassword123\"}")
                 .exchange().expectStatus().isNoContent();
     }
@@ -280,8 +280,8 @@ class SignUpTests {
         signUp("claimed", "claimed@example.org").expectStatus().isAccepted();
         String token = token("Verify your email");
         dsl.insertInto(USER_IDENTITIES)
-                .set(USER_IDENTITIES.USER_ID, "u1")
-                .set(USER_IDENTITIES.INSTANCE_ID, "pi24")
+                .set(USER_IDENTITIES.USER_ID, "00000001-0000-7000-8000-000000000001")
+                .set(USER_IDENTITIES.INSTANCE_ID, "00000010-0000-7000-8000-000000000024")
                 .set(USER_IDENTITIES.EXTERNAL_ID, "claimed")
                 .set(USER_IDENTITIES.POSITION, 99)
                 .execute();
@@ -292,7 +292,7 @@ class SignUpTests {
     void sendsNewVerificationLinkAndExpiresTheOldOne() {
         signUp("resend", "resend@example.org").expectStatus().isAccepted();
         String oldToken = token("Verify your email");
-        client.post().uri("/api/email-verification/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/email-verification/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"resend@example.org\"}").exchange().expectStatus().isAccepted();
         String newToken = token("Verify your email");
         assertThat(newToken).isNotEqualTo(oldToken);
@@ -307,7 +307,7 @@ class SignUpTests {
         int before = dsl.selectCount().from(OUTBOX).where(OUTBOX.RECIPIENT.eq("resend-many@example.org"))
                 .and(OUTBOX.CHANNEL.eq("account"))
                 .fetchOne(0, int.class);
-        client.post().uri("/api/email-verification/pi24").contentType(MediaType.APPLICATION_JSON)
+        client.post().uri("/api/email-verification/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"email\":\"resend-many@example.org\"}").exchange().expectStatus().isAccepted();
         int after = dsl.selectCount().from(OUTBOX).where(OUTBOX.RECIPIENT.eq("resend-many@example.org"))
                 .and(OUTBOX.CHANNEL.eq("account"))
@@ -319,7 +319,7 @@ class SignUpTests {
     void endsAccountMailWhenItsChannelIsDisabled() {
         signUp("disabled-mail", "disabled-mail@example.org").expectStatus().isAccepted();
         dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.IS_ENABLED, false)
-                .where(PLUGIN_INSTANCES.ID.eq("pi16")).execute();
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000016")).execute();
 
         runJobs();
 
@@ -333,18 +333,18 @@ class SignUpTests {
 
     @Test
     void localPasswordCheckIsScopedToInstance() {
-        dsl.insertInto(LOCAL_PASSWORDS).set(LOCAL_PASSWORDS.INSTANCE_ID, "pi24")
+        dsl.insertInto(LOCAL_PASSWORDS).set(LOCAL_PASSWORDS.INSTANCE_ID, "00000010-0000-7000-8000-000000000024")
                 .set(LOCAL_PASSWORDS.USERNAME, "shared").set(LOCAL_PASSWORDS.HASH,
                         new Passwords().hash("secret-password"))
                 .execute();
-        assertThat(passwordStore.check("pi24", "shared", "secret-password")).isEqualTo(PasswordCheck.MATCHES);
-        PluginOutcome<PasswordCheck> outcome = calls.call("pi22", Identity.class, "check-local-password",
+        assertThat(passwordStore.check("00000010-0000-7000-8000-000000000024", "shared", "secret-password")).isEqualTo(PasswordCheck.MATCHES);
+        PluginOutcome<PasswordCheck> outcome = calls.call("00000010-0000-7000-8000-000000000022", Identity.class, "check-local-password",
                 (identity, context) -> context.localPasswords().check("shared", "secret-password"));
         assertThat(outcome).isEqualTo(new PluginOutcome.Answered<>(PasswordCheck.NONE));
     }
 
     private RestTestClient.ResponseSpec signUp(String username, String email) {
-        return client.post().uri("/api/signup/pi24").contentType(MediaType.APPLICATION_JSON)
+        return client.post().uri("/api/signup/00000010-0000-7000-8000-000000000024").contentType(MediaType.APPLICATION_JSON)
                 .body(signUpBody(username, email, "abcdefghijkl")).exchange();
     }
 

@@ -28,6 +28,7 @@ public class BatchQueries {
                 "instanceId", row.getSourceInstanceId(), "name", row.getSourceName());
             Map<String, Object> item = new LinkedHashMap<>();
             item.put("id", row.getId());
+            item.put("number", "B-%04d".formatted(row.getNumber()));
             item.put("name", row.getName());
             item.put("submittedBy", row.getSubmittedBy());
             item.put("submittedAt", Instants.format(row.getSubmittedAt().toInstant()));

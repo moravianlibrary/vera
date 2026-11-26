@@ -1,5 +1,6 @@
 package cz.mzk.vera.watchlists;
 
+import cz.mzk.vera.ids.Ids;
 import static org.jooq.impl.DSL.coalesce;
 import static org.jooq.impl.DSL.max;
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
@@ -132,7 +133,7 @@ final class WatchlistsController {
         if (duplicate != null && !publishingOwnPersonal) {
             return alreadySaved((String) duplicate.get("name"));
         }
-        String id = UUID.randomUUID().toString();
+        String id = Ids.next();
         Map<String, Object> created = watchlist(body, id);
         dsl.insertInto(WATCHLISTS)
                 .set(WATCHLISTS.ID, id)

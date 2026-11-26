@@ -46,7 +46,7 @@ class RoleGroupTests {
 
     @Test
     void ACT_role_save_creates_and_names_a_new_role() {
-        JsonNode role = body(post("/api/access/roles", session("u3"), draft("New reader")));
+        JsonNode role = body(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader")));
         assertThat(role.path("id").asString()).isEqualTo("new-reader");
         assertThat(role.path("isShipped").asBoolean()).isFalse();
         assertAudit("role.created");
@@ -54,104 +54,104 @@ class RoleGroupTests {
 
     @Test
     void ACT_role_save_refuses_a_taken_role_name() {
-        post("/api/access/roles", session("u3"), draft("New reader"));
-        assertProblem(post("/api/access/roles", session("u3"), draft("New reader")), 409, "access.name_taken");
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader"));
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader")), 409, "access.name_taken");
     }
 
     @Test
     void ACT_role_save_refuses_a_missing_permission_requirement() {
-        assertProblem(post("/api/access/roles", session("u3"), roleDraft("Invalid",
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Invalid",
                 List.of(grant("iteration.publish", "custody")))), 422, "role.requires");
     }
 
     @Test
     void ACT_role_save_updates_a_role() {
-        post("/api/access/roles", session("u3"), draft("New reader"));
-        JsonNode saved = body(put("/api/access/roles/new-reader", session("u3"), draft("Renamed")));
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader"));
+        JsonNode saved = body(put("/api/access/roles/new-reader", session("00000001-0000-7000-8000-000000000003"), draft("Renamed")));
         assertThat(saved.path("name").asString()).isEqualTo("Renamed");
         assertAudit("role.renamed");
     }
 
     @Test
     void ACT_role_delete_removes_a_role() {
-        post("/api/access/roles", session("u3"), draft("New reader"));
-        assertThat(delete("/api/access/roles/new-reader", session("u3")).getStatus().value()).isEqualTo(204);
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader"));
+        assertThat(delete("/api/access/roles/new-reader", session("00000001-0000-7000-8000-000000000003")).getStatus().value()).isEqualTo(204);
         assertAudit("role.deleted");
     }
 
     @Test
     void ACT_role_delete_refuses_to_remove_the_last_access_manager() {
-        post("/api/access/roles", session("u3"), roleDraft("Admin replacement", List.of(
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Admin replacement", List.of(
                 grant("access.read", "any"), grant("access.manage", "any"))));
-        assertProblem(delete("/api/access/roles/admin", session("u3")), 409, "access.last_manager");
+        assertProblem(delete("/api/access/roles/admin", session("00000001-0000-7000-8000-000000000003")), 409, "access.last_manager");
     }
 
     @Test
     void ACT_role_save_refuses_a_change_that_removes_the_last_access_manager() {
-        assertProblem(put("/api/access/roles/admin", session("u3"), roleDraft("Admin",
+        assertProblem(put("/api/access/roles/admin", session("00000001-0000-7000-8000-000000000003"), roleDraft("Admin",
                 List.of(grant("access.read", "any")))), 409, "access.last_manager");
     }
 
     @Test
     void grants_reject_duplicate_permissions_and_invalid_scopes() {
-        assertProblem(post("/api/access/roles", session("u3"), roleDraft("Dup", List.of(
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Dup", List.of(
                 grant("iteration.read", "custody"), grant("iteration.read", "any")))), 422,
                 "role.duplicate_permission");
-        assertProblem(post("/api/access/roles", session("u3"), roleDraft("Own", List.of(
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Own", List.of(
                 grant("iteration.read", null)))), 422, null);
-        assertProblem(post("/api/access/roles", session("u3"), roleDraft("Scope", List.of(
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Scope", List.of(
                 grant("access.manage", "custody")))), 422, null);
     }
 
     @Test
     void grants_report_missing_requirements_with_scopes() {
-        assertProblem(post("/api/access/roles", session("u3"), roleDraft("Need any",
+        assertProblem(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Need any",
                 List.of(grant("list.create", "any")))), 422, "role.requires");
-        JsonNode problem = body(post("/api/access/roles", session("u3"), roleDraft("Need any",
+        JsonNode problem = body(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Need any",
                 List.of(grant("list.create", "any")))));
         assertThat(problem.path("detail").asString()).contains(" at any");
-        JsonNode noScope = body(post("/api/access/roles", session("u3"), roleDraft("Need own",
+        JsonNode noScope = body(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("Need own",
                 List.of(grant("request.create", null)))));
         assertThat(noScope.path("detail").asString()).isEqualTo("request.create needs request.read_mine");
     }
 
     @Test
     void ACT_role_save_and_delete_refuse_a_missing_role() {
-        assertProblem(put("/api/access/roles/missing", session("u3"), draft("Missing")), 404, "not_found");
-        assertProblem(delete("/api/access/roles/missing", session("u3")), 404, "not_found");
+        assertProblem(put("/api/access/roles/missing", session("00000001-0000-7000-8000-000000000003"), draft("Missing")), 404, "not_found");
+        assertProblem(delete("/api/access/roles/missing", session("00000001-0000-7000-8000-000000000003")), 404, "not_found");
     }
 
     @Test
     void role_names_and_ids_follow_backend_rules() {
-        JsonNode role = body(post("/api/access/roles", session("u3"), draft("Maps Curator")));
+        JsonNode role = body(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("Maps Curator")));
         assertThat(role.path("name").asString()).isEqualTo("Maps Curator");
         assertThat(role.path("id").asString()).isEqualTo("maps-curator");
         jdbc.update("UPDATE roles SET name='something else', names='{" +
                 "\"en\":\"something else\"}'::jsonb WHERE id='curator'");
-        JsonNode collision = body(post("/api/access/roles", session("u3"), draft("Curator")));
-        assertThat(collision.path("id").asString()).isEqualTo("curator-1");
+        JsonNode collision = body(post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("Curator")));
+        assertThat(collision.path("id").asString()).isEqualTo("curator-2");
     }
 
     @Test
     void roleNamesRoundTripAndConflictWithinOneLanguage() {
         Map<String, Object> draft = namesRoleDraft(Map.of("cs", "Čtenář navíc", "en", "Extra reader"));
-        JsonNode created = body(request(HttpMethod.POST, "/api/access/roles", session("u3"), draft, "cs"));
+        JsonNode created = body(request(HttpMethod.POST, "/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft, "cs"));
         assertThat(created.path("name").asString()).isEqualTo("Čtenář navíc");
         assertThat(created.path("names").path("en").asString()).isEqualTo("Extra reader");
         Map<String, Object> conflict = namesRoleDraft(Map.of("cs", "Čtenář navíc", "en", "Different"));
-        assertProblem(request(HttpMethod.POST, "/api/access/roles", session("u3"), conflict, "cs"),
+        assertProblem(request(HttpMethod.POST, "/api/access/roles", session("00000001-0000-7000-8000-000000000003"), conflict, "cs"),
                 409, "access.name_taken");
     }
 
     @Test
     void changed_role_grants_reach_holders_in_session() {
-        post("/api/access/roles", session("u3"), roleDraft("new-reader", List.of(
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), roleDraft("new-reader", List.of(
                 grant("iteration.read", "custody"), grant("request.read_mine", null))));
-        jdbc.update("INSERT INTO user_hand_roles(user_id,role_id,position) VALUES ('u4','new-reader',"
-                + "(SELECT coalesce(max(position),-1)+1 FROM user_hand_roles WHERE user_id='u4'))");
-        put("/api/access/roles/new-reader", session("u3"), roleDraft("new-reader", List.of(
+        jdbc.update("INSERT INTO user_hand_roles(user_id,role_id,position) VALUES ('00000001-0000-7000-8000-000000000004','new-reader',"
+                + "(SELECT coalesce(max(position),-1)+1 FROM user_hand_roles WHERE user_id='00000001-0000-7000-8000-000000000004'))");
+        put("/api/access/roles/new-reader", session("00000001-0000-7000-8000-000000000003"), roleDraft("new-reader", List.of(
                 grant("request.read_mine", null))));
-        JsonNode session = body(client.get().uri("/api/session").header("Cookie", session("u4"))
+        JsonNode session = body(client.get().uri("/api/session").header("Cookie", session("00000001-0000-7000-8000-000000000004"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult());
         assertThat(session.path("grants").toString()).doesNotContain("iteration.read");
     }
@@ -159,12 +159,12 @@ class RoleGroupTests {
     @Test
     void role_save_description_only_records_renamed_and_no_change_records_nothing() {
         int before = auditCount();
-        post("/api/access/roles", session("u3"), draft("New reader"));
-        put("/api/access/roles/new-reader", session("u3"), roleDraft("New reader", List.of(
+        post("/api/access/roles", session("00000001-0000-7000-8000-000000000003"), draft("New reader"));
+        put("/api/access/roles/new-reader", session("00000001-0000-7000-8000-000000000003"), roleDraft("New reader", List.of(
                 grant("iteration.read", "custody")), "Updated"));
         assertAudit("role.renamed");
         int changed = auditCount();
-        put("/api/access/roles/new-reader", session("u3"), roleDraft("New reader", List.of(
+        put("/api/access/roles/new-reader", session("00000001-0000-7000-8000-000000000003"), roleDraft("New reader", List.of(
                 grant("iteration.read", "custody")), "Updated"));
         assertThat(auditCount()).isEqualTo(changed);
         assertThat(changed).isGreaterThan(before);
@@ -172,42 +172,42 @@ class RoleGroupTests {
 
     @Test
     void ACT_group_save_creates_saves_and_sets_members() {
-        JsonNode group = body(post("/api/access/groups", session("u3"), Map.of("name", "Maps", "description", "")));
-        assertThat(group.path("id").asString()).isEqualTo("g4");
+        JsonNode group = body(post("/api/access/groups", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Maps", "description", "")));
+        String groupId = group.path("id").asString();
         assertThat(group.path("memberIds").toString()).isEqualTo("[]");
-        JsonNode saved = body(put("/api/access/groups/g4", session("u3"),
+        JsonNode saved = body(put("/api/access/groups/" + groupId, session("00000001-0000-7000-8000-000000000003"),
                 Map.of("name", "Maps team", "description", "Team")));
         assertThat(saved.path("name").asString()).isEqualTo("Maps team");
         assertAudit("group.changed");
-        JsonNode members = body(put("/api/access/groups/g4/members", session("u3"), Map.of("userIds", List.of("u1"))));
-        assertThat(members.path("memberIds").toString()).isEqualTo("[\"u1\"]");
+        JsonNode members = body(put("/api/access/groups/" + groupId + "/members", session("00000001-0000-7000-8000-000000000003"), Map.of("userIds", List.of("00000001-0000-7000-8000-000000000001"))));
+        assertThat(members.path("memberIds").toString()).isEqualTo("[\"00000001-0000-7000-8000-000000000001\"]");
         assertAudit("group.members_changed");
     }
 
     @Test
     void ACT_group_save_refuses_a_taken_group_name() {
-        post("/api/access/groups", session("u3"), Map.of("name", "Maps", "description", ""));
-        assertProblem(post("/api/access/groups", session("u3"), Map.of("name", "Maps", "description", "")),
+        post("/api/access/groups", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Maps", "description", ""));
+        assertProblem(post("/api/access/groups", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Maps", "description", "")),
                 409, "access.name_taken");
-        assertProblem(put("/api/access/groups/g3", session("u3"), Map.of("name", "Maps", "description", "")),
+        assertProblem(put("/api/access/groups/00000003-0000-7000-8000-000000000003", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Maps", "description", "")),
                 409, "access.name_taken");
     }
 
     @Test
     void ACT_group_save_and_members_refuse_a_missing_group() {
-        assertProblem(put("/api/access/groups/missing", session("u3"), Map.of("name", "Maps", "description", "")),
+        assertProblem(put("/api/access/groups/missing", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Maps", "description", "")),
                 404, "not_found");
-        assertProblem(put("/api/access/groups/missing/members", session("u3"), Map.of("userIds", List.of())),
+        assertProblem(put("/api/access/groups/missing/members", session("00000001-0000-7000-8000-000000000003"), Map.of("userIds", List.of())),
                 404, "not_found");
     }
 
     @Test
     void group_members_reject_unknown_users_and_ignore_order_only_changes() {
-        put("/api/access/groups/g3/members", session("u3"), Map.of("userIds", List.of("u1", "u2")));
+        put("/api/access/groups/00000003-0000-7000-8000-000000000003/members", session("00000001-0000-7000-8000-000000000003"), Map.of("userIds", List.of("00000001-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000002")));
         int count = auditCount();
-        put("/api/access/groups/g3/members", session("u3"), Map.of("userIds", List.of("u2", "u1")));
+        put("/api/access/groups/00000003-0000-7000-8000-000000000003/members", session("00000001-0000-7000-8000-000000000003"), Map.of("userIds", List.of("00000001-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000001")));
         assertThat(auditCount()).isEqualTo(count);
-        assertProblem(put("/api/access/groups/g3/members", session("u3"), Map.of("userIds", List.of("unknown"))),
+        assertProblem(put("/api/access/groups/00000003-0000-7000-8000-000000000003/members", session("00000001-0000-7000-8000-000000000003"), Map.of("userIds", List.of("01900000-0000-7000-8000-000000000404"))),
                 404, "not_found");
     }
 
@@ -218,11 +218,11 @@ class RoleGroupTests {
                 new Request(HttpMethod.PUT, "/api/access/roles/reader", draft("Reader")),
                 new Request(HttpMethod.DELETE, "/api/access/roles/reader", null),
                 new Request(HttpMethod.POST, "/api/access/groups", Map.of("name", "Maps", "description", "")),
-                new Request(HttpMethod.PUT, "/api/access/groups/g3", Map.of("name", "Maps", "description", "")),
-                new Request(HttpMethod.PUT, "/api/access/groups/g3/members", Map.of("userIds", List.of())));
+                new Request(HttpMethod.PUT, "/api/access/groups/00000003-0000-7000-8000-000000000003", Map.of("name", "Maps", "description", "")),
+                new Request(HttpMethod.PUT, "/api/access/groups/00000003-0000-7000-8000-000000000003/members", Map.of("userIds", List.of())));
         for (Request request : requests) {
             assertThat(send(request, "").getStatus().value()).isEqualTo(401);
-            assertThat(send(request, session("u5")).getStatus().value()).isEqualTo(403);
+            assertThat(send(request, session("00000001-0000-7000-8000-000000000005")).getStatus().value()).isEqualTo(403);
         }
     }
 

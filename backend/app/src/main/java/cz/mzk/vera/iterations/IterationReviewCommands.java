@@ -217,9 +217,9 @@ public class IterationReviewCommands {
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
-            applyRecheck(new Caller("a3", null, null), current, result, EventCode.ITERATION_RECHECKED,
+            applyRecheck(new Caller("00000002-0000-7000-8000-000000000003", null, null), current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
-                            "changed", catalogChanges(before, new Caller("a3", null, null))),
+                            "changed", catalogChanges(before, new Caller("00000002-0000-7000-8000-000000000003", null, null))),
                     "The record was read from the catalog again.");
             states.recompute(dsl, documentId);
         }
@@ -301,9 +301,9 @@ public class IterationReviewCommands {
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
-            applyRecheck(new Caller("a3", null, null), current, result, EventCode.ITERATION_RECHECKED,
+            applyRecheck(new Caller("00000002-0000-7000-8000-000000000003", null, null), current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
-                            "changed", catalogChanges(before, new Caller("a3", null, null))),
+                            "changed", catalogChanges(before, new Caller("00000002-0000-7000-8000-000000000003", null, null))),
                     "The record was read from the catalog again.");
             states.recompute(dsl, documentId);
         }

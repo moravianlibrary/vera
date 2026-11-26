@@ -4,7 +4,7 @@
   "collections": {
     "pluginImplementations": [
       {
-        "id": "pt6",
+        "id": "cz.mzk.vera.catalog-validity",
         "descriptorId": "cz.mzk.vera.catalog-validity",
         "name": "MarcComparator",
         "kind": "Validation",
@@ -15,7 +15,7 @@
             "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
-            "installedBy": "u3",
+            "installedBy": "00000001-0000-7000-8000-000000000003",
             "triggers": ["OnIngest", "OnRecordChange", "OnSchedule", "OnDemand"],
             "declares": {
               "properties": [],

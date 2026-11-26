@@ -1,5 +1,6 @@
 package cz.mzk.vera.requests;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.BATCHES;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
@@ -97,7 +98,7 @@ public class RequestDecisions {
     // BK3g2 calls this after its own proposal checks, using the same row-based approval write.
     @Transactional
     public ActResult approveRow(String actorId, DecisionRow row, Approval approval, Instant at) {
-        return approveRow(actorId, row, approval, at, "C-" + UUID.randomUUID());
+        return approveRow(actorId, row, approval, at, Ids.next());
     }
 
     @Transactional
@@ -105,7 +106,7 @@ public class RequestDecisions {
             String correlationId) {
         List<Ask> asks = row.asks();
         Ask oldest = asks.getFirst();
-        String iterationId = "IT-" + UUID.randomUUID();
+        String iterationId = Ids.next();
         int nextAttempt = dsl.select(coalesce(max(ITERATIONS.ATTEMPT), 0).add(1))
                 .from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq(row.documentId()))
                 .fetchOne(0, Integer.class);

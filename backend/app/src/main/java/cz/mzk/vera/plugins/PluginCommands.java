@@ -1,5 +1,6 @@
 package cz.mzk.vera.plugins;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
@@ -20,7 +21,6 @@ import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.tasks.Runs;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.web.Instants;
@@ -109,8 +109,7 @@ public class PluginCommands {
         if (refusal != null) {
             return refusal;
         }
-        String id = RecordIds.next("pi", dsl.select(PLUGIN_INSTANCES.ID).from(PLUGIN_INSTANCES)
-                .fetch(PLUGIN_INSTANCES.ID));
+        String id = Ids.next();
         int position = dsl.select(coalesce(max(PLUGIN_INSTANCES.POSITION), -1).add(1))
                 .from(PLUGIN_INSTANCES).fetchOne(0, int.class);
         OffsetDateTime now = now();

@@ -1,5 +1,6 @@
 package cz.mzk.vera.access;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.GROUPS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODIES;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_GROUPS;
@@ -14,7 +15,6 @@ import cz.mzk.vera.domain.Names;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.web.RequestLanguage;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -53,7 +53,7 @@ class AccessCustodyCommands {
         }
         List<String> ids = dsl.select(REQUEST_CUSTODIES.ID).from(REQUEST_CUSTODIES)
                 .fetch(REQUEST_CUSTODIES.ID);
-        String id = RecordIds.next("pc", ids);
+        String id = Ids.next();
         int position = dsl.select(coalesce(max(REQUEST_CUSTODIES.POSITION), -1).add(1))
                 .from(REQUEST_CUSTODIES).fetchOne(0, int.class);
         dsl.insertInto(REQUEST_CUSTODIES).set(REQUEST_CUSTODIES.ID, id)

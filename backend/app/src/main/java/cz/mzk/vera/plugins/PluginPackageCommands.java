@@ -1,5 +1,6 @@
 package cz.mzk.vera.plugins;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
@@ -14,7 +15,6 @@ import cz.mzk.vera.pluginhost.InstalledPlugins;
 import cz.mzk.vera.pluginhost.PluginSignatures;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.web.Instants;
 import java.security.MessageDigest;
 import java.time.Clock;
@@ -109,8 +109,7 @@ public class PluginPackageCommands {
         JsonNode current = versions.isEmpty() ? null : versions.get(0);
         JsonNode versionEntry = versionEntry(descriptor, signer);
         Map<String, Object> difference = current == null ? null : difference(current, versionEntry);
-        String id = RecordIds.next("up", dsl.selectFrom(org.jooq.impl.DSL.table("plugin_uploads"))
-                .fetch(r -> r.get("id", String.class)));
+        String id = Ids.next();
         String sha;
         try {
             sha = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(jar));
@@ -157,8 +156,7 @@ public class PluginPackageCommands {
                 throw new IllegalArgumentException("Package descriptor changed during installation.");
             }
             if (implementationId == null) {
-                implementationId = RecordIds.next("pt", dsl.select(PLUGIN_IMPLEMENTATIONS.ID)
-                        .from(PLUGIN_IMPLEMENTATIONS).fetch(PLUGIN_IMPLEMENTATIONS.ID));
+                implementationId = descriptorId;
                 dsl.insertInto(PLUGIN_IMPLEMENTATIONS)
                         .set(PLUGIN_IMPLEMENTATIONS.ID, implementationId)
                         .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, descriptorId)
@@ -216,8 +214,7 @@ public class PluginPackageCommands {
         }
         String implementationId;
         if (implementation == null) {
-            implementationId = RecordIds.next("pt", dsl.select(PLUGIN_IMPLEMENTATIONS.ID)
-                    .from(PLUGIN_IMPLEMENTATIONS).fetch(PLUGIN_IMPLEMENTATIONS.ID));
+            implementationId = descriptorId;
             dsl.insertInto(PLUGIN_IMPLEMENTATIONS).set(PLUGIN_IMPLEMENTATIONS.ID, implementationId)
                     .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, descriptorId)
                     // The descriptor names neither; the loaded class and its kind interface do.

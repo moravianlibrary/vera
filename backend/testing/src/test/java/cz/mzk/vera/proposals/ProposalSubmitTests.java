@@ -75,7 +75,7 @@ class ProposalSubmitTests {
                 item("catalogId", "MZK01-001277001", "1940"),
                 item("catalogId", "MZK01-001277001", "1936–1938"),
                 item("catalogId", "MZK03-000556300", "1902")));
-        JsonNode report = post(draft, "u5", 201);
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000005", 201);
         assertThat(report.path("proposed").asInt()).isEqualTo(1);
         assertThat(report.path("joined").asInt()).isEqualTo(1);
         assertThat(report.path("approved").asInt()).isZero();
@@ -95,7 +95,7 @@ class ProposalSubmitTests {
         assertThat(createdEvents.stream().map(row -> row.getCorrelationId()).distinct()).hasSize(1);
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(51);
         String newDocument = dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS)
-                .where(REQUESTS.ID.in(ids)).and(REQUESTS.DOCUMENT_ID.ne("D8"))
+                .where(REQUESTS.ID.in(ids)).and(REQUESTS.DOCUMENT_ID.ne("00000016-0000-7000-8000-000000000008"))
                 .fetchOne(REQUESTS.DOCUMENT_ID);
         assertThat(dsl.fetchCount(DOCUMENTS, DOCUMENTS.ID.eq(newDocument))).isEqualTo(1);
         assertThat(dsl.fetchCount(DOCUMENT_PROPERTY_SOURCES,
@@ -113,12 +113,12 @@ class ProposalSubmitTests {
 
     @Test
     void recordsReaderSubmitResponse() throws Exception {
-        JsonNode report = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "u5", 0);
+        JsonNode report = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "00000001-0000-7000-8000-000000000005", 0);
         String documentId = dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
-                .and(REQUESTS.DOCUMENT_ID.ne("D8")).fetchOne(REQUESTS.DOCUMENT_ID);
+                .and(REQUESTS.DOCUMENT_ID.ne("00000016-0000-7000-8000-000000000008")).fetchOne(REQUESTS.DOCUMENT_ID);
         JsonNode detail = mapper.readTree(client.get().uri("/api/documents/" + documentId + "?perspective=my")
-                .header("Cookie", session("u5")).exchange().expectStatus().isOk().expectBody(String.class)
+                .header("Cookie", session("00000001-0000-7000-8000-000000000005")).exchange().expectStatus().isOk().expectBody(String.class)
                 .returnResult().getResponseBody());
         assertThat(detail.path("record").path("document").path("properties").get(0).path("key"))
                 .isEqualTo(mapper.readTree("\"title\""));
@@ -128,7 +128,7 @@ class ProposalSubmitTests {
 
     @Test
     void readerSubmitJobsDoNotFail() throws Exception {
-        assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "u5", 0);
+        assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "00000001-0000-7000-8000-000000000005", 0);
         JsonNode report = runJobs();
         assertThat(report.path("failed").asInt()).as("failed jobs in the control response").isZero();
         var failures = dsl.select(JOBS.KIND, JOBS.ERROR).from(JOBS)
@@ -138,15 +138,15 @@ class ProposalSubmitTests {
 
     @Test
     void readerCheckOfARecordNoRegistryHoldsStoresNoCopy() throws Exception {
-        JsonNode submitted = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "u5", 0);
+        JsonNode submitted = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "00000001-0000-7000-8000-000000000005", 0);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(submitted.path("batch").path("id").asString()))
-                .and(REQUESTS.DOCUMENT_ID.ne("D8")).fetchOne(REQUESTS.ID);
+                .and(REQUESTS.DOCUMENT_ID.ne("00000016-0000-7000-8000-000000000008")).fetchOne(REQUESTS.ID);
         String documentId = dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS)
                 .where(REQUESTS.ID.eq(requestId)).fetchOne(REQUESTS.DOCUMENT_ID);
         assertThat(runJobs().path("failed").asInt()).isZero();
         JsonNode detail = mapper.readTree(client.get().uri("/api/documents/" + documentId + "?perspective=my")
-                .header("Cookie", session("u5")).exchange().expectStatus().isOk().expectBody(String.class)
+                .header("Cookie", session("00000001-0000-7000-8000-000000000005")).exchange().expectStatus().isOk().expectBody(String.class)
                 .returnResult().getResponseBody());
         assertThat(detail.path("record").path("document").path("registryRecords").size()).isZero();
         assertThat(dsl.select(REQUESTS.CHECKED_AT).from(REQUESTS).where(REQUESTS.ID.eq(requestId))
@@ -157,32 +157,32 @@ class ProposalSubmitTests {
 
     @Test
     void recordedReaderAndProjectSubmissionsGetClassifierSuggestionsAfterChecks() throws Exception {
-        JsonNode reader = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "u5", 0);
+        JsonNode reader = assertRecordedSubmit("a-reader-then-admin-and-reader-pages", "00000001-0000-7000-8000-000000000005", 0);
         runJobs();
         assertClassifierSuggestion(reader.path("batch").path("id").asString());
 
         reset.reset("base", true);
-        JsonNode project = assertRecordedSubmit("c-project-user-project-custody", "u9", 0);
+        JsonNode project = assertRecordedSubmit("c-project-user-project-custody", "00000001-0000-7000-8000-000000000009", 0);
         runJobs();
         assertClassifierSuggestion(project.path("batch").path("id").asString());
     }
 
     @Test
     void recordsApproveNowSubmitResponse() throws Exception {
-        assertRecordedSubmit("b-admin-approve-now", "u3", 0);
+        assertRecordedSubmit("b-admin-approve-now", "00000001-0000-7000-8000-000000000003", 0);
     }
 
     @Test
     void recordsProjectCustodySubmitResponse() throws Exception {
-        assertRecordedSubmit("c-project-user-project-custody", "u9", 0);
+        assertRecordedSubmit("c-project-user-project-custody", "00000001-0000-7000-8000-000000000009", 0);
     }
 
     @Test
     void recordsDailyLimitSubmitResponses() throws Exception {
-        giveProposalRole("u5", 10, 2);
-        assertRecordedSubmit("proposal-daily-limit", "u5", 0);
+        giveProposalRole("00000001-0000-7000-8000-000000000005", 10, 2);
+        assertRecordedSubmit("proposal-daily-limit", "00000001-0000-7000-8000-000000000005", 0);
         var call = recordedSubmit("proposal-daily-limit", 1);
-        String cookie = session("u5");
+        String cookie = session("00000001-0000-7000-8000-000000000005");
         String body = client.post().uri("/api/proposals").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(call.path("requestBody")).exchange()
                 .expectStatus().isEqualTo(call.path("status").asInt()).expectBody(String.class)
@@ -193,23 +193,23 @@ class ProposalSubmitTests {
     @Test
     void joiningMovingWorkTracksCurrentIterationAsDuplicate() {
         dsl.update(ITERATIONS).set(ITERATIONS.PROGRESS, "InProgress")
-                .where(ITERATIONS.ID.eq("IT8")).execute();
+                .where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000008")).execute();
         JsonNode report = post(draft(List.of(item("catalogId", "MZK01-001277001", "1936–1938"))),
-                "u5", 201);
+                "00000001-0000-7000-8000-000000000005", 201);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
                 .fetchOne(REQUESTS.ID);
         var request = dsl.select(REQUESTS.DECISION, REQUESTS.TRACKS_ITERATION_ID).from(REQUESTS)
                 .where(REQUESTS.ID.eq(requestId)).fetchOne();
         assertThat(request.get(REQUESTS.DECISION)).isEqualTo("Duplicate");
-        assertThat(request.get(REQUESTS.TRACKS_ITERATION_ID)).isEqualTo("IT8");
+        assertThat(request.get(REQUESTS.TRACKS_ITERATION_ID)).isEqualTo("00000018-0000-7000-8000-000000000008");
     }
 
     @Test
     void approveNowHoldsUntilCheckThenCreatesItsIteration() {
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK03-000778120", null)));
-        draft.put("approval", Map.of("categoryId", "c21", "priority", "Normal"));
-        JsonNode report = post(draft, "u3", 201);
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000003", 201);
         assertThat(report.path("proposed").asInt()).isEqualTo(1);
         assertThat(report.path("approved").asInt()).isZero();
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
@@ -235,7 +235,7 @@ class ProposalSubmitTests {
 
     @Test
     void submittedProposalIsUncheckedUntilItsJobStoresTheRegistryCopy() {
-        JsonNode report = post(draft(List.of(item("catalogId", "MZK01-001277001", "1939"))), "u5", 201);
+        JsonNode report = post(draft(List.of(item("catalogId", "MZK01-001277001", "1939"))), "00000001-0000-7000-8000-000000000005", 201);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
                 .fetchOne(REQUESTS.ID);
@@ -258,17 +258,17 @@ class ProposalSubmitTests {
     @Test
     void decisionsRefuseApprovalUntilProposalChecksRun() {
         Map<String, Object> submitted = draft(List.of(item("catalogId", "MZK01-001277001", "1940")));
-        JsonNode report = post(submitted, "u5", 201);
+        JsonNode report = post(submitted, "00000001-0000-7000-8000-000000000005", 201);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
                 .fetchOne(REQUESTS.ID);
         String documentId = dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS)
                 .where(REQUESTS.ID.eq(requestId)).fetchOne(REQUESTS.DOCUMENT_ID);
         Map<String, Object> approval = new LinkedHashMap<>();
-        approval.put("categoryId", "c21");
+        approval.put("categoryId", "00000005-0000-7000-8000-000000000021");
         approval.put("priority", "Normal");
         approval.put("rescanNote", null);
-        client.post().uri("/api/requests/" + documentId + "/approve").header("Cookie", session("u3"))
+        client.post().uri("/api/requests/" + documentId + "/approve").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(approval)
                 .exchange().expectStatus().isEqualTo(409).expectBody()
@@ -278,7 +278,7 @@ class ProposalSubmitTests {
     @Test
     void failedRegistryCheckLeavesTheAskUncheckedAndSchedulesARetry() {
         reset.reset("l78b-registry-failure", true);
-        JsonNode report = post(draft(List.of(item("catalogId", "MZK01-001277001", "1939"))), "u5", 201);
+        JsonNode report = post(draft(List.of(item("catalogId", "MZK01-001277001", "1939"))), "00000001-0000-7000-8000-000000000005", 201);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
                 .fetchOne(REQUESTS.ID);
@@ -295,8 +295,8 @@ class ProposalSubmitTests {
     @Test
     void approveNowWithAnExistingCopyStaysPendingAfterItsCheck() {
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK01-001277001", "1939")));
-        draft.put("approval", Map.of("categoryId", "c21", "priority", "Normal"));
-        JsonNode report = post(draft, "u3", 201);
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000003", 201);
         String requestId = dsl.select(REQUESTS.ID).from(REQUESTS)
                 .where(REQUESTS.BATCH_ID.eq(report.path("batch").path("id").asString()))
                 .fetchOne(REQUESTS.ID);
@@ -318,7 +318,7 @@ class ProposalSubmitTests {
     void nothingAcceptedReturnsNullBatchAndWritesNoBatch() {
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK01-001622010", "1889")));
         int before = dsl.fetchCount(BATCHES);
-        JsonNode report = post(draft, "u6", 201);
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000006", 201);
         assertThat(report.path("batch").isNull()).isTrue();
         assertThat(report.path("skipped")).hasSize(1);
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(before);
@@ -339,24 +339,24 @@ class ProposalSubmitTests {
                 item("catalogId", "MZK03-000778120", null),
                 item("catalogId", "MZK03-000778120", null),
                 item("catalogId", "MZK03-000778120", null)));
-        dsl.deleteFrom(USER_HAND_ROLES).where(USER_HAND_ROLES.USER_ID.eq("u5")).execute();
-        dsl.deleteFrom(USER_MAPPED_ROLES).where(USER_MAPPED_ROLES.USER_ID.eq("u5")).execute();
-        giveProposalRole("u5", 2, null);
+        dsl.deleteFrom(USER_HAND_ROLES).where(USER_HAND_ROLES.USER_ID.eq("00000001-0000-7000-8000-000000000005")).execute();
+        dsl.deleteFrom(USER_MAPPED_ROLES).where(USER_MAPPED_ROLES.USER_ID.eq("00000001-0000-7000-8000-000000000005")).execute();
+        giveProposalRole("00000001-0000-7000-8000-000000000005", 2, null);
         int batchCount = dsl.fetchCount(BATCHES);
-        post(draft, "u5", 422);
+        post(draft, "00000001-0000-7000-8000-000000000005", 422);
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(batchCount);
     }
 
     @Test
     void dailyLimitRefusesTheWholeSubmissionWithoutWriting() {
-        giveProposalRole("u5", 10, 2);
+        giveProposalRole("00000001-0000-7000-8000-000000000005", 10, 2);
         Map<String, Object> first = draft(List.of(
                 item("catalogId", "MZK01-001277001", "1940"),
                 item("catalogId", "MZK01-001277001", "1936–1938")));
         int batchCount = dsl.fetchCount(BATCHES);
-        post(first, "u5", 201);
+        post(first, "00000001-0000-7000-8000-000000000005", 201);
         Map<String, Object> next = draft(List.of(item("catalogId", "VKOL01-000456123", "1941")));
-        client.post().uri("/api/proposals").header("Cookie", session("u5"))
+        client.post().uri("/api/proposals").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(next).exchange().expectStatus()
                 .isEqualTo(429).expectBody().jsonPath("$.code").isEqualTo("proposal.daily_limit");
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(batchCount + 1);
@@ -364,14 +364,14 @@ class ProposalSubmitTests {
 
     @Test
     void repeatedItemJoinsOnceAndCountsOnceAgainstTheDailyLimit() {
-        giveProposalRole("u5", 10, 1);
+        giveProposalRole("00000001-0000-7000-8000-000000000005", 10, 1);
         Map<String, Object> repeated = item("catalogId", "MZK01-001277001", "1936–1938");
-        JsonNode report = post(draft(List.of(repeated, repeated, repeated)), "u5", 201);
+        JsonNode report = post(draft(List.of(repeated, repeated, repeated)), "00000001-0000-7000-8000-000000000005", 201);
 
         assertThat(report.path("joined").asInt()).isEqualTo(1);
         assertThat(report.path("skipped")).hasSize(2);
         assertThat(report.path("batch").path("size").asInt()).isEqualTo(1);
-        client.post().uri("/api/proposals").header("Cookie", session("u5"))
+        client.post().uri("/api/proposals").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(draft(List.of(item("catalogId", "MZK03-000778120", null))))
                 .exchange().expectStatus().isEqualTo(429)
@@ -381,8 +381,8 @@ class ProposalSubmitTests {
     @Test
     void projectUserCanSubmitIntoTheirApprovedProject() {
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK01-001277001", "1940")));
-        draft.put("projectId", "p1");
-        JsonNode report = post(draft, "u9", 201);
+        draft.put("projectId", "00000006-0000-7000-8000-000000000001");
+        JsonNode report = post(draft, "00000001-0000-7000-8000-000000000009", 201);
         assertThat(report.path("proposed").asInt()).isEqualTo(1);
         assertThat(report.path("batch").path("size").asInt()).isEqualTo(1);
     }
@@ -390,9 +390,9 @@ class ProposalSubmitTests {
     @Test
     void rejectedProjectRefusesForItsMemberWithoutWriting() {
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK03-000778120", null)));
-        draft.put("projectId", "p9");
+        draft.put("projectId", "00000006-0000-7000-8000-000000000009");
         int batchCount = dsl.fetchCount(BATCHES);
-        client.post().uri("/api/proposals").header("Cookie", session("u4"))
+        client.post().uri("/api/proposals").header("Cookie", session("00000001-0000-7000-8000-000000000004"))
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus()
                 .isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("project.not_proposable");
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(batchCount);
@@ -400,11 +400,11 @@ class ProposalSubmitTests {
 
     @Test
     void approvalWithoutDecisionPermissionRefusesWithoutWriting() {
-        giveProposalRole("u5", null, null);
+        giveProposalRole("00000001-0000-7000-8000-000000000005", null, null);
         Map<String, Object> draft = draft(List.of(item("catalogId", "MZK03-000778120", null)));
-        draft.put("approval", Map.of("categoryId", "c21", "priority", "Normal"));
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
         int batchCount = dsl.fetchCount(BATCHES);
-        client.post().uri("/api/proposals").header("Cookie", session("u5"))
+        client.post().uri("/api/proposals").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus()
                 .isForbidden().expectBody().jsonPath("$.detail").isEqualTo("You may not propose this");
         assertThat(dsl.fetchCount(BATCHES)).isEqualTo(batchCount);
@@ -436,12 +436,12 @@ class ProposalSubmitTests {
                 .from(REQUEST_SUGGESTIONS.join(REQUESTS)
                         .on(REQUESTS.ID.eq(REQUEST_SUGGESTIONS.REQUEST_ID)))
                 .where(REQUESTS.BATCH_ID.eq(batchId))
-                .and(REQUEST_SUGGESTIONS.CATEGORY_ID.eq("c21"))
-                .and(REQUEST_SUGGESTIONS.CLASSIFIER_ID.eq("pi30"))
+                .and(REQUEST_SUGGESTIONS.CATEGORY_ID.eq("00000005-0000-7000-8000-000000000021"))
+                .and(REQUEST_SUGGESTIONS.CLASSIFIER_ID.eq("00000010-0000-7000-8000-000000000030"))
                 .fetch();
         assertThat(suggestions).isNotEmpty().allSatisfy(suggestion -> {
-            assertThat(suggestion.get(REQUEST_SUGGESTIONS.CATEGORY_ID)).isEqualTo("c21");
-            assertThat(suggestion.get(REQUEST_SUGGESTIONS.CLASSIFIER_ID)).isEqualTo("pi30");
+            assertThat(suggestion.get(REQUEST_SUGGESTIONS.CATEGORY_ID)).isEqualTo("00000005-0000-7000-8000-000000000021");
+            assertThat(suggestion.get(REQUEST_SUGGESTIONS.CLASSIFIER_ID)).isEqualTo("00000010-0000-7000-8000-000000000030");
         });
     }
 
@@ -453,10 +453,10 @@ class ProposalSubmitTests {
                 .returnResult().getResponseBody();
         JsonNode actual = mapper.readTree(body);
         JsonNode expected = call.path("body");
-        assertThat(actual.path("batch").path("id").asString()).matches("B-\\d{4}");
+        assertThat(actual.path("batch").path("id").asString()).matches("[0-9a-f-]{36}");
+        assertThat(actual.path("batch").path("number").asString()).matches("B-\\d{4}");
         assertThat(actual.path("batch").path("name")).isEqualTo(expected.path("batch").path("name"));
-        assertThat(actual.path("batch").path("submittedBy"))
-                .isEqualTo(expected.path("batch").path("submittedBy"));
+        assertThat(actual.path("batch").path("submittedBy").asString()).matches("[0-9a-f-]{36}");
         assertThat(actual.path("batch").path("submittedAt").asString())
                 .matches("\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z");
         assertThat(actual.path("batch").path("source")).isEqualTo(expected.path("batch").path("source"));

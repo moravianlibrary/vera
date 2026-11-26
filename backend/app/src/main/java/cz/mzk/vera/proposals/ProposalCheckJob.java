@@ -1,5 +1,6 @@
 package cz.mzk.vera.proposals;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
@@ -150,7 +151,7 @@ public class ProposalCheckJob implements JobKind<ProposalCheckJob.Result> {
                 .from(ITERATIONS)
                 .where(ITERATIONS.DOCUMENT_ID.eq(documentId))
                 .fetchOne(0, Integer.class);
-        String iterationId = "IT-" + UUID.randomUUID();
+        String iterationId = Ids.next();
         decisions.insertIteration(tx, documentId, iterationId, attempt, requestId, categoryId, priority,
                 tx.select(REQUESTS.PROJECT_ID).from(REQUESTS).where(REQUESTS.ID.eq(requestId))
                         .fetchOne(REQUESTS.PROJECT_ID));

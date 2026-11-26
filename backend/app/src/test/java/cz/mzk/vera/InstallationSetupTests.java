@@ -98,7 +98,7 @@ class InstallationSetupTests {
         setup.run(null);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(usersBefore);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_packages", Integer.class)).isEqualTo(12);
-        var login = http.post().uri("/api/login/local-accounts-installation")
+        var login = http.post().uri("/api/login/ff000010-0000-7000-8000-95c374429e5c")
                 .body(java.util.Map.of("username", "admin@example.org", "password", "long-installation-password"))
                 .exchange().expectStatus().isNoContent().returnResult();
         String cookie = login.getResponseHeaders().getFirst(HttpHeaders.SET_COOKIE);

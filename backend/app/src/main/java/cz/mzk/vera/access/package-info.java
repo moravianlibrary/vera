@@ -1,4 +1,4 @@
-@org.springframework.modulith.ApplicationModule(allowedDependencies = {
+@org.springframework.modulith.ApplicationModule(allowedDependencies = { "ids",
     "web", "session", "db :: tables", "events", "login"
 })
 // B9. Users & Groups.

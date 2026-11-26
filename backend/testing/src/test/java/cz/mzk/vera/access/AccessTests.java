@@ -53,27 +53,27 @@ class AccessTests {
     @Test
     void matchesU3InBaseAccessActsRecording() {
         Map<String, Object> expected = new LinkedHashMap<>();
-        expected.put("id", "u3");
+        expected.put("id", "00000001-0000-7000-8000-000000000003");
         expected.put("name", "Petr Dvořák");
         expected.put("kind", "person");
         expected.put("email", "petr.dvorak@mzk.cz");
         expected.put("entry", null);
         expected.put("handRoleIds", List.of("admin"));
         expected.put("mappedRoles", List.of(Map.of(
-            "roleId", "staff", "instanceId", "pi22", "claim", "group mzk-staff")));
+            "roleId", "staff", "instanceId", "00000010-0000-7000-8000-000000000022", "claim", "group mzk-staff")));
         expected.put("groupIds", List.of());
         expected.put("identities", List.of(
-            Map.of("instanceId", "pi22", "externalId", "pdvorak",
+            Map.of("instanceId", "00000010-0000-7000-8000-000000000022", "externalId", "pdvorak",
                 "lastLoginAt", "2026-06-25T07:01:00.000Z"),
-            Map.of("instanceId", "pi24", "externalId", "admin",
+            Map.of("instanceId", "00000010-0000-7000-8000-000000000024", "externalId", "admin",
                 "lastLoginAt", "2026-06-02T07:00:00.000Z")));
         expected.put("suspendedAt", null);
-        assertThat(queries.user("u3")).isEqualTo(expected);
+        assertThat(queries.user("00000001-0000-7000-8000-000000000003")).isEqualTo(expected);
     }
 
     @Test
     void projectsGroupsForRecordedPerson() {
-        assertThat(queries.user("u4")).containsEntry("groupIds", List.of("g3"));
+        assertThat(queries.user("00000001-0000-7000-8000-000000000004")).containsEntry("groupIds", List.of("00000003-0000-7000-8000-000000000003"));
     }
 
     @Test
@@ -88,22 +88,22 @@ class AccessTests {
 
     @Test
     void manageCheckRequiresPermission() {
-        assertThat(guard.requireManage(new Caller("u6", "", "")).getStatusCode().value())
+        assertThat(guard.requireManage(new Caller("00000001-0000-7000-8000-000000000006", "", "")).getStatusCode().value())
             .isEqualTo(403);
     }
 
     @Test
     void adminPassesManageCheck() {
-        assertThat(guard.requireManage(new Caller("u3", "", ""))).isNull();
+        assertThat(guard.requireManage(new Caller("00000001-0000-7000-8000-000000000003", "", ""))).isNull();
     }
 
     @Test
     void suspendedAdminFailsManageCheck() {
         dsl.update(USERS)
             .set(USERS.SUSPENDED_AT, OffsetDateTime.parse("2026-06-25T08:40:00Z"))
-            .where(USERS.ID.eq("u3"))
+            .where(USERS.ID.eq("00000001-0000-7000-8000-000000000003"))
             .execute();
-        assertThat(guard.requireManage(new Caller("u3", "", "")).getStatusCode().value())
+        assertThat(guard.requireManage(new Caller("00000001-0000-7000-8000-000000000003", "", "")).getStatusCode().value())
             .isEqualTo(403);
     }
 

@@ -1,5 +1,6 @@
 package cz.mzk.vera.access;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUPS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
@@ -23,7 +24,7 @@ import cz.mzk.vera.login.IdentityInstances;
 import cz.mzk.vera.login.LoginCommands;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.UserIds;
+import cz.mzk.vera.ids.Ids;
 import cz.mzk.vera.web.Instants;
 import java.time.Clock;
 import java.time.Instant;
@@ -50,12 +51,11 @@ public class AccessUserCommands {
     private final HeldAccessQueries heldAccess;
     private final IdentityInstances instances;
     private final LoginCommands loginCommands;
-    private final UserIds userIds;
     private final JsonMapper json;
 
     public AccessUserCommands(DSLContext dsl, Clock clock, EventRecorder events,
             AccessQueries users, AccessManagerQueries managers, HeldAccessQueries heldAccess,
-            IdentityInstances instances, LoginCommands loginCommands, UserIds userIds, JsonMapper json) {
+            IdentityInstances instances, LoginCommands loginCommands, JsonMapper json) {
         this.dsl = dsl;
         this.clock = clock;
         this.events = events;
@@ -64,7 +64,6 @@ public class AccessUserCommands {
         this.heldAccess = heldAccess;
         this.instances = instances;
         this.loginCommands = loginCommands;
-        this.userIds = userIds;
         this.json = json;
     }
 
@@ -85,7 +84,7 @@ public class AccessUserCommands {
         if (roleIds.stream().anyMatch(id -> !knownRoleIds.contains(id))) {
             return ActResult.unknown("role");
         }
-        String userId = userIds.next();
+        String userId = Ids.next();
         int userPosition = dsl.select(coalesce(max(USERS.POSITION), -1).add(1))
                 .from(USERS).fetchOne(0, int.class);
         dsl.insertInto(USERS)
@@ -110,7 +109,7 @@ public class AccessUserCommands {
                 EventChanges.change("instanceId", null, instanceId));
         if (caller == null) {
             events.record(new EventInput(EventCode.USER_CREATED, "user", userId, null, new EventInput.System(),
-                    UUID.randomUUID().toString(), clock.instant(), EventChanges.configurationOf(json, changes), null));
+                    Ids.next(), clock.instant(), EventChanges.configurationOf(json, changes), null));
         } else {
             events.recordAct(EventCode.USER_CREATED, "user", userId, caller, changes, clock.instant());
         }

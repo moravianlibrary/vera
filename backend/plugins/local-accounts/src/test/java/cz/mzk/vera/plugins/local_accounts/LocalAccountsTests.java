@@ -52,12 +52,12 @@ class LocalAccountsTests {
     private record TestContext(PasswordCheck result) implements PluginContext {
         @Override
         public String instanceId() {
-            return "pi24";
+            return "00000010-0000-7000-8000-000000000024";
         }
 
         @Override
         public Map<String, String> configuration() {
-            return Map.of("signup", "on", "password_min", "12", "mail_channel", "pi16");
+            return Map.of("signup", "on", "password_min", "12", "mail_channel", "00000010-0000-7000-8000-000000000016");
         }
 
         @Override

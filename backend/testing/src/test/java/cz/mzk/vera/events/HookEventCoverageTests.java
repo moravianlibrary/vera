@@ -25,6 +25,7 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 // HOOK-events; HOOK-list-transitions: every supported hook code has an explicit act or job case.
@@ -83,42 +84,43 @@ class HookEventCoverageTests {
         assertThat(CASES).containsExactlyInAnyOrderElementsOf(
                 hookable.stream().filter(code -> !NOT_BUILT.contains(code)).toList());
 
-        String cookie = session("u2");
-        client.post().uri("/api/digitization-lists")
+        String cookie = session("00000001-0000-7000-8000-000000000002");
+        JsonNode created = client.post().uri("/api/digitization-lists")
                 .header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
                 .body(java.util.Map.of("name", "Starts today", "startsOn", "2026-06-25",
                         "endsOn", "2026-06-26", "targetPages", 1, "memberIds", java.util.List.of()))
-                .exchange().expectStatus().isCreated();
+                .exchange().expectStatus().isCreated().expectBody(JsonNode.class).returnResult().getResponseBody();
         assertThat(dsl.select(HOOK_EVENTS.CODE).from(HOOK_EVENTS)
-                .where(HOOK_EVENTS.SUBJECT_ID.eq("L-2026-017")).fetch(HOOK_EVENTS.CODE))
+                .where(HOOK_EVENTS.SUBJECT_ID.eq(created.path("row").path("list").path("id").asString()))
+                .fetch(HOOK_EVENTS.CODE))
                 .contains("list.created", "list.started");
     }
 
     @Test
     void restrictionCheckWritesItsEventOnceForANewFinding() throws Exception {
         jdbc.update("UPDATE iterations SET restriction_rule=NULL, restriction_public_text=NULL, "
-                + "restriction_internal_text=NULL, restriction_found_at=NULL WHERE id='IT6'");
+                + "restriction_internal_text=NULL, restriction_found_at=NULL WHERE id='00000018-0000-7000-8000-000000000006'");
 
         finishRestrictionRun();
         var event = dsl.select(EVENTS.DATA).from(EVENTS)
-                .where(EVENTS.SUBJECT_ID.eq("IT6")).and(EVENTS.CODE.eq("iteration.restricted"))
+                .where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000006")).and(EVENTS.CODE.eq("iteration.restricted"))
                 .fetchOne(EVENTS.DATA);
-        assertThat(mapper.readTree(event.data()).path("rule").path("id").asString()).isEqualTo("pi28");
+        assertThat(mapper.readTree(event.data()).path("rule").path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000028");
         assertThat(mapper.readTree(event.data()).path("outcome").asString()).isEqualTo("forbidden");
-        assertThat(dsl.fetchCount(HOOK_EVENTS, HOOK_EVENTS.SUBJECT_ID.eq("IT6")
+        assertThat(dsl.fetchCount(HOOK_EVENTS, HOOK_EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000006")
                 .and(HOOK_EVENTS.CODE.eq("iteration.restricted")))).isEqualTo(1);
 
         finishRestrictionRun();
-        assertThat(dsl.fetchCount(EVENTS, EVENTS.SUBJECT_ID.eq("IT6")
+        assertThat(dsl.fetchCount(EVENTS, EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000006")
                 .and(EVENTS.CODE.eq("iteration.restricted")))).isEqualTo(1);
-        assertThat(dsl.fetchCount(HOOK_EVENTS, HOOK_EVENTS.SUBJECT_ID.eq("IT6")
+        assertThat(dsl.fetchCount(HOOK_EVENTS, HOOK_EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000006")
                 .and(HOOK_EVENTS.CODE.eq("iteration.restricted")))).isEqualTo(1);
     }
 
     private void finishRestrictionRun() {
-        String runId = runs.start("Restriction check", "pi28", null,
+        String runId = runs.start("Restriction check", "00000010-0000-7000-8000-000000000028", null,
                 Map.of("kind", "manual", "from", Map.of("label", "Plugins", "path", "/plugins")),
-                "u3", null);
+                "00000001-0000-7000-8000-000000000003", null);
         for (int chunk = 0; chunk < 100; chunk++) {
             client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
                     .body("{\"advance\":{\"minutes\":1}}")

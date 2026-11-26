@@ -16,21 +16,21 @@ import org.junit.jupiter.api.Test;
 class MaterialTypeTests {
     @Test
     void mapsCaseInsensitiveTypesWithEitherArrowAndProvidesAReason() {
-        PluginContext context = new TestContext(Map.of("table", "periodical→c22, map -> c4"));
+        PluginContext context = new TestContext(Map.of("table", "periodical→00000005-0000-7000-8000-000000000022, map -> 00000005-0000-7000-8000-000000000004"));
         Optional<Suggestion> answer = new MaterialType().suggest(context,
-                new SuggestInput(new Request("r1", "d1", null, null, null, null, null, null, null, null),
-                        new Document("d1", null, null, "Title", "PERIODICAL", null)));
+                new SuggestInput(new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
+                        new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "PERIODICAL", null)));
 
         assertTrue(answer.isPresent());
-        assertEquals("c22", answer.get().category().id());
+        assertEquals("00000005-0000-7000-8000-000000000022", answer.get().category().id());
         assertEquals("Document type: PERIODICAL", answer.get().why());
     }
 
     @Test
     void returnsNoSuggestionForAnUnmappedType() {
-        Optional<Suggestion> answer = new MaterialType().suggest(new TestContext(Map.of("table", "map→c4")),
-                new SuggestInput(new Request("r1", "d1", null, null, null, null, null, null, null, null),
-                        new Document("d1", null, null, "Title", "Periodical", null)));
+        Optional<Suggestion> answer = new MaterialType().suggest(new TestContext(Map.of("table", "map→00000005-0000-7000-8000-000000000004")),
+                new SuggestInput(new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
+                        new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null)));
 
         assertTrue(answer.isEmpty());
     }
@@ -38,7 +38,7 @@ class MaterialTypeTests {
     private record TestContext(Map<String, String> configuration) implements PluginContext {
         @Override
         public String instanceId() {
-            return "pi31";
+            return "00000010-0000-7000-8000-000000000031";
         }
 
         @Override

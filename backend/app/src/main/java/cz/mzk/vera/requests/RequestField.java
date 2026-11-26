@@ -89,7 +89,8 @@ enum RequestField {
                             .asTable("copy_values"));
             case ASKERS -> dsl.select(REQUESTS.DOCUMENT_ID, REQUESTS.REQUESTER_ID,
                             DSL.rowNumber().over(DSL.partitionBy(REQUESTS.DOCUMENT_ID)
-                                    .orderBy(DSL.min(REQUESTS.AT), DSL.min(REQUESTS.ID))).cast(Integer.class))
+                                    .orderBy(DSL.min(REQUESTS.AT), DSL.min(REQUESTS.ID.cast(String.class))))
+                                    .cast(Integer.class))
                     .from(rows.join(REQUESTS).on(REQUESTS.DOCUMENT_ID.eq(documentId)
                             .and(REQUESTS.DECISION.eq(decision))))
                     .groupBy(REQUESTS.DOCUMENT_ID, REQUESTS.REQUESTER_ID);

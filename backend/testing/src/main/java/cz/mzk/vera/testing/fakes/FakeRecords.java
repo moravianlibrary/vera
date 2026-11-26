@@ -429,7 +429,7 @@ public class FakeRecords {
         if ("PlaceOfPublication".equals(strategy) && "Periodical".equals(type)) {
             String title = first(input, "title").toLowerCase(Locale.forLanguageTag("cs"));
             if (moravianPlaces.stream().anyMatch(title::contains)) {
-                categoryId = "c21";
+                categoryId = "00000005-0000-7000-8000-000000000021";
                 why = "Periodical, Moravian place of publication";
             }
         } else if ("MaterialType".equals(strategy)) {
@@ -508,6 +508,6 @@ public class FakeRecords {
     }
 
     private String nullableText(JsonNode value) {
-        return value == null || value.isNull() ? "\u0000" : value.asString();
+        return value == null || value.isNull() ? "\00000001-0000-7000-8000-aaaaaaaa0000" : value.asString();
     }
 }

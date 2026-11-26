@@ -155,6 +155,7 @@ enum ValidationField {
         Field<String> ancestorId = lineage.field("ancestor_id", String.class);
         Field<Integer> ordinal = lineage.field("ordinal", Integer.class);
         return dsl.select(ITERATIONS.ID, ancestorId, ordinal).from(ITERATIONS)
-                .join(lineage).on(categoryId.eq(ITERATIONS.CATEGORY_ID));
+                .join(lineage).on(categoryId.cast(java.util.UUID.class)
+                        .eq(ITERATIONS.CATEGORY_ID.cast(java.util.UUID.class)));
     }
 }

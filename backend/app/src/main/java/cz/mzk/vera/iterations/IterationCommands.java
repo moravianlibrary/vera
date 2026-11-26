@@ -1,5 +1,6 @@
 package cz.mzk.vera.iterations;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_LINKS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
@@ -134,7 +135,7 @@ public class IterationCommands {
             return exists();
         }
         int position = nextPosition(iterationId);
-        String linkId = UUID.randomUUID().toString();
+        String linkId = Ids.next();
         OffsetDateTime at = now();
         boolean first = position == 0;
         insertLink(iterationId, position, linkId, canonical, caller.userId(), at, first);
@@ -309,15 +310,15 @@ public class IterationCommands {
         Integer maxPosition = tx.select(max(ITERATION_LINKS.POSITION)).from(ITERATION_LINKS)
                 .where(ITERATION_LINKS.ITERATION_ID.eq(iterationId)).fetchOne(0, Integer.class);
         int position = maxPosition == null ? 0 : maxPosition + 1;
-        String linkId = UUID.randomUUID().toString();
+        String linkId = Ids.next();
         OffsetDateTime at = now();
-        insertLink(iterationId, position, linkId, new Link(url, instanceId), "a3", at, position == 0);
+        insertLink(iterationId, position, linkId, new Link(url, instanceId), "00000002-0000-7000-8000-000000000003", at, position == 0);
         if (position == 0) {
             tx.update(ITERATIONS).set(ITERATIONS.PROGRESS, PUBLISHED)
                     .where(ITERATIONS.ID.eq(iterationId)).execute();
         }
         EventCode code = position == 0 ? EventCode.ITERATION_PUBLISHED : EventCode.ITERATION_LINK_ADDED;
-        record(code, iterationId, "a3", Map.of("link", Map.of("id", linkId, "url", url)), emptyReason());
+        record(code, iterationId, "00000002-0000-7000-8000-000000000003", Map.of("link", Map.of("id", linkId, "url", url)), emptyReason());
         states.recompute(tx, row.get(ITERATIONS.DOCUMENT_ID));
         return true;
     }

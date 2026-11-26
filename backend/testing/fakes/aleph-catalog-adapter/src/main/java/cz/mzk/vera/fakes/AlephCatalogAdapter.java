@@ -131,7 +131,7 @@ public final class AlephCatalogAdapter implements CatalogAdapter, LinkReader, Se
         Map<String, String> result = new HashMap<>();
         for (String value : values) {
             String[] parts = value.split("\\u001f", 2);
-            result.put(parts[0], "\u0000".equals(parts[1]) ? null : parts[1]);
+            result.put(parts[0], "\00000001-0000-7000-8000-aaaaaaaa0000".equals(parts[1]) ? null : parts[1]);
         }
         return result;
     }

@@ -69,11 +69,11 @@ class IntentionReadTests {
     @Test
     void archivedIntentionUsesItsSnapshotAfterLiveMixAndCategoriesChange() {
         reset.reset("bk6c-archived-intention", true);
-        jdbc.update("UPDATE categories SET name='Changed today' WHERE id='c1'");
-        jdbc.update("UPDATE mixes SET name='Changed today' WHERE id='d1'");
-        String cookie = session("u3");
+        jdbc.update("UPDATE categories SET name='Changed today' WHERE id='00000005-0000-7000-8000-000000000001'");
+        jdbc.update("UPDATE mixes SET name='Changed today' WHERE id='00000009-0000-7000-8000-000000000001'");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode mix = mapper.readTree(client.get()
-                .uri("/api/intentions/i10/mix")
+                .uri("/api/intentions/00000007-0000-7000-8000-000000000010/mix")
                 .header("Cookie", cookie)
                 .header("Accept-Language", "en")
                 .exchange()
@@ -85,7 +85,7 @@ class IntentionReadTests {
         assertThat(mix.path("mix").path("mixName").asString()).isEqualTo("House mix");
         JsonNode archivedCategory = null;
         for (JsonNode category : mix.path("archivedCategories")) {
-            if ("c1".equals(category.path("id").asString())) {
+            if ("00000005-0000-7000-8000-000000000001".equals(category.path("id").asString())) {
                 archivedCategory = category;
                 break;
             }
@@ -104,7 +104,7 @@ class IntentionReadTests {
                 .getResponseBody());
         JsonNode archivedRow = null;
         for (JsonNode row : index.path("rows")) {
-            if ("i10".equals(row.path("intention").path("id").asString())) {
+            if ("00000007-0000-7000-8000-000000000010".equals(row.path("intention").path("id").asString())) {
                 archivedRow = row;
                 break;
             }
@@ -116,7 +116,7 @@ class IntentionReadTests {
 
     @Test
     void callerWithoutAnySeesNoRepeatRowsAndPreviewIsUnauthenticatedWithoutSession() {
-        String cookie = session("u9");
+        String cookie = session("00000001-0000-7000-8000-000000000009");
         JsonNode index = mapper.readTree(client.get()
                 .uri("/api/intentions/overview")
                 .header("Cookie", cookie)
@@ -143,7 +143,7 @@ class IntentionReadTests {
     void readRefusalsAndDeletionPreviewMatchTheContract() {
         client.get()
             .uri("/api/intentions/overview")
-            .header("Cookie", session("u4"))
+            .header("Cookie", session("00000001-0000-7000-8000-000000000004"))
             .exchange()
             .expectStatus()
             .isForbidden()
@@ -152,13 +152,13 @@ class IntentionReadTests {
             .isEqualTo("You may not read intentions");
         client.get()
             .uri("/api/intentions/unknown/mix")
-            .header("Cookie", session("u3"))
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange()
             .expectStatus()
             .isNotFound();
         client.get()
-            .uri("/api/intentions/i8/correction")
-            .header("Cookie", session("u2"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000008/correction")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000002"))
             .exchange()
             .expectStatus()
             .isEqualTo(422)
@@ -166,8 +166,8 @@ class IntentionReadTests {
             .jsonPath("$.code")
             .isEqualTo("list.page_count_required");
         client.get()
-            .uri("/api/intentions/i8/correction?pages=3000")
-            .header("Cookie", session("u8"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000008/correction?pages=3000")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000008"))
             .exchange()
             .expectStatus()
             .isForbidden()
@@ -175,17 +175,17 @@ class IntentionReadTests {
             .jsonPath("$.detail")
             .isEqualTo("You may not build lists");
         client.get()
-            .uri("/api/intentions/i3/deletion")
-            .header("Cookie", session("u3"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000003/deletion")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange()
             .expectStatus()
             .isOk()
             .expectBody()
             .jsonPath("$.generatedLists[0].id")
-            .isEqualTo("L-2026-015");
+            .isEqualTo("00000015-0000-7000-8000-000002026015");
         client.get()
-            .uri("/api/intentions/i10/deletion")
-            .header("Cookie", session("u3"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000010/deletion")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange()
             .expectStatus()
             .isEqualTo(409)
@@ -193,8 +193,8 @@ class IntentionReadTests {
             .jsonPath("$.code")
             .isEqualTo("intention.is_archived");
         client.get()
-            .uri("/api/intentions/i4/deletion")
-            .header("Cookie", session("u3"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000004/deletion")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange()
             .expectStatus()
             .isEqualTo(409)
@@ -202,8 +202,8 @@ class IntentionReadTests {
             .jsonPath("$.code")
             .isEqualTo("intention.overall");
         client.get()
-            .uri("/api/intentions/i2/deletion")
-            .header("Cookie", session("u3"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000002/deletion")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange()
             .expectStatus()
             .isEqualTo(409)
@@ -216,11 +216,11 @@ class IntentionReadTests {
     void correctionWithoutMixIsRefusedAsRecorded() {
         jdbc.update(
             "INSERT INTO intentions (id,name,description,funding_kind,counts_from,ends_on,target_pages,"
-            + "is_overall,position) VALUES ('i20','Correction without a mix','', 'any',"
+            + "is_overall,position) VALUES ('00000007-0000-7000-8000-000000000020','Correction without a mix','', 'any',"
             + "'2026-07-01','2026-12-31',1000,false,20)");
         client.get()
-            .uri("/api/intentions/i20/correction?pages=1000")
-            .header("Cookie", session("u2"))
+            .uri("/api/intentions/00000007-0000-7000-8000-000000000020/correction?pages=1000")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000002"))
             .exchange()
             .expectStatus()
             .isEqualTo(422)

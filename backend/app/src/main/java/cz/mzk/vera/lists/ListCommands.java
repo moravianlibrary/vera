@@ -85,10 +85,15 @@ class ListCommands {
         }
         ActResult invalid = validateMembers(draft.memberIds(), null);
         if (invalid != null) return invalid;
-        String id = nextId();
+        String id = cz.mzk.vera.ids.Ids.next();
+        int year = LocalDate.now(clock).getYear();
+        int number = (Integer) dsl.fetchValue("INSERT INTO list_numbers(year, last) VALUES (?, 1) "
+                + "ON CONFLICT (year) DO UPDATE SET last = list_numbers.last + 1 RETURNING last",
+                year);
         var at = now();
         dsl.insertInto(DIGITIZATION_LISTS)
                 .set(DIGITIZATION_LISTS.ID, id)
+                .set(DIGITIZATION_LISTS.NUMBER, "L-%d-%03d".formatted(year, number))
                 .set(DIGITIZATION_LISTS.NAME, draft.name())
                 .set(DIGITIZATION_LISTS.STARTS_ON, LocalDate.parse(start))
                 .set(DIGITIZATION_LISTS.ENDS_ON, LocalDate.parse(draft.endsOn()))
@@ -442,14 +447,6 @@ class ListCommands {
                 .from(DIGITIZATION_LISTS)
                 .fetchOne(0, Integer.class);
         return max == null ? 0 : max + 1;
-    }
-
-    private String nextId() {
-        int year = LocalDate.now(clock).getYear();
-        Integer max = dsl.select(max(cast(substring(DIGITIZATION_LISTS.ID, 8), Integer.class)))
-                .from(DIGITIZATION_LISTS)
-                .where(DIGITIZATION_LISTS.ID.like("L-" + year + "-%")).fetchOne(0, Integer.class);
-        return "L-" + year + "-" + String.format("%03d", max == null ? 1 : max + 1);
     }
 
     private String today() { return LocalDate.now(clock).toString(); }

@@ -157,13 +157,13 @@ public class RequestQueries {
                     .or(DOCUMENTS.CATALOG_ID.containsIgnoreCase(value))
                     .or(DOCUMENTS.UNIT_VALUE.containsIgnoreCase(value))
                     .or(DOCUMENTS.SHELF_MARK.containsIgnoreCase(value))
-                    .or(askExists(REQUESTS.ID.equalIgnoreCase(value)
+                    .or(askExists(DSL.cast(REQUESTS.ID, String.class).equalIgnoreCase(value)
                             .or(DSL.exists(DSL.selectOne().from(USERS)
                                     .where(USERS.ID.eq(REQUESTS.REQUESTER_ID)
                                             .and(USERS.NAME.containsIgnoreCase(value)))))
                             .or(DSL.exists(DSL.selectOne().from(BATCHES)
                                     .where(BATCHES.ID.eq(REQUESTS.BATCH_ID)
-                                            .and(BATCHES.ID.containsIgnoreCase(value))))))));
+                                            .and(DSL.cast(BATCHES.ID, String.class).containsIgnoreCase(value))))))));
         }
         if (!search.properties().isEmpty()) {
             String omittedProperty = omitFacet != null && omitFacet.startsWith("p.") ? omitFacet : null;

@@ -69,11 +69,11 @@ class IngestTests {
     @Test
     void approvingASeededRequestQueuesAndRunsIngest() throws Exception {
         Map<String, Object> approval = new java.util.LinkedHashMap<>();
-        approval.put("categoryId", "c21");
+        approval.put("categoryId", "00000005-0000-7000-8000-000000000021");
         approval.put("priority", "Normal");
         approval.put("rescanNote", null);
-        post("/api/requests/D20/approve", "u8", approval, 200);
-        String iterationId = dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq("D20"))
+        post("/api/requests/00000016-0000-7000-8000-000000000020/approve", "00000001-0000-7000-8000-000000000008", approval, 200);
+        String iterationId = dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))
                 .fetchOne(ITERATIONS.ID);
         assertThat(dsl.fetchCount(JOBS, JOBS.KIND.eq("ingest").and(JOBS.STATE.eq("due")))).isEqualTo(1);
         runJobs();
@@ -84,7 +84,7 @@ class IngestTests {
                 .isEqualTo("Ready");
         assertThat(dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq(iterationId))).isZero();
         assertThat(dsl.fetchCount(DOCUMENT_REGISTRY_RECORDS,
-                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("D20"))).isGreaterThan(0);
+                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))).isGreaterThan(0);
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq(iterationId)
                 .and(EVENTS.CODE.eq("iteration.ingested"))))).isTrue();
     }
@@ -105,10 +105,10 @@ class IngestTests {
     void refusedApprovalQueuesNoIngestJob() {
         int before = dsl.fetchCount(JOBS, JOBS.KIND.eq("ingest"));
         Map<String, Object> approval = new java.util.LinkedHashMap<>();
-        approval.put("categoryId", "c21");
+        approval.put("categoryId", "00000005-0000-7000-8000-000000000021");
         approval.put("priority", "Normal");
         approval.put("rescanNote", null);
-        post("/api/requests/D22/approve", "u8", approval, 403);
+        post("/api/requests/00000016-0000-7000-8000-000000000022/approve", "00000001-0000-7000-8000-000000000008", approval, 403);
         assertThat(dsl.fetchCount(JOBS, JOBS.KIND.eq("ingest"))).isEqualTo(before);
     }
 
@@ -129,7 +129,7 @@ class IngestTests {
         String iterationId = iterationFor("MZK03-000778120");
         assertThat(dsl.fetchExists(dsl.selectOne().from(ITERATION_DEFECTS)
                 .where(ITERATION_DEFECTS.ITERATION_ID.eq(iterationId))
-                .and(ITERATION_DEFECTS.KEY.eq("pi9:R88:title")))).isTrue();
+                .and(ITERATION_DEFECTS.KEY.eq("00000010-0000-7000-8000-000000000009:R88:title")))).isTrue();
         assertThat(dsl.fetchExists(dsl.selectOne().from(ITERATION_PROPERTY_SOURCES)
                 .where(ITERATION_PROPERTY_SOURCES.ITERATION_ID.eq(iterationId)
                         .and(ITERATION_PROPERTY_SOURCES.KEY.eq("page_count"))))).isTrue();
@@ -145,7 +145,7 @@ class IngestTests {
         runJobs();
         assertThat(dsl.select(ITERATION_DEFECTS.FIRST_SEEN_AT).from(ITERATION_DEFECTS)
                 .where(ITERATION_DEFECTS.ITERATION_ID.eq(iterationId)
-                        .and(ITERATION_DEFECTS.KEY.eq("pi9:R88:title")))
+                        .and(ITERATION_DEFECTS.KEY.eq("00000010-0000-7000-8000-000000000009:R88:title")))
                 .fetchOne(ITERATION_DEFECTS.FIRST_SEEN_AT)).isEqualTo(firstSeen);
     }
 
@@ -158,12 +158,12 @@ class IngestTests {
     void failedPluginCallsKeepTheirErrorAndCanBeRetried(String fault, String seed) throws Exception {
         reset.reset(seed, true);
         approveD20();
-        String iterationId = dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq("D20"))
+        String iterationId = dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))
                 .fetchOne(ITERATIONS.ID);
         int defectsBefore = dsl.fetchCount(ITERATION_DEFECTS,
                 ITERATION_DEFECTS.ITERATION_ID.eq(iterationId));
         int registryBefore = dsl.fetchCount(DOCUMENT_REGISTRY_RECORDS,
-                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("D20"));
+                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"));
         runJobs();
         assertThat(dsl.select(ITERATIONS.PROGRESS).from(ITERATIONS).where(ITERATIONS.ID.eq(iterationId))
                 .fetchOne(ITERATIONS.PROGRESS)).isEqualTo("IngestFailed");
@@ -173,7 +173,7 @@ class IngestTests {
         assertThat(dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq(iterationId)))
                 .isEqualTo(defectsBefore);
         assertThat(dsl.fetchCount(DOCUMENT_REGISTRY_RECORDS,
-                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("D20"))).isEqualTo(registryBefore);
+                DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))).isEqualTo(registryBefore);
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq(iterationId)
                 .and(EVENTS.CODE.eq("iteration.ingest_failed"))))).isTrue();
         fakeIngest.reset(seeds.read("base"));
@@ -186,14 +186,14 @@ class IngestTests {
 
     @Test
     void staleAttemptDoesNotWriteIngestResults() {
-        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("IT25")).fetchOne();
-        dsl.update(ITERATIONS).set(ITERATIONS.PROGRESS, "Ready").where(ITERATIONS.ID.eq("IT25")).execute();
-        int defects = dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq("IT25"));
+        var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000025")).fetchOne();
+        dsl.update(ITERATIONS).set(ITERATIONS.PROGRESS, "Ready").where(ITERATIONS.ID.eq("00000018-0000-7000-8000-000000000025")).execute();
+        int defects = dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000025"));
         int records = dsl.fetchCount(DOCUMENT_REGISTRY_RECORDS,
                 DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq(iteration.getDocumentId()));
-        ingestQueue.queue(dsl, "IT25");
+        ingestQueue.queue(dsl, "00000018-0000-7000-8000-000000000025");
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
-        assertThat(dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq("IT25")))
+        assertThat(dsl.fetchCount(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq("00000018-0000-7000-8000-000000000025")))
                 .isEqualTo(defects);
         assertThat(dsl.fetchCount(DOCUMENT_REGISTRY_RECORDS,
                 DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq(iteration.getDocumentId()))).isEqualTo(records);
@@ -218,18 +218,18 @@ class IngestTests {
         draft.put("reason", null);
         draft.put("projectId", null);
         draft.put("batchName", null);
-        draft.put("approval", Map.of("categoryId", "c21", "priority", "Normal"));
+        draft.put("approval", Map.of("categoryId", "00000005-0000-7000-8000-000000000021", "priority", "Normal"));
         draft.put("entrySourceId", null);
         client.post().uri("/api/proposals").contentType(MediaType.APPLICATION_JSON)
-                .header("Cookie", session("u8")).body(draft).exchange().expectStatus().isCreated();
+                .header("Cookie", session("00000001-0000-7000-8000-000000000008")).body(draft).exchange().expectStatus().isCreated();
     }
 
     private void approveD20() {
         Map<String, Object> approval = new java.util.LinkedHashMap<>();
-        approval.put("categoryId", "c21");
+        approval.put("categoryId", "00000005-0000-7000-8000-000000000021");
         approval.put("priority", "Normal");
         approval.put("rescanNote", null);
-        post("/api/requests/D20/approve", "u8", approval, 200);
+        post("/api/requests/00000016-0000-7000-8000-000000000020/approve", "00000001-0000-7000-8000-000000000008", approval, 200);
     }
 
     private String iterationFor(String catalogId) {

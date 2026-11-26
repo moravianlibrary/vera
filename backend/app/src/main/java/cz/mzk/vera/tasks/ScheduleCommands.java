@@ -77,8 +77,7 @@ public class ScheduleCommands {
         if (refusal != null) {
             return refusal;
         }
-        String id = "s" + (dsl.select(SCHEDULES.ID).from(SCHEDULES).fetch(SCHEDULES.ID).stream()
-                .mapToInt(value -> Integer.parseInt(value.substring(1))).max().orElse(0) + 1);
+        String id = cz.mzk.vera.ids.Ids.next();
         int position = dsl.select(SCHEDULES.POSITION).from(SCHEDULES).fetch(SCHEDULES.POSITION).stream()
                 .mapToInt(Integer::intValue).max().orElse(-1) + 1;
         Instant nextAt = queue.next(cadence, clock.instant());

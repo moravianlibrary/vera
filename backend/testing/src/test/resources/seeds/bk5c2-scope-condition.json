@@ -4,13 +4,20 @@
   "collections": {
     "intentions": [
       {
-        "id": "i-scope-test",
+        "id": "00000007-0000-7000-8000-000000000099",
         "name": "Machine-scoped intention",
         "description": "Counts only items with the requested machine.",
-        "funding": { "kind": "any" },
+        "funding": {
+          "kind": "any"
+        },
         "projectId": null,
-        "scopeCategoryId": "c21",
-        "scopeConditions": [{ "key": "machines", "anyOf": ["zeutschel"] }],
+        "scopeCategoryId": "00000005-0000-7000-8000-000000000021",
+        "scopeConditions": [
+          {
+            "key": "machines",
+            "anyOf": ["zeutschel"]
+          }
+        ],
         "distributionId": null,
         "targetPages": null,
         "countsFrom": "2026-03-12",

@@ -1,5 +1,6 @@
 package cz.mzk.vera.proposals;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.BATCHES;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
@@ -150,14 +151,17 @@ public class ProposalSubmit {
             report.put("skipped", skipped);
             return Outcome.ok(report);
         }
-        String batchId = nextBatchId();
+        String batchId = cz.mzk.vera.ids.Ids.next();
         String batchName = (String) draft.get("batchName");
         if (batchName == null) {
             batchName = Proposals.defaultBatchNameOf(now);
         }
+        Long batchNumber = (Long) dsl.fetchValue("select nextval('batch_numbers')");
         Map<String, Object> source = entrySource(userId, (String) draft.get("entrySourceId"));
         OffsetDateTime at = now.atOffset(ZoneOffset.UTC);
-        dsl.insertInto(BATCHES).set(BATCHES.ID, batchId).set(BATCHES.NAME, batchName)
+        dsl.insertInto(BATCHES).set(BATCHES.ID, batchId)
+                .set(BATCHES.NUMBER, batchNumber)
+                .set(BATCHES.NAME, batchName)
                 .set(BATCHES.SUBMITTED_BY, userId).set(BATCHES.SUBMITTED_AT, at)
                 .set(BATCHES.SOURCE_INSTANCE_ID, source == null ? null : (String) source.get("id"))
                 .set(BATCHES.SOURCE_NAME, source == null ? null : (String) source.get("name")).execute();
@@ -178,7 +182,7 @@ public class ProposalSubmit {
                 continue;
             }
             List<Copy> copies = List.of();
-            String requestId = "R-" + UUID.randomUUID();
+            String requestId = Ids.next();
             String reason = (String) value.item().get("reason");
             if (reason == null) {
                 reason = (String) draft.get("reason");
@@ -231,7 +235,7 @@ public class ProposalSubmit {
             placements.place(dsl, requestId);
             touched.add(documentId);
             Map<String, Object> eventData = new LinkedHashMap<>();
-            eventData.put("batch", Map.of("id", batchId, "name", batchName));
+            eventData.put("batch", Map.of("id", batchId, "number", batchNumber.toString(), "name", batchName));
             eventData.put("source", source == null ? null : Map.of("id", source.get("id"),
                     "name", source.get("name")));
             events.record(new EventInput(EventCode.REQUEST_CREATED, "request", requestId, null,
@@ -271,19 +275,6 @@ public class ProposalSubmit {
         return result;
     }
 
-    private String nextBatchId() {
-        // contract/src/queries/proposals.ts: planSubmission's next batch id.
-        var ids = dsl.select(BATCHES.ID).from(BATCHES).fetch(BATCHES.ID);
-        int highest = ids.stream().mapToInt(id -> {
-            try {
-                return Integer.parseInt(id.substring(2));
-            } catch (NumberFormatException exception) {
-                return 0;
-            }
-        }).max().orElse(0);
-        return "B-%04d".formatted(highest + 1);
-    }
-
     private Map<String, Object> entrySource(String userId, String sourceId) {
         // contract/src/queries/proposals.ts: select the named configured entry source.
         if (sourceId == null) {
@@ -319,7 +310,7 @@ public class ProposalSubmit {
         if (mirror == null) {
             throw new IllegalStateException("Accepted catalog record disappeared: " + catalogId);
         }
-        String documentId = "D-" + UUID.randomUUID();
+        String documentId = Ids.next();
         String unitType = unit == null ? null : unitType(unit);
         String title = mirror.get(CATALOG_MIRROR.TITLE);
         String type = mirror.get(CATALOG_MIRROR.TYPE);

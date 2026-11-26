@@ -12,7 +12,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
 import org.springframework.stereotype.Service;
 
-// E14. The raw token is returned only to the caller's cookie.
+// 00000019-0000-7000-8000-000000000014. The raw token is returned only to the caller's cookie.
 @Service
 public class SessionCommands {
     private final DSLContext dsl;

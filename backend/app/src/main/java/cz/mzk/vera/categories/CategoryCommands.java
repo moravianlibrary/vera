@@ -1,5 +1,6 @@
 package cz.mzk.vera.categories;
 
+import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUP_CATEGORIES;
@@ -22,7 +23,6 @@ import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.mixes.MixRefinements;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
-import cz.mzk.vera.session.RecordIds;
 import cz.mzk.vera.web.RequestLanguage;
 import java.time.Clock;
 import java.time.OffsetDateTime;
@@ -73,7 +73,7 @@ class CategoryCommands {
         if (nameTaken(parentId, names, null)) {
             return ActResult.refused(409, "A category beside it already has that name", "category.name_taken");
         }
-        String id = RecordIds.next("c", dsl.select(CATEGORIES.ID).from(CATEGORIES).fetch(CATEGORIES.ID));
+        String id = Ids.next();
         int position = dsl.select(coalesce(max(CATEGORIES.POSITION), -1).add(1))
                 .from(CATEGORIES).fetchOne(0, int.class);
         dsl.insertInto(CATEGORIES).set(CATEGORIES.ID, id).set(CATEGORIES.NAME, name)
@@ -239,7 +239,7 @@ class CategoryCommands {
         if (nameTaken(id, names, null)) {
             return ActResult.refused(409, "A category beside it already has that name", "category.name_taken");
         }
-        String childId = RecordIds.next("c", dsl.select(CATEGORIES.ID).from(CATEGORIES).fetch(CATEGORIES.ID));
+        String childId = Ids.next();
         int position = dsl.select(coalesce(max(CATEGORIES.POSITION), -1).add(1))
                 .from(CATEGORIES).fetchOne(0, int.class);
         OffsetDateTime at = now();

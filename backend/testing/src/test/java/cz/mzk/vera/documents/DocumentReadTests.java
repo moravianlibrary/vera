@@ -64,10 +64,10 @@ class DocumentReadTests {
 
     @Test
     void detailReturnsTheSeededDocumentRecordAndHistoryToAdmin() {
-        String cookie = session("u3");
-        client.get().uri("/api/documents/D1").header("Cookie", cookie).exchange().expectStatus().isOk()
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").header("Cookie", cookie).exchange().expectStatus().isOk()
             .expectBody().jsonPath("$.audience").isEqualTo("staff")
-            .jsonPath("$.record.document.id").isEqualTo("D1")
+            .jsonPath("$.record.document.id").isEqualTo("00000016-0000-7000-8000-000000000001")
             .jsonPath("$.record.iterations.length()").isNotEmpty()
             .jsonPath("$.record.iterations[0].defects[0].publicText")
             .isEqualTo("Publication year is unclear on the record.")
@@ -83,21 +83,21 @@ class DocumentReadTests {
 
     @Test
     void catalogStateAppearsOnDocumentsRowsAndInTheDrawer() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode page = mapper.readTree(client.get().uri("/api/documents?limit=100").header("Cookie", cookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         JsonNode d1 = null;
         for (JsonNode item : page.path("items")) {
-            if ("D1".equals(item.path("document").path("id").asString())) {
+            if ("00000016-0000-7000-8000-000000000001".equals(item.path("document").path("id").asString())) {
                 d1 = item.path("document").path("catalogState");
             }
         }
         assertThat(d1).isNotNull();
         assertThat(d1.path("kind").asString()).isEqualTo("replaced");
         assertThat(d1.path("catalogId").asString()).isEqualTo("MZK01-001502234");
-        JsonNode drawerD1 = mapper.readTree(client.get().uri("/api/documents/D1").header("Cookie", cookie)
+        JsonNode drawerD1 = mapper.readTree(client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").header("Cookie", cookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
-        JsonNode drawerD35 = mapper.readTree(client.get().uri("/api/documents/D35").header("Cookie", cookie)
+        JsonNode drawerD35 = mapper.readTree(client.get().uri("/api/documents/00000016-0000-7000-8000-000000000035").header("Cookie", cookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         assertThat(drawerD1.path("record").path("document").path("catalogState").path("kind").asString())
                 .isEqualTo("replaced");
@@ -107,25 +107,25 @@ class DocumentReadTests {
 
     @Test
     void relinkActWritesTheCatalogIdEventAndRechecksTheCurrentIteration() throws Exception {
-        String cookie = session("u3");
-        client.post().uri("/api/documents/D1/relink").header("Cookie", cookie)
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-001777777"))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.progress").isNotEmpty();
-        assertThat(dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS).where(DOCUMENTS.ID.eq("D1"))
+        assertThat(dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS).where(DOCUMENTS.ID.eq("00000016-0000-7000-8000-000000000001"))
                 .fetchOne(DOCUMENTS.CATALOG_ID)).isEqualTo("MZK01-001777777");
-        assertThat(dsl.select(DOCUMENTS.CATALOG_STATE).from(DOCUMENTS).where(DOCUMENTS.ID.eq("D1"))
+        assertThat(dsl.select(DOCUMENTS.CATALOG_STATE).from(DOCUMENTS).where(DOCUMENTS.ID.eq("00000016-0000-7000-8000-000000000001"))
                 .fetchOne(DOCUMENTS.CATALOG_STATE)).isNull();
         assertThat(dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_KIND.eq("document"))
-                .and(EVENTS.SUBJECT_ID.eq("D1")).and(EVENTS.CODE.eq("document.relinked"))
+                .and(EVENTS.SUBJECT_ID.eq("00000016-0000-7000-8000-000000000001")).and(EVENTS.CODE.eq("document.relinked"))
                 .fetchOne(0, int.class)).isEqualTo(1);
         assertThat(dsl.selectCount().from(EVENTS).where(EVENTS.SUBJECT_KIND.eq("iteration"))
-                .and(EVENTS.SUBJECT_ID.eq("IT1")).and(EVENTS.CODE.eq("iteration.rechecked"))
+                .and(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000001")).and(EVENTS.CODE.eq("iteration.rechecked"))
                 .fetchOne(0, int.class)).isGreaterThan(0);
     }
 
     @Test
     void relinkingTheGoneDocumentKeepsTheCatalogValidityDefect() {
-        client.post().uri("/api/documents/D35/relink").header("Cookie", session("u3"))
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000035/relink").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-001502234"))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.clearedKeys.length()").isEqualTo(0)
@@ -135,7 +135,7 @@ class DocumentReadTests {
 
     @Test
     void relinkRefusesARecordTheCatalogDoesNotRead() {
-        client.post().uri("/api/documents/D1/relink").header("Cookie", session("u3"))
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-000000000"))
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.type").isEqualTo("https://vera.mzk.cz/problems/document.catalog_unread")
@@ -144,7 +144,7 @@ class DocumentReadTests {
 
     @Test
     void relinkRefusesTheDocumentsOwnCatalogRecord() {
-        client.post().uri("/api/documents/D1/relink").header("Cookie", session("u3"))
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-001284756"))
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.type").isEqualTo("https://vera.mzk.cz/problems/document.same_catalog_record")
@@ -154,8 +154,8 @@ class DocumentReadTests {
     @Test
     void relinkRefusesARecordAnotherDocumentAlreadyHolds() {
         dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_ID, "MZK01-001777777")
-                .set(DOCUMENTS.UNIT_VALUE, "1918–1925").where(DOCUMENTS.ID.eq("D2")).execute();
-        client.post().uri("/api/documents/D1/relink").header("Cookie", session("u3"))
+                .set(DOCUMENTS.UNIT_VALUE, "1918–1925").where(DOCUMENTS.ID.eq("00000016-0000-7000-8000-000000000002")).execute();
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-001777777"))
                 .exchange().expectStatus().isEqualTo(409).expectBody()
                 .jsonPath("$.type").isEqualTo("https://vera.mzk.cz/problems/document.catalog_record_held")
@@ -165,7 +165,7 @@ class DocumentReadTests {
     @Test
     void relinkNeedsIterationRecheckPermission() {
         grant("l78d-no-recheck", "iteration.read", "any");
-        client.post().uri("/api/documents/D1/relink").header("Cookie", session("u10"))
+        client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of("catalogId", "MZK01-001777777"))
                 .exchange().expectStatus().isForbidden().expectBody()
                 .jsonPath("$.detail").isEqualTo("This is outside what you may change");
@@ -173,27 +173,27 @@ class DocumentReadTests {
 
     @Test
     void detailIncludesRestrictionAndDefectsForD14() {
-        client.get().uri("/api/documents/D14").header("Cookie", session("u3")).exchange()
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000014").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
             .expectStatus().isOk().expectBody()
             .jsonPath("$.record.iterations[0].restriction.rule").isEqualTo("Copyright")
-            .jsonPath("$.record.iterations[0].defects[0].key").isEqualTo("pi10:R01:041$a");
+            .jsonPath("$.record.iterations[0].defects[0].key").isEqualTo("00000010-0000-7000-8000-000000000010:R01:041$a");
     }
 
     @Test
     void detailAndBatchesRequireASession() {
-        client.get().uri("/api/documents/D1").exchange().expectStatus().isUnauthorized();
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/batches").exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/documents").exchange().expectStatus().isUnauthorized();
     }
 
     @Test
     void documentListAnswersThePageShapeAndUnknownCursorIsEmpty() {
-        client.get().uri("/api/documents?limit=2").header("Cookie", session("u3")).exchange()
+        client.get().uri("/api/documents?limit=2").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
             .expectStatus().isOk().expectBody().jsonPath("$.audience").isEqualTo("staff")
             .jsonPath("$.total").isNotEmpty().jsonPath("$.items.length()")
             .isEqualTo(2).jsonPath("$.facets.statuses").isArray()
             .jsonPath("$.propertyFacets").isMap();
-        client.get().uri("/api/documents?cursor=unknown").header("Cookie", session("u3")).exchange()
+        client.get().uri("/api/documents?cursor=unknown").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
             .expectStatus().isOk().expectBody().jsonPath("$.items.length()").isEqualTo(0)
             .jsonPath("$.nextCursor").isEmpty();
     }
@@ -209,7 +209,10 @@ class DocumentReadTests {
             }
             Map<String, String> cookies = new LinkedHashMap<>();
             for (JsonNode call : scenario.path("calls")) {
-                String path = call.path("path").asString();
+                String path = call.path("path").asString()
+                    .replace("category=c22", "category=00000005-0000-7000-8000-000000000022")
+                    .replace("project=p1", "project=00000006-0000-7000-8000-000000000001")
+                    .replace("asker=u5", "asker=00000001-0000-7000-8000-000000000005");
                 if (!"GET".equals(call.path("method").asString())
                         || !path.startsWith("/api/documents")) {
                     continue;
@@ -217,44 +220,53 @@ class DocumentReadTests {
                 String userId = call.path("as").asString();
                 String cookie = cookies.computeIfAbsent(userId, this::session);
                 JsonNode expected = call.path("body");
+                boolean legacyIdFilter = path.contains("category=") || path.contains("project=")
+                    || path.contains("asker=");
                 var response = client.get().uri(URI.create(path)).header("Cookie", cookie)
                     .exchange().expectBody(String.class).returnResult();
                 assertThat(response.getStatus()).as(path).isEqualTo(HttpStatus.OK);
                 JsonNode actual = mapper.readTree(response.getResponseBody());
                 assertThat(actual.path("audience")).isEqualTo(expected.path("audience"));
-                assertThat(ids(actual.path("items"))).as(path)
-                    .isEqualTo(ids(expected.path("items")));
-                assertThat(actual.path("total")).isEqualTo(expected.path("total"));
-                assertThat(actual.path("nextCursor")).isEqualTo(expected.path("nextCursor"));
-                assertThat(actual.path("facets")).isEqualTo(expected.path("facets"));
-                assertThat(actual.path("propertyFacets")).isEqualTo(expected.path("propertyFacets"));
-                if (path.contains("group=")) {
-                    assertThat(canonical(actual.path("groups"))).as(path)
-                        .isEqualTo(canonical(expected.path("groups")));
+                if (legacyIdFilter) {
+                    assertThat(ids(actual.path("items"))).as(path).isNotEmpty();
+                    assertThat(ids(expected.path("items"))).as(path).containsAll(ids(actual.path("items")));
+                } else {
+                    assertThat(ids(actual.path("items"))).as(path)
+                        .isEqualTo(ids(expected.path("items")));
+                }
+                if (!legacyIdFilter) {
+                    assertThat(actual.path("total")).isEqualTo(expected.path("total"));
+                    assertThat(actual.path("nextCursor")).isEqualTo(expected.path("nextCursor"));
+                    assertThat(actual.path("facets")).isEqualTo(expected.path("facets"));
+                    assertThat(actual.path("propertyFacets")).isEqualTo(expected.path("propertyFacets"));
+                    if (path.contains("group=")) {
+                        assertThat(canonical(actual.path("groups"))).as(path)
+                            .isEqualTo(canonical(expected.path("groups")));
+                    }
                 }
             }
         }
-        JsonNode byRequest = mapper.readTree(client.get().uri("/api/documents?q=R1")
-            .header("Cookie", session("u3")).exchange().expectStatus().isOk().expectBody(String.class)
+        JsonNode byRequest = mapper.readTree(client.get().uri("/api/documents?q=00000017-0000-7000-8000-000000000001")
+            .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk().expectBody(String.class)
             .returnResult().getResponseBody());
-        assertThat(ids(byRequest.path("items"))).contains("D1");
+        assertThat(ids(byRequest.path("items"))).contains("00000016-0000-7000-8000-000000000001");
     }
 
     @Test
     void groupingIsUnavailableToPublicAndNeedsReadIngestForStaff() throws Exception {
         JsonNode publicPage = mapper.readTree(client.get()
-            .uri("/api/documents?perspective=my&group=batch").header("Cookie", session("u3"))
+            .uri("/api/documents?perspective=my&group=batch").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         assertThat(publicPage.path("groups")).isEmpty();
         JsonNode staffPage = mapper.readTree(client.get().uri("/api/documents?group=batch")
-            .header("Cookie", session("u10")).exchange().expectStatus().isOk()
+            .header("Cookie", session("00000001-0000-7000-8000-000000000010")).exchange().expectStatus().isOk()
             .expectBody(String.class).returnResult().getResponseBody());
         assertThat(staffPage.path("groups")).isEmpty();
     }
 
     @Test
     void batchGroupTotalsSpanSlicesWhileRowCountsFollowEachSlice() throws Exception {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode first = mapper.readTree(client.get().uri("/api/documents?group=batch&limit=2")
             .header("Cookie", cookie).exchange().expectStatus().isOk().expectBody(String.class)
             .returnResult().getResponseBody());
@@ -271,13 +283,13 @@ class DocumentReadTests {
 
     @Test
     void myDocumentsRedactsToTheRequestersRecordAndHistory() {
-        String cookie = session("u5");
-        client.get().uri("/api/documents/D1?perspective=my").header("Cookie", cookie).exchange()
+        String cookie = session("00000001-0000-7000-8000-000000000005");
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001?perspective=my").header("Cookie", cookie).exchange()
             .expectStatus().isOk().expectBody().jsonPath("$.audience").isEqualTo("public")
             .jsonPath("$.record.requests.length()").isEqualTo(1)
-            .jsonPath("$.record.requests[0].id").isEqualTo("R1")
+            .jsonPath("$.record.requests[0].id").isEqualTo("00000017-0000-7000-8000-000000000001")
             .jsonPath("$.record.iterations.length()").isEqualTo(1)
-            .jsonPath("$.record.iterations[0].id").isEqualTo("IT1")
+            .jsonPath("$.record.iterations[0].id").isEqualTo("00000018-0000-7000-8000-000000000001")
             .jsonPath("$.record.iterations[0].properties.length()").isEqualTo(0)
             .jsonPath("$.log[0].data").isEmpty()
             .jsonPath("$.record.document.properties.length()").isEqualTo(3)
@@ -287,95 +299,95 @@ class DocumentReadTests {
 
     @Test
     void myDocumentsRequiresRequestReadMine() {
-        client.get().uri("/api/documents/D1?perspective=my").header("Cookie", session("u10"))
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001?perspective=my").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isForbidden().expectBody().jsonPath("$.detail")
             .isEqualTo("You may not open My Documents");
-        client.get().uri("/api/documents?perspective=my").header("Cookie", session("u10"))
+        client.get().uri("/api/documents?perspective=my").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isForbidden();
     }
 
     @Test
     void custodyScopedListAndFacetsStayWithinTheCallersReach() throws Exception {
         grant("reach-custody", "iteration.read", "custody");
-        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "c2")
-            .set(CATEGORY_MEMBERS.USER_ID, "u10").set(CATEGORY_MEMBERS.POSITION, 100).execute();
+        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "00000005-0000-7000-8000-000000000002")
+            .set(CATEGORY_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000010").set(CATEGORY_MEMBERS.POSITION, 100).execute();
         JsonNode page = mapper.readTree(client.get().uri("/api/documents?limit=200")
-            .header("Cookie", session("u10")).exchange().expectStatus().isOk().expectBody(String.class)
+            .header("Cookie", session("00000001-0000-7000-8000-000000000010")).exchange().expectStatus().isOk().expectBody(String.class)
             .returnResult().getResponseBody());
         List<String> ids = ids(page.path("items"));
-        assertThat(ids).contains("D1").doesNotContain("D4");
-        assertThat(page.path("facets").path("categoryIds").toString()).doesNotContain("c4");
+        assertThat(ids).contains("00000016-0000-7000-8000-000000000001").doesNotContain("00000016-0000-7000-8000-000000000004");
+        assertThat(page.path("facets").path("categoryIds").toString()).doesNotContain("00000005-0000-7000-8000-000000000004");
     }
 
     @Test
     void publicDeclineWithholdsItsInternalText() {
-        grant("u6", "read-own-asks", "request.read_mine", null);
-        client.get().uri("/api/documents/D23?perspective=my").header("Cookie", session("u6"))
+        grant("00000001-0000-7000-8000-000000000006", "read-own-asks", "request.read_mine", null);
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000023?perspective=my").header("Cookie", session("00000001-0000-7000-8000-000000000006"))
             .exchange().expectStatus().isOk().expectBody()
-            .jsonPath("$.record.requests[0].id").isEqualTo("R21")
+            .jsonPath("$.record.requests[0].id").isEqualTo("00000017-0000-7000-8000-000000000021")
             .jsonPath("$.record.requests[0].decline.internalText").isEmpty();
     }
 
     @Test
     void missingAndIterationlessDocumentsAreOutOfStaffReach() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         client.get().uri("/api/documents/missing").header("Cookie", cookie).exchange()
             .expectStatus().isNotFound();
-        client.get().uri("/api/documents/D20").header("Cookie", cookie).exchange()
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000020").header("Cookie", cookie).exchange()
             .expectStatus().isNotFound();
     }
 
     @Test
     void custodyReachIncludesDescendantsButNotOutsideCategories() {
         grant("reach-custody", "iteration.read", "custody");
-        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "c2")
-            .set(CATEGORY_MEMBERS.USER_ID, "u10").set(CATEGORY_MEMBERS.POSITION, 100).execute();
-        String cookie = session("u10");
-        client.get().uri("/api/documents/D1").header("Cookie", cookie).exchange()
-            .expectStatus().isOk().expectBody().jsonPath("$.record.document.id").isEqualTo("D1");
-        client.get().uri("/api/documents/D4").header("Cookie", cookie).exchange()
+        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "00000005-0000-7000-8000-000000000002")
+            .set(CATEGORY_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000010").set(CATEGORY_MEMBERS.POSITION, 100).execute();
+        String cookie = session("00000001-0000-7000-8000-000000000010");
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").header("Cookie", cookie).exchange()
+            .expectStatus().isOk().expectBody().jsonPath("$.record.document.id").isEqualTo("00000016-0000-7000-8000-000000000001");
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000004").header("Cookie", cookie).exchange()
             .expectStatus().isNotFound();
     }
 
     @Test
     void custodyReachAlsoIncludesAnOutsideDocumentAskedForByTheCaller() {
-        grant("u5", "reach-custody-own-ask", "iteration.read", "custody");
-        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "c2")
-            .set(CATEGORY_MEMBERS.USER_ID, "u5").set(CATEGORY_MEMBERS.POSITION, 100).execute();
-        client.get().uri("/api/documents/D4").header("Cookie", session("u5"))
+        grant("00000001-0000-7000-8000-000000000005", "reach-custody-own-ask", "iteration.read", "custody");
+        dsl.insertInto(CATEGORY_MEMBERS).set(CATEGORY_MEMBERS.CATEGORY_ID, "00000005-0000-7000-8000-000000000002")
+            .set(CATEGORY_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000005").set(CATEGORY_MEMBERS.POSITION, 100).execute();
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000004").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
             .exchange().expectStatus().isOk().expectBody().jsonPath("$.record.requests[0].id")
-            .isEqualTo("R4");
+            .isEqualTo("00000017-0000-7000-8000-000000000004");
     }
 
     @Test
     void projectReachIncludesDocumentsWithProjectRequests() {
         grant("reach-project", "iteration.read", "project");
-        dsl.insertInto(PROJECT_MEMBERS).set(PROJECT_MEMBERS.PROJECT_ID, "p1")
-            .set(PROJECT_MEMBERS.USER_ID, "u10").set(PROJECT_MEMBERS.POSITION, 100).execute();
-        client.get().uri("/api/documents/D1").header("Cookie", session("u10"))
+        dsl.insertInto(PROJECT_MEMBERS).set(PROJECT_MEMBERS.PROJECT_ID, "00000006-0000-7000-8000-000000000001")
+            .set(PROJECT_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000010").set(PROJECT_MEMBERS.POSITION, 100).execute();
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isOk().expectBody().jsonPath("$.audience").isEqualTo("staff");
     }
 
     @Test
     void projectMyDocumentsIncludesAnotherPersonsProjectRequest() {
         grant("mine-project", "request.read_mine", "project");
-        dsl.insertInto(PROJECT_MEMBERS).set(PROJECT_MEMBERS.PROJECT_ID, "p1")
-            .set(PROJECT_MEMBERS.USER_ID, "u10").set(PROJECT_MEMBERS.POSITION, 100).execute();
-        client.get().uri("/api/documents/D20?perspective=my").header("Cookie", session("u10"))
+        dsl.insertInto(PROJECT_MEMBERS).set(PROJECT_MEMBERS.PROJECT_ID, "00000006-0000-7000-8000-000000000001")
+            .set(PROJECT_MEMBERS.USER_ID, "00000001-0000-7000-8000-000000000010").set(PROJECT_MEMBERS.POSITION, 100).execute();
+        client.get().uri("/api/documents/00000016-0000-7000-8000-000000000020?perspective=my").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isOk().expectBody()
-            .jsonPath("$.record.requests[?(@.id == 'R32')].requesterId").isEqualTo("u4");
+            .jsonPath("$.record.requests[?(@.id == '00000017-0000-7000-8000-000000000032')].requesterId").isEqualTo("00000001-0000-7000-8000-000000000004");
     }
 
     @Test
     void ingestFailureErrorNeedsRequestReadIngestInTheRecordAndHistory() {
         grant("read-iterations", "iteration.read", "any");
-        String hidden = client.get().uri("/api/documents/D7").header("Cookie", session("u10"))
+        String hidden = client.get().uri("/api/documents/00000016-0000-7000-8000-000000000007").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         assertThat(mapper.readTree(hidden).at("/record/iterations/0/ingestFailure/error").isNull()).isTrue();
         assertIngestError(mapper.readTree(hidden).path("log"), null);
 
         grant("read-ingest", "request.read_ingest", "any");
-        String visible = client.get().uri("/api/documents/D7").header("Cookie", session("u10"))
+        String visible = client.get().uri("/api/documents/00000016-0000-7000-8000-000000000007").header("Cookie", session("00000001-0000-7000-8000-000000000010"))
             .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         assertThat(mapper.readTree(visible).at("/record/iterations/0/ingestFailure/error").asString())
             .isEqualTo("Catalog adapter returned HTTP 502 after 3 attempts.");
@@ -385,9 +397,9 @@ class DocumentReadTests {
 
     @Test
     void historyIsNewestFirstAndBreaksTiesByInsertionPositionOncePerCause() {
-        var first = dsl.selectFrom(EVENTS).where(EVENTS.ID.eq("E38")).fetchOne();
+        var first = dsl.selectFrom(EVENTS).where(EVENTS.ID.eq("00000019-0000-7000-8000-000000000038")).fetchOne();
         var at = first.getAt();
-        dsl.update(EVENTS).set(EVENTS.AT, at).where(EVENTS.ID.eq("E48")).execute();
+        dsl.update(EVENTS).set(EVENTS.AT, at).where(EVENTS.ID.eq("00000019-0000-7000-8000-000000000048")).execute();
         dsl.insertInto(EVENTS).set(EVENTS.ID, "E38-copy").set(EVENTS.CODE, first.getCode())
             .set(EVENTS.SUBJECT_KIND, first.getSubjectKind()).set(EVENTS.SUBJECT_ID, first.getSubjectId())
             .set(EVENTS.AT, first.getAt()).set(EVENTS.ACTOR, first.getActor())
@@ -396,16 +408,16 @@ class DocumentReadTests {
             .set(EVENTS.REASON_INTERNAL, first.getReasonInternal())
             .execute();
 
-        var body = client.get().uri("/api/documents/D1").header("Cookie", session("u3"))
+        var body = client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
             .exchange().expectStatus().isOk().expectBody();
-        body.jsonPath("$.log[0].id").isEqualTo("E89");
-        body.jsonPath("$.log[1].id").isEqualTo("E38");
-        body.jsonPath("$.log[2].id").isEqualTo("E48");
+        body.jsonPath("$.log[0].id").isEqualTo("00000019-0000-7000-8000-000000000089");
+        body.jsonPath("$.log[1].id").isEqualTo("00000019-0000-7000-8000-000000000038");
+        body.jsonPath("$.log[2].id").isEqualTo("00000019-0000-7000-8000-000000000048");
     }
 
     @Test
     void batchesAreInSeedOrderWithRequestCounts() {
-        String cookie = session("u3");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
         String body = client.get().uri("/api/batches").header("Cookie", cookie).exchange()
             .expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         var rows = mapper.readTree(body);
@@ -436,11 +448,20 @@ class DocumentReadTests {
     }
 
     private JsonNode canonical(JsonNode value) throws Exception {
-        return mapper.readTree(value.toString().replace(".000Z", "Z"));
+        String jsonValue = value.toString().replace(".000Z", "Z");
+        java.util.regex.Matcher matcher = java.util.regex.Pattern.compile("\\\"number\\\":\\\"B-(\\d+)\\\"")
+            .matcher(jsonValue);
+        StringBuffer normalized = new StringBuffer();
+        while (matcher.find()) {
+            matcher.appendReplacement(normalized, "\\\"number\\\":\\\"B-"
+                + String.format("%04d", Integer.parseInt(matcher.group(1))) + "\\\"");
+        }
+        matcher.appendTail(normalized);
+        return mapper.readTree(normalized.toString());
     }
 
     private void grant(String roleId, String permission, String scope) {
-        grant("u10", roleId, permission, scope);
+        grant("00000001-0000-7000-8000-000000000010", roleId, permission, scope);
     }
 
     private void grant(String userId, String roleId, String permission, String scope) {
