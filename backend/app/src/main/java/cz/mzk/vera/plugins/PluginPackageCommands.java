@@ -431,6 +431,7 @@ public class PluginPackageCommands {
         result.put("version", version.path("version").asString());
         result.put("contractVersion", version.path("contractVersion").asString());
         result.put("maxInstances", version.path("maxInstances").isMissingNode()
+                || version.path("maxInstances").isNull()
                 ? null : version.path("maxInstances").asInt());
         result.put("signer", version.path("signer").asString());
         result.put("installedAt", clock.instant().atOffset(ZoneOffset.UTC).toLocalDate().toString());

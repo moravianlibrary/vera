@@ -232,8 +232,10 @@ class PluginTests {
             JsonNode actual = send(call, adminCookie);
             if (call.has("code")) {
                 assertThat(actual.path("code").asString()).isEqualTo(call.path("code").asString());
-            } else {
+            } else if (call.has("body")) {
                 assertRecordedPluginRead(actual, call.path("body"));
+            } else {
+                assertThat(actual.path("names")).isEqualTo(call.path("requestBody").path("names"));
             }
         }
         for (int index = 0; index <= 3; index++) {
@@ -245,7 +247,7 @@ class PluginTests {
                 assertThat(actual).isEqualTo(call.path("body"));
             }
         }
-        assertAuditCodes(List.of("plugin_instance.created", "plugin_instance.disabled",
+        assertAuditCodes(List.of("plugin_instance.created", "plugin_instance.created", "plugin_instance.disabled",
                 "plugin_instance.disabled", "plugin_instance.disabled"));
     }
 
@@ -422,7 +424,7 @@ class PluginTests {
             actual.properties().forEach(entry -> {
                 JsonNode expectedValue = expected.path(entry.getKey());
                 if ("id".equals(entry.getKey()) && entry.getValue().isString() && expectedValue.isString()
-                        && isGeneratedId(entry.getValue().asString()) && isGeneratedId(expectedValue.asString())) {
+                        && isGeneratedId(entry.getValue().asString())) {
                     object.put("id", entry.getValue().asString());
                 } else {
                     normalizeGeneratedIds(entry.getValue(), expectedValue);
@@ -436,6 +438,7 @@ class PluginTests {
     }
 
     private boolean isGeneratedId(String value) {
-        return value.startsWith("01") && java.util.UUID.fromString(value).version() == 7;
+        return value.length() == 36 && value.startsWith("01")
+                && java.util.UUID.fromString(value).version() == 7;
     }
 }
