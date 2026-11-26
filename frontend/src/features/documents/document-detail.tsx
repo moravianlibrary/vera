@@ -298,7 +298,9 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
   }
 
   const reachable = visibleNavigation(session).find((entry) => entry.id === desk);
-  const name = navigationEntries.find((entry) => entry.id === desk)?.label ?? desk;
+  // Navigation labels are translation keys.
+  const entry = navigationEntries.find((candidate) => candidate.id === desk);
+  const name = entry === undefined ? desk : i18n.t(entry.label);
   return {
     label,
     value:
@@ -309,7 +311,7 @@ function whereNowOf(record: DocumentRecord, session: Session): Stat {
           to={reachable.path}
           className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
         >
-          {reachable.label}
+          {i18n.t(reachable.visibleLabel)}
           <ArrowRight className="size-3.5" />
         </Link>
       ),
