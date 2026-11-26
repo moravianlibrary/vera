@@ -77,7 +77,11 @@ const hashed = (code: string, id: string) =>
 export function legacyId(id: string): { uuid: string; number?: string } | undefined {
   if (/^pt\d+$/.test(id)) {
     const descriptor = descriptors.get(id);
-    if (descriptor === undefined) throw new Error(`no descriptor id for ${id} in seeds/base.json`);
+    // An implementation the base seed does not know (one a test makes up) is left for a person.
+    if (descriptor === undefined) {
+      console.error(`legacy-ids: ${id} has no descriptor id in seeds/base.json; left as it is`);
+      return undefined;
+    }
     return { uuid: descriptor };
   }
   if (namedInstances.has(id)) return { uuid: hashed(instanceCode, id) };
