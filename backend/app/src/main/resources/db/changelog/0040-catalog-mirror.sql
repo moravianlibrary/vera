@@ -3,7 +3,7 @@
 
 --changeset vera:0040-catalog-mirror
 CREATE TABLE catalog_mirror (
-  instance_id text NOT NULL REFERENCES plugin_instances (id) DEFERRABLE INITIALLY DEFERRED,
+  instance_id uuid NOT NULL REFERENCES plugin_instances (id) DEFERRABLE INITIALLY DEFERRED,
   catalog_id text NOT NULL,
   title text NOT NULL,
   type text NOT NULL,
@@ -16,7 +16,7 @@ CREATE TABLE catalog_mirror (
 CREATE INDEX catalog_mirror_title_trgm ON catalog_mirror USING gin (title gin_trgm_ops);
 CREATE INDEX catalog_mirror_catalog_id_trgm ON catalog_mirror USING gin (catalog_id gin_trgm_ops);
 CREATE TABLE catalog_mirror_keys (
-  instance_id text NOT NULL,
+  instance_id uuid NOT NULL,
   catalog_id text NOT NULL,
   kind text NOT NULL CHECK (kind IN ('identifier', 'barcode', 'shelfMark')),
   value text NOT NULL,

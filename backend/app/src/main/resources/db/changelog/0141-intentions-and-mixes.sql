@@ -3,7 +3,7 @@
 
 --changeset vera:0141-intentions-and-mixes
 CREATE TABLE mixes (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
   is_primary boolean NOT NULL,
   archived_at timestamptz,
@@ -12,7 +12,7 @@ CREATE TABLE mixes (
   position integer NOT NULL
 );
 CREATE TABLE mix_revisions (
-  mix_id text NOT NULL REFERENCES mixes (id) DEFERRABLE INITIALLY DEFERRED,
+  mix_id uuid NOT NULL REFERENCES mixes (id) DEFERRABLE INITIALLY DEFERRED,
   revision integer NOT NULL CHECK (revision > 0),
   shares jsonb NOT NULL,
   at timestamptz NOT NULL,
@@ -21,23 +21,23 @@ CREATE TABLE mix_revisions (
   PRIMARY KEY (mix_id, revision)
 );
 CREATE TABLE intentions (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
   description text NOT NULL,
   funding_kind text NOT NULL CHECK (funding_kind IN ('any', 'none', 'project')),
-  funding_project_id text REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
-  project_id text REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
-  scope_category_id text REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
+  funding_project_id uuid REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
+  project_id uuid REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
+  scope_category_id uuid REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
   scope_conditions jsonb,
-  distribution_id text REFERENCES mixes (id) DEFERRABLE INITIALLY DEFERRED,
+  distribution_id uuid REFERENCES mixes (id) DEFERRABLE INITIALLY DEFERRED,
   mix_revision integer CHECK (mix_revision IS NULL OR mix_revision > 0),
   target_pages integer CHECK (target_pages IS NULL OR target_pages > 0),
   counts_from date NOT NULL,
   ends_on date,
   is_overall boolean NOT NULL,
-  template_id text,
+  template_id uuid,
   archived_actor_kind text CHECK (archived_actor_kind IS NULL OR archived_actor_kind IN ('user', 'system')),
-  archived_actor_user_id text REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  archived_actor_user_id uuid REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   archived_at timestamptz,
   position integer NOT NULL,
   CHECK ((funding_kind = 'project') = (funding_project_id IS NOT NULL)),

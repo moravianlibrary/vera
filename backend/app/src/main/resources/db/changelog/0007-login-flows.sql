@@ -4,7 +4,7 @@
 --changeset vera:0007-login-flows
 CREATE TABLE login_flows (
   id text PRIMARY KEY,
-  instance_id text NOT NULL,
+  instance_id uuid NOT NULL,
   return_to text NOT NULL,
   created_at timestamptz NOT NULL
 );

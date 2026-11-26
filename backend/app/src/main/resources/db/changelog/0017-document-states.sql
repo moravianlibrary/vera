@@ -3,10 +3,10 @@
 
 --changeset vera:0017-document-states
 CREATE TABLE document_states (
-  document_id text PRIMARY KEY REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
-  current_iteration_id text REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
-  project_id text REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
-  batch_id text REFERENCES batches (id) DEFERRABLE INITIALLY DEFERRED,
+  document_id uuid PRIMARY KEY REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
+  current_iteration_id uuid REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
+  project_id uuid REFERENCES projects (id) DEFERRABLE INITIALLY DEFERRED,
+  batch_id uuid REFERENCES batches (id) DEFERRABLE INITIALLY DEFERRED,
   addition_state text CHECK (addition_state IS NULL OR addition_state IN (
     'awaiting', 'declined', 'withdrawn', 'forbidden', 'reviewNeeded', 'deniedInReview', 'adding',
     'failed', 'added', 'cancelled')),
@@ -15,8 +15,8 @@ CREATE TABLE document_states (
     'CheckFailed', 'Unmapped', 'Planned', 'InProgress', 'Digitized', 'Published', 'None'))
 );
 CREATE TABLE iteration_states (
-  iteration_id text PRIMARY KEY REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
-  document_id text NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
+  iteration_id uuid PRIMARY KEY REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
+  document_id uuid NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
   status text NOT NULL CHECK (status IN (
     'Declined', 'Withdrawn', 'AwaitingReview', 'BeingAdded', 'Cancelled', 'NotDigitizable', 'Forbidden',
     'ValidationDenied', 'ReviewNeeded', 'Enqueued', 'IngestFailed', 'Ready', 'Planned', 'InProgress',
@@ -25,8 +25,8 @@ CREATE TABLE iteration_states (
   is_restricted boolean NOT NULL
 );
 CREATE TABLE request_states (
-  request_id text PRIMARY KEY REFERENCES requests (id) DEFERRABLE INITIALLY DEFERRED,
-  document_id text NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
+  request_id uuid PRIMARY KEY REFERENCES requests (id) DEFERRABLE INITIALLY DEFERRED,
+  document_id uuid NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
   public_status text NOT NULL CHECK (public_status IN (
     'WaitingForReview', 'NotAccepted', 'Withdrawn', 'BeingAdded', 'BeingChecked', 'WaitingToBeScheduled',
     'Scheduled', 'Available', 'OnHold', 'NotAvailable')),

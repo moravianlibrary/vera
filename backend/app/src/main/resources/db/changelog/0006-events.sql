@@ -3,13 +3,13 @@
 
 --changeset vera:0006-events
 CREATE TABLE events (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   code text NOT NULL,
   subject_kind text NOT NULL,
   subject_id text NOT NULL,
   at timestamptz NOT NULL,
   actor jsonb NOT NULL,
-  correlation_id text NOT NULL,
+  correlation_id uuid NOT NULL,
   data jsonb NOT NULL,
   reason_public text,
   reason_internal text

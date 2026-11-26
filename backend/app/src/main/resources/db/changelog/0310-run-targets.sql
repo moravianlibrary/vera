@@ -3,10 +3,10 @@
 
 --changeset vera:0310-run-targets
 CREATE TABLE run_targets (
-  run_id text NOT NULL REFERENCES runs (id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
+  run_id uuid NOT NULL REFERENCES runs (id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL,
-  document_id text NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
-  iteration_id text REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
+  document_id uuid NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
+  iteration_id uuid REFERENCES iterations (id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (run_id, position)
 );
 CREATE INDEX run_targets_document_idx ON run_targets (document_id);

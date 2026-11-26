@@ -4,7 +4,7 @@
 --changeset vera:0020-document-list
 ALTER TABLE documents ADD COLUMN position bigint GENERATED ALWAYS AS IDENTITY;
 CREATE TABLE document_property_values (
-  document_id text NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
+  document_id uuid NOT NULL REFERENCES documents (id) DEFERRABLE INITIALLY DEFERRED,
   key text NOT NULL,
   ordinal integer NOT NULL,
   text_value text NOT NULL,

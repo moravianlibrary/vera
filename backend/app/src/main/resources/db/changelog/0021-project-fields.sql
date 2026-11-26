@@ -6,7 +6,7 @@
 ALTER TABLE projects
   ADD COLUMN description text NOT NULL DEFAULT '',
   ADD COLUMN created_at timestamptz,
-  ADD COLUMN acted_by text REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  ADD COLUMN acted_by uuid REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   ADD COLUMN acted_at timestamptz,
   ADD COLUMN reason text;
 ALTER TABLE projects ADD CONSTRAINT projects_state_fields CHECK (

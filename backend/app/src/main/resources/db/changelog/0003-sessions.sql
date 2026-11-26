@@ -4,8 +4,8 @@
 --changeset vera:0003-sessions
 CREATE TABLE sessions (
   token_hash text PRIMARY KEY,
-  user_id text NOT NULL REFERENCES users (id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
-  instance_id text,
+  user_id uuid NOT NULL REFERENCES users (id) ON DELETE CASCADE DEFERRABLE INITIALLY DEFERRED,
+  instance_id uuid,
   plugin_state jsonb NOT NULL DEFAULT '{}'::jsonb,
   started_at timestamptz NOT NULL,
   seen_at timestamptz NOT NULL,

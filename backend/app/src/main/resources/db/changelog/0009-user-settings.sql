@@ -3,7 +3,7 @@
 
 --changeset vera:0009-user-settings
 CREATE TABLE user_settings (
-  user_id text PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
+  user_id uuid PRIMARY KEY REFERENCES users (id) ON DELETE CASCADE,
   settings jsonb NOT NULL
 );
 --rollback DROP TABLE user_settings;

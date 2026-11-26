@@ -3,7 +3,7 @@
 
 --changeset vera:0008-local-passwords
 CREATE TABLE local_passwords (
-  instance_id text NOT NULL,
+  instance_id uuid NOT NULL,
   username text NOT NULL,
   hash text NOT NULL,
   PRIMARY KEY (instance_id, username)
@@ -11,7 +11,7 @@ CREATE TABLE local_passwords (
 COMMENT ON TABLE local_passwords IS 'VERA keeps local accounts'' passwords here, hashed with Argon2id by login; a plugin only checks one through its context.';
 CREATE TABLE pending_sign_ups (
   token_hash text PRIMARY KEY,
-  instance_id text NOT NULL,
+  instance_id uuid NOT NULL,
   name text NOT NULL,
   email text NOT NULL,
   username text NOT NULL,
@@ -23,8 +23,8 @@ CREATE TABLE pending_sign_ups (
 COMMENT ON TABLE pending_sign_ups IS 'ACCESS-sign-up: an account waiting for its email; its token only as SHA-256. The password is kept hashed here until the email is verified, then moves to local_passwords.';
 CREATE TABLE password_resets (
   token_hash text PRIMARY KEY,
-  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  instance_id text NOT NULL,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  instance_id uuid NOT NULL,
   created_at timestamptz NOT NULL,
   used_at timestamptz
 );

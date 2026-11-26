@@ -11,7 +11,7 @@ CREATE TABLE plugin_implementations (
 );
 
 CREATE TABLE plugin_instances (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
   implementation_id text NOT NULL REFERENCES plugin_implementations (id) DEFERRABLE INITIALLY DEFERRED,
   configuration jsonb NOT NULL,

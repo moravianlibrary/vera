@@ -2,8 +2,8 @@
 
 --changeset vera:0381-watchlist-memberships
 CREATE TABLE watchlist_memberships (
-  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-  watchlist_id text NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  watchlist_id uuid NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
   record_id text NOT NULL,
   PRIMARY KEY (user_id, watchlist_id, record_id)
 );

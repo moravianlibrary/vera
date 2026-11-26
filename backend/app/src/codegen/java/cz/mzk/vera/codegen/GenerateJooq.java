@@ -16,6 +16,7 @@ import org.jooq.meta.jaxb.Generate;
 import org.jooq.meta.jaxb.Generator;
 import org.jooq.meta.jaxb.Jdbc;
 import org.jooq.meta.jaxb.Target;
+import org.jooq.meta.jaxb.ForcedType;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 public final class GenerateJooq {
@@ -43,7 +44,11 @@ public final class GenerateJooq {
                     .withGenerator(new Generator()
                             .withName("org.jooq.codegen.DefaultGenerator")
                             .withDatabase(new Database().withName("org.jooq.meta.postgres.PostgresDatabase")
-                                    .withInputSchema("public"))
+                                    .withInputSchema("public")
+                                    .withForcedTypes(new ForcedType().withName("UUID")
+                                            .withUserType("java.lang.String")
+                                            .withConverter("cz.mzk.vera.db.UuidStringConverter")
+                                            .withIncludeTypes("uuid")))
                             .withGenerate(new Generate().withPojos(false).withDaos(false)
                                     .withImplicitJoinPathsToMany(false))
                             .withTarget(new Target().withPackageName("cz.mzk.vera.db.tables")

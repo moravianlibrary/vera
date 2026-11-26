@@ -2,20 +2,20 @@
 
 --changeset vera:0370-watchlists
 CREATE TABLE watchlists (
-  id text PRIMARY KEY,
-  owner_id text NOT NULL REFERENCES users(id),
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
+  owner_id uuid NOT NULL REFERENCES users(id),
   name text NOT NULL,
   view text NOT NULL,
   filter jsonb NOT NULL,
   audience jsonb NOT NULL,
   created_at timestamptz NOT NULL,
-  copied_from text REFERENCES watchlists(id),
+  copied_from uuid REFERENCES watchlists(id),
   filter_version integer NOT NULL DEFAULT 1,
   position integer NOT NULL
 );
 CREATE TABLE watchlist_viewers (
-  user_id text NOT NULL REFERENCES users(id),
-  watchlist_id text NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES users(id),
+  watchlist_id uuid NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
   seen_at timestamptz,
   position integer NOT NULL,
   push boolean NOT NULL DEFAULT true,
@@ -25,8 +25,8 @@ CREATE TABLE watchlist_viewers (
   PRIMARY KEY (user_id, watchlist_id)
 );
 CREATE TABLE watchlist_entries (
-  user_id text NOT NULL REFERENCES users(id),
-  watchlist_id text NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
+  user_id uuid NOT NULL REFERENCES users(id),
+  watchlist_id uuid NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
   record_id text NOT NULL,
   entered_at timestamptz NOT NULL,
   baseline boolean NOT NULL DEFAULT false,
@@ -36,11 +36,14 @@ CREATE TABLE watchlist_entries (
   PRIMARY KEY (user_id, watchlist_id, record_id, entered_at)
 );
 CREATE TABLE watchlist_baselines (
-  id text PRIMARY KEY
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  watchlist_id uuid NOT NULL REFERENCES watchlists(id) ON DELETE CASCADE,
+  filter_version integer NOT NULL,
+  PRIMARY KEY (user_id, watchlist_id, filter_version)
 );
 CREATE TABLE push_devices (
-  id text PRIMARY KEY,
-  user_id text NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
+  user_id uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   endpoint text NOT NULL,
   p256dh text NOT NULL,
   auth text NOT NULL,

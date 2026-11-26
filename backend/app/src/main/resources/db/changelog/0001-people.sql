@@ -3,7 +3,7 @@
 
 --changeset vera:0001-people
 CREATE TABLE users (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
   kind text NOT NULL CHECK (kind IN ('person', 'agent')),
   email text,
@@ -31,7 +31,7 @@ CREATE TABLE role_grants (
 );
 
 CREATE TABLE user_hand_roles (
-  user_id text NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  user_id uuid NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   role_id text NOT NULL REFERENCES roles (id) DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL,
   PRIMARY KEY (user_id, role_id),
@@ -39,17 +39,17 @@ CREATE TABLE user_hand_roles (
 );
 
 CREATE TABLE user_mapped_roles (
-  user_id text NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  user_id uuid NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   role_id text NOT NULL REFERENCES roles (id) DEFERRABLE INITIALLY DEFERRED,
-  instance_id text NOT NULL,
+  instance_id uuid NOT NULL,
   claim text NOT NULL,
   position integer NOT NULL,
   PRIMARY KEY (user_id, position)
 );
 
 CREATE TABLE user_identities (
-  user_id text NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
-  instance_id text NOT NULL,
+  user_id uuid NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  instance_id uuid NOT NULL,
   external_id text NOT NULL,
   last_login_at timestamptz,
   position integer NOT NULL,
@@ -59,38 +59,38 @@ CREATE TABLE user_identities (
 );
 
 CREATE TABLE categories (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
-  parent_id text REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
+  parent_id uuid REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL
 );
 
 CREATE TABLE groups (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   name text NOT NULL,
   description text NOT NULL,
   position integer NOT NULL
 );
 
 CREATE TABLE group_members (
-  group_id text NOT NULL REFERENCES groups (id) DEFERRABLE INITIALLY DEFERRED,
-  user_id text NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  group_id uuid NOT NULL REFERENCES groups (id) DEFERRABLE INITIALLY DEFERRED,
+  user_id uuid NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL,
   PRIMARY KEY (group_id, user_id),
   UNIQUE (group_id, position)
 );
 
 CREATE TABLE group_categories (
-  group_id text NOT NULL REFERENCES groups (id) DEFERRABLE INITIALLY DEFERRED,
-  category_id text NOT NULL REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
+  group_id uuid NOT NULL REFERENCES groups (id) DEFERRABLE INITIALLY DEFERRED,
+  category_id uuid NOT NULL REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL,
   PRIMARY KEY (group_id, category_id),
   UNIQUE (group_id, position)
 );
 
 CREATE TABLE category_members (
-  category_id text NOT NULL REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
-  user_id text NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
+  category_id uuid NOT NULL REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
+  user_id uuid NOT NULL REFERENCES users (id) DEFERRABLE INITIALLY DEFERRED,
   position integer NOT NULL,
   PRIMARY KEY (category_id, user_id),
   UNIQUE (category_id, position)

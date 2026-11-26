@@ -2,12 +2,12 @@
 
 --changeset vera:0350-hook-events
 CREATE TABLE hook_events (
-  id text PRIMARY KEY,
+  id uuid DEFAULT uuidv7() PRIMARY KEY,
   code text NOT NULL,
   subject_kind text NOT NULL,
   subject_id text NOT NULL,
   occurred_at timestamptz NOT NULL,
-  correlation_id text NOT NULL,
+  correlation_id uuid NOT NULL,
   cause jsonb NOT NULL,
   actor jsonb NOT NULL,
   changes jsonb NOT NULL,
