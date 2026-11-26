@@ -15,7 +15,7 @@
 
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+
 
 type Kind = { code: string; pattern: RegExp; number?: (match: RegExpMatchArray) => string };
 
@@ -52,17 +52,8 @@ const hashedKinds: Kind[] = [
 ];
 const instanceCode = "00000010";
 
-const seeds = join(import.meta.dir, "..");
-const readSeed = (name: string) => JSON.parse(readFileSync(join(seeds, `${name}.json`), "utf8"));
-
-// The shipped instances are named, not numbered; their names come from the installation seeds.
-const namedInstances = new Set<string>(
-  ["installation", "installation-mzk"].flatMap((name) =>
-    (readSeed(name).shippedPlugins ?? []).flatMap((plugin: { instances?: { id: string }[] }) =>
-      (plugin.instances ?? []).map((instance) => instance.id),
-    ),
-  ),
-);
+// The shipped instances are named, not numbered: the names the installation seeds had (f8ca9651).
+const namedInstances = new Set<string>(["local-accounts-installation", "mailto-message-installation", "smtp-mailer-installation", "aleph-mzk01", "aleph-mzk03"]);
 // pt<n> becomes the descriptor id the base seed gave it before its conversion (f8ca9651).
 const descriptors = new Map<string, string>([
   ["pt1", "cz.mzk.vera.aleph-catalog-adapter"],
