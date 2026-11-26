@@ -77,6 +77,8 @@
   "filter.clearAll": "Clear all",
   "filter.done": "Done",
   "filter.noOptions": "Nothing to choose here.",
+  "filter.search": "Search…",
+  "filter.nothingMatches": "Nothing matches",
   "dayPreset.last-7-days": "Last 7 days",
   "dayPreset.last-14-days": "Last 14 days",
   "dayPreset.last-30-days": "Last 30 days",

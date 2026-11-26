@@ -7,6 +7,7 @@
 // Option labels arrive ready to display; field labels remain translation keys.
 
 import { ChevronDown, Plus, X } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   DropdownMenu,
@@ -19,6 +20,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 
 export interface FilterOption {
@@ -215,6 +217,9 @@ interface FilterOptionItemsProps {
 
 // Several values can be picked in one go, so a pick keeps the menu open.
 function FilterOptionItems({ field }: FilterOptionItemsProps) {
+  const { t } = useTranslation("common");
+  const [search, setSearch] = useState("");
+  const options = filteredOptionsOf(field.options, field.selected, search);
   const toggle = (value: string, isChecked: boolean) => {
     const rest = field.selected.filter((selected) => selected !== value);
     field.onChange(isChecked ? [...rest, value] : rest);
@@ -222,20 +227,68 @@ function FilterOptionItems({ field }: FilterOptionItemsProps) {
 
   return (
     <>
-      {field.options.map((option) => (
-        <DropdownMenuCheckboxItem
-          key={option.value}
-          checked={field.selected.includes(option.value)}
-          onCheckedChange={(isChecked) => toggle(option.value, isChecked)}
-          onSelect={(event) => event.preventDefault()}
-          className="text-xs"
-        >
-          <span className="min-w-0 flex-1 truncate">{option.label}</span>
-          {option.count !== null && (
-            <span className="ml-3 text-muted-foreground tabular-nums">{option.count}</span>
-          )}
-        </DropdownMenuCheckboxItem>
-      ))}
+      {field.options.length > 8 && (
+        <Input
+          autoFocus
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && search) {
+              event.preventDefault();
+              event.stopPropagation();
+              setSearch("");
+            } else if (
+              event.key.length === 1 ||
+              event.key === "Backspace" ||
+              event.key === "Delete"
+            ) {
+              event.stopPropagation();
+            }
+          }}
+          onKeyUp={(event) => event.stopPropagation()}
+          placeholder={t("filter.search")}
+          aria-label={t("filter.search")}
+          className="mb-1 h-8"
+        />
+      )}
+      {field.options.length > 8 && options.length === 0 ? (
+        <p className="px-2 py-1 text-xs text-muted-foreground">{t("filter.nothingMatches")}</p>
+      ) : (
+        options.map((option) => (
+          <DropdownMenuCheckboxItem
+            key={option.value}
+            checked={field.selected.includes(option.value)}
+            onCheckedChange={(isChecked) => toggle(option.value, isChecked)}
+            onSelect={(event) => event.preventDefault()}
+            className="text-xs"
+          >
+            <span className="min-w-0 flex-1 truncate">{option.label}</span>
+            {option.count !== null && (
+              <span className="ml-3 text-muted-foreground tabular-nums">{option.count}</span>
+            )}
+          </DropdownMenuCheckboxItem>
+        ))
+      )}
     </>
   );
+}
+
+export function filteredOptionsOf(
+  options: readonly FilterOption[],
+  selected: readonly string[],
+  search: string,
+): FilterOption[] {
+  // A short list keeps its own order and needs no search.
+  if (options.length <= 8) return [...options];
+  const normalize = (value: string) =>
+    value
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase();
+  const needle = normalize(search.trim());
+  const picked = options.filter((option) => selected.includes(option.value));
+  const matching = options.filter(
+    (option) => !selected.includes(option.value) && normalize(option.label).includes(needle),
+  );
+  return [...picked, ...matching];
 }
