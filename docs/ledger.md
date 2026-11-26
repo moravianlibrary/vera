@@ -154,6 +154,47 @@ ask which. To build:
 - **A rule** beside [PLG-model](reference/integrations/plugins.md#plg-model) says so.
 → backend, frontend, after L96.
 
+### L103: Export profiles, and files from tasks
+
+Rules: [PLG-kinds](reference/integrations/plugins.md#plg-kinds),
+[VIEW-tasks](reference/access/views.md#view-tasks),
+[VIEW-gate](reference/access/views.md#view-gate),
+[HOOK-model](reference/integrations/hooks.md#hook-model),
+[DEC-0021](decisions/DEC-0021-names-in-each-language.md),
+[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
+
+Decided on 2026-11-26. VERA exports nothing. To build:
+- **A plugin kind, Export profile**: the implementation is a file format and what can be set in
+  it; each instance is one named profile (names in each language), made by an administrator on
+  Plugins only. Its configuration picks fields from the field catalog, their order and headings,
+  and the format's options; a fixed format (a scanner work order) picks its own fields. A
+  profile declares which records it takes (documents, a list's members, tasks).
+- **The field catalog**: the fields an export can take, each with a stable name
+  (`document.title`, `document.catalogId`, `iteration.shelfMark`, `iteration.pages`,
+  `iteration.category`, `iteration.priority`, `list.number`, `request.number`,
+  `request.askerCount`, `property.<key>`…) and an audience (public or staff), versioned in the
+  plugin API. Fields are chosen with a picker (a typed configuration field, DEC-0024) labelled in
+  each language ([L97](#l97-plugin-texts-are-in-one-language)).
+- **Exporting is reading**: no permission of its own; a person exports what the view shows them,
+  at their scope and in their audience. A field outside their audience stays empty and the export
+  says it was left out. A size limit per role, as
+  [L98](#l98-lists-from-documents-and-the-pool-filtered-like-documents)'s list limit.
+- **Where**: *Export…* on Documents, Requests, Documents Validations and Tasks (the selection or
+  all matching the filter, as L98), and on a digitization list (its members); only the profiles
+  that take those records are offered.
+- **Always a task**: an export is a run on Tasks, whose result is the file. **A run may keep
+  result files** in general: listed on the run with a download, kept as long as the run (90 days,
+  failed 365), and the person is told when it is ready.
+- **Hooks attach a profile's file**: a hook may name an export profile; its delivery carries the
+  file made from the event's subject (a list's members when the list is created), through any
+  Delivery channel that takes files (mail, SFTP).
+- **Shipped**: `CsvExport` (UTF-8 with a BOM, so spreadsheet programs read Czech) and
+  `XlsxExport`, with ready-made profiles in the installation seed (*For scanning*: shelf mark,
+  barcode, title, unit, pages, sorted by shelf mark; *Overview*: title, category, priority,
+  project, status, pages, list). An MZK scanner work order as its own implementation waits for
+  what MZK's scanner operators expect.
+→ backend, frontend, after L98 and L97.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
