@@ -1,9 +1,11 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { HttpResponse, http } from "msw";
 import { setupServer } from "msw/node";
 import { MemoryRouter } from "react-router";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { findDocument } from "@/api/documents";
+import { env } from "@/config/env";
 import { DocumentDetailPane } from "@/features/documents/document-detail";
 import { createHandlers } from "@/mocks/handlers";
 import { resolveSession } from "@/mocks/session";
@@ -65,6 +67,60 @@ describe("document detail publication links", () => {
     expect(screen.getByText("primary")).toBeInTheDocument();
     expect(await screen.findByText("Default ruleset R07")).toBeInTheDocument();
     expect(primary.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("staff detail alongside My Documents", () => {
+  async function renderOwn(session: ReturnType<typeof resolveSession>, staffResponse = true) {
+    server.use(...createHandlers("curator"));
+    const staff = await findDocument("D1");
+    if (staff === null) throw new Error("D1 is in the fixtures");
+    let staffRequests = 0;
+    server.use(
+      http.get(`${env.VITE_API_BASE_URL}/documents/:documentId`, ({ params }) => {
+        if (params.documentId === "D1") staffRequests += 1;
+        return staffResponse ? HttpResponse.json(staff) : new HttpResponse(null, { status: 404 });
+      }),
+    );
+    const own = { ...staff, audience: "public" as const };
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    render(
+      <QueryClientProvider client={client}>
+        <MemoryRouter>
+          <DocumentDetailPane detail={own} session={session} />
+        </MemoryRouter>
+      </QueryClientProvider>,
+    );
+    return () => staffRequests;
+  }
+
+  it("shows the staff summary, list, stopped reasons and Documents link when reachable", async () => {
+    const requestCount = await renderOwn(resolveSession("curator"));
+    await waitFor(() => expect(requestCount()).toBe(1));
+    expect(await screen.findByRole("link", { name: "Open in Documents" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Moravica — June/ })).toHaveAttribute(
+      "href",
+      "/lists?id=L-2026-012",
+    );
+    expect(screen.getByRole("link", { name: "Open in Documents" })).toHaveAttribute(
+      "href",
+      "/documents?id=D1",
+    );
+    expect(
+      screen.getByText('MARC 260$c reads "19uu"; publication year cannot be resolved.'),
+    ).toBeInTheDocument();
+  });
+
+  it("does not request staff detail for a reader", async () => {
+    const requestCount = await renderOwn(resolveSession("reader"));
+    expect(screen.queryByRole("link", { name: "Open in Documents" })).not.toBeInTheDocument();
+    expect(requestCount()).toBe(0);
+  });
+
+  it("shows only the public record when staff detail is out of reach", async () => {
+    await renderOwn(resolveSession("curator"), false);
+    expect(screen.queryByRole("link", { name: "Open in Documents" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /Moravica — June/ })).not.toBeInTheDocument();
   });
 });
 

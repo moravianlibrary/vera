@@ -515,5 +515,7 @@
   "detail.resolveInValidations": "Vyřešit ve Validacích",
   "page.addProposal": "Přidat…",
   "page.propose": "Navrhnout…",
-  "detail.openDocuments": "Otevřít v Digitalizaci"
+  "detail.openDocuments": "Otevřít v Digitalizaci",
+  "detail.stoppedReasons": "Proč je pozastaven",
+  "detail.plannedStart": "Plánovaný začátek"
 }

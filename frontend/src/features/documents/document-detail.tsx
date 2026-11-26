@@ -10,6 +10,7 @@
 // Digitization and Open in catalog; the cards' links check grants at any scope, not against
 // custody or project.
 
+import { useQuery } from "@tanstack/react-query";
 import type { DocumentDetail } from "@vera/contract/documents";
 import type { Publication } from "@vera/contract/iterations";
 import { categoryPathOf } from "@vera/domain/categories";
@@ -40,6 +41,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { z } from "zod";
+import { findDocument } from "@/api/documents";
 import { makeLinkPrimary, removeLink, replaceLink } from "@/api/iterations";
 import { Field } from "@/components/classification-fields";
 import type { Fact, Stat } from "@/components/detail-card";
@@ -86,7 +88,12 @@ import { formatCalendarDay, formatLongDay } from "@/lib/format-date";
 import { formatCount } from "@/lib/format-number";
 import { joinDetails } from "@/lib/join-details";
 import type { StatusNote as StatusNoteParts } from "@/lib/status-notes";
-import { deskOf, publicRecordNoteOf, staffRecordNoteOf } from "@/lib/status-notes";
+import {
+  deskOf,
+  publicRecordNoteOf,
+  restrictionTextForAskers,
+  staffRecordNoteOf,
+} from "@/lib/status-notes";
 
 const categorySeparator = " / ";
 
@@ -783,6 +790,14 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
   const status = publicRecordStatusOf(record, userId);
   const note = publicRecordNoteOf(record, userId);
   const readingLink = readingLinkOf(record);
+  const canReadStaff = hasPermission(session, "iteration.read");
+  const { data: staffDetail } = useQuery({
+    queryKey: ["documents", "detail", "staff", document.id],
+    queryFn: () => findDocument(document.id),
+    enabled: canReadStaff,
+    retry: false,
+  });
+  const reachableStaffRecord = staffDetail?.audience === "staff" ? staffDetail : null;
 
   return (
     <>
@@ -832,6 +847,10 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
         ]}
       />
 
+      {reachableStaffRecord !== null && (
+        <MyDocumentsStaffExtras detail={reachableStaffRecord} session={session} />
+      )}
+
       <div className="mt-4 grid gap-4">
         {latest !== undefined && latest.reason !== null && (
           <DetailCard title={i18n.t("detail.whyIAsked", { ns: "documents" })}>
@@ -843,6 +862,79 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
         <HistoryCard log={log} nameOf={() => ""} isPublic />
       </div>
     </>
+  );
+}
+
+function MyDocumentsStaffExtras({ detail, session }: DocumentDetailPaneProps) {
+  const { t } = useTranslation("documents");
+  const { record } = detail;
+  const current = currentIterationOf(record);
+  const { data: lists = [] } = useDigitizationListsQuery({ isEnabled: current?.listId != null });
+  const list =
+    current?.listId == null ? undefined : lists.find((item) => item.id === current.listId);
+  const restrictions =
+    current === null || current.restriction === null
+      ? []
+      : [
+          {
+            publicText: restrictionTextForAskers(current.restriction),
+            internalText: current.restriction.internalText,
+          },
+        ];
+  const cancellations = current?.cancellation == null ? [] : [current.cancellation];
+  const defects = current === null ? [] : outstandingDefects(current);
+  const stopped = [
+    ...restrictions,
+    ...cancellations.map(({ publicText, internalText }) => ({ publicText, internalText })),
+    ...defects.map(({ publicText, internalText }) => ({ publicText, internalText })),
+  ];
+  const documentsEntry = visibleNavigation(session).find((entry) => entry.id === "documents");
+
+  return (
+    <div className="mt-4 grid gap-4">
+      <StaffFacts record={record} session={session} />
+      {list !== undefined && current !== null && (
+        <DetailCard title={t("detail.list")}>
+          <p>
+            <Link
+              to={`/lists?id=${encodeURIComponent(list.id)}`}
+              className="underline underline-offset-4"
+            >
+              {list.id} — {list.name}
+            </Link>
+          </p>
+          {current.progress === "Planned" && (
+            <Muted>
+              {t("detail.plannedStart")}: {formatCalendarDay(list.startsOn)}
+            </Muted>
+          )}
+        </DetailCard>
+      )}
+      {stopped.length > 0 && (
+        <DetailCard title={t("detail.stoppedReasons")}>
+          {stopped.map((reason) => (
+            <DetailRow key={`${reason.publicText}-${reason.internalText ?? ""}`}>
+              <div>
+                <div>{reason.publicText}</div>
+                {reason.internalText !== null && (
+                  <div className="mt-1 text-muted-foreground">{reason.internalText}</div>
+                )}
+              </div>
+            </DetailRow>
+          ))}
+        </DetailCard>
+      )}
+      {documentsEntry !== undefined && (
+        <div className="text-right">
+          <Link
+            to={`/documents?id=${encodeURIComponent(record.document.id)}`}
+            className="underline underline-offset-4"
+          >
+            {t("detail.openDocuments")}
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 

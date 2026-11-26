@@ -83,7 +83,9 @@ grants it ([VIEW-own-label](#view-own-label)):
   every one; at each, also the person's own. Undecided and declined asks are on Requests;
 - **public**, on My Documents, with `request.read_mine`: at `own`, what the person asked for; at
   `project`, also what other members asked for in the projects they are on. Each with the asks
-  it reaches and the public half of every reason.
+  it reaches and the public half of every reason. A person who also reaches the record in staff
+  detail on Documents sees its staff summary, its list, why it is stopped (including internal
+  texts), and a link to it on Documents.
 
 In the public audience, the history shows only the steps that move a request forward or hold it
 (accepted, not accepted, not available, on hold, digitized, available to read). A person who did

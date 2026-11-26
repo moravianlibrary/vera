@@ -441,5 +441,7 @@
   "detail.resolveInValidations": "Resolve in Documents Validations",
   "page.addProposal": "Add…",
   "page.propose": "Propose…",
-  "detail.openDocuments": "Open in Documents"
+  "detail.openDocuments": "Open in Documents",
+  "detail.stoppedReasons": "Why it is stopped",
+  "detail.plannedStart": "Planned start"
 }
