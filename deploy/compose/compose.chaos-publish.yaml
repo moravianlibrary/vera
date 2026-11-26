@@ -1,0 +1,7 @@
+services:
+  frontend:
+    ports:
+      - "127.0.0.1::8080"
+  toxiproxy:
+    ports:
+      - "127.0.0.1::8474"

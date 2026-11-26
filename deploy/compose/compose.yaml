@@ -16,7 +16,7 @@ x-backend: &backend
   volumes:
     - ./certificates:/etc/vera/certificates:ro
   environment: &backend-environment
-    VERA_DB_URL: jdbc:postgresql://postgres:5432/vera
+    VERA_DB_URL: jdbc:postgresql://${VERA_DB_HOST:-postgres}:5432/vera
     VERA_DB_USER: vera
     VERA_DB_PASSWORD: ${VERA_DB_PASSWORD:?set VERA_DB_PASSWORD in .env}
     SPRING_LIQUIBASE_ENABLED: "false"
@@ -232,6 +232,47 @@ services:
     #   - ./my-library.json:/app/seeds/my-library.json:ro
     volumes:
       - ../helm/vera/files/local-instances.sh:/scripts/local-instances.sh:ro
+
+  toxiproxy:
+    image: vera-toxiproxy:2.12.0
+    profiles: [chaos]
+    restart: unless-stopped
+    ports:
+      - 127.0.0.1:8474:8474
+    command: ["-host=0.0.0.0", "-config=/config/toxiproxy.json"]
+    volumes:
+      - ./chaos/toxiproxy.json:/config/toxiproxy.json:ro
+
+  chaos-catalog:
+    image: oven/bun:1.2.8
+    profiles: [chaos]
+    restart: unless-stopped
+    working_dir: /app
+    command: ["bun", "catalog-server.ts"]
+    volumes:
+      - ../../tools/chaos/catalog-server.ts:/app/catalog-server.ts:ro
+      - ../../backend/plugins/recorded/aleph-sync:/recorded:ro
+
+  chaos-instances:
+    image: alpine:3.20
+    profiles: [chaos]
+    restart: "no"
+    depends_on:
+      api:
+        condition: service_healthy
+      toxiproxy:
+        condition: service_started
+      chaos-catalog:
+        condition: service_started
+    command: ["sh", "-ec", "apk add --no-cache curl jq >/dev/null && sh /scripts/chaos-instances.sh"]
+    environment:
+      VERA_API: http://api:8081/api
+      VERA_FIRST_ADMIN_EMAIL: ${VERA_FIRST_ADMIN_EMAIL:?set VERA_FIRST_ADMIN_EMAIL in .env}
+      VERA_FIRST_ADMIN_PASSWORD: ${VERA_FIRST_ADMIN_PASSWORD:?set VERA_FIRST_ADMIN_PASSWORD in .env}
+      TOXIPROXY_API: http://toxiproxy:8474
+      CATALOG_URL: http://toxiproxy:8666/OAI
+    volumes:
+      - ../../tools/chaos/instances.sh:/scripts/chaos-instances.sh:ro
 
 volumes:
   postgres:

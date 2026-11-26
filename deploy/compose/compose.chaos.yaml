@@ -1,0 +1,43 @@
+# Remove host ports inherited from the normal Compose project. Chaos only adds random loopback
+# ports for the runner's API and Toxiproxy connections in compose.chaos-publish.yaml.
+services:
+  frontend:
+    ports: !reset []
+  hyperdx:
+    ports: !reset []
+  keycloak:
+    ports: !reset []
+  mailpit:
+    ports: !reset []
+  toxiproxy:
+    ports: !reset []
+    build:
+      context: ./chaos
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://127.0.0.1:8474/proxies/postgres >/dev/null && nc -z 127.0.0.1 5432
+      interval: 2s
+      timeout: 2s
+      retries: 30
+      start_period: 2s
+  migrate:
+    depends_on:
+      toxiproxy:
+        condition: service_healthy
+  api:
+    depends_on:
+      toxiproxy:
+        condition: service_healthy
+  worker:
+    depends_on:
+      toxiproxy:
+        condition: service_healthy
+  chaos-instances:
+    depends_on:
+      toxiproxy:
+        condition: service_healthy

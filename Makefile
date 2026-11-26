@@ -401,7 +401,7 @@ COMPOSE = VERA_TAG=$(IMAGE_TAG) VERA_INSTALLATION_SEED=/app/installation-mzk.jso
 	docker compose --project-directory $(COMPOSE_DIR)
 comma := ,
 
-compose-up: images ## Run VERA with Docker Compose (http://localhost:8500; OBS=1 adds HyperDX on 8350)
+compose-env: ## Create the local Compose environment file if it is missing
 	@test -f $(COMPOSE_DIR)/.env || { \
 		sed -e "s|^VERA_FIRST_ADMIN_EMAIL=.*|VERA_FIRST_ADMIN_EMAIL=admin@vera.localhost|" \
 			-e "s|^VERA_FIRST_ADMIN_PASSWORD=.*|VERA_FIRST_ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
@@ -409,9 +409,10 @@ compose-up: images ## Run VERA with Docker Compose (http://localhost:8500; OBS=1
 			-e "s|^VERA_WATCHLIST_LINK_KEY=.*|VERA_WATCHLIST_LINK_KEY=$$(head -c 32 /dev/urandom | base64 | tr -d '/+=')|" \
 			-e "s|^CLICKHOUSE_PASSWORD=.*|CLICKHOUSE_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
 			$(COMPOSE_DIR)/.env.example > $(COMPOSE_DIR)/.env; }
-	@# The images' plugin packages are signed with the test key unless the build was given another.
 	@test -f $(COMPOSE_DIR)/certificates/plugins.pem || \
 		cp backend/testing/src/main/resources/test-plugin-cert.pem $(COMPOSE_DIR)/certificates/plugins.pem
+
+compose-up: images compose-env ## Run VERA with Docker Compose (http://localhost:8500; OBS=1 adds HyperDX on 8350)
 	$(COMPOSE) up -d --wait
 	@. ./$(COMPOSE_DIR)/.env; echo "VERA on http://localhost:8500 — first administrator $$VERA_FIRST_ADMIN_EMAIL / $$VERA_FIRST_ADMIN_PASSWORD"; \
 		echo "Keycloak on http://keycloak.localhost:8580 (staff/staff-password, curator/curator-password, digitizer/digitization-password); Mailpit on http://localhost:8525"; \
@@ -429,7 +430,29 @@ event-catalogue: ## Write the shared event catalogue
 event-catalogue-check: ## Check the shared event catalogue
 	cd contract && bun tools/event-catalogue.ts --check
 
-.PHONY: deploy-wizard dist
+.PHONY: chaos compose-env deploy-wizard dist
+
+CHAOS_SCENARIO ?= $(SCENARIO)
+CHAOS_OBS ?= 0
+CHAOS_COMMA := ,
+CHAOS_PROFILES = local,chaos$(if $(filter 1,$(CHAOS_OBS)),$(CHAOS_COMMA)observability,)
+CHAOS_COMPOSE = VERA_TAG=$(IMAGE_TAG) VERA_INSTALLATION_SEED=/app/installation-mzk.json VERA_DB_HOST=toxiproxy \
+	COMPOSE_PROFILES=$(CHAOS_PROFILES) VERA_OTEL_ENDPOINT=$(if $(filter 1,$(CHAOS_OBS)),http://otel-collector:4318,) \
+	VERA_OTEL_UPSTREAM=$(if $(filter 1,$(CHAOS_OBS)),http://otel-collector:4318,) \
+	docker compose -p vera-chaos --project-directory $(COMPOSE_DIR) \
+		-f $(COMPOSE_DIR)/compose.yaml -f $(COMPOSE_DIR)/compose.chaos.yaml -f $(COMPOSE_DIR)/compose.chaos-publish.yaml
+
+chaos: images compose-env ## Run a chaos scenario (CHAOS_SCENARIO=db-down; CHAOS_OBS=1 enables collector tests)
+	@set -e; cleanup() { $(CHAOS_COMPOSE) down --volumes; }; trap cleanup EXIT INT TERM; \
+	$(CHAOS_COMPOSE) up -d toxiproxy chaos-catalog; \
+	toxiproxy_port=$$($(CHAOS_COMPOSE) port toxiproxy 8474 | awk -F: '{print $$NF}'); \
+	ready=0; for try in 1 2 3 4 5 6 7 8 9 10; do if curl -fsS "http://127.0.0.1:$$toxiproxy_port/version" >/dev/null; then ready=1; break; fi; sleep 1; done; \
+	test "$$ready" -eq 1; \
+	if ! $(CHAOS_COMPOSE) up -d --wait; then $(CHAOS_COMPOSE) logs migrate; exit 1; fi; \
+	frontend_port=$$($(CHAOS_COMPOSE) port frontend 8080 | awk -F: '{print $$NF}'); \
+	set -a; . ./$(COMPOSE_DIR)/.env; set +a; \
+	if [ -n "$(CHAOS_SCENARIO)" ]; then VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts "$(CHAOS_SCENARIO)"; \
+	else VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts; fi
 
 deploy-wizard: ## Build the self-contained deployment wizard
 	bun tools/deploy-wizard/src/main.ts

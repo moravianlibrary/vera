@@ -1,0 +1,14 @@
+[
+  {
+    "name": "postgres",
+    "listen": "0.0.0.0:5432",
+    "upstream": "postgres:5432",
+    "enabled": true
+  },
+  {
+    "name": "catalog",
+    "listen": "0.0.0.0:8666",
+    "upstream": "chaos-catalog:80",
+    "enabled": true
+  }
+]

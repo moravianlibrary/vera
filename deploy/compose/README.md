@@ -55,5 +55,15 @@ Mailpit. *Log in with MZK account* then takes `staff` / `staff-password`, `curat
 `make compose-down` stops it and keeps the data; `make compose-delete` deletes the volumes too, so
 the next `make compose-up` installs from scratch.
 
+## Chaos scenarios
+
+`make chaos` builds the images, starts the local seed with Toxiproxy and a stand-in Aleph OAI
+server backed by `backend/plugins/recorded/aleph-sync/`, runs the scenarios, and stops the stack.
+Run one experiment with `make chaos CHAOS_SCENARIO=db-down` (also accepted as
+`make chaos SCENARIO=db-down`). The `collector-down` scenario needs observability:
+`make chaos CHAOS_SCENARIO=collector-down CHAOS_OBS=1`. Results go to the dated, gitignored
+`tools/chaos/out/` directory. The first runs record observations so operators can decide which
+behaviour needs follow-up.
+
 For a custom library seed, place `my-library.json` beside `compose.yaml`, uncomment the API volume
 line in `compose.yaml`, and set `VERA_INSTALLATION_SEED=/app/seeds/my-library.json` in `.env`.
