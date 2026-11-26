@@ -100,6 +100,19 @@ Decided on 2026-11-26. Membership grants no reading of the project, but a member
 - Opening the project, its numbers and other members' asks still need `project.read`.
 → frontend, backend, after L96.
 
+### L100: A plugin instance's linked category goes
+
+Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
+[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
+
+Found on 2026-11-26: Plugins shows *Linked to* on every instance (the table, the drawer and the
+editor), from `linkedCategoryId`. No rule gives an instance a linked category and nothing reads
+it: the backend only stores it, the installation writes it empty. It came over from the old
+VERA's plugin table. Decided on 2026-11-26: it goes, from the client, the contract
+(`linkedCategoryId`), the database (`plugin_instances.linked_category_id`), the seeds and the
+local instances script. A kind that needs a category takes it as a configuration field with a
+picker (DEC-0024). → frontend, backend, after L96.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
