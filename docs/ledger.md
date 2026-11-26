@@ -243,6 +243,31 @@ build, beside the Compose project, run before releases or nightly (not in `make 
   version and the machine they were measured on.
 → deployment, backend.
 
+### L106: API fuzzing, mutation testing and plugin properties
+
+Rules: [PLG-api-outcome](reference/integrations/plugin-api.md#plg-api-outcome),
+[PLAN-generate](reference/planning/generation.md#plan-generate), and the contract
+(`contract/openapi.json`).
+
+Decided on 2026-11-26. Beside [L105](#l105-chaos-and-load-tests):
+- **`make fuzz`: Schemathesis** against the testing backend with the base seed, driven by
+  `contract/openapi.json`, logged in as reader, curator and admin in turn: no 5xx, every answer
+  matching its schema, every status among the documented ones. A short run in the release checks,
+  a long one nightly. Each finding becomes its own entry.
+- **Mutation testing**, run before a release, not in `make test`: **PIT** on the backend's pure
+  logic (`domain`: status, permissions, planning, generation; the pure parts of access and
+  custody) and on **the shipped plugins** (Aleph OAI parsing, MARC reading, Kramerius state
+  mapping, `PriorityThenMix`, `JqCustody`, the `MaterialType` and `ShelfMarkToSize` tables, the
+  SMTP message); **Stryker** on `domain/` and `contract/src/queries/`. The surviving mutants become
+  test tasks.
+- **Plugin properties (jqwik)**: `PriorityThenMix` never exceeds a share by more than its
+  tolerance and slack, never lists a document twice, reports a shortfall when a share cannot be
+  filled; a table either parses or is refused cleanly. **Malformed answers** (broken, truncated,
+  not XML or JSON) fed to every parser end in the plugin API's outcomes (*unavailable*,
+  *refused*), never an unexpected exception.
+- Locust is not used: k6 (L105) covers load.
+→ backend, deployment.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
