@@ -269,7 +269,10 @@ describe("library day count and submission plan", () => {
         entrySourceId: null,
       },
       new Date("2026-07-02T12:00:00Z"),
-      (prefix) => `${prefix}-own`,
+      (() => {
+        let id = 0;
+        return () => `00000000-0000-7000-8000-${String(++id).padStart(12, "0")}`;
+      })(),
     );
     expect(result.writes.requests[0]?.approvalAfterCheck).toEqual({
       categoryId: "00000005-0000-7000-8000-000000000002",

@@ -12,24 +12,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -282,24 +298,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -449,24 +481,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -652,24 +700,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -723,24 +787,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -792,24 +872,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
@@ -842,24 +938,40 @@
           "body": [
             {
               "instanceId": "00000010-0000-7000-8000-000000000022",
+              "labels": {
+                "cs": "Přihlásit se účtem MZK",
+                "en": "Log in with MZK account"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000024",
+              "labels": {
+                "cs": "Přihlásit se účtem VERA",
+                "en": "Log in with a VERA account"
+              },
               "entry": "form",
               "canSignUp": true,
               "canResetPassword": true
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000041",
+              "labels": {
+                "cs": "Přihlásit se přes Google",
+                "en": "Log in with Google"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false
             },
             {
               "instanceId": "00000010-0000-7000-8000-000000000042",
+              "labels": {
+                "cs": "Přihlásit se přes Seznam",
+                "en": "Log in with Seznam"
+              },
               "entry": "redirect",
               "canSignUp": false,
               "canResetPassword": false

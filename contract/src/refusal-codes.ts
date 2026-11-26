@@ -110,7 +110,6 @@ export const refusalCodes = [
   "plugin.name_taken",
   "plugin.no_cursor",
   "plugin.no_descriptor",
-  "plugin.no_such_category",
   "plugin.no_such_custody",
   "plugin.no_such_role",
   "plugin.not_a_package",

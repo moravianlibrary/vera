@@ -27,7 +27,14 @@ Decided on 2026-11-26. Ids are `text`: counters made from the highest existing n
 under concurrent creation and are reused after a delete), and prefixed or plain random UUIDs.
 DEC-0024 makes every id a `uuid` v7 made by the application, with keys for roles, properties and
 plugin implementations, numbers for lists, batches, runs and requests, and pickers wherever
-configuration names a record. Its order of work lists the steps. → frontend, backend.
+configuration names a record. Its order of work lists the steps.
+
+Built 2026-11-26 (L96a–d on `feat/uuid-ids`): `uuid` columns read as `String` through a jOOQ
+converter; `Ids.next()` / `newId()` UUIDv7; numbers for lists, batches, runs and requests; seeds,
+fixtures, tests and recordings converted by `seeds/tools/legacy-ids.ts`; a malformed id answers
+404 (a filter value matches nothing). Remains: the category picker for configuration fields
+(L96g, with [L97](#l97-plugin-texts-are-in-one-language)), and the reference's id examples
+(hook payloads). → frontend.
 
 ### L98: Lists from Documents, and the pool filtered like Documents
 
@@ -86,55 +93,6 @@ Decided on 2026-11-26. Membership grants no reading of the project, but a member
 - Opening the project, its numbers and other members' asks still need `project.read`.
 → frontend, backend, after L96.
 
-### L100: A plugin instance's linked category goes
-
-Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
-[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
-
-Found on 2026-11-26: Plugins shows *Linked to* on every instance (the table, the drawer and the
-editor), from `linkedCategoryId`. No rule gives an instance a linked category and nothing reads
-it: the backend only stores it, the installation writes it empty. It came over from the old
-VERA's plugin table. Decided on 2026-11-26: it goes, from the client, the contract
-(`linkedCategoryId`), the database (`plugin_instances.linked_category_id`), the seeds and the
-local instances script. A kind that needs a category takes it as a configuration field with a
-picker (DEC-0024). → frontend, backend, after L96.
-
-### L101: Login labels are in one language
-
-Rules: [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
-[UI-names](reference/ui/navigation.md#ui-names),
-[ACCESS-login-page](reference/access/people.md#access-login-page).
-
-Found on 2026-11-26: the Czech login page reads *Log in with MZK account* and *Log in with a
-VERA account*. An Identity instance's login label is one string in its settings, while its name
-is held per language. DEC-0021 already covers it: the label is held per language like the
-instance's name, edited the same way (*Add language*), shown in the viewer's language or the
-other one. The installation and MZK seeds, the base seed and the local instances script give
-both (*Přihlásit se účtem VERA* / *Log in with a VERA account*, *Přihlásit se účtem MZK* /
-*Log in with MZK account*, Google, Seznam). → frontend, backend, after L96.
-
-### L102: An implementation may limit how many instances it has
-
-Rules: [PLG-model](reference/integrations/plugins.md#plg-model),
-[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds),
-[ACCESS-last-identity](reference/access/people.md#access-last-identity).
-
-Decided on 2026-11-26. Any implementation can have any number of instances. For `LocalAccounts`
-a second one makes no sense: its accounts and passwords are stored per instance, so it would be
-a second set of VERA accounts, a second login form, and sign-up and password reset would have to
-ask which. To build:
-- **The descriptor may declare a maximum**: `"instances": { "max": 1 }`; without it there is no
-  limit (a plugin API minor version, the plugin schema).
-- **No minimum**: the minimums that matter are rules over a kind, not an implementation
-  ([ACCESS-last-identity](reference/access/people.md#access-last-identity), the Fallback
-  custody); a library that logs in only through its own provider needs no Local accounts (0..1).
-- **VERA enforces it**: creating an instance over the maximum is refused (422
-  `plugin.instance_limit`, worded in each language); Plugins does not offer a new instance of an
-  implementation at its maximum and says why.
-- **`LocalAccounts` declares `max: 1`**; the installation seeds ship one instance.
-- **A rule** beside [PLG-model](reference/integrations/plugins.md#plg-model) says so.
-→ backend, frontend, after L96.
-
 ### L103: Export profiles, and files from tasks
 
 Rules: [PLG-kinds](reference/integrations/plugins.md#plg-kinds),
@@ -192,7 +150,7 @@ each only `key`, `isSecret` and `isRequired`, so the instance editor labels them
 example, in each language, written in the descriptor by the plugin's author (typed fields with
 pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
 language, but not these. (An Identity instance's login label is a name an administrator gives,
-not a plugin text: see [L101](#l101-login-labels-are-in-one-language).)
+not a plugin text: see L101, built.)
 
 Decided on 2026-11-26 ([DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md)): plugins
 write each text as a map of language to text, English always among them (a package without it
@@ -240,7 +198,11 @@ hand. To build:
   packages, the contract files, the built client and the seeds.
 - **Where the page lives**: in the repository (built by `make deploy-wizard`) and on each
   release's page, beside the tarball. VERA does not serve it.
-→ frontend, backend, deployment.
+
+Built 2026-11-26 (L104a): the wizard, `deploy/bare-metal/`, `make dist`, the chart's
+`values.schema.json`, `required` secrets and `vera.installationSeedFile`, INSTALLATION.md's
+quick way and bare-metal chapter. Remains (L104b): the backend's start-up check on required
+secrets. → backend.
 
 ## For the frontend, the backend and deployment
 
@@ -314,6 +276,14 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-11-26
 
+- **L100:** a plugin instance has no linked category: gone from the client, the contract, the
+  database, the seeds and the local instances script (with the refusal `plugin.no_such_category`
+  only it gave).
+- **L101:** an Identity instance's login label is held per language like its name; the login
+  page shows it in the viewer's language; the seeds give Czech and English.
+- **L102:** a descriptor may declare `instances.max`; VERA refuses one more
+  (`plugin.instance_limit`) and Plugins offers none; Local accounts allows one
+  ([PLG-instance-limit](reference/integrations/plugins.md#plg-instance-limit)).
 - **L95:** VERA runs with Docker Compose too (`deploy/compose/`): PostgreSQL, a one-off
   `migrate`, the API, the worker and the web server from the Helm chart's images, the
   installation from `VERA_INSTALLATION_SEED`, and a guide for another library's administrator

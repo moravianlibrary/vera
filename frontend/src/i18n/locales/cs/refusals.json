@@ -102,7 +102,6 @@
   "plugin.config_unknown": "Toto nastavení tato verze nemá.",
   "plugin.config_missing": "Chybí povinné nastavení.",
   "plugin.name_taken": "Jiná jeho instance už tento název má.",
-  "plugin.no_such_category": "Taková kategorie neexistuje.",
   "plugin.last_identity": "Je to poslední způsob přihlášení.",
   "plugin.unchanged": "Nic se nezměnilo.",
   "plugin.contract": "Jeho verze byla sestavena pro kontrakt, který VERA nespouští.",

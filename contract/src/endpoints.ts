@@ -1697,7 +1697,6 @@ export const endpoints = {
       "plugin.user_claim_fixed",
       "plugin.config_unknown",
       "plugin.config_missing",
-      "plugin.no_such_category",
     ],
   }),
   pluginInstanceSave: spec({
@@ -1716,7 +1715,6 @@ export const endpoints = {
       "plugin.user_claim_fixed",
       "plugin.config_unknown",
       "plugin.config_missing",
-      "plugin.no_such_category",
       "plugin.last_identity",
       "plugin.predefined",
     ],

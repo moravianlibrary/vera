@@ -102,7 +102,6 @@
   "plugin.config_unknown": "A setting is not part of this version.",
   "plugin.config_missing": "A required setting is missing.",
   "plugin.name_taken": "Another instance of it has that name",
-  "plugin.no_such_category": "No such category",
   "plugin.last_identity": "It is the last way to log in",
   "plugin.unchanged": "Nothing changed.",
   "plugin.contract": "Its version was built for a contract VERA does not run",
