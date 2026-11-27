@@ -10,13 +10,13 @@ const composePrefix = [
 
 const defaultComposeFiles = ["compose.yaml", "compose.chaos.yaml", "compose.chaos-publish.yaml"];
 
-const composeArgs = [...composePrefix, ...defaultComposeFiles.flatMap((file) => ["-f", file])];
+// -f resolves from the working directory, not from --project-directory.
+const fileArgs = (files: string[]) => files.flatMap((file) => ["-f", `deploy/compose/${file}`]);
+
+const composeArgs = [...composePrefix, ...fileArgs(defaultComposeFiles)];
 
 export function composeFileArgs(extraFiles: string[] = []) {
-  return [
-    ...composePrefix,
-    ...[...defaultComposeFiles, ...extraFiles].flatMap((file) => ["-f", file]),
-  ];
+  return [...composePrefix, ...fileArgs([...defaultComposeFiles, ...extraFiles])];
 }
 
 function command(extraFiles: string[]) {

@@ -18,7 +18,7 @@ describe("chaos result helpers", () => {
       "--project-directory",
       "deploy/compose",
     ]);
-    expect(args.slice(-2)).toEqual(["-f", "compose.chaos-disk-full.yaml"]);
+    expect(args.slice(-2)).toEqual(["-f", "deploy/compose/compose.chaos-disk-full.yaml"]);
   });
 
   it("runs bounded PostgreSQL queries with the requested database role", () => {

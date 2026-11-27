@@ -1,5 +1,5 @@
 // Starts the requested fault experiment and records observations without changing VERA.
-import { writeResults } from "./results";
+import { report, writeResults } from "./results";
 import { runScenario } from "./scenarios/index";
 
 const all = [
@@ -28,7 +28,10 @@ const scenarios = selected.length ? selected : all;
 let failed = false;
 const observations = [];
 for (const scenario of scenarios) {
-  const checks = await runScenario(scenario);
+  // A scenario that throws is a finding too; the rest still run.
+  const checks = await runScenario(scenario).catch((error: unknown) => [
+    report(`${scenario} ran to the end`, "no error", String(error), false),
+  ]);
   failed ||= checks.some((item) => !item.pass);
   console.log(`Recorded ${checks.length} checks for ${scenario}`);
   observations.push(...checks);
