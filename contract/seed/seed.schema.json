@@ -501,6 +501,18 @@
                     "type": "null"
                   }
                 ]
+              },
+              "listItemLimit": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -511,7 +523,8 @@
               "isShipped",
               "grants",
               "proposalBatchLimit",
-              "proposalDailyLimit"
+              "proposalDailyLimit",
+              "listItemLimit"
             ]
           }
         },

@@ -667,6 +667,16 @@ export function RoleRecord({
         <Fine>{t("record.proposalDailyLimitDescription")}</Fine>
       </Part>
       <Part
+        title={t("record.listItemLimit")}
+        aside={
+          role.listItemLimit === null
+            ? t("record.unlimited")
+            : t("record.items", { count: role.listItemLimit })
+        }
+      >
+        <Fine>{t("record.listItemLimitDescription")}</Fine>
+      </Part>
+      <Part
         title={t("record.grants")}
         aside={t("record.grantsDescription", { count: role.grants.length })}
       >

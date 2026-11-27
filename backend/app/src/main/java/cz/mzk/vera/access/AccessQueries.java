@@ -353,6 +353,7 @@ public class AccessQueries {
             .fetch(row -> new Grant(row.getPermission(), row.getScope())));
         result.put("proposalBatchLimit", role.getProposalBatchLimit());
         result.put("proposalDailyLimit", role.getProposalDailyLimit());
+        result.put("listItemLimit", role.getListItemLimit());
         return result;
     }
 
@@ -375,6 +376,7 @@ public class AccessQueries {
             result.put("grants", grantsByRole.getOrDefault(row.getId(), List.of()));
             result.put("proposalBatchLimit", row.getProposalBatchLimit());
             result.put("proposalDailyLimit", row.getProposalDailyLimit());
+            result.put("listItemLimit", row.getListItemLimit());
             return result;
         });
     }

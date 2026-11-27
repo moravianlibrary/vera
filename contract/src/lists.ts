@@ -20,9 +20,14 @@ import { generatorClassSchema } from "@vera/domain/plugins";
 import type { DayRange } from "@vera/domain/value-range";
 import { formatDayRange, parseDayRange } from "@vera/domain/value-range";
 import { z } from "zod";
+import type { DocumentQuery } from "./documents";
+import {
+  documentQueryParams,
+  parseDocumentSearchParams,
+  toDocumentSearchParams,
+} from "./documents";
 import { facetCountsOf } from "./facets";
-import type { PropertyParams } from "./properties";
-import { propertyFacetsSchema, propertyParamsOf, writePropertyParams } from "./properties";
+import { propertyFacetsSchema } from "./properties";
 
 // ---------------------------------------------------------------- query
 
@@ -294,40 +299,16 @@ export type ListDetail = z.infer<typeof listDetailSchema>;
 // ---------------------------------------------------------------- the pool
 
 // Every gate passed, Ready and on no list (status-model.md §3). A category matches its subtree.
-export interface PoolQuery {
-  readonly search?: string;
-  readonly categoryId?: string;
-  // DOC-property-filter: a condition per property, as `p.<key>` writes it.
-  readonly properties?: PropertyParams;
-}
+export type PoolQuery = DocumentQuery;
 
-export const poolQueryParams = {
-  search: "q",
-  categoryId: "category",
-  properties: "p.",
-} as const satisfies Record<keyof PoolQuery, string>;
+export const poolQueryParams = { ...documentQueryParams };
 
 export function toPoolSearchParams(query: PoolQuery): URLSearchParams {
-  const params = new URLSearchParams();
-  const search = query.search?.trim();
-  if (search) {
-    params.set(poolQueryParams.search, search);
-  }
-
-  if (query.categoryId) {
-    params.set(poolQueryParams.categoryId, query.categoryId);
-  }
-
-  writePropertyParams(params, query.properties);
-  return params;
+  return toDocumentSearchParams(query);
 }
 
 export function parsePoolSearchParams(params: URLSearchParams): PoolQuery {
-  return {
-    search: params.get(poolQueryParams.search)?.trim() || undefined,
-    categoryId: params.get(poolQueryParams.categoryId) || undefined,
-    properties: propertyParamsOf(params),
-  };
+  return parseDocumentSearchParams(params);
 }
 
 export const poolPageSchema = z.object({
@@ -347,6 +328,38 @@ export const poolPageSchema = z.object({
 });
 
 export type PoolPage = z.infer<typeof poolPageSchema>;
+
+// What a Documents selection can add to a list, and why the rest cannot be taken.
+export const listIntakeSelectionSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("ids"), documentIds: z.array(z.uuid()).min(1).max(1000) }),
+  z.object({ kind: z.literal("filter"), query: z.string() }),
+]);
+export const listIntakeRequestSchema = z.object({
+  listId: z.uuid().nullable(),
+  selection: listIntakeSelectionSchema,
+});
+export const listIntakeReasonSchema = z.enum([
+  "not_ready",
+  "on_another_list",
+  "on_this_list",
+  "gate",
+]);
+export const listIntakeAnswerSchema = z.object({
+  total: count,
+  takeable: count,
+  takeableIterationIds: z.array(z.uuid()),
+  notTaken: z.array(
+    z.object({
+      reason: listIntakeReasonSchema,
+      count,
+      documentIds: z.array(z.uuid()).max(50),
+    }),
+  ),
+  limit: count.nullable(),
+  overLimit: z.boolean(),
+});
+export type ListIntakeRequest = z.infer<typeof listIntakeRequestSchema>;
+export type ListIntakeAnswer = z.infer<typeof listIntakeAnswerSchema>;
 
 // ---------------------------------------------------------------- generating
 
@@ -397,6 +410,8 @@ export const generationDraftSchema = z.object({
   requestedPages: count,
   // The current members and the picks together.
   totalPages: count,
+  // The caller's role limit shortened the available pool for this generation.
+  limitReached: z.boolean(),
   // Picks made in a sibling's place because a category could not be filled.
   spreadCount: count,
   // Leaf categories, in tree order.

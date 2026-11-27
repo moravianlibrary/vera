@@ -88,6 +88,7 @@
         "id": "dig-curator",
         "proposalBatchLimit": null,
         "proposalDailyLimit": null,
+        "listItemLimit": 500,
         "description": "Plans the work: lists, intentions, projects.",
         "grants": [
           {
@@ -250,6 +251,7 @@
         "id": "admin",
         "proposalBatchLimit": null,
         "proposalDailyLimit": null,
+        "listItemLimit": null,
         "description": "Everything, at any scope.",
         "grants": [
           {

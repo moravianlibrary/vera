@@ -516,6 +516,14 @@
   "detail.resolveInValidations": "Vyřešit ve Validacích",
   "page.addProposal": "Přidat…",
   "page.propose": "Navrhnout…",
+  "page.createListFromSelection": "Vytvořit seznam z výběru ({{count}} z {{total}})",
+  "page.allMatching": "Vše odpovídající ({{count}})",
+  "page.addToList": "Přidat do seznamu… ({{count}} z {{total}})",
+  "page.overListLimit": "{{count}} odpovídajících položek překračuje limit seznamu {{limit}}",
+  "intakeReason.not_ready": "Není Připraveno",
+  "intakeReason.on_another_list": "V jiném seznamu",
+  "intakeReason.on_this_list": "Již v tomto seznamu",
+  "intakeReason.gate": "Zastaveno kontrolou",
   "detail.stoppedReasons": "Proč je pozastaven",
   "detail.plannedStart": "Plánovaný začátek"
 }

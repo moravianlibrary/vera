@@ -78,6 +78,7 @@
   "generationReport.lateCopies_one": "{{count}} s digitalizátem, který se objevil po schválení — podívejte se na něj",
   "generationReport.lateCopies_few": "{{count}} s digitalizátem, který se objevil po schválení — podívejte se na ně",
   "generationReport.lateCopies_many": "{{count}} s digitalizátem, který se objevil po schválení — podívejte se na ně",
+  "generationReport.listLimitReached": "Generování se zastavilo na limitu velikosti seznamu vaší role",
   "generationReport.lateCopies_other": "{{count}} s digitalizátem, který se objevil po schválení — podívejte se na ně",
   "generationReport.title": "Návrh od {{plugin}} {{version}}",
   "generationReport.aiReview": "Každé zdůvodnění je modelu; před uložením je projděte.",
@@ -324,5 +325,10 @@
   "listEditor.stopsCountingBody_one": "Tento záměr započítává seznamy začínající v jeho období; tento by začínal {{date}}.",
   "listEditor.stopsCountingBody_few": "Tyto záměry započítávají seznamy začínající v jejich období; tento by začínal {{date}}.",
   "listEditor.stopsCountingBody_many": "Tyto záměry započítávají seznamy začínající v jejich období; tento by začínal {{date}}.",
-  "listEditor.stopsCountingBody_other": "Tyto záměry započítávají seznamy začínající v jejich období; tento by začínal {{date}}."
+  "listEditor.stopsCountingBody_other": "Tyto záměry započítávají seznamy začínající v jejich období; tento by začínal {{date}}.",
+  "listEditor.couldNotTake": "Nelze zařadit",
+  "listEditor.intakeReason.not_ready": "{{n}} není Připraveno",
+  "listEditor.intakeReason.on_another_list": "{{n}} v jiném seznamu",
+  "listEditor.intakeReason.on_this_list": "{{n}} již v tomto seznamu",
+  "listEditor.intakeReason.gate": "{{n}} zastaveno kontrolou"
 }

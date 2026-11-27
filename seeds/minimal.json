@@ -49,7 +49,8 @@
           }
         ],
         "proposalBatchLimit": 10,
-        "proposalDailyLimit": 20
+        "proposalDailyLimit": 20,
+        "listItemLimit": null
       },
       {
         "id": "curator",
@@ -71,7 +72,8 @@
           }
         ],
         "proposalBatchLimit": null,
-        "proposalDailyLimit": null
+        "proposalDailyLimit": null,
+        "listItemLimit": null
       }
     ],
     "userAccess": {

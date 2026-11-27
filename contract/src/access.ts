@@ -69,6 +69,7 @@ export const roleDraftSchema = z
     grants: z.array(grantSchema),
     proposalBatchLimit: z.number().int().nonnegative().nullable(),
     proposalDailyLimit: z.number().int().nonnegative().nullable(),
+    listItemLimit: z.number().int().nonnegative().nullable(),
   })
   .strict();
 

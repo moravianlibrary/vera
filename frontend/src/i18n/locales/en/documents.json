@@ -442,6 +442,14 @@
   "detail.resolveInValidations": "Resolve in Documents Validations",
   "page.addProposal": "Add…",
   "page.propose": "Propose…",
+  "page.createListFromSelection": "Create list from selection ({{count}} of {{total}})",
+  "page.allMatching": "All matching ({{count}})",
+  "page.addToList": "Add to list… ({{count}} of {{total}})",
+  "page.overListLimit": "{{count}} matching items exceed the list limit of {{limit}}",
+  "intakeReason.not_ready": "Not Ready",
+  "intakeReason.on_another_list": "On another list",
+  "intakeReason.on_this_list": "Already on this list",
+  "intakeReason.gate": "Stopped by a gate",
   "detail.stoppedReasons": "Why it is stopped",
   "detail.plannedStart": "Planned start"
 }

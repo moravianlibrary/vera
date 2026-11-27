@@ -77,6 +77,7 @@
   "list.done": "A Done list is history: its members and dates no longer change",
   "list.member_not_found": "That item is not on this list.",
   "list.member_unavailable": "An item is no longer ready to list: another list took it, or a gate holds it.",
+  "list.too_large": "This list exceeds your role's item limit.",
   "list.not_started": "It has not started yet: nothing on it is being scanned",
   "list.already_started": "It has started already",
   "iteration.stopped": "It is already scanned, or already stopped",

@@ -25,6 +25,7 @@ import { PropertyValueDialog } from "@/features/properties/property-value-dialog
 import { usePropertiesQuery } from "@/features/properties/use-properties-query";
 
 export interface BulkPropertyEntryState {
+  readonly pickedIds: ReadonlySet<string> | null;
   // Undefined when the person may enter no property by hand.
   readonly picking: RowPicking | undefined;
   readonly toolbarActions: ReactNode;
@@ -36,6 +37,7 @@ export interface BulkPropertyEntryState {
 export function useBulkPropertyEntry(
   session: Session | undefined,
   isStaff: boolean,
+  canPick = false,
 ): BulkPropertyEntryState {
   const { t } = useTranslation("properties");
   const { data: index } = usePropertiesQuery();
@@ -50,8 +52,9 @@ export function useBulkPropertyEntry(
       ? (index?.definitions ?? []).filter((definition) => canEnterProperty(session, definition))
       : [];
 
-  if (enterable.length === 0) {
+  if (enterable.length === 0 && !canPick) {
     return {
+      pickedIds: null,
       picking: undefined,
       toolbarActions: null,
       notice: null,
@@ -80,21 +83,23 @@ export function useBulkPropertyEntry(
       <span className="text-xs text-muted-foreground">
         {t("bulkPropertyEntry.picked", { count: picked.size })}
       </span>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="outline" className="h-7" disabled={picked.size === 0}>
-            {t("bulkPropertyEntry.enterProperty")}
-            <ChevronDown />
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
-          {enterable.map((definition) => (
-            <DropdownMenuItem key={definition.key} onSelect={() => setEntering(definition)}>
-              {propertyNameOf(definition)}
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
+      {enterable.length > 0 && (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button size="sm" variant="outline" className="h-7" disabled={picked.size === 0}>
+              {t("bulkPropertyEntry.enterProperty")}
+              <ChevronDown />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="start">
+            {enterable.map((definition) => (
+              <DropdownMenuItem key={definition.key} onSelect={() => setEntering(definition)}>
+                {propertyNameOf(definition)}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      )}
       <Button size="sm" variant="ghost" className="h-7" onClick={() => setPickedIds(null)}>
         {t("bulkPropertyEntry.done")}
       </Button>
@@ -147,6 +152,7 @@ export function useBulkPropertyEntry(
     );
 
   return {
+    pickedIds,
     picking,
     toolbarActions,
     notice,

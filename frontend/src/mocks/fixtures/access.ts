@@ -11,6 +11,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "reader",
     proposalBatchLimit: 10,
     proposalDailyLimit: 100,
+    listItemLimit: null,
     description: "Proposes and follows their own requests. Holds only self-scoped grants.",
     grants: [
       {
@@ -35,6 +36,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "staff",
     proposalBatchLimit: 10,
     proposalDailyLimit: 300,
+    listItemLimit: null,
     description: "Library staff: the reader grants with a higher daily proposal limit.",
     grants: [
       {
@@ -61,6 +63,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "project-user",
     proposalBatchLimit: 10,
     proposalDailyLimit: 300,
+    listItemLimit: null,
     description:
       "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
     grants: [
@@ -80,6 +83,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "curator",
     proposalBatchLimit: null,
     proposalDailyLimit: null,
+    listItemLimit: null,
     description:
       "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
     grants: [
@@ -197,6 +201,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "dig-curator",
     proposalBatchLimit: null,
     proposalDailyLimit: null,
+    listItemLimit: 500,
     description: "Plans the work: lists, intentions, projects.",
     grants: [
       {
@@ -303,6 +308,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     id: "admin",
     proposalBatchLimit: null,
     proposalDailyLimit: null,
+    listItemLimit: null,
     description: "Everything, at any scope.",
     grants: [
       {

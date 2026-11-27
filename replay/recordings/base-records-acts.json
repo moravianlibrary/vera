@@ -40097,36 +40097,20 @@
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 200,
+          "status": 422,
           "body": {
-            "id": "catalog-title-editor",
-            "name": "Catalog title editor",
-            "names": {
-              "cs": "Editor katalogových názvů",
-              "en": "Catalog title editor"
-            },
-            "description": "May edit catalog-sourced properties.",
-            "isShipped": false,
-            "grants": [
+            "type": "https://vera.mzk.cz/problems/invalid",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "Invalid input: expected number, received undefined",
+            "code": "invalid",
+            "errors": [
               {
-                "permission": "access.read",
-                "scope": "any"
-              },
-              {
-                "permission": "access.manage",
-                "scope": "any"
-              },
-              {
-                "permission": "iteration.read",
-                "scope": "any"
-              },
-              {
-                "permission": "property.title.edit",
-                "scope": "any"
+                "pointer": "/listItemLimit",
+                "code": "invalid_type",
+                "detail": "Invalid input: expected number, received undefined"
               }
-            ],
-            "proposalBatchLimit": null,
-            "proposalDailyLimit": null
+            ]
           },
           "requestBody": {
             "names": {
@@ -40160,38 +40144,13 @@
         {
           "method": "PUT",
           "path": "/api/access/users/00000001-0000-7000-8000-000000000003/roles",
-          "status": 200,
+          "status": 404,
           "body": {
-            "id": "00000001-0000-7000-8000-000000000003",
-            "name": "Petr Dvořák",
-            "kind": "person",
-            "email": "petr.dvorak@mzk.cz",
-            "entry": null,
-            "handRoleIds": [
-              "admin",
-              "catalog-title-editor"
-            ],
-            "mappedRoles": [
-              {
-                "roleId": "staff",
-                "instanceId": "00000010-0000-7000-8000-000000000022",
-                "claim": "group mzk-staff"
-              }
-            ],
-            "groupIds": [],
-            "identities": [
-              {
-                "instanceId": "00000010-0000-7000-8000-000000000022",
-                "externalId": "pdvorak",
-                "lastLoginAt": "<time>"
-              },
-              {
-                "instanceId": "00000010-0000-7000-8000-000000000024",
-                "externalId": "admin",
-                "lastLoginAt": "<time>"
-              }
-            ],
-            "suspendedAt": null
+            "type": "https://vera.mzk.cz/problems/not_found",
+            "title": "Not found",
+            "status": 404,
+            "detail": "No such role",
+            "code": "not_found"
           },
           "requestBody": {
             "roleIds": [
@@ -40204,8 +40163,8 @@
         {
           "method": "PUT",
           "path": "/api/documents/00000016-0000-7000-8000-000000000001/properties/title",
-          "status": 422,
-          "code": "property.not_by_hand",
+          "status": 403,
+          "code": "forbidden",
           "requestBody": {
             "value": "Attempted hand edit"
           },

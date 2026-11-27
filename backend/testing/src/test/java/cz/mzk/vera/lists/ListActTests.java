@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.HOOK_EVENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.JOBS;
+import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
@@ -99,6 +100,28 @@ class ListActTests {
     @Test
     void refusesRecordedCreateMembersWithoutWrites() throws Exception {
         replay("create-list-refusals");
+    }
+
+    @Test
+    void refusesCreateAndSaveAboveTheRoleListLimit() throws Exception {
+        String cookie = session("00000001-0000-7000-8000-000000000002");
+        dsl.update(ROLES).set(ROLES.LIST_ITEM_LIMIT, 1).where(ROLES.ID.eq("dig-curator")).execute();
+        JsonNode refusedCreate = post("/api/digitization-lists", cookie, Map.of(
+                "name", "Too many", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
+                "targetPages", 100, "memberIds", List.of(
+                        "00000018-0000-7000-8000-000000000030",
+                        "00000018-0000-7000-8000-000000000031")), 422);
+        assertThat(refusedCreate.path("code").asString()).isEqualTo("list.too_large");
+
+        JsonNode created = post("/api/digitization-lists", cookie, Map.of(
+                "name", "Within limit", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
+                "targetPages", 100, "memberIds", List.of("00000018-0000-7000-8000-000000000030")), 201);
+        String listId = created.path("row").path("list").path("id").asString();
+        dsl.update(ROLES).set(ROLES.LIST_ITEM_LIMIT, 0).where(ROLES.ID.eq("dig-curator")).execute();
+        JsonNode refusedSave = put("/api/digitization-lists/" + listId, cookie, Map.of(
+                "name", "Within limit", "startsOn", "2026-06-25", "endsOn", "2026-06-26",
+                "targetPages", 100, "memberIds", List.of("00000018-0000-7000-8000-000000000030")), 422);
+        assertThat(refusedSave.path("code").asString()).isEqualTo("list.too_large");
     }
 
     @Test
@@ -341,5 +364,12 @@ class ListActTests {
         String value = client.get().uri(URI.create(path)).header("Cookie", cookie).exchange().expectStatus()
                 .isEqualTo(status).expectBody(String.class).returnResult().getResponseBody();
         return mapper.readTree(value);
+    }
+
+    private JsonNode put(String path, String cookie, Object body, int status) throws Exception {
+        String value = client.put().uri(path).header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body(body).exchange().expectStatus().isEqualTo(status).expectBody(String.class)
+                .returnResult().getResponseBody();
+        return value == null ? mapper.nullNode() : mapper.readTree(value);
     }
 }

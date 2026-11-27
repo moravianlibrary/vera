@@ -11,26 +11,27 @@
 // it and when it starts, its fill against one intention's mix, and warns when it will not count
 // towards the intention it was generated with, or will stop counting towards one (L8, L10).
 
+import { useQueries } from "@tanstack/react-query";
+import type { DocumentQuery } from "@vera/contract/documents";
 import type {
   GenerationDraft,
   ListDetail,
   ListDraft,
+  ListIntakeAnswer,
   ListItem,
   ListReading,
   ListShape,
 } from "@vera/contract/lists";
-import type { PropertyParams } from "@vera/contract/properties";
 import { documentIdentifierOf } from "@vera/domain/documents";
-import type { Category } from "@vera/domain/entities";
 import { priorities } from "@vera/domain/entities";
 import type { ReactNode } from "react";
 import { useDeferredValue, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
+import { findDocument } from "@/api/documents";
 import { createList, saveList } from "@/api/lists";
 import { Muted } from "@/components/detail-card";
-import type { PropertyFilterProps } from "@/components/filters/property-filters";
-import { PropertyFilterControls } from "@/components/filters/property-filters";
+import { FilterBar } from "@/components/filters/filter-bar";
 import type { ColumnDefinition } from "@/components/lists/record-list";
 import { failureOf } from "@/components/query-state";
 import { PriorityBadge, ToneBadge } from "@/components/status-badge";
@@ -40,14 +41,15 @@ import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
-  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { documentsView } from "@/features/documents/documents-view";
+import { documentsQueryKey } from "@/features/documents/use-documents-query";
 import { GenerateDialog } from "@/features/lists/generate-dialog";
 import { GenerationReport } from "@/features/lists/generation-report";
+import { ListIntakeRefusals } from "@/features/lists/list-intake-refusals";
 import { CountsTowardsLine, MixMeters } from "@/features/lists/list-intentions";
 import type { GenerationStart } from "@/features/lists/lists-view";
 import {
@@ -116,10 +118,20 @@ interface ListEditorProps {
   detail: ListDetail | null;
   // A new list an intention's card started.
   start?: GenerationStart | null;
+  handover?: {
+    takeableIterationIds: string[];
+    notTaken: ListIntakeAnswer["notTaken"];
+    query: DocumentQuery;
+  } | null;
   canOpenIntentions: boolean;
 }
 
-export function ListEditor({ detail, start = null, canOpenIntentions }: ListEditorProps) {
+export function ListEditor({
+  detail,
+  start = null,
+  handover = null,
+  canOpenIntentions,
+}: ListEditorProps) {
   const { t } = useTranslation("lists");
   const navigate = useNavigate();
   const listId = detail?.row.list.id ?? null;
@@ -128,16 +140,27 @@ export function ListEditor({ detail, start = null, canOpenIntentions }: ListEdit
     new Set(detail?.members.map((item) => item.iteration.id) ?? []),
     isSameSet,
   );
-  const [search, setSearch] = useState("");
-  const [categoryId, setCategoryId] = useState("");
-  const [propertyParams, setPropertyParams] = useState<PropertyParams | undefined>(undefined);
+  useEffect(() => {
+    const additions = handover?.takeableIterationIds ?? [];
+    if (additions.some((id) => !members.current.has(id))) {
+      members.set(new Set([...members.current, ...additions]));
+    }
+  }, [handover?.takeableIterationIds, members.current, members.set]);
+  const [poolFilter, setPoolFilter] = useState<DocumentQuery>(handover?.query ?? {});
   const { data: propertyIndex } = usePropertiesQuery();
   const poolQuery = {
-    search: useDeferredValue(search).trim() || undefined,
-    categoryId: categoryId || undefined,
-    properties: propertyParams,
+    ...poolFilter,
+    search: useDeferredValue(poolFilter.search ?? "").trim() || undefined,
   };
   const pool = usePoolQuery(poolQuery);
+  const rejectedDocumentIds =
+    handover?.notTaken.flatMap((group) => group.documentIds.slice(0, 3)) ?? [];
+  const rejectedDocuments = useQueries({
+    queries: rejectedDocumentIds.map((documentId) => ({
+      queryKey: [...documentsQueryKey, "detail", undefined, documentId],
+      queryFn: () => findDocument(documentId),
+    })),
+  });
   const { data: categories = [] } = useCategoriesQuery();
   const { data: generators = [] } = useListGeneratorsQuery();
   const { data: shapes = [] } = useListShapesQuery();
@@ -182,6 +205,10 @@ export function ListEditor({ detail, start = null, canOpenIntentions }: ListEdit
   for (const item of [...(detail?.members ?? []), ...(pool.items ?? [])]) {
     knownRef.current.set(item.iteration.id, item);
   }
+  useEffect(() => {
+    const missing = (handover?.takeableIterationIds ?? []).some((id) => !knownRef.current.has(id));
+    if (missing && pool.paging.hasMore && !pool.paging.isLoadingMore) pool.paging.onLoadMore();
+  }, [handover?.takeableIterationIds, pool.paging]);
 
   const known = knownRef.current;
   const originalIds = members.original;
@@ -313,6 +340,15 @@ export function ListEditor({ detail, start = null, canOpenIntentions }: ListEdit
 
   return (
     <>
+      {handover !== null && (
+        <ListIntakeRefusals
+          groups={handover.notTaken}
+          titleOf={(id) => {
+            const index = rejectedDocumentIds.indexOf(id);
+            return rejectedDocuments[index]?.data?.record.document.title;
+          }}
+        />
+      )}
       <TransferEditor
         header={
           <EditorHeader
@@ -382,17 +418,18 @@ export function ListEditor({ detail, start = null, canOpenIntentions }: ListEdit
           columns,
           card,
           filter: (
-            <PoolFilter
-              search={search}
-              onSearchChange={setSearch}
-              categoryId={categoryId}
-              onCategoryChange={setCategoryId}
-              categories={categories}
+            <FilterBar
+              fields={documentsView.fields}
+              query={poolFilter}
+              facets={undefined}
+              onQueryChange={setPoolFilter}
+              searchLabel={t("page.searchLabel", { ns: "documents" })}
+              searchPlaceholder={t("page.searchPlaceholder", { ns: "documents" })}
               properties={{
                 definitions: filterablePropertiesOf(propertyIndex?.definitions, false),
-                params: propertyParams,
+                params: poolFilter.properties,
                 facets: pool.summary?.propertyFacets,
-                onChange: setPropertyParams,
+                onChange: (properties) => setPoolFilter({ ...poolFilter, properties }),
               }}
             />
           ),
@@ -570,66 +607,6 @@ function PoolFootnote({ pool, categoryName }: PoolFootnoteProps) {
           {t("listEditor.cancelledNotShown", { count: pool.cancelledCount })}
         </p>
       )}
-    </>
-  );
-}
-
-interface PoolFilterProps {
-  search: string;
-  onSearchChange: (search: string) => void;
-  categoryId: string;
-  onCategoryChange: (categoryId: string) => void;
-  categories: readonly Category[];
-  // DOC-property-filter: the pool narrowed by its items' properties.
-  properties: PropertyFilterProps;
-}
-
-// The category tree as a filter rather than a third pane (view-map.md §2.4).
-function PoolFilter({
-  search,
-  onSearchChange,
-  categoryId,
-  onCategoryChange,
-  categories,
-  properties,
-}: PoolFilterProps) {
-  const { t } = useTranslation("lists");
-  const tops = categories.filter((category) => category.parentId === null);
-  const childrenOf = (parentId: string) =>
-    categories.filter((category) => category.parentId === parentId);
-
-  return (
-    <>
-      <Input
-        aria-label={t("listEditor.searchReady")}
-        placeholder={t("listEditor.search")}
-        className="h-7 w-32 text-xs"
-        value={search}
-        onChange={(event) => onSearchChange(event.target.value)}
-      />
-      <Select
-        value={categoryId || "__all_categories__"}
-        onValueChange={(value) => onCategoryChange(value === "__all_categories__" ? "" : value)}
-      >
-        <SelectTrigger aria-label={t("listEditor.category")} className="h-7 w-auto px-2 text-xs">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="__all_categories__">{t("listEditor.everyCategory")}</SelectItem>
-          {tops.map((top) => (
-            <SelectGroup key={top.id}>
-              <SelectLabel>{top.name}</SelectLabel>
-              <SelectItem value={top.id}>{t("listEditor.allOf", { name: top.name })}</SelectItem>
-              {childrenOf(top.id).map((child) => (
-                <SelectItem key={child.id} value={child.id}>
-                  {child.name}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          ))}
-        </SelectContent>
-      </Select>
-      <PropertyFilterControls properties={properties} />
     </>
   );
 }

@@ -6,6 +6,8 @@ import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.web.Problems;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.util.UriComponentsBuilder;
 
 // VIEW-lists; LC-LIST-state; LC-LIST-pool: serve the stored list read models.
 @RestController
@@ -24,11 +27,58 @@ final class ListsController {
     private final AccessGuard guard;
     private final ListsQueries queries;
     private final ListCommands commands;
+    private final ListIntakeQueries intake;
 
-    ListsController(AccessGuard guard, ListsQueries queries, ListCommands commands) {
+    ListsController(AccessGuard guard, ListsQueries queries, ListCommands commands, ListIntakeQueries intake) {
         this.guard = guard;
         this.queries = queries;
         this.commands = commands;
+        this.intake = intake;
+    }
+
+    @PostMapping("/api/digitization-lists/intake")
+    ResponseEntity<?> intake(HttpServletRequest request, @RequestBody Map<String, Object> body) {
+        Caller caller = guard.callerOf(request);
+        ResponseEntity<ProblemDetail> refusal = guard.requireCaller(caller);
+        if (refusal != null) return refusal;
+        Object rawSelection = body.get("selection");
+        if (!(rawSelection instanceof Map<?, ?> selection)) {
+            return Problems.response(400, "Invalid intake selection");
+        }
+        String kind = String.valueOf(selection.get("kind"));
+        List<String> ids = new ArrayList<>();
+        Map<String, String> query = Map.of();
+        if ("ids".equals(kind) && selection.get("documentIds") instanceof List<?> values
+                && !values.isEmpty() && values.size() <= 1000) {
+            for (Object value : values) {
+                String id = String.valueOf(value);
+                if (!isUuid(id)) return Problems.response(400, "Invalid document id");
+                ids.add(id);
+            }
+        } else if ("filter".equals(kind) && selection.get("query") instanceof String rawQuery) {
+            var params = UriComponentsBuilder.fromUriString("/?" + rawQuery).build().getQueryParams();
+            Map<String, String> parsed = new LinkedHashMap<>();
+            params.forEach((key, values) -> { if (!values.isEmpty()) parsed.put(key, values.getFirst()); });
+            query = parsed;
+        } else {
+            return Problems.response(400, "Invalid intake selection");
+        }
+        Object rawListId = body.get("listId");
+        String listId = rawListId == null ? null : String.valueOf(rawListId);
+        if (listId != null && !isUuid(listId)) return Problems.response(400, "Invalid list id");
+        var result = intake.intake(caller.userId(), new ListIntakeQueries.IntakeRequest(listId,
+                new ListIntakeQueries.IntakeSelection(kind, ids), query));
+        if (result.status() != 200) return Problems.response(result.status(), result.detail(), result.code(), null);
+        return ResponseEntity.ok(result.body());
+    }
+
+    private boolean isUuid(String value) {
+        try {
+            java.util.UUID.fromString(value);
+            return true;
+        } catch (IllegalArgumentException ignored) {
+            return false;
+        }
     }
 
     @GetMapping("/api/lists")

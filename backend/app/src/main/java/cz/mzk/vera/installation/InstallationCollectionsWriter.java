@@ -71,6 +71,7 @@ public class InstallationCollectionsWriter {
                     .set(ROLES.IS_SHIPPED, role.path("isShipped").asBoolean())
                     .set(ROLES.PROPOSAL_BATCH_LIMIT, nullableInteger(role, "proposalBatchLimit"))
                     .set(ROLES.PROPOSAL_DAILY_LIMIT, nullableInteger(role, "proposalDailyLimit"))
+                    .set(ROLES.LIST_ITEM_LIMIT, nullableInteger(role, "listItemLimit"))
                     .set(ROLES.POSITION, position++)
                     .execute();
 

@@ -77,6 +77,7 @@ export const refusalCodes = [
   "list.member_not_found",
   "list.member_unavailable",
   "list.member_unknown",
+  "list.too_large",
   "list.not_started",
   "list.page_count_required",
   "message.not_sending",

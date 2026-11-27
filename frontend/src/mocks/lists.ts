@@ -3,12 +3,15 @@
 // what review still holds back, and save what the editor built. Saving writes the members'
 // progress as the list's start says (flows.md L1, L2): a real server derives it on read.
 
+import { parseDocumentSearchParams } from "@vera/contract/documents";
 import { newId } from "@vera/contract/ids";
 import type {
   DeletionDryRun,
   ListAttention,
   ListDetail,
   ListDraft,
+  ListIntakeAnswer,
+  ListIntakeRequest,
   ListItem,
   ListPage,
   ListQuery,
@@ -21,8 +24,9 @@ import type {
 import { listAttentions, listSliceSize } from "@vera/contract/lists";
 import type { RefusalCode } from "@vera/contract/refusal-codes";
 import { countValues, sliceOf } from "@vera/domain/arrangement";
-import { categoryLineageOf, categoryPathOf } from "@vera/domain/categories";
-import { effectivePageCount } from "@vera/domain/documents";
+import { categoryPathOf } from "@vera/domain/categories";
+import type { DocumentRecord } from "@vera/domain/documents";
+import { currentIterationOf, effectivePageCount } from "@vera/domain/documents";
 import type { DigitizationList, Iteration, Session } from "@vera/domain/entities";
 import { priorities } from "@vera/domain/entities";
 import type { HistoryCode } from "@vera/domain/events";
@@ -44,6 +48,7 @@ import { pageCountKey } from "@vera/domain/properties";
 import { isRestricted, statusFootnoteOf, validationOf } from "@vera/domain/status";
 import { dayOf, isReversedRange, resolveDayRange } from "@vera/domain/value-range";
 import { database } from "@/mocks/database";
+import { queryDocuments } from "@/mocks/documents";
 import { recordHookEvent } from "@/mocks/hooks";
 import {
   countingMembersOf,
@@ -69,6 +74,94 @@ export function canReadLists(session: Session): boolean {
 // Building a list needs the pool; either grant opens it.
 export function canBuildLists(session: Session): boolean {
   return hasPermission(session, "list.create") || hasPermission(session, "list.edit");
+}
+
+export function listItemLimitOf(session: Session): number | null {
+  const limits = database.roles
+    .filter(
+      (role) =>
+        session.roleIds.includes(role.id) &&
+        role.grants.some((grant) => grant.permission === "list.create"),
+    )
+    .map((role) => role.listItemLimit);
+  return limits.includes(null)
+    ? null
+    : Math.max(0, ...limits.filter((limit): limit is number => limit !== null));
+}
+
+export function intakeList(
+  session: Session,
+  request: ListIntakeRequest,
+):
+  | { value: ListIntakeAnswer }
+  | { refusal: { status: 403 | 404 | 409; code?: RefusalCode; message: string } } {
+  if (!hasPermission(session, "list.create")) {
+    return { refusal: { status: 403, message: "You may not create lists" } };
+  }
+  const target =
+    request.listId === null ? null : database.lists.find((list) => list.id === request.listId);
+  if (request.listId !== null && target === undefined) {
+    return { refusal: { status: 404, message: "List not found" } };
+  }
+  if (target !== null && target !== undefined && target.done !== null) {
+    return { refusal: { status: 409, code: "list.done", message: "This list is done" } };
+  }
+  const documents = new Map<string, DocumentRecord>();
+  let cursor: string | null = null;
+  do {
+    const page = queryDocuments(
+      session,
+      request.selection.kind === "filter"
+        ? parseDocumentSearchParams(new URLSearchParams(request.selection.query))
+        : {},
+      { cursor, limit: 200 },
+    );
+    page.items.forEach((record) => {
+      documents.set(record.document.id, record);
+    });
+    cursor = page.nextCursor;
+  } while (cursor !== null);
+  const selected =
+    request.selection.kind === "ids" ? request.selection.documentIds : [...documents.keys()];
+  const reasons = new Map<string, string[]>();
+  const takeableIterationIds: string[] = [];
+  let total = 0;
+  for (const documentId of new Set(selected)) {
+    const record = documents.get(documentId);
+    if (record === undefined) continue;
+    total++;
+    const iteration = currentIterationOf(record);
+    let reason: "not_ready" | "on_another_list" | "on_this_list" | "gate" | null = null;
+    if (iteration === null) reason = "not_ready";
+    else if (request.listId !== null && iteration.listId === request.listId)
+      reason = "on_this_list";
+    else if (iteration.listId !== null) reason = "on_another_list";
+    else if (iteration.progress !== "Ready") reason = "not_ready";
+    else if (isInPool(iteration)) takeableIterationIds.push(iteration.id);
+    else reason = "gate";
+    if (reason !== null) reasons.set(reason, [...(reasons.get(reason) ?? []), documentId]);
+  }
+  const limit = listItemLimitOf(session);
+  const currentSize =
+    request.listId === null
+      ? 0
+      : database.iterations.filter((item) => item.listId === request.listId).length;
+  const takeable = takeableIterationIds.length;
+  const overLimit = limit !== null && currentSize + takeable > limit;
+  return {
+    value: {
+      total,
+      takeable,
+      takeableIterationIds: overLimit ? [] : takeableIterationIds,
+      notTaken: [...reasons].map(([reason, documentIds]) => ({
+        reason: reason as "not_ready" | "on_another_list" | "on_this_list" | "gate",
+        count: documentIds.length,
+        documentIds: documentIds.slice(0, 50),
+      })),
+      limit,
+      overLimit,
+    },
+  };
 }
 
 function membersOf(listId: string): Iteration[] {
@@ -290,41 +383,32 @@ export function isHeldInReview(iteration: Iteration): boolean {
   );
 }
 
-function matchesPool(item: ListItem, query: PoolQuery): boolean {
-  const { categoryId, search } = query;
-  if (
-    categoryId !== undefined &&
-    !categoryLineageOf(database.categories, item.iteration.categoryId).includes(categoryId)
-  ) {
-    return false;
-  }
-
-  if (search === undefined) {
-    return true;
-  }
-
-  const needle = search.toLowerCase();
-  const { document, iteration } = item;
-  const texts = [document.title, document.catalogId, document.unit?.value, document.shelfMark];
-  return (
-    texts.some((text) => text?.toLowerCase().includes(needle)) ||
-    [iteration.id, document.id].some((id) => id.toLowerCase() === needle)
-  );
-}
-
 export function queryPool(
   query: PoolQuery,
   slice: Slice = { cursor: null, limit: listSliceSize },
+  session?: Session,
 ): PoolPage {
   // DOC-property-filter: the pool is read with `list.read`, which needs `iteration.read`.
   const properties = allPropertyDefinitions().filter(
     (definition) => definition.key !== pageCountKey,
   );
-  const propertyPredicates = propertyPredicatesOf(query.properties, properties);
+  const propertyPredicates =
+    session === undefined ? propertyPredicatesOf(query.properties, properties) : [];
+  const documentsMatching = new Set<string>();
+  if (session !== undefined) {
+    let cursor: string | null = null;
+    do {
+      const page = queryDocuments(session, query, { cursor, limit: 200 });
+      page.items.forEach((record) => {
+        documentsMatching.add(record.document.id);
+      });
+      cursor = page.nextCursor;
+    } while (cursor !== null);
+  }
   const ready = database.iterations
     .filter(isInPool)
     .flatMap((iteration) => itemOf(iteration) ?? [])
-    .filter((item) => matchesPool(item, query));
+    .filter((item) => session === undefined || documentsMatching.has(item.document.id));
   const matchingAllBut = (key: string | null) =>
     ready.filter((item) =>
       propertyPredicates.every((predicate) => predicate.key === key || predicate.matches(item)),
@@ -368,6 +452,16 @@ export function queryPool(
 export function createList(session: Session, draft: ListDraft): Outcome<ListDetail> {
   if (!hasPermission(session, "list.create")) {
     return { refusal: { status: 403, message: "You may not create lists" } };
+  }
+  const limit = listItemLimitOf(session);
+  if (limit !== null && new Set(draft.memberIds).size > limit) {
+    return {
+      refusal: {
+        status: 422,
+        code: "list.too_large",
+        message: "This list exceeds your role's item limit.",
+      },
+    };
   }
 
   const startsOn = draft.startsOn ?? today();
@@ -431,6 +525,16 @@ export function createList(session: Session, draft: ListDraft): Outcome<ListDeta
 export function saveList(session: Session, listId: string, draft: ListDraft): Outcome<ListDetail> {
   if (!hasPermission(session, "list.edit")) {
     return { refusal: { status: 403, message: "You may not edit lists" } };
+  }
+  const limit = listItemLimitOf(session);
+  if (limit !== null && new Set(draft.memberIds).size > limit) {
+    return {
+      refusal: {
+        status: 422,
+        code: "list.too_large",
+        message: "This list exceeds your role's item limit.",
+      },
+    };
   }
 
   const list = findReachableList(session, listId);

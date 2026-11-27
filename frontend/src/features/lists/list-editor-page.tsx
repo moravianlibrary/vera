@@ -6,13 +6,14 @@
 
 import { can, hasPermission } from "@vera/domain/permissions";
 import { useTranslation } from "react-i18next";
-import { Navigate, useParams, useSearchParams } from "react-router";
+import { Navigate, useLocation, useParams, useSearchParams } from "react-router";
 import { PageContent, PageHeader } from "@/components/layout/page-header";
 import { failureOf, QueryState } from "@/components/query-state";
 import { StatusNote } from "@/components/status-note";
 import { ListEditor } from "@/features/lists/list-editor";
 import { generationStartOf } from "@/features/lists/lists-view";
 import { useListQuery } from "@/features/lists/use-lists-query";
+import { takeListHandover } from "@/hooks/list-handover-storage";
 import { useSessionQuery } from "@/hooks/use-session-query";
 
 export function ListEditorPage() {
@@ -22,6 +23,11 @@ export function ListEditorPage() {
   const listQuery = useListQuery(listId);
   const { data: detail } = listQuery;
   const [params] = useSearchParams();
+  const { state } = useLocation();
+  const routeHandover = (state as { listHandover?: unknown } | null)?.listHandover;
+  const storedHandover = takeListHandover();
+  const handoverValue = routeHandover ?? storedHandover;
+  const handover = isListHandover(handoverValue) ? handoverValue : null;
 
   if (session === undefined) {
     return null;
@@ -39,6 +45,7 @@ export function ListEditorPage() {
         <ListEditor
           detail={null}
           start={generationStartOf(params)}
+          handover={handover}
           canOpenIntentions={can(session, "intention.read")}
         />
       </>
@@ -84,8 +91,28 @@ export function ListEditorPage() {
       <ListEditor
         key={detail.row.list.id}
         detail={detail}
+        handover={handover}
         canOpenIntentions={can(session, "intention.read")}
       />
     </>
+  );
+}
+
+function isListHandover(value: unknown): value is {
+  takeableIterationIds: string[];
+  notTaken: {
+    reason: "not_ready" | "on_another_list" | "on_this_list" | "gate";
+    count: number;
+    documentIds: string[];
+  }[];
+  query: import("@vera/contract/documents").DocumentQuery;
+} {
+  if (typeof value !== "object" || value === null) return false;
+  const candidate = value as Record<string, unknown>;
+  return (
+    Array.isArray(candidate.takeableIterationIds) &&
+    Array.isArray(candidate.notTaken) &&
+    typeof candidate.query === "object" &&
+    candidate.query !== null
   );
 }
