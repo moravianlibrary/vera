@@ -378,5 +378,11 @@
   "pluginActs.supplies": "Supplies: {{items}}",
   "pluginActs.configuredWith": "Configured with",
   "pluginActs.nothing": "nothing",
-  "pluginTable.type": "Type"
+  "pluginTable.type": "Type",
+  "instanceEditor.chooseReference": "Choose a record",
+  "instanceEditor.refusalConfigInvalid": "A configuration value is invalid.",
+  "instanceEditor.addRow": "Add row",
+  "instanceEditor.removeRow": "Remove",
+  "instanceEditor.validationNumber": "Enter a number.",
+  "instanceEditor.validationBoolean": "Choose true or false."
 }

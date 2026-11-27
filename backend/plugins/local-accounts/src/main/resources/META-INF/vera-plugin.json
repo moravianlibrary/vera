@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.local-accounts",
   "version": "1.1.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.7",
   "instances": {
     "max": 1
   },
@@ -29,7 +29,8 @@
       "help": {
         "en": "Set true or false, for example true.",
         "cs": "Zadejte true nebo false, například true."
-      }
+      },
+      "type": "boolean"
     },
     {
       "key": "password_min",
@@ -42,7 +43,8 @@
       "help": {
         "en": "Minimum number of characters, for example 12.",
         "cs": "Minimální počet znaků, například 12."
-      }
+      },
+      "type": "number"
     },
     {
       "key": "mail_channel",
@@ -55,6 +57,11 @@
       "help": {
         "en": "Delivery channel instance id, for example the configured mailer id.",
         "cs": "Identifikátor instance poštovního kanálu, například nastavený mailer."
+      },
+      "type": "reference",
+      "reference": {
+        "kind": "pluginInstance",
+        "pluginKind": "DeliveryChannel"
       }
     }
   ]

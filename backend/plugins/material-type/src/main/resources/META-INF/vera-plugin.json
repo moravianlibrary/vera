@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.material-type",
   "version": "1.2.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.7",
   "triggers": ["OnProposal"],
   "declares": {
     "properties": [],
@@ -26,7 +26,29 @@
       "help": {
         "en": "Rows mapping source values to targets, for example BK→book.",
         "cs": "Řádky mapující zdrojové hodnoty na cíle, například BK→kniha."
-      }
+      },
+      "type": "table",
+      "columns": [
+        {
+          "key": "materialType",
+          "label": {
+            "en": "Material type",
+            "cs": "Typ dokumentu"
+          },
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": {
+            "en": "Category",
+            "cs": "Kategorie"
+          },
+          "type": "reference",
+          "reference": {
+            "kind": "category"
+          }
+        }
+      ]
     }
   ]
 }

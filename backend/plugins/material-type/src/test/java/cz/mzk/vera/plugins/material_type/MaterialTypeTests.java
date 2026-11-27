@@ -29,7 +29,7 @@ class MaterialTypeTests {
 
     @Test
     void mapsCaseInsensitiveTypesWithEitherArrowAndProvidesAReason() {
-        PluginContext context = new TestContext(Map.of("table", "periodical→00000005-0000-7000-8000-000000000022, map -> 00000005-0000-7000-8000-000000000004"));
+        PluginContext context = new TestContext(Map.of("table", "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"));
         Optional<Suggestion> answer = new MaterialType().suggest(context,
                 new SuggestInput(new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
                         new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "PERIODICAL", null)));
@@ -41,7 +41,7 @@ class MaterialTypeTests {
 
     @Test
     void returnsNoSuggestionForAnUnmappedType() {
-        Optional<Suggestion> answer = new MaterialType().suggest(new TestContext(Map.of("table", "map→00000005-0000-7000-8000-000000000004")),
+        Optional<Suggestion> answer = new MaterialType().suggest(new TestContext(Map.of("table", "map->00000005-0000-7000-8000-000000000004")),
                 new SuggestInput(new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
                         new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null)));
 

@@ -12,6 +12,7 @@
 import type { InstanceSettings, PluginVersion } from "@vera/contract/plugins";
 import type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
 import type { ConfigField, Declarations, PluginKind, PluginTrigger } from "@vera/domain/plugins";
+import { configFieldSchema } from "@vera/domain/plugins";
 import seedBase from "../../../../seeds/base.json";
 
 export type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
@@ -134,7 +135,12 @@ for (const descriptor of fakeDescriptorFiles) {
 const seededFieldsByImplementation = new Map<string, Map<string, ConfigField>>(
   seedBase.collections.pluginImplementations.map((implementation) => [
     implementation.id,
-    new Map(implementation.versions[0]?.configFields.map((field) => [field.key, field]) ?? []),
+    new Map(
+      implementation.versions[0]?.configFields.map((field) => [
+        field.key,
+        configFieldSchema.parse(field),
+      ]) ?? [],
+    ),
   ]),
 );
 
@@ -149,6 +155,9 @@ function fields(implementationId: string, ...keys: readonly string[]): ConfigFie
       key,
       label: descriptorField.label,
       help: descriptorField.help,
+      ...(descriptorField.type === undefined ? {} : { type: descriptorField.type }),
+      ...(descriptorField.reference === undefined ? {} : { reference: descriptorField.reference }),
+      ...(descriptorField.columns === undefined ? {} : { columns: descriptorField.columns }),
       isSecret: source.endsWith("*"),
       isRequired: !source.endsWith("?"),
     };
@@ -488,6 +497,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "Usernames and passwords kept by VERA — for people with no institutional account.",
     {
       version: "1.0.0",
+      contractVersion: "1.7",
       maxInstances: 1,
       installedAt: "2026-01-15",
       triggers: ["OnLogin"],
@@ -636,7 +646,13 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "MaterialType",
     "Classifier",
     "Suggests a leaf by material type: periodicals and maps; a monograph needs its period.",
-    { version: "1.1.0", installedAt: "2026-10-07", triggers: ["OnProposal"], fields: ["table"] },
+    {
+      version: "1.1.0",
+      contractVersion: "1.7",
+      installedAt: "2026-10-07",
+      triggers: ["OnProposal"],
+      fields: ["table"],
+    },
   ),
   implementation(
     "cz.mzk.vera.entry-link",
@@ -1106,7 +1122,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "Local accounts",
     implementationId: "cz.mzk.vera.local-accounts",
     configuration: {
-      signup: "on",
+      signup: "true",
       password_min: "12",
       mail_channel: "00000010-0000-7000-8000-000000000016",
     },
@@ -1286,7 +1302,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     implementationId: "cz.mzk.vera.material-type",
     configuration: {
       table:
-        "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004",
+        "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004",
     },
     triggers: ["OnProposal"],
     settings: { kind: "Classifier", order: 2 },

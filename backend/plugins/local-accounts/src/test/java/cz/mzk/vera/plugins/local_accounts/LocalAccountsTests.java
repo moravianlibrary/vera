@@ -57,7 +57,7 @@ class LocalAccountsTests {
 
         @Override
         public Map<String, String> configuration() {
-            return Map.of("signup", "on", "password_min", "12", "mail_channel", "00000010-0000-7000-8000-000000000016");
+            return Map.of("signup", "true", "password_min", "12", "mail_channel", "00000010-0000-7000-8000-000000000016");
         }
 
         @Override

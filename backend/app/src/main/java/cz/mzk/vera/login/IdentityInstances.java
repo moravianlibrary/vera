@@ -88,7 +88,7 @@ public class IdentityInstances {
     public boolean canSignUp(Instance instance) {
         String channel = instance.configuration().path("mail_channel").asString(null);
         return "form".equals(instance.entry())
-                && "on".equals(instance.configuration().path("signup").asString())
+                && "true".equalsIgnoreCase(instance.configuration().path("signup").asString())
                 && channel != null
                 && dsl.fetchExists(dsl.selectOne().from(PLUGIN_INSTANCES.join(PLUGIN_IMPLEMENTATIONS)
                         .on(PLUGIN_INSTANCES.IMPLEMENTATION_ID.eq(PLUGIN_IMPLEMENTATIONS.ID)))

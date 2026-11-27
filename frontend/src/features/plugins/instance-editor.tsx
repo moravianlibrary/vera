@@ -24,6 +24,7 @@ import {
   defaultRequestLimit,
   requestLimitSchema,
 } from "@vera/contract/plugins";
+import { categoryPathOf, leafCategoriesOf } from "@vera/domain/categories";
 import type { Names } from "@vera/domain/names";
 import { namesToSave, textIn } from "@vera/domain/names";
 import type { EntryPoint, InstancePolicy } from "@vera/domain/plugins";
@@ -43,6 +44,7 @@ import { Field } from "@/components/classification-fields";
 import { FormDialog } from "@/components/dialogs/form-dialog";
 import { NamesField } from "@/components/fields/names-field";
 import { FieldError } from "@/components/iteration-dialogs";
+import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import {
@@ -52,12 +54,18 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import type { PluginNotice } from "@/features/plugins/plugin-acts";
 import { entryPointText } from "@/features/plugins/plugin-words";
 import { pluginInvalidations } from "@/features/plugins/use-plugins-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
-import { useRequestCustodiesQuery, useRolesQuery } from "@/hooks/use-reference-query";
+import {
+  useCategoriesQuery,
+  usePluginInstancesQuery,
+  useRequestCustodiesQuery,
+  useRolesQuery,
+} from "@/hooks/use-reference-query";
 import { interfaceLanguage } from "@/i18n/language";
 
 const noRole = "none";
@@ -124,6 +132,7 @@ export function refusalTextsFor(
     }),
     "plugin.name_taken": t("instanceEditor.refusalNameTaken"),
     "plugin.config_missing": t("instanceEditor.refusalConfigMissing"),
+    "plugin.config_invalid": t("instanceEditor.refusalConfigInvalid"),
     "plugin.user_claim_fixed": t("instanceEditor.refusalClaimFixed"),
     "plugin.last_identity": t("instanceEditor.refusalLastIdentity"),
     "plugin.contract": t("pluginsPage.refusalContract"),
@@ -186,7 +195,8 @@ function formSchemaOf(
     })
     .superRefine((values, context) => {
       for (const field of version.configFields) {
-        const isEmpty = (values.configuration[field.key] ?? "").trim() === "";
+        const value = values.configuration[field.key] ?? "";
+        const isEmpty = value.trim() === "";
         // A secret left blank keeps the one set; a new instance has none to keep.
         const isKept = field.isSecret && !isNew;
         if (field.isRequired && isEmpty && !isKept) {
@@ -194,6 +204,20 @@ function formSchemaOf(
             code: "custom",
             path: ["configuration", field.key],
             message: t("instanceEditor.validationRequired", { key: field.key }),
+          });
+        }
+        if (!isEmpty && field.type === "number" && !Number.isFinite(Number(value))) {
+          context.addIssue({
+            code: "custom",
+            path: ["configuration", field.key],
+            message: t("instanceEditor.validationNumber"),
+          });
+        }
+        if (!isEmpty && field.type === "boolean" && value !== "true" && value !== "false") {
+          context.addIssue({
+            code: "custom",
+            path: ["configuration", field.key],
+            message: t("instanceEditor.validationBoolean"),
           });
         }
       }
@@ -314,6 +338,8 @@ export function InstanceEditorDialog({
   const { t } = useTranslation("plugins");
   const id = useId();
   const { data: roles = [] } = useRolesQuery();
+  const { data: categories = [] } = useCategoriesQuery();
+  const { data: referenceInstances = [] } = usePluginInstancesQuery();
   const isCustody = implementation.kind === "Custody";
   const { data: custodies = [] } = useRequestCustodiesQuery({ isEnabled: isCustody });
   // ACCESS-fallback: it holds only what no rule placed, so no rule picks it.
@@ -455,6 +481,33 @@ export function InstanceEditorDialog({
               </legend>
               {version.configFields.map((field) => {
                 const isSet = instance?.secretsSet.includes(field.key) === true;
+                const path = `configuration.${field.key}` as const;
+                const reference = field.reference;
+                const choices =
+                  reference?.kind === "category"
+                    ? leafCategoriesOf(categories).map((category) => ({
+                        id: category.id,
+                        name: categoryPathOf(categories, category.id)
+                          .map((step) => textIn(step.names, interfaceLanguage()))
+                          .join(" / "),
+                      }))
+                    : reference?.kind === "pluginInstance"
+                      ? referenceInstances
+                          .filter((candidate) => {
+                            return (
+                              field.reference?.pluginKind === undefined ||
+                              candidate.kind === field.reference.pluginKind
+                            );
+                          })
+                          .map((candidate) => ({
+                            id: candidate.id,
+                            name: textIn(candidate.names, interfaceLanguage()),
+                          }))
+                      : reference?.kind === "role"
+                        ? roles.map((role) => ({ id: role.id, name: role.name }))
+                        : reference?.kind === "custody"
+                          ? custodies.map((custody) => ({ id: custody.id, name: custody.name }))
+                          : [];
                 return (
                   <div key={field.key} className="grid gap-1">
                     <Field
@@ -462,18 +515,166 @@ export function InstanceEditorDialog({
                       label={textIn(field.label, interfaceLanguage())}
                       hint={`${textIn(field.help, interfaceLanguage())}${field.isRequired ? "" : ` · ${t("instanceEditor.optional")}`}`}
                     >
-                      <Input
-                        id={`${id}-config-${field.key}`}
-                        className="font-mono text-xs"
-                        type={field.isSecret ? "password" : "text"}
-                        autoComplete="off"
-                        placeholder={
-                          field.isSecret && isSet
-                            ? t("instanceEditor.secretPlaceholder")
-                            : undefined
-                        }
-                        {...form.register(`configuration.${field.key}`)}
-                      />
+                      {field.type === "reference" ? (
+                        <Select
+                          value={form.watch(path) || undefined}
+                          onValueChange={(value) =>
+                            form.setValue(path, value, { shouldDirty: true })
+                          }
+                        >
+                          <SelectTrigger id={`${id}-config-${field.key}`}>
+                            <SelectValue placeholder={t("instanceEditor.chooseReference")} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {choices.map((choice) => (
+                              <SelectItem key={choice.id} value={choice.id}>
+                                {choice.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      ) : field.type === "boolean" ? (
+                        <Switch
+                          id={`${id}-config-${field.key}`}
+                          checked={form.watch(path) === "true"}
+                          onCheckedChange={(checked) =>
+                            form.setValue(path, String(checked), { shouldDirty: true })
+                          }
+                        />
+                      ) : field.type === "table" ? (
+                        (() => {
+                          const columns = field.columns ?? [];
+                          const rows = form
+                            .watch(path)
+                            .split("\n")
+                            .filter((row) => row !== "")
+                            .map((row) => row.split("->"));
+                          const saveRows = (next: string[][]) =>
+                            form.setValue(path, next.map((row) => row.join("->")).join("\n"), {
+                              shouldDirty: true,
+                            });
+                          return (
+                            <div className="grid gap-2">
+                              {rows.map((row, rowIndex) => (
+                                <div
+                                  key={`${field.key}-${row.join("->")}`}
+                                  className="grid gap-2 sm:grid-cols-[1fr_1fr_auto]"
+                                >
+                                  {columns.map((column, columnIndex) => {
+                                    const ref = column.reference;
+                                    const options =
+                                      ref?.kind === "category"
+                                        ? leafCategoriesOf(categories).map((category) => ({
+                                            id: category.id,
+                                            name: categoryPathOf(categories, category.id)
+                                              .map((step) =>
+                                                textIn(step.names, interfaceLanguage()),
+                                              )
+                                              .join(" / "),
+                                          }))
+                                        : ref?.kind === "pluginInstance"
+                                          ? referenceInstances
+                                              .filter(
+                                                (candidate) =>
+                                                  ref.pluginKind === undefined ||
+                                                  candidate.kind === ref.pluginKind,
+                                              )
+                                              .map((candidate) => ({
+                                                id: candidate.id,
+                                                name: textIn(candidate.names, interfaceLanguage()),
+                                              }))
+                                          : ref?.kind === "role"
+                                            ? roles.map((role) => ({
+                                                id: role.id,
+                                                name: role.name,
+                                              }))
+                                            : ref?.kind === "custody"
+                                              ? custodies.map((custody) => ({
+                                                  id: custody.id,
+                                                  name: custody.name,
+                                                }))
+                                              : [];
+                                    return ref === undefined ? (
+                                      <Input
+                                        key={column.key}
+                                        aria-label={textIn(column.label, interfaceLanguage())}
+                                        value={row[columnIndex] ?? ""}
+                                        onChange={(event) => {
+                                          const next = rows.map((item) => [...item]);
+                                          next[rowIndex][columnIndex] = event.target.value;
+                                          saveRows(next);
+                                        }}
+                                      />
+                                    ) : (
+                                      <Select
+                                        key={column.key}
+                                        value={row[columnIndex] || undefined}
+                                        onValueChange={(value) => {
+                                          const next = rows.map((item) => [...item]);
+                                          next[rowIndex][columnIndex] = value;
+                                          saveRows(next);
+                                        }}
+                                      >
+                                        <SelectTrigger
+                                          aria-label={textIn(column.label, interfaceLanguage())}
+                                        >
+                                          <SelectValue
+                                            placeholder={textIn(column.label, interfaceLanguage())}
+                                          />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                          {options.map((option) => (
+                                            <SelectItem key={option.id} value={option.id}>
+                                              {option.name}
+                                            </SelectItem>
+                                          ))}
+                                        </SelectContent>
+                                      </Select>
+                                    );
+                                  })}
+                                  <Button
+                                    type="button"
+                                    variant="outline"
+                                    size="sm"
+                                    onClick={() =>
+                                      saveRows(rows.filter((_, index) => index !== rowIndex))
+                                    }
+                                  >
+                                    {t("instanceEditor.removeRow")}
+                                  </Button>
+                                </div>
+                              ))}
+                              <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => saveRows([...rows, columns.map(() => "")])}
+                              >
+                                {t("instanceEditor.addRow")}
+                              </Button>
+                            </div>
+                          );
+                        })()
+                      ) : (
+                        <Input
+                          id={`${id}-config-${field.key}`}
+                          className="font-mono text-xs"
+                          type={
+                            field.isSecret
+                              ? "password"
+                              : field.type === "number"
+                                ? "number"
+                                : "text"
+                          }
+                          autoComplete="off"
+                          placeholder={
+                            field.isSecret && isSet
+                              ? t("instanceEditor.secretPlaceholder")
+                              : undefined
+                          }
+                          {...form.register(`configuration.${field.key}`)}
+                        />
+                      )}
                     </Field>
                     <FieldError
                       message={form.formState.errors.configuration?.[field.key]?.message}

@@ -61,7 +61,7 @@ export function signUp(instanceId: string, body: SignUp): Outcome<null> {
   const instance = localInstance(instanceId);
   if (
     instance === undefined ||
-    instance.configuration.signup !== "on" ||
+    instance.configuration.signup !== "true" ||
     instance.configuration.mail_channel === undefined
   )
     return refusal(404);

@@ -309,10 +309,58 @@ function storedConfigurationOf(
       continue;
     }
 
+    const invalid =
+      field.type === "number"
+        ? !Number.isFinite(Number(value))
+        : field.type === "boolean"
+          ? value !== "true" && value !== "false"
+          : field.type === "reference"
+            ? !referenceExists(field.reference, value)
+            : field.type === "table"
+              ? value.split("\n").some((row) => {
+                  if (row.trim() === "") return false;
+                  const cells = row.split("->");
+                  return (
+                    cells.length !== field.columns?.length ||
+                    field.columns.some(
+                      (column, index) =>
+                        column.reference !== undefined &&
+                        !referenceExists(column.reference, cells[index]?.trim() ?? ""),
+                    )
+                  );
+                })
+              : false;
+    if (invalid) {
+      return {
+        refusal: { status: 422, message: `${field.key} is invalid`, code: "plugin.config_invalid" },
+      };
+    }
+
     configuration[field.key] = value;
   }
 
   return { value: configuration };
+}
+
+function referenceExists(
+  reference: { kind: string; pluginKind?: string } | undefined,
+  id: string,
+): boolean {
+  if (reference === undefined) return false;
+  if (reference.kind === "category") return database.categories.some((item) => item.id === id);
+  if (reference.kind === "custody") return database.requestCustodies.some((item) => item.id === id);
+  if (reference.kind === "role") return database.roles.some((item) => item.id === id);
+  if (reference.kind === "pluginInstance")
+    return database.pluginInstances.some((item) => {
+      const implementation = database.pluginImplementations.find(
+        (candidate) => candidate.id === item.implementationId,
+      );
+      return (
+        item.id === id &&
+        (reference.pluginKind === undefined || implementation?.kind === reference.pluginKind)
+      );
+    });
+  return false;
 }
 
 function draftRefusal(

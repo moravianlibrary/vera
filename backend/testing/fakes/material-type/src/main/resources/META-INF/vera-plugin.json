@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.material-type",
   "version": "1.1.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.7",
   "triggers": ["OnProposal"],
   "declares": {
     "properties": [],
@@ -26,7 +26,29 @@
       "help": {
         "en": "Configure type mapping for this plugin.",
         "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
-      }
+      },
+      "type": "table",
+      "columns": [
+        {
+          "key": "materialType",
+          "label": {
+            "en": "Material type",
+            "cs": "Typ dokumentu"
+          },
+          "type": "text"
+        },
+        {
+          "key": "category",
+          "label": {
+            "en": "Category",
+            "cs": "Kategorie"
+          },
+          "type": "reference",
+          "reference": {
+            "kind": "category"
+          }
+        }
+      ]
     }
   ]
 }

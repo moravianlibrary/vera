@@ -253,6 +253,26 @@ class PluginTests {
     }
 
     @Test
+    void refusesInvalidTypedConfigurationValues() throws Exception {
+        ObjectNode body = mapper.createObjectNode();
+        body.set("names", mapper.readTree("{\"cs\":\"Místní účty\",\"en\":\"Local accounts\"}"));
+        body.set("configuration", mapper.readTree("{\"signup\":\"true\",\"password_min\":\"many\",\"mail_channel\":\"00000010-0000-7000-8000-000000000016\"}"));
+        body.set("settings", mapper.readTree("{\"kind\":\"Identity\",\"labels\":{\"cs\":\"Přihlásit se účtem VERA\",\"en\":\"Log in with a VERA account\"},\"order\":3,\"userIdClaim\":\"username\",\"defaultRoleId\":\"reader\",\"matchByEmail\":false,\"mappings\":[]}"));
+        body.set("policy", mapper.readTree("{\"tiers\":[],\"copyStates\":[],\"agent\":null}"));
+        body.set("catalogBases", mapper.createArrayNode());
+        body.putNull("requestLimit");
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000024")
+                .header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON).body(body).exchange()
+                .expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("plugin.config_invalid");
+
+        ((ObjectNode) body.path("configuration")).put("password_min", "12");
+        ((ObjectNode) body.path("configuration")).put("mail_channel", "00000010-0000-7000-8000-000000000001");
+        client.put().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000024")
+                .header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON).body(body).exchange()
+                .expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("plugin.config_invalid");
+    }
+
+    @Test
     void matchesImpactEnableDisableAndRunRecording() throws Exception {
         for (int index : List.of(0, 1, 2, 3, 4, 6, 8, 12, 13)) {
             JsonNode call = call("instance-enable-disable-impact-and-run", index);
