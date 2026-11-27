@@ -4,6 +4,7 @@ spring:
     username: ${VERA_DB_USER:vera}
     password: ${VERA_DB_PASSWORD:vera}
     hikari:
+      connection-init-sql: "SET lock_timeout = '${vera.db.lock-timeout}'; SET statement_timeout = '${vera.db.statement-timeout}'"
       data-source-properties:
         stringtype: unspecified
   liquibase:
@@ -23,6 +24,9 @@ management:
 server:
   port: ${VERA_PORT:8081}
 vera:
+  db:
+    lock-timeout: ${VERA_DB_LOCK_TIMEOUT:3s}
+    statement-timeout: ${VERA_DB_STATEMENT_TIMEOUT:30s}
   public-url: ${VERA_PUBLIC_URL:}
   watchlists:
     link-key: ${VERA_WATCHLIST_LINK_KEY:}

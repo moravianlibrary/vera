@@ -21,6 +21,7 @@
   "forbidden.text": "Your roles do not include it. Ask an administrator if you need it.",
   "unavailable.title": "VERA is not available right now",
   "unavailable.text": "The server did not answer. Nothing you saved is lost; try again in a moment.",
+  "unavailable.outage": "VERA is briefly unavailable. Try again in a moment.",
   "crash.title": "Something went wrong",
   "crash.text": "This page stopped working. Reload it, or copy the details for whoever looks after VERA.",
   "crash.reload": "Reload",

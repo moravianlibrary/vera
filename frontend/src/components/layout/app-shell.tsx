@@ -110,7 +110,14 @@ export function AppShell() {
   }
 
   if (error !== null) {
-    return <ServiceUnavailablePage onRetry={() => void refetch()} />;
+    return (
+      <ServiceUnavailablePage
+        onRetry={() => void refetch()}
+        outage={
+          error instanceof ApiError && error.status === 503 && error.problem?.code === "unavailable"
+        }
+      />
+    );
   }
 
   return (

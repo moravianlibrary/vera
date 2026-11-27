@@ -14,7 +14,6 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Disabled;
 import net.jqwik.api.Arbitraries;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
@@ -27,9 +26,12 @@ class JqCustodyTests {
             "A title", "Periodical", null);
 
     @Property(tries = 100)
-    @Disabled("expr=\".document.type ==\" throws IllegalArgumentException instead of a plugin API refusal.")
     void mutatedRecordedExpressionAnswersHaveAPluginOutcome(@ForAll("expressionMutations") String expression) {
-        evaluate(expression, "00000004-0000-7000-8000-000000000001");
+        try {
+            evaluate(expression, "00000004-0000-7000-8000-000000000001");
+        } catch (cz.mzk.vera.plugin.custody.CustodyRefused refused) {
+            assertEquals("plugin.config_invalid", refused.code());
+        }
     }
 
     @Provide net.jqwik.api.Arbitrary<String> expressionMutations() {
@@ -74,8 +76,8 @@ class JqCustodyTests {
     }
 
     @Test
-    void invalidExpressionFailsTheCall() {
-        assertThrows(IllegalArgumentException.class, () ->
+    void invalidExpressionIsARefusedPluginOutcome() {
+        assertThrows(cz.mzk.vera.plugin.custody.CustodyRefused.class, () ->
                 evaluate(".document.type ==", "00000004-0000-7000-8000-000000000001"));
     }
 

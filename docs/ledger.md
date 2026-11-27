@@ -301,6 +301,16 @@ Found on 2026-11-27 by the plugin properties (L106b): an expression that does no
 the plugin API's *refused* outcome; saving the instance should refuse it too. The property waits
 `@Disabled`. → backend.
 
+### L112: A plugin checks its own configuration when an instance is saved
+
+Found on 2026-11-27 while building L111: VERA checks an instance's configuration only against the
+descriptor's fields (present, required, secret), so a JqCustody expression that does not parse,
+an unreachable URL or a malformed table is saved and fails at its first call. The plugin API
+should let an implementation check a configuration (an optional `check(configuration)` answering
+field errors), and saving an instance refuse it 422 `plugin.config_invalid` with those errors;
+the shipped plugins implement it where they parse something (JqCustody, MaterialType,
+ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
@@ -373,6 +383,11 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-11-27
 
+- **L108:** database connection failures answer 503 `unavailable` with `Retry-After`, and the
+  client names the outage.
+- **L109:** PostgreSQL lock and statement timeouts answer 503 `unavailable` within their bounds.
+- **L111:** JqCustody answers a broken jq expression with the plugin API's *refused* outcome
+  (`plugin.config_invalid`) instead of throwing; refusing it on save waits for L112.
 - **L107:** what the first fuzz run found: every error answer is a problem (`/error` answers
   through it, 401 carries `unauthenticated`), `GET /api/access/roles/{id}/impact` exists, a NUL
   character, an empty query parameter name, a number beyond 64 bits and unknown keys in the

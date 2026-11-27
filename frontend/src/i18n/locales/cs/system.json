@@ -21,6 +21,7 @@
   "forbidden.text": "Vaše role ji nezahrnují. Pokud ji potřebujete, obraťte se na správce.",
   "unavailable.title": "VERA teď není dostupná",
   "unavailable.text": "Server neodpověděl. Nic uloženého se neztratilo; zkuste to za chvíli znovu.",
+  "unavailable.outage": "VERA je na chvíli nedostupná. Zkuste to za okamžik znovu.",
   "crash.title": "Něco se pokazilo",
   "crash.text": "Tato stránka přestala fungovat. Načtěte ji znovu, nebo zkopírujte podrobnosti pro toho, kdo se o VERA stará.",
   "crash.reload": "Načíst znovu",
