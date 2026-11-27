@@ -1,15 +1,27 @@
 {
   "implementation": "cz.mzk.vera.marc-comparator",
   "version": "1.0.0",
-  "contractVersion": "1.3",
+  "contractVersion": "1.6",
   "triggers": ["OnIngest", "OnSchedule", "OnDemand"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
     "rawStates": [],
     "rules": [
-      { "code": "match-poor", "label": "Poor match with another catalog" },
-      { "code": "validator:kramerius_links", "label": "Kramerius links are valid" }
+      {
+        "code": "match-poor",
+        "label": {
+          "en": "Poor match with another catalog",
+          "cs": "Slabá shoda s jiným katalogem"
+        }
+      },
+      {
+        "code": "validator:kramerius_links",
+        "label": {
+          "en": "Kramerius links are valid",
+          "cs": "Odkazy Krameria jsou platné"
+        }
+      }
     ],
     "agent": null,
     "generatorClass": null,
@@ -18,12 +30,96 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "api_url", "isSecret": false, "isRequired": true },
-    { "key": "email", "isSecret": false, "isRequired": true },
-    { "key": "password", "isSecret": true, "isRequired": true },
-    { "key": "base_map", "isSecret": false, "isRequired": false },
-    { "key": "poor_below", "isSecret": false, "isRequired": false },
-    { "key": "wait", "isSecret": false, "isRequired": false },
-    { "key": "poll", "isSecret": false, "isRequired": false }
+    {
+      "key": "api_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "API URL",
+        "cs": "URL API"
+      },
+      "help": {
+        "en": "Service endpoint, for example https://api.example.org.",
+        "cs": "Adresa služby, například https://api.example.cz."
+      }
+    },
+    {
+      "key": "email",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Account email",
+        "cs": "E-mail účtu"
+      },
+      "help": {
+        "en": "Service account address, for example vera@example.org.",
+        "cs": "Adresa servisního účtu, například vera@example.cz."
+      }
+    },
+    {
+      "key": "password",
+      "isSecret": true,
+      "isRequired": true,
+      "label": {
+        "en": "Account password",
+        "cs": "Heslo účtu"
+      },
+      "help": {
+        "en": "Service account password, for example a secret stored outside source control.",
+        "cs": "Heslo servisního účtu, například tajemství uložené mimo správu verzí."
+      }
+    },
+    {
+      "key": "base_map",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Catalog base mapping",
+        "cs": "Mapování základu katalogu"
+      },
+      "help": {
+        "en": "Map service codes to catalog bases, for example MZK01=BOA001.",
+        "cs": "Mapujte kódy služeb na základy katalogů, například MZK01=BOA001."
+      }
+    },
+    {
+      "key": "poor_below",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Poor match threshold",
+        "cs": "Práh slabé shody"
+      },
+      "help": {
+        "en": "Scores below this value are poor matches, for example 0.7.",
+        "cs": "Skóre pod touto hodnotou jsou slabé shody, například 0.7."
+      }
+    },
+    {
+      "key": "wait",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Wait between requests",
+        "cs": "Čekání mezi požadavky"
+      },
+      "help": {
+        "en": "Delay between requests, for example 1s.",
+        "cs": "Prodleva mezi požadavky, například 1s."
+      }
+    },
+    {
+      "key": "poll",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Poll interval",
+        "cs": "Interval kontroly"
+      },
+      "help": {
+        "en": "Time between status checks, for example 5s.",
+        "cs": "Doba mezi kontrolami stavu, například 5s."
+      }
+    }
   ]
 }

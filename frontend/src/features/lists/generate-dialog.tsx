@@ -31,6 +31,7 @@ import { GenerationReport, generatorClassLabels } from "@/features/lists/generat
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useCategoriesQuery } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { formatCount, formatPages } from "@/lib/format-number";
 
 interface GenerateState {
@@ -361,7 +362,7 @@ function PreviewStep({ draft }: { draft: GenerationDraft }) {
             <li key={item.iteration.id} className="flex items-start gap-3 px-3 py-2">
               <span className="min-w-0 flex-1">
                 <span className="block leading-snug font-medium">{item.document.title}</span>
-                <span className="block text-xs text-muted-foreground">{reason}</span>
+                <span className="block text-xs text-muted-foreground">{textForViewer(reason)}</span>
               </span>
               <span className="shrink-0 text-xs tabular-nums">
                 {item.pages === null ? "—" : formatPages(item.pages)}

@@ -1,16 +1,11 @@
 {
   "implementation": "cz.mzk.vera.issnharvester",
   "version": "1.0.4",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnSchedule",
-    "OnDemand"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnSchedule", "OnDemand"],
   "declares": {
     "properties": [],
-    "identifierTypes": [
-      "ISSN"
-    ],
+    "identifierTypes": ["ISSN"],
     "rawStates": [],
     "rules": [],
     "agent": {
@@ -26,17 +21,41 @@
     {
       "key": "region",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Region",
+        "cs": "Oblast"
+      },
+      "help": {
+        "en": "Configure region for this plugin.",
+        "cs": "Nastavte položku oblast pro tento zásuvný modul."
+      }
     },
     {
       "key": "since",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Start date",
+        "cs": "Počáteční datum"
+      },
+      "help": {
+        "en": "Configure start date for this plugin.",
+        "cs": "Nastavte položku počáteční datum pro tento zásuvný modul."
+      }
     },
     {
       "key": "max",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Maximum items",
+        "cs": "Maximum položek"
+      },
+      "help": {
+        "en": "Configure maximum items for this plugin.",
+        "cs": "Nastavte položku maximum položek pro tento zásuvný modul."
+      }
     }
   ]
 }

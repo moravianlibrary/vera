@@ -448,7 +448,7 @@ class RecordsSeedLoader {
                     .set(ITERATIONS.FORMER_LIST_NAME, nullableString(row, "formerListName"))
                     .set(ITERATIONS.RESTRICTION_RULE, nullableString(restriction, "rule"))
                     .set(ITERATIONS.RESTRICTION_PUBLIC_TEXT, nullableJson(restriction, "publicText"))
-                    .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, nullableString(restriction, "internalText"))
+                    .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, nullableJson(restriction, "internalText"))
                     .set(ITERATIONS.RESTRICTION_FOUND_AT, nullableInstant(restriction, "foundAt"))
                     .set(ITERATIONS.OVERRIDE_ACTOR_ID, nullableString(override, "actorId"))
                     .set(ITERATIONS.OVERRIDE_AT, nullableInstant(override, "at"))
@@ -472,8 +472,8 @@ class RecordsSeedLoader {
                         .set(ITERATION_DEFECTS.INSTANCE_ID, string(defect, "instanceId"))
                         .set(ITERATION_DEFECTS.RULE_CODE, string(defect, "ruleCode"))
                         .set(ITERATION_DEFECTS.SUBJECT, string(defect, "subject"))
-                        .set(ITERATION_DEFECTS.PUBLIC_TEXT, string(defect, "publicText"))
-                        .set(ITERATION_DEFECTS.INTERNAL_TEXT, string(defect, "internalText"))
+                        .set(ITERATION_DEFECTS.PUBLIC_TEXT, JSONB.valueOf(defect.path("publicText").toString()))
+                        .set(ITERATION_DEFECTS.INTERNAL_TEXT, JSONB.valueOf(defect.path("internalText").toString()))
                         .set(ITERATION_DEFECTS.FIRST_SEEN_AT, instant(defect, "firstSeenAt"))
                         .execute();
             }

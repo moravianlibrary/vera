@@ -243,7 +243,7 @@ function previewFor(
                   {
                     forbidden: true,
                     until: null,
-                    why: restriction.internalText ?? restriction.rule,
+                    why: restriction.internalText ?? { en: restriction.rule, cs: restriction.rule },
                   },
                 ],
         }

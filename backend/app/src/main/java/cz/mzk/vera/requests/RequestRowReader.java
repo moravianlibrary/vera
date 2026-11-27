@@ -20,6 +20,7 @@ import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.Table;
 import org.springframework.stereotype.Repository;
+import tools.jackson.databind.json.JsonMapper;
 
 // VIEW-requests; DOC-property-visibility; LOG-where-read: batch-read rows, their asks and history.
 @Repository
@@ -29,14 +30,16 @@ public class RequestRowReader {
     private final DocumentRecords records;
     private final DocumentRedaction redaction;
     private final DocumentHistory history;
+    private final JsonMapper json;
 
     public RequestRowReader(DSLContext dsl, RequestRows rows, DocumentRecords records,
-            DocumentRedaction redaction, DocumentHistory history) {
+            DocumentRedaction redaction, DocumentHistory history, JsonMapper json) {
         this.dsl = dsl;
         this.rows = rows;
         this.records = records;
         this.redaction = redaction;
         this.history = history;
+        this.json = json;
     }
 
     public Map<String, Map<String, Object>> rowsOf(Collection<String> documentIds, HeldScopes held) {
@@ -105,7 +108,7 @@ public class RequestRowReader {
                     classifier.put("name", row.get(PLUGIN_INSTANCES.NAME));
                     Map<String, Object> suggestion = new LinkedHashMap<>();
                     suggestion.put("categoryId", row.get(REQUEST_SUGGESTIONS.CATEGORY_ID));
-                    suggestion.put("reason", row.get(REQUEST_SUGGESTIONS.REASON));
+                    suggestion.put("reason", json.readTree(row.get(REQUEST_SUGGESTIONS.REASON).data()));
                     suggestion.put("classifier", classifier);
                     result.put(row.get(REQUEST_SUGGESTIONS.REQUEST_ID), suggestion);
                 });

@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.priority-then-mix",
   "version": "1.2.0",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,7 +15,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "tolerance", "isSecret": false, "isRequired": true },
-    { "key": "order", "isSecret": false, "isRequired": true }
+    {
+      "key": "tolerance",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Tolerance",
+        "cs": "Tolerance"
+      },
+      "help": {
+        "en": "Configure tolerance for this plugin.",
+        "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "order",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Order",
+        "cs": "Pořadí"
+      },
+      "help": {
+        "en": "Configure order for this plugin.",
+        "cs": "Nastavte položku pořadí pro tento zásuvný modul."
+      }
+    }
   ]
 }

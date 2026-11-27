@@ -31,7 +31,7 @@ export interface CatalogBase {
   opacUrl: string;
 }
 export interface PhotoFake {
-  seen: string;
+  seen: PhotoReading["seen"];
   read: PhotoReading["read"];
   best: string;
   near: string;
@@ -287,14 +287,20 @@ export function readPhoto(
       candidates: [
         ...(best === undefined
           ? []
-          : [{ catalogId: best.catalogId, title: best.title, why: "title and author match" }]),
+          : [
+              {
+                catalogId: best.catalogId,
+                title: best.title,
+                why: { en: "title and author match", cs: "shoda názvu a autora" },
+              },
+            ]),
         ...(near === undefined
           ? []
           : [
               {
                 catalogId: near.catalogId,
                 title: near.title,
-                why: "bound with it: the same shelf",
+                why: { en: "bound with it: the same shelf", cs: "svázáno s ním: stejná signatura" },
               },
             ]),
       ],

@@ -8,7 +8,7 @@ viewer's language, *or in the other one*. That holds only while there are two la
 texts plugins supply (defects, rule labels, the reason a restriction, a classifier or a list
 generator gives, what a photo reading says, the labels and help of configuration fields) are in
 the one language their author wrote, so a Czech reader sees English
-([L97](../ledger.md#l97-plugin-texts-are-in-one-language)).
+([L97](../ledger.md#built-2026-11-27)).
 
 **Decision.**
 - **A text held in several languages is a map of language to text**, with any number of

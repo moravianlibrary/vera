@@ -1,1 +1,61 @@
-{"implementation":"cz.mzk.vera.local-accounts","version":"1.0.0","contractVersion":"1.5","instances":{"max":1},"triggers":["OnLogin"],"declares":{"properties":[],"identifierTypes":[],"rawStates":[],"rules":[],"agent":null,"generatorClass":null,"channelInterface":null,"operations":[],"loginEntry":"Form"},"configFields":[{"key":"signup","isSecret":false,"isRequired":true},{"key":"password_min","isSecret":false,"isRequired":true}]}
+{
+  "implementation": "cz.mzk.vera.local-accounts",
+  "version": "1.0.0",
+  "contractVersion": "1.6",
+  "instances": {
+    "max": 1
+  },
+  "triggers": ["OnLogin"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": "Form"
+  },
+  "configFields": [
+    {
+      "key": "signup",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Allow signup",
+        "cs": "Povolit registraci"
+      },
+      "help": {
+        "en": "Configure allow signup for this plugin.",
+        "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "password_min",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Minimum password length",
+        "cs": "Minimální délka hesla"
+      },
+      "help": {
+        "en": "Configure minimum password length for this plugin.",
+        "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "mail_channel",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Mail Channel",
+        "cs": "Poštovní kanál"
+      },
+      "help": {
+        "en": "Configure mail channel for this plugin.",
+        "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+      }
+    }
+  ]
+}

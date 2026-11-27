@@ -420,7 +420,7 @@ describe("generating a draft", () => {
 
     expect(draft.picks.length).toBeGreaterThan(0);
     expect(draft.picks.every(({ item }) => poolIds.has(item.iteration.id))).toBe(true);
-    expect(draft.picks.every(({ reason }) => reason.includes("priority · asked"))).toBe(true);
+    expect(draft.picks.every(({ reason }) => reason.en.includes("priority · asked"))).toBe(true);
     expect(draft.provenance).toMatchObject({
       intentionId: "00000007-0000-7000-8000-000000000004",
       generator: "PriorityThenMix 1.2.0",
@@ -484,7 +484,7 @@ describe("generating a draft", () => {
       allocation: null,
     });
 
-    expect(draft.picks.some(({ reason }) => reason.includes("priority · asked"))).toBe(false);
+    expect(draft.picks.some(({ reason }) => reason.en.includes("priority · asked"))).toBe(false);
   });
 
   it("records the generation when the draft is saved", async () => {

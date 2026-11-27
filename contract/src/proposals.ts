@@ -5,6 +5,7 @@
 
 import { batchSchema, existingCopySchema, prioritySchema } from "@vera/domain/entities";
 import { identifierTypeRuleSchema, identifierTypeSchema } from "@vera/domain/identifiers";
+import { languageTextSchema } from "@vera/domain/language-text";
 import { z } from "zod";
 import { recordStatusSchema } from "./documents";
 
@@ -36,7 +37,9 @@ const found = {
 const proposalPreview = z.object({
   copies: z.array(existingCopySchema.pick({ source: true, state: true, link: true })).nullable(),
   restrictions: z
-    .array(z.object({ forbidden: z.boolean(), until: z.string().nullable(), why: z.string() }))
+    .array(
+      z.object({ forbidden: z.boolean(), until: z.string().nullable(), why: languageTextSchema }),
+    )
     .nullable()
     .optional(),
 });
@@ -147,13 +150,19 @@ export const recordLinkReadingSchema = z.object({ catalogId: z.string() });
 // one is picked.
 export const photoReadingSchema = z.object({
   // "a catalog card", "a cover".
-  seen: z.string(),
+  seen: languageTextSchema,
   read: z.array(
-    z.object({ label: z.string(), value: z.string(), confidence: z.number().min(0).max(1) }),
+    z.object({
+      label: languageTextSchema,
+      value: z.string(),
+      confidence: z.number().min(0).max(1),
+    }),
   ),
   // Whether any identifier was on it; otherwise it was matched by its text.
   hasIdentifiers: z.boolean(),
-  candidates: z.array(z.object({ catalogId: z.string(), title: z.string(), why: z.string() })),
+  candidates: z.array(
+    z.object({ catalogId: z.string(), title: z.string(), why: languageTextSchema }),
+  ),
 });
 
 export type PhotoReading = z.infer<typeof photoReadingSchema>;

@@ -1,10 +1,15 @@
 {
   "implementation": "cz.mzk.vera.shelf-mark-to-size",
   "version": "1.1.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnIngest", "OnRecordChange", "OnSchedule"],
   "declares": {
-    "properties": [{ "key": "size", "tier": 50 }],
+    "properties": [
+      {
+        "key": "size",
+        "tier": 50
+      }
+    ],
     "identifierTypes": [],
     "rawStates": [],
     "rules": [],
@@ -15,7 +20,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "table", "isSecret": false, "isRequired": false },
-    { "key": "tier", "isSecret": false, "isRequired": false }
+    {
+      "key": "table",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Mapping table",
+        "cs": "Mapovací tabulka"
+      },
+      "help": {
+        "en": "Rows mapping source values to targets, for example BK→book.",
+        "cs": "Řádky mapující zdrojové hodnoty na cíle, například BK→kniha."
+      }
+    },
+    {
+      "key": "tier",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Property tier",
+        "cs": "Úroveň vlastnosti"
+      },
+      "help": {
+        "en": "Priority tier for this source, for example 50.",
+        "cs": "Priorita tohoto zdroje, například 50."
+      }
+    }
   ]
 }

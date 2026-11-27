@@ -748,14 +748,17 @@ describe("uploading a package", () => {
           {
             kind: "rule",
             name: "R12",
-            label: "shelf mark present",
+            label: { cs: "signatura je uvedena", en: "shelf mark present" },
           },
         ],
         retired: [
           {
             kind: "rule",
             name: "R11",
-            label: "extent matches what was delivered",
+            label: {
+              cs: "rozsah odpovídá dodanému dokumentu",
+              en: "extent matches what was delivered",
+            },
           },
         ],
       },

@@ -5,6 +5,7 @@
 
 import type { Language } from "@vera/contract/user-settings";
 import { languages } from "@vera/contract/user-settings";
+import { textIn } from "@vera/domain/names";
 import { i18n } from "@/i18n";
 
 // Each language named in itself, as a picker offers it.
@@ -104,4 +105,10 @@ export function languageToSave(
 // The language the interface speaks now, for names held in each language (UI-names).
 export function interfaceLanguage(): Language {
   return i18n.language === "cs" ? "cs" : "en";
+}
+
+export function textForViewer(
+  texts: string | Readonly<Record<string, string | undefined>>,
+): string {
+  return typeof texts === "string" ? texts : textIn(texts, interfaceLanguage());
 }

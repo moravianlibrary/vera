@@ -332,7 +332,7 @@ describe("ProposeDialog", () => {
         isAskedBefore: false,
         preview: {
           copies: [{ source: "Kramerius", state: "Published", link: "https://example.test/read" }],
-          restrictions: [{ forbidden: true, until: "2030-01-01", why: "Rights" }],
+          restrictions: [{ forbidden: true, until: "2030-01-01", why: { en: "Rights" } }],
         },
       },
     ]);

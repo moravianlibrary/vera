@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.mailto-message",
   "version": "1.1.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -14,5 +14,19 @@
     "operations": [],
     "loginEntry": null
   },
-  "configFields": [{ "key": "cc_sender", "isSecret": false, "isRequired": true }]
+  "configFields": [
+    {
+      "key": "cc_sender",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Copy sender",
+        "cs": "Kopírovat odesílatele"
+      },
+      "help": {
+        "en": "Set true to copy the sender, for example true.",
+        "cs": "Nastavte true pro kopii odesílatele, například true."
+      }
+    }
+  ]
 }

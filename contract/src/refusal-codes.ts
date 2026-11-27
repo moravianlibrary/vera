@@ -104,6 +104,7 @@ export const refusalCodes = [
   "plugin.config_unknown",
   "plugin.contract",
   "plugin.disabled",
+  "plugin.english_text_required",
   "plugin.identifier",
   "plugin.identifier_taken",
   "plugin.instance_limit",

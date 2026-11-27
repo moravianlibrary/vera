@@ -17,7 +17,16 @@ export function otherLanguage(language: "cs" | "en"): "cs" | "en" {
 }
 
 export function nameIn(names: Names, language: "cs" | "en"): string {
-  return names[language] ?? names[language === "cs" ? "en" : "cs"] ?? "";
+  return textIn(names, language);
+}
+
+export function textIn(
+  texts: Readonly<Record<string, string | undefined>>,
+  language: string,
+): string {
+  return (
+    texts[language] ?? texts.en ?? Object.values(texts).find((text) => text !== undefined) ?? ""
+  );
 }
 
 export function namesAfterEdit(names: Names, language: "cs" | "en", value: string): Names {

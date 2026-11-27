@@ -125,9 +125,9 @@ tasks.register("pluginPackages") {
         val catalog = project(":testing:fakes:catalog-validity").tasks.named<Jar>("jar").get().archiveFile.get().asFile
         val registry = project(":testing:fakes:kramerius-registry").tasks.named<Jar>("jar").get().archiveFile.get().asFile
         packageJar(catalog, outputDir.resolve("catalog-validity-3.1.0.jar"), "3.1.0",
-            """[{"code":"R03","label":"title well-formed"},{"code":"R07","label":"publication year resolvable"},{"code":"R11","label":"extent matches what was delivered","reads":["page_count"]}]""")
+            """[{"code":"R03","label":{"en":"title well-formed","cs":"název má správný tvar"}},{"code":"R07","label":{"en":"publication year resolvable","cs":"rok vydání lze určit"}},{"code":"R11","label":{"en":"extent matches what was delivered","cs":"rozsah odpovídá dodanému dokumentu"},"reads":["page_count"]}]""")
         packageJar(catalog, outputDir.resolve("catalog-validity-3.2.0.jar"), "3.2.0",
-            """[{"code":"R03","label":"title well-formed"},{"code":"R07","label":"publication year resolvable"},{"code":"R12","label":"shelf mark present"}]""")
+            """[{"code":"R03","label":{"en":"title well-formed","cs":"název má správný tvar"}},{"code":"R07","label":{"en":"publication year resolvable","cs":"rok vydání lze určit"}},{"code":"R12","label":{"en":"shelf mark present","cs":"signatura je uvedena"}}]""")
         packageJar(registry, outputDir.resolve("kramerius-registry-1.9.0.jar"), "1.9.0")
         packageJar(null, outputDir.resolve("unknown-plugin.jar"), null)
     }

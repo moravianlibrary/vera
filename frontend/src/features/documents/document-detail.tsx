@@ -84,6 +84,7 @@ import {
   useUsersQuery,
 } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { formatCalendarDay, formatLongDay } from "@/lib/format-date";
 import { formatCount } from "@/lib/format-number";
 import { joinDetails } from "@/lib/join-details";
@@ -384,7 +385,9 @@ function DefectsCard({ iteration, session }: { iteration: Iteration; session: Se
             {references.pluginInstances(defect.instanceId)} {defect.ruleCode}
           </b>{" "}
           <Muted>{defect.subject}</Muted>
-          <div className="text-muted-foreground">{defect.internalText ?? defect.publicText}</div>
+          <div className="text-muted-foreground">
+            {textForViewer(defect.internalText ?? defect.publicText)}
+          </div>
         </DetailRow>
       ))}
       {validation === "Denied" && (
@@ -956,9 +959,11 @@ function MyDocumentsStaffExtras({ detail, session }: DocumentDetailPaneProps) {
           {stopped.map((reason) => (
             <DetailRow key={`${reason.publicText}-${reason.internalText ?? ""}`}>
               <div>
-                <div>{reason.publicText}</div>
+                <div>{textForViewer(reason.publicText)}</div>
                 {reason.internalText !== null && (
-                  <div className="mt-1 text-muted-foreground">{reason.internalText}</div>
+                  <div className="mt-1 text-muted-foreground">
+                    {reason.internalText === null ? "" : textForViewer(reason.internalText)}
+                  </div>
                 )}
               </div>
             </DetailRow>

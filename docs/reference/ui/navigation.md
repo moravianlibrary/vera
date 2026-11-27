@@ -81,8 +81,8 @@ language, at least one of them. Named this way: watchlists, properties and their
 plugin instances, roles, custodies, categories, mixes, schedules and repeats. Projects and lists
 keep one name, which is usually a proper name.
 - An editor offers the name in the language in use; *Add language* adds the other.
-- A record shows its name in the viewer's language, or in the other one when it has none, with
-  no mark.
+- A record shows its name in the viewer's language, else English, else the first available, with
+  no mark ([DEC-0025](../../decisions/DEC-0025-texts-fall-back-to-english.md)).
 - A search matches a name in any language. A name is unique within its language where the
   record's name must be unique.
 - What VERA ships (system watchlists, the predefined properties and instances, the shipped

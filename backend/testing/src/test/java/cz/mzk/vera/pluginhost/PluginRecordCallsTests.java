@@ -143,9 +143,9 @@ class PluginRecordCallsTests {
         ReadPhotoAnswer answer = answer(calls.call("00000010-0000-7000-8000-000000000013", Input.class, "readPhoto",
                 (plugin, context) -> ((PhotoReader) plugin).readPhoto(context, new ReadPhotoInput("image"))),
                 cz.mzk.vera.plugin.input.ReadPhotoAnswer.class);
-        assertThat(answer.seen()).isEqualTo("a catalog card");
+        assertThat(answer.seen()).containsEntry("en", "a catalog card");
         assertThat(answer.values()).hasSize(4).first().satisfies(value -> {
-            assertThat(value.label()).isEqualTo("Author");
+            assertThat(value.label()).containsEntry("en", "Author");
             assertThat(value.value()).isEqualTo("Kratochvíl, Josef");
             assertThat(value.confidence()).isEqualTo(0.94);
         });

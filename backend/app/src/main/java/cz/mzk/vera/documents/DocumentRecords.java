@@ -92,7 +92,7 @@ public class DocumentRecords {
                     "rule", row.getRestrictionRule(),
                     "publicText", row.getRestrictionPublicText() == null ? null
                             : json.read(row.getRestrictionPublicText().data()),
-                    "internalText", row.getRestrictionInternalText(),
+                    "internalText", json.read(row.getRestrictionInternalText().data()),
                     "foundAt", time(row.getRestrictionFoundAt()));
                 Map<String, Object> override = row.getOverrideNote() == null ? null : map(
                     "actorId", row.getOverrideActorId(), "at", time(row.getOverrideAt()),
@@ -121,7 +121,8 @@ public class DocumentRecords {
                 add(iterations.get(row.getIterationId()), "defects", map("key", row.getKey(),
                     "instanceId", row.getInstanceId(), "ruleCode", row.getRuleCode(),
                     "subject", row.getSubject(),
-                    "publicText", row.getPublicText(), "internalText", row.getInternalText(),
+                    "publicText", json.read(row.getPublicText().data()),
+                    "internalText", json.read(row.getInternalText().data()),
                     "firstSeenAt", time(row.getFirstSeenAt())));
             });
         dsl.selectFrom(ITERATION_VERDICTS).where(ITERATION_VERDICTS.ITERATION_ID.in(iterations.keySet()))

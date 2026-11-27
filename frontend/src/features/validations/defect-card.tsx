@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { validationInvalidations } from "@/features/validations/use-validations-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
+import { textForViewer } from "@/i18n/language";
 import { formatLongDay } from "@/lib/format-date";
 
 interface DefectRowProps {
@@ -43,9 +44,9 @@ export function DefectRow({ defect, aside, children }: DefectRowProps) {
           {aside ?? t("defect.found", { date: formatLongDay(defect.firstSeenAt) })}
         </span>
       </div>
-      {defect.internalText !== null && <p className="mt-1">{defect.internalText}</p>}
+      {defect.internalText !== null && <p className="mt-1">{textForViewer(defect.internalText)}</p>}
       <p className="mt-1 text-xs text-muted-foreground">
-        {t("defect.askersRead")} “{defect.publicText}”
+        {t("defect.askersRead")} “{textForViewer(defect.publicText)}”
       </p>
       {children}
     </div>

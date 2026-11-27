@@ -2670,7 +2670,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -2908,7 +2911,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3024,7 +3030,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3140,7 +3149,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3265,7 +3277,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3381,7 +3396,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3477,7 +3495,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
-                  "reason": "Map",
+                  "reason": {
+                    "en": "Map",
+                    "cs": "Mapa"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -3557,7 +3578,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -3672,7 +3696,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -3787,7 +3814,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -3883,7 +3913,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -4102,7 +4135,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -4346,7 +4382,10 @@
               ],
               "suggestion": {
                 "categoryId": "00000005-0000-7000-8000-000000000021",
-                "reason": "Periodical, Moravian place of publication",
+                "reason": {
+                  "en": "Periodical, Moravian place of publication",
+                  "cs": "Periodikum, místo vydání na Moravě"
+                },
                 "classifier": {
                   "id": "00000010-0000-7000-8000-000000000030",
                   "name": "Regional press"
@@ -5130,7 +5169,10 @@
                         "instanceId": "00000010-0000-7000-8000-000000000009",
                         "ruleCode": "R02",
                         "subject": "pages",
-                        "publicText": "The page count on file differs from the catalogue.",
+                        "publicText": {
+                          "en": "The page count on file differs from the catalogue.",
+                          "cs": "Zaznamenaný počet stran se liší od katalogu."
+                        },
                         "internalText": null,
                         "firstSeenAt": "<time>"
                       }
@@ -5270,7 +5312,10 @@
                         "instanceId": "00000010-0000-7000-8000-000000000009",
                         "ruleCode": "R03",
                         "subject": "245$a",
-                        "publicText": "The title on the record needs checking.",
+                        "publicText": {
+                          "en": "The title on the record needs checking.",
+                          "cs": "Název v záznamu je třeba zkontrolovat."
+                        },
                         "internalText": null,
                         "firstSeenAt": "<time>"
                       },
@@ -5279,7 +5324,10 @@
                         "instanceId": "00000010-0000-7000-8000-000000000010",
                         "ruleCode": "R01",
                         "subject": "041$a",
-                        "publicText": "The language of the item is not recorded.",
+                        "publicText": {
+                          "en": "The language of the item is not recorded.",
+                          "cs": "Jazyk dokumentu není zaznamenán."
+                        },
                         "internalText": null,
                         "firstSeenAt": "<time>"
                       }
@@ -6086,7 +6134,10 @@
                         "instanceId": "00000010-0000-7000-8000-000000000009",
                         "ruleCode": "R07",
                         "subject": "260$c",
-                        "publicText": "Publication year is unclear on the record.",
+                        "publicText": {
+                          "en": "Publication year is unclear on the record.",
+                          "cs": "Rok vydání v záznamu není jasný."
+                        },
                         "internalText": null,
                         "firstSeenAt": "<time>"
                       }
@@ -6787,7 +6838,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -7025,7 +7079,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7141,7 +7198,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7257,7 +7317,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7382,7 +7445,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7498,7 +7564,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7594,7 +7663,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
-                  "reason": "Map",
+                  "reason": {
+                    "en": "Map",
+                    "cs": "Mapa"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -7674,7 +7746,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -7789,7 +7864,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -7904,7 +7982,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
-                  "reason": "Periodical, national unless a place says otherwise",
+                  "reason": {
+                    "en": "Periodical, national unless a place says otherwise",
+                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
                     "name": "Material type"
@@ -8000,7 +8081,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"
@@ -8219,7 +8303,10 @@
                 ],
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
-                  "reason": "Periodical, Moravian place of publication",
+                  "reason": {
+                    "en": "Periodical, Moravian place of publication",
+                    "cs": "Periodikum, místo vydání na Moravě"
+                  },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
                     "name": "Regional press"

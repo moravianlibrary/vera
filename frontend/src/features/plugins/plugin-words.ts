@@ -4,6 +4,7 @@
 // stops when an instance is switched off.
 
 import type { PluginImpact, PluginVersion } from "@vera/contract/plugins";
+import { textIn } from "@vera/domain/names";
 import type {
   Declarations,
   DeclaredName,
@@ -239,7 +240,7 @@ export function lossText(impact: PluginImpact, instanceName: string): string {
 
 // "rule R11 extent matches what was delivered", "registry state Revision".
 export function declaredNameText(name: DeclaredName): string {
-  return `${i18n.t(declaredNameKindLabels[name.kind])} ${name.name}${name.label === null ? "" : ` ${name.label}`}`;
+  return `${i18n.t(declaredNameKindLabels[name.kind])} ${name.name}${name.label === null ? "" : ` ${textIn(name.label, i18n.language.startsWith("cs") ? "cs" : "en")}`}`;
 }
 
 // "by the account's email", "by the slack_id claim".

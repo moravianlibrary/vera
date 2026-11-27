@@ -36,7 +36,7 @@ class MaterialTypeTests {
 
         assertTrue(answer.isPresent());
         assertEquals("00000005-0000-7000-8000-000000000022", answer.get().category().id());
-        assertEquals("Document type: PERIODICAL", answer.get().why());
+        assertEquals("Document type: PERIODICAL", answer.get().why().get("en"));
     }
 
     @Test

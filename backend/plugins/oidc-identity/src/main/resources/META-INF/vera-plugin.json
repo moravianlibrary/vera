@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.oidc-identity",
   "version": "1.0.0",
-  "contractVersion": "1.3",
+  "contractVersion": "1.6",
   "triggers": ["OnLogin"],
   "declares": {
     "properties": [],
@@ -15,10 +15,70 @@
     "loginEntry": "Redirect"
   },
   "configFields": [
-    { "key": "issuer", "isSecret": false, "isRequired": true },
-    { "key": "client", "isSecret": false, "isRequired": true },
-    { "key": "client_secret", "isSecret": true, "isRequired": true },
-    { "key": "scopes", "isSecret": false, "isRequired": false },
-    { "key": "groups_claim", "isSecret": false, "isRequired": false }
+    {
+      "key": "issuer",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Identity provider issuer",
+        "cs": "Vydavatel identity"
+      },
+      "help": {
+        "en": "OpenID Connect issuer URL, for example https://login.example.org.",
+        "cs": "URL vydavatele OpenID Connect, například https://login.example.cz."
+      }
+    },
+    {
+      "key": "client",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Client id",
+        "cs": "ID klienta"
+      },
+      "help": {
+        "en": "Identity provider client id, for example vera.",
+        "cs": "ID klienta poskytovatele identity, například vera."
+      }
+    },
+    {
+      "key": "client_secret",
+      "isSecret": true,
+      "isRequired": true,
+      "label": {
+        "en": "Client secret",
+        "cs": "Tajný klíč klienta"
+      },
+      "help": {
+        "en": "Identity provider client secret, for example a secret from the provider.",
+        "cs": "Tajný klíč klienta od poskytovatele, například hodnota z jeho správy."
+      }
+    },
+    {
+      "key": "scopes",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Requested scopes",
+        "cs": "Požadované rozsahy"
+      },
+      "help": {
+        "en": "Space-separated OpenID scopes, for example openid profile email.",
+        "cs": "Rozsahy OpenID oddělené mezerou, například openid profile email."
+      }
+    },
+    {
+      "key": "groups_claim",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Groups claim",
+        "cs": "Claim skupin"
+      },
+      "help": {
+        "en": "Claim containing group names, for example groups.",
+        "cs": "Claim obsahující názvy skupin, například groups."
+      }
+    }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.material-type",
   "version": "1.2.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnProposal"],
   "declares": {
     "properties": [],
@@ -14,5 +14,19 @@
     "operations": [],
     "loginEntry": null
   },
-  "configFields": [{ "key": "table", "isSecret": false, "isRequired": true }]
+  "configFields": [
+    {
+      "key": "table",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Mapping table",
+        "cs": "Mapovací tabulka"
+      },
+      "help": {
+        "en": "Rows mapping source values to targets, for example BK→book.",
+        "cs": "Řádky mapující zdrojové hodnoty na cíle, například BK→kniha."
+      }
+    }
+  ]
 }

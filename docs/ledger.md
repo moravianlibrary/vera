@@ -33,7 +33,7 @@ Built 2026-11-26 (L96a–d on `feat/uuid-ids`): `uuid` columns read as `String` 
 converter; `Ids.next()` / `newId()` UUIDv7; numbers for lists, batches, runs and requests; seeds,
 fixtures, tests and recordings converted by `seeds/tools/legacy-ids.ts`; a malformed id answers
 404 (a filter value matches nothing). Remains: the category picker for configuration fields
-(L96g, with [L97](#l97-plugin-texts-are-in-one-language)), and the reference's id examples
+(L96g, with [L97](#built-2026-11-27)), and the reference's id examples
 (hook payloads). → frontend.
 
 ### L98: Lists from Documents, and the pool filtered like Documents
@@ -83,7 +83,7 @@ Decided on 2026-11-26. VERA exports nothing. To build:
   `iteration.category`, `iteration.priority`, `list.number`, `request.number`,
   `request.askerCount`, `property.<key>`…) and an audience (public or staff), versioned in the
   plugin API. Fields are chosen with a picker (a typed configuration field, DEC-0024) labelled in
-  each language ([L97](#l97-plugin-texts-are-in-one-language)).
+  each language ([L97](#built-2026-11-27)).
 - **Exporting is reading**: no permission of its own; a person exports what the view shows them,
   at their scope and in their audience. A field outside their audience stays empty and the export
   says it was left out. A size limit per role, as
@@ -103,32 +103,6 @@ Decided on 2026-11-26. VERA exports nothing. To build:
   project, status, pages, list). An MZK scanner work order as its own implementation waits for
   what MZK's scanner operators expect.
 → backend, frontend, after L98 and L97.
-
-### L97: Plugin texts are in one language
-
-Rules: [DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md), [DEC-0021](decisions/DEC-0021-names-in-each-language.md),
-[UI-language](reference/ui/navigation.md#ui-language),
-[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds).
-
-Found on 2026-11-26: a Czech reader sees *Kontroluje se: The extent recorded does not match what
-was scanned.* The texts a plugin supplies reach people in the one language the plugin wrote them
-in: a validation defect's public and internal text, the labels of the rules a descriptor declares,
-the `why` of a restriction finding, a classifier suggestion and a list generator's pick, and what
-a photo reading says. A plugin's configuration fields have no text at all: the descriptor gives
-each only `key`, `isSecret` and `isRequired`, so the instance editor labels them with the raw key
-(`oai_url`, `password_min`) and explains nothing; each wants a label and a short help with an
-example, in each language, written in the descriptor by the plugin's author (typed fields with
-pickers are [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)'s). DEC-0021 gives names a text per
-language, but not these. (An Identity instance's login label is a name an administrator gives,
-not a plugin text: see L101, built.)
-
-Decided on 2026-11-26 ([DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md)): plugins
-write each text as a map of language to text, English always among them (a package without it
-is refused on upload); VERA shows the viewer's language, else English, else the first it has.
-Names an administrator gives take the same fallback. The rules to change:
-[UI-names](reference/ui/navigation.md#ui-names) (the fallback),
-[PLG-api-kinds](reference/integrations/plugin-api.md#plg-api-kinds) and the descriptor (texts as
-maps). → backend, frontend, after L96.
 
 ### L104: A deployment wizard
 
@@ -365,6 +339,11 @@ the collector keeps every table 30 days. → deployment.
 - **L99:** `GET /api/projects` keeps to its reach (in full what the person reads, id, name and
   state of the projects they are on, nothing else); My Documents filters by and names the
   person's projects; the member editor and list say who may propose but not open the project.
+- **L97:** a plugin writes each text as a map of language to text, English always among them
+  (a package without it is refused); configuration fields have a label and a help with an
+  example; VERA shows the viewer's language, else English, else the first it has
+  ([DEC-0025](decisions/DEC-0025-texts-fall-back-to-english.md)); the shipped plugins and the
+  seeds give Czech and English.
 
 ### Built, 2026-11-26
 

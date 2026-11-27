@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.entry-link",
   "version": "1.1.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,7 +15,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "allowed_origins", "isSecret": false, "isRequired": true },
-    { "key": "record_parameter", "isSecret": false, "isRequired": false }
+    {
+      "key": "allowed_origins",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Allowed origins",
+        "cs": "Povolené zdroje"
+      },
+      "help": {
+        "en": "One origin per line, for example https://portal.example.org.",
+        "cs": "Jeden zdroj na řádek, například https://portal.example.cz."
+      }
+    },
+    {
+      "key": "record_parameter",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Record parameter",
+        "cs": "Parametr záznamu"
+      },
+      "help": {
+        "en": "Portal query parameter, for example recordId.",
+        "cs": "Parametr portálu, například recordId."
+      }
+    }
   ]
 }

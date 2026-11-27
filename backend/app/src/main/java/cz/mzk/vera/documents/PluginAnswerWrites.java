@@ -184,8 +184,10 @@ public class PluginAnswerWrites {
             tx.insertInto(ITERATION_DEFECTS).set(ITERATION_DEFECTS.ITERATION_ID, iterationId)
                     .set(ITERATION_DEFECTS.POSITION, position++).set(ITERATION_DEFECTS.KEY, key)
                     .set(ITERATION_DEFECTS.INSTANCE_ID, instanceId).set(ITERATION_DEFECTS.RULE_CODE, defect.rule())
-                    .set(ITERATION_DEFECTS.SUBJECT, defect.field()).set(ITERATION_DEFECTS.PUBLIC_TEXT, "")
-                    .set(ITERATION_DEFECTS.INTERNAL_TEXT, defect.detail()).set(ITERATION_DEFECTS.FIRST_SEEN_AT, first)
+                    .set(ITERATION_DEFECTS.SUBJECT, defect.field())
+                    .set(ITERATION_DEFECTS.PUBLIC_TEXT, JSONB.valueOf(json.writeValueAsString(defect.publicText())))
+                    .set(ITERATION_DEFECTS.INTERNAL_TEXT, JSONB.valueOf(json.writeValueAsString(defect.internalText())))
+                    .set(ITERATION_DEFECTS.FIRST_SEEN_AT, first)
                     .execute();
         }
         return defects.size();
@@ -202,7 +204,7 @@ public class PluginAnswerWrites {
         if (finding == null) {
             tx.update(ITERATIONS).set(ITERATIONS.RESTRICTION_RULE, (String) null)
                     .set(ITERATIONS.RESTRICTION_PUBLIC_TEXT, (JSONB) null)
-                    .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, (String) null)
+                    .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, (JSONB) null)
                     .set(ITERATIONS.RESTRICTION_FOUND_AT, (OffsetDateTime) null)
                     .where(ITERATIONS.ID.eq(iterationId)).execute();
             return 0;
@@ -216,7 +218,7 @@ public class PluginAnswerWrites {
                         .where(ITERATIONS.ID.eq(iterationId)).fetchOne(ITERATIONS.RESTRICTION_PUBLIC_TEXT) : null;
         tx.update(ITERATIONS).set(ITERATIONS.RESTRICTION_RULE, finding.rule())
                 .set(ITERATIONS.RESTRICTION_PUBLIC_TEXT, publicText)
-                .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, finding.why())
+                .set(ITERATIONS.RESTRICTION_INTERNAL_TEXT, JSONB.valueOf(json.writeValueAsString(finding.why())))
                 .set(ITERATIONS.RESTRICTION_FOUND_AT, same ? oldAt : now())
                 .where(ITERATIONS.ID.eq(iterationId)).execute();
         // HOOK-event-sources: only a restriction the iteration did not have is news; only forbidden is stored.

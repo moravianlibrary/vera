@@ -553,7 +553,7 @@ describe("the ways in (ACT-ways-in)", () => {
     expect(reading.hasIdentifiers).toBe(false);
     expect(reading.candidates[0]).toMatchObject({
       catalogId: "MZK03-000778120",
-      why: "title and author match",
+      why: { cs: "shoda názvu a autora", en: "title and author match" },
     });
   });
 });

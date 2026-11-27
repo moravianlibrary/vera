@@ -1,6 +1,12 @@
 // The records the store keeps for installed plugin code and its configured instances.
 
-import type { Declarations, InstancePolicy, PluginKind, PluginTrigger } from "./plugins";
+import type {
+  ConfigField,
+  Declarations,
+  InstancePolicy,
+  PluginKind,
+  PluginTrigger,
+} from "./plugins";
 
 export interface StoredPluginVersion {
   readonly version: string;
@@ -11,7 +17,7 @@ export interface StoredPluginVersion {
   readonly installedBy: string;
   readonly triggers: PluginTrigger[];
   readonly declares: Declarations;
-  readonly configFields: { key: string; isSecret: boolean; isRequired: boolean }[];
+  readonly configFields: ConfigField[];
 }
 
 export type StoredInstanceSettings =

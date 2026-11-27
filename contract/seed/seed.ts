@@ -32,6 +32,7 @@ import { namesSchema } from "@vera/domain/names";
 import { proposalItemSchema } from "@vera/domain/plugin-api/input";
 import type { StoredPluginImplementation } from "@vera/domain/plugin-store";
 import {
+  configFieldSchema,
   declarationsSchema,
   instancePolicySchema,
   pluginKindSchema,
@@ -62,9 +63,7 @@ const storedPluginVersion = z.strictObject({
   installedBy: id,
   triggers: z.array(pluginTriggerSchema),
   declares: declarationsSchema,
-  configFields: z.array(
-    z.strictObject({ key: z.string(), isSecret: z.boolean(), isRequired: z.boolean() }),
-  ),
+  configFields: z.array(configFieldSchema),
 });
 const storedPluginImplementation = z.strictObject({
   id,

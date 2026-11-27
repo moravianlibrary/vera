@@ -1,6 +1,7 @@
 // PLG-api-kinds: List generator; PLG-api-outcome.
 import { z } from "zod";
 import { iterationSchema } from "../entities";
+import { languageTextSchema } from "../language-text";
 export const listGeneratorRefusals = z.never();
 export const shortfallCauses = ["leftOut", "overshoot", "noSupply", "unallocated"] as const;
 export const shortfallCauseSchema = z.enum(shortfallCauses);
@@ -32,7 +33,7 @@ export const generateInputSchema = z.object({
   allocation: z.record(z.string(), z.number()).nullable(),
 });
 export const generateAnswerSchema = z.object({
-  picks: z.array(z.object({ iterationId: z.uuid(), why: z.string() })),
+  picks: z.array(z.object({ iterationId: z.uuid(), why: languageTextSchema })),
   spreadCount: z.number().int().nonnegative(),
   shortfalls: z.array(
     z.object({

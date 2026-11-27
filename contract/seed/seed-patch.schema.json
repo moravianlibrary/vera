@@ -3314,14 +3314,15 @@
                           {
                             "type": "object",
                             "properties": {
-                              "cs": {
-                                "type": "string",
-                                "minLength": 1
-                              },
                               "en": {
                                 "type": "string",
                                 "minLength": 1
                               }
+                            },
+                            "required": ["en"],
+                            "additionalProperties": {
+                              "type": "string",
+                              "minLength": 1
                             }
                           },
                           {
@@ -3330,7 +3331,25 @@
                         ]
                       },
                       "internalText": {
-                        "type": ["string", "null"]
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": ["en"],
+                            "additionalProperties": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
                       },
                       "foundAt": {
                         "type": "string",
@@ -3424,10 +3443,39 @@
                       "type": "string"
                     },
                     "publicText": {
-                      "type": "string"
+                      "type": "object",
+                      "properties": {
+                        "en": {
+                          "type": "string",
+                          "minLength": 1
+                        }
+                      },
+                      "required": ["en"],
+                      "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1
+                      }
                     },
                     "internalText": {
-                      "type": ["string", "null"]
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "en": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": ["en"],
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
                     },
                     "firstSeenAt": {
                       "type": "string",
@@ -11044,7 +11092,18 @@
                                 "type": "string"
                               },
                               "label": {
-                                "type": "string"
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": ["en"],
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
                               },
                               "reads": {
                                 "type": "array",
@@ -11164,6 +11223,34 @@
                           "key": {
                             "type": "string"
                           },
+                          "label": {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": ["en"],
+                            "additionalProperties": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "help": {
+                            "type": "object",
+                            "properties": {
+                              "en": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            },
+                            "required": ["en"],
+                            "additionalProperties": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
                           "isSecret": {
                             "type": "boolean"
                           },
@@ -11171,8 +11258,7 @@
                             "type": "boolean"
                           }
                         },
-                        "required": ["key", "isSecret", "isRequired"],
-                        "additionalProperties": false
+                        "required": ["key", "label", "help", "isSecret", "isRequired"]
                       }
                     }
                   },
@@ -11901,7 +11987,18 @@
                               "type": "string"
                             },
                             "label": {
-                              "type": "string"
+                              "type": "object",
+                              "properties": {
+                                "en": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "required": ["en"],
+                              "additionalProperties": {
+                                "type": "string",
+                                "minLength": 1
+                              }
                             },
                             "reads": {
                               "type": "array",
@@ -12021,6 +12118,34 @@
                         "key": {
                           "type": "string"
                         },
+                        "label": {
+                          "type": "object",
+                          "properties": {
+                            "en": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": ["en"],
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "help": {
+                          "type": "object",
+                          "properties": {
+                            "en": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": ["en"],
+                          "additionalProperties": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
                         "isSecret": {
                           "type": "boolean"
                         },
@@ -12028,7 +12153,7 @@
                           "type": "boolean"
                         }
                       },
-                      "required": ["key", "isSecret", "isRequired"]
+                      "required": ["key", "label", "help", "isSecret", "isRequired"]
                     }
                   }
                 },
@@ -12074,7 +12199,25 @@
                               "type": "string"
                             },
                             "label": {
-                              "type": ["string", "null"]
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "en": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": ["en"],
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             }
                           },
                           "required": ["kind", "name", "label"]
@@ -12093,7 +12236,25 @@
                               "type": "string"
                             },
                             "label": {
-                              "type": ["string", "null"]
+                              "anyOf": [
+                                {
+                                  "type": "object",
+                                  "properties": {
+                                    "en": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": ["en"],
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
                             }
                           },
                           "required": ["kind", "name", "label"]

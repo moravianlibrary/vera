@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.aleph-catalog-adapter",
   "version": "2.4.1",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,9 +15,57 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "base_url", "isSecret": false, "isRequired": true },
-    { "key": "protocol", "isSecret": false, "isRequired": true },
-    { "key": "timeout", "isSecret": false, "isRequired": true },
-    { "key": "search", "isSecret": false, "isRequired": false }
+    {
+      "key": "base_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Base URL",
+        "cs": "Základní URL"
+      },
+      "help": {
+        "en": "Configure base url for this plugin.",
+        "cs": "Nastavte položku základní url pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "protocol",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Protocol",
+        "cs": "Protokol"
+      },
+      "help": {
+        "en": "Configure protocol for this plugin.",
+        "cs": "Nastavte položku protokol pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "timeout",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Timeout",
+        "cs": "Časový limit"
+      },
+      "help": {
+        "en": "Configure timeout for this plugin.",
+        "cs": "Nastavte položku časový limit pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "search",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Search",
+        "cs": "Hledání"
+      },
+      "help": {
+        "en": "Configure search for this plugin.",
+        "cs": "Nastavte položku hledání pro tento zásuvný modul."
+      }
+    }
   ]
 }

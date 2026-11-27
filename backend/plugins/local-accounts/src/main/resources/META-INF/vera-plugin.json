@@ -1,8 +1,10 @@
 {
   "implementation": "cz.mzk.vera.local-accounts",
   "version": "1.1.0",
-  "contractVersion": "1.5",
-  "instances": { "max": 1 },
+  "contractVersion": "1.6",
+  "instances": {
+    "max": 1
+  },
   "triggers": ["OnLogin"],
   "declares": {
     "properties": [],
@@ -16,8 +18,44 @@
     "loginEntry": "Form"
   },
   "configFields": [
-    { "key": "signup", "isSecret": false, "isRequired": true },
-    { "key": "password_min", "isSecret": false, "isRequired": true },
-    { "key": "mail_channel", "isSecret": false, "isRequired": true }
+    {
+      "key": "signup",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Allow sign-up",
+        "cs": "Povolit registraci"
+      },
+      "help": {
+        "en": "Set true or false, for example true.",
+        "cs": "Zadejte true nebo false, například true."
+      }
+    },
+    {
+      "key": "password_min",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Minimum password length",
+        "cs": "Minimální délka hesla"
+      },
+      "help": {
+        "en": "Minimum number of characters, for example 12.",
+        "cs": "Minimální počet znaků, například 12."
+      }
+    },
+    {
+      "key": "mail_channel",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Mail channel",
+        "cs": "Poštovní kanál"
+      },
+      "help": {
+        "en": "Delivery channel instance id, for example the configured mailer id.",
+        "cs": "Identifikátor instance poštovního kanálu, například nastavený mailer."
+      }
+    }
   ]
 }

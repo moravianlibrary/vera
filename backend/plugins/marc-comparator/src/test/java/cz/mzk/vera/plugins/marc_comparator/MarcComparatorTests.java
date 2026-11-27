@@ -75,16 +75,16 @@ class MarcComparatorTests {
         assertEquals(1, defects.size());
         assertEquals("match-poor", defects.getFirst().rule());
         assertEquals("SKC", defects.getFirst().field());
-        assertTrue(defects.getFirst().detail().contains("245"));
-        assertTrue(defects.getFirst().detail().contains("100"));
-        assertTrue(defects.getFirst().detail().contains("260"));
+        assertTrue(defects.getFirst().internalText().get("en").contains("245"));
+        assertTrue(defects.getFirst().internalText().get("en").contains("100"));
+        assertTrue(defects.getFirst().internalText().get("en").contains("260"));
     }
 
     @Test void invalidValidatorResultBecomesDefectAndValidOneDoesNot() {
         var invalid = check(new FakeHttp("empty.json", "validations-failed.json"), "1m").defects();
         assertEquals("validator:kramerius_links", invalid.getFirst().rule());
         assertEquals("856$u", invalid.getFirst().field());
-        assertTrue(invalid.getFirst().detail().contains("link_missing"));
+        assertTrue(invalid.getFirst().internalText().get("en").contains("link_missing"));
         assertTrue(check(new FakeHttp("empty.json", "validations-valid.json"), "1m").defects().isEmpty());
     }
 

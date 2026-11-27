@@ -44,6 +44,7 @@ import {
 } from "@/features/plugins/plugin-words";
 import { RunOverlayLink } from "@/features/tasks/run-overlay-link";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { cadenceText } from "@/lib/format-cadence";
 import { formatCalendarDay, formatLongCalendarDay } from "@/lib/format-date";
 import { agoText, dayAndTimeOf, shortDayOf } from "@/lib/format-moment";
@@ -294,7 +295,7 @@ function Contract({
         <DetailCard title={i18n.t("plugins:pluginDrawers.rules")}>
           {declares.rules.map((rule) => (
             <DetailRow key={rule.code}>
-              <span className="font-mono">{rule.code}</span> {rule.label}
+              <span className="font-mono">{rule.code}</span> {textForViewer(rule.label)}
             </DetailRow>
           ))}
           <FinePrint>{i18n.t("plugins:pluginDrawers.rulesFinePrint")}</FinePrint>

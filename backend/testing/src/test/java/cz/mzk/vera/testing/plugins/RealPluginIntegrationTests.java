@@ -173,8 +173,8 @@ class RealPluginIntegrationTests {
                     .containsExactly("00000018-0000-7000-8000-000000000030",
                             "00000018-0000-7000-8000-000000000031");
             assertThat(answer.picks()).extracting(GenerateAnswer.Pick::why)
-                    .containsExactly(generated.path("picks").get(0).path("reason").asString(),
-                            generated.path("picks").get(1).path("reason").asString());
+                    .containsExactly(Map.of("en", generated.path("picks").get(0).path("reason").path("en").asString()),
+                            Map.of("en", generated.path("picks").get(1).path("reason").path("en").asString()));
         }
     }
 

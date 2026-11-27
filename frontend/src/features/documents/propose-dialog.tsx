@@ -68,6 +68,7 @@ import { requestsQueryKey } from "@/features/requests/use-requests-query";
 import { referenceQueryKey, useProjectsQuery } from "@/hooks/use-reference-query";
 import { watchlistsQueryKey } from "@/hooks/use-watchlists-query";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { interfaceLanguage } from "@/i18n/language";
 import { recordAct } from "@/lib/telemetry/telemetry";
 import { cn } from "@/lib/utils";
@@ -1044,16 +1045,16 @@ function ProposalPreview({
       {preview.restrictions?.map(
         (finding) =>
           finding.forbidden && (
-            <Muted key={`${finding.until ?? ""}-${finding.why}`}>
+            <Muted key={`${finding.until ?? ""}-${textForViewer(finding.why)}`}>
               {finding.until === null
                 ? i18n.t("proposal.forbiddenPreviewOpenEnded", {
                     ns: "documents",
-                    why: finding.why,
+                    why: textForViewer(finding.why),
                   })
                 : i18n.t("proposal.forbiddenPreview", {
                     ns: "documents",
                     until: finding.until,
-                    why: finding.why,
+                    why: textForViewer(finding.why),
                   })}
             </Muted>
           ),

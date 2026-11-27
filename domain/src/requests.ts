@@ -7,6 +7,7 @@
 import { z } from "zod";
 import { documentRecordSchema, existingCopiesOf } from "./documents";
 import type { Request } from "./entities";
+import { languageTextSchema } from "./language-text";
 
 // The decisions a proposal can rest at. Pending is open; the others stay one filter away
 // (status-model.md §6), which the shared "Awaiting a decision" watchlist leaves out.
@@ -19,7 +20,7 @@ export type ProposalDecision = z.infer<typeof proposalDecisionSchema>;
 // suggestion nobody confirmed is not a classification (concepts.md *Category*).
 export const classifierSuggestionSchema = z.object({
   categoryId: z.uuid(),
-  reason: z.string(),
+  reason: languageTextSchema,
   classifier: z.object({ id: z.uuid(), name: z.string() }),
 });
 export type ClassifierSuggestion = z.infer<typeof classifierSuggestionSchema>;
