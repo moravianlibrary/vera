@@ -102,6 +102,7 @@
   "runDrawer.nothing": "Nic.",
   "runDrawer.log": "Záznam",
   "runDrawer.downloadLog": "Stáhnout záznam",
+  "runDrawer.files": "Výsledné soubory",
   "runDrawer.schedule": "Plán spouštění, {{cadence}}",
   "runDrawer.seeSchedule": "zobrazit",
   "runDrawer.intentionRepeat": "Opakování záměru,",

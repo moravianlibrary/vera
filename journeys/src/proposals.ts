@@ -89,6 +89,7 @@ export async function setDailyLimit(
       proposalBatchLimit: number;
       proposalDailyLimit: number;
       listItemLimit: number | null;
+      exportRowLimit: number | null;
     }[];
   };
   const role = index.roles.find(({ id }) => id === roleId);
@@ -101,6 +102,7 @@ export async function setDailyLimit(
       proposalBatchLimit: role.proposalBatchLimit,
       proposalDailyLimit,
       listItemLimit: role.listItemLimit,
+      exportRowLimit: role.exportRowLimit,
     },
   });
   if (!saved.ok())

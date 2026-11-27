@@ -6,6 +6,8 @@
   "choiceTabs.scrollLeft": "Scroll left",
   "choiceTabs.scrollRight": "Scroll right",
   "masterDetail.items": "Items",
+  "exportAction.label": "Export…",
+  "exportAction.overLimit": "Over the {{limit}} row limit ({{count}} rows)",
   "watchlist.tabsLabel": "Watchlists",
   "watchlist.all": "All",
   "watchlist.currentMatches": "Current matches",

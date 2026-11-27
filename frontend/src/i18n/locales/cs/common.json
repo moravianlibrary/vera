@@ -8,6 +8,8 @@
   "choiceTabs.scrollLeft": "Posunout doleva",
   "choiceTabs.scrollRight": "Posunout doprava",
   "masterDetail.items": "Položky",
+  "exportAction.label": "Exportovat…",
+  "exportAction.overLimit": "Nad limitem {{limit}} řádků ({{count}} řádků)",
   "watchlist.tabsLabel": "Uložené pohledy",
   "watchlist.all": "Vše",
   "watchlist.currentMatches": "Aktuální shody",

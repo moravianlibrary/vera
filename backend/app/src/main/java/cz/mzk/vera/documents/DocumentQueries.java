@@ -113,6 +113,22 @@ public class DocumentQueries {
         return orderedIds(audience, arrangement.rank(), callerId, held, documentReach, filters);
     }
 
+    // Documents exports use the same reachable set for both an explicit selection and a filter.
+    public List<String> resolveExportIds(List<String> ids, Map<String, String> parameters, String callerId) {
+        List<String> candidates = ids == null || ids.isEmpty()
+                ? matchingIds(parameters, callerId, false) : ids.stream().distinct().toList();
+        return candidates.stream().filter(id -> matches(Map.of(), callerId, false, id)).toList();
+    }
+
+    public List<Map<String, Object>> exportRecords(List<String> ids, String callerId) {
+        HeldScopes held = heldAccess.scopesHeldBy(callerId);
+        Audience audience = audienceOf(held);
+        List<String> reachable = ids.stream().distinct()
+                .filter(id -> matches(Map.of(), callerId, false, id)).toList();
+        Map<String, Map<String, Object>> found = records.recordsOf(reachable);
+        return reachable.stream().map(id -> redaction.redact(found.get(id), held, callerId, id, audience)).toList();
+    }
+
     public boolean matchesForHook(Map<String, String> parameters, String documentId) {
         HeldScopes held = new HeldScopes(null, List.of(), List.of(), List.of(), List.of());
         Audience audience = Audience.STAFF;

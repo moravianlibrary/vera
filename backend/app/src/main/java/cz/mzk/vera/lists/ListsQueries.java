@@ -121,7 +121,7 @@ public class ListsQueries {
         return pool.pool(parameters, userId);
     }
 
-    Map<String, Object> detail(String listId, String userId) {
+    public Map<String, Object> detail(String listId, String userId) {
         return detail.detail(listId, userId);
     }
 

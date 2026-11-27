@@ -4926,7 +4926,8 @@
                 "text": "finished — done with errors",
                 "isError": false
               }
-            ]
+            ],
+            "files": []
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -13799,7 +13800,8 @@
                 "text": "finished — cancelled",
                 "isError": false
               }
-            ]
+            ],
+            "files": []
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },

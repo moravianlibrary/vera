@@ -12,6 +12,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: 10,
     proposalDailyLimit: 100,
     listItemLimit: null,
+    exportRowLimit: 1000,
     description: "Proposes and follows their own requests. Holds only self-scoped grants.",
     grants: [
       {
@@ -37,6 +38,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: 10,
     proposalDailyLimit: 300,
     listItemLimit: null,
+    exportRowLimit: 1000,
     description: "Library staff: the reader grants with a higher daily proposal limit.",
     grants: [
       {
@@ -64,6 +66,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: 10,
     proposalDailyLimit: 300,
     listItemLimit: null,
+    exportRowLimit: 1000,
     description:
       "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
     grants: [
@@ -84,6 +87,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: null,
     proposalDailyLimit: null,
     listItemLimit: null,
+    exportRowLimit: 1000,
     description:
       "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
     grants: [
@@ -202,6 +206,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: null,
     proposalDailyLimit: null,
     listItemLimit: 500,
+    exportRowLimit: 5000,
     description: "Plans the work: lists, intentions, projects.",
     grants: [
       {
@@ -309,6 +314,7 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalBatchLimit: null,
     proposalDailyLimit: null,
     listItemLimit: null,
+    exportRowLimit: null,
     description: "Everything, at any scope.",
     grants: [
       {

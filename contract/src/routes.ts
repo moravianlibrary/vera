@@ -77,6 +77,8 @@ export const apiRoutes = {
   // A package read before it is installed.
   pluginUploads: "/plugin-implementations/uploads",
   tasks: "/tasks",
+  exports: "/exports",
+  exportFields: "/exports/fields",
   // The sidebar's panel: only what is running.
   runningTasks: "/tasks/running",
   taskRetention: "/tasks/retention",
@@ -216,6 +218,10 @@ export function batchRetryRoute(batchId: string): string {
 
 export function taskRoute(runId: string): string {
   return `${apiRoutes.tasks}/${encodeURIComponent(runId)}`;
+}
+
+export function taskFileRoute(runId: string, fileId: string): string {
+  return `${taskRoute(runId)}/files/${encodeURIComponent(fileId)}`;
 }
 
 // What is done to one run, and its log as a file.

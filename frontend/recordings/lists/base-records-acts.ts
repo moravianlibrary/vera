@@ -840,6 +840,7 @@ export default {
             proposalBatchLimit: null,
             proposalDailyLimit: null,
             listItemLimit: null,
+            exportRowLimit: null,
           },
           compare: "body",
         },

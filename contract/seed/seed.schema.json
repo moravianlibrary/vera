@@ -513,6 +513,18 @@
                     "type": "null"
                   }
                 ]
+              },
+              "exportRowLimit": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
               }
             },
             "required": [
@@ -524,7 +536,8 @@
               "grants",
               "proposalBatchLimit",
               "proposalDailyLimit",
-              "listItemLimit"
+              "listItemLimit",
+              "exportRowLimit"
             ]
           }
         },
@@ -10983,7 +10996,8 @@
                   "Link",
                   "PublicationDetector",
                   "Message",
-                  "DeliveryChannel"
+                  "DeliveryChannel",
+                  "ExportProfile"
                 ]
               },
               "description": {
@@ -11040,6 +11054,16 @@
                     "declares": {
                       "type": "object",
                       "properties": {
+                        "takesFiles": {
+                          "type": "boolean"
+                        },
+                        "exportRecords": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": ["documents", "requests", "validations", "listMembers", "tasks"]
+                          }
+                        },
                         "operations": {
                           "type": "array",
                           "items": {
@@ -11947,7 +11971,8 @@
                   "Link",
                   "PublicationDetector",
                   "Message",
-                  "DeliveryChannel"
+                  "DeliveryChannel",
+                  "ExportProfile"
                 ]
               },
               "description": {
@@ -11995,6 +12020,16 @@
                   "declares": {
                     "type": "object",
                     "properties": {
+                      "takesFiles": {
+                        "type": "boolean"
+                      },
+                      "exportRecords": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "enum": ["documents", "requests", "validations", "listMembers", "tasks"]
+                        }
+                      },
                       "operations": {
                         "type": "array",
                         "items": {

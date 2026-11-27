@@ -6,6 +6,7 @@ import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.RUN_ERRORS;
+import static cz.mzk.vera.db.tables.Tables.RUN_FILES;
 import static cz.mzk.vera.db.tables.Tables.RUN_ITEMS;
 import static cz.mzk.vera.db.tables.Tables.RUN_LOG;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
@@ -63,6 +64,15 @@ public class TasksQueries {
     public boolean canRead(String userId) {
         List<Grant> grants = access.heldBy(userId).grants();
         return hasPermission(grants, "task.read") || hasPermission(grants, "task.read_own");
+    }
+
+    public List<String> exportIds(List<String> requested, Map<String, String> parameters, String userId) {
+        Instant now = clock.instant();
+        List<String> visible = visibleRows(userId, now).stream().filter(row -> matches(row, parameters, now))
+                .map(row -> row.get(RUNS.ID)).toList();
+        if (requested == null || requested.isEmpty()) return visible;
+        Set<String> selected = Set.copyOf(requested);
+        return visible.stream().filter(selected::contains).toList();
     }
 
     public boolean canReadAll(String userId) {
@@ -139,8 +149,23 @@ public class TasksQueries {
         result.put("errors", errors);
         result.put("items", items);
         result.put("log", log(row, now));
+        result.put("files", dsl.select(RUN_FILES.ID, RUN_FILES.NAME, RUN_FILES.SIZE, RUN_FILES.TYPE)
+                .from(RUN_FILES).where(RUN_FILES.RUN_ID.eq(id))
+                .fetch(file -> Map.of("id", file.get(RUN_FILES.ID), "name", file.get(RUN_FILES.NAME),
+                        "size", file.get(RUN_FILES.SIZE), "type", file.get(RUN_FILES.TYPE))));
         return result;
     }
+
+    public RunFile file(String userId, String runId, String fileId) {
+        Instant now = clock.instant();
+        if (visibleRun(userId, runId, now) == null) return null;
+        return dsl.select(RUN_FILES.NAME, RUN_FILES.TYPE, RUN_FILES.CONTENT).from(RUN_FILES)
+                .where(RUN_FILES.RUN_ID.eq(runId)).and(RUN_FILES.ID.eq(fileId))
+                .fetchOne(row -> new RunFile(row.get(RUN_FILES.NAME), row.get(RUN_FILES.TYPE),
+                        row.get(RUN_FILES.CONTENT)));
+    }
+
+    public record RunFile(String name, String type, byte[] content) { }
 
     public String logText(String userId, String id) {
         Instant now = clock.instant();

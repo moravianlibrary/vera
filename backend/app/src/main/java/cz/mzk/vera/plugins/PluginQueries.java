@@ -40,7 +40,7 @@ import tools.jackson.databind.json.JsonMapper;
 public class PluginQueries {
     private static final List<String> KIND_ORDER = List.of("Identity", "Input", "Identifier", "Harvester",
             "CatalogAdapter", "PropertySource", "Registry", "Validation", "Restriction", "Custody",
-            "Classifier", "ListGenerator", "Link", "PublicationDetector", "Message", "DeliveryChannel");
+            "Classifier", "ListGenerator", "Link", "PublicationDetector", "Message", "DeliveryChannel", "ExportProfile");
     private static final int RECENT_RUNS = 5;
 
     private final DSLContext dsl;
@@ -83,7 +83,7 @@ public class PluginQueries {
 
     public List<Map<String, Object>> instances() {
         List<Map<String, Object>> result = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME, PLUGIN_INSTANCES.NAMES,
-                        PLUGIN_IMPLEMENTATIONS.NAME,
+                        PLUGIN_IMPLEMENTATIONS.NAME, PLUGIN_IMPLEMENTATIONS.VERSIONS,
                         PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
@@ -174,6 +174,7 @@ public class PluginQueries {
 
     public Map<String, Object> instanceSummary(String id) {
         Record row = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME, PLUGIN_INSTANCES.NAMES, PLUGIN_IMPLEMENTATIONS.NAME,
+                        PLUGIN_IMPLEMENTATIONS.VERSIONS,
                         PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
@@ -322,7 +323,20 @@ public class PluginQueries {
         result.put("plugin", row.get(PLUGIN_IMPLEMENTATIONS.NAME));
         result.put("kind", row.get(PLUGIN_IMPLEMENTATIONS.KIND));
         result.put("isEnabled", row.get(PLUGIN_INSTANCES.IS_ENABLED));
+        if ("ExportProfile".equals(row.get(PLUGIN_IMPLEMENTATIONS.KIND))) {
+            JsonNode version = profileVersion(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS));
+            List<String> records = new ArrayList<>();
+            version.path("declares").path("exportRecords").forEach(item -> {
+                if (item.isString()) records.add(item.asString());
+            });
+            result.put("exportRecords", records);
+        }
         return result;
+    }
+
+    private JsonNode profileVersion(JSONB versions) {
+        JsonNode all = node(versions);
+        return all != null && all.isArray() && !all.isEmpty() ? all.get(0) : json.createObjectNode();
     }
 
     private String localized(JSONB value) {

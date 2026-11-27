@@ -1,0 +1,44 @@
+{
+  "implementation": "cz.mzk.vera.csv-export",
+  "version": "1.0.0",
+  "contractVersion": "1.6",
+  "triggers": ["OnDemand"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null,
+    "exportRecords": ["documents", "requests", "validations", "tasks", "listMembers"]
+  },
+  "configFields": [
+    {
+      "key": "fields",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Fields", "cs": "Pole" },
+      "help": {
+        "en": "Comma-separated stable field names.",
+        "cs": "Stabilní názvy polí oddělené čárkou."
+      }
+    },
+    {
+      "key": "headings",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Headings", "cs": "Nadpisy" },
+      "help": { "en": "Comma-separated column headings.", "cs": "Nadpisy sloupců oddělené čárkou." }
+    },
+    {
+      "key": "options",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Format options", "cs": "Volby formátu" },
+      "help": { "en": "Format-specific options.", "cs": "Volby konkrétního formátu." }
+    }
+  ]
+}

@@ -55,6 +55,7 @@ import { requestsView } from "@/features/requests/requests-view";
 import { tasksView } from "@/features/tasks/tasks-view";
 import type { ActionResult, Refusal } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
+import { usePluginInstancesQuery } from "@/hooks/use-reference-query";
 
 const conditionViews = {
   requests: { definition: requestsView, labelKey: "hookEditor.group.Requests" },
@@ -73,6 +74,7 @@ const emptyHookDraft: HookDraft = {
   batch: null,
   retry: { attempts: 3, backoff: "exponential" },
   recipientPreference: null,
+  exportProfileId: null,
 };
 
 interface HookEditorProps {
@@ -120,6 +122,17 @@ export function HookEditor({
   const subjectKinds = [...new Set(events.map(subjectKindOfEvent))];
   const batch = form.watch("batch");
   const recipientPreference = form.watch("recipientPreference");
+  const exportProfileId = form.watch("exportProfileId");
+  const { data: pluginInstances = [] } = usePluginInstancesQuery();
+  const exportProfiles = pluginInstances.filter(
+    (instance) =>
+      instance.kind === "ExportProfile" &&
+      instance.isEnabled &&
+      subjectKinds.every((kind) => kind === "documents" || kind === "lists") &&
+      subjectKinds.every((kind) =>
+        instance.exportRecords?.includes(kind === "lists" ? "listMembers" : "documents"),
+      ),
+  );
 
   useEffect(() => {
     if (!startWithTest || hook === null) return;
@@ -362,6 +375,33 @@ export function HookEditor({
             })}
             <FieldError text={form.formState.errors.conditions?.message} />
           </fieldset>
+          <Field id="hook-export-profile" label={t("hookEditor.exportProfile")}>
+            <Controller
+              control={form.control}
+              name="exportProfileId"
+              render={({ field }) => (
+                <Select
+                  value={field.value ?? "__none__"}
+                  onValueChange={(value) => field.onChange(value === "__none__" ? null : value)}
+                >
+                  <SelectTrigger id="hook-export-profile">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="__none__">{t("hookEditor.noExportProfile")}</SelectItem>
+                    {exportProfiles.map((profile) => (
+                      <SelectItem key={profile.id} value={profile.id}>
+                        {profile.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
+            />
+          </Field>
+          {exportProfileId != null && channel !== undefined && !channel.takesFiles && (
+            <p className="text-sm text-destructive">{t("hookEditor.channelMustTakeFiles")}</p>
+          )}
           <Field id="hook-channel" label={t("hookEditor.sendThrough")}>
             <Controller
               control={form.control}

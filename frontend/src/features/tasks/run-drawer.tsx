@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { getRunLog } from "@/api/tasks";
+import { getRunFile, getRunLog } from "@/api/tasks";
 import { DetailCard, FactGrid, FinePrint } from "@/components/detail-card";
 import { RunStateBadge } from "@/components/run-state-badge";
 import { ToneBadge } from "@/components/status-badge";
@@ -165,6 +165,25 @@ export function RunDrawer({
         </pre>
       </DetailCard>
 
+      {detail.files.length > 0 && (
+        <DetailCard title={t("runDrawer.files")}>
+          <ul className="grid gap-2">
+            {detail.files.map((file) => (
+              <li key={file.id}>
+                <button
+                  type="button"
+                  className={linkClass}
+                  onClick={() => void downloadFile(run.id, file.id, file.name)}
+                >
+                  <Download className="mr-1 inline size-4" />
+                  {file.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </DetailCard>
+      )}
+
       <div className="flex flex-wrap gap-2">
         {onRunAgain !== undefined && (
           <Button size="sm" onClick={onRunAgain}>
@@ -183,6 +202,16 @@ export function RunDrawer({
       </div>
     </div>
   );
+}
+
+async function downloadFile(runId: string, fileId: string, name: string): Promise<void> {
+  const blob = await getRunFile(runId, fileId);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = name;
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 function secondsOf(moment: string): string {

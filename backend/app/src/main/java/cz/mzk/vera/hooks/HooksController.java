@@ -8,6 +8,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static org.jooq.impl.DSL.coalesce;
 import static org.jooq.impl.DSL.max;
+import static org.jooq.impl.DSL.field;
 
 import cz.mzk.vera.access.ActResult;
 import cz.mzk.vera.domain.permissions.Permissions;
@@ -54,6 +55,7 @@ import tools.jackson.databind.json.JsonMapper;
 @RestController
 @RequestMapping("/api/hooks")
 class HooksController {
+    private static final org.jooq.Field<String> EXPORT_PROFILE_ID = field("export_profile_id", String.class);
     private static final int RETENTION_DAYS = 30;
     private final DSLContext dsl;
     private final JsonMapper json;
@@ -123,6 +125,7 @@ class HooksController {
                 .set(HOOKS.BATCH, nullableJson(body, "batch"))
                 .set(HOOKS.RETRY, JSONB.valueOf(body.path("retry").toString()))
                 .set(HOOKS.RECIPIENT_PREFERENCE, nullableJson(body, "recipientPreference"))
+                .set(EXPORT_PROFILE_ID, nullableText(body, "exportProfileId"))
                 .set(HOOKS.INCLUDE_PRIVATE, false).set(HOOKS.STATE, "active")
                 .set(HOOKS.CREATED_BY, caller.userId()).set(HOOKS.CREATED_AT, at.atOffset(ZoneOffset.UTC))
                 .set(HOOKS.PAUSE, (JSONB) null)
@@ -151,6 +154,7 @@ class HooksController {
                 .set(HOOKS.BATCH, nullableJson(body, "batch"))
                 .set(HOOKS.RETRY, JSONB.valueOf(body.path("retry").toString()))
                 .set(HOOKS.RECIPIENT_PREFERENCE, nullableJson(body, "recipientPreference"))
+                .set(EXPORT_PROFILE_ID, nullableText(body, "exportProfileId"))
                 .where(HOOKS.ID.eq(id)).execute();
         events.recordAct(EventCode.HOOK_CHANGED, "hook", id, caller, List.of());
         return ResponseEntity.ok(hook(dsl.selectFrom(HOOKS).where(HOOKS.ID.eq(id)).fetchOne()));
@@ -357,6 +361,38 @@ class HooksController {
             return Problems.response(422, "User-controlled delivery needs an email channel",
                     "hook.recipient_preference", null);
         }
+        String profileId = nullableText(draft, "exportProfileId");
+        if (profileId != null) {
+            if (!Boolean.TRUE.equals(versions.get(0).path("declares").path("takesFiles").asBoolean(false))) {
+                return Problems.response(422, "Choose a delivery channel that takes files",
+                        "hook.channel_files", null);
+            }
+            Record profile = dsl.select(PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.IS_DELETED,
+                            PLUGIN_IMPLEMENTATIONS.VERSIONS)
+                    .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
+                    .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
+                    .where(PLUGIN_INSTANCES.ID.eq(profileId))
+                    .and(PLUGIN_IMPLEMENTATIONS.KIND.eq("ExportProfile")).fetchOne();
+            if (profile == null || !Boolean.TRUE.equals(profile.get(PLUGIN_INSTANCES.IS_ENABLED))
+                    || Boolean.TRUE.equals(profile.get(PLUGIN_INSTANCES.IS_DELETED))) {
+                return Problems.response(422, "Choose an enabled export profile", "hook.export_profile", null);
+            }
+            JsonNode profileVersions = json.readTree(profile.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data());
+            List<String> accepted = new ArrayList<>();
+            profileVersions.get(0).path("declares").path("exportRecords").forEach(item -> accepted.add(item.asString()));
+            for (JsonNode event : draft.path("events")) {
+                String eventKind = HookMatchJob.subjectKindOfEvent(event.asString());
+                if (!eventKind.equals("documents") && !eventKind.equals("lists")) {
+                    return Problems.response(422, "Export profiles are available for document and list events",
+                            "hook.export_profile_kind", null);
+                }
+                String kind = eventKind.equals("lists") ? "listMembers" : "documents";
+                if (!accepted.contains(kind)) {
+                    return Problems.response(422, "The export profile does not take this event's records",
+                            "hook.export_profile_kind", null);
+                }
+            }
+        }
         JsonNode conditions = draft.path("conditions");
         if (!conditions.isObject()) {
             return conditionInvalid("/conditions");
@@ -428,6 +464,8 @@ class HooksController {
                     channel.put("name", row.get(PLUGIN_INSTANCES.NAME));
                     channel.put("interface", iface);
                     channel.put("isEnabled", row.get(PLUGIN_INSTANCES.IS_ENABLED));
+                    channel.put("takesFiles", versions.isEmpty() ? false
+                            : versions.get(0).path("declares").path("takesFiles").asBoolean(false));
                     return channel;
                 });
     }
@@ -439,6 +477,7 @@ class HooksController {
         hook.put("events", json.readTree(row.get(HOOKS.EVENTS).data()));
         hook.put("conditions", json.readTree(row.get(HOOKS.CONDITIONS).data()));
         hook.put("channelId", row.get(HOOKS.CHANNEL_ID));
+        if (row.get(EXPORT_PROFILE_ID) != null) hook.put("exportProfileId", row.get(EXPORT_PROFILE_ID));
         hook.put("recipient", row.get(HOOKS.RECIPIENT));
         hook.put("message", row.get(HOOKS.MESSAGE));
         hook.put("batch", row.get(HOOKS.BATCH) == null ? null : json.readTree(row.get(HOOKS.BATCH).data()));
@@ -523,6 +562,11 @@ class HooksController {
     private String text(JsonNode node, String key) {
         JsonNode value = node.get(key);
         return value == null || value.isNull() ? "" : value.asString();
+    }
+
+    private String nullableText(JsonNode node, String key) {
+        JsonNode value = node.get(key);
+        return value == null || value.isNull() || value.asString().isBlank() ? null : value.asString();
     }
 
     private JSONB nullableJson(JsonNode node, String key) {

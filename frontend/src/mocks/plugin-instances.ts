@@ -27,13 +27,17 @@ export function kindOf(instance: StoredPluginInstance): PluginKind {
 }
 
 export function summaryOf(instance: StoredPluginInstance): PluginInstance {
+  const implementation = implementationOf(instance);
   return {
     id: instance.id,
     name: instance.name,
     names: instance.names,
-    plugin: implementationOf(instance)?.name ?? "",
+    plugin: implementation?.name ?? "",
     kind: kindOf(instance),
     isEnabled: instance.isEnabled,
+    ...(implementation?.kind === "ExportProfile"
+      ? { exportRecords: implementation.versions[0]?.declares.exportRecords ?? [] }
+      : {}),
   };
 }
 

@@ -296,6 +296,9 @@ export function findRunDetail(session: Session, runId: string): RunDetail | null
     errors,
     items: [...errors, ...okItems],
     log: logOf(stored, run, now),
+    files: database.runFiles
+      .filter((file) => file.runId === runId)
+      .map(({ id, name, type, content }) => ({ id, name, type, size: content.byteLength })),
   };
 }
 

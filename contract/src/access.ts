@@ -70,6 +70,7 @@ export const roleDraftSchema = z
     proposalBatchLimit: z.number().int().nonnegative().nullable(),
     proposalDailyLimit: z.number().int().nonnegative().nullable(),
     listItemLimit: z.number().int().nonnegative().nullable(),
+    exportRowLimit: z.number().int().nonnegative().nullable(),
   })
   .strict();
 

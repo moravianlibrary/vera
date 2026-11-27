@@ -68,6 +68,7 @@
               "admin",
               "staff"
             ],
+            "exportRowLimit": null,
             "grants": [
               {
                 "permission": "request.create",
@@ -354,6 +355,7 @@
               "curator",
               "staff"
             ],
+            "exportRowLimit": 1000,
             "grants": [
               {
                 "permission": "request.create",
@@ -536,6 +538,7 @@
             "roleIds": [
               "dig-curator"
             ],
+            "exportRowLimit": 5000,
             "grants": [
               {
                 "permission": "request.create",
@@ -755,6 +758,7 @@
             "roleIds": [
               "staff"
             ],
+            "exportRowLimit": 1000,
             "grants": [
               {
                 "permission": "request.create",
@@ -842,6 +846,7 @@
             "roleIds": [
               "reader"
             ],
+            "exportRowLimit": 1000,
             "grants": [
               {
                 "permission": "request.create",
@@ -925,6 +930,7 @@
               "email": "adam.kolar@post.cz"
             },
             "roleIds": [],
+            "exportRowLimit": 0,
             "grants": [],
             "custodyCategoryIds": [],
             "groupIds": []
@@ -994,6 +1000,7 @@
               "project-user",
               "staff"
             ],
+            "exportRowLimit": 1000,
             "grants": [
               {
                 "permission": "request.create",

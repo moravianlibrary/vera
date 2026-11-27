@@ -21,6 +21,7 @@ import cz.mzk.vera.plugin.listgenerator.ListGenerator;
 import cz.mzk.vera.plugin.harvester.Harvester;
 import cz.mzk.vera.plugin.publicationdetector.PublicationDetector;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
+import cz.mzk.vera.plugin.export.ExportProfile;
 import cz.mzk.vera.plugin.message.Message;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -68,6 +69,7 @@ public class PluginLoader {
             Map.entry(Harvester.class, Map.of()),
             Map.entry(PublicationDetector.class, Map.of()),
             Map.entry(DeliveryChannel.class, Map.of()),
+            Map.entry(ExportProfile.class, Map.of()),
             Map.entry(Message.class, Map.of()));
 
     private final PluginDeclarations declarations;

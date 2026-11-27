@@ -49,6 +49,7 @@ export type User = z.infer<typeof userSchema>;
 export const sessionSchema = z.object({
   user: userSchema,
   roleIds: z.array(z.string()),
+  exportRowLimit: z.number().int().nonnegative().nullable().optional(),
   grants: z.array(grantSchema),
   // Category custody, inherited downward; `custody`-scoped grants apply inside it.
   custodyCategoryIds: z.array(id),

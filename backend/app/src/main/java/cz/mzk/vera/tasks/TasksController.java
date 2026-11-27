@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.http.MediaType;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -65,6 +66,18 @@ final class TasksController {
         String value = queries.logText(caller.userId(), runId);
         return value == null ? Problems.response(404, "No such run")
                 : ResponseEntity.ok().contentType(MediaType.TEXT_PLAIN).body(value);
+    }
+
+    @GetMapping("/{runId}/files/{fileId}")
+    ResponseEntity<?> file(HttpServletRequest request, @PathVariable String runId, @PathVariable String fileId) {
+        Caller caller = caller(request);
+        if (caller == null) return Problems.response(401, "Nobody is signed in.");
+        if (!queries.canRead(caller.userId())) return Problems.response(403, "You may not read tasks");
+        TasksQueries.RunFile file = queries.file(caller.userId(), runId, fileId);
+        if (file == null) return Problems.response(404, "No such run file");
+        return ResponseEntity.ok().contentType(MediaType.parseMediaType(file.type()))
+                .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + file.name().replace("\"", "") + "\"")
+                .body(file.content());
     }
 
     @GetMapping("/{runId}")

@@ -5,6 +5,7 @@
 // is *My Tasks*, the person's own runs.
 
 import type { Run, RunIndex } from "@vera/contract/tasks";
+import { toRunSearchParams } from "@vera/contract/tasks";
 import type { Session } from "@vera/domain/entities";
 import { hasPermission } from "@vera/domain/permissions";
 import { canCancelRun, canRunAgain, isOwnRun } from "@vera/domain/tasks";
@@ -18,6 +19,7 @@ import { canOpenNavigationEntry, visibleNavigation } from "@/components/layout/n
 import { PageContent, PageHeader } from "@/components/layout/page-header";
 import { failureOf } from "@/components/query-state";
 import { TableWithDrawer } from "@/components/table-with-drawer";
+import { ExportActions } from "@/features/exports/export-actions";
 import type { TaskNotice } from "@/features/tasks/run-dialogs";
 import { CancelRunDialog, RetentionDialog } from "@/features/tasks/run-dialogs";
 import { RunDrawer } from "@/features/tasks/run-drawer";
@@ -106,6 +108,13 @@ export function TasksPage() {
   return (
     <>
       <PageHeader title={t(title)} />
+      <div className="flex justify-end px-4">
+        <ExportActions
+          session={session}
+          source={{ kind: "tasks", query: toRunSearchParams(query).toString() }}
+          count={(index?.running.length ?? 0) + (index?.finished.length ?? 0)}
+        />
+      </div>
       {hasPermission(session, "watch") && (
         <WatchlistTabs
           view="tasks"

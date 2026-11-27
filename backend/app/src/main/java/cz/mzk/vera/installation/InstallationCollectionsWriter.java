@@ -72,6 +72,7 @@ public class InstallationCollectionsWriter {
                     .set(ROLES.PROPOSAL_BATCH_LIMIT, nullableInteger(role, "proposalBatchLimit"))
                     .set(ROLES.PROPOSAL_DAILY_LIMIT, nullableInteger(role, "proposalDailyLimit"))
                     .set(ROLES.LIST_ITEM_LIMIT, nullableInteger(role, "listItemLimit"))
+                    .set(ROLES.EXPORT_ROW_LIMIT, nullableInteger(role, "exportRowLimit"))
                     .set(ROLES.POSITION, position++)
                     .execute();
 

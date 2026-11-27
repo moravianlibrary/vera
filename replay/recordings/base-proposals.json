@@ -8649,13 +8649,15 @@
             ],
             "proposalBatchLimit": 10,
             "proposalDailyLimit": 2,
-            "listItemLimit": null
+            "listItemLimit": null,
+            "exportRowLimit": null
           },
           "body": {
             "id": "reader",
             "proposalBatchLimit": 10,
             "proposalDailyLimit": 2,
             "listItemLimit": null,
+            "exportRowLimit": null,
             "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
             "grants": [
               {

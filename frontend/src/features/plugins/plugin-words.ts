@@ -32,6 +32,7 @@ export const pluginKindLabels = {
   PublicationDetector: "plugins:pluginWords.kind.PublicationDetector",
   Message: "plugins:pluginWords.kind.Message",
   DeliveryChannel: "plugins:pluginWords.kind.DeliveryChannel",
+  ExportProfile: "plugins:pluginWords.kind.ExportProfile",
 } as const satisfies Record<PluginKind, string>;
 
 export const pluginKindTones = {
@@ -51,6 +52,7 @@ export const pluginKindTones = {
   PublicationDetector: "green",
   Message: "green",
   DeliveryChannel: "green",
+  ExportProfile: "blue",
 } as const satisfies Record<PluginKind, Tone>;
 
 export const pluginKindJobs = {
@@ -70,6 +72,7 @@ export const pluginKindJobs = {
   PublicationDetector: "plugins:pluginWords.job.PublicationDetector",
   Message: "plugins:pluginWords.job.Message",
   DeliveryChannel: "plugins:pluginWords.job.DeliveryChannel",
+  ExportProfile: "plugins:pluginWords.job.ExportProfile",
 } as const satisfies Record<PluginKind, string>;
 
 export const triggerLabels = {
@@ -231,6 +234,8 @@ export function lossText(impact: PluginImpact, instanceName: string): string {
                 ? ""
                 : ` — ${impact.hooks.map(({ name }) => name).join(", ")}`,
           });
+    case "ExportProfile":
+      return i18n.t("plugins:pluginWords.loss.exportProfile");
     case "Classifier":
       return hasOthers
         ? i18n.t("plugins:pluginWords.loss.classifierOthers")

@@ -66,6 +66,40 @@
           ]
         }
       ]
+    },
+    {
+      "package": "csv-export",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000046",
+          "names": { "cs": "Pro skenování", "en": "For scanning" },
+          "configuration": {
+            "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+            "headings": "Shelf mark,Barcode,Title,Pages",
+            "options": "sort=iteration.shelfMark"
+          },
+          "settings": null,
+          "triggers": ["OnDemand"],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "xlsx-export",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000047",
+          "names": { "cs": "Přehled", "en": "Overview" },
+          "configuration": {
+            "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+            "headings": "Title,Category,Priority,Project,Status,Pages,List",
+            "options": ""
+          },
+          "settings": null,
+          "triggers": ["OnDemand"],
+          "isEnabled": true
+        }
+      ]
     }
   ]
 }

@@ -354,6 +354,7 @@ public class AccessQueries {
         result.put("proposalBatchLimit", role.getProposalBatchLimit());
         result.put("proposalDailyLimit", role.getProposalDailyLimit());
         result.put("listItemLimit", role.getListItemLimit());
+        result.put("exportRowLimit", role.getExportRowLimit());
         return result;
     }
 
@@ -377,6 +378,7 @@ public class AccessQueries {
             result.put("proposalBatchLimit", row.getProposalBatchLimit());
             result.put("proposalDailyLimit", row.getProposalDailyLimit());
             result.put("listItemLimit", row.getListItemLimit());
+            result.put("exportRowLimit", row.getExportRowLimit());
             return result;
         });
     }

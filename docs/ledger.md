@@ -38,47 +38,6 @@ with typed columns); the host checks a saved value against its type and the inst
 a picker; Local accounts' mail channel and Material type's table use them. Remains: the
 reference's id examples (hook payloads). → frontend.
 
-### L103: Export profiles, and files from tasks
-
-Rules: [PLG-kinds](reference/integrations/plugins.md#plg-kinds),
-[VIEW-tasks](reference/access/views.md#view-tasks),
-[VIEW-gate](reference/access/views.md#view-gate),
-[HOOK-model](reference/integrations/hooks.md#hook-model),
-[DEC-0021](decisions/DEC-0021-names-in-each-language.md),
-[DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
-
-Decided on 2026-11-26. VERA exports nothing. To build:
-- **A plugin kind, Export profile**: the implementation is a file format and what can be set in
-  it; each instance is one named profile (names in each language), made by an administrator on
-  Plugins only. Its configuration picks fields from the field catalog, their order and headings,
-  and the format's options; a fixed format (a scanner work order) picks its own fields. A
-  profile declares which records it takes (documents, a list's members, tasks).
-- **The field catalog**: the fields an export can take, each with a stable name
-  (`document.title`, `document.catalogId`, `iteration.shelfMark`, `iteration.pages`,
-  `iteration.category`, `iteration.priority`, `list.number`, `request.number`,
-  `request.askerCount`, `property.<key>`…) and an audience (public or staff), versioned in the
-  plugin API. Fields are chosen with a picker (a typed configuration field, DEC-0024) labelled in
-  each language ([L97](#built-2026-11-27)).
-- **Exporting is reading**: no permission of its own; a person exports what the view shows them,
-  at their scope and in their audience. A field outside their audience stays empty and the export
-  says it was left out. A size limit per role, as
-  [L98](#built-2026-11-27)'s list limit.
-- **Where**: *Export…* on Documents, Requests, Documents Validations and Tasks (the selection or
-  all matching the filter, as L98), and on a digitization list (its members); only the profiles
-  that take those records are offered.
-- **Always a task**: an export is a run on Tasks, whose result is the file. **A run may keep
-  result files** in general: listed on the run with a download, kept as long as the run (90 days,
-  failed 365), and the person is told when it is ready.
-- **Hooks attach a profile's file**: a hook may name an export profile; its delivery carries the
-  file made from the event's subject (a list's members when the list is created), through any
-  Delivery channel that takes files (mail, SFTP).
-- **Shipped**: `CsvExport` (UTF-8 with a BOM, so spreadsheet programs read Czech) and
-  `XlsxExport`, with ready-made profiles in the installation seed (*For scanning*: shelf mark,
-  barcode, title, unit, pages, sorted by shelf mark; *Overview*: title, category, priority,
-  project, status, pages, list). An MZK scanner work order as its own implementation waits for
-  what MZK's scanner operators expect.
-→ backend, frontend, after L98 and L97.
-
 ### L104: A deployment wizard
 
 Rules: [OBS-pipeline](reference/integrations/observability.md#obs-pipeline) (and
@@ -311,6 +270,7 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-11-27
 
+- **L103:** Export profiles and the field catalog feed audience-scoped document, request, validation, task and list exports into downloadable task result files, with per-role limits and CSV/XLSX profiles. Hooks attach profile output for document or list events through file-capable delivery channels, including SMTP attachments; saving a hook refuses a channel that cannot carry files.
 - **L98:** on Documents, with `list.create`, *Create list from selection* and *Add to list…*
   take the picked rows or all matching the filter, each with what it can take (*7 of 10*) and why
   not (`POST /api/digitization-lists/intake`); the editor shows what it could not take and starts

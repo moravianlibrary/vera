@@ -6,6 +6,7 @@
 // used, the shared *Review needed* being the queue the demo opens on.
 
 import type { ValidationDetail } from "@vera/contract/validations";
+import { toValidationSearchParams } from "@vera/contract/validations";
 import { hasPermission } from "@vera/domain/permissions";
 import { ClipboardCheck } from "lucide-react";
 import { useState } from "react";
@@ -18,6 +19,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import type { PaneState } from "@/components/pane-state";
 import { Pane, paneStateOf } from "@/components/pane-state";
 import { failureOf } from "@/components/query-state";
+import { ExportActions } from "@/features/exports/export-actions";
 import {
   filterablePropertiesOf,
   usePropertiesQuery,
@@ -82,6 +84,13 @@ export function ValidationsPage() {
   return (
     <>
       <PageHeader title={t(title)} />
+      <div className="flex justify-end px-4">
+        <ExportActions
+          session={session}
+          source={{ kind: "validations", query: toValidationSearchParams(query).toString() }}
+          count={summary?.total ?? 0}
+        />
+      </div>
 
       {hasPermission(session, "watch") && (
         <WatchlistTabs

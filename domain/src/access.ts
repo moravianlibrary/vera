@@ -30,6 +30,7 @@ export const roleSchema = z.object({
   proposalDailyLimit: z.number().int().nonnegative().nullable(),
   // Maximum documents on a digitization list; null means unlimited.
   listItemLimit: z.number().int().nonnegative().nullable(),
+  exportRowLimit: z.number().int().nonnegative().nullable(),
 });
 export type Role = z.infer<typeof roleSchema>;
 

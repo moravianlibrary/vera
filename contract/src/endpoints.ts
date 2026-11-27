@@ -55,6 +55,7 @@ import {
   documentRelinkSchema,
   documentSliceParams,
 } from "./documents";
+import { exportFieldCatalogSchemaV1, exportRequestSchema } from "./exports";
 import {
   hookDeliverySchema,
   hookDraftSchema,
@@ -249,7 +250,7 @@ export interface EndpointSpec<Params = unknown, Query = unknown, Body = unknown,
   path: string;
   summary: string;
   // The success status when not 200 (or 204 for an entry with no response).
-  status?: 201 | 202;
+  status?: 200 | 201 | 202;
   params?: z.ZodType<Params>;
   query?: z.ZodType<Query>;
   propertyFilters?: boolean;
@@ -258,6 +259,7 @@ export interface EndpointSpec<Params = unknown, Query = unknown, Body = unknown,
   // Absent for an endpoint that answers 204 with no body.
   response?: z.ZodType<Value>;
   redirects?: boolean;
+  binary?: boolean;
   public?: boolean;
   // The codes of the refusals it may answer (ACT-refusal), besides each status's own.
   codes: readonly string[];
@@ -1872,6 +1874,15 @@ export const endpoints = {
     response: runDetailSchema,
     codes: [],
   }),
+  taskFile: spec({
+    method: "GET",
+    path: `${apiRoutes.tasks}/:runId/files/:fileId`,
+    summary: "Downloads a task run result file.",
+    status: 200,
+    params: z.object({ runId: z.uuid(), fileId: z.uuid() }),
+    binary: true,
+    codes: [],
+  }),
   taskLog: spec({
     method: "GET",
     path: `${apiRoutes.tasks}/:runId/log`,
@@ -1897,6 +1908,22 @@ export const endpoints = {
     body: z.object({}),
     response: runSchema,
     codes: ["task.not_rerunnable"],
+  }),
+  exportStart: spec({
+    method: "POST",
+    path: apiRoutes.exports,
+    summary: "Exports matching documents.",
+    status: 202,
+    body: exportRequestSchema,
+    response: runSchema,
+    codes: ["export.profile_kind", "export.too_large"],
+  }),
+  exportFields: spec({
+    method: "GET",
+    path: apiRoutes.exportFields,
+    summary: "Reads the export field catalog.",
+    response: exportFieldCatalogSchemaV1,
+    codes: [],
   }),
 
   // Schedules
