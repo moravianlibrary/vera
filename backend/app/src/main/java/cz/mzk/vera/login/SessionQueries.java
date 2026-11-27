@@ -35,7 +35,7 @@ public class SessionQueries {
         var limits = held.roleIds().isEmpty() ? List.<Integer>of()
                 : dsl.select(ROLES.EXPORT_ROW_LIMIT).from(ROLES).where(ROLES.ID.in(held.roleIds()))
                         .fetch(ROLES.EXPORT_ROW_LIMIT);
-        Integer exportRowLimit = limits.contains(null) ? null
+        Integer exportRowLimit = limits.stream().anyMatch(java.util.Objects::isNull) ? null
                 : limits.stream().filter(java.util.Objects::nonNull).mapToInt(Integer::intValue).max().orElse(0);
         List<String> groupIds = dsl.select(GROUP_MEMBERS.GROUP_ID).from(GROUP_MEMBERS)
             .where(GROUP_MEMBERS.USER_ID.eq(caller.userId()))

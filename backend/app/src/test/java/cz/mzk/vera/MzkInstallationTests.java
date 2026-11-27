@@ -69,7 +69,9 @@ class MzkInstallationTests {
         assertThat(dsl.selectCount().from(ROLES).fetchOne(0, int.class)).isEqualTo(6);
         assertThat(dsl.select(PLUGIN_INSTANCES.ID).from(PLUGIN_INSTANCES).orderBy(PLUGIN_INSTANCES.POSITION)
                 .fetch(PLUGIN_INSTANCES.ID)).containsExactly("ff000010-0000-7000-8000-95c374429e5c",
-                        "ff000010-0000-7000-8000-216a9e80eb31", "ff000010-0000-7000-8000-de3bf745b4bf", "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9");
+                        "ff000010-0000-7000-8000-216a9e80eb31", "ff000010-0000-7000-8000-de3bf745b4bf",
+                        "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9",
+                        "ff000010-0000-7000-8000-000000000046", "ff000010-0000-7000-8000-000000000047");
         assertThat(json.readTree(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-f47ae49c80f9")).fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data())
                 .path("set").asString()).isEqualTo("MZK03-VDK");

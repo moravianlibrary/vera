@@ -244,12 +244,12 @@ class RoleGroupTests {
 
     private Map<String, Object> roleDraft(String name, List<Map<String, Object>> grants, String description) {
         return Map.of("names", Map.of("en", name), "description", description, "grants", grants,
-                "proposalBatchLimit", 10, "proposalDailyLimit", 300, "listItemLimit", 100);
+                "proposalBatchLimit", 10, "proposalDailyLimit", 300, "listItemLimit", 100, "exportRowLimit", 1000);
     }
 
     private Map<String, Object> namesRoleDraft(Map<String, String> names) {
         return Map.of("names", names, "description", "", "grants", List.of(grant("iteration.read", "custody")),
-                "proposalBatchLimit", 10, "proposalDailyLimit", 300, "listItemLimit", 100);
+                "proposalBatchLimit", 10, "proposalDailyLimit", 300, "listItemLimit", 100, "exportRowLimit", 1000);
     }
 
     private Map<String, Object> grant(String permission, String scope) {

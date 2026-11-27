@@ -32,9 +32,9 @@ class SeedExtensionTests {
                     "users": [],
                     "roles": [
                       {"id":"reader","name":"Reader","names":{"cs":"Čtenář","en":"Reader"},"description":"reader","isShipped":true,
-                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null},
+                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000},
                       {"id":"admin","name":"Admin","names":{"cs":"Správce","en":"Admin"},"description":"admin","isShipped":true,
-                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null}
+                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000}
                     ],
                     "groups": [
                       {"id":"00000003-0000-7000-8000-000000000001","name":"Group","description":"group","memberIds":[],"categoryIds":[]}
@@ -60,7 +60,7 @@ class SeedExtensionTests {
                     ],
                     "roles": [
                       {"id":"admin","name":"Changed Admin","names":{"cs":"Změněný správce","en":"Changed Admin"},"description":"admin","isShipped":true,
-                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null}
+                       "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000}
                     ]
                   }
                 }
@@ -176,6 +176,7 @@ class SeedExtensionTests {
         Path folder = Path.of(System.getenv("VERA_SEEDS_DIR"));
         try (Stream<Path> files = Files.list(folder)) {
             return files.filter(path -> path.getFileName().toString().endsWith(".json"))
+                    .filter(path -> !path.getFileName().toString().startsWith("volume"))
                     .map(path -> path.getFileName().toString().replaceFirst("\\.json$", ""))
                     .sorted()
                     .toList()

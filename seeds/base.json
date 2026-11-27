@@ -89,7 +89,7 @@
         "proposalBatchLimit": null,
         "proposalDailyLimit": null,
         "listItemLimit": 500,
-        "exportRowLimit": 1000,
+        "exportRowLimit": 5000,
         "description": "Plans the work: lists, intentions, projects.",
         "grants": [
           {
