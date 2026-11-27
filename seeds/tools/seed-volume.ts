@@ -12,6 +12,7 @@ import { addHistory } from "./volume/history";
 import { mapLegacy, uuid } from "./volume/ids";
 import { addLists } from "./volume/lists";
 import { bookTitle, emailName, personName } from "./volume/names";
+import { placeAndSuggest } from "./volume/placements";
 import { addPublic } from "./volume/public";
 import { logNormal, mulberry32, type Random, weighted } from "./volume/random";
 import { addRuns } from "./volume/runs";
@@ -472,6 +473,7 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
     base.now ?? baseNow,
     publicResult.decisions,
   );
+  placeAndSuggest(base, categories, documents, requests);
   return {
     name: "volume",
     extends: "base",

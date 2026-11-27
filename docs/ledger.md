@@ -189,29 +189,6 @@ field errors), and saving an instance refuse it 422 `plugin.config_invalid` with
 the shipped plugins implement it where they parse something (JqCustody, MaterialType,
 ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
 
-### L113: Building a generated seed waits on the plugins' request limit
-
-Found on 2026-11-27 while preparing `make load`, timed the same day on the testing backend
-(`POST /_engine/reset` to `seeds/volume.json`; the repeat reuses the template database):
-
-| Scale | Documents | First reset | Repeat |
-|---|---|---|---|
-| 0.01 | 177 | 13 s | 1.2 s |
-| 0.05 | 905 | 1 199 s | 4.0 s |
-| 0.1 | 1 815 | 1 832 s | 9.3 s |
-| 1 (estimated) | 18 071 | about 5 hours | about 90 s |
-
-The time is spent asleep, not working: thread dumps during the build show every sample in
-`RecordsSeedLoader` → `RequestPlacements.place` → the fake JqCustody's wire call →
-`PluginSessions.acquire` → `SessionTime.sleep`. Each seeded request is placed through the base
-seed's three custody instances (and suggested through the classifiers), and each instance's
-calls are paced by the default request limit (300 per 5 minutes), so after the first burst the
-build runs at about one request a second. The real JqCustody evaluates locally and is not paced;
-only the testing fakes reach their stand-in over paced HTTP. Once built, a template resets in
-about 5 ms per document. To decide: the seed carries its placements and suggestions and the
-loader writes them (no plugin calls while seeding), or the seed loader runs placements without
-pacing. Until then the load runs at 10×–100× cannot start. → backend.
-
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
@@ -284,6 +261,11 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-11-27
 
+- **L113:** a seed may carry each request's placements and classifier suggestion, and the loader
+  writes them instead of asking the paced custody and classifier plugins; the volume generator
+  computes them by the fakes' rules and the base seed carries them (a test keeps them agreeing).
+  First reset to the generated seed: scale 0.1 from 31 min to 31 s, scale 1 (18 071 documents)
+  4 min 23 s instead of about five hours; a repeat 70 s. The backend suite runs in half the time.
 - **L103:** Export profiles and the field catalog feed audience-scoped document, request, validation, task and list exports into downloadable task result files, with per-role limits and CSV/XLSX profiles. Hooks attach profile output for document or list events through file-capable delivery channels, including SMTP attachments; saving a hook refuses a channel that cannot carry files.
 - **L98:** on Documents, with `list.create`, *Create list from selection* and *Add to list…*
   take the picked rows or all matching the filter, each with what it can take (*7 of 10*) and why

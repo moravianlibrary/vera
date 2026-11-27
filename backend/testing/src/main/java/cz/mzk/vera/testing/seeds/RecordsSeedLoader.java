@@ -27,6 +27,7 @@ import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODIES;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_GROUPS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_EXISTING_COPIES;
+import static cz.mzk.vera.db.tables.Tables.REQUEST_SUGGESTIONS;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 
 import cz.mzk.vera.documents.DocumentStates;
@@ -79,14 +80,39 @@ class RecordsSeedLoader {
         documents(dsl, collections.path("documents"));
         iterations(dsl, collections.path("iterations"));
         requests(dsl, collections.path("requests"));
+        // L113: a seed that carries placements and suggestions is written as it says; only a request
+        // without them asks the custody and classifier plugins, whose calls are paced.
         for (JsonNode request : collections.path("requests")) {
-            placements.place(dsl, string(request, "id"));
-            suggestions.suggest(dsl, string(request, "id"));
+            String requestId = string(request, "id");
+            if (request.has("placements")) {
+                List<String> custodyIds = new ArrayList<>();
+                request.path("placements").forEach(custodyId -> custodyIds.add(custodyId.asString()));
+                placements.apply(dsl, requestId, new RequestPlacements.Placement(custodyIds));
+            } else {
+                placements.place(dsl, requestId);
+            }
+            if (request.has("suggestion")) {
+                suggestion(dsl, requestId, request.path("suggestion"));
+            } else {
+                suggestions.suggest(dsl, requestId);
+            }
         }
         events(dsl, collections.path("statusLog"));
         for (JsonNode document : collections.path("documents")) {
             states.recompute(dsl, string(document, "id"));
         }
+    }
+
+    private void suggestion(DSLContext dsl, String requestId, JsonNode suggestion) {
+        if (suggestion.isNull()) {
+            return;
+        }
+        dsl.insertInto(REQUEST_SUGGESTIONS)
+                .set(REQUEST_SUGGESTIONS.REQUEST_ID, requestId)
+                .set(REQUEST_SUGGESTIONS.CATEGORY_ID, string(suggestion, "categoryId"))
+                .set(REQUEST_SUGGESTIONS.REASON, JSONB.valueOf(suggestion.path("reason").toString()))
+                .set(REQUEST_SUGGESTIONS.CLASSIFIER_ID, string(suggestion, "classifierId"))
+                .execute();
     }
 
     private void mixes(DSLContext dsl, JsonNode rows) {

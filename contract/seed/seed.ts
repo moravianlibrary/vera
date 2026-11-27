@@ -28,6 +28,7 @@ import {
   watchlistSchema,
 } from "@vera/domain/entities";
 import { eventEntrySchema } from "@vera/domain/events";
+import { languageTextSchema } from "@vera/domain/language-text";
 import { namesSchema } from "@vera/domain/names";
 import { proposalItemSchema } from "@vera/domain/plugin-api/input";
 import type { StoredPluginImplementation } from "@vera/domain/plugin-store";
@@ -181,7 +182,25 @@ const seedCollections = z.strictObject({
   documents: z.array(documentSchema.extend({ id: entityId })).optional(),
   iterations: z.array(iterationSchema.extend({ id: entityId })).optional(),
   requests: z
-    .array(requestSchema.and(z.strictObject({ id: entityId, number: z.string() })))
+    .array(
+      requestSchema.and(
+        z.strictObject({
+          id: entityId,
+          number: z.string(),
+          // L113: a generated seed carries what its custody and classifier plugins would answer,
+          // so loading it calls no plugin. Without them the loader asks the plugins.
+          placements: z.array(entityId).optional(),
+          suggestion: z
+            .strictObject({
+              categoryId: entityId,
+              classifierId: entityId,
+              reason: languageTextSchema,
+            })
+            .nullable()
+            .optional(),
+        }),
+      ),
+    )
     .optional(),
   statusLog: z.array(eventEntrySchema).optional(),
   watchlists: z
