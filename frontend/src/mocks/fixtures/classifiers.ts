@@ -11,11 +11,14 @@ export const moravianPlaces = ["morav", "brn", "ostrav", "olomou", "znojm", "slo
 // MaterialType's leaf for each material it knows, with its reason; a monograph or a manuscript is
 // split by period, which the mock does not hold, so it suggests nothing for them.
 export const materialLeaves: Readonly<
-  Partial<Record<DocumentType, { categoryId: string; reason: string }>>
+  Partial<Record<DocumentType, { categoryId: string; reason: { en: string; cs: string } }>>
 > = {
   Periodical: {
     categoryId: "00000005-0000-7000-8000-000000000022",
-    reason: "Periodical, national unless a place says otherwise",
+    reason: {
+      en: "Periodical, national unless a place says otherwise",
+      cs: "Periodikum, celostátní, pokud místo neurčuje jinak",
+    },
   },
-  Map: { categoryId: "00000005-0000-7000-8000-000000000004", reason: "Map" },
+  Map: { categoryId: "00000005-0000-7000-8000-000000000004", reason: { en: "Map", cs: "Mapa" } },
 };

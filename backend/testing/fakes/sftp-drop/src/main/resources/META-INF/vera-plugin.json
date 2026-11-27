@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.sftp-drop",
   "version": "1.0.0",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnEvent"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnEvent"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -20,22 +18,54 @@
     {
       "key": "host",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Host",
+        "cs": "Hostitel"
+      },
+      "help": {
+        "en": "Configure host for this plugin.",
+        "cs": "Nastavte položku hostitel pro tento zásuvný modul."
+      }
     },
     {
       "key": "user",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "User",
+        "cs": "Uživatel"
+      },
+      "help": {
+        "en": "Configure user for this plugin.",
+        "cs": "Nastavte položku uživatel pro tento zásuvný modul."
+      }
     },
     {
       "key": "key",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Key",
+        "cs": "Klíč"
+      },
+      "help": {
+        "en": "Configure key for this plugin.",
+        "cs": "Nastavte položku klíč pro tento zásuvný modul."
+      }
     },
     {
       "key": "format",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Format",
+        "cs": "Formát"
+      },
+      "help": {
+        "en": "Configure format for this plugin.",
+        "cs": "Nastavte položku formát pro tento zásuvný modul."
+      }
     }
   ]
 }

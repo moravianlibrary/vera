@@ -23,7 +23,8 @@ public final class MaterialType implements Classifier {
             return Optional.empty();
         }
         Category category = new Category(categoryId, null, null);
-        return Optional.of(new Suggestion(category, "Document type: " + type));
+        return Optional.of(new Suggestion(category, Map.of(
+                "en", "Document type: " + type, "cs", "Typ dokumentu: " + type)));
     }
 
     private Map<String, String> tableOf(String table) {

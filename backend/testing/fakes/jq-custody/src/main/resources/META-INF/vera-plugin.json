@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.jq-custody",
   "version": "1.0.0",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnProposal", "OnRecordChange"],
   "declares": {
     "properties": [],
@@ -14,5 +14,19 @@
     "operations": [],
     "loginEntry": null
   },
-  "configFields": [{ "key": "expr", "isSecret": false, "isRequired": true }]
+  "configFields": [
+    {
+      "key": "expr",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Expression",
+        "cs": "Výraz"
+      },
+      "help": {
+        "en": "Configure expression for this plugin.",
+        "cs": "Nastavte položku výraz pro tento zásuvný modul."
+      }
+    }
+  ]
 }

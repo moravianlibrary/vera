@@ -171,13 +171,15 @@ public final class PriorityThenMix implements ListGenerator {
         got.merge(item.iteration().categoryId(), item.pages(), Integer::sum);
     }
 
-    private String reason(GenerateInput.PoolItem item, GenerateInput.Leaf covers) {
+    private Map<String, String> reason(GenerateInput.PoolItem item, GenerateInput.Leaf covers) {
         String day = LocalDate.parse(item.askedAt().substring(0, 10)).format(DAY);
         String reason = item.iteration().priority() + " priority · asked " + day;
+        String czech = item.iteration().priority() + " priorita · požádáno " + day;
         if (covers != null && !covers.category().id().equals(item.iteration().categoryId())) {
             reason += " · covers " + covers.category().name();
+            czech += " · pokrývá " + covers.category().name();
         }
-        return reason;
+        return Map.of("en", reason, "cs", czech);
     }
 
     private ShortfallCause cause(double missing, Double share, boolean allowed, boolean supply) {

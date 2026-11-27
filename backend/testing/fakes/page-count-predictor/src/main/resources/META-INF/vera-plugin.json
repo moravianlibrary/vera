@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.page-count-predictor",
   "version": "0.9.2",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnIngest"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnIngest"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -20,12 +18,28 @@
     {
       "key": "model",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Model",
+        "cs": "Model"
+      },
+      "help": {
+        "en": "Configure model for this plugin.",
+        "cs": "Nastavte položku model pro tento zásuvný modul."
+      }
     },
     {
       "key": "min_confidence",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Minimum confidence",
+        "cs": "Minimální jistota"
+      },
+      "help": {
+        "en": "Configure minimum confidence for this plugin.",
+        "cs": "Nastavte položku minimální jistota pro tento zásuvný modul."
+      }
     }
   ]
 }

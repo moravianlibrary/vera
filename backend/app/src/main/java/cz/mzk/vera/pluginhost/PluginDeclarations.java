@@ -51,9 +51,21 @@ public class PluginDeclarations {
     }
 
     private void validate(JsonNode declaration) {
+        JsonNode rules = declaration.path("declares").path("rules");
+        for (JsonNode rule : rules) requireEnglish(rule.path("label"));
+        for (JsonNode field : declaration.path("configFields")) {
+            requireEnglish(field.path("label"));
+            requireEnglish(field.path("help"));
+        }
         List<Error> errors = schema.validate(declaration);
         if (!errors.isEmpty()) {
             throw new IllegalArgumentException("Plugin declarations do not match the schema: " + errors);
+        }
+    }
+
+    private void requireEnglish(JsonNode texts) {
+        if (!texts.isObject() || !texts.path("en").isString() || texts.path("en").asString().isBlank()) {
+            throw new IllegalArgumentException("English text is required for every plugin label and help field.");
         }
     }
 }

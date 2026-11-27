@@ -16,6 +16,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -45,6 +46,8 @@ public class PluginCalls {
     private static final Logger LOGGER = LoggerFactory.getLogger(PluginCalls.class);
     private static final Duration PLUGIN_TIMEOUT = Duration.ofSeconds(10); // 10 seconds is a placeholder.
     private static final Pattern TIMEOUT = Pattern.compile("^(\\d+)(ms|s|m)$");
+    private static final Set<String> LANGUAGE_TEXTS = Set.of(
+            "publicText", "internalText", "why", "seen", "label");
 
     private final DSLContext dsl;
     private final InstalledPlugins installed;
@@ -150,6 +153,11 @@ public class PluginCalls {
                         instanceId, kindName, operation);
                 return new PluginOutcome.Unavailable<>("Plugin returned no answer.");
             }
+            if (!hasEnglishText(mapper.valueToTree(answer))) {
+                LOGGER.error("Plugin fault instance={} kind={} operation={} answer has a text without English",
+                        instanceId, kindName, operation);
+                return new PluginOutcome.Unavailable<>("Plugin answer omitted English text.");
+            }
             result = "answered";
             return new PluginOutcome.Answered<>(answer);
         } catch (PluginRefused refused) {
@@ -170,6 +178,30 @@ public class PluginCalls {
             Telemetry.finishPlugin(span, result);
             spanScope.close();
         }
+    }
+
+    private boolean hasEnglishText(JsonNode node) {
+        if (node.isObject()) {
+            var fields = node.properties().iterator();
+            while (fields.hasNext()) {
+                var field = fields.next();
+                JsonNode value = field.getValue();
+                if (LANGUAGE_TEXTS.contains(field.getKey())) {
+                    if (value.isNull() && field.getKey().equals("publicText")) continue;
+                    if (!value.isObject() || !value.path("en").isString()
+                            || value.path("en").asString().isBlank()) return false;
+                    var languages = value.properties().iterator();
+                    while (languages.hasNext()) {
+                        JsonNode text = languages.next().getValue();
+                        if (!text.isString() || text.asString().isBlank()) return false;
+                    }
+                }
+                if (!hasEnglishText(value)) return false;
+            }
+        } else if (node.isArray()) {
+            for (JsonNode value : node) if (!hasEnglishText(value)) return false;
+        }
+        return true;
     }
 
     // An instance's own timeout setting, else the host's default for every call.

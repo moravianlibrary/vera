@@ -1,11 +1,8 @@
 {
   "implementation": "cz.mzk.vera.kramerius-publication-detector",
   "version": "1.0.0",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnSchedule",
-    "OnDemand"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnSchedule", "OnDemand"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -21,12 +18,28 @@
     {
       "key": "base_url",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Base URL",
+        "cs": "Základní URL"
+      },
+      "help": {
+        "en": "Configure base url for this plugin.",
+        "cs": "Nastavte položku základní url pro tento zásuvný modul."
+      }
     },
     {
       "key": "since",
       "isSecret": false,
-      "isRequired": false
+      "isRequired": false,
+      "label": {
+        "en": "Start date",
+        "cs": "Počáteční datum"
+      },
+      "help": {
+        "en": "Configure start date for this plugin.",
+        "cs": "Nastavte položku počáteční datum pro tento zásuvný modul."
+      }
     }
   ]
 }

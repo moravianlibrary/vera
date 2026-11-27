@@ -16,6 +16,7 @@ import org.jooq.DSLContext;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 // PLG-api-kinds; VIEW-requests: persist the first enabled classifier's leaf suggestion after checking.
 @Component
@@ -24,10 +25,12 @@ public class RequestSuggestions {
 
     private final PluginInstances instances;
     private final PluginCalls calls;
+    private final JsonMapper json;
 
-    public RequestSuggestions(PluginInstances instances, PluginCalls calls) {
+    public RequestSuggestions(PluginInstances instances, PluginCalls calls, JsonMapper json) {
         this.instances = instances;
         this.calls = calls;
+        this.json = json;
     }
 
     public void suggest(DSLContext dsl, String requestId) {
@@ -52,7 +55,8 @@ public class RequestSuggestions {
                 dsl.insertInto(REQUEST_SUGGESTIONS)
                         .set(REQUEST_SUGGESTIONS.REQUEST_ID, requestId)
                         .set(REQUEST_SUGGESTIONS.CATEGORY_ID, suggestion.get().category().id())
-                        .set(REQUEST_SUGGESTIONS.REASON, suggestion.get().why())
+                        .set(REQUEST_SUGGESTIONS.REASON, org.jooq.JSONB.valueOf(
+                                json.writeValueAsString(suggestion.get().why())))
                         .set(REQUEST_SUGGESTIONS.CLASSIFIER_ID, instance.id())
                         .execute();
                 return;

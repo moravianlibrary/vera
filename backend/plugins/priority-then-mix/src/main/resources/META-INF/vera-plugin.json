@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.priority-then-mix",
   "version": "1.3.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,7 +15,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "tolerance", "isSecret": false, "isRequired": true },
-    { "key": "order", "isSecret": false, "isRequired": true }
+    {
+      "key": "tolerance",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Share tolerance",
+        "cs": "Tolerance podílu"
+      },
+      "help": {
+        "en": "Allowed deviation from a category share, for example 5 pages.",
+        "cs": "Povolená odchylka od podílu kategorie, například 5 stran."
+      }
+    },
+    {
+      "key": "order",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Pick order",
+        "cs": "Pořadí výběru"
+      },
+      "help": {
+        "en": "Ordering expression or mode, for example priority then mix.",
+        "cs": "Výraz nebo režim řazení, například nejprve priorita a potom mix."
+      }
+    }
   ]
 }

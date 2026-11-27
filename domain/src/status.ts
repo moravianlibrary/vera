@@ -5,7 +5,7 @@
 
 import type { Decision, Iteration, Progress, Request, Restriction } from "./entities";
 import { progressValues } from "./entities";
-import { nameIn } from "./names";
+import { textIn } from "./names";
 
 export const validations = ["Needed", "Denied", "Approved", "NotRequired"] as const;
 export type Validation = (typeof validations)[number];
@@ -198,7 +198,7 @@ export function restrictionPublicTextIn(
   restriction: Restriction,
   language: "cs" | "en",
 ): string | null {
-  return restriction.publicText === null ? null : nameIn(restriction.publicText, language) || null;
+  return restriction.publicText === null ? null : textIn(restriction.publicText, language) || null;
 }
 
 // The public status of an attempt, whoever asked for it.

@@ -891,7 +891,9 @@ function readNextVersion(
     triggers: [...newest.triggers],
     declares: { ...newest.declares, ...change?.declares },
     configFields:
-      change?.fields === undefined ? [...newest.configFields] : configFieldsOf(...change.fields),
+      change?.fields === undefined
+        ? [...newest.configFields]
+        : configFieldsOf(implementation.id, ...change.fields),
   };
   return {
     value: {
@@ -927,7 +929,7 @@ function readNewPackage(slug: string, namedVersion: string | undefined): Outcome
         signer: uploadSigner,
         triggers: [...known.triggers],
         declares: { ...noDeclarations, ...known.declares },
-        configFields: configFieldsOf(...known.fields),
+        configFields: configFieldsOf(`cz.mzk.vera.${slug}`, ...known.fields),
       },
       implementationId: null,
       currentVersion: null,

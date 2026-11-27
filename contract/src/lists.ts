@@ -12,6 +12,7 @@ import {
   listGenerationSchema,
   statusLogEntrySchema,
 } from "@vera/domain/entities";
+import { languageTextSchema } from "@vera/domain/language-text";
 import type { ListState } from "@vera/domain/lists";
 import { listStateSchema, memberBlockerSchema } from "@vera/domain/lists";
 import { shortfallCauseSchema, shortfallCauses } from "@vera/domain/plugin-api/list-generator";
@@ -392,7 +393,7 @@ export type ShortfallCause = z.infer<typeof shortfallCauseSchema>;
 export const generationDraftSchema = z.object({
   generator: listGeneratorSchema,
   shapedBy: z.object({ intentionId: z.uuid(), name: z.string() }),
-  picks: z.array(z.object({ item: listItemSchema, reason: z.string() })),
+  picks: z.array(z.object({ item: listItemSchema, reason: languageTextSchema })),
   requestedPages: count,
   // The current members and the picks together.
   totalPages: count,

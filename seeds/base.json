@@ -6352,8 +6352,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
-            "publicText": "Publication year is unclear on the record.",
-            "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+            "publicText": {
+              "en": "Publication year is unclear on the record.",
+              "cs": "Rok vydání v záznamu není jasný."
+            },
+            "internalText": {
+              "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+              "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
+            },
             "firstSeenAt": "2026-06-19T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6438,8 +6444,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R02:pages",
             "ruleCode": "R02",
             "subject": "pages",
-            "publicText": "The page count on file differs from the catalogue.",
-            "internalText": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+            "publicText": {
+              "en": "The page count on file differs from the catalogue.",
+              "cs": "Zaznamenaný počet stran se liší od katalogu."
+            },
+            "internalText": {
+              "en": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+              "cs": "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran."
+            },
             "firstSeenAt": "2026-06-17T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6536,7 +6548,10 @@
             "cs": "Nelze digitalizovat kvůli fyzickému stavu.",
             "en": "Not available for digitization (condition)."
           },
-          "internalText": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
+          "internalText": {
+            "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
+            "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
+          },
           "foundAt": "2026-04-02T09:00:00Z"
         },
         "restrictionOverride": null,
@@ -6682,8 +6697,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R03:245$a",
             "ruleCode": "R03",
             "subject": "245$a",
-            "publicText": "The title on the record needs checking.",
-            "internalText": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
+            "publicText": {
+              "en": "The title on the record needs checking.",
+              "cs": "Název v záznamu je třeba zkontrolovat."
+            },
+            "internalText": {
+              "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
+              "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
+            },
             "firstSeenAt": "2026-06-19T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
@@ -6691,8 +6712,14 @@
             "key": "00000010-0000-7000-8000-000000000010:R01:041$a",
             "ruleCode": "R01",
             "subject": "041$a",
-            "publicText": "The language of the item is not recorded.",
-            "internalText": "MARC 041$a absent; language could not be determined from 008/35-37.",
+            "publicText": {
+              "en": "The language of the item is not recorded.",
+              "cs": "Jazyk dokumentu není zaznamenán."
+            },
+            "internalText": {
+              "en": "MARC 041$a absent; language could not be determined from 008/35-37.",
+              "cs": "MARC 041$a chybí; jazyk nelze určit z 008/35-37."
+            },
             "firstSeenAt": "2026-06-19T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000010"
           }
@@ -6723,8 +6750,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R01:pages",
             "ruleCode": "R01",
             "subject": "pages",
-            "publicText": "No page count could be established.",
-            "internalText": "No catalog page count; predictor declined (insufficient features).",
+            "publicText": {
+              "en": "No page count could be established.",
+              "cs": "Počet stran se nepodařilo zjistit."
+            },
+            "internalText": {
+              "en": "No catalog page count; predictor declined (insufficient features).",
+              "cs": "Katalog neuvádí počet stran; odhad odmítl (nedostatek údajů)."
+            },
             "firstSeenAt": "2026-06-20T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6764,8 +6797,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R11:300$a",
             "ruleCode": "R11",
             "subject": "300$a",
-            "publicText": "The extent recorded does not match what was scanned.",
-            "internalText": "MARC 300$a says 16 ff.; 18 images delivered.",
+            "publicText": {
+              "en": "The extent recorded does not match what was scanned.",
+              "cs": "Zaznamenaný rozsah neodpovídá naskenovanému."
+            },
+            "internalText": {
+              "en": "MARC 300$a says 16 ff.; 18 images delivered.",
+              "cs": "MARC 300$a uvádí 16 l.; dodáno 18 snímků."
+            },
             "firstSeenAt": "2026-05-28T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6811,8 +6850,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
-            "publicText": "The publication years are unclear on the record.",
-            "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+            "publicText": {
+              "en": "The publication years are unclear on the record.",
+              "cs": "Roky vydání v záznamu nejsou jasné."
+            },
+            "internalText": {
+              "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+              "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
+            },
             "firstSeenAt": "2026-06-21T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
@@ -6820,8 +6865,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R04:pages",
             "ruleCode": "R04",
             "subject": "pages",
-            "publicText": "The page count looks unusually high for the years covered.",
-            "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+            "publicText": {
+              "en": "The page count looks unusually high for the years covered.",
+              "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+            },
+            "internalText": {
+              "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+              "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+            },
             "firstSeenAt": "2026-06-21T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6850,7 +6901,10 @@
             "cs": "Nelze digitalizovat kvůli autorským právům.",
             "en": "Not available for digitization (rights)."
           },
-          "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+          "internalText": {
+            "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+            "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
+          },
           "foundAt": "2026-06-21T09:00:00Z"
         },
         "restrictionOverride": null,
@@ -6860,8 +6914,14 @@
             "key": "00000010-0000-7000-8000-000000000010:R01:041$a",
             "ruleCode": "R01",
             "subject": "041$a",
-            "publicText": "The language of the item is not recorded.",
-            "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+            "publicText": {
+              "en": "The language of the item is not recorded.",
+              "cs": "Jazyk dokumentu není zaznamenán."
+            },
+            "internalText": {
+              "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+              "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
+            },
             "firstSeenAt": "2026-06-20T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000010"
           }
@@ -6914,8 +6974,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R03:pages",
             "ruleCode": "R03",
             "subject": "pages",
-            "publicText": "The page count is an estimate, not a count.",
-            "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+            "publicText": {
+              "en": "The page count is an estimate, not a count.",
+              "cs": "Počet stran je odhad, ne spočítaná hodnota."
+            },
+            "internalText": {
+              "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+              "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+            },
             "firstSeenAt": "2026-06-22T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6946,8 +7012,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R03:pages",
             "ruleCode": "R03",
             "subject": "pages",
-            "publicText": "The page count is an estimate, not a count.",
-            "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+            "publicText": {
+              "en": "The page count is an estimate, not a count.",
+              "cs": "Počet stran je odhad, ne spočítaná hodnota."
+            },
+            "internalText": {
+              "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+              "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+            },
             "firstSeenAt": "2026-06-17T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
@@ -6955,8 +7027,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
-            "publicText": "The publication year is unclear on the record.",
-            "internalText": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
+            "publicText": {
+              "en": "The publication year is unclear on the record.",
+              "cs": "Rok vydání v záznamu není jasný."
+            },
+            "internalText": {
+              "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
+              "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
+            },
             "firstSeenAt": "2026-06-24T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -6996,8 +7074,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R01:record",
             "ruleCode": "R01",
             "subject": "record",
-            "publicText": "The catalogue record for this volume could not be found.",
-            "internalText": "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title.",
+            "publicText": {
+              "en": "The catalogue record for this volume could not be found.",
+              "cs": "Katalogový záznam tohoto svazku se nepodařilo najít."
+            },
+            "internalText": {
+              "en": "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title.",
+              "cs": "Aleph nevrátil žádný záznam pro MZK01-001502233 · roč. 12; ISSN v požadavku patří jinému titulu."
+            },
             "firstSeenAt": "2026-06-23T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -7177,8 +7261,14 @@
             "key": "00000010-0000-7000-8000-000000000009:R02:pages",
             "ruleCode": "R02",
             "subject": "pages",
-            "publicText": "The page count does not match the catalog.",
-            "internalText": "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+            "publicText": {
+              "en": "The page count does not match the catalog.",
+              "cs": "Počet stran neodpovídá katalogu."
+            },
+            "internalText": {
+              "en": "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+              "cs": "Katalog v 300a uvádí 412 s.; odhad počítá 640 — zjištěno po zařazení na seznam."
+            },
             "firstSeenAt": "2026-06-24T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
           }
@@ -11806,7 +11896,7 @@
         "versions": [
           {
             "version": "2.4.1",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -11847,22 +11937,54 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base URL",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "protocol",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Protocol",
+                  "cs": "Protokol"
+                },
+                "help": {
+                  "en": "Configure protocol for this plugin.",
+                  "cs": "Nastavte položku protokol pro tento zásuvný modul."
+                }
               },
               {
                 "key": "timeout",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Timeout",
+                  "cs": "Časový limit"
+                },
+                "help": {
+                  "en": "Configure timeout for this plugin.",
+                  "cs": "Nastavte položku časový limit pro tento zásuvný modul."
+                }
               },
               {
                 "key": "search",
                 "isSecret": false,
-                "isRequired": false
+                "isRequired": false,
+                "label": {
+                  "en": "Search",
+                  "cs": "Hledání"
+                },
+                "help": {
+                  "en": "Configure search for this plugin.",
+                  "cs": "Nastavte položku hledání pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -11877,7 +11999,7 @@
         "versions": [
           {
             "version": "1.8.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "VERA test plugin",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -11908,12 +12030,28 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base URL",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "link",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Link",
+                  "cs": "Odkaz"
+                },
+                "help": {
+                  "en": "Configure link for this plugin.",
+                  "cs": "Nastavte položku odkaz pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -11928,7 +12066,7 @@
         "versions": [
           {
             "version": "1.2.3",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -11969,12 +12107,28 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base URL",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "link",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Link",
+                  "cs": "Odkaz"
+                },
+                "help": {
+                  "en": "Configure link for this plugin.",
+                  "cs": "Nastavte položku odkaz pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -11989,7 +12143,7 @@
         "versions": [
           {
             "version": "0.9.2",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-03-03",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12014,12 +12168,28 @@
               {
                 "key": "model",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Model",
+                  "cs": "Model"
+                },
+                "help": {
+                  "en": "Configure model for this plugin.",
+                  "cs": "Nastavte položku model pro tento zásuvný modul."
+                }
               },
               {
                 "key": "min_confidence",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Minimum confidence",
+                  "cs": "Minimální jistota"
+                },
+                "help": {
+                  "en": "Configure minimum confidence for this plugin.",
+                  "cs": "Nastavte položku minimální jistota pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12034,7 +12204,7 @@
         "versions": [
           {
             "version": "1.0.4",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-04-11",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12057,17 +12227,41 @@
               {
                 "key": "region",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Region",
+                  "cs": "Oblast"
+                },
+                "help": {
+                  "en": "Configure region for this plugin.",
+                  "cs": "Nastavte položku oblast pro tento zásuvný modul."
+                }
               },
               {
                 "key": "since",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Start date",
+                  "cs": "Počáteční datum"
+                },
+                "help": {
+                  "en": "Configure start date for this plugin.",
+                  "cs": "Nastavte položku počáteční datum pro tento zásuvný modul."
+                }
               },
               {
                 "key": "max",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Maximum items",
+                  "cs": "Maximum položek"
+                },
+                "help": {
+                  "en": "Configure maximum items for this plugin.",
+                  "cs": "Nastavte položku maximum položek pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12082,7 +12276,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12105,17 +12299,41 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base URL",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "since",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Start date",
+                  "cs": "Počáteční datum"
+                },
+                "help": {
+                  "en": "Configure start date for this plugin.",
+                  "cs": "Nastavte položku počáteční datum pro tento zásuvný modul."
+                }
               },
               {
                 "key": "max",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Maximum items",
+                  "cs": "Maximum položek"
+                },
+                "help": {
+                  "en": "Configure maximum items for this plugin.",
+                  "cs": "Nastavte položku maximum položek pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12130,7 +12348,7 @@
         "versions": [
           {
             "version": "3.1.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "VERA test plugin",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12142,15 +12360,24 @@
               "rules": [
                 {
                   "code": "R03",
-                  "label": "title well-formed"
+                  "label": {
+                    "en": "title well-formed",
+                    "cs": "název má správný tvar"
+                  }
                 },
                 {
                   "code": "R07",
-                  "label": "publication year resolvable"
+                  "label": {
+                    "en": "publication year resolvable",
+                    "cs": "rok vydání lze určit"
+                  }
                 },
                 {
                   "code": "R11",
-                  "label": "extent matches what was delivered",
+                  "label": {
+                    "en": "extent matches what was delivered",
+                    "cs": "rozsah odpovídá dodanému dokumentu"
+                  },
                   "reads": ["page_count"]
                 }
               ],
@@ -12164,12 +12391,28 @@
               {
                 "key": "severity",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Severity",
+                  "cs": "Závažnost"
+                },
+                "help": {
+                  "en": "Configure severity for this plugin.",
+                  "cs": "Nastavte položku závažnost pro tento zásuvný modul."
+                }
               },
               {
                 "key": "rules",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Rules",
+                  "cs": "Pravidla"
+                },
+                "help": {
+                  "en": "Configure rules for this plugin.",
+                  "cs": "Nastavte položku pravidla pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12184,7 +12427,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12196,7 +12439,10 @@
               "rules": [
                 {
                   "code": "R01",
-                  "label": "language recorded"
+                  "label": {
+                    "en": "language recorded",
+                    "cs": "jazyk je zaznamenán"
+                  }
                 }
               ],
               "agent": null,
@@ -12209,7 +12455,15 @@
               {
                 "key": "severity",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Severity",
+                  "cs": "Závažnost"
+                },
+                "help": {
+                  "en": "Configure severity for this plugin.",
+                  "cs": "Nastavte položku závažnost pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12224,7 +12478,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-10",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12236,11 +12490,17 @@
               "rules": [
                 {
                   "code": "C70",
-                  "label": "author or editor died less than 70 years ago"
+                  "label": {
+                    "en": "author or editor died less than 70 years ago",
+                    "cs": "autor nebo editor zemřel před méně než 70 lety"
+                  }
                 },
                 {
                   "code": "C-UNK",
-                  "label": "no death date and published after 1900"
+                  "label": {
+                    "en": "no death date and published after 1900",
+                    "cs": "bez data úmrtí a vydáno po roce 1900"
+                  }
                 }
               ],
               "agent": null,
@@ -12253,17 +12513,41 @@
               {
                 "key": "years",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Years",
+                  "cs": "Roky"
+                },
+                "help": {
+                  "en": "Configure years for this plugin.",
+                  "cs": "Nastavte položku roky pro tento zásuvný modul."
+                }
               },
               {
                 "key": "unknown_after",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Unknown after",
+                  "cs": "Neznámé po"
+                },
+                "help": {
+                  "en": "Configure unknown after for this plugin.",
+                  "cs": "Nastavte položku neznámé po pro tento zásuvný modul."
+                }
               },
               {
                 "key": "authority",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Authority",
+                  "cs": "Autorita"
+                },
+                "help": {
+                  "en": "Configure authority for this plugin.",
+                  "cs": "Nastavte položku autorita pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12278,7 +12562,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-23",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12298,7 +12582,15 @@
               {
                 "key": "expr",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Expression",
+                  "cs": "Výraz"
+                },
+                "help": {
+                  "en": "Configure expression for this plugin.",
+                  "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12313,7 +12605,7 @@
         "versions": [
           {
             "version": "0.8.1",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-02-04",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12333,12 +12625,28 @@
               {
                 "key": "formats",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Barcode formats",
+                  "cs": "Formáty čárových kódů"
+                },
+                "help": {
+                  "en": "Configure barcode formats for this plugin.",
+                  "cs": "Nastavte položku formáty čárových kódů pro tento zásuvný modul."
+                }
               },
               {
                 "key": "beep",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Play sound",
+                  "cs": "Přehrát zvuk"
+                },
+                "help": {
+                  "en": "Configure play sound for this plugin.",
+                  "cs": "Nastavte položku přehrát zvuk pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12353,7 +12661,7 @@
         "versions": [
           {
             "version": "0.3.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-09-10",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12373,17 +12681,41 @@
               {
                 "key": "engine",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Recognition engine",
+                  "cs": "Rozpoznávací nástroj"
+                },
+                "help": {
+                  "en": "Configure recognition engine for this plugin.",
+                  "cs": "Nastavte položku rozpoznávací nástroj pro tento zásuvný modul."
+                }
               },
               {
                 "key": "lang",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Language",
+                  "cs": "Jazyk"
+                },
+                "help": {
+                  "en": "Configure language for this plugin.",
+                  "cs": "Nastavte položku jazyk pro tento zásuvný modul."
+                }
               },
               {
                 "key": "match",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Match threshold",
+                  "cs": "Práh shody"
+                },
+                "help": {
+                  "en": "Configure match threshold for this plugin.",
+                  "cs": "Nastavte položku práh shody pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12398,7 +12730,7 @@
         "versions": [
           {
             "version": "1.2.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12418,12 +12750,28 @@
               {
                 "key": "tolerance",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Tolerance",
+                  "cs": "Tolerance"
+                },
+                "help": {
+                  "en": "Configure tolerance for this plugin.",
+                  "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                }
               },
               {
                 "key": "order",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Order",
+                  "cs": "Pořadí"
+                },
+                "help": {
+                  "en": "Configure order for this plugin.",
+                  "cs": "Nastavte položku pořadí pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12438,7 +12786,7 @@
         "versions": [
           {
             "version": "0.4.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-09-01",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12458,12 +12806,28 @@
               {
                 "key": "model",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Model",
+                  "cs": "Model"
+                },
+                "help": {
+                  "en": "Configure model for this plugin.",
+                  "cs": "Nastavte položku model pro tento zásuvný modul."
+                }
               },
               {
                 "key": "tolerance",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Tolerance",
+                  "cs": "Tolerance"
+                },
+                "help": {
+                  "en": "Configure tolerance for this plugin.",
+                  "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12478,7 +12842,7 @@
         "versions": [
           {
             "version": "2.2.0",
-            "contractVersion": "1.3",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12498,17 +12862,41 @@
               {
                 "key": "issuer",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Identity provider",
+                  "cs": "Poskytovatel identity"
+                },
+                "help": {
+                  "en": "Configure identity provider for this plugin.",
+                  "cs": "Nastavte položku poskytovatel identity pro tento zásuvný modul."
+                }
               },
               {
                 "key": "client",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Client ID",
+                  "cs": "ID klienta"
+                },
+                "help": {
+                  "en": "Configure client id for this plugin.",
+                  "cs": "Nastavte položku id klienta pro tento zásuvný modul."
+                }
               },
               {
                 "key": "client_secret",
                 "isSecret": true,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Client secret",
+                  "cs": "Tajný klíč klienta"
+                },
+                "help": {
+                  "en": "Configure client secret for this plugin.",
+                  "cs": "Nastavte položku tajný klíč klienta pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12523,7 +12911,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "maxInstances": 1,
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
@@ -12544,17 +12932,41 @@
               {
                 "key": "signup",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Allow signup",
+                  "cs": "Povolit registraci"
+                },
+                "help": {
+                  "en": "Configure allow signup for this plugin.",
+                  "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                }
               },
               {
                 "key": "password_min",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Minimum password length",
+                  "cs": "Minimální délka hesla"
+                },
+                "help": {
+                  "en": "Configure minimum password length for this plugin.",
+                  "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
+                }
               },
               {
                 "key": "mail_channel",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Mail Channel",
+                  "cs": "Poštovní kanál"
+                },
+                "help": {
+                  "en": "Configure mail channel for this plugin.",
+                  "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12569,7 +12981,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-16",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12589,7 +13001,15 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base Url",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku base url pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12604,7 +13024,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-16",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12624,12 +13044,28 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Base URL",
+                  "cs": "Základní URL"
+                },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "since",
                 "isSecret": false,
-                "isRequired": false
+                "isRequired": false,
+                "label": {
+                  "en": "Start date",
+                  "cs": "Počáteční datum"
+                },
+                "help": {
+                  "en": "Configure start date for this plugin.",
+                  "cs": "Nastavte položku počáteční datum pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12644,7 +13080,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12664,32 +13100,80 @@
               {
                 "key": "type",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Type",
+                  "cs": "Typ"
+                },
+                "help": {
+                  "en": "Configure type for this plugin.",
+                  "cs": "Nastavte položku type pro tento zásuvný modul."
+                }
               },
               {
                 "key": "label_en",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Label En",
+                  "cs": "Popisek anglicky"
+                },
+                "help": {
+                  "en": "Configure label en for this plugin.",
+                  "cs": "Nastavte položku label en pro tento zásuvný modul."
+                }
               },
               {
                 "key": "label_cs",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Label Cs",
+                  "cs": "Popisek česky"
+                },
+                "help": {
+                  "en": "Configure label cs for this plugin.",
+                  "cs": "Nastavte položku label cs pro tento zásuvný modul."
+                }
               },
               {
                 "key": "pattern",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Pattern",
+                  "cs": "Vzor"
+                },
+                "help": {
+                  "en": "Configure pattern for this plugin.",
+                  "cs": "Nastavte položku pattern pro tento zásuvný modul."
+                }
               },
               {
                 "key": "normalisation",
                 "isSecret": false,
-                "isRequired": false
+                "isRequired": false,
+                "label": {
+                  "en": "Normalisation",
+                  "cs": "Normalizace"
+                },
+                "help": {
+                  "en": "Configure normalisation for this plugin.",
+                  "cs": "Nastavte položku normalisation pro tento zásuvný modul."
+                }
               },
               {
                 "key": "checksum",
                 "isSecret": false,
-                "isRequired": false
+                "isRequired": false,
+                "label": {
+                  "en": "Checksum",
+                  "cs": "Kontrolní součet"
+                },
+                "help": {
+                  "en": "Configure checksum for this plugin.",
+                  "cs": "Nastavte položku checksum pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12704,7 +13188,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-24",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12724,7 +13208,15 @@
               {
                 "key": "cc_sender",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Copy sender",
+                  "cs": "Kopie odesílateli"
+                },
+                "help": {
+                  "en": "Configure copy sender for this plugin.",
+                  "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12739,7 +13231,7 @@
         "versions": [
           {
             "version": "0.5.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-24",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12759,12 +13251,28 @@
               {
                 "key": "workspace",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Workspace",
+                  "cs": "Pracovní prostor"
+                },
+                "help": {
+                  "en": "Configure workspace for this plugin.",
+                  "cs": "Nastavte položku pracovní prostor pro tento zásuvný modul."
+                }
               },
               {
                 "key": "handle",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Account handle",
+                  "cs": "Název účtu"
+                },
+                "help": {
+                  "en": "Configure account handle for this plugin.",
+                  "cs": "Nastavte položku název účtu pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12779,7 +13287,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12802,22 +13310,54 @@
               {
                 "key": "host",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Host",
+                  "cs": "Hostitel"
+                },
+                "help": {
+                  "en": "Configure host for this plugin.",
+                  "cs": "Nastavte položku hostitel pro tento zásuvný modul."
+                }
               },
               {
                 "key": "port",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Port",
+                  "cs": "Port"
+                },
+                "help": {
+                  "en": "Configure port for this plugin.",
+                  "cs": "Nastavte položku port pro tento zásuvný modul."
+                }
               },
               {
                 "key": "from",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Sender address",
+                  "cs": "Adresa odesílatele"
+                },
+                "help": {
+                  "en": "Configure sender address for this plugin.",
+                  "cs": "Nastavte položku adresa odesílatele pro tento zásuvný modul."
+                }
               },
               {
                 "key": "tls",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Use TLS",
+                  "cs": "Použít TLS"
+                },
+                "help": {
+                  "en": "Configure use tls for this plugin.",
+                  "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12832,7 +13372,7 @@
         "versions": [
           {
             "version": "0.6.2",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-05-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12855,22 +13395,54 @@
               {
                 "key": "domain",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Domain",
+                  "cs": "Doména"
+                },
+                "help": {
+                  "en": "Configure domain for this plugin.",
+                  "cs": "Nastavte položku doména pro tento zásuvný modul."
+                }
               },
               {
                 "key": "region",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Region",
+                  "cs": "Oblast"
+                },
+                "help": {
+                  "en": "Configure region for this plugin.",
+                  "cs": "Nastavte položku oblast pro tento zásuvný modul."
+                }
               },
               {
                 "key": "from",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Sender address",
+                  "cs": "Adresa odesílatele"
+                },
+                "help": {
+                  "en": "Configure sender address for this plugin.",
+                  "cs": "Nastavte položku adresa odesílatele pro tento zásuvný modul."
+                }
               },
               {
                 "key": "api_key",
                 "isSecret": true,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "API key",
+                  "cs": "Klíč API"
+                },
+                "help": {
+                  "en": "Configure api key for this plugin.",
+                  "cs": "Nastavte položku klíč api pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12885,7 +13457,7 @@
         "versions": [
           {
             "version": "1.0.3",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-03",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12909,17 +13481,41 @@
               {
                 "key": "workspace",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Workspace",
+                  "cs": "Pracovní prostor"
+                },
+                "help": {
+                  "en": "Configure workspace for this plugin.",
+                  "cs": "Nastavte položku pracovní prostor pro tento zásuvný modul."
+                }
               },
               {
                 "key": "bot",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Bot name",
+                  "cs": "Název robota"
+                },
+                "help": {
+                  "en": "Configure bot name for this plugin.",
+                  "cs": "Nastavte položku název robota pro tento zásuvný modul."
+                }
               },
               {
                 "key": "token",
                 "isSecret": true,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Access token",
+                  "cs": "Přístupový token"
+                },
+                "help": {
+                  "en": "Configure access token for this plugin.",
+                  "cs": "Nastavte položku přístupový token pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12934,7 +13530,7 @@
         "versions": [
           {
             "version": "2.0.1",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12954,17 +13550,41 @@
               {
                 "key": "timeout",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Timeout",
+                  "cs": "Časový limit"
+                },
+                "help": {
+                  "en": "Configure timeout for this plugin.",
+                  "cs": "Nastavte položku časový limit pro tento zásuvný modul."
+                }
               },
               {
                 "key": "sign",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Sign requests",
+                  "cs": "Podepisovat požadavky"
+                },
+                "help": {
+                  "en": "Configure sign requests for this plugin.",
+                  "cs": "Nastavte položku podepisovat požadavky pro tento zásuvný modul."
+                }
               },
               {
                 "key": "secret",
                 "isSecret": true,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Secret",
+                  "cs": "Tajný klíč"
+                },
+                "help": {
+                  "en": "Configure secret for this plugin.",
+                  "cs": "Nastavte položku tajný klíč pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -12979,7 +13599,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-03-01",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12999,22 +13619,54 @@
               {
                 "key": "host",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Host",
+                  "cs": "Hostitel"
+                },
+                "help": {
+                  "en": "Configure host for this plugin.",
+                  "cs": "Nastavte položku hostitel pro tento zásuvný modul."
+                }
               },
               {
                 "key": "user",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "User",
+                  "cs": "Uživatel"
+                },
+                "help": {
+                  "en": "Configure user for this plugin.",
+                  "cs": "Nastavte položku uživatel pro tento zásuvný modul."
+                }
               },
               {
                 "key": "key",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Key",
+                  "cs": "Klíč"
+                },
+                "help": {
+                  "en": "Configure key for this plugin.",
+                  "cs": "Nastavte položku klíč pro tento zásuvný modul."
+                }
               },
               {
                 "key": "format",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Format",
+                  "cs": "Formát"
+                },
+                "help": {
+                  "en": "Configure format for this plugin.",
+                  "cs": "Nastavte položku formát pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -13029,7 +13681,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13049,7 +13701,15 @@
               {
                 "key": "places",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Places",
+                  "cs": "Místa"
+                },
+                "help": {
+                  "en": "Configure places for this plugin.",
+                  "cs": "Nastavte položku místa pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -13064,7 +13724,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13084,7 +13744,15 @@
               {
                 "key": "table",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Type mapping",
+                  "cs": "Mapování typů"
+                },
+                "help": {
+                  "en": "Configure type mapping for this plugin.",
+                  "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -13099,7 +13767,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-29",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13119,7 +13787,15 @@
               {
                 "key": "allowed_origins",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Allowed origins",
+                  "cs": "Povolené zdroje"
+                },
+                "help": {
+                  "en": "Configure allowed origins for this plugin.",
+                  "cs": "Nastavte položku povolené zdroje pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -13134,7 +13810,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-30",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13154,12 +13830,28 @@
               {
                 "key": "workspace",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Workspace",
+                  "cs": "Pracovní prostor"
+                },
+                "help": {
+                  "en": "Configure workspace for this plugin.",
+                  "cs": "Nastavte položku pracovní prostor pro tento zásuvný modul."
+                }
               },
               {
                 "key": "handle",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": {
+                  "en": "Account handle",
+                  "cs": "Název účtu"
+                },
+                "help": {
+                  "en": "Configure account handle for this plugin.",
+                  "cs": "Nastavte položku název účtu pro tento zásuvný modul."
+                }
               }
             ]
           }
@@ -13174,7 +13866,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13203,7 +13895,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13232,7 +13924,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13261,7 +13953,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13290,7 +13982,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13319,7 +14011,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13348,7 +14040,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13377,7 +14069,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13406,7 +14098,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13435,7 +14127,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.0",
+            "contractVersion": "1.6",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13885,7 +14577,10 @@
         "triggers": ["OnLogin"],
         "settings": {
           "kind": "Identity",
-          "labels": { "cs": "Přihlásit se účtem MZK", "en": "Log in with MZK account" },
+          "labels": {
+            "cs": "Přihlásit se účtem MZK",
+            "en": "Log in with MZK account"
+          },
           "order": 1,
           "userIdClaim": "preferred_username",
           "defaultRoleId": null,
@@ -13928,7 +14623,10 @@
         "triggers": ["OnLogin"],
         "settings": {
           "kind": "Identity",
-          "labels": { "cs": "Přihlásit se účtem VERA", "en": "Log in with a VERA account" },
+          "labels": {
+            "cs": "Přihlásit se účtem VERA",
+            "en": "Log in with a VERA account"
+          },
           "order": 3,
           "userIdClaim": "username",
           "defaultRoleId": "reader",
@@ -13958,7 +14656,10 @@
         "triggers": ["OnLogin"],
         "settings": {
           "kind": "Identity",
-          "labels": { "cs": "Přihlásit se přes Google", "en": "Log in with Google" },
+          "labels": {
+            "cs": "Přihlásit se přes Google",
+            "en": "Log in with Google"
+          },
           "order": 4,
           "userIdClaim": "sub",
           "defaultRoleId": "reader",
@@ -13986,7 +14687,10 @@
         "triggers": ["OnLogin"],
         "settings": {
           "kind": "Identity",
-          "labels": { "cs": "Přihlásit se přes Seznam", "en": "Log in with Seznam" },
+          "labels": {
+            "cs": "Přihlásit se přes Seznam",
+            "en": "Log in with Seznam"
+          },
           "order": 5,
           "userIdClaim": "sub",
           "defaultRoleId": "reader",

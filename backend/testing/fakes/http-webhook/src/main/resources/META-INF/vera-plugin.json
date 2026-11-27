@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.http-webhook",
   "version": "2.0.1",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnEvent"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnEvent"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -20,17 +18,41 @@
     {
       "key": "timeout",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Timeout",
+        "cs": "Časový limit"
+      },
+      "help": {
+        "en": "Configure timeout for this plugin.",
+        "cs": "Nastavte položku časový limit pro tento zásuvný modul."
+      }
     },
     {
       "key": "sign",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Sign requests",
+        "cs": "Podepisovat požadavky"
+      },
+      "help": {
+        "en": "Configure sign requests for this plugin.",
+        "cs": "Nastavte položku podepisovat požadavky pro tento zásuvný modul."
+      }
     },
     {
       "key": "secret",
       "isSecret": true,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Secret",
+        "cs": "Tajný klíč"
+      },
+      "help": {
+        "en": "Configure secret for this plugin.",
+        "cs": "Nastavte položku tajný klíč pro tento zásuvný modul."
+      }
     }
   ]
 }

@@ -344,8 +344,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R02",
                       "subject": "pages",
-                      "publicText": "The page count on file differs from the catalogue.",
-                      "internalText": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                      "publicText": {
+                        "en": "The page count on file differs from the catalogue.",
+                        "cs": "Zaznamenaný počet stran se liší od katalogu."
+                      },
+                      "internalText": {
+                        "en": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                        "cs": "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -2420,8 +2426,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R02",
                       "subject": "pages",
-                      "publicText": "The page count on file differs from the catalogue.",
-                      "internalText": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                      "publicText": {
+                        "en": "The page count on file differs from the catalogue.",
+                        "cs": "Zaznamenaný počet stran se liší od katalogu."
+                      },
+                      "internalText": {
+                        "en": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                        "cs": "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -4845,8 +4857,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R02",
                       "subject": "pages",
-                      "publicText": "The page count does not match the catalog.",
-                      "internalText": "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+                      "publicText": {
+                        "en": "The page count does not match the catalog.",
+                        "cs": "Počet stran neodpovídá katalogu."
+                      },
+                      "internalText": {
+                        "en": "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+                        "cs": "Katalog v 300a uvádí 412 s.; odhad počítá 640 — zjištěno po zařazení na seznam."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -6307,7 +6325,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "Normal priority · asked 21 May"
+                "reason": {
+                  "en": "Normal priority · asked 21 May",
+                  "cs": "Normal priorita · požádáno 21 May"
+                }
               },
               {
                 "item": {
@@ -6431,7 +6452,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "High priority · asked 18 May"
+                "reason": {
+                  "en": "High priority · asked 18 May",
+                  "cs": "High priorita · požádáno 18 May"
+                }
               },
               {
                 "item": {
@@ -6555,7 +6579,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "Normal priority · asked 9 Jun"
+                "reason": {
+                  "en": "Normal priority · asked 9 Jun",
+                  "cs": "Normal priorita · požádáno 9 Jun"
+                }
               },
               {
                 "item": {
@@ -6668,7 +6695,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "Normal priority · asked 1 Jun"
+                "reason": {
+                  "en": "Normal priority · asked 1 Jun",
+                  "cs": "Normal priorita · požádáno 1 Jun"
+                }
               },
               {
                 "item": {
@@ -6778,7 +6808,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "High priority · asked 11 May"
+                "reason": {
+                  "en": "High priority · asked 11 May",
+                  "cs": "High priorita · požádáno 11 May"
+                }
               },
               {
                 "item": {
@@ -6802,8 +6835,14 @@
                         "instanceId": "00000010-0000-7000-8000-000000000009",
                         "ruleCode": "R02",
                         "subject": "pages",
-                        "publicText": "The page count on file differs from the catalogue.",
-                        "internalText": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                        "publicText": {
+                          "en": "The page count on file differs from the catalogue.",
+                          "cs": "Zaznamenaný počet stran se liší od katalogu."
+                        },
+                        "internalText": {
+                          "en": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+                          "cs": "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran."
+                        },
                         "firstSeenAt": "<time>"
                       }
                     ],
@@ -6943,7 +6982,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "Urgent priority · asked 17 Jun"
+                "reason": {
+                  "en": "Urgent priority · asked 17 Jun",
+                  "cs": "Urgent priorita · požádáno 17 Jun"
+                }
               },
               {
                 "item": {
@@ -7056,7 +7098,10 @@
                   "blocker": null,
                   "lateCopy": null
                 },
-                "reason": "High priority · asked 26 May · covers 19th century"
+                "reason": {
+                  "en": "High priority · asked 26 May · covers 19th century",
+                  "cs": "High priorita · požádáno 26 May · pokrývá 19th century"
+                }
               }
             ],
             "requestedPages": 4000,

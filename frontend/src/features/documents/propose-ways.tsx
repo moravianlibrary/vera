@@ -32,6 +32,7 @@ import {
 import { useIdentifierRules } from "@/features/documents/identifier-rules";
 import { usePhotoReader } from "@/hooks/use-photo-reader";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { cn } from "@/lib/utils";
 
 type Add = (lines: ProposalLine[], source: string) => void;
@@ -648,12 +649,12 @@ function PhotoResult({
       <div>
         <h3 className="text-xs font-semibold">
           {i18n.t("proposeWays.readFromPhoto", { ns: "documents" })}{" "}
-          <span className="font-normal text-muted-foreground">— {reading.seen}</span>
+          <span className="font-normal text-muted-foreground">— {textForViewer(reading.seen)}</span>
         </h3>
         <dl className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
           {reading.read.map((field) => (
-            <div key={field.label} className="flex gap-1">
-              <dt className="text-muted-foreground">{field.label}</dt>
+            <div key={textForViewer(field.label)} className="flex gap-1">
+              <dt className="text-muted-foreground">{textForViewer(field.label)}</dt>
               <dd>
                 {field.value}
                 {field.confidence < sureEnough && (
@@ -691,7 +692,9 @@ function PhotoResult({
                   <span className="font-mono text-xs text-muted-foreground">
                     {candidate.catalogId}
                   </span>
-                  <span className="block text-xs text-muted-foreground">{candidate.why}</span>
+                  <span className="block text-xs text-muted-foreground">
+                    {textForViewer(candidate.why)}
+                  </span>
                 </span>
                 <Button size="sm" variant="outline" onClick={() => onAdd(candidate.catalogId)}>
                   {i18n.t("documents:proposeWays.add")}

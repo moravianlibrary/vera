@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.copyright-rule",
   "version": "1.0.0",
-  "contractVersion": "1.4",
-  "triggers": [
-    "OnIngest"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnIngest"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -20,17 +18,41 @@
     {
       "key": "years",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Years",
+        "cs": "Roky"
+      },
+      "help": {
+        "en": "Configure years for this plugin.",
+        "cs": "Nastavte položku roky pro tento zásuvný modul."
+      }
     },
     {
       "key": "unknown_after",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Unknown after",
+        "cs": "Neznámé po"
+      },
+      "help": {
+        "en": "Configure unknown after for this plugin.",
+        "cs": "Nastavte položku neznámé po pro tento zásuvný modul."
+      }
     },
     {
       "key": "authority",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Authority",
+        "cs": "Autorita"
+      },
+      "help": {
+        "en": "Configure authority for this plugin.",
+        "cs": "Nastavte položku autorita pro tento zásuvný modul."
+      }
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.place-of-publication",
   "version": "1.0.0",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnProposal"],
   "declares": {
     "properties": [],
@@ -14,5 +14,19 @@
     "operations": [],
     "loginEntry": null
   },
-  "configFields": [{ "key": "places", "isSecret": false, "isRequired": true }]
+  "configFields": [
+    {
+      "key": "places",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Places",
+        "cs": "Místa"
+      },
+      "help": {
+        "en": "Configure places for this plugin.",
+        "cs": "Nastavte položku místa pro tento zásuvný modul."
+      }
+    }
+  ]
 }

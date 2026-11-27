@@ -4,6 +4,8 @@
 // instance runs is worked out here, for the upload and for moving an instance (§2.5–§2.6).
 
 import { z } from "zod";
+import type { LanguageText } from "./language-text";
+import { languageTextSchema } from "./language-text";
 
 export type { StoredPluginImplementation, StoredPluginInstance } from "./plugin-store";
 
@@ -108,7 +110,11 @@ export const declarationsSchema = z.object({
   // What each rule checks, and the properties it reads: entering one by hand runs the checks
   // again (DOC-property-hand).
   rules: z.array(
-    z.object({ code: z.string(), label: z.string(), reads: z.array(z.string()).optional() }),
+    z.object({
+      code: z.string(),
+      label: languageTextSchema,
+      reads: z.array(z.string()).optional(),
+    }),
   ),
   agent: z.object({ name: z.string(), entryPoint: z.enum(entryPoints) }).nullable(),
   generatorClass: generatorClassSchema.nullable(),
@@ -189,6 +195,8 @@ export function policyMismatchOf(policy: InstancePolicy, declares: Declarations)
 // sent back.
 export const configFieldSchema = z.object({
   key: z.string(),
+  label: languageTextSchema,
+  help: languageTextSchema,
   isSecret: z.boolean(),
   isRequired: z.boolean(),
 });
@@ -224,7 +232,7 @@ export interface DeclaredName {
   readonly kind: DeclaredNameKind;
   readonly name: string;
   // A rule's label; none for the rest.
-  readonly label: string | null;
+  readonly label: LanguageText | null;
 }
 
 export function declaredNamesOf(declarations: Declarations): DeclaredName[] {

@@ -197,7 +197,7 @@ public class FakeIngest {
                         && !repaired.contains(defect.path("subject").asString())) {
                     String rule = defect.path("rule").asString(defect.path("ruleCode").asString());
                     String field = defect.path("field").asString(defect.path("subject").asString());
-                    String detail = defect.path("detail").asString(defect.path("internalText").asString());
+                    String detail = english(defect.path("detail"), defect.path("internalText"));
                     add(result, "defectRule", rule);
                     add(result, "defectField", field);
                     add(result, "defectDetail", detail);
@@ -215,14 +215,20 @@ public class FakeIngest {
             add(result, "findingRule", restriction.path("rule").asString());
             add(result, "findingForbidden", "true");
             add(result, "findingUntil", nullable(restriction.path("until")));
-            add(result, "findingWhy",
-                    restriction.path("why").asString(restriction.path("internalText").asString()));
+            add(result, "findingWhy", english(restriction.path("why"), restriction.path("internalText")));
             // A seeded restriction's public text, or the one a custom finding gives askers.
             JsonNode publicText = restriction.path("publicText");
             add(result, "findingPublicCs", publicText.path("cs").asString(""));
             add(result, "findingPublicEn", publicText.path("en").asString(""));
         }
         return result;
+    }
+
+    private String english(JsonNode current, JsonNode fallback) {
+        if (current.isString()) return current.asString();
+        if (current.path("en").isString()) return current.path("en").asString();
+        if (fallback.isString()) return fallback.asString();
+        return fallback.path("en").asString("");
     }
 
     private String faultKey(String kind) {

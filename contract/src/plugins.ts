@@ -7,6 +7,7 @@
 // the server reads the package's descriptor before anything is installed, and an instance moves to
 // a newer version only when asked, after the difference is shown (§2.6).
 
+import { languageTextSchema } from "@vera/domain/language-text";
 import {
   configFieldSchema,
   declarationsSchema,
@@ -227,7 +228,7 @@ export type PluginImpact = z.infer<typeof pluginImpactSchema>;
 export const declaredNameSchema = z.object({
   kind: z.enum(declaredNameKinds),
   name: z.string(),
-  label: z.string().nullable(),
+  label: languageTextSchema.nullable(),
 });
 
 export const declarationDifferenceSchema = z.object({

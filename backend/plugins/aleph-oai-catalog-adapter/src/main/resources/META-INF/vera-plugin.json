@@ -1,15 +1,30 @@
 {
   "implementation": "cz.mzk.vera.aleph-oai-catalog-adapter",
   "version": "1.1.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnProposal", "OnIngest", "OnSchedule", "OnDemand"],
   "declares": {
     "properties": [
-      { "key": "page_count", "tier": 50 },
-      { "key": "material_type", "tier": 50 },
-      { "key": "shelf_mark", "tier": 50 },
-      { "key": "title", "tier": 50 },
-      { "key": "unit_enumeration", "tier": 50 }
+      {
+        "key": "page_count",
+        "tier": 50
+      },
+      {
+        "key": "material_type",
+        "tier": 50
+      },
+      {
+        "key": "shelf_mark",
+        "tier": 50
+      },
+      {
+        "key": "title",
+        "tier": 50
+      },
+      {
+        "key": "unit_enumeration",
+        "tier": 50
+      }
     ],
     "identifierTypes": ["NBN", "ISSN", "ISBN", "Shelf mark"],
     "rawStates": [],
@@ -21,10 +36,70 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "oai_url", "isSecret": false, "isRequired": true },
-    { "key": "base", "isSecret": false, "isRequired": true },
-    { "key": "opac_url", "isSecret": false, "isRequired": false },
-    { "key": "timeout", "isSecret": false, "isRequired": false },
-    { "key": "set", "isSecret": false, "isRequired": false }
+    {
+      "key": "oai_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "OAI-PMH endpoint URL",
+        "cs": "URL koncového bodu OAI-PMH"
+      },
+      "help": {
+        "en": "The catalog endpoint, for example https://catalog.example.org/oai.",
+        "cs": "Koncový bod katalogu, například https://katalog.example.cz/oai."
+      }
+    },
+    {
+      "key": "base",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Catalog base",
+        "cs": "Základ katalogu"
+      },
+      "help": {
+        "en": "The identifier prefix, for example MZK01.",
+        "cs": "Prefix identifikátorů, například MZK01."
+      }
+    },
+    {
+      "key": "opac_url",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Public catalog URL",
+        "cs": "URL veřejného katalogu"
+      },
+      "help": {
+        "en": "The record viewer base, for example https://catalog.example.org/record/.",
+        "cs": "Základ prohlížeče záznamů, například https://katalog.example.cz/zaznam/."
+      }
+    },
+    {
+      "key": "timeout",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Request timeout",
+        "cs": "Časový limit požadavku"
+      },
+      "help": {
+        "en": "Maximum wait, for example 30s.",
+        "cs": "Nejdelší čekání, například 30s."
+      }
+    },
+    {
+      "key": "set",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "OAI set",
+        "cs": "Sada OAI"
+      },
+      "help": {
+        "en": "Optional OAI set name, for example books.",
+        "cs": "Volitelný název OAI sady, například knihy."
+      }
+    }
   ]
 }

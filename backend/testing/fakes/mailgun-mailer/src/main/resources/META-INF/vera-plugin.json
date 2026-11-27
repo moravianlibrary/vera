@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.mailgun-mailer",
   "version": "0.6.2",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnEvent"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnEvent"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -23,22 +21,54 @@
     {
       "key": "domain",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Domain",
+        "cs": "Doména"
+      },
+      "help": {
+        "en": "Configure domain for this plugin.",
+        "cs": "Nastavte položku doména pro tento zásuvný modul."
+      }
     },
     {
       "key": "region",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Region",
+        "cs": "Oblast"
+      },
+      "help": {
+        "en": "Configure region for this plugin.",
+        "cs": "Nastavte položku oblast pro tento zásuvný modul."
+      }
     },
     {
       "key": "from",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Sender address",
+        "cs": "Adresa odesílatele"
+      },
+      "help": {
+        "en": "Configure sender address for this plugin.",
+        "cs": "Nastavte položku adresa odesílatele pro tento zásuvný modul."
+      }
     },
     {
       "key": "api_key",
       "isSecret": true,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "API key",
+        "cs": "Klíč API"
+      },
+      "help": {
+        "en": "Configure api key for this plugin.",
+        "cs": "Nastavte položku klíč api pro tento zásuvný modul."
+      }
     }
   ]
 }

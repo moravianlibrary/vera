@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.mailto-message",
   "version": "1.0.0",
-  "contractVersion": "1.0",
-  "triggers": [
-    "OnDemand"
-  ],
+  "contractVersion": "1.6",
+  "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -20,7 +18,15 @@
     {
       "key": "cc_sender",
       "isSecret": false,
-      "isRequired": true
+      "isRequired": true,
+      "label": {
+        "en": "Copy sender",
+        "cs": "Kopie odesílateli"
+      },
+      "help": {
+        "en": "Configure copy sender for this plugin.",
+        "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+      }
     }
   ]
 }

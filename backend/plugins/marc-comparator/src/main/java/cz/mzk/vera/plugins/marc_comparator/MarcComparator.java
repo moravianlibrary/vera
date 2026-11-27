@@ -51,7 +51,10 @@ public final class MarcComparator implements Validation {
                 JsonNode result = comparison.path("result");
                 if (atOrBelowPoorBand(result.path("quality").asText(), poorBelow)) {
                     String base = comparison.path("base").asText("unknown");
-                    defects.add(new ValidationCheckAnswer.Defect("match-poor", base, comparisonDetail(result)));
+                    String detail = comparisonDetail(result);
+                    defects.add(new ValidationCheckAnswer.Defect("match-poor", base,
+                            Map.of("en", "Poor match with catalog " + base, "cs", "Slabá shoda s katalogem " + base),
+                            Map.of("en", detail, "cs", detail)));
                 }
             }
             if (validations.isArray()) for (JsonNode validation : validations) {
@@ -59,8 +62,11 @@ public final class MarcComparator implements Validation {
                 if (!"Valid".equals(result.path("status").asText())) {
                     String name = validation.path("validator").asText();
                     // Unknown service validators still map to defects; the service can add validators independently of VERA releases.
+                    String detail = validationDetail(result);
                     defects.add(new ValidationCheckAnswer.Defect("validator:" + name,
-                            target(result.path("target")), validationDetail(result)));
+                            target(result.path("target")), Map.of("en", "Catalog validation failed: " + name,
+                                    "cs", "Kontrola katalogu selhala: " + name),
+                            Map.of("en", detail, "cs", detail)));
                 }
             }
             return new ValidationCheckAnswer(List.copyOf(defects));

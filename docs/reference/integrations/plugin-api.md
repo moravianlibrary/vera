@@ -10,7 +10,8 @@ backend's `plugin-api` module in Java ([B6](../../develop/backend.md#b6-plugins-
 Both are written from this page and from the types in `domain/src/plugin-api/`.
 
 Version 1.5 adds the optional instance maximum to the package descriptor; a package without it
-has no limit ([PLG-instance-limit](plugins.md#plg-instance-limit)).
+has no limit ([PLG-instance-limit](plugins.md#plg-instance-limit)). Version 1.6 holds plugin
+texts as language maps with English required, including configuration field labels and help.
 
 #### PLG-api-call
 
@@ -96,7 +97,7 @@ required. Inputs and answers are named here; their fields are in `domain/src/plu
 | | `sync` *(optional)* | its cursor | a page of records to keep, ids to drop and ids replaced by another (old, new), the next cursor, and whether more follow | — |
 | Property source | `values` | the record and its iteration | values for the properties it declares, each with its tier | — |
 | Registry | `lookup` | the record's identifiers | the raw state and its link, per record found | — |
-| Validation | `check` | the record and its properties | defects: rule, field, detail | — |
+| Validation | `check` | the record and its properties | defects: rule, field, public and internal text per language | — |
 | Restriction | `check` | the record and its properties | a finding per rule: forbidden or not, until when, why for staff, and optionally what askers read, per language ([STAT-public](../model/status.md#stat-public)) | — |
 | Custody | `place` | the request and its document, and the request custody picked for this instance (nullable); the request includes `projectName` | the request custodies that take it | — |
 | Classifier | `suggest` | the request (including `projectName`) and its document | a category and why, or none | — |
@@ -179,14 +180,19 @@ record itself as the plugin gave it, with the moment it was fetched.
 Deleting the instance drops its mirror; *Reset* clears the cursor and rebuilds the mirror on the
 next run.
 
+Every plugin supplied text is a map from language code to text, with English required. This
+includes descriptor rule labels and configuration field labels and help (help includes an
+example), validation defect text, restriction reasons, classifier suggestions, list picks and
+photo readings. VERA shows the viewer's language, else English, else the first available.
+
 #### PLG-api-version
 
 The contract's minor versions only add: a new optional operation, a new refusal code, a new
 field in an answer or input. Contract 1.2 adds the optional sender to the Message `handOff` input;
 1.3 adds redirect identity callback details and per-login flow data; 1.4 adds what askers read to
-a Restriction finding; 1.5 adds the optional descriptor instance maximum. A plugin built for 1.2
-runs on 1.5; one built for 1.4 declares an operation 1.2 does not know and is refused on a VERA
-running 1.2
+a Restriction finding; 1.5 adds the optional descriptor instance maximum; 1.6 adds language maps
+for plugin texts and configuration field labels and help. A plugin built for 1.2 runs on 1.6;
+one built for 1.4 declares an operation 1.2 does not know and is refused on a VERA running 1.2
 ([PLG-contract](plugins.md#plg-contract)).
 
 The entry answer shape changed while no plugin implements `entry`; no contract version moved.

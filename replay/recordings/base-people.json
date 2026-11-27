@@ -8258,25 +8258,40 @@
           "path": "/api/proposals/photo",
           "status": 200,
           "body": {
-            "seen": "a catalog card",
+            "seen": {
+              "en": "a catalog card",
+              "cs": "katalogový lístek"
+            },
             "read": [
               {
-                "label": "Author",
+                "label": {
+                  "en": "Author",
+                  "cs": "Autor"
+                },
                 "value": "Kratochvíl, Josef",
                 "confidence": 0.94
               },
               {
-                "label": "Title",
+                "label": {
+                  "en": "Title",
+                  "cs": "Název"
+                },
                 "value": "Moravské kostely",
                 "confidence": 0.97
               },
               {
-                "label": "Published",
+                "label": {
+                  "en": "Published",
+                  "cs": "Vydáno"
+                },
                 "value": "Brno : Moravský kraj, 1932",
                 "confidence": 0.71
               },
               {
-                "label": "Shelf mark",
+                "label": {
+                  "en": "Shelf mark",
+                  "cs": "Signatura"
+                },
                 "value": "MB2-0433",
                 "confidence": 0.62
               }
@@ -8286,12 +8301,18 @@
               {
                 "catalogId": "MZK03-000778120",
                 "title": "Moravské kostely",
-                "why": "title and author match"
+                "why": {
+                  "en": "title and author match",
+                  "cs": "shoda názvu a autora"
+                }
               },
               {
                 "catalogId": "MZK03-000112877",
                 "title": "Kniha o Brně",
-                "why": "bound with it: the same shelf"
+                "why": {
+                  "en": "bound with it: the same shelf",
+                  "cs": "svázáno s ním: stejná signatura"
+                }
               }
             ]
           },

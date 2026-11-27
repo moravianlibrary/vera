@@ -12,8 +12,50 @@
 import type { InstanceSettings, PluginVersion } from "@vera/contract/plugins";
 import type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
 import type { ConfigField, Declarations, PluginKind, PluginTrigger } from "@vera/domain/plugins";
+import seedBase from "../../../../seeds/base.json";
 
 export type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
+
+import pluginAlephOaiCatalogAdapter from "../../../../backend/plugins/aleph-oai-catalog-adapter/src/main/resources/META-INF/vera-plugin.json";
+import pluginEntryLink from "../../../../backend/plugins/entry-link/src/main/resources/META-INF/vera-plugin.json";
+import pluginJqCustody from "../../../../backend/plugins/jq-custody/src/main/resources/META-INF/vera-plugin.json";
+import pluginKrameriusRegistry from "../../../../backend/plugins/kramerius-registry/src/main/resources/META-INF/vera-plugin.json";
+import pluginLocalAccounts from "../../../../backend/plugins/local-accounts/src/main/resources/META-INF/vera-plugin.json";
+import pluginMailtoMessage from "../../../../backend/plugins/mailto-message/src/main/resources/META-INF/vera-plugin.json";
+import pluginMarcComparator from "../../../../backend/plugins/marc-comparator/src/main/resources/META-INF/vera-plugin.json";
+import pluginMaterialType from "../../../../backend/plugins/material-type/src/main/resources/META-INF/vera-plugin.json";
+import pluginOidcIdentity from "../../../../backend/plugins/oidc-identity/src/main/resources/META-INF/vera-plugin.json";
+import pluginPriorityThenMix from "../../../../backend/plugins/priority-then-mix/src/main/resources/META-INF/vera-plugin.json";
+import pluginShelfMarkToSize from "../../../../backend/plugins/shelf-mark-to-size/src/main/resources/META-INF/vera-plugin.json";
+import pluginSmtpMailer from "../../../../backend/plugins/smtp-mailer/src/main/resources/META-INF/vera-plugin.json";
+import fakeAlephCatalogAdapter from "../../../../backend/testing/fakes/aleph-catalog-adapter/src/main/resources/META-INF/vera-plugin.json";
+import fakeBarcodeReader from "../../../../backend/testing/fakes/barcode-reader/src/main/resources/META-INF/vera-plugin.json";
+import fakeCatalogValidity from "../../../../backend/testing/fakes/catalog-validity/src/main/resources/META-INF/vera-plugin.json";
+import fakeCopyrightRule from "../../../../backend/testing/fakes/copyright-rule/src/main/resources/META-INF/vera-plugin.json";
+import fakeCoverRecognition from "../../../../backend/testing/fakes/cover-recognition/src/main/resources/META-INF/vera-plugin.json";
+import fakeEntryLink from "../../../../backend/testing/fakes/entry-link/src/main/resources/META-INF/vera-plugin.json";
+import fakeHarvesterKramerius from "../../../../backend/testing/fakes/harvester-kramerius/src/main/resources/META-INF/vera-plugin.json";
+import fakeHarvesterPeriodicalGaps from "../../../../backend/testing/fakes/harvester-periodical-gaps/src/main/resources/META-INF/vera-plugin.json";
+import fakeHttpWebhook from "../../../../backend/testing/fakes/http-webhook/src/main/resources/META-INF/vera-plugin.json";
+import fakeJqCustody from "../../../../backend/testing/fakes/jq-custody/src/main/resources/META-INF/vera-plugin.json";
+import fakeKrameriusRegistry from "../../../../backend/testing/fakes/kramerius-registry/src/main/resources/META-INF/vera-plugin.json";
+import fakeLanguageCheck from "../../../../backend/testing/fakes/language-check/src/main/resources/META-INF/vera-plugin.json";
+import fakeLocalAccounts from "../../../../backend/testing/fakes/local-accounts/src/main/resources/META-INF/vera-plugin.json";
+import fakeMailgunMailer from "../../../../backend/testing/fakes/mailgun-mailer/src/main/resources/META-INF/vera-plugin.json";
+import fakeMailtoMessage from "../../../../backend/testing/fakes/mailto-message/src/main/resources/META-INF/vera-plugin.json";
+import fakeMaterialType from "../../../../backend/testing/fakes/material-type/src/main/resources/META-INF/vera-plugin.json";
+import fakeOidcIdentity from "../../../../backend/testing/fakes/oidc-identity/src/main/resources/META-INF/vera-plugin.json";
+import fakePageCountPredictor from "../../../../backend/testing/fakes/page-count-predictor/src/main/resources/META-INF/vera-plugin.json";
+import fakePlaceOfPublication from "../../../../backend/testing/fakes/place-of-publication/src/main/resources/META-INF/vera-plugin.json";
+import fakePriorityFirst from "../../../../backend/testing/fakes/priority-first/src/main/resources/META-INF/vera-plugin.json";
+import fakePublicationDetector from "../../../../backend/testing/fakes/publication-detector/src/main/resources/META-INF/vera-plugin.json";
+import fakeRdczRegistry from "../../../../backend/testing/fakes/rdcz-registry/src/main/resources/META-INF/vera-plugin.json";
+import fakeSftpDrop from "../../../../backend/testing/fakes/sftp-drop/src/main/resources/META-INF/vera-plugin.json";
+import fakeShelfAdvisor from "../../../../backend/testing/fakes/shelf-advisor/src/main/resources/META-INF/vera-plugin.json";
+import fakeSlackBotMessage from "../../../../backend/testing/fakes/slack-bot-message/src/main/resources/META-INF/vera-plugin.json";
+import fakeSlackMessage from "../../../../backend/testing/fakes/slack-message/src/main/resources/META-INF/vera-plugin.json";
+import fakeSlackNotifier from "../../../../backend/testing/fakes/slack-notifier/src/main/resources/META-INF/vera-plugin.json";
+import fakeSmtpMailer from "../../../../backend/testing/fakes/smtp-mailer/src/main/resources/META-INF/vera-plugin.json";
 
 // June 2026, in the library's own time.
 function june(day: number, hours: number, minutes: number): Date {
@@ -32,12 +74,85 @@ const noDeclarations: Declarations = {
   loginEntry: null,
 };
 
-function fields(...keys: readonly string[]): ConfigField[] {
-  return keys.map((key) => ({
-    key: key.replace(/[*?]/g, ""),
-    isSecret: key.endsWith("*"),
-    isRequired: !key.endsWith("?"),
-  }));
+const installedDescriptorFiles = [
+  pluginAlephOaiCatalogAdapter,
+  pluginEntryLink,
+  pluginJqCustody,
+  pluginKrameriusRegistry,
+  pluginLocalAccounts,
+  pluginMailtoMessage,
+  pluginMarcComparator,
+  pluginMaterialType,
+  pluginOidcIdentity,
+  pluginPriorityThenMix,
+  pluginShelfMarkToSize,
+  pluginSmtpMailer,
+];
+const fakeDescriptorFiles = [
+  fakeAlephCatalogAdapter,
+  fakeBarcodeReader,
+  fakeCatalogValidity,
+  fakeCopyrightRule,
+  fakeCoverRecognition,
+  fakeEntryLink,
+  fakeHarvesterKramerius,
+  fakeHarvesterPeriodicalGaps,
+  fakeHttpWebhook,
+  fakeJqCustody,
+  fakeKrameriusRegistry,
+  fakeLanguageCheck,
+  fakeLocalAccounts,
+  fakeMailgunMailer,
+  fakeMailtoMessage,
+  fakeMaterialType,
+  fakeOidcIdentity,
+  fakePageCountPredictor,
+  fakePlaceOfPublication,
+  fakePriorityFirst,
+  fakePublicationDetector,
+  fakeRdczRegistry,
+  fakeSftpDrop,
+  fakeShelfAdvisor,
+  fakeSlackBotMessage,
+  fakeSlackMessage,
+  fakeSlackNotifier,
+  fakeSmtpMailer,
+];
+
+const fieldsByImplementation = new Map<string, Map<string, ConfigField>>();
+for (const descriptor of installedDescriptorFiles) {
+  const fields = fieldsByImplementation.get(descriptor.implementation) ?? new Map();
+  for (const field of descriptor.configFields ?? []) fields.set(field.key, field);
+  fieldsByImplementation.set(descriptor.implementation, fields);
+}
+for (const descriptor of fakeDescriptorFiles) {
+  const fields = fieldsByImplementation.get(descriptor.implementation) ?? new Map();
+  for (const field of descriptor.configFields ?? []) fields.set(field.key, field);
+  fieldsByImplementation.set(descriptor.implementation, fields);
+}
+
+const seededFieldsByImplementation = new Map<string, Map<string, ConfigField>>(
+  seedBase.collections.pluginImplementations.map((implementation) => [
+    implementation.id,
+    new Map(implementation.versions[0]?.configFields.map((field) => [field.key, field]) ?? []),
+  ]),
+);
+
+function fields(implementationId: string, ...keys: readonly string[]): ConfigField[] {
+  const descriptorFields = fieldsByImplementation.get(implementationId);
+  const seededFields = seededFieldsByImplementation.get(implementationId);
+  return keys.flatMap((source) => {
+    const key = source.replace(/[*?]/g, "");
+    const descriptorField = descriptorFields?.get(key) ?? seededFields?.get(key);
+    if (!descriptorField) return [];
+    return {
+      key,
+      label: descriptorField.label,
+      help: descriptorField.help,
+      isSecret: source.endsWith("*"),
+      isRequired: !source.endsWith("?"),
+    };
+  });
 }
 
 interface VersionSource {
@@ -52,17 +167,17 @@ interface VersionSource {
   readonly fields: readonly string[];
 }
 
-function versionOf(source: VersionSource): PluginVersion {
+function versionOf(source: VersionSource, implementationId: string): PluginVersion {
   return {
     version: source.version,
-    contractVersion: source.contractVersion ?? "1.0",
+    contractVersion: source.contractVersion ?? "1.6",
     maxInstances: source.maxInstances ?? null,
     signer: "Moravská zemská knihovna v Brně",
     installedAt: source.installedAt,
     installedBy: "00000001-0000-7000-8000-000000000003",
     triggers: [...source.triggers],
     declares: { ...noDeclarations, ...source.declares },
-    configFields: fields(...source.fields),
+    configFields: fields(implementationId, ...source.fields),
   };
 }
 
@@ -93,7 +208,7 @@ function implementation(
     kind,
     description,
     versions: versions.map((source) => ({
-      ...versionOf(source),
+      ...versionOf(source, id),
       signer:
         id === "cz.mzk.vera.kramerius-registry" || id === "cz.mzk.vera.catalog-validity"
           ? "VERA test plugin"
@@ -223,11 +338,14 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       triggers: ["OnIngest", "OnRecordChange", "OnSchedule", "OnDemand"],
       declares: {
         rules: [
-          { code: "R03", label: "title well-formed" },
-          { code: "R07", label: "publication year resolvable" },
+          { code: "R03", label: { en: "title well-formed", cs: "název má správný tvar" } },
+          { code: "R07", label: { en: "publication year resolvable", cs: "rok vydání lze určit" } },
           {
             code: "R11",
-            label: "extent matches what was delivered",
+            label: {
+              en: "extent matches what was delivered",
+              cs: "rozsah odpovídá dodanému dokumentu",
+            },
             reads: ["page_count"],
           },
         ],
@@ -245,7 +363,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       installedAt: "2026-06-02",
       triggers: ["OnIngest", "OnRecordChange", "OnSchedule", "OnDemand"],
       declares: {
-        rules: [{ code: "R01", label: "language recorded" }],
+        rules: [{ code: "R01", label: { en: "language recorded", cs: "jazyk je zaznamenán" } }],
       },
       fields: ["severity"],
     },
@@ -261,8 +379,20 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       triggers: ["OnProposal", "OnIngest", "OnRecordChange", "OnSchedule"],
       declares: {
         rules: [
-          { code: "C70", label: "author or editor died less than 70 years ago" },
-          { code: "C-UNK", label: "no death date and published after 1900" },
+          {
+            code: "C70",
+            label: {
+              en: "author or editor died less than 70 years ago",
+              cs: "autor nebo editor zemřel před méně než 70 lety",
+            },
+          },
+          {
+            code: "C-UNK",
+            label: {
+              en: "no death date and published after 1900",
+              cs: "bez data úmrtí a vydáno po roce 1900",
+            },
+          },
         ],
       },
       fields: ["years", "unknown_after", "authority"],
@@ -345,7 +475,6 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "Logs in through an OpenID Connect provider — Keycloak, or any other.",
     {
       version: "2.2.0",
-      contractVersion: "1.3",
       installedAt: "2026-01-15",
       triggers: ["OnLogin"],
       declares: { loginEntry: "Redirect" },
@@ -1190,9 +1319,9 @@ export const nextVersionChanges: Readonly<Record<string, NextVersionChange>> = {
   "cz.mzk.vera.catalog-validity": {
     declares: {
       rules: [
-        { code: "R03", label: "title well-formed" },
-        { code: "R07", label: "publication year resolvable" },
-        { code: "R12", label: "shelf mark present" },
+        { code: "R03", label: { en: "title well-formed", cs: "název má správný tvar" } },
+        { code: "R07", label: { en: "publication year resolvable", cs: "rok vydání lze určit" } },
+        { code: "R12", label: { en: "shelf mark present", cs: "signatura je uvedena" } },
       ],
     },
   },

@@ -26,7 +26,16 @@ const none: Declarations = {
   loginEntry: null,
 };
 
-const field = (key: string) => ({ key, isSecret: false, isRequired: true });
+const field = (key: string) => ({
+  key,
+  label: { en: key, cs: key },
+  help: {
+    en: `Configure ${key} for this plugin.`,
+    cs: `Nastavte položku ${key} pro tento zásuvný modul.`,
+  },
+  isSecret: false,
+  isRequired: true,
+});
 
 describe("compareVersions", () => {
   it("compares by number, not by text", () => {
@@ -48,7 +57,7 @@ describe("declarationDifferenceOf", () => {
     const from = {
       declares: {
         ...none,
-        rules: [{ code: "R11", label: "extent" }],
+        rules: [{ code: "R11", label: { en: "extent", cs: "rozsah" } }],
         identifierTypes: ["ISSN"],
       },
       configFields: [field("severity"), field("rules")],
@@ -56,7 +65,7 @@ describe("declarationDifferenceOf", () => {
     const to = {
       declares: {
         ...none,
-        rules: [{ code: "R12", label: "shelf mark" }],
+        rules: [{ code: "R12", label: { en: "shelf mark", cs: "signatura" } }],
         identifierTypes: ["ISSN"],
         properties: [{ key: "page_count", tier: 50 }],
       },
@@ -65,10 +74,10 @@ describe("declarationDifferenceOf", () => {
 
     expect(declarationDifferenceOf(from, to)).toEqual({
       added: [
-        { kind: "rule", name: "R12", label: "shelf mark" },
+        { kind: "rule", name: "R12", label: { en: "shelf mark", cs: "signatura" } },
         { kind: "property", name: "page_count", label: null },
       ],
-      retired: [{ kind: "rule", name: "R11", label: "extent" }],
+      retired: [{ kind: "rule", name: "R11", label: { en: "extent", cs: "rozsah" } }],
       configAdded: ["strict"],
       configDropped: ["rules"],
     });
@@ -76,7 +85,7 @@ describe("declarationDifferenceOf", () => {
 
   it("tells a rule code from a raw state of the same name", () => {
     const from = {
-      declares: { ...none, rules: [{ code: "Planned", label: "" }] },
+      declares: { ...none, rules: [{ code: "Planned", label: { en: "", cs: "" } }] },
       configFields: [],
     };
     const to = {

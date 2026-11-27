@@ -6,6 +6,7 @@
 
 import { z } from "zod";
 import { eventEntrySchema } from "./events";
+import { languageTextSchema } from "./language-text";
 import { namesSchema } from "./names";
 import { grantSchema } from "./permissions";
 import { propertyConditionSchema, propertyValuesSchema } from "./properties";
@@ -335,8 +336,8 @@ export type Progress = z.infer<typeof progressSchema>;
 // Restriction finding gave none (null); `internalText` is the finding's why, for staff.
 export const restrictionSchema = z.object({
   rule: z.string(),
-  publicText: namesSchema.nullable(),
-  internalText: z.string().nullable(),
+  publicText: languageTextSchema.nullable(),
+  internalText: languageTextSchema.nullable(),
   foundAt: timestamp,
 });
 export type Restriction = z.infer<typeof restrictionSchema>;
@@ -358,7 +359,8 @@ export const defectSchema = z.object({
   instanceId: id,
   ruleCode: z.string(),
   subject: z.string(),
-  ...reasonTexts,
+  publicText: languageTextSchema,
+  internalText: languageTextSchema.nullable(),
   firstSeenAt: timestamp,
 });
 export type Defect = z.infer<typeof defectSchema>;

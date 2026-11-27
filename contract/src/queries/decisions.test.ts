@@ -122,7 +122,7 @@ describe("decision plans", () => {
       ...plugins,
       suggestionFor: () => ({
         categoryId: "leaf",
-        reason: "Suggested",
+        reason: { en: "Suggested", cs: "Navrženo" },
         classifier: { id: "cl1", name: "Classifier" },
       }),
     };

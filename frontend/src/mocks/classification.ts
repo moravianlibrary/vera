@@ -13,7 +13,7 @@ import { enabledInstancesOf, implementationOf } from "@/mocks/plugin-instances";
 
 interface Answer {
   categoryId: string;
-  reason: string;
+  reason: { en: string; cs: string };
 }
 
 const rules: Readonly<Record<string, (document: Document) => Answer | null>> = {
@@ -22,7 +22,10 @@ const rules: Readonly<Record<string, (document: Document) => Answer | null>> = {
     return document.type === "Periodical" && moravianPlaces.some((place) => title.includes(place))
       ? {
           categoryId: "00000005-0000-7000-8000-000000000021",
-          reason: "Periodical, Moravian place of publication",
+          reason: {
+            en: "Periodical, Moravian place of publication",
+            cs: "Periodikum, místo vydání na Moravě",
+          },
         }
       : null;
   },

@@ -3006,8 +3006,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -3462,8 +3468,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -3471,8 +3483,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -3586,7 +3604,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -3597,8 +3618,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -3715,8 +3742,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -6073,8 +6106,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -6529,8 +6568,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -6538,8 +6583,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -6653,7 +6704,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -6664,8 +6718,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -6782,8 +6842,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -7809,8 +7875,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -8265,8 +8337,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -8274,8 +8352,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -8389,7 +8473,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -8400,8 +8487,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -8518,8 +8611,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -10062,8 +10161,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -10518,8 +10623,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -10527,8 +10638,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -10642,7 +10759,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -10653,8 +10773,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -10771,8 +10897,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -11862,8 +11994,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -12318,8 +12456,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -12327,8 +12471,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -12442,7 +12592,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -12453,8 +12606,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -12571,8 +12730,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -14103,8 +14268,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "Publication year is unclear on the record.",
-                      "internalText": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                      "publicText": {
+                        "en": "Publication year is unclear on the record.",
+                        "cs": "Rok vydání v záznamu není jasný."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
+                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -14559,8 +14730,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R07",
                       "subject": "260$c",
-                      "publicText": "The publication years are unclear on the record.",
-                      "internalText": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                      "publicText": {
+                        "en": "The publication years are unclear on the record.",
+                        "cs": "Roky vydání v záznamu nejsou jasné."
+                      },
+                      "internalText": {
+                        "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
+                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      },
                       "firstSeenAt": "<time>"
                     },
                     {
@@ -14568,8 +14745,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R04",
                       "subject": "pages",
-                      "publicText": "The page count looks unusually high for the years covered.",
-                      "internalText": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                      "publicText": {
+                        "en": "The page count looks unusually high for the years covered.",
+                        "cs": "Počet stran je na pokryté roky neobvykle vysoký."
+                      },
+                      "internalText": {
+                        "en": "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+                        "cs": "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -14683,7 +14866,10 @@
                       "cs": "Nelze digitalizovat kvůli autorským právům.",
                       "en": "Not available for digitization (rights)."
                     },
-                    "internalText": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                    "internalText": {
+                      "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                    },
                     "foundAt": "<time>"
                   },
                   "restrictionOverride": null,
@@ -14694,8 +14880,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000010",
                       "ruleCode": "R01",
                       "subject": "041$a",
-                      "publicText": "The language of the item is not recorded.",
-                      "internalText": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                      "publicText": {
+                        "en": "The language of the item is not recorded.",
+                        "cs": "Jazyk dokumentu není zaznamenán."
+                      },
+                      "internalText": {
+                        "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
+                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],
@@ -14812,8 +15004,14 @@
                       "instanceId": "00000010-0000-7000-8000-000000000009",
                       "ruleCode": "R03",
                       "subject": "pages",
-                      "publicText": "The page count is an estimate, not a count.",
-                      "internalText": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                      "publicText": {
+                        "en": "The page count is an estimate, not a count.",
+                        "cs": "Počet stran je odhad, ne spočítaná hodnota."
+                      },
+                      "internalText": {
+                        "en": "Only the predictor answered (tier 20); no catalog extent on the record.",
+                        "cs": "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah."
+                      },
                       "firstSeenAt": "<time>"
                     }
                   ],

@@ -65,6 +65,7 @@ import type { ActionResult, Refusal } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { isSameSet, useDraft } from "@/hooks/use-draft";
 import { useCategoriesQuery } from "@/hooks/use-reference-query";
+import { textForViewer } from "@/i18n/language";
 import { formatCalendarDay, formatLongCalendarDay, formatLongDay } from "@/lib/format-date";
 import { formatCount, formatPages } from "@/lib/format-number";
 
@@ -160,7 +161,9 @@ export function ListEditor({ detail, start = null, canOpenIntentions }: ListEdit
   const [generation, setGeneration] = useState<GenerationDraft | null>(null);
   const [isReportShown, setIsReportShown] = useState(false);
   // Why each generated pick was made, by item ID.
-  const [reasons, setReasons] = useState<ReadonlyMap<string, string>>(new Map());
+  const [reasons, setReasons] = useState<
+    ReadonlyMap<string, GenerationDraft["picks"][number]["reason"]>
+  >(new Map());
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   // Where to go once the drafts read clean, so leaving does not ask about what was just saved.
   const [leaveTo, setLeaveTo] = useState<string | null>(null);
@@ -484,12 +487,18 @@ function LateCopy({ item }: { item: ListItem }) {
   );
 }
 
-function OnListWhy({ item, reason }: { item: ListItem; reason: string | undefined }) {
+function OnListWhy({
+  item,
+  reason,
+}: {
+  item: ListItem;
+  reason: GenerationDraft["picks"][number]["reason"] | undefined;
+}) {
   const { t } = useTranslation("lists");
   const generated =
     reason === undefined ? null : (
       <>
-        <ToneBadge tone="purple">{t("listEditor.generated")}</ToneBadge> {reason}
+        <ToneBadge tone="purple">{t("listEditor.generated")}</ToneBadge> {textForViewer(reason)}
       </>
     );
   if (item.blocker !== null) {

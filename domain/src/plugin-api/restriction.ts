@@ -1,6 +1,7 @@
 // PLG-api-kinds: Restriction; PLG-api-outcome.
 import { z } from "zod";
 import { documentSchema } from "../entities";
+import { languageTextSchema } from "../language-text";
 export const restrictionRefusals = z.never();
 export const restrictionCheckInputSchema = z.object({
   record: documentSchema,
@@ -12,7 +13,7 @@ export const restrictionCheckAnswerSchema = z.object({
       rule: z.string(),
       forbidden: z.boolean(),
       until: z.iso.datetime().nullable(),
-      why: z.string(),
+      why: languageTextSchema,
     }),
   ),
 });

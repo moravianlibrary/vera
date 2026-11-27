@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.barcode-reader",
   "version": "0.8.1",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,7 +15,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "formats", "isSecret": false, "isRequired": true },
-    { "key": "beep", "isSecret": false, "isRequired": true }
+    {
+      "key": "formats",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Barcode formats",
+        "cs": "Formáty čárových kódů"
+      },
+      "help": {
+        "en": "Configure barcode formats for this plugin.",
+        "cs": "Nastavte položku formáty čárových kódů pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "beep",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Play sound",
+        "cs": "Přehrát zvuk"
+      },
+      "help": {
+        "en": "Configure play sound for this plugin.",
+        "cs": "Nastavte položku přehrát zvuk pro tento zásuvný modul."
+      }
+    }
   ]
 }

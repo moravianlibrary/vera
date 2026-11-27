@@ -5,7 +5,7 @@
 CREATE TABLE request_suggestions (
   request_id uuid PRIMARY KEY REFERENCES requests (id) DEFERRABLE INITIALLY DEFERRED,
   category_id uuid NOT NULL REFERENCES categories (id) DEFERRABLE INITIALLY DEFERRED,
-  reason text NOT NULL,
+  reason jsonb NOT NULL,
   classifier_id uuid NOT NULL REFERENCES plugin_instances (id) DEFERRABLE INITIALLY DEFERRED
 );
 --rollback DROP TABLE request_suggestions;

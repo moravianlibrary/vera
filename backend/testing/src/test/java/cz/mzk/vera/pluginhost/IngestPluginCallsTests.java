@@ -144,11 +144,11 @@ class IngestPluginCallsTests {
     void restrictionAnswersIngestData() {
         resetIngest("\"restriction\":{\"rule\":\"R-NEW\",\"forbidden\":true,"
                 + "\"until\":\"2027-01-01T00:00:00Z\",\"why\":\"Review the rights.\","
-                + "\"publicText\":{\"cs\":\"Zatím nelze.\"}}");
+                + "\"publicText\":{\"en\":\"Not available yet.\",\"cs\":\"Zatím nelze.\"}}");
         assertThat(restriction("00000010-0000-7000-8000-000000000028", document("NEW", "INGEST-NEW", "New item", "Map")))
                 .isEqualTo(new RestrictionCheckAnswer(List.of(new RestrictionCheckAnswer.Finding(
                         "R-NEW", true, java.time.Instant.parse("2027-01-01T00:00:00Z"), "Review the rights.",
-                        java.util.Map.of("cs", "Zatím nelze.")))));
+                        java.util.Map.of("en", "Not available yet.", "cs", "Zatím nelze.")))));
     }
 
     @Test

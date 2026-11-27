@@ -27,8 +27,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
-        publicText: "Publication year is unclear on the record.",
-        internalText: 'MARC 260$c reads "19uu"; publication year cannot be resolved.',
+        publicText: {
+          en: "Publication year is unclear on the record.",
+          cs: "Rok vydání v záznamu není jasný.",
+        },
+        internalText: {
+          en: 'MARC 260$c reads "19uu"; publication year cannot be resolved.',
+          cs: 'MARC 260$c reads "19uu"; publication year cannot be resolved.',
+        },
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
     ],
@@ -96,8 +102,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R02",
         subject: "pages",
-        publicText: "The page count on file differs from the catalogue.",
-        internalText: "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+        publicText: {
+          en: "The page count on file differs from the catalogue.",
+          cs: "Zaznamenaný počet stran se liší od katalogu.",
+        },
+        internalText: {
+          en: "Manual page count 1120 differs from catalog 1098 by 22 pages.",
+          cs: "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran.",
+        },
         firstSeenAt: "2026-06-17T09:00:00Z",
       },
     ],
@@ -175,8 +187,10 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         cs: "Nelze digitalizovat kvůli fyzickému stavu.",
         en: "Not available for digitization (condition).",
       },
-      internalText:
-        "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
+      internalText: {
+        en: "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
+        cs: "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy.",
+      },
       foundAt: "2026-04-02T09:00:00Z",
     },
     restrictionOverride: null,
@@ -318,8 +332,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "245$a",
-        publicText: "The title on the record needs checking.",
-        internalText: 'MARC 245$a contains an unbalanced bracket: "Dějiny Velehradu [díl I".',
+        publicText: {
+          en: "The title on the record needs checking.",
+          cs: "Název v záznamu je třeba zkontrolovat.",
+        },
+        internalText: {
+          en: 'MARC 245$a contains an unbalanced bracket: "Dějiny Velehradu [díl I".',
+          cs: 'MARC 245$a contains an unbalanced bracket: "Dějiny Velehradu [díl I".',
+        },
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
       {
@@ -327,8 +347,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000010",
         ruleCode: "R01",
         subject: "041$a",
-        publicText: "The language of the item is not recorded.",
-        internalText: "MARC 041$a absent; language could not be determined from 008/35-37.",
+        publicText: {
+          en: "The language of the item is not recorded.",
+          cs: "Jazyk dokumentu není zaznamenán.",
+        },
+        internalText: {
+          en: "MARC 041$a absent; language could not be determined from 008/35-37.",
+          cs: "MARC 041$a chybí; jazyk nelze určit z 008/35-37.",
+        },
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
     ],
@@ -358,8 +384,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R01",
         subject: "pages",
-        publicText: "No page count could be established.",
-        internalText: "No catalog page count; predictor declined (insufficient features).",
+        publicText: {
+          en: "No page count could be established.",
+          cs: "Počet stran se nepodařilo zjistit.",
+        },
+        internalText: {
+          en: "No catalog page count; predictor declined (insufficient features).",
+          cs: "Katalog neuvádí počet stran; odhad odmítl (nedostatek údajů).",
+        },
         firstSeenAt: "2026-06-20T09:00:00Z",
       },
     ],
@@ -398,8 +430,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R11",
         subject: "300$a",
-        publicText: "The extent recorded does not match what was scanned.",
-        internalText: "MARC 300$a says 16 ff.; 18 images delivered.",
+        publicText: {
+          en: "The extent recorded does not match what was scanned.",
+          cs: "Zaznamenaný rozsah neodpovídá naskenovanému.",
+        },
+        internalText: {
+          en: "MARC 300$a says 16 ff.; 18 images delivered.",
+          cs: "MARC 300$a uvádí 16 l.; dodáno 18 snímků.",
+        },
         firstSeenAt: "2026-05-28T09:00:00Z",
       },
     ],
@@ -429,8 +467,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
-        publicText: "The publication years are unclear on the record.",
-        internalText: 'MARC 260$c reads "190u-191u"; neither bound resolves.',
+        publicText: {
+          en: "The publication years are unclear on the record.",
+          cs: "Roky vydání v záznamu nejsou jasné.",
+        },
+        internalText: {
+          en: 'MARC 260$c reads "190u-191u"; neither bound resolves.',
+          cs: 'MARC 260$c reads "190u-191u"; neither bound resolves.',
+        },
         firstSeenAt: "2026-06-21T09:00:00Z",
       },
       {
@@ -438,9 +482,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R04",
         subject: "pages",
-        publicText: "The page count looks unusually high for the years covered.",
-        internalText:
-          "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+        publicText: {
+          en: "The page count looks unusually high for the years covered.",
+          cs: "Počet stran je na pokryté roky neobvykle vysoký.",
+        },
+        internalText: {
+          en: "Catalog 1980 pp over 5 volume-years = 396 pp/yr, 3.2σ above the periodical mean.",
+          cs: "Katalog uvádí 1980 s. za 5 ročníků = 396 s./rok, 3,2σ nad průměrem periodika.",
+        },
         firstSeenAt: "2026-06-21T09:00:00Z",
       },
     ],
@@ -467,7 +516,10 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         cs: "Nelze digitalizovat kvůli autorským právům.",
         en: "Not available for digitization (rights).",
       },
-      internalText: "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+      internalText: {
+        en: "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
+        cs: "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty.",
+      },
       foundAt: "2026-06-21T09:00:00Z",
     },
     restrictionOverride: null,
@@ -478,8 +530,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000010",
         ruleCode: "R01",
         subject: "041$a",
-        publicText: "The language of the item is not recorded.",
-        internalText: 'MARC 041$a absent; 008/35-37 reads "und".',
+        publicText: {
+          en: "The language of the item is not recorded.",
+          cs: "Jazyk dokumentu není zaznamenán.",
+        },
+        internalText: {
+          en: 'MARC 041$a absent; 008/35-37 reads "und".',
+          cs: 'MARC 041$a absent; 008/35-37 reads "und".',
+        },
         firstSeenAt: "2026-06-20T09:00:00Z",
       },
     ],
@@ -530,8 +588,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "pages",
-        publicText: "The page count is an estimate, not a count.",
-        internalText: "Only the predictor answered (tier 20); no catalog extent on the record.",
+        publicText: {
+          en: "The page count is an estimate, not a count.",
+          cs: "Počet stran je odhad, ne spočítaná hodnota.",
+        },
+        internalText: {
+          en: "Only the predictor answered (tier 20); no catalog extent on the record.",
+          cs: "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah.",
+        },
         firstSeenAt: "2026-06-22T09:00:00Z",
       },
     ],
@@ -561,8 +625,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R03",
         subject: "pages",
-        publicText: "The page count is an estimate, not a count.",
-        internalText: "Only the predictor answered (tier 20); no catalog extent on the record.",
+        publicText: {
+          en: "The page count is an estimate, not a count.",
+          cs: "Počet stran je odhad, ne spočítaná hodnota.",
+        },
+        internalText: {
+          en: "Only the predictor answered (tier 20); no catalog extent on the record.",
+          cs: "Odpověděl jen odhad (úroveň 20); záznam neuvádí rozsah.",
+        },
         firstSeenAt: "2026-06-17T09:00:00Z",
       },
       {
@@ -570,9 +640,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R07",
         subject: "260$c",
-        publicText: "The publication year is unclear on the record.",
-        internalText:
-          'MARC 260$c changed upstream from "1906" to "190-?"; the year no longer resolves.',
+        publicText: {
+          en: "The publication year is unclear on the record.",
+          cs: "Rok vydání v záznamu není jasný.",
+        },
+        internalText: {
+          en: 'MARC 260$c changed upstream from "1906" to "190-?"; the year no longer resolves.',
+          cs: 'MARC 260$c changed upstream from "1906" to "190-?"; the year no longer resolves.',
+        },
         firstSeenAt: "2026-06-24T09:00:00Z",
       },
     ],
@@ -611,9 +686,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R01",
         subject: "record",
-        publicText: "The catalogue record for this volume could not be found.",
-        internalText:
-          "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title.",
+        publicText: {
+          en: "The catalogue record for this volume could not be found.",
+          cs: "Katalogový záznam tohoto svazku se nepodařilo najít.",
+        },
+        internalText: {
+          en: "Aleph returned no record for MZK01-001502233 · roč. 12; the ISSN on the request belongs to a different title.",
+          cs: "Aleph nevrátil žádný záznam pro MZK01-001502233 · roč. 12; ISSN v požadavku patří jinému titulu.",
+        },
         firstSeenAt: "2026-06-23T09:00:00Z",
       },
     ],
@@ -757,9 +837,14 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         instanceId: "00000010-0000-7000-8000-000000000009",
         ruleCode: "R02",
         subject: "pages",
-        publicText: "The page count does not match the catalog.",
-        internalText:
-          "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+        publicText: {
+          en: "The page count does not match the catalog.",
+          cs: "Počet stran neodpovídá katalogu.",
+        },
+        internalText: {
+          en: "Catalog 300a says 412 p.; the predictor counts 640 — found after it was listed.",
+          cs: "Katalog v 300a uvádí 412 s.; odhad počítá 640 — zjištěno po zařazení na seznam.",
+        },
         firstSeenAt: "2026-06-24T09:00:00Z",
       },
     ],

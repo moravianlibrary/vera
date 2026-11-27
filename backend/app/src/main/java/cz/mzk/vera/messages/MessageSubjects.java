@@ -149,7 +149,8 @@ final class MessageSubjects {
         List<String> recipientIds = "overrule".equals(kind) ? overruleHolders() : requestsForIteration(id);
         // Staff read the finding's why; askers' text is theirs (STAT-public).
         String explanation = iteration.getRestrictionInternalText() == null
-                ? iteration.getRestrictionRule() : iteration.getRestrictionInternalText();
+                ? iteration.getRestrictionRule()
+                : json.readTree(iteration.getRestrictionInternalText().data()).path("en").asString();
         return new Subject(label(document), "/review/documents?id=" + encode(id) + "&review=Forbidden",
                 "Forbidden by " + iteration.getRestrictionRule() + ": " + explanation, recipientIds);
     }

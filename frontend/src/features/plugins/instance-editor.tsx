@@ -25,7 +25,7 @@ import {
   requestLimitSchema,
 } from "@vera/contract/plugins";
 import type { Names } from "@vera/domain/names";
-import { namesToSave } from "@vera/domain/names";
+import { namesToSave, textIn } from "@vera/domain/names";
 import type { EntryPoint, InstancePolicy } from "@vera/domain/plugins";
 import {
   defaultPolicyOf,
@@ -58,6 +58,7 @@ import { entryPointText } from "@/features/plugins/plugin-words";
 import { pluginInvalidations } from "@/features/plugins/use-plugins-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useRequestCustodiesQuery, useRolesQuery } from "@/hooks/use-reference-query";
+import { interfaceLanguage } from "@/i18n/language";
 
 const noRole = "none";
 
@@ -458,8 +459,8 @@ export function InstanceEditorDialog({
                   <div key={field.key} className="grid gap-1">
                     <Field
                       id={`${id}-config-${field.key}`}
-                      label={field.key}
-                      hint={field.isRequired ? undefined : t("instanceEditor.optional")}
+                      label={textIn(field.label, interfaceLanguage())}
+                      hint={`${textIn(field.help, interfaceLanguage())}${field.isRequired ? "" : ` · ${t("instanceEditor.optional")}`}`}
                     >
                       <Input
                         id={`${id}-config-${field.key}`}

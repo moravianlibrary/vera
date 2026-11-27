@@ -65,6 +65,7 @@ import {
   useUsersQuery,
 } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { formatLongDay } from "@/lib/format-date";
 import { joinDetails } from "@/lib/join-details";
 
@@ -373,7 +374,7 @@ function SuggestionLine({ suggestion, categories, categoryId, onRestore }: Sugge
       />
       {isKept ? t("decision.suggested") : t("decision.leafSuggested", { leaf })} {t("decision.by")}{" "}
       <b className="font-semibold text-foreground">{suggestion.classifier.name}</b>:{" "}
-      {suggestion.reason}.
+      {textForViewer(suggestion.reason)}.
       {!isKept && (
         <>
           {" "}

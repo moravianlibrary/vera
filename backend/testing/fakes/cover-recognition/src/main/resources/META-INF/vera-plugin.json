@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.cover-recognition",
   "version": "0.3.0",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,8 +15,44 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "engine", "isSecret": false, "isRequired": true },
-    { "key": "lang", "isSecret": false, "isRequired": true },
-    { "key": "match", "isSecret": false, "isRequired": true }
+    {
+      "key": "engine",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Recognition engine",
+        "cs": "Rozpoznávací nástroj"
+      },
+      "help": {
+        "en": "Configure recognition engine for this plugin.",
+        "cs": "Nastavte položku rozpoznávací nástroj pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "lang",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Language",
+        "cs": "Jazyk"
+      },
+      "help": {
+        "en": "Configure language for this plugin.",
+        "cs": "Nastavte položku jazyk pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "match",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Match threshold",
+        "cs": "Práh shody"
+      },
+      "help": {
+        "en": "Configure match threshold for this plugin.",
+        "cs": "Nastavte položku práh shody pro tento zásuvný modul."
+      }
+    }
   ]
 }

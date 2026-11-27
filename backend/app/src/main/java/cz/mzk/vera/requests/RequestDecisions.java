@@ -382,7 +382,7 @@ public class RequestDecisions {
         category.put("id", suggestion.get(REQUEST_SUGGESTIONS.CATEGORY_ID));
         category.put("name", String.join(" / ", names));
         result.put("category", category);
-        result.put("reason", suggestion.get(REQUEST_SUGGESTIONS.REASON));
+        result.put("reason", json.readTree(suggestion.get(REQUEST_SUGGESTIONS.REASON).data()));
         Map<String, Object> classifier = new LinkedHashMap<>();
         classifier.put("id", suggestion.get(REQUEST_SUGGESTIONS.CLASSIFIER_ID));
         classifier.put("name", suggestion.get(PLUGIN_INSTANCES.NAME));

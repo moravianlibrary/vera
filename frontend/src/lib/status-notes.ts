@@ -21,7 +21,7 @@ import {
   validationOf,
 } from "@vera/domain/status";
 import { i18n } from "@/i18n";
-import { interfaceLanguage } from "@/i18n/language";
+import { interfaceLanguage, textForViewer } from "@/i18n/language";
 import { formatLongDay } from "@/lib/format-date";
 
 const message = (key: string, options?: Record<string, unknown>) =>
@@ -38,8 +38,16 @@ export interface StatusNote {
 }
 
 // The text an audience may read: the internal one where it is held, else the public one.
-function textFor(audience: Audience, texts: { publicText: string; internalText: string | null }) {
-  return audience === "public" ? texts.publicText : (texts.internalText ?? texts.publicText);
+function textFor(
+  audience: Audience,
+  texts: {
+    publicText: string | Readonly<Record<string, string>>;
+    internalText: string | Readonly<Record<string, string>> | null;
+  },
+) {
+  return textForViewer(
+    audience === "public" ? texts.publicText : (texts.internalText ?? texts.publicText),
+  );
 }
 
 // What askers read about a restriction: the finding's text in the interface language, else
@@ -82,7 +90,9 @@ export function iterationNoteOf(
       text:
         audience === "public"
           ? restrictionTextForAskers(restriction)
-          : (restriction.internalText ?? restrictionTextForAskers(restriction)),
+          : restriction.internalText === null
+            ? restrictionTextForAskers(restriction)
+            : textForViewer(restriction.internalText),
       actedBy: null,
     };
   }
@@ -123,7 +133,7 @@ export function iterationNoteOf(
       text: outstanding
         .map((defect) =>
           audience === "public"
-            ? defect.publicText
+            ? textForViewer(defect.publicText)
             : `${instanceNameOf(defect.instanceId)} ${defect.ruleCode} — ${textFor(audience, defect)}`,
         )
         .join(" "),

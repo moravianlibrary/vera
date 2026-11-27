@@ -88,6 +88,9 @@ public class PluginPackageCommands {
         try {
             descriptor = declarations.read(jar);
         } catch (IllegalArgumentException exception) {
+            if (exception.getMessage().contains("English text is required")) {
+                return ActResult.refused(422, exception.getMessage(), "plugin.english_text_required");
+            }
             String code = exception.getMessage().contains("no META-INF")
                     ? "plugin.no_descriptor" : "plugin.not_a_package";
             return ActResult.refused(422, "VERA found no plugin descriptor in it", code);
@@ -477,7 +480,7 @@ public class PluginPackageCommands {
                 }).asString();
                 if (field.equals("identifierTypes")) name = item.asString();
                 named.put("name", name);
-                named.put("label", item.path("label").isString() ? item.path("label").asString() : null);
+                named.put("label", item.hasNonNull("label") ? item.get("label") : null);
                 names.add(named);
             });
         }

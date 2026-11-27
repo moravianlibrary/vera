@@ -30,6 +30,7 @@ import { validationsView } from "@/features/validations/validations-view";
 import type { PagedList } from "@/hooks/use-paged-list";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { i18n } from "@/i18n";
+import { textForViewer } from "@/i18n/language";
 import { formatDay } from "@/lib/format-date";
 import { restrictionTextForAskers } from "@/lib/status-notes";
 
@@ -268,7 +269,9 @@ function WhyLine({
         <b className="font-semibold text-tone-red-foreground">
           {t("list.forbiddenBy", { rule: iteration.restriction.rule })}
         </b>{" "}
-        {iteration.restriction.internalText ?? restrictionTextForAskers(iteration.restriction)}
+        {iteration.restriction.internalText === null
+          ? restrictionTextForAskers(iteration.restriction)
+          : textForViewer(iteration.restriction.internalText)}
       </>
     );
   }
@@ -317,7 +320,7 @@ function WhyLine({
     ) : (
       <span key="defects">
         <b className="font-semibold">{defectNameOf(onlyDefect, instanceNameOf)}</b> ·{" "}
-        {onlyDefect.internalText ?? onlyDefect.publicText}
+        {textForViewer(onlyDefect.internalText ?? onlyDefect.publicText)}
       </span>
     ),
   );

@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.smtp-mailer",
   "version": "1.0.0",
-  "contractVersion": "1.2",
+  "contractVersion": "1.6",
   "triggers": ["OnEvent"],
   "declares": {
     "properties": [],
@@ -13,16 +13,114 @@
     "channelInterface": "Email",
     "operations": [],
     "loginEntry": null,
-    "personReach": { "by": "email" }
+    "personReach": {
+      "by": "email"
+    }
   },
   "configFields": [
-    { "key": "host", "isSecret": false, "isRequired": true },
-    { "key": "port", "isSecret": false, "isRequired": false },
-    { "key": "from", "isSecret": false, "isRequired": true },
-    { "key": "tls", "isSecret": false, "isRequired": false },
-    { "key": "username", "isSecret": false, "isRequired": false },
-    { "key": "password", "isSecret": true, "isRequired": false },
-    { "key": "timeout", "isSecret": false, "isRequired": false },
-    { "key": "reply_to", "isSecret": false, "isRequired": false }
+    {
+      "key": "host",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "SMTP host",
+        "cs": "SMTP server"
+      },
+      "help": {
+        "en": "Mail server hostname, for example mail.example.org.",
+        "cs": "Název poštovního serveru, například mail.example.cz."
+      }
+    },
+    {
+      "key": "port",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "SMTP port",
+        "cs": "Port SMTP"
+      },
+      "help": {
+        "en": "Mail server port, for example 587.",
+        "cs": "Port poštovního serveru, například 587."
+      }
+    },
+    {
+      "key": "from",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Sender address",
+        "cs": "Adresa odesílatele"
+      },
+      "help": {
+        "en": "Address shown as the sender, for example vera@example.org.",
+        "cs": "Adresa zobrazená jako odesílatel, například vera@example.cz."
+      }
+    },
+    {
+      "key": "tls",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Use TLS",
+        "cs": "Použít TLS"
+      },
+      "help": {
+        "en": "Set true or false, for example true.",
+        "cs": "Zadejte true nebo false, například true."
+      }
+    },
+    {
+      "key": "username",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "SMTP username",
+        "cs": "Uživatelské jméno SMTP"
+      },
+      "help": {
+        "en": "Mail server account, for example vera.",
+        "cs": "Účet poštovního serveru, například vera."
+      }
+    },
+    {
+      "key": "password",
+      "isSecret": true,
+      "isRequired": false,
+      "label": {
+        "en": "Account password",
+        "cs": "Heslo účtu"
+      },
+      "help": {
+        "en": "Service account password, for example a secret stored outside source control.",
+        "cs": "Heslo servisního účtu, například tajemství uložené mimo správu verzí."
+      }
+    },
+    {
+      "key": "timeout",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Request timeout",
+        "cs": "Časový limit požadavku"
+      },
+      "help": {
+        "en": "Maximum wait, for example 30s.",
+        "cs": "Nejdelší čekání, například 30s."
+      }
+    },
+    {
+      "key": "reply_to",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Reply-to address",
+        "cs": "Adresa pro odpověď"
+      },
+      "help": {
+        "en": "Optional reply address, for example help@example.org.",
+        "cs": "Volitelná adresa pro odpověď, například podpora@example.cz."
+      }
+    }
   ]
 }

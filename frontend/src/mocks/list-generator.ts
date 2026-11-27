@@ -37,7 +37,10 @@ export function generate(
       if (!isAllowed(item.iteration.categoryId)) continue;
       picks.push({
         iterationId: item.iteration.id,
-        why: `${item.iteration.priority} priority · asked ${formatShortCalendarDay(item.askedAt.slice(0, 10))}`,
+        why: {
+          en: `${item.iteration.priority} priority · asked ${formatShortCalendarDay(item.askedAt.slice(0, 10))}`,
+          cs: `${item.iteration.priority} priorita · požádáno ${formatShortCalendarDay(item.askedAt.slice(0, 10))}`,
+        },
       });
       total += item.pages;
     }
@@ -64,7 +67,15 @@ export function generate(
     const rule = isInPlaceOf ? `${asked} · covers ${covers.name}` : asked;
     picks.push({
       iterationId: item.iteration.id,
-      why: isAdvisor ? (advisorReasons[item.iteration.id] ?? "Fits the mix.") : rule,
+      why: {
+        en: isAdvisor ? (advisorReasons[item.iteration.id] ?? "Fits the mix.") : rule,
+        cs: isAdvisor
+          ? "Odpovídá mixu."
+          : rule
+              .replace("priority", "priorita")
+              .replace("asked", "požádáno")
+              .replace("covers", "pokrývá"),
+      },
     });
     picked.add(item.iteration.id);
     total += item.pages;

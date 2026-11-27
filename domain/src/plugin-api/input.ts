@@ -1,16 +1,19 @@
 // PLG-api-kinds, PLG-api-entry: Input; PLG-api-outcome.
 import { z } from "zod";
+import { languageTextSchema } from "../language-text";
 export const inputRefusals = ["unreadable", "origin_not_allowed"] as const;
 export const inputRefusalSchema = z.enum(inputRefusals);
 export const readBarcodeInputSchema = z.object({ photo: z.string() });
 export const readBarcodeAnswerSchema = z.object({ value: z.string().nullable() });
 export const readPhotoInputSchema = z.object({ photo: z.string() });
 export const readPhotoAnswerSchema = z.object({
-  seen: z.string(),
+  seen: languageTextSchema,
   values: z.array(
     z.object({ label: z.string(), value: z.string(), confidence: z.number().min(0).max(1) }),
   ),
-  candidates: z.array(z.object({ catalogId: z.string(), title: z.string(), why: z.string() })),
+  candidates: z.array(
+    z.object({ catalogId: z.string(), title: z.string(), why: languageTextSchema }),
+  ),
 });
 export const entryInputSchema = z.object({
   parameters: z.record(z.string(), z.string()),

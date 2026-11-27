@@ -74,7 +74,7 @@ const examples: [string, unknown, unknown][] = [
     { externalId: "r1", email: null, emailVerified: false, name: "Reader", claims: [] },
   ],
   ["readBarcode", { photo: "base64" }, { value: null }],
-  ["readPhoto", { photo: "base64" }, { seen: "cover", values: [], candidates: [] }],
+  ["readPhoto", { photo: "base64" }, { seen: { en: "cover" }, values: [], candidates: [] }],
   [
     "entry",
     { parameters: {}, page: "https://portal.example/" },
@@ -126,7 +126,7 @@ const examples: [string, unknown, unknown][] = [
       allocation: null,
     },
     {
-      picks: [{ iterationId: "00000007-0000-7000-8000-000000000001", why: "Fits." }],
+      picks: [{ iterationId: "00000007-0000-7000-8000-000000000001", why: { en: "Fits." } }],
       spreadCount: 0,
       shortfalls: [],
     },

@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.shelf-advisor",
   "version": "0.4.0",
-  "contractVersion": "1.0",
+  "contractVersion": "1.6",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
@@ -15,7 +15,31 @@
     "loginEntry": null
   },
   "configFields": [
-    { "key": "model", "isSecret": false, "isRequired": true },
-    { "key": "tolerance", "isSecret": false, "isRequired": true }
+    {
+      "key": "model",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Model",
+        "cs": "Model"
+      },
+      "help": {
+        "en": "Configure model for this plugin.",
+        "cs": "Nastavte položku model pro tento zásuvný modul."
+      }
+    },
+    {
+      "key": "tolerance",
+      "isSecret": false,
+      "isRequired": true,
+      "label": {
+        "en": "Tolerance",
+        "cs": "Tolerance"
+      },
+      "help": {
+        "en": "Configure tolerance for this plugin.",
+        "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+      }
+    }
   ]
 }
