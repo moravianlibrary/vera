@@ -88,6 +88,7 @@ export async function setDailyLimit(
       grants: unknown[];
       proposalBatchLimit: number;
       proposalDailyLimit: number;
+      listItemLimit: number | null;
     }[];
   };
   const role = index.roles.find(({ id }) => id === roleId);
@@ -99,6 +100,7 @@ export async function setDailyLimit(
       grants: role.grants,
       proposalBatchLimit: role.proposalBatchLimit,
       proposalDailyLimit,
+      listItemLimit: role.listItemLimit,
     },
   });
   if (!saved.ok())
