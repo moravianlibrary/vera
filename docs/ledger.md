@@ -189,14 +189,28 @@ field errors), and saving an instance refuse it 422 `plugin.config_invalid` with
 the shipped plugins implement it where they parse something (JqCustody, MaterialType,
 ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
 
-### L113: Loading a generated seed takes minutes at production size
+### L113: Building a generated seed waits on the plugins' request limit
 
-Found on 2026-11-27 while preparing `make load`: resetting to the generated seed spends about
-30 ms per record after the inserts (placements and classifier suggestions per request, derived
-states per document), so 177 documents take 25 s and 18 000 (scale 1) about ten minutes, and the
-load runs at 10×–100× cannot start in reasonable time. The seed loader should place, suggest and
-recompute in batches (set-based SQL or one pass over all records), as the production paths that
-handle many records at once do. → backend.
+Found on 2026-11-27 while preparing `make load`, timed the same day on the testing backend
+(`POST /_engine/reset` to `seeds/volume.json`; the repeat reuses the template database):
+
+| Scale | Documents | First reset | Repeat |
+|---|---|---|---|
+| 0.01 | 177 | 13 s | 1.2 s |
+| 0.05 | 905 | 1 199 s | 4.0 s |
+| 0.1 | 1 815 | 1 832 s | 9.3 s |
+| 1 (estimated) | 18 071 | about 5 hours | about 90 s |
+
+The time is spent asleep, not working: thread dumps during the build show every sample in
+`RecordsSeedLoader` → `RequestPlacements.place` → the fake JqCustody's wire call →
+`PluginSessions.acquire` → `SessionTime.sleep`. Each seeded request is placed through the base
+seed's three custody instances (and suggested through the classifiers), and each instance's
+calls are paced by the default request limit (300 per 5 minutes), so after the first burst the
+build runs at about one request a second. The real JqCustody evaluates locally and is not paced;
+only the testing fakes reach their stand-in over paced HTTP. Once built, a template resets in
+about 5 ms per document. To decide: the seed carries its placements and suggestions and the
+loader writes them (no plugin calls while seeding), or the seed loader runs placements without
+pacing. Until then the load runs at 10×–100× cannot start. → backend.
 
 ## For the frontend, the backend and deployment
 
