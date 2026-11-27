@@ -116,7 +116,16 @@ export function wordingOf(
       line = refName(entry.data.rule);
       break;
     case "iteration.reclassified":
-      line = joinDetails([changeLine(entry.data.category), changeLine(entry.data.priority)]);
+      line = joinDetails([
+        // A category change carries references; the line names them.
+        changeLine(
+          entry.data.category && {
+            from: refName(entry.data.category.from),
+            to: refName(entry.data.category.to),
+          },
+        ),
+        changeLine(entry.data.priority),
+      ]);
       break;
     case "iteration.cancelled":
       line = entry.data.list

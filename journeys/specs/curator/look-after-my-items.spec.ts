@@ -8,6 +8,7 @@ journey("curator/look-after-my-items", ({ step, as, api }) => {
     page = await as("curator");
     await page.getByRole("link", { name: "Documents", exact: true }).click();
     await page.getByRole("button", { name: /Moravské noviny/ }).click();
+    await expect(page.getByRole("complementary", { name: /Moravské noviny/ })).toBeVisible();
     await page.getByRole("button", { name: "More" }).click();
     await page.getByRole("menuitem", { name: /Reclassify/ }).click();
     const dialog = page.getByRole("dialog");
@@ -25,6 +26,9 @@ journey("curator/look-after-my-items", ({ step, as, api }) => {
     await page.reload();
     await expect(page.getByRole("button", { name: /Hlas Moravy/ })).toBeVisible();
     await page.getByRole("button", { name: /Hlas Moravy/ }).click();
+    // The drawer still shows the item opened before until the chosen one arrives: wait for it, so
+    // the menu opened is this item's (L116).
+    await expect(page.getByRole("complementary", { name: /Hlas Moravy/ })).toBeVisible();
     await page.getByRole("button", { name: "More" }).click();
     const cancel = page.getByRole("menuitem", { name: /Cancel/ });
     await expect(cancel).toBeVisible();
@@ -48,6 +52,7 @@ journey("curator/look-after-my-items", ({ step, as, api }) => {
     await page.reload();
     await page.getByRole("button", { name: /Hanák/ }).click();
     await expect(page.getByRole("button", { name: /Hanák/ }).first()).toContainText("Digitized");
+    await expect(page.getByRole("complementary", { name: /Hanák/ })).toBeVisible();
     await page.getByRole("button", { name: "More" }).click();
     const addLink = page.getByRole("menuitem", { name: /Add link/ });
     await expect(addLink).toBeVisible();
@@ -67,6 +72,7 @@ journey("curator/look-after-my-items", ({ step, as, api }) => {
   step(4, "resume the cancelled item", async () => {
     page = await as("curator");
     await page.getByRole("button", { name: /Hlas Moravy/ }).click();
+    await expect(page.getByRole("complementary", { name: /Hlas Moravy/ })).toBeVisible();
     await page.getByRole("button", { name: "More" }).click();
     await page.getByRole("menuitem", { name: /Resume/ }).click();
     await page

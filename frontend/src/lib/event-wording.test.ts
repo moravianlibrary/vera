@@ -29,6 +29,21 @@ describe("event wording", () => {
     }
   });
 
+  it("names the categories of a reclassification", () => {
+    expect(
+      wordingOf(
+        entry("iteration.reclassified", "iteration", {
+          category: {
+            from: { id: "00000005-0000-7000-8000-000000000021", name: "Periodicals / Regional" },
+            to: { id: "00000005-0000-7000-8000-000000000023", name: "Periodicals / Specialist" },
+          },
+          priority: { from: "High", to: "Normal" },
+        }),
+        () => "",
+      ).line,
+    ).toBe("Periodicals / Regional → Periodicals / Specialist · High → Normal");
+  });
+
   it("words representative entries for each subject kind", () => {
     expect(
       wordingOf(
