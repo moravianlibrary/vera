@@ -12,9 +12,12 @@ services:
       context: ${LOAD_DOCKER_CONTEXT:?load target must prepare the testing backend image context}
       dockerfile: Dockerfile
     profiles: [load]
+    # It does not migrate: the one-off migrate must have made the schema first.
     depends_on:
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     environment:
       VERA_PORT: "8081"
       VERA_ROLE: api
