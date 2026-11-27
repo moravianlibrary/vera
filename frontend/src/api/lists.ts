@@ -7,6 +7,7 @@ import type {
   ListDetail,
   ListDraft,
   ListGenerator,
+  ListIntakeRequest,
   ListPage,
   ListQuery,
   ListReading,
@@ -22,6 +23,7 @@ import {
   generationDraftSchema,
   listDetailSchema,
   listGeneratorSchema,
+  listIntakeAnswerSchema,
   listPageSchema,
   listReadingSchema,
   listShapeSchema,
@@ -78,6 +80,10 @@ export async function listPool(query: PoolQuery, slice: SliceOptions = {}): Prom
     poolPageSchema,
     withSlice(toPoolSearchParams(query), slice),
   );
+}
+
+export async function assessListIntake(request: ListIntakeRequest) {
+  return postJson(apiRoutes.digitizationListIntake, request, listIntakeAnswerSchema);
 }
 
 export async function listGenerators(): Promise<ListGenerator[]> {

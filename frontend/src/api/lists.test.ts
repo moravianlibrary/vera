@@ -245,7 +245,7 @@ describe("listPool", () => {
   it("narrows to a category's subtree and says what review holds back", async () => {
     signInAs("digitization");
 
-    const pool = await listPool({ categoryId: "00000005-0000-7000-8000-000000000002" });
+    const pool = await listPool({ categoryIds: ["00000005-0000-7000-8000-000000000002"] });
 
     const subtree = categorySubtree("00000005-0000-7000-8000-000000000002");
     expect(pool.items.every((item) => subtree.has(item.iteration.categoryId))).toBe(true);

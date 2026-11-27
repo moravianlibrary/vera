@@ -19,6 +19,7 @@ CREATE TABLE roles (
   is_shipped boolean NOT NULL,
   proposal_batch_limit integer CHECK (proposal_batch_limit IS NULL OR proposal_batch_limit >= 0),
   proposal_daily_limit integer CHECK (proposal_daily_limit IS NULL OR proposal_daily_limit >= 0),
+  list_item_limit integer CHECK (list_item_limit IS NULL OR list_item_limit >= 0),
   position integer NOT NULL
 );
 

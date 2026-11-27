@@ -67,6 +67,7 @@
   "generationReport.respread": "{{count}} re-spread to categories with supply left",
   "generationReport.lateCopies_one": "{{count}} with a copy that appeared after approval — look at it",
   "generationReport.lateCopies_other": "{{count}} with a copy that appeared after approval — look at them",
+  "generationReport.listLimitReached": "Stopped at your role's list size limit",
   "generationReport.title": "Draft from {{plugin}} {{version}}",
   "generationReport.aiReview": "Each reason is the model’s own; review them before saving.",
   "generationReport.notSaved": "Nothing is saved yet.",
@@ -272,5 +273,10 @@
   "listEditor.moveStartIntoWindow": "; this one starts {{date}}. Move the start into that window if it should.",
   "listEditor.stopsCounting": "Saving with these dates, it stops counting towards {{names}}",
   "listEditor.stopsCountingBody_one": "That intention counts lists starting inside its window; this one would start {{date}}.",
-  "listEditor.stopsCountingBody_other": "They count lists starting inside their window; this one would start {{date}}."
+  "listEditor.stopsCountingBody_other": "They count lists starting inside their window; this one would start {{date}}.",
+  "listEditor.couldNotTake": "Could not take",
+  "listEditor.intakeReason.not_ready": "{{n}} not Ready",
+  "listEditor.intakeReason.on_another_list": "{{n}} on another list",
+  "listEditor.intakeReason.on_this_list": "{{n}} already on this list",
+  "listEditor.intakeReason.gate": "{{n}} stopped by a gate"
 }

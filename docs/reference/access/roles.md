@@ -1,6 +1,6 @@
 # Roles
 
-A role is a named bundle of grants ([permissions](permissions.md)), with two proposal limits.
+A role is a named bundle of grants ([permissions](permissions.md)), with proposal and list limits.
 VERA ships six roles. They are ordinary roles: editable, deletable, and nothing marks them
 apart from roles created later except that they came with the installation.
 
@@ -35,13 +35,15 @@ otherwise is normalised: trimmed, lower-cased, spaces become hyphens.
 
 #### ROLE-limits
 
-A role sets two limits on proposing:
+A role sets limits on proposing and planning:
 - the items per submission;
 - the accepted items per person per calendar day.
+- the items on a digitization list.
 
-`null` means unlimited. Among the person's roles that grant `request.create`, the highest
-number applies to each limit, or unlimited if any of them sets `null`. Roles without
-`request.create` do not count.
+`null` means unlimited. For each proposal limit, among the person's roles that grant
+`request.create`, the highest number applies, or unlimited if any of them sets `null`. For the
+list limit the same rule applies among roles granting `list.create`. Roles without the relevant
+permission do not count.
 
 #### ROLE-library-day
 
@@ -69,14 +71,14 @@ grants and limits below.
 
 
 <!-- generated:role-limits -->
-| Role | Description | Items per submission | Accepted items per day |
-|---|---|---|---|
-| `reader` | Proposes and follows their own requests. Holds only self-scoped grants. | 10 | 100 |
-| `staff` | Library staff: the reader grants with a higher daily proposal limit. | 10 | 300 |
-| `project-user` | Starts projects and runs those they manage; follows the documents and intentions of the projects they are on. | 10 | 300 |
-| `curator` | Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects. | unlimited | unlimited |
-| `dig-curator` | Plans the work: lists, intentions, projects. | unlimited | unlimited |
-| `admin` | Everything, at any scope. | unlimited | unlimited |
+| Role | Description | Items per submission | Accepted items per day | Items per list |
+|---|---|---|---|---|
+| `reader` | Proposes and follows their own requests. Holds only self-scoped grants. | 10 | 100 | — |
+| `staff` | Library staff: the reader grants with a higher daily proposal limit. | 10 | 300 | — |
+| `project-user` | Starts projects and runs those they manage; follows the documents and intentions of the projects they are on. | 10 | 300 | — |
+| `curator` | Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects. | unlimited | unlimited | — |
+| `dig-curator` | Plans the work: lists, intentions, projects. | unlimited | unlimited | 500 |
+| `admin` | Everything, at any scope. | unlimited | unlimited | unlimited |
 <!-- /generated:role-limits -->
 
 Grants, by scope; an empty cell is not granted.

@@ -333,6 +333,7 @@
                 "id": "reader",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 100,
+                "listItemLimit": null,
                 "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
                 "grants": [
                   {
@@ -363,6 +364,7 @@
                 "id": "staff",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Library staff: the reader grants with a higher daily proposal limit.",
                 "grants": [
                   {
@@ -393,6 +395,7 @@
                 "id": "project-user",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
                 "grants": [
                   {
@@ -447,6 +450,7 @@
                 "id": "curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
                 "grants": [
                   {
@@ -569,6 +573,7 @@
                 "id": "dig-curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": 500,
                 "description": "Plans the work: lists, intentions, projects.",
                 "grants": [
                   {
@@ -731,6 +736,7 @@
                 "id": "admin",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Everything, at any scope.",
                 "grants": [
                   {
@@ -2130,19 +2136,20 @@
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 200,
+          "status": 422,
           "body": {
-            "id": "maps-curator",
-            "name": "Maps Curator",
-            "names": {
-              "cs": "Kurátor map",
-              "en": "Maps Curator"
-            },
-            "description": "Maps only.",
-            "isShipped": false,
-            "grants": [],
-            "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "type": "https://vera.mzk.cz/problems/invalid",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "Invalid input: expected number, received undefined",
+            "code": "invalid",
+            "errors": [
+              {
+                "pointer": "/listItemLimit",
+                "code": "invalid_type",
+                "detail": "Invalid input: expected number, received undefined"
+              }
+            ]
           },
           "requestBody": {
             "names": {
@@ -2159,19 +2166,20 @@
         {
           "method": "PUT",
           "path": "/api/access/roles/maps-curator",
-          "status": 200,
+          "status": 422,
           "body": {
-            "id": "maps-curator",
-            "name": "Maps Curator",
-            "names": {
-              "cs": "Kurátor map",
-              "en": "Maps Curator"
-            },
-            "description": "Updated.",
-            "isShipped": false,
-            "grants": [],
-            "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "type": "https://vera.mzk.cz/problems/invalid",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "Invalid input: expected number, received undefined",
+            "code": "invalid",
+            "errors": [
+              {
+                "pointer": "/listItemLimit",
+                "code": "invalid_type",
+                "detail": "Invalid input: expected number, received undefined"
+              }
+            ]
           },
           "requestBody": {
             "names": {
@@ -2189,7 +2197,7 @@
           "method": "POST",
           "path": "/api/access/roles",
           "status": 422,
-          "code": "role.requires",
+          "code": "invalid",
           "requestBody": {
             "names": {
               "cs": "Specialista map",
@@ -2214,8 +2222,8 @@
         {
           "method": "PUT",
           "path": "/api/access/roles/curator",
-          "status": 409,
-          "code": "access.name_taken",
+          "status": 422,
+          "code": "invalid",
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -2232,7 +2240,7 @@
           "method": "PUT",
           "path": "/api/access/roles/curator",
           "status": 422,
-          "code": "role.requires",
+          "code": "invalid",
           "requestBody": {
             "names": {
               "cs": "Kurátor",
@@ -2257,14 +2265,15 @@
         {
           "method": "DELETE",
           "path": "/api/access/roles/maps-curator",
-          "status": 204,
+          "status": 404,
+          "code": "not_found",
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 409,
-          "code": "access.name_taken",
+          "status": 422,
+          "code": "invalid",
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -2280,8 +2289,8 @@
         {
           "method": "PUT",
           "path": "/api/access/roles/admin",
-          "status": 409,
-          "code": "access.last_manager",
+          "status": 422,
+          "code": "invalid",
           "requestBody": {
             "names": {
               "cs": "Správci",
@@ -2629,6 +2638,7 @@
                 "id": "reader",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 100,
+                "listItemLimit": null,
                 "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
                 "grants": [
                   {
@@ -2659,6 +2669,7 @@
                 "id": "staff",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Library staff: the reader grants with a higher daily proposal limit.",
                 "grants": [
                   {
@@ -2689,6 +2700,7 @@
                 "id": "project-user",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
                 "grants": [
                   {
@@ -2743,6 +2755,7 @@
                 "id": "curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
                 "grants": [
                   {
@@ -2865,6 +2878,7 @@
                 "id": "dig-curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": 500,
                 "description": "Plans the work: lists, intentions, projects.",
                 "grants": [
                   {
@@ -3027,6 +3041,7 @@
                 "id": "admin",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Everything, at any scope.",
                 "grants": [
                   {
@@ -4865,6 +4880,7 @@
                 "id": "reader",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 100,
+                "listItemLimit": null,
                 "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
                 "grants": [
                   {
@@ -4895,6 +4911,7 @@
                 "id": "staff",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Library staff: the reader grants with a higher daily proposal limit.",
                 "grants": [
                   {
@@ -4925,6 +4942,7 @@
                 "id": "project-user",
                 "proposalBatchLimit": 10,
                 "proposalDailyLimit": 300,
+                "listItemLimit": null,
                 "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
                 "grants": [
                   {
@@ -4979,6 +4997,7 @@
                 "id": "curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
                 "grants": [
                   {
@@ -5101,6 +5120,7 @@
                 "id": "dig-curator",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": 500,
                 "description": "Plans the work: lists, intentions, projects.",
                 "grants": [
                   {
@@ -5263,6 +5283,7 @@
                 "id": "admin",
                 "proposalBatchLimit": null,
                 "proposalDailyLimit": null,
+                "listItemLimit": null,
                 "description": "Everything, at any scope.",
                 "grants": [
                   {

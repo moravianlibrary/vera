@@ -98,6 +98,8 @@ import {
   listDetailSchema,
   listDraftSchema,
   listGeneratorSchema,
+  listIntakeAnswerSchema,
+  listIntakeRequestSchema,
   listPageSchema,
   listQueryParams,
   listReadingRequestSchema,
@@ -1180,7 +1182,12 @@ export const endpoints = {
     status: 201,
     body: listDraftSchema,
     response: listDetailSchema,
-    codes: ["list.ends_before_start", "list.member_unknown", "list.member_unavailable"],
+    codes: [
+      "list.ends_before_start",
+      "list.member_unknown",
+      "list.member_unavailable",
+      "list.too_large",
+    ],
   }),
   digitizationListPool: spec({
     method: "GET",
@@ -1197,6 +1204,14 @@ export const endpoints = {
     propertyFilters: true,
     response: poolPageSchema,
     codes: [],
+  }),
+  digitizationListIntake: spec({
+    method: "POST",
+    path: apiRoutes.digitizationListIntake,
+    summary: "Assess documents for a digitization list.",
+    body: listIntakeRequestSchema,
+    response: listIntakeAnswerSchema,
+    codes: ["list.done"],
   }),
   listGenerators: spec({
     method: "GET",
@@ -1248,6 +1263,7 @@ export const endpoints = {
       "list.ends_before_start",
       "list.member_unknown",
       "list.member_unavailable",
+      "list.too_large",
     ],
   }),
   listStart: spec({

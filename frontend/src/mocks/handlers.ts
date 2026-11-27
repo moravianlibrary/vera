@@ -43,6 +43,7 @@ import {
 import {
   generationRequestSchema,
   listDraftSchema,
+  listIntakeRequestSchema,
   listReadingRequestSchema,
   notDigitizableRequestSchema,
   parseListSearchParams,
@@ -228,6 +229,7 @@ import {
   createList,
   deleteList,
   findListDetail,
+  intakeList,
   markListDone,
   markNotDigitizable,
   previewDeletion,
@@ -1430,6 +1432,15 @@ export function createHandlers(profile: MockUserProfile) {
       );
     }),
 
+    http.post(route(apiRoutes.digitizationListIntake), async ({ request }) => {
+      const intake = listIntakeRequestSchema.safeParse(await request.json());
+      if (!intake.success)
+        return problemResponse({ status: 422, message: "Invalid intake selection" });
+      const outcome = intakeList(currentSession(), intake.data);
+      if ("refusal" in outcome) return problemResponse(outcome.refusal);
+      return HttpResponse.json(outcome.value);
+    }),
+
     // Before `/:listId`, so the pool is not read as a list named "pool".
     http.get(route(apiRoutes.digitizationListPool), ({ request }) => {
       if (!canBuildLists(currentSession())) {
@@ -1438,7 +1449,7 @@ export function createHandlers(profile: MockUserProfile) {
 
       const params = new URL(request.url).searchParams;
       return HttpResponse.json(
-        queryPool(parsePoolSearchParams(params), parseListSliceParams(params)),
+        queryPool(parsePoolSearchParams(params), parseListSliceParams(params), currentSession()),
       );
     }),
 

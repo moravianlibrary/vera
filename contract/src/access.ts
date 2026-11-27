@@ -68,6 +68,7 @@ export const roleDraftSchema = z.object({
   grants: z.array(grantSchema),
   proposalBatchLimit: z.number().int().nonnegative().nullable(),
   proposalDailyLimit: z.number().int().nonnegative().nullable(),
+  listItemLimit: z.number().int().nonnegative().nullable(),
 });
 
 export type RoleDraft = z.infer<typeof roleDraftSchema>;

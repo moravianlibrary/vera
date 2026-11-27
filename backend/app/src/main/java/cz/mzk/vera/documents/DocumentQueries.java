@@ -99,6 +99,20 @@ public class DocumentQueries {
                 .where(DOCUMENTS.ID.eq(documentId).and(documentReach).and(filters)));
     }
 
+    public List<String> matchingIds(Map<String, String> parameters, String callerId, boolean mine) {
+        HeldScopes held = heldAccess.scopesHeldBy(callerId);
+        Audience audience = mine ? Audience.PUBLIC : audienceOf(held);
+        List<PropertyDefinitions.Definition> definitions = propertyDefinitions.filterable(dsl, audience);
+        DocumentSearch search = DocumentSearch.parse(parameters, definitions);
+        List<Category> categories = dsl.selectFrom(CATEGORIES)
+                .fetch(row -> new Category(row.getId(), row.getParentId()));
+        Condition documentReach = reach.condition(held, callerId, audience);
+        Condition filters = filters(search, audience, callerId, categories, null, held, LocalDate.now(clock));
+        DocumentSearch.Grouping effective = grouping.effective(search, audience, held);
+        DocumentGrouping.Arrangement arrangement = grouping.arrange(effective, documentReach);
+        return orderedIds(audience, arrangement.rank(), callerId, held, documentReach, filters);
+    }
+
     public boolean matchesForHook(Map<String, String> parameters, String documentId) {
         HeldScopes held = new HeldScopes(null, List.of(), List.of(), List.of(), List.of());
         Audience audience = Audience.STAFF;

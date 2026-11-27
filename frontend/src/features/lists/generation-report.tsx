@@ -48,6 +48,7 @@ export function GenerationReport({ draft, onDismiss }: GenerationReportProps) {
     }),
     spreadCount > 0 ? t("generationReport.respread", { count: spreadCount }) : null,
     lateCopies > 0 ? t("generationReport.lateCopies", { count: lateCopies }) : null,
+    draft.limitReached ? t("generationReport.listLimitReached") : null,
   ].filter((part) => part !== null);
 
   return (

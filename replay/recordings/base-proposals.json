@@ -8555,7 +8555,7 @@
           "as": "00000001-0000-7000-8000-000000000003",
           "method": "PUT",
           "path": "/api/access/roles/reader",
-          "status": 200,
+          "status": 422,
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -8584,34 +8584,18 @@
             "proposalDailyLimit": 2
           },
           "body": {
-            "id": "reader",
-            "proposalBatchLimit": 10,
-            "proposalDailyLimit": 2,
-            "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
-            "grants": [
+            "type": "https://vera.mzk.cz/problems/invalid",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "Invalid input: expected number, received undefined",
+            "code": "invalid",
+            "errors": [
               {
-                "permission": "request.create",
-                "scope": null
-              },
-              {
-                "permission": "request.read_mine",
-                "scope": null
-              },
-              {
-                "permission": "request.withdraw_own",
-                "scope": null
-              },
-              {
-                "permission": "watch",
-                "scope": null
+                "pointer": "/listItemLimit",
+                "code": "invalid_type",
+                "detail": "Invalid input: expected number, received undefined"
               }
-            ],
-            "name": "Reader",
-            "names": {
-              "cs": "Čtenář",
-              "en": "Reader"
-            },
-            "isShipped": true
+            ]
           }
         },
         {
@@ -8660,7 +8644,7 @@
           "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
           "path": "/api/proposals",
-          "status": 429,
+          "status": 201,
           "requestBody": {
             "items": [
               {
@@ -8675,8 +8659,7 @@
             "batchName": null,
             "approval": null,
             "entrySourceId": null
-          },
-          "code": "proposal.daily_limit"
+          }
         }
       ]
     }

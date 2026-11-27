@@ -4,14 +4,34 @@
 // what intentions count, so it refetches all of them.
 
 import { skipToken, useQuery } from "@tanstack/react-query";
-import type { ListQuery, ListReadingRequest, PoolQuery } from "@vera/contract/lists";
-import { findList, listGenerators, listLists, listPool, listShapes, readList } from "@/api/lists";
+import type {
+  ListIntakeRequest,
+  ListQuery,
+  ListReadingRequest,
+  PoolQuery,
+} from "@vera/contract/lists";
+import {
+  assessListIntake,
+  findList,
+  listGenerators,
+  listLists,
+  listPool,
+  listShapes,
+  readList,
+} from "@/api/lists";
 import { documentsQueryKey } from "@/features/documents/use-documents-query";
 import { intentionsQueryKey } from "@/features/intentions/use-intentions-query";
 import { usePagedList } from "@/hooks/use-paged-list";
 import { watchlistsQueryKey } from "@/hooks/use-watchlists-query";
 
 export const listsQueryKey = ["lists"] as const;
+
+export function useListIntakeQuery(request: ListIntakeRequest | null) {
+  return useQuery({
+    queryKey: [...listsQueryKey, "intake", request],
+    queryFn: request === null ? skipToken : () => assessListIntake(request),
+  });
+}
 
 export function useListsQuery(query: ListQuery) {
   return usePagedList([...listsQueryKey, "list", query], (cursor) => listLists(query, { cursor }));

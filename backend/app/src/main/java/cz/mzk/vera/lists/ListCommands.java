@@ -61,9 +61,10 @@ class ListCommands {
     private final Jobs jobs;
     private final Clock clock;
     private final JsonMapper json;
+    private final ListItemLimit itemLimit;
 
     ListCommands(DSLContext dsl, ListsQueries queries, HeldAccessQueries access, DocumentStates states,
-            EventRecorder events, Jobs jobs, Clock clock, JsonMapper json) {
+            EventRecorder events, Jobs jobs, Clock clock, JsonMapper json, ListItemLimit itemLimit) {
         this.dsl = dsl;
         this.queries = queries;
         this.access = access;
@@ -72,6 +73,7 @@ class ListCommands {
         this.jobs = jobs;
         this.clock = clock;
         this.json = json;
+        this.itemLimit = itemLimit;
     }
 
     @Transactional
@@ -79,6 +81,8 @@ class ListCommands {
         if (!access.scopesHeldBy(caller.userId()).hasPermission("list.create")) {
             return ActResult.refused(403, "You may not create lists", null);
         }
+        ActResult tooLarge = sizeRefusal(caller.userId(), draft.memberIds().size());
+        if (tooLarge != null) return tooLarge;
         String start = draft.startsOn() == null ? today() : draft.startsOn();
         if (draft.endsOn().compareTo(start) < 0) {
             return ActResult.refused(422, "It cannot end before it starts", "list.ends_before_start");
@@ -126,6 +130,8 @@ class ListCommands {
         var row = reachable(id, caller.userId());
         if (row == null) return ActResult.refused(404, "List not found", null);
         if (row.getDoneAt() != null) return doneRefusal();
+        ActResult tooLarge = sizeRefusal(caller.userId(), draft.memberIds().size());
+        if (tooLarge != null) return tooLarge;
         String start = draft.startsOn() == null ? today() : draft.startsOn();
         if (draft.endsOn().compareTo(start) < 0) return ActResult.refused(422,
                 "It cannot end before it starts", "list.ends_before_start");
@@ -343,6 +349,13 @@ class ListCommands {
     private ActResult doneRefusal() {
         return ActResult.refused(409, "A Done list is history: it no longer changes and is not deleted",
                 "list.done");
+    }
+
+    private ActResult sizeRefusal(String userId, int size) {
+        Integer limit = itemLimit.of(userId);
+        return limit != null && size > limit
+                ? ActResult.refused(422, "A list may contain at most " + limit + " items", "list.too_large")
+                : null;
     }
 
     private DigitizationListsRecord reachable(String id, String userId) {

@@ -177,11 +177,11 @@ const limitText = (limit: number | null) => (limit === null ? "unlimited" : Stri
 
 function roleLimitsTable(): string {
   return [
-    "| Role | Description | Items per submission | Accepted items per day |",
-    "|---|---|---|---|",
+    "| Role | Description | Items per submission | Accepted items per day | Items per list |",
+    "|---|---|---|---|---|",
     ...roles.map(
       (role) =>
-        `| \`${role.name}\` | ${role.description} | ${limitText(role.proposalBatchLimit)} | ${limitText(role.proposalDailyLimit)} |`,
+        `| \`${role.name}\` | ${role.description} | ${limitText(role.proposalBatchLimit)} | ${limitText(role.proposalDailyLimit)} | ${role.grants.some((grant) => grant.permission === "list.create") ? limitText(role.listItemLimit) : "—"} |`,
     ),
   ].join("\n");
 }

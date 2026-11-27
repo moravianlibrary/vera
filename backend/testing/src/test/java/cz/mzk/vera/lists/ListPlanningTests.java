@@ -3,6 +3,7 @@ package cz.mzk.vera.lists;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
+import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
@@ -124,6 +125,16 @@ class ListPlanningTests {
                         + "\"allocation\":{\"00000005-0000-7000-8000-000000000001\":500,\"00000005-0000-7000-8000-000000000002\":500}}"), 200);
         assertThat(draft.path("generator").path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000014");
         assertThat(draft.path("provenance").path("allocation").path("00000005-0000-7000-8000-000000000001").asInt()).isEqualTo(500);
+    }
+
+    @Test
+    void generatorStopsAtAndReportsTheRoleListLimit() throws Exception {
+        dsl.update(ROLES).set(ROLES.LIST_ITEM_LIMIT, 0).where(ROLES.ID.eq("dig-curator")).execute();
+        JsonNode draft = post("/api/digitization-lists/generate", session("00000001-0000-7000-8000-000000000002"),
+                mapper.readTree("{\"generatorId\":\"00000010-0000-7000-8000-000000000014\",\"pages\":500,"
+                        + "\"categoryIds\":[],\"memberIds\":[],\"intentionId\":\"00000007-0000-7000-8000-000000000004\",\"allocation\":null}"), 200);
+        assertThat(draft.path("picks")).isEmpty();
+        assertThat(draft.path("limitReached").asBoolean()).isTrue();
     }
 
     @Test

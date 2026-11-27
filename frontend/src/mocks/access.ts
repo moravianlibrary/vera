@@ -226,6 +226,7 @@ export function createRole(session: Session, draft: RoleDraft): Outcome<Role> {
     grants: draft.grants,
     proposalBatchLimit: draft.proposalBatchLimit,
     proposalDailyLimit: draft.proposalDailyLimit,
+    listItemLimit: draft.listItemLimit,
   };
   database.roles = [...database.roles, role];
   return { value: role };
@@ -260,6 +261,7 @@ export function saveRole(session: Session, roleId: string, draft: RoleDraft): Ou
     grants: draft.grants,
     proposalBatchLimit: draft.proposalBatchLimit,
     proposalDailyLimit: draft.proposalDailyLimit,
+    listItemLimit: draft.listItemLimit,
   };
   const roles = database.roles.map((candidate) => (candidate.id === roleId ? role : candidate));
   if (!keepsManager(roles, database.userAccess)) {

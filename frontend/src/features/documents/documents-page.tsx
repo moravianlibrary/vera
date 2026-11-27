@@ -23,6 +23,7 @@ import { DocumentDetailPane } from "@/features/documents/document-detail";
 import { DocumentList } from "@/features/documents/document-list";
 import { documentsView, myDocumentsView } from "@/features/documents/documents-view";
 import { entryAskOf } from "@/features/documents/entry-link";
+import { ListIntakeActions } from "@/features/documents/list-intake-actions";
 import { ProposeDialog } from "@/features/documents/propose-dialog";
 import { useDocumentQuery, useDocumentsQuery } from "@/features/documents/use-documents-query";
 import { useBulkPropertyEntry } from "@/features/properties/bulk-property-entry";
@@ -52,7 +53,11 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
   const { data: detail } = documentQuery;
   const { summary } = documents;
   // DOC-property-hand: a value entered on the picked documents at once.
-  const bulk = useBulkPropertyEntry(session, !isMy);
+  const bulk = useBulkPropertyEntry(
+    session,
+    !isMy,
+    session !== undefined && hasPermission(session, "list.create"),
+  );
   const { data: propertyIndex } = usePropertiesQuery();
 
   // Once per search, so a closed record stays closed.
@@ -105,6 +110,19 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
   );
 
   const canPropose = hasPermission(session, "request.create");
+  const canCreateList = hasPermission(session, "list.create") && !isMy;
+  const toolbarActions = (
+    <div className="flex items-center gap-1.5">
+      {bulk.toolbarActions}
+      {canCreateList && bulk.pickedIds !== null && (
+        <ListIntakeActions
+          pickedIds={bulk.pickedIds}
+          query={query}
+          matchingCount={summary?.total ?? 0}
+        />
+      )}
+    </div>
+  );
 
   return (
     <>
@@ -188,7 +206,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
             onSelect={select}
             picking={bulk.picking}
             onLongPress={bulk.startPicking}
-            toolbarActions={bulk.toolbarActions}
+            toolbarActions={toolbarActions}
             emptyText={emptyText}
             emptyAction={
               isMy && canPropose ? (

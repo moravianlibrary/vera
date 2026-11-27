@@ -35,6 +35,7 @@ export const apiRoutes = {
   lists: "/lists",
   digitizationLists: "/digitization-lists",
   digitizationListPool: "/digitization-lists/pool",
+  digitizationListIntake: "/digitization-lists/intake",
   listGenerators: "/digitization-lists/generators",
   listGeneration: "/digitization-lists/generate",
   // The intentions a draft can be shaped by.

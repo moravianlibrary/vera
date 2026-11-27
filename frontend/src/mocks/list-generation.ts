@@ -12,7 +12,13 @@ import { database } from "@/mocks/database";
 import { shapeableIntentions } from "@/mocks/intention-lists";
 import { distributionOf, overallIntention } from "@/mocks/intentions";
 import { generate } from "@/mocks/list-generator";
-import { byPriorityThenAge, isHeldInReview, itemOf, topCategoryOf } from "@/mocks/lists";
+import {
+  byPriorityThenAge,
+  isHeldInReview,
+  itemOf,
+  listItemLimitOf,
+  topCategoryOf,
+} from "@/mocks/lists";
 import type { Outcome } from "@/mocks/mutations";
 import { enabledInstancesOf, implementationOf } from "@/mocks/plugin-instances";
 import { meetsScopeConditions } from "@/mocks/properties";
@@ -99,7 +105,7 @@ export function generateDraft(
   const memberIds = new Set(request.memberIds);
   const items = database.iterations.flatMap((iteration) => itemOf(iteration) ?? []);
   const fixed = items.filter((item) => memberIds.has(item.iteration.id));
-  const available = items
+  let available = items
     .filter((item) => isInPool(item.iteration) && !memberIds.has(item.iteration.id))
     // PLAN-scope: the pool is narrowed to the intention's whole scope, its conditions included.
     .filter((item) =>
@@ -107,6 +113,10 @@ export function generateDraft(
     )
     .filter((item) => item.pages !== null)
     .toSorted(byPriorityThenAge);
+  const limit = listItemLimitOf(session);
+  const remaining = limit === null ? Number.POSITIVE_INFINITY : Math.max(0, limit - fixed.length);
+  const limitReached = available.length > remaining;
+  if (limitReached) available = available.slice(0, remaining);
 
   const leaves = leafCategoriesOf(categories).filter((leaf) => {
     if (scope === null) return true;
@@ -171,6 +181,7 @@ export function generateDraft(
       picks,
       requestedPages: pages,
       totalPages,
+      limitReached,
       spreadCount: answer.spreadCount,
       shortfalls,
       provenance: {

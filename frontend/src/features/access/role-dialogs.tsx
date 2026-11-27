@@ -94,6 +94,7 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
     grants: role?.grants ?? [],
     proposalBatchLimit: role === null ? 10 : role.proposalBatchLimit,
     proposalDailyLimit: role === null ? 300 : role.proposalDailyLimit,
+    listItemLimit: role === null ? 500 : role.listItemLimit,
   };
   const save = useActionMutation({
     call: (draft: RoleDraft) =>
@@ -120,6 +121,12 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
       (!Number.isInteger(draft.proposalDailyLimit) || draft.proposalDailyLimit < 0)
     ) {
       return t("role.validation.dailyLimit");
+    }
+    if (
+      draft.listItemLimit !== null &&
+      (!Number.isInteger(draft.listItemLimit) || draft.listItemLimit < 0)
+    ) {
+      return t("role.validation.listItemLimit");
     }
 
     const [missing] = missingRequirementsOf(draft.grants);
@@ -171,8 +178,12 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
     const grantsChanged = change.added.length + change.removed.length > 0;
     const batchLimitChanged = draft.proposalBatchLimit !== role.proposalBatchLimit;
     const dailyLimitChanged = draft.proposalDailyLimit !== role.proposalDailyLimit;
+    const listLimitChanged = draft.listItemLimit !== role.listItemLimit;
     const holders = holdersOf(index.users, role.id);
-    if ((!grantsChanged && !batchLimitChanged && !dailyLimitChanged) || holders.length === 0) {
+    if (
+      (!grantsChanged && !batchLimitChanged && !dailyLimitChanged && !listLimitChanged) ||
+      holders.length === 0
+    ) {
       return null;
     }
 
@@ -195,6 +206,14 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
               {draft.proposalDailyLimit === null
                 ? t("role.toUnlimited")
                 : t("role.toItems", { count: draft.proposalDailyLimit })}
+            </p>
+          )}
+          {listLimitChanged && (
+            <p className="text-sm">
+              {t("role.listItemLimitChanges", { count: holders.length })}
+              {draft.listItemLimit === null
+                ? t("role.toUnlimited")
+                : t("role.toItems", { count: draft.listItemLimit })}
             </p>
           )}
         </>
@@ -376,6 +395,30 @@ function RoleFields({
         </label>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{t("role.dailyLimitHelp")}</p>
+      <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-end">
+        <div className="grid gap-1.5">
+          <Label htmlFor={`${id}-list-limit`}>{t("role.listItemLimit")}</Label>
+          <Input
+            id={`${id}-list-limit`}
+            type="number"
+            min={0}
+            step={1}
+            disabled={draft.listItemLimit === null}
+            value={draft.listItemLimit ?? ""}
+            onChange={(event) => onChange({ ...draft, listItemLimit: Number(event.target.value) })}
+          />
+        </div>
+        <label htmlFor={`${id}-list-unlimited`} className="flex items-center gap-2 pb-2 text-sm">
+          <Checkbox
+            id={`${id}-list-unlimited`}
+            checked={draft.listItemLimit === null}
+            onCheckedChange={(checked) =>
+              onChange({ ...draft, listItemLimit: checked === true ? null : 500 })
+            }
+          />
+          {t("role.noListItemLimit")}
+        </label>
+      </div>
       <p className="mt-1 text-xs text-muted-foreground">{t("role.scopeHelp")}</p>
       <div className="gap-8 md:columns-2">
         {permissionGroups.map((group) => (

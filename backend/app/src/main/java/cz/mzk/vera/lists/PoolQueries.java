@@ -99,10 +99,13 @@ class PoolQueries {
         HeldScopes held = access.scopesHeldBy(userId);
         List<Category> categories = categories();
         Condition base = poolCondition();
-        Condition search = poolSearch(ListQuerySupport.trim(parameters.get("q")));
-        Condition category = poolCategory(ListQuerySupport.trim(parameters.get("category")), categories);
-        Condition property = documents.listPoolPropertyCondition(parameters, today, null);
-        Condition matching = base.and(search).and(category).and(property);
+        Condition search = DSL.noCondition();
+        Condition category = DSL.noCondition();
+        Condition matching = base;
+        List<String> documentIds = dsl.select(DOCUMENTS.ID).from(poolFrom()).where(matching)
+                .fetch(DOCUMENTS.ID).stream()
+                .filter(id -> documents.matches(parameters, userId, false, id)).toList();
+        matching = matching.and(DOCUMENTS.ID.in(documentIds));
         Field<Integer> rank = poolPriorityRank();
         Field<OffsetDateTime> askedAt = REQUESTS.AT;
         List<SortField<?>> order = List.of(rank.desc(), askedAt.asc(), ITERATIONS.ID.asc());
@@ -149,6 +152,11 @@ class PoolQueries {
                         .where(DSL.field("later_pool.document_id", String.class).eq(ITERATIONS.DOCUMENT_ID)
                                 .and(DSL.field("later_pool.attempt", Integer.class)
                                         .gt(ITERATIONS.ATTEMPT)))));
+    }
+
+    boolean isTakeable(String iterationId) {
+        return dsl.fetchExists(dsl.selectOne().from(poolFrom())
+                .where(ITERATIONS.ID.eq(iterationId).and(poolCondition())));
     }
 
     private Condition poolSearch(String raw) {

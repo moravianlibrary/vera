@@ -67,10 +67,11 @@ class ListPlanningQueries {
     private final ListDetailQueries details;
     private final JsonMapper mapper;
     private final Clock clock;
+    private final ListItemLimit itemLimit;
 
     ListPlanningQueries(DSLContext dsl, CountingReads counting, HeldAccessQueries access,
             PluginCalls calls, ListDetailQueries details,
-            JsonMapper mapper, Clock clock) {
+            JsonMapper mapper, Clock clock, ListItemLimit itemLimit) {
         this.dsl = dsl;
         this.counting = counting;
         this.access = access;
@@ -78,6 +79,7 @@ class ListPlanningQueries {
         this.details = details;
         this.mapper = mapper;
         this.clock = clock;
+        this.itemLimit = itemLimit;
     }
 
     boolean canBuild(String userId) {
@@ -249,6 +251,10 @@ class ListPlanningQueries {
                         .reversed()
                         .thenComparing(item -> (String) item.get("askedAt")))
                 .toList();
+        Integer limit = itemLimit.of(userId);
+        int remaining = limit == null ? Integer.MAX_VALUE : Math.max(0, limit - fixed.size());
+        boolean limitReached = pool.size() > remaining;
+        if (limitReached) pool = pool.subList(0, remaining);
         int pages = body.path("pages").asInt();
         List<GenerateInput.Leaf> inputLeaves = leaves.stream().map(leaf -> {
             String nodeId = allocation == null ? null : nodes.stream()
@@ -272,13 +278,13 @@ class ListPlanningQueries {
             return Problems.response(503, "The list generator did not answer.");
         }
         return draft(shaped, generator, answered.answer(), pool, fixed, pages, allocation,
-                storedDistribution);
+                storedDistribution, limitReached);
     }
 
     private ResponseEntity<?> draft(StoredIntention shaped,
             GeneratorMeta generator, GenerateAnswer answer, List<Map<String, Object>> pool,
             List<Map<String, Object>> fixed, int pages, Map<String, Integer> allocation,
-            StoredDistribution distribution) {
+            StoredDistribution distribution, boolean limitReached) {
         Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
         pool.forEach(item -> byId.put((String) item.get("iterationId"), item));
         List<Map<String, Object>> picks = new ArrayList<>();
@@ -310,7 +316,7 @@ class ListPlanningQueries {
                 "at", Instants.format(clock.instant()));
         return ResponseEntity.ok(ListQuerySupport.map("generator", generatorWire,
                 "shapedBy", ListQuerySupport.map("intentionId", shaped.rule().id(), "name", shaped.name()),
-                "picks", picks, "requestedPages", pages, "totalPages", total,
+                "picks", picks, "requestedPages", pages, "totalPages", total, "limitReached", limitReached,
                 "spreadCount", answer.spreadCount(), "shortfalls", shortfalls, "provenance", provenance));
     }
 

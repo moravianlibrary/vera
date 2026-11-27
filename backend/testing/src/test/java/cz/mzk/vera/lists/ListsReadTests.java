@@ -146,6 +146,22 @@ class ListsReadTests {
     }
 
     @Test
+    void poolUsesDocumentsFiltersWhileKeepingOnlyEligibleItems() {
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        JsonNode documents = get("/api/documents?progress=Ready&priority=High&limit=200", cookie);
+        JsonNode pool = get("/api/digitization-lists/pool?progress=Ready&priority=High&limit=200", cookie);
+        java.util.Set<String> documentIds = new java.util.HashSet<>();
+        for (JsonNode item : documents.path("items")) {
+            documentIds.add(item.path("document").path("id").asString());
+        }
+        assertThat(pool.path("items")).allMatch(item -> documentIds.contains(
+                item.path("document").path("id").asString()));
+        assertThat(pool.path("items")).allMatch(item -> "Ready".equals(
+                item.path("iteration").path("progress").asString()));
+        assertThat(pool.path("items")).allMatch(item -> item.path("iteration").path("listId").isNull());
+    }
+
+    @Test
     void poolOrdersByPriorityThenAgeAndSlicesInSql() {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         JsonNode first = get("/api/digitization-lists/pool?limit=2", cookie);
