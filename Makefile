@@ -445,7 +445,7 @@ CHAOS_COMPOSE = VERA_TAG=$(IMAGE_TAG) VERA_INSTALLATION_SEED=/app/installation-m
 	docker compose -p vera-chaos --project-directory $(COMPOSE_DIR) \
 		-f $(COMPOSE_DIR)/compose.yaml -f $(COMPOSE_DIR)/compose.chaos.yaml -f $(COMPOSE_DIR)/compose.chaos-publish.yaml
 
-chaos: images compose-env ## Run a chaos scenario (CHAOS_SCENARIO=db-down; CHAOS_OBS=1 enables collector tests)
+chaos: images compose-env ## Run chaos scenarios (CHAOS_SCENARIO="db-down db-slow", all when empty; CHAOS_OBS=1 enables collector tests)
 	@set -e; cleanup() { $(CHAOS_COMPOSE) down --volumes; }; trap cleanup EXIT INT TERM; \
 	$(CHAOS_COMPOSE) up -d toxiproxy chaos-catalog; \
 	toxiproxy_port=$$($(CHAOS_COMPOSE) port toxiproxy 8474 | awk -F: '{print $$NF}'); \
@@ -454,7 +454,7 @@ chaos: images compose-env ## Run a chaos scenario (CHAOS_SCENARIO=db-down; CHAOS
 	if ! $(CHAOS_COMPOSE) up -d --wait; then $(CHAOS_COMPOSE) logs migrate; exit 1; fi; \
 	frontend_port=$$($(CHAOS_COMPOSE) port frontend 8080 | awk -F: '{print $$NF}'); \
 	set -a; . ./$(COMPOSE_DIR)/.env; set +a; \
-	if [ -n "$(CHAOS_SCENARIO)" ]; then VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts "$(CHAOS_SCENARIO)"; \
+	if [ -n "$(CHAOS_SCENARIO)" ]; then VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts $(CHAOS_SCENARIO); \
 	else VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts; fi
 
 deploy-wizard: ## Build the self-contained deployment wizard
