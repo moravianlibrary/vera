@@ -281,12 +281,12 @@ public final class ContractFilter extends OncePerRequestFilter {
                 && value.isObject() && !value.hasNonNull("cs") && !value.hasNonNull("en")) {
             issues.add(new Issue(pointer, "custom", "Give it a name in at least one language"));
         }
-        if (schema.path("type").asString().equals("object") && value.isObject()) {
+        if (hasType(schema, "object") && value.isObject()) {
             schema.path("properties").properties().forEach(entry -> {
                 if (value.has(entry.getKey())) validateNamesRefinements(entry.getValue(), value.path(entry.getKey()),
                         pointer + "/" + entry.getKey(), resolving, issues);
             });
-        } else if (schema.path("type").asString().equals("array") && value.isArray()) {
+        } else if (hasType(schema, "array") && value.isArray()) {
             for (int i = 0; i < value.size(); i++) validateNamesRefinements(schema.path("items"), value.get(i),
                     pointer + "/" + i, resolving, issues);
         }
@@ -294,6 +294,16 @@ public final class ContractFilter extends OncePerRequestFilter {
             JsonNode branches = schema.path(branch);
             if (branches.isArray()) branches.forEach(child -> validateNamesRefinements(child, value, pointer, resolving, issues));
         }
+    }
+
+    // A schema's type is a name or, for nullable values, a list of names.
+    private boolean hasType(JsonNode schema, String type) {
+        JsonNode declared = schema.path("type");
+        if (declared.isArray()) {
+            for (JsonNode each : declared) if (type.equals(each.asString())) return true;
+            return false;
+        }
+        return type.equals(declared.asString(""));
     }
 
     private boolean containsNul(JsonNode node) {
