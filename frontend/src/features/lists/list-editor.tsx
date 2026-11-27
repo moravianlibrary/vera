@@ -423,8 +423,8 @@ export function ListEditor({
               query={poolFilter}
               facets={undefined}
               onQueryChange={setPoolFilter}
-              searchLabel={t("page.searchLabel", { ns: "documents" })}
-              searchPlaceholder={t("page.searchPlaceholder", { ns: "documents" })}
+              searchLabel={t("documents:page.searchLabel")}
+              searchPlaceholder={t("documents:page.searchPlaceholder")}
               properties={{
                 definitions: filterablePropertiesOf(propertyIndex?.definitions, false),
                 params: poolFilter.properties,

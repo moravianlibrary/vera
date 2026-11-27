@@ -250,13 +250,14 @@ describe("listDocuments facets", () => {
     expect(page.total).toBe(root?.count ?? -1);
   });
 
-  it("offers a requester no fields beyond search and status", async () => {
+  it("offers a requester no fields beyond search, status and their projects", async () => {
     signInAs("reader");
     const all = await listDocuments({});
 
     const page = await listDocuments({ priorities: ["Urgent"], decisions: ["Denied"] });
 
-    const { statuses, ...staffFacets } = page.facets;
+    // ACCESS-project-members: the projects they are on are theirs to filter by.
+    const { statuses, projectIds: _projects, ...staffFacets } = page.facets;
     expect(statuses.length).toBeGreaterThan(0);
     expect(Object.values(staffFacets).every((counts) => counts.length === 0)).toBe(true);
     expect(page.total).toBe(all.total); // the fields do not exist for them

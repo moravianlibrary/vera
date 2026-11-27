@@ -15,7 +15,13 @@ import type {
   RoleImpact,
   UserGroups,
 } from "@vera/contract/access";
-import { accessIndexSchema, custodyImpactSchema, roleImpactSchema } from "@vera/contract/access";
+import {
+  accessIndexSchema,
+  custodyImpactSchema,
+  requestCustodyDraftSchema,
+  roleDraftSchema,
+  roleImpactSchema,
+} from "@vera/contract/access";
 import type { AccessRecordAction, AccessRecordKind } from "@vera/contract/routes";
 import { accessRecordActionRoute, accessRecordRoute, apiRoutes } from "@vera/contract/routes";
 import type { AccessGroup, AccessUser, CustodyRecord, Identity, Role } from "@vera/domain/access";
@@ -34,14 +40,25 @@ export async function getAccessIndex(): Promise<AccessIndex> {
   return getJson(apiRoutes.access, accessIndexSchema);
 }
 
+// The contract refuses unknown keys in a draft: send only the fields it names.
+function onlyFieldsOf<Draft extends object>(schema: { shape: object }, draft: Draft): Draft {
+  return Object.fromEntries(
+    Object.keys(schema.shape).map((key) => [key, (draft as Record<string, unknown>)[key]]),
+  ) as Draft;
+}
+
 // ---------------------------------------------------------------- roles
 
 export async function createRole(draft: RoleDraft): Promise<Role> {
-  return postJson(apiRoutes.accessRoles, draft, roleSchema);
+  return postJson(apiRoutes.accessRoles, onlyFieldsOf(roleDraftSchema, draft), roleSchema);
 }
 
 export async function saveRole({ roleId, draft }: { roleId: string; draft: RoleDraft }) {
-  return putJson(accessRecordRoute("roles", roleId), draft, roleSchema);
+  return putJson(
+    accessRecordRoute("roles", roleId),
+    onlyFieldsOf(roleDraftSchema, draft),
+    roleSchema,
+  );
 }
 
 export async function getRoleImpact(roleId: string): Promise<RoleImpact> {
@@ -132,7 +149,11 @@ export const setGroupMembers = putOn<GroupMembers, AccessGroup>(
 // ---------------------------------------------------------------- request custodies
 
 export async function createCustody(draft: CustodyDraft): Promise<CustodyRecord> {
-  return postJson(apiRoutes.accessCustodies, draft, custodyRecordSchema);
+  return postJson(
+    apiRoutes.accessCustodies,
+    onlyFieldsOf(requestCustodyDraftSchema, draft),
+    custodyRecordSchema,
+  );
 }
 
 export async function saveCustody({
@@ -142,7 +163,11 @@ export async function saveCustody({
   custodyId: string;
   draft: CustodyDraft;
 }) {
-  return putJson(accessRecordRoute("custodies", custodyId), draft, custodyRecordSchema);
+  return putJson(
+    accessRecordRoute("custodies", custodyId),
+    onlyFieldsOf(requestCustodyDraftSchema, draft),
+    custodyRecordSchema,
+  );
 }
 
 export const setCustodyMembers = putOn<CustodyMembers, CustodyRecord>(
