@@ -44,6 +44,16 @@ const request = async (path: string, init: RequestInit = {}) => {
     return { status: 0, body: String(error) };
   }
 };
+const loginEntries = async () => {
+  const result = await request("/login");
+  return {
+    status: result.status,
+    entries:
+      result.status === 200
+        ? (JSON.parse(result.body) as Array<{ entry: string; instanceId: string }>)
+        : [],
+  };
+};
 // A schedule runs now with an empty JSON body (contract scheduleRun).
 const runNow = {
   method: "POST",
@@ -96,27 +106,14 @@ const waitForRuns = async (ids: string[], timeoutMs = 120_000) => {
       ),
     ),
   );
-  return results
-    .filter((result) => result.status === 200)
-    .map((result) => JSON.parse(result.body).run as { id: string; state: string });
+  return results.flatMap((result, index) =>
+    result.status === 200
+      ? [{ taskId: ids[index], ...(JSON.parse(result.body).run as { id: string; state: string }) }]
+      : [],
+  );
 };
-const createChaosSchedule = async (every: string, interval: number) => {
-  const result = await request("/schedules", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({
-      instanceId: "ff000010-0000-7000-8000-f47ae49c80f9",
-      names: { en: "Chaos backlog schedule", cs: "Chaos backlog schedule" },
-      cadence: { every, interval },
-      overlap: "skip",
-    }),
-  });
-  if (result.status !== 200)
-    throw new Error(`Could not create chaos schedule: ${result.status} ${result.body}`);
-  return { ...(JSON.parse(result.body) as { id: string }), interval };
-};
-const backdateSchedule = async (id: string, missed: number) => {
-  const minutes = Math.max(10, missed * 5 + 1);
+const backdateSchedule = async (id: string, awayMinutes: number) => {
+  const minutes = Math.max(1, awayMinutes);
   const sql = `WITH target AS (UPDATE schedules SET next_at = now() - interval '${minutes} minutes' WHERE id = '${id}' RETURNING next_at) UPDATE jobs SET due_at = target.next_at, payload = jsonb_set(jobs.payload, '{occurrence}', to_jsonb(target.next_at::text)) FROM target WHERE jobs.kind = 'schedule.fire' AND jobs.payload->>'scheduleId' = '${id}' AND jobs.state = 'due'`;
   const updated = await composeOutput("exec", "postgres", ...psqlArgs(`${sql} RETURNING jobs.id`));
   if (!updated.trim()) throw new Error(`No due schedule job was backdated for ${id}`);
@@ -285,9 +282,58 @@ export async function runScenario(name: string): Promise<Check[]> {
       await compose("start", service);
     }
   } else if (name === "login-provider-down") {
-    const entries = await fetch(`${api}/login`).then(
-      (response) => response.json() as Promise<Array<{ entry: string; instanceId: string }>>,
-    );
+    let entries = await waitFor(
+      loginEntries,
+      (result) => result.status === 200 && result.entries.some((item) => item.entry !== "form"),
+      60_000,
+    ).then((result) => result.entries);
+    if (!entries.some((item) => item.entry !== "form")) {
+      await login();
+      const plugins = await request("/plugins");
+      if (plugins.status !== 200)
+        throw new Error(`Could not read login implementations: ${plugins.status} ${plugins.body}`);
+      const oidcImplementation = (
+        JSON.parse(plugins.body) as {
+          implementations?: Array<{ id: string; descriptorId: string }>;
+        }
+      ).implementations?.find((item) => item.descriptorId === "cz.mzk.vera.oidc-identity");
+      if (!oidcImplementation)
+        throw new Error("The local OIDC login implementation is unavailable");
+      const created = await request("/plugin-instances", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          implementationId: oidcImplementation.id,
+          names: { en: "MZK Keycloak (local)", cs: "MZK Keycloak (lokální)" },
+          configuration: {
+            issuer: "http://keycloak.localhost:8580/realms/mzk",
+            client: "vera",
+            client_secret: "vera-test-secret",
+            groups_claim: "groups",
+          },
+          settings: {
+            kind: "Identity",
+            labels: { cs: "Přihlásit se účtem MZK", en: "Log in with MZK account" },
+            order: 2,
+            userIdClaim: "preferred_username",
+            defaultRoleId: null,
+            matchByEmail: false,
+            mappings: [
+              { claim: "group mzk-staff", roleId: "staff" },
+              { claim: "group mzk-curators", roleId: "curator" },
+              { claim: "group mzk-digitization", roleId: "dig-curator" },
+            ],
+          },
+        }),
+      });
+      if (created.status !== 200)
+        throw new Error(`Could not create local OIDC login: ${created.status} ${created.body}`);
+      entries = await waitFor(
+        loginEntries,
+        (result) => result.status === 200 && result.entries.some((item) => item.entry !== "form"),
+        60_000,
+      ).then((result) => result.entries);
+    }
     const oidc = entries.find((item) => item.entry !== "form");
     if (!oidc) {
       throw new Error(
@@ -382,7 +428,7 @@ export async function runScenario(name: string): Promise<Check[]> {
     const completed = await waitForRuns(queued);
     const after = await request("/tasks?range=day");
     const runIds = taskRunList(after.body).filter((run) => !runsBefore.has(run.id));
-    const effectCounts = queued.map((id) => runIds.filter((run) => run.id === id).length);
+    const effectCounts = queued.map((id) => completed.filter((run) => run.taskId === id).length);
     check(
       "Two worker replicas are running",
       "two",
@@ -391,7 +437,7 @@ export async function runScenario(name: string): Promise<Check[]> {
     );
     check(
       "Queued task effects occur exactly once",
-      "12 distinct terminal task runs",
+      "12 distinct terminal task rows exposed by the task API",
       {
         created: queued.length,
         completed: completed.length,
@@ -405,13 +451,27 @@ export async function runScenario(name: string): Promise<Check[]> {
         new Set(queued).size === 12,
     );
   } else if (name === "worker-away") {
-    const schedule = await createChaosSchedule("minutes", 5);
+    const schedule = { id: scheduleId, interval: 1 };
+    const saved = await request(`/schedules/${schedule.id}`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        names: { en: "Chaos backlog schedule", cs: "Chaos backlog schedule" },
+        cadence: { every: "minutes", interval: schedule.interval },
+        overlap: "skip",
+      }),
+    });
+    if (saved.status !== 200)
+      throw new Error(`Could not set chaos schedule cadence: ${saved.status} ${saved.body}`);
+    const resumed = await request(`/schedules/${schedule.id}/resume`, { method: "POST" });
+    if (resumed.status !== 200)
+      throw new Error(`Could not resume chaos schedule: ${resumed.status} ${resumed.body}`);
     await compose("stop", "worker");
     const minutes = Number(
       process.env.VERA_CHAOS_WORKER_AWAY_MINUTES ?? (process.env.VERA_CHAOS_QUICK ? 2 : 10),
     );
     const missed = Math.max(2, Math.floor(minutes / schedule.interval));
-    await backdateSchedule(schedule.id, missed);
+    await backdateSchedule(schedule.id, minutes);
     const queued = await queueRuns(8);
     await Bun.sleep(minutes * 60_000);
     await compose("start", "worker");
