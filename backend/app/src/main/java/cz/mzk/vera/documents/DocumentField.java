@@ -43,7 +43,7 @@ enum DocumentField {
     FORBIDDEN("forbidden", "forbidden", Set.of(Audience.STAFF)),
     CANCELLED("cancelled", "cancelled", Set.of(Audience.STAFF)),
     CATEGORY_IDS("category", "categoryIds", Set.of(Audience.STAFF)),
-    PROJECT_IDS("project", "projectIds", Set.of(Audience.STAFF)),
+    PROJECT_IDS("project", "projectIds", Set.of(Audience.STAFF, Audience.PUBLIC)),
     PRIORITIES("priority", "priorities", Set.of(Audience.STAFF)),
     EXISTING_COPIES("copy", "existingCopies", Set.of(Audience.STAFF)),
     ASKER_IDS("asker", "askerIds", Set.of(Audience.STAFF)),
@@ -78,7 +78,7 @@ enum DocumentField {
         return facetName != null;
     }
 
-    Condition filterCondition(DSLContext dsl, DocumentSearch search, String callerId,
+    Condition filterCondition(DSLContext dsl, DocumentSearch search, Audience audience, String callerId,
             List<Category> categories, LocalDate today, String except, HeldScopes held) {
         if (facetName != null && facetName.equals(except)) {
             return DSL.noCondition();
@@ -91,7 +91,9 @@ enum DocumentField {
             case FORBIDDEN -> currentBoolean(search.forbidden(), ITERATION_STATES.IS_RESTRICTED, true);
             case CANCELLED -> currentBoolean(search.cancelled(), ITERATIONS.CANCELLATION_CAUSE, false);
             case CATEGORY_IDS -> categoryCondition(dsl, search.categoryIds(), categories);
-            case PROJECT_IDS -> currentDocumentValue(search.projectIds(), DOCUMENT_STATES.PROJECT_ID);
+            case PROJECT_IDS -> audience == Audience.PUBLIC
+                ? publicProjectCondition(search.projectIds(), held)
+                : currentDocumentValue(search.projectIds(), DOCUMENT_STATES.PROJECT_ID);
             case PRIORITIES -> currentIterationValue(search.priorities(), ITERATIONS.PRIORITY);
             case EXISTING_COPIES -> currentDocumentValue(search.existingCopies(),
                 DOCUMENT_STATES.EXISTING_COPY_STATE);
@@ -102,6 +104,15 @@ enum DocumentField {
             case ASKED -> askedCondition(search.asked(), today);
             case PROPERTIES -> propertyConditions(search.properties(), today, except);
         };
+    }
+
+    private Condition publicProjectCondition(List<String> wanted, HeldScopes held) {
+        if (wanted.isEmpty()) {
+            return DSL.noCondition();
+        }
+        List<String> memberProjects = wanted.stream().filter(held.projectIds()::contains).toList();
+        return memberProjects.isEmpty() ? DSL.falseCondition()
+            : currentRequestValue(memberProjects, REQUESTS.PROJECT_ID);
     }
 
     FacetSource facetSource(DSLContext dsl, String callerId, List<Category> categories, HeldScopes held) {

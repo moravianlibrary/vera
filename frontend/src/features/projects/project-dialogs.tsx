@@ -391,6 +391,7 @@ export function MembersDialog({ isOpen, onClose, row }: MembersDialogProps) {
               onAdd={(userId) => setState({ ...state, memberIds: [...state.memberIds, userId] })}
             />
           )}
+          <p className="text-xs text-muted-foreground">{t("projectDialogs.memberReadNote")}</p>
         </div>
 
         <div className="grid gap-1.5">

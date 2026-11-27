@@ -504,12 +504,13 @@ function DigitizationCard({
   const project = projects.find((candidate) => candidate.id === iteration.projectId);
   const list = lists.find((candidate) => candidate.id === iteration.listId);
   const { data: categories = [] } = useCategoriesQuery();
+  const fullProject = project !== undefined && "managerId" in project ? project : undefined;
   const canOpenProject =
-    project !== undefined && can(session, "project.read", scopeOfProject(project));
+    fullProject !== undefined && can(session, "project.read", scopeOfProject(fullProject));
   const canOpenList =
     list !== undefined &&
     (can(session, "list.read", scopeOfIteration(categories, iteration.categoryId)) ||
-      (project !== undefined && can(session, "list.read", scopeOfProject(project))));
+      (fullProject !== undefined && can(session, "list.read", scopeOfProject(fullProject))));
   const { cancellation } = iteration;
 
   const facts: Fact[] = [
@@ -814,6 +815,12 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
   const { document } = record;
   const userId = session.user.id;
   const latest = latestPublicAskOf(record, userId);
+  const { data: projects = [] } = useProjectsQuery();
+  const askedProjects = [
+    ...new Set(
+      record.requests.map((request) => request.projectId).filter((id): id is string => id !== null),
+    ),
+  ].flatMap((id) => projects.find((project) => project.id === id) ?? []);
   const status = publicRecordStatusOf(record, userId);
   const note = publicRecordNoteOf(record, userId);
   const readingLink = readingLinkOf(record);
@@ -876,6 +883,14 @@ function OwnRecord({ detail, session }: DocumentDetailPaneProps) {
 
       {reachableStaffRecord !== null && (
         <MyDocumentsStaffExtras detail={reachableStaffRecord} session={session} />
+      )}
+
+      {askedProjects.length > 0 && (
+        <DetailCard title={i18n.t("field.project", { ns: "documents" })}>
+          {askedProjects.map((project) => (
+            <DetailRow key={project.id}>{project.name}</DetailRow>
+          ))}
+        </DetailCard>
       )}
 
       <div className="mt-4 grid gap-4">

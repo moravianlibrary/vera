@@ -311,7 +311,7 @@ public class DocumentQueries {
         Condition result = DSL.noCondition();
         for (DocumentField field : DocumentField.values()) {
             if (field.isAvailableTo(audience)) {
-                result = result.and(field.filterCondition(dsl, search, callerId, categories,
+                result = result.and(field.filterCondition(dsl, search, audience, callerId, categories,
                     today, except, held));
             }
         }

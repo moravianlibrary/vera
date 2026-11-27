@@ -296,6 +296,10 @@ function ProjectMembersCard({
         id: userId,
         label: nameOf(userId),
         role: userId === project.managerId ? "manager" : "member",
+        note:
+          detail.memberReadAccess[userId] === false ? (
+            <span className="text-tone-amber-foreground">{t("projectPage.noRoleReachesIt")}</span>
+          ) : undefined,
       })),
     ...memberGroups.map((group) => ({
       kind: "group" as const,

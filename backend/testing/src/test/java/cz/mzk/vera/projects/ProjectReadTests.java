@@ -102,6 +102,26 @@ class ProjectReadTests {
     }
 
     @Test
+    void projectNamesReachOnlyReadersAndMembers() throws Exception {
+        JsonNode staff = projects(session("00000001-0000-7000-8000-000000000004"));
+        assertThat(staff.toString()).contains("00000006-0000-7000-8000-000000000001");
+        JsonNode named = null;
+        for (JsonNode project : staff) {
+            if (project.path("id").asString().equals("00000006-0000-7000-8000-000000000001")) named = project;
+        }
+        assertThat(named).isNotNull();
+        assertThat(named.size()).isEqualTo(3);
+        assertThat(named.path("name").asString()).isNotBlank();
+
+        assertThat(projects(session("00000001-0000-7000-8000-000000000006")).isEmpty()).isTrue();
+        assertThat(projects(session("00000001-0000-7000-8000-000000000001")).isEmpty()).isFalse();
+        assertThat(projects(session("00000001-0000-7000-8000-000000000003")).size()).isGreaterThan(1);
+        client.get().uri("/api/projects/00000006-0000-7000-8000-000000000001")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000004"))
+                .exchange().expectStatus().isForbidden();
+    }
+
+    @Test
     void projectReadRefusalsAreStable() {
         client.get().uri("/api/projects/overview").exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/projects/overview").header("Cookie", session("00000001-0000-7000-8000-000000000004"))
@@ -120,6 +140,12 @@ class ProjectReadTests {
 
     private JsonNode overview(String cookie) throws Exception {
         var response = client.get().uri("/api/projects/overview").header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult();
+        return mapper.readTree(response.getResponseBody());
+    }
+
+    private JsonNode projects(String cookie) throws Exception {
+        var response = client.get().uri("/api/projects").header("Cookie", cookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult();
         return mapper.readTree(response.getResponseBody());
     }

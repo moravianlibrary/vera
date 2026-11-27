@@ -3,6 +3,7 @@
 // TODO(rrandiak): the one-line reason under a row.
 
 import type { DocumentGroup, DocumentGrouping } from "@vera/contract/documents";
+import type { ProjectReference } from "@vera/contract/projects";
 import { categoryPathOf } from "@vera/domain/categories";
 import type { Audience, DocumentRecord } from "@vera/domain/documents";
 import {
@@ -31,7 +32,7 @@ import {
 } from "@/components/status-badge";
 import { DocumentGroupHeader } from "@/features/documents/document-group-header";
 import type { PagedList } from "@/hooks/use-paged-list";
-import { useCategoriesQuery, useUsersQuery } from "@/hooks/use-reference-query";
+import { useCategoriesQuery, useProjectsQuery, useUsersQuery } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
 import { formatDay } from "@/lib/format-date";
 import { formatCount } from "@/lib/format-number";
@@ -90,7 +91,10 @@ export function DocumentList({
   const isPublic = audience === "public";
   const { data: categories = [] } = useCategoriesQuery({ isEnabled: !isPublic });
   const { data: users = [] } = useUsersQuery({ isEnabled: grouping === "batch" });
-  const columns = isPublic ? publicDocumentColumns(userId) : staffDocumentColumns(categories);
+  const { data: projects = [] } = useProjectsQuery({ isEnabled: isPublic });
+  const columns = isPublic
+    ? publicDocumentColumns(userId, projects)
+    : staffDocumentColumns(categories);
   const statusOf = (record: DocumentRecord) => (
     <StatusCell record={record} isPublic={isPublic} userId={userId} />
   );
@@ -212,7 +216,10 @@ export function staffDocumentColumns(
   ];
 }
 
-export function publicDocumentColumns(userId: string): ColumnDefinition<DocumentRecord>[] {
+export function publicDocumentColumns(
+  userId: string,
+  projects: readonly ProjectReference[] = [],
+): ColumnDefinition<DocumentRecord>[] {
   return [
     {
       key: "document",
@@ -225,6 +232,25 @@ export function publicDocumentColumns(userId: string): ColumnDefinition<Document
       header: i18n.t("field.status", { ns: "documents" }),
       track: "fit-content(8.5rem)",
       cell: (record) => <StatusCell record={record} isPublic userId={userId} />,
+    },
+    {
+      key: "project",
+      header: i18n.t("field.project", { ns: "documents" }),
+      track: "minmax(6rem, 1fr)",
+      cell: (record) => {
+        const ids = [
+          ...new Set(
+            record.requests
+              .map((request) => request.projectId)
+              .filter((id): id is string => id !== null),
+          ),
+        ];
+        const names = ids.flatMap((id) => {
+          const project = projects.find((candidate) => candidate.id === id);
+          return project === undefined ? [] : [project.name];
+        });
+        return names.length === 0 ? <Muted>—</Muted> : names.join(", ");
+      },
     },
     {
       key: "copy",

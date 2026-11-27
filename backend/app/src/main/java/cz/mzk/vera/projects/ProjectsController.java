@@ -37,7 +37,7 @@ final class ProjectsController {
         if (caller == null) {
             return Problems.response(401, "Nobody is signed in.");
         }
-        return ResponseEntity.ok(reads.projects());
+        return ResponseEntity.ok(reads.projects(caller.userId()));
     }
 
     @GetMapping("/overview")

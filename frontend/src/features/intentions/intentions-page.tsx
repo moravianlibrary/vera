@@ -98,6 +98,7 @@ export function IntentionsPage() {
   const { data: index } = indexQuery;
   const { data: session } = useSessionQuery();
   const { data: projects = [] } = useProjectsQuery();
+  const readableProjects = projects.filter((project) => "managerId" in project);
   const [params, setParams] = useSearchParams();
   const canGenerate = session !== undefined && can(session, "list.create");
   const { data: generators = [] } = useListGeneratorsQuery({ isEnabled: canGenerate });
@@ -125,7 +126,7 @@ export function IntentionsPage() {
   };
   const canEdit = (row: IntentionRow) =>
     session !== undefined &&
-    can(session, "intention.edit", scopeOfIntention(row.intention, projects));
+    can(session, "intention.edit", scopeOfIntention(row.intention, readableProjects));
   const toggleArchived = async (row: IntentionRow) => {
     const { intention } = row;
     const result = await archive.run(intention.id);

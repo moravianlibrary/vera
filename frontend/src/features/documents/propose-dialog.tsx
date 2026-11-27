@@ -26,7 +26,6 @@ import {
   normalisedOf,
 } from "@vera/domain/identifiers";
 import { hasPermission, proposeActOf } from "@vera/domain/permissions";
-import { isProjectMember } from "@vera/domain/projects";
 import type { ProposalLine } from "@vera/domain/proposals";
 import { defaultBatchNameOf, parseProposalLines, readIdentifier } from "@vera/domain/proposals";
 import { Check, FileUp, X } from "lucide-react";
@@ -1206,10 +1205,7 @@ function DetailsStep({
   const joinCount = items.filter((item) => outcomeOf(item) === "inVera").length;
   const skipCount = items.filter((item) => outcomeOf(item) === "skip").length;
   const isBatch = newCount + joinCount > 1;
-  const proposable = projects.filter(
-    (project) =>
-      project.state !== "Rejected" && isProjectMember(project, session.user.id, session.groupIds),
-  );
+  const proposable = projects.filter((project) => project.state !== "Rejected");
 
   // Empty unless the person names it; the server names it by when it came in (ENT-batch).
   const [batchName, setBatchName] = useState("");
