@@ -271,6 +271,36 @@ and the shipped plugins, Stryker on `domain/` and `contract/src/queries/`, a dat
 scores: PIT domain 84 %, Stryker contract queries 31 % (the queries are mostly exercised by client
 tests, which Stryker does not run). → backend, deployment.
 
+### L108: The API answers 500 while the database is away
+
+Found on 2026-11-27 by `make chaos` (`db-down`): with PostgreSQL unreachable for a few seconds,
+`/api/…` answers 500 `contract.response`; once it is back VERA recovers without a restart. A
+person should read that VERA is briefly unavailable: 503 with a problem saying so (and a
+`Retry-After`), the client showing it as a passing outage, not an error. → backend, frontend.
+
+### L109: A long lock on a busy table makes requests hang
+
+Found on 2026-11-27 by `make chaos` (`table-lock`): while a session holds
+`LOCK TABLE requests IN ACCESS EXCLUSIVE MODE` for 30 s, a request touching requests does not
+answer within 10 s; unrelated pages keep working. Requests should end within a bound: a
+`lock_timeout` and a `statement_timeout` on the application's connections (a few seconds for
+reads), answering 503 like L108 when one is hit. → backend.
+
+### L110: PriorityThenMix fills a share beyond what the reference allows
+
+Found on 2026-11-27 by the plugin properties (L106b): `PriorityThenMix` adds a fixed slack of 50
+pages (`PAGE_SLACK`) on top of a share's tolerance, so 132 pages asked can give 139 with a 5 %
+tolerance. [PLAN-generate-mix](reference/planning/generation.md#plan-generate-mix) names only the
+tolerance. Decide: the reference names the slack (and why: a document is never split), or the
+plugin drops it. The property waits `@Disabled` in `PriorityThenMixTests`. → backend.
+
+### L111: A broken jq expression throws in JqCustody
+
+Found on 2026-11-27 by the plugin properties (L106b): an expression that does not parse
+(`.document.type ==`) throws `IllegalArgumentException` from `JqCustody` instead of answering
+the plugin API's *refused* outcome; saving the instance should refuse it too. The property waits
+`@Disabled`. → backend.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
@@ -340,6 +370,13 @@ client usage kept 13 months ([OBS-retention](reference/integrations/observabilit
 the collector keeps every table 30 days. → deployment.
 
 ## Done
+
+### Built, 2026-11-27
+
+- **L107:** what the first fuzz run found: every error answer is a problem (`/error` answers
+  through it, 401 carries `unauthenticated`), `GET /api/access/roles/{id}/impact` exists, a NUL
+  character, an empty query parameter name, a number beyond 64 bits and unknown keys in the
+  request bodies Schemathesis broke are refused before a controller.
 
 ### Built, 2026-11-26
 
