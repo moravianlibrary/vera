@@ -158,6 +158,7 @@ class PropertyEntryTests {
                         Map.of("permission", "property.title.edit", "scope", "any")));
         role.put("proposalBatchLimit", null);
         role.put("proposalDailyLimit", null);
+        role.put("listItemLimit", null);
         post("/api/access/roles", cookie, role, 200);
         put("/api/access/users/00000001-0000-7000-8000-000000000003/roles", cookie, Map.of("roleIds", List.of("admin", "catalog-title-editor")), 200);
         assertProblem(put("/api/documents/00000016-0000-7000-8000-000000000001/properties/title", cookie,

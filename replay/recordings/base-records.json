@@ -122,7 +122,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -963,7 +963,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -1952,7 +1952,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -2520,7 +2520,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -2538,7 +2538,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -2693,7 +2693,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -2976,7 +2976,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -6228,7 +6228,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -7069,7 +7069,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -8058,7 +8058,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -8626,7 +8626,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -8644,7 +8644,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -8799,7 +8799,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -9082,7 +9082,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -12370,7 +12370,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -13091,8 +13091,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -13332,8 +13331,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -13451,8 +13449,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -13570,8 +13567,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -13698,8 +13694,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -13817,8 +13812,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -13916,8 +13910,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -14034,8 +14027,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -14152,8 +14144,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -14251,8 +14242,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -14473,8 +14463,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -14913,8 +14902,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -15154,8 +15142,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -15273,8 +15260,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -15392,8 +15378,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -15520,8 +15505,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -15639,8 +15623,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -15738,8 +15721,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -15856,8 +15838,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -15974,8 +15955,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -16321,7 +16301,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -17700,7 +17680,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -18541,7 +18521,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -19530,7 +19510,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -20098,7 +20078,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -20116,7 +20096,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -20271,7 +20251,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -20554,7 +20534,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -23806,7 +23786,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -24647,7 +24627,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -25636,7 +25616,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -26204,7 +26184,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -26222,7 +26202,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -26377,7 +26357,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -26660,7 +26640,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -29948,7 +29928,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -30669,8 +30649,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -30796,8 +30775,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -30915,8 +30893,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -31034,8 +31011,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -31162,8 +31138,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -31281,8 +31256,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -31399,8 +31373,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -31517,8 +31490,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -31616,8 +31588,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -31739,8 +31710,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32151,8 +32121,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -32278,8 +32247,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32397,8 +32365,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32516,8 +32483,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32644,8 +32610,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32763,8 +32728,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -32881,8 +32845,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -32999,8 +32962,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -33322,7 +33284,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -34701,7 +34663,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -35542,7 +35504,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -36531,7 +36493,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -37099,7 +37061,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -37117,7 +37079,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -37272,7 +37234,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -37555,7 +37517,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -40807,7 +40769,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -41648,7 +41610,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -42637,7 +42599,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -43205,7 +43167,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -43223,7 +43185,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -43378,7 +43340,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -43661,7 +43623,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -46949,7 +46911,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -47670,8 +47632,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -47911,8 +47872,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -48030,8 +47990,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -48149,8 +48108,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -48277,8 +48235,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -48396,8 +48353,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -48495,8 +48451,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -48613,8 +48568,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -48731,8 +48685,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -48830,8 +48783,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -49052,8 +49004,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -49492,8 +49443,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -49733,8 +49683,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -49852,8 +49801,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -49971,8 +49919,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -50099,8 +50046,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -50218,8 +50164,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -50317,8 +50262,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -50435,8 +50379,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -50553,8 +50496,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -50900,7 +50842,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }

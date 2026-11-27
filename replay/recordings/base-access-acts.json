@@ -2136,20 +2136,20 @@
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 422,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
-              {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
-              }
-            ]
+            "id": "maps-curator",
+            "name": "Maps Curator",
+            "names": {
+              "cs": "Kurátor map",
+              "en": "Maps Curator"
+            },
+            "description": "Maps only.",
+            "isShipped": false,
+            "grants": [],
+            "proposalBatchLimit": 10,
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "requestBody": {
             "names": {
@@ -2159,27 +2159,28 @@
             "description": "Maps only.",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
           "path": "/api/access/roles/maps-curator",
-          "status": 422,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
-              {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
-              }
-            ]
+            "id": "maps-curator",
+            "name": "Maps Curator",
+            "names": {
+              "cs": "Kurátor map",
+              "en": "Maps Curator"
+            },
+            "description": "Updated.",
+            "isShipped": false,
+            "grants": [],
+            "proposalBatchLimit": 10,
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "requestBody": {
             "names": {
@@ -2189,7 +2190,8 @@
             "description": "Updated.",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -2197,7 +2199,7 @@
           "method": "POST",
           "path": "/api/access/roles",
           "status": 422,
-          "code": "invalid",
+          "code": "role.requires",
           "requestBody": {
             "names": {
               "cs": "Specialista map",
@@ -2215,15 +2217,16 @@
               }
             ],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
           "path": "/api/access/roles/curator",
-          "status": 422,
-          "code": "invalid",
+          "status": 409,
+          "code": "access.name_taken",
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -2232,7 +2235,8 @@
             "description": "",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -2240,7 +2244,7 @@
           "method": "PUT",
           "path": "/api/access/roles/curator",
           "status": 422,
-          "code": "invalid",
+          "code": "role.requires",
           "requestBody": {
             "names": {
               "cs": "Kurátor",
@@ -2258,22 +2262,22 @@
               }
             ],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "DELETE",
           "path": "/api/access/roles/maps-curator",
-          "status": 404,
-          "code": "not_found",
+          "status": 204,
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 422,
-          "code": "invalid",
+          "status": 409,
+          "code": "access.name_taken",
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -2282,15 +2286,16 @@
             "description": "",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
           "path": "/api/access/roles/admin",
-          "status": 422,
-          "code": "invalid",
+          "status": 409,
+          "code": "access.last_manager",
           "requestBody": {
             "names": {
               "cs": "Správci",
@@ -2299,7 +2304,8 @@
             "description": "",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },

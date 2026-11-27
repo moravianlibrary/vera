@@ -120,7 +120,7 @@ class RealPluginIntegrationTests {
                     new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
                     new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null))).orElseThrow();
             assertThat(answer.category().id()).isEqualTo("00000005-0000-7000-8000-000000000022");
-            assertThat(answer.why()).containsEntry("en", "Document type: Periodical");
+            assertThat(answer.why()).isEqualTo(Map.of("en", "Document type: Periodical", "cs", "Typ dokumentu: Periodical"));
         }
 
         verifySigned(packages.resolve("shelf-mark-to-size-1.1.0.jar"));

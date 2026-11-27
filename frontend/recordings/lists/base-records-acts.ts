@@ -839,6 +839,7 @@ export default {
             ],
             proposalBatchLimit: null,
             proposalDailyLimit: null,
+            listItemLimit: null,
           },
           compare: "body",
         },

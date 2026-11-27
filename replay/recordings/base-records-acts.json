@@ -122,7 +122,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -963,7 +963,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -1952,7 +1952,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -2520,7 +2520,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -2538,7 +2538,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -2693,7 +2693,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -2976,7 +2976,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -6274,7 +6274,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -6416,7 +6416,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -6852,7 +6852,7 @@
                       },
                       "internalText": {
                         "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                        "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                        "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -7020,7 +7020,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                        "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                        "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -7449,7 +7449,7 @@
                     },
                     "internalText": {
                       "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                      "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                      "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                     },
                     "foundAt": "<time>"
                   },
@@ -7701,7 +7701,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -7719,7 +7719,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -8557,7 +8557,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -9398,7 +9398,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -10387,7 +10387,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -10955,7 +10955,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -10973,7 +10973,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -11128,7 +11128,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -11411,7 +11411,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -14579,7 +14579,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -14721,7 +14721,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -15172,7 +15172,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                        "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                        "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -15720,7 +15720,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -15738,7 +15738,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -16532,7 +16532,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                          "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                          "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -17373,7 +17373,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -18362,7 +18362,7 @@
                       },
                       "internalText": {
                         "en": "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-                        "cs": "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy."
+                        "cs": "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování."
                       },
                       "foundAt": "<time>"
                     },
@@ -18930,7 +18930,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -18948,7 +18948,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -19103,7 +19103,7 @@
                         },
                         "internalText": {
                           "en": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\".",
-                          "cs": "MARC 245$a contains an unbalanced bracket: \"Dějiny Velehradu [díl I\"."
+                          "cs": "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“."
                         },
                         "firstSeenAt": "<time>"
                       },
@@ -19386,7 +19386,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves.",
-                          "cs": "MARC 260$c changed upstream from \"1906\" to \"190-?\"; the year no longer resolves."
+                          "cs": "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -31314,7 +31314,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -32699,7 +32699,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -32926,7 +32926,7 @@
                     },
                     "internalText": {
                       "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                      "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                      "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                     },
                     "firstSeenAt": "<time>"
                   },
@@ -35701,7 +35701,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -36042,7 +36042,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -36413,7 +36413,7 @@
                         },
                         "internalText": {
                           "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                          "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                          "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -36746,7 +36746,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -39506,7 +39506,7 @@
                       },
                       "internalText": {
                         "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                        "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                        "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                       },
                       "foundAt": "<time>"
                     },
@@ -39528,7 +39528,7 @@
                         },
                         "internalText": {
                           "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                          "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                          "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                         },
                         "firstSeenAt": "<time>"
                       }
@@ -39764,7 +39764,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -39786,7 +39786,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -40097,20 +40097,37 @@
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 422,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
+            "id": "catalog-title-editor",
+            "name": "Catalog title editor",
+            "names": {
+              "cs": "Editor katalogových názvů",
+              "en": "Catalog title editor"
+            },
+            "description": "May edit catalog-sourced properties.",
+            "isShipped": false,
+            "grants": [
               {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
+                "permission": "access.read",
+                "scope": "any"
+              },
+              {
+                "permission": "access.manage",
+                "scope": "any"
+              },
+              {
+                "permission": "iteration.read",
+                "scope": "any"
+              },
+              {
+                "permission": "property.title.edit",
+                "scope": "any"
               }
-            ]
+            ],
+            "proposalBatchLimit": null,
+            "proposalDailyLimit": null,
+            "listItemLimit": null
           },
           "requestBody": {
             "names": {
@@ -40137,20 +40154,46 @@
               }
             ],
             "proposalBatchLimit": null,
-            "proposalDailyLimit": null
+            "proposalDailyLimit": null,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
           "method": "PUT",
           "path": "/api/access/users/00000001-0000-7000-8000-000000000003/roles",
-          "status": 404,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/not_found",
-            "title": "Not found",
-            "status": 404,
-            "detail": "No such role",
-            "code": "not_found"
+            "id": "00000001-0000-7000-8000-000000000003",
+            "name": "Petr Dvořák",
+            "kind": "person",
+            "email": "petr.dvorak@mzk.cz",
+            "entry": null,
+            "handRoleIds": [
+              "admin",
+              "catalog-title-editor"
+            ],
+            "mappedRoles": [
+              {
+                "roleId": "staff",
+                "instanceId": "00000010-0000-7000-8000-000000000022",
+                "claim": "group mzk-staff"
+              }
+            ],
+            "groupIds": [],
+            "identities": [
+              {
+                "instanceId": "00000010-0000-7000-8000-000000000022",
+                "externalId": "pdvorak",
+                "lastLoginAt": "<time>"
+              },
+              {
+                "instanceId": "00000010-0000-7000-8000-000000000024",
+                "externalId": "admin",
+                "lastLoginAt": "<time>"
+              }
+            ],
+            "suspendedAt": null
           },
           "requestBody": {
             "roleIds": [
@@ -40163,8 +40206,8 @@
         {
           "method": "PUT",
           "path": "/api/documents/00000016-0000-7000-8000-000000000001/properties/title",
-          "status": 403,
-          "code": "forbidden",
+          "status": 422,
+          "code": "property.not_by_hand",
           "requestBody": {
             "value": "Attempted hand edit"
           },

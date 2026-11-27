@@ -2671,8 +2671,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -2912,8 +2911,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3031,8 +3029,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3150,8 +3147,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3278,8 +3274,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3397,8 +3392,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3496,8 +3490,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -3579,8 +3572,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -3697,8 +3689,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -3815,8 +3806,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -3914,8 +3904,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -4136,8 +4125,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -4383,8 +4371,7 @@
               "suggestion": {
                 "categoryId": "00000005-0000-7000-8000-000000000021",
                 "reason": {
-                  "en": "Periodical, Moravian place of publication",
-                  "cs": "Periodikum, místo vydání na Moravě"
+                  "en": "Periodical, Moravian place of publication"
                 },
                 "classifier": {
                   "id": "00000010-0000-7000-8000-000000000030",
@@ -6839,8 +6826,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -7080,8 +7066,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7199,8 +7184,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7318,8 +7302,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7446,8 +7429,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7565,8 +7547,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7664,8 +7645,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000004",
                   "reason": {
-                    "en": "Map",
-                    "cs": "Mapa"
+                    "en": "Map"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -7747,8 +7727,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -7865,8 +7844,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -7983,8 +7961,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000022",
                   "reason": {
-                    "en": "Periodical, national unless a place says otherwise",
-                    "cs": "Periodikum, celostátní, pokud místo neurčuje jinak"
+                    "en": "Periodical, national unless a place says otherwise"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000031",
@@ -8082,8 +8059,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -8304,8 +8280,7 @@
                 "suggestion": {
                   "categoryId": "00000005-0000-7000-8000-000000000021",
                   "reason": {
-                    "en": "Periodical, Moravian place of publication",
-                    "cs": "Periodikum, místo vydání na Moravě"
+                    "en": "Periodical, Moravian place of publication"
                   },
                   "classifier": {
                     "id": "00000010-0000-7000-8000-000000000030",
@@ -8647,7 +8622,7 @@
           "as": "00000001-0000-7000-8000-000000000003",
           "method": "PUT",
           "path": "/api/access/roles/reader",
-          "status": 422,
+          "status": 200,
           "requestBody": {
             "names": {
               "cs": "Čtenář",
@@ -8673,21 +8648,39 @@
               }
             ],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 2
+            "proposalDailyLimit": 2,
+            "listItemLimit": null
           },
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
+            "id": "reader",
+            "proposalBatchLimit": 10,
+            "proposalDailyLimit": 2,
+            "listItemLimit": null,
+            "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+            "grants": [
               {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
+                "permission": "request.create",
+                "scope": null
+              },
+              {
+                "permission": "request.read_mine",
+                "scope": null
+              },
+              {
+                "permission": "request.withdraw_own",
+                "scope": null
+              },
+              {
+                "permission": "watch",
+                "scope": null
               }
-            ]
+            ],
+            "name": "Reader",
+            "names": {
+              "cs": "Čtenář",
+              "en": "Reader"
+            },
+            "isShipped": true
           }
         },
         {
@@ -8736,7 +8729,7 @@
           "as": "00000001-0000-7000-8000-000000000005",
           "method": "POST",
           "path": "/api/proposals",
-          "status": 201,
+          "status": 429,
           "requestBody": {
             "items": [
               {
@@ -8751,7 +8744,8 @@
             "batchName": null,
             "approval": null,
             "entrySourceId": null
-          }
+          },
+          "code": "proposal.daily_limit"
         }
       ]
     }

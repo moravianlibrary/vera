@@ -3492,20 +3492,20 @@
         {
           "method": "POST",
           "path": "/api/access/roles",
-          "status": 422,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
-              {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
-              }
-            ]
+            "id": "recording-role",
+            "name": "Recording Role",
+            "names": {
+              "cs": "Záznamová role",
+              "en": "Recording Role"
+            },
+            "description": "",
+            "isShipped": false,
+            "grants": [],
+            "proposalBatchLimit": 10,
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "requestBody": {
             "names": {
@@ -3515,7 +3515,8 @@
             "description": "",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -3571,6 +3572,14 @@
                 "en": "admin"
               },
               "name": "admin"
+            },
+            {
+              "id": "recording-role",
+              "names": {
+                "cs": "Záznamová role",
+                "en": "Recording Role"
+              },
+              "name": "Recording Role"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -3578,20 +3587,20 @@
         {
           "method": "PUT",
           "path": "/api/access/roles/recording-role",
-          "status": 422,
+          "status": 200,
           "body": {
-            "type": "https://vera.mzk.cz/problems/invalid",
-            "title": "Not accepted",
-            "status": 422,
-            "detail": "Invalid input: expected number, received undefined",
-            "code": "invalid",
-            "errors": [
-              {
-                "pointer": "/listItemLimit",
-                "code": "invalid_type",
-                "detail": "Invalid input: expected number, received undefined"
-              }
-            ]
+            "id": "recording-role",
+            "name": "Recording Role",
+            "names": {
+              "cs": "Záznamová role",
+              "en": "Recording Role"
+            },
+            "description": "Updated.",
+            "isShipped": false,
+            "grants": [],
+            "proposalBatchLimit": 10,
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "requestBody": {
             "names": {
@@ -3601,7 +3610,8 @@
             "description": "Updated.",
             "grants": [],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -4562,6 +4572,20 @@
                   "en": "admin"
                 },
                 "isShipped": true
+              },
+              {
+                "id": "recording-role",
+                "name": "Recording Role",
+                "names": {
+                  "cs": "Záznamová role",
+                  "en": "Recording Role"
+                },
+                "description": "Updated.",
+                "isShipped": false,
+                "grants": [],
+                "proposalBatchLimit": 10,
+                "proposalDailyLimit": 300,
+                "listItemLimit": null
               }
             ],
             "groups": [
@@ -5688,14 +5712,7 @@
         {
           "method": "DELETE",
           "path": "/api/access/roles/recording-role",
-          "status": 404,
-          "body": {
-            "type": "https://vera.mzk.cz/problems/not_found",
-            "title": "Not found",
-            "status": 404,
-            "detail": "No such role",
-            "code": "not_found"
-          },
+          "status": 204,
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
@@ -10476,7 +10493,8 @@
               }
             ],
             "proposalBatchLimit": 10,
-            "proposalDailyLimit": 300
+            "proposalDailyLimit": 300,
+            "listItemLimit": null
           },
           "as": "00000001-0000-7000-8000-000000000003"
         }

@@ -227,10 +227,7 @@ describe("listRequests", () => {
 
     expect(regional?.row.suggestion).toEqual({
       categoryId: "00000005-0000-7000-8000-000000000021",
-      reason: {
-        cs: "Periodikum, místo vydání na Moravě",
-        en: "Periodical, Moravian place of publication",
-      },
+      reason: { en: "Periodical, Moravian place of publication" },
       classifier: { id: "00000010-0000-7000-8000-000000000030", name: "Regional press" },
     });
     expect(national?.row.suggestion).toMatchObject({
