@@ -445,11 +445,12 @@ function fieldValuesOf(
       categoryLineageOf(store.categories, iteration.categoryId),
     ),
     projectIds: (record) => {
-      // A requester sees only the projects they are on, from the asks made for them.
+      // A requester sees only the projects they are on, from their own asks made for them.
       if (memberProjectIds !== null) {
         return [
           ...new Set(
             askersOf(record)
+              .filter((request) => request.requesterId === userId)
               .map((request) => request.projectId)
               .filter((id): id is string => id !== null && memberProjectIds.has(id)),
           ),

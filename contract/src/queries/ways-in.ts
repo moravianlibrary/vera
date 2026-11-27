@@ -291,7 +291,7 @@ export function readPhoto(
               {
                 catalogId: best.catalogId,
                 title: best.title,
-                why: { en: "title and author match", cs: "shoda názvu a autora" },
+                why: { en: "title and author match" },
               },
             ]),
         ...(near === undefined
@@ -300,7 +300,7 @@ export function readPhoto(
               {
                 catalogId: near.catalogId,
                 title: near.title,
-                why: { en: "bound with it: the same shelf", cs: "svázáno s ním: stejná signatura" },
+                why: { en: "bound with it: the same shelf" },
               },
             ]),
       ],

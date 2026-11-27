@@ -8,6 +8,7 @@ import type { MessageChannel, MessageHandOff, MessageSubject } from "@vera/contr
 import { findReachableRow } from "@vera/contract/queries/requests";
 import { documentIdentifierOf } from "@vera/domain/documents";
 import type { Session, User } from "@vera/domain/entities";
+import { textIn } from "@vera/domain/names";
 import { askerIdsOf, asksOf, projectIdsOf } from "@vera/domain/requests";
 import { navigationEntries } from "@/components/layout/navigation";
 import { i18n } from "@/i18n";
@@ -122,7 +123,8 @@ function resolveRestriction(
   return {
     label: `${document.title} · ${documentIdentifierOf(document)}`,
     path: `${pathOf("validations")}?id=${encodeURIComponent(iterationId)}&review=Forbidden`,
-    context: `Forbidden by ${restriction.rule}: ${restriction.internalText ?? restriction.rule}`,
+    // The message is written in English, as the backend writes it.
+    context: `Forbidden by ${restriction.rule}: ${restriction.internalText === null ? restriction.rule : textIn(restriction.internalText, "en")}`,
     recipientIds: to === "overrule" ? holdersOfPermission("restriction.overrule") : row.askerIds,
   };
 }

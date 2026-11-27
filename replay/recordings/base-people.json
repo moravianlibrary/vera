@@ -8282,38 +8282,33 @@
           "status": 200,
           "body": {
             "seen": {
-              "en": "a catalog card",
-              "cs": "katalogový lístek"
+              "en": "a catalog card"
             },
             "read": [
               {
                 "label": {
-                  "en": "Author",
-                  "cs": "Autor"
+                  "en": "Author"
                 },
                 "value": "Kratochvíl, Josef",
                 "confidence": 0.94
               },
               {
                 "label": {
-                  "en": "Title",
-                  "cs": "Název"
+                  "en": "Title"
                 },
                 "value": "Moravské kostely",
                 "confidence": 0.97
               },
               {
                 "label": {
-                  "en": "Published",
-                  "cs": "Vydáno"
+                  "en": "Published"
                 },
                 "value": "Brno : Moravský kraj, 1932",
                 "confidence": 0.71
               },
               {
                 "label": {
-                  "en": "Shelf mark",
-                  "cs": "Signatura"
+                  "en": "Shelf mark"
                 },
                 "value": "MB2-0433",
                 "confidence": 0.62
@@ -8325,16 +8320,14 @@
                 "catalogId": "MZK03-000778120",
                 "title": "Moravské kostely",
                 "why": {
-                  "en": "title and author match",
-                  "cs": "shoda názvu a autora"
+                  "en": "title and author match"
                 }
               },
               {
                 "catalogId": "MZK03-000112877",
                 "title": "Kniha o Brně",
                 "why": {
-                  "en": "bound with it: the same shelf",
-                  "cs": "svázáno s ním: stejná signatura"
+                  "en": "bound with it: the same shelf"
                 }
               }
             ]

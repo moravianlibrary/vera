@@ -71,6 +71,35 @@ export default {
       ],
     },
     {
+      name: "intake-from-documents",
+      calls: [
+        {
+          as: "digitization",
+          method: "POST",
+          path: "/api/digitization-lists/intake",
+          requestBody: {
+            listId: null,
+            selection: {
+              kind: "ids",
+              documentIds: [
+                "00000016-0000-7000-8000-000000000003",
+                "00000016-0000-7000-8000-000000000012",
+                "00000016-0000-7000-8000-000000000020",
+              ],
+            },
+          },
+          compare: "body",
+        },
+        {
+          as: "digitization",
+          method: "POST",
+          path: "/api/digitization-lists/intake",
+          requestBody: { listId: null, selection: { kind: "filter", query: "status=Available" } },
+          compare: "body",
+        },
+      ],
+    },
+    {
       name: "create-list-ends-before-start",
       calls: [
         {

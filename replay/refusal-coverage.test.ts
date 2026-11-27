@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { endpoints } from "@vera/contract/endpoints";
 
 const unreachable = {
+  "list.too_large":
+    "seeds/base.json — the base seed holds fewer Ready items than the smallest shipped list limit (dig-curator, 500), so no list reaches it.",
   "login.expired":
     "frontend/src/mocks/handlers.ts:490 — the mock exposes only a fake provider login and has no callback or expiring token state.",
   "mix.no_primary":

@@ -253,7 +253,7 @@
               "label": "Čas · MZK01-001290877 · roč. 21",
               "path": "/review/documents?id=00000018-0000-7000-8000-000000000014&review=Forbidden"
             },
-            "context": "Forbidden by Copyright: [object Object]",
+            "context": "Forbidden by Copyright: Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
             "recipients": [],
             "handOffs": [
               {
@@ -284,7 +284,7 @@
               "label": "Graduál rajhradský · MZK05-000004412",
               "path": "/review/documents?id=00000018-0000-7000-8000-000000000006&review=Forbidden"
             },
-            "context": "Forbidden by Conservation hold: [object Object]",
+            "context": "Forbidden by Conservation hold: Binding unstable; conservation report 2026/114 prohibits handling until restored.",
             "recipients": [
               {
                 "userId": "00000001-0000-7000-8000-000000000001",
@@ -297,14 +297,14 @@
                 "reachableIds": [
                   "00000001-0000-7000-8000-000000000001"
                 ],
-                "href": "mailto:jana.novakova@mzk.cz?subject=%5BVERA%5D%20Gradu%C3%A1l%20rajhradsk%C3%BD%20%C2%B7%20MZK05-000004412&body=Forbidden%20by%20Conservation%20hold%3A%20%5Bobject%20Object%5D%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
+                "href": "mailto:jana.novakova@mzk.cz?subject=%5BVERA%5D%20Gradu%C3%A1l%20rajhradsk%C3%BD%20%C2%B7%20MZK05-000004412&body=Forbidden%20by%20Conservation%20hold%3A%20Binding%20unstable%3B%20conservation%20report%202026%2F114%20prohibits%20handling%20until%20restored.%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
               },
               {
                 "channelId": "00000010-0000-7000-8000-000000000027",
                 "reachableIds": [
                   "00000001-0000-7000-8000-000000000001"
                 ],
-                "href": "https://slack.com/app_redirect?team=mzk&users=jnovakova&text=Forbidden+by+Conservation+hold%3A+%5Bobject+Object%5D%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
+                "href": "https://slack.com/app_redirect?team=mzk&users=jnovakova&text=Forbidden+by+Conservation+hold%3A+Binding+unstable%3B+conservation+report+2026%2F114+prohibits+handling+until+restored.%0A%0Ahttp%3A%2F%2Flocalhost%2Freview%2Fdocuments%3Fid%3D00000018-0000-7000-8000-000000000006%26review%3DForbidden"
               },
               {
                 "channelId": "00000010-0000-7000-8000-000000000044",

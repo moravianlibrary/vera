@@ -67597,16 +67597,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 16
-                },
-                {
-                  "value": "00000006-0000-7000-8000-000000000002",
-                  "count": 3
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -67868,12 +67859,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 1
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -68103,12 +68089,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 1
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -70422,16 +70403,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 16
-                },
-                {
-                  "value": "00000006-0000-7000-8000-000000000002",
-                  "count": 3
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -70693,12 +70665,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 1
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -70928,12 +70895,7 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [
-                {
-                  "value": "00000006-0000-7000-8000-000000000001",
-                  "count": 1
-                }
-              ],
+              "projectIds": [],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
