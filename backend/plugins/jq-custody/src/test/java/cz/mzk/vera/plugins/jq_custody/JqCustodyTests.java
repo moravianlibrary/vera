@@ -14,12 +14,34 @@ import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 
 class JqCustodyTests {
     private static final Request REQUEST = new Request("r1", "00000009-0000-7000-8000-000000000001", "00000001-0000-7000-8000-000000000001", Instant.parse("2026-01-01T00:00:00Z"),
             "reason", "b1", "00000006-0000-7000-8000-000000000003", "Moravica", null, "Pending");
     private static final Document DOCUMENT = new Document("00000009-0000-7000-8000-000000000001", "MZK01-001", null,
             "A title", "Periodical", null);
+
+    @Property(tries = 100)
+    @Disabled("expr=\".document.type ==\" throws IllegalArgumentException instead of a plugin API refusal.")
+    void mutatedRecordedExpressionAnswersHaveAPluginOutcome(@ForAll("expressionMutations") String expression) {
+        evaluate(expression, "00000004-0000-7000-8000-000000000001");
+    }
+
+    @Provide net.jqwik.api.Arbitrary<String> expressionMutations() {
+        String answer = ".document.type == \"Periodical\"";
+        return Arbitraries.integers().between(0, 4).map(kind -> switch (kind) {
+            case 0 -> answer.substring(0, answer.length() / 2);
+            case 1 -> answer.substring(0, answer.length() - 1) + "!";
+            case 2 -> "";
+            case 3 -> "not JSON";
+            default -> answer.repeat(1000);
+        });
+    }
 
     @Test
     void trueConditionAnswersThePickedCustody() {

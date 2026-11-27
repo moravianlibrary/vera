@@ -22,9 +22,47 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 
 class MarcComparatorTests {
     private static final ObjectMapper JSON = new ObjectMapper();
+
+    @Property(tries = 100)
+    void mutatedRecordedAnswersBecomeUnavailableOrValidationResults(@ForAll("mutationOffsets") int offset,
+            @ForAll("mutationKinds") int kind) throws IOException {
+        byte[] original = java.nio.file.Files.readAllBytes(java.nio.file.Path.of(
+                "../recorded/kramerius/MZK01-000001790.sysno.json"));
+        byte[] malformed = mutate(original, offset, kind);
+        try {
+            check(new FakeHttp("good.json", "validations-valid.json", malformed), "1m");
+        } catch (PluginUnavailable expected) {
+            // Malformed service data is exposed through the plugin's unavailable outcome.
+        }
+    }
+
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationOffsets() {
+        return Arbitraries.integers().between(0, 20_000);
+    }
+
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationKinds() {
+        return Arbitraries.integers().between(0, 6);
+    }
+
+    private byte[] mutate(byte[] source, int offset, int kind) {
+        int at = Math.min(offset, source.length);
+        return switch (kind) {
+            case 0 -> java.util.Arrays.copyOf(source, at);
+            case 1 -> { byte[] changed = source.clone(); if (changed.length > 0) changed[Math.min(at, changed.length - 1)] ^= (byte) 0xff; yield changed; }
+            case 2 -> new byte[0];
+            case 3 -> "not JSON".getBytes(StandardCharsets.UTF_8);
+            case 4 -> (" ".repeat(30_000) + new String(source, StandardCharsets.UTF_8)).getBytes(StandardCharsets.UTF_8);
+            case 5 -> "{}".getBytes(StandardCharsets.UTF_8);
+            default -> "[]".getBytes(StandardCharsets.UTF_8);
+        };
+    }
 
     @Test void goodComparisonAndValidationsReturnNoDefects() {
         FakeHttp http = new FakeHttp("good.json", "validations-valid.json");
@@ -90,23 +128,33 @@ class MarcComparatorTests {
         private final boolean failFetch;
         private final boolean refuseLogin;
         private final boolean stayRunning;
+        private final byte[] responseOverride;
         private int searchPolls;
         private int fetchPolls;
         private int taskCount;
         private boolean processing;
 
-        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false); }
-        FakeHttp(String comparison, String validation, boolean failFetch) { this(comparison, validation, failFetch, false, false); }
+        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false, null); }
+        FakeHttp(String comparison, String validation, byte[] responseOverride) { this(comparison, validation, false, false, false, responseOverride); }
+        FakeHttp(String comparison, String validation, boolean failFetch) { this(comparison, validation, failFetch, false, false, null); }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin) {
-            this(comparison, validation, failFetch, refuseLogin, false);
+            this(comparison, validation, failFetch, refuseLogin, false, null);
         }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning) {
+            this(comparison, validation, failFetch, refuseLogin, stayRunning, null);
+        }
+        FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning,
+                byte[] responseOverride) {
             comparisonFixture = comparison; validationFixture = validation; this.failFetch = failFetch;
-            this.refuseLogin = refuseLogin; this.stayRunning = stayRunning;
+            this.refuseLogin = refuseLogin; this.stayRunning = stayRunning; this.responseOverride = responseOverride;
         }
 
         public Response send(Request request) {
             String path = request.uri().getPath();
+            if (responseOverride != null) {
+                return new Response(200, path.equals("/auth/login")
+                        ? Map.of("set-cookie", List.of("access_token=test-token; HttpOnly")) : Map.of(), responseOverride);
+            }
             if (path.equals("/auth/login")) return new Response(refuseLogin ? 401 : 200,
                     refuseLogin ? Map.of() : Map.of("set-cookie", List.of("access_token=test-token; HttpOnly")), fixture("login.json"));
             if (path.equals("/catalog-records/fetch")) return new Response(200, Map.of(), fixture("task.json"));

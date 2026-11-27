@@ -20,10 +20,52 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 
 class AlephOaiCatalogAdapterTests {
     private final AlephOaiCatalogAdapter adapter = new AlephOaiCatalogAdapter();
     private final Path recorded = Path.of(System.getProperty("vera.recorded.dir"));
+
+    @Property(tries = 120)
+    void mutatedRecordedOaiAndMarcAnswersReturnPluginOutcomes(@ForAll("mutationOffsets") int offset,
+            @ForAll("mutationKinds") int kind) throws Exception {
+        byte[] source = Files.readAllBytes(recorded.resolve("aleph/MZK01-000067431.xml"));
+        byte[] mutated = mutate(source, offset, kind);
+        try {
+            adapter.read(context(new FakeHttp(recorded, null, mutated)), new ReadInput("MZK01-000067431"));
+        } catch (CatalogAdapterRefused | PluginUnavailable expected) {
+            // Malformed XML and MARC are represented by the catalog adapter's declared outcomes.
+        }
+    }
+
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationOffsets() {
+        return Arbitraries.integers().between(0, 20_000);
+    }
+
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationKinds() {
+        return Arbitraries.integers().between(0, 5);
+    }
+
+    private byte[] mutate(byte[] source, int offset, int kind) {
+        int at = Math.min(offset, source.length);
+        return switch (kind) {
+            case 0 -> java.util.Arrays.copyOf(source, at);
+            case 1 -> {
+                byte[] changed = source.clone();
+                if (changed.length > 0) changed[Math.min(at, changed.length - 1)] ^= (byte) 0xff;
+                yield changed;
+            }
+            case 2 -> new byte[0];
+            case 3 -> "not XML".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            case 4 -> (" ".repeat(30_000) + new String(source, java.nio.charset.StandardCharsets.UTF_8))
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+            default -> "<OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\"><GetRecord><record><header><identifier>oai:aleph.mzk.cz:MZK01-000067431</identifier></header><metadata/></record></GetRecord></OAI-PMH>"
+                    .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        };
+    }
 
     @Test
     void readsEveryRecordedRecordAndMatchesHandCountedUnits() throws Exception {
@@ -224,11 +266,14 @@ class AlephOaiCatalogAdapterTests {
     private static final class FakeHttp implements PluginHttp {
         private final Path recorded;
         private final String fault;
+        private final byte[] responseBody;
         List<String> pages;
         int page;
         final List<String> queries = new ArrayList<>();
-        FakeHttp(Path recorded, String fault) { this.recorded = recorded; this.fault = fault; }
+        FakeHttp(Path recorded, String fault) { this(recorded, fault, null); }
+        FakeHttp(Path recorded, String fault, byte[] responseBody) { this.recorded = recorded; this.fault = fault; this.responseBody = responseBody; }
         public Response send(Request request) {
+            if (responseBody != null) return new Response(200, Map.of(), responseBody);
             if ("503".equals(fault)) return new Response(503, Map.of(), new byte[0]);
             if ("truncated".equals(fault)) return response("<OAI-PMH>");
             String query = request.uri().getRawQuery();

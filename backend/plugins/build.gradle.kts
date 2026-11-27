@@ -14,6 +14,7 @@ subprojects {
         add("testImplementation", project(":plugin-api"))
         add("testImplementation", platform(catalogs.findLibrary("spring-boot-dependencies").get()))
         add("testImplementation", catalogs.findLibrary("junit-jupiter").get())
+        add("testImplementation", catalogs.findLibrary("jqwik").get())
         add("testRuntimeOnly", catalogs.findLibrary("junit-platform-launcher").get())
     }
 
