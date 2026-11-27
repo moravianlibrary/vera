@@ -14,6 +14,7 @@ jackson-jq = "1.6.5"
 angus-mail = "2.0.4"
 greenmail = "2.1.3"
 oauth2-oidc-sdk = "11.23.1"
+jqwik = "1.10.2"
 
 [plugins]
 spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
@@ -58,3 +59,4 @@ greenmail-junit5 = { module = "com.icegreen:greenmail-junit5", version.ref = "gr
 oauth2-oidc-sdk = { module = "com.nimbusds:oauth2-oidc-sdk", version.ref = "oauth2-oidc-sdk" }
 junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+jqwik = { module = "net.jqwik:jqwik", version.ref = "jqwik" }

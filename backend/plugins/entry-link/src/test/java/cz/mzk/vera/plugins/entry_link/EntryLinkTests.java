@@ -10,8 +10,21 @@ import cz.mzk.vera.plugin.input.EntryLinkInput.Identifier;
 import java.time.Clock;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 
 class EntryLinkTests {
+    @Property(tries = 100)
+    void malformedPageUrisReturnAnEntryAnswer(@ForAll("pageTexts") String page) {
+        new EntryLink().entry(new TestContext(Map.of()), new EntryInput(Map.of("record", "MZK-123"), page));
+    }
+
+    @Provide net.jqwik.api.Arbitrary<String> pageTexts() {
+        return Arbitraries.strings().ascii().ofMinLength(0).ofMaxLength(1000);
+    }
+
     @Test
     void readsVeraParametersAndTheConfiguredRecordParameter() {
         EntryLink plugin = new EntryLink();

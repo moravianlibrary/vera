@@ -25,6 +25,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpHeaders;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.file.Files;
 import javax.net.ssl.SSLSession;
 import java.nio.charset.StandardCharsets;
 import java.time.Clock;
@@ -37,6 +38,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.security.KeyPairGenerator;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import dasniko.testcontainers.keycloak.KeycloakContainer;
@@ -48,6 +53,55 @@ class OidcIdentityTests {
             .withRealmImportFile("mzk-realm.json");
 
     private final OidcIdentity plugin = new OidcIdentity();
+
+    @Property(tries = 100)
+    void mutatedRecordedJsonDiscoveryAnswersAreUnavailableOrAccepted(@ForAll("mutationOffsets") int offset,
+            @ForAll("mutationKinds") int kind) throws Exception {
+        byte[] mutated = mutate(Files.readAllBytes(java.nio.file.Path.of(
+                "../recorded/kramerius/MZK01-000001790.sysno.json")), offset, kind);
+        TestContext context = new TestContext("https://issuer.example/realms/mzk", request -> response(200,
+                new String(mutated, StandardCharsets.UTF_8)));
+        try {
+            plugin.begin(context, new BeginInput("http://localhost/callback", "state"));
+        } catch (PluginUnavailable expected) {
+            // Invalid discovery answers are unavailable through the identity plugin API.
+        }
+    }
+
+    @Property(tries = 100)
+    void mutatedRecordedJsonTokenAnswersAreRefusedOrUnavailable(@ForAll("mutationOffsets") int offset,
+            @ForAll("mutationKinds") int kind) throws Exception {
+        byte[] mutated = mutate(Files.readAllBytes(java.nio.file.Path.of(
+                "../recorded/kramerius/MZK01-000001790.sysno.json")), offset, kind);
+        TestContext context = new TestContext("https://issuer.example/realms/mzk", request -> response(200,
+                request.uri().getPath().endsWith("openid-configuration")
+                        ? "{\"authorization_endpoint\":\"https://issuer.example/auth\",\"token_endpoint\":\"https://issuer.example/token\",\"jwks_uri\":\"https://issuer.example/jwks\"}"
+                        : new String(mutated, StandardCharsets.UTF_8)));
+        try {
+            plugin.complete(context, new CompleteInput.Callback(Map.of("state", "s", "code", "c"),
+                    Map.of("state", "s", "nonce", "n", "verifier", "v"), "http://localhost/callback", "sub"));
+        } catch (IdentityRefused | PluginUnavailable expected) {
+            // Invalid token answers use a declared identity outcome.
+        }
+    }
+
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationOffsets() { return Arbitraries.integers().between(0, 20_000); }
+    @Provide net.jqwik.api.Arbitrary<Integer> mutationKinds() { return Arbitraries.integers().between(0, 7); }
+
+    private byte[] mutate(byte[] source, int offset, int kind) {
+        int at = Math.min(offset, source.length);
+        return switch (kind) {
+            case 0 -> java.util.Arrays.copyOf(source, at);
+            case 1 -> { byte[] changed = source.clone(); if (changed.length > 0) changed[Math.min(at, changed.length - 1)] ^= (byte) 0xff; yield changed; }
+            case 2 -> new byte[0];
+            case 3 -> "not JSON".getBytes(StandardCharsets.UTF_8);
+            case 4 -> (" ".repeat(30_000) + new String(source, StandardCharsets.UTF_8)).getBytes(StandardCharsets.UTF_8);
+            case 5 -> "{}".getBytes(StandardCharsets.UTF_8);
+            case 6 -> "[]".getBytes(StandardCharsets.UTF_8);
+            default -> "{\"authorization_endpoint\":17,\"token_endpoint\":null,\"jwks_uri\":[]}"
+                    .getBytes(StandardCharsets.UTF_8);
+        };
+    }
 
     @Test
     void completesAuthorizationCodeLoginWithPkceAndMapsGroups() throws Exception {

@@ -11,8 +11,20 @@ import java.time.Clock;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
+import net.jqwik.api.Arbitraries;
 
 class ShelfMarkToSizeTests {
+    @Property(tries = 200)
+    void arbitraryTableTextHasAPluginOutcome(@ForAll("tableText") String table) {
+        new ShelfMarkToSize().values(new TestContext(Map.of("table", table)), new ValuesInput(
+                new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Book", "ST123"), null));
+    }
+
+    @Provide net.jqwik.api.Arbitrary<String> tableText() { return Arbitraries.strings().ascii().ofMinLength(0).ofMaxLength(500); }
+
     @Test
     void longestMatchingPrefixAnswersSizeAtTheConfiguredTier() {
         PluginContext context = new TestContext(Map.of("table", "S→A5, ST -> A4", "tier", "73"));

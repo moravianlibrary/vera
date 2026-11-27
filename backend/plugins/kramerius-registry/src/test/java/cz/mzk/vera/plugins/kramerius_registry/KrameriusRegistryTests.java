@@ -27,11 +27,29 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import net.jqwik.api.Arbitraries;
+import net.jqwik.api.ForAll;
+import net.jqwik.api.Property;
+import net.jqwik.api.Provide;
 
 class KrameriusRegistryTests {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Path RECORDED = Path.of(System.getProperty("vera.kramerius.recorded"));
     private static final String CLIENT_URL = "https://www.digitalniknihovna.cz/mzk";
+
+    @Property(tries = 150)
+    void arbitraryJsonAnswersBecomeARegistryAnswerOrUnavailable(@ForAll("responseBodies") String body) {
+        PluginHttp http = request -> new PluginHttp.Response(200, Map.of(), body.getBytes(StandardCharsets.UTF_8));
+        try {
+            new KrameriusRegistry().lookup(context(http), input());
+        } catch (PluginUnavailable expected) {
+            // Malformed remote answers are an unavailable registry, as promised by PLG-api-outcome.
+        }
+    }
+
+    @Provide net.jqwik.api.Arbitrary<String> responseBodies() {
+        return Arbitraries.strings().ascii().ofMinLength(0).ofMaxLength(400);
+    }
 
     @Test
     void recordedRecordsUseOrderedQueriesAndExpectedAnswers() throws IOException {
