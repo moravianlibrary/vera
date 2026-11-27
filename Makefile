@@ -460,8 +460,8 @@ chaos: images compose-env ## Run chaos scenarios (CHAOS_SCENARIO="db-down db-slo
 	if ! $(CHAOS_COMPOSE) up -d --wait; then $(CHAOS_COMPOSE) logs migrate; exit 1; fi; \
 	frontend_port=$$($(CHAOS_COMPOSE) port frontend 8080 | awk -F: '{print $$NF}'); \
 	set -a; . ./$(COMPOSE_DIR)/.env; set +a; \
-	if [ -n "$(CHAOS_SCENARIO)" ]; then VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts $(CHAOS_SCENARIO); \
-	else VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" bun tools/chaos/run.ts; fi
+	if [ -n "$(CHAOS_SCENARIO)" ]; then VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" CHAOS_OBS=$(CHAOS_OBS) bun tools/chaos/run.ts $(CHAOS_SCENARIO); \
+	else VERA_CHAOS_API="http://127.0.0.1:$$frontend_port/api" TOXIPROXY_API="http://127.0.0.1:$$toxiproxy_port" CHAOS_OBS=$(CHAOS_OBS) bun tools/chaos/run.ts; fi
 
 deploy-wizard: ## Build the self-contained deployment wizard
 	bun tools/deploy-wizard/src/main.ts

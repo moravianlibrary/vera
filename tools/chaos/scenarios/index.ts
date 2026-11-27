@@ -44,6 +44,12 @@ const request = async (path: string, init: RequestInit = {}) => {
     return { status: 0, body: String(error) };
   }
 };
+// A schedule runs now with an empty JSON body (contract scheduleRun).
+const runNow = {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: "{}",
+};
 const check = (name: string, expected: string, observed: unknown, pass: boolean) =>
   checks.push(report(name, expected, observed, pass));
 const addToxic = (proxy: string, type: string, attributes: Record<string, number>) =>
@@ -65,7 +71,7 @@ const taskRunIds = (body: string) => new Set(taskRunList(body).map((run) => run.
 const queueRuns = async (count: number) => {
   const ids: string[] = [];
   for (let index = 0; index < count; index++) {
-    const result = await request(`/schedules/${scheduleId}/run`, { method: "POST" });
+    const result = await request(`/schedules/${scheduleId}/run`, runNow);
     if (result.status !== 200)
       throw new Error(`Could not queue countable task run: ${result.status} ${result.body}`);
     const id = (JSON.parse(result.body) as { id?: string }).id;
@@ -217,9 +223,7 @@ export async function runScenario(name: string): Promise<Check[]> {
     else await toxiproxy.enable("catalog", false);
     try {
       if (name === "catalog-down-sync") {
-        const result = await request("/schedules/00000012-0000-7000-8000-000000000002/run", {
-          method: "POST",
-        });
+        const result = await request("/schedules/00000012-0000-7000-8000-000000000002/run", runNow);
         const run = result.status === 200 ? (JSON.parse(result.body) as { id?: string }) : {};
         check(
           "Mirror sync can be queued while catalog is down",
@@ -268,6 +272,11 @@ export async function runScenario(name: string): Promise<Check[]> {
     check("Login route before restart", "reachable", before.status, before.status === 200);
   } else if (name === "collector-down" || name === "mail-down") {
     const service = name === "collector-down" ? "otel-collector" : "mailpit";
+    // The collector runs only with the observability profile (CHAOS_OBS=1).
+    if (service === "otel-collector" && process.env.CHAOS_OBS !== "1") {
+      console.log("Skipped collector-down: run with CHAOS_OBS=1 to start the collector");
+      return checks;
+    }
     await compose("stop", service);
     try {
       const result = await request("/login");
@@ -280,7 +289,11 @@ export async function runScenario(name: string): Promise<Check[]> {
       (response) => response.json() as Promise<Array<{ entry: string; instanceId: string }>>,
     );
     const oidc = entries.find((item) => item.entry !== "form");
-    if (!oidc) throw new Error("No OIDC login is configured in the local chaos seed");
+    if (!oidc) {
+      throw new Error(
+        `No redirect login is configured in the chaos seed: ${JSON.stringify(entries)}`,
+      );
+    }
     await compose("stop", "keycloak");
     try {
       const provider = await request(`/login/${oidc.instanceId}`);
@@ -572,9 +585,7 @@ export async function runScenario(name: string): Promise<Check[]> {
       "-lc",
       "dd if=/dev/zero of=/var/lib/postgresql/chaos-fill bs=1M count=256 2>&1 || true; df -B1 /var/lib/postgresql",
     );
-    const write = await request("/schedules/00000012-0000-7000-8000-000000000002/run", {
-      method: "POST",
-    });
+    const write = await request("/schedules/00000012-0000-7000-8000-000000000002/run", runNow);
     const read = await request("/login");
     check(
       "Database tmpfs fills until writes fail",
@@ -598,9 +609,7 @@ export async function runScenario(name: string): Promise<Check[]> {
       "-lc",
       "rm -f /var/lib/postgresql/chaos-fill",
     );
-    const recovered = await request("/schedules/00000012-0000-7000-8000-000000000002/run", {
-      method: "POST",
-    });
+    const recovered = await request("/schedules/00000012-0000-7000-8000-000000000002/run", runNow);
     check(
       "Database writes recover after space is freed",
       "schedule run is created",
