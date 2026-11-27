@@ -4970,6 +4970,265 @@
       ]
     },
     {
+      "name": "exports",
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/api/exports/fields",
+          "status": 200,
+          "body": {
+            "version": 1,
+            "fields": [
+              {
+                "name": "document.title",
+                "label": {
+                  "en": "Document title",
+                  "cs": "Název dokumentu"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "document.catalogId",
+                "label": {
+                  "en": "Catalog ID",
+                  "cs": "ID katalogu"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "iteration.shelfMark",
+                "label": {
+                  "en": "Shelf mark",
+                  "cs": "Signatura"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "iteration.pages",
+                "label": {
+                  "en": "Pages",
+                  "cs": "Počet stran"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "iteration.category",
+                "label": {
+                  "en": "Category",
+                  "cs": "Kategorie"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "iteration.priority",
+                "label": {
+                  "en": "Priority",
+                  "cs": "Priorita"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "iteration.project",
+                "label": {
+                  "en": "Project",
+                  "cs": "Projekt"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "iteration.status",
+                "label": {
+                  "en": "Status",
+                  "cs": "Stav"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "list.number",
+                "label": {
+                  "en": "List number",
+                  "cs": "Číslo seznamu"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "request.number",
+                "label": {
+                  "en": "Request number",
+                  "cs": "Číslo žádosti"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "request.askerCount",
+                "label": {
+                  "en": "People asking",
+                  "cs": "Počet žadatelů"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "property.page_count",
+                "label": {
+                  "en": "Page count",
+                  "cs": "Počet stran"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "property.material_type",
+                "label": {
+                  "en": "Material type",
+                  "cs": "Typ dokumentu"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "property.shelf_mark",
+                "label": {
+                  "en": "Shelf mark",
+                  "cs": "Signatura"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "property.title",
+                "label": {
+                  "en": "Title",
+                  "cs": "Název"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "property.size",
+                "label": {
+                  "en": "Size",
+                  "cs": "Formát"
+                },
+                "audience": "public"
+              },
+              {
+                "name": "property.machines",
+                "label": {
+                  "en": "Machines",
+                  "cs": "Skenery"
+                },
+                "audience": "staff"
+              }
+            ]
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "POST",
+          "path": "/api/exports",
+          "status": 202,
+          "body": {
+            "id": "<U1>",
+            "number": "<T1>",
+            "what": "For scanning",
+            "source": {
+              "kind": "plugin",
+              "instance": {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "Pro skenování",
+                  "en": "For scanning"
+                },
+                "plugin": "CsvExport",
+                "kind": "ExportProfile",
+                "isEnabled": true
+              }
+            },
+            "trigger": {
+              "kind": "manual",
+              "from": {
+                "label": "Documents",
+                "path": "/documents"
+              }
+            },
+            "startedBy": "00000001-0000-7000-8000-000000000003",
+            "state": "Running",
+            "startedAt": "<time>",
+            "finishedAt": null,
+            "itemCount": 1,
+            "doneCount": 0,
+            "errorCount": 0,
+            "secondsLeft": null,
+            "changes": null,
+            "failure": null,
+            "note": null,
+            "cancelledBy": null,
+            "rerunOf": null,
+            "isRerunnable": true
+          },
+          "requestBody": {
+            "profileId": "00000010-0000-7000-8000-000000000046",
+            "source": {
+              "kind": "documents",
+              "ids": [
+                "00000016-0000-7000-8000-000000000003"
+              ]
+            }
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "POST",
+          "path": "/api/exports",
+          "status": 202,
+          "body": {
+            "id": "<U2>",
+            "number": "<T2>",
+            "what": "For scanning",
+            "source": {
+              "kind": "plugin",
+              "instance": {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "Pro skenování",
+                  "en": "For scanning"
+                },
+                "plugin": "CsvExport",
+                "kind": "ExportProfile",
+                "isEnabled": true
+              }
+            },
+            "trigger": {
+              "kind": "manual",
+              "from": {
+                "label": "Tasks",
+                "path": "/tasks"
+              }
+            },
+            "startedBy": "00000001-0000-7000-8000-000000000003",
+            "state": "Running",
+            "startedAt": "<time>",
+            "finishedAt": null,
+            "itemCount": 93,
+            "doneCount": 0,
+            "errorCount": 0,
+            "secondsLeft": null,
+            "changes": null,
+            "failure": null,
+            "note": null,
+            "cancelledBy": null,
+            "rerunOf": null,
+            "isRerunnable": true
+          },
+          "requestBody": {
+            "profileId": "00000010-0000-7000-8000-000000000046",
+            "source": {
+              "kind": "tasks"
+            }
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        }
+      ]
+    },
+    {
       "name": "change-retention",
       "calls": [
         {

@@ -132,8 +132,7 @@ class ExportCommands {
         Map<String, String> localized = new LinkedHashMap<>();
         names.properties().forEach(entry -> localized.put(entry.getKey(), entry.getValue().asString()));
         String what = Names.nameIn(localized, RequestLanguage.current());
-        Map<String, Object> trigger = Map.of("kind", "manual", "from",
-                Map.of("label", request.source().kind(), "path", "/" + request.source().kind()));
+        Map<String, Object> trigger = Map.of("kind", "manual", "from", startedFrom(request.source()));
         dsl.insertInto(RUNS).set(RUNS.ID, id).set(RUNS.NUMBER, number).set(RUNS.WHAT, what)
                 .set(RUNS.INSTANCE_ID, request.profileId().toString()).set(RUNS.CORE_NAME, (String) null)
                 .set(RUNS.TRIGGER, JSONB.valueOf(json.writeValueAsString(trigger)))
@@ -170,5 +169,16 @@ class ExportCommands {
     }
 
     record Request(java.util.UUID profileId, Source source) { }
+    // The page the export was started from, as other manual runs name theirs.
+    private static Map<String, Object> startedFrom(Source source) {
+        return switch (source.kind()) {
+            case "requests" -> Map.of("label", "Requests", "path", "/requests");
+            case "validations" -> Map.of("label", "Documents Validations", "path", "/review/documents");
+            case "tasks" -> Map.of("label", "Tasks", "path", "/tasks");
+            case "list" -> Map.of("label", "Digitization Lists", "path", "/lists/" + source.listId());
+            default -> Map.of("label", "Documents", "path", "/documents");
+        };
+    }
+
     record Source(String kind, List<java.util.UUID> ids, String query, java.util.UUID listId) { }
 }

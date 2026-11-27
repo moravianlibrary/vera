@@ -793,7 +793,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "cz.mzk.vera.csv-export",
     "CsvExport",
     "ExportProfile",
-    "Writes UTF-8 CSV files.",
+    "Writes UTF-8 CSV files with a byte order mark.",
     {
       version: "1.0.0",
       installedAt: "2026-11-27",
@@ -848,6 +848,8 @@ function instance(source: InstanceSource): StoredPluginInstance {
 }
 
 const instanceCzechNames: Record<string, string> = {
+  "For scanning": "Pro skenování",
+  Overview: "Přehled",
   "RDCZ production": "Produkce RDCZ",
   "Periodicals model": "Model periodik",
   "Monographs model": "Model monografií",

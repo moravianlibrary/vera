@@ -85,7 +85,10 @@ export function publicRunOf(run: StoredRun, _now: Date): Run {
   const progress = progressOf(run);
   const isRunning = progress.state === "Running";
   const pace = run.itemsPerMinute;
-  const instance = findInstanceSummary(run.instanceId);
+  // A run names its source; what an export profile takes belongs to the instance list, not here.
+  const summary = findInstanceSummary(run.instanceId);
+  const instance =
+    summary === undefined ? undefined : (({ exportRecords: _, ...rest }) => rest)(summary);
   return {
     id: run.id,
     number: run.number,

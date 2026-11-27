@@ -139,7 +139,7 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
   const started = startRun({
     what: instance.name,
     instanceId: instance.id,
-    trigger: { kind: "manual", from: { label: "Exports", path: "/exports" } },
+    trigger: { kind: "manual", from: startedFrom(request.source) },
     startedBy: session.user.id,
     itemCount: count,
     rerunOf: null,
@@ -185,7 +185,8 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
     ending: { state: "Done" as const, finishedAt: mockNow(), doneCount: count },
   };
   database.runs[database.runs.indexOf(started)] = done;
-  return { value: publicRunOf(done, mockNow()) };
+  // The backend answers the run as started and a job finishes it; the mock's is done by the next read.
+  return { value: publicRunOf(started, mockNow()) };
 }
 
 function exportValue(field: string, record: Record<string, unknown>): string {
@@ -232,4 +233,23 @@ export function fileOf(session: Session, runId: string, fileId: string): MockRun
   )
     return null;
   return database.runFiles.find((file) => file.runId === runId && file.id === fileId) ?? null;
+}
+
+// The page the export was started from, as other manual runs name theirs.
+function startedFrom(source: ExportRequest["source"]) {
+  switch (source.kind) {
+    case "requests":
+      return { label: "Requests", path: "/requests" };
+    case "validations":
+      return { label: "Documents Validations", path: "/review/documents" };
+    case "tasks":
+      return { label: "Tasks", path: "/tasks" };
+    case "list":
+      return {
+        label: "Digitization Lists",
+        path: `/lists/${"listId" in source ? source.listId : ""}`,
+      };
+    default:
+      return { label: "Documents", path: "/documents" };
+  }
 }

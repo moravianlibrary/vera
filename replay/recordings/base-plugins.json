@@ -4741,7 +4741,7 @@
               },
               {
                 "id": "00000010-0000-7000-8000-000000000046",
-                "name": "For scanning",
+                "name": "Pro skenování",
                 "names": {
                   "cs": "Pro skenování",
                   "en": "For scanning"
@@ -4780,7 +4780,7 @@
               },
               {
                 "id": "00000010-0000-7000-8000-000000000047",
-                "name": "Overview",
+                "name": "Přehled",
                 "names": {
                   "cs": "Přehled",
                   "en": "Overview"

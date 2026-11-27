@@ -64,6 +64,32 @@ export default {
       ],
     },
     {
+      name: "exports",
+      calls: [
+        { as: "admin", method: "GET", path: "/api/exports/fields", compare: "body" },
+        {
+          as: "admin",
+          method: "POST",
+          path: "/api/exports",
+          requestBody: {
+            profileId: "00000010-0000-7000-8000-000000000046",
+            source: { kind: "documents", ids: ["00000016-0000-7000-8000-000000000003"] },
+          },
+          compare: "status",
+        },
+        {
+          as: "admin",
+          method: "POST",
+          path: "/api/exports",
+          requestBody: {
+            profileId: "00000010-0000-7000-8000-000000000046",
+            source: { kind: "tasks" },
+          },
+          compare: "status",
+        },
+      ],
+    },
+    {
       name: "change-retention",
       calls: [
         {

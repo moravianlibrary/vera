@@ -33,8 +33,10 @@ describe("exports", () => {
       profileId: "00000010-0000-7000-8000-000000000046",
       source: { kind: "documents" },
     });
-    expect(run.state).toBe("Done");
+    // Answered as started, as the backend does; the run is done by the next read.
+    expect(run.state).toBe("Running");
     const detail = await getRun(run.id);
+    expect(detail.run.state).toBe("Done");
     expect(detail.files).toHaveLength(1);
     const file = await getRunFile(run.id, detail.files[0].id);
     expect(file.size).toBeGreaterThan(0);
@@ -53,7 +55,8 @@ describe("exports", () => {
         profileId: "00000010-0000-7000-8000-000000000046",
         source,
       });
-      expect(run.state).toBe("Done");
+      expect(run.state).toBe("Running");
+      expect((await getRun(run.id)).run.state).toBe("Done");
     }
   });
 });

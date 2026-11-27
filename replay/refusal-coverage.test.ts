@@ -4,6 +4,10 @@ import { join } from "node:path";
 import { endpoints } from "@vera/contract/endpoints";
 
 const unreachable = {
+  "export.profile_kind":
+    "seeds/base.json — both shipped export profiles take every kind of record, so no export reaches it.",
+  "export.too_large":
+    "seeds/base.json — the base seed holds fewer documents than the smallest shipped export row limit (1000).",
   "list.too_large":
     "seeds/base.json — the base seed holds fewer Ready items than the smallest shipped list limit (dig-curator, 500), so no list reaches it.",
   "login.expired":

@@ -6,7 +6,8 @@ import { endpointOf } from "./endpoints";
 import type { Recording } from "./recording";
 
 // The mock fakes provider login, so this is covered by backend tests and user journeys.
-const notRecordable = ["loginStart", "loginCallback"] as const;
+// A run's file id is made by its job and named only inside the run, where capture cannot reach.
+const notRecordable = ["loginStart", "loginCallback", "taskFile"] as const;
 
 it("covers every endpoint with a recording call", () => {
   const directory = join(import.meta.dir, "../recordings");
