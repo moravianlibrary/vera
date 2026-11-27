@@ -37,7 +37,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 // INST-first-install. Applies the installation once under a database-wide lock.
 @Component
-@Order(Ordered.HIGHEST_PRECEDENCE)
+@Order(Ordered.HIGHEST_PRECEDENCE + 1)
 public class InstallationSetup implements ApplicationRunner {
     private final DSLContext dsl;
     private final JdbcTemplate jdbc;
@@ -93,6 +93,9 @@ public class InstallationSetup implements ApplicationRunner {
             if (dsl.fetchExists(dsl.selectOne().from(ROLES))) return;
             if (email.isBlank() || password.isBlank()) {
                 throw new IllegalStateException("VERA_FIRST_ADMIN_EMAIL and VERA_FIRST_ADMIN_PASSWORD are required for an empty database");
+            }
+            if (password.length() < 12) {
+                throw new IllegalStateException("VERA_FIRST_ADMIN_PASSWORD must be at least 12 characters");
             }
             JsonNode data = read(seed, new ArrayList<>());
             if (password.length() < localPasswordMinimum(data)) {

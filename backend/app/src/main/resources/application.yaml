@@ -23,7 +23,7 @@ management:
 server:
   port: ${VERA_PORT:8081}
 vera:
-  public-url: ${VERA_PUBLIC_URL}
+  public-url: ${VERA_PUBLIC_URL:}
   watchlists:
     link-key: ${VERA_WATCHLIST_LINK_KEY:}
   push:
