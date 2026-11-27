@@ -182,3 +182,6 @@ databaseChangeLog:
   - include:
       file: 0580-hook-export-profile.sql
       relativeToChangelogFile: true
+  - include:
+      file: 0590-documents-unique.sql
+      relativeToChangelogFile: true

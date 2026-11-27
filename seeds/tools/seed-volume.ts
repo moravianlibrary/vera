@@ -183,7 +183,8 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   const iterations: Row[] = [];
   const requests: Row[] = [];
   const batches: Row[] = [];
-  for (let index = 0; index < catalogTarget; index++) {
+  // Records enough for the documents: only a record with two units gives two (see below).
+  for (let index = 0; index < docsTarget; index++) {
     const catalogId = `MZK01-9${String(index + 1).padStart(8, "0")}`;
     const issuance = weighted(random, [
       ["unset", 11423],
@@ -276,11 +277,13 @@ function generate(base: Row, seedNumber = 1, scale = 1): Seed {
   }
   for (
     let recordIndex = 0;
-    recordIndex < catalogTarget && documentIndex < docsTarget;
+    recordIndex < catalogRecords.length && documentIndex < docsTarget;
     recordIndex++
   ) {
     const record = catalogRecords[recordIndex]!;
-    const count = recordIndex < docsTarget - catalogTarget ? 2 : 1;
+    // A second document is another unit of the same record; a record without two units has one.
+    const count =
+      recordIndex < docsTarget - catalogTarget && (record.units?.length ?? 0) > 1 ? 2 : 1;
     for (
       let unitIndex = 0;
       unitIndex < count && documentIndex < docsTarget;

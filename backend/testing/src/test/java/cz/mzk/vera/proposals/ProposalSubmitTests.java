@@ -533,6 +533,54 @@ class ProposalSubmitTests {
         throw new IllegalArgumentException("Unknown recorded proposal scenario: " + scenarioName);
     }
 
+    // make load: proposals arriving together each answer 201 (new documents and joins alike).
+    @Test
+    void simultaneousProposalsAllSucceed() throws Exception {
+        List<String[]> asks = List.of(
+                new String[] {"00000001-0000-7000-8000-000000000003", "MZK03-000778120"},
+                new String[] {"00000001-0000-7000-8000-000000000008", "MZK03-000186001"},
+                new String[] {"00000001-0000-7000-8000-000000000009", "MZK03-000445012"},
+                new String[] {"00000001-0000-7000-8000-000000000004", "MZK03-000301144"});
+        List<Integer> statuses = new ArrayList<>();
+        try (var executor = java.util.concurrent.Executors.newFixedThreadPool(asks.size())) {
+            List<java.util.concurrent.Future<Integer>> answers = new ArrayList<>();
+            for (String[] ask : asks) {
+                String cookie = session(ask[0]);
+                Map<String, Object> body = draft(List.of(item("catalogId", ask[1], null)));
+                answers.add(executor.submit(() -> client.post().uri("/api/proposals").header("Cookie", cookie)
+                        .contentType(MediaType.APPLICATION_JSON).body(body).exchange()
+                        .returnResult(String.class).getStatus().value()));
+            }
+            for (var answer : answers) {
+                statuses.add(answer.get());
+            }
+        }
+        assertThat(statuses).containsOnly(201);
+    }
+
+    // One document per catalog record and unit: two asks for the same new record at once meet on it.
+    @Test
+    void simultaneousProposalsOfOneNewRecordMakeOneDocument() throws Exception {
+        List<String> askers = List.of("00000001-0000-7000-8000-000000000003", "00000001-0000-7000-8000-000000000008",
+                "00000001-0000-7000-8000-000000000009", "00000001-0000-7000-8000-000000000004");
+        List<Integer> statuses = new ArrayList<>();
+        try (var executor = java.util.concurrent.Executors.newFixedThreadPool(askers.size())) {
+            List<java.util.concurrent.Future<Integer>> answers = new ArrayList<>();
+            for (String asker : askers) {
+                String cookie = session(asker);
+                Map<String, Object> body = draft(List.of(item("catalogId", "MZK03-000778120", null)));
+                answers.add(executor.submit(() -> client.post().uri("/api/proposals").header("Cookie", cookie)
+                        .contentType(MediaType.APPLICATION_JSON).body(body).exchange()
+                        .returnResult(String.class).getStatus().value()));
+            }
+            for (var answer : answers) {
+                statuses.add(answer.get());
+            }
+        }
+        assertThat(statuses).containsOnly(201);
+        assertThat(dsl.fetchCount(DOCUMENTS, DOCUMENTS.CATALOG_ID.eq("MZK03-000778120"))).isEqualTo(1);
+    }
+
     private Map<String, Object> draft(List<Map<String, Object>> items) {
         Map<String, Object> draft = new LinkedHashMap<>();
         draft.put("items", items);

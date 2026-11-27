@@ -338,10 +338,15 @@ public class ProposalSubmit {
         String unitType = unit == null ? null : unitType(unit);
         String title = mirror.get(CATALOG_MIRROR.TITLE);
         String type = mirror.get(CATALOG_MIRROR.TYPE);
-        dsl.insertInto(DOCUMENTS).set(DOCUMENTS.ID, documentId).set(DOCUMENTS.CATALOG_ID, catalogId)
+        int inserted = dsl.insertInto(DOCUMENTS).set(DOCUMENTS.ID, documentId).set(DOCUMENTS.CATALOG_ID, catalogId)
                 .set(DOCUMENTS.UNIT_TYPE, unitType).set(DOCUMENTS.UNIT_VALUE, unit)
                 .set(DOCUMENTS.TITLE, title).set(DOCUMENTS.TYPE, type).set(DOCUMENTS.SHELF_MARK, (String) null)
+                .onConflictDoNothing()
                 .execute();
+        if (inserted == 0) {
+            // A proposal of the same record made it a moment ago: this one joins that document.
+            return findDocument(catalogId, unit);
+        }
         String instanceId = mirror.get(CATALOG_MIRROR.INSTANCE_ID);
         var instance = dsl.select(PLUGIN_INSTANCES.NAME).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq(instanceId)).fetchOne();
