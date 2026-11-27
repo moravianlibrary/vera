@@ -25,7 +25,10 @@ final class DatabaseUnavailableAdvice {
             if (cause instanceof SQLTransientConnectionException) return true;
             if (cause instanceof SQLException sql) {
                 String state = sql.getSQLState();
-                if (state != null && (state.startsWith("08") || state.equals("55P03") || state.equals("57014"))) {
+                // 08 connection, 53 insufficient resources (disk full, out of memory or connections),
+                // 55P03 lock timeout, 57014 statement timeout.
+                if (state != null && (state.startsWith("08") || state.startsWith("53") || state.equals("55P03")
+                        || state.equals("57014"))) {
                     return true;
                 }
             }
