@@ -136,7 +136,11 @@ tasks.register("pluginPackages") {
 // A small generated seed, not in git, of its own so make load cannot change it under the test.
 val volumeSeed = tasks.register<Exec>("volumeSeed") {
     val seed = rootDir.resolve("../seeds/volume-test.json")
-    onlyIf { !seed.exists() }
+    // Made again whenever the generator or the base seed changes.
+    inputs.dir(rootDir.resolve("../seeds/tools/volume"))
+    inputs.file(rootDir.resolve("../seeds/tools/seed-volume.ts"))
+    inputs.file(rootDir.resolve("../seeds/base.json"))
+    outputs.file(seed)
     workingDir(rootDir.resolve(".."))
     // A small one: the reset is checked, not its speed (make load generates each scale).
     commandLine("bun", "seeds/tools/seed-volume.ts", "--seed", "1", "--scale", "0.01", "--out",

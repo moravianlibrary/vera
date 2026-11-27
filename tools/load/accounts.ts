@@ -16,7 +16,7 @@ type PendingRow = {
   decision: string;
   record: {
     document: { id: string };
-    requests: { existingCopies: unknown[] }[];
+    requests: { existingCopies: unknown[]; checkedAt: string | null }[];
     iterations: { categoryId: string }[];
   };
   suggestion: { categoryId: string } | null;
@@ -134,6 +134,8 @@ if (scenario === "decide-race") {
   const pending = proposals.items
     .filter((row) => row.decision === "Pending")
     .filter((row) => !row.record.requests.some((item) => item.existingCopies?.length))
+    // A proposal whose checks have not answered is refused (proposal.checks_pending), not raced.
+    .filter((row) => row.record.requests.every((item) => item.checkedAt != null))
     .map((row) => ({
       documentId: row.record.document.id,
       categoryId:

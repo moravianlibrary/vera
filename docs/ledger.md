@@ -189,6 +189,13 @@ field errors), and saving an instance refuse it 422 `plugin.config_invalid` with
 the shipped plugins implement it where they parse something (JqCustody, MaterialType,
 ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
 
+### L116: The journey "cancel an item on a running list" fails now and then
+
+`curator/look-after-my-items` step 2 times out after a minute: the drawer's *Cancel…* menu item keeps
+detaching while Playwright clicks it. It failed in the first journey run on `feat/uuid-ids` on
+2026-11-26 and passes in some full runs since, so it predates the night's work. Find what renders
+the open menu again (a parent keyed by changing data, or a refetch replacing the drawer). → frontend.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
@@ -261,6 +268,13 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-11-27
 
+- **L114:** found by `make load`: approvals of one proposal at once take turns (the document's row
+  is locked), so one wins and the rest are refused 409 `proposal.decided` instead of failing on
+  the next attempt's key; an approved proposal asked again answers 409 to those who decide.
+- **L115:** found by `make load`: one document per catalog record and unit
+  (`documents_catalog_unit_key`); simultaneous proposals of one new record meet on one document.
+  The volume generator no longer writes duplicates, and the legacy migration merges its 44
+  duplicate rows into asks on the first document.
 - **L113:** a seed may carry each request's placements and classifier suggestion, and the loader
   writes them instead of asking the paced custody and classifier plugins; the volume generator
   computes them by the fakes' rules and the base seed carries them (a test keeps them agreeing).
