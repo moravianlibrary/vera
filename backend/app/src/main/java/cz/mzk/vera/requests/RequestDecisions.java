@@ -299,8 +299,18 @@ public class RequestDecisions {
     }
 
     private RowResult openRowFor(Caller caller, String documentId) {
+        // ACCESS-one-decision: decisions on one document take turns, so a second one reads the
+        // first as made and is refused, instead of racing it to the next attempt (found by make load).
+        dsl.select(DOCUMENTS.ID).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).forUpdate().fetch();
         DecisionRow row = rowFor(documentId);
         if (row == null) {
+            // Asked, but no ask is pending any more: someone decided it, perhaps a moment ago. Only
+            // those who decide proposals learn that; to others it stays unknown.
+            if (heldAccess.scopesHeldBy(caller.userId()).hasPermission(REQUEST_DECIDE)
+                    && dsl.fetchExists(dsl.selectOne().from(REQUESTS).where(REQUESTS.DOCUMENT_ID.eq(documentId)))) {
+                return RowResult.refused(ActResult.refused(409,
+                        "This proposal has already been decided", "proposal.decided"));
+            }
             return RowResult.refused(ActResult.refused(404, "No proposal for this document", null));
         }
         var scopes = heldAccess.scopesHeldBy(caller.userId());

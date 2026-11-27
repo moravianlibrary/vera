@@ -11,9 +11,12 @@ import static org.assertj.core.api.Assertions.assertThat;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -96,6 +99,29 @@ class RequestDecisionTests {
                 .fetchOne(0, int.class)).isEqualTo(1);
         assertThat(dsl.selectCount().from(REQUEST_STATES).where(REQUEST_STATES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))
                 .fetchOne(0, int.class)).isEqualTo(asks);
+    }
+
+    // ACCESS-one-decision: approvals at once on one proposal give one decision and refusals, never a 500.
+    @Test
+    void simultaneousApprovalsDecideOnceAndRefuseTheRest() throws Exception {
+        String path = "/api/requests/00000016-0000-7000-8000-000000000025/approve";
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        List<Integer> statuses;
+        try (var executor = Executors.newFixedThreadPool(4)) {
+            List<Future<Integer>> answers = new ArrayList<>();
+            for (int i = 0; i < 4; i++) {
+                answers.add(executor.submit(() -> client.post().uri(URI.create(path))
+                        .contentType(MediaType.APPLICATION_JSON).header("Cookie", cookie).body(approval())
+                        .exchange().returnResult(String.class).getStatus().value()));
+            }
+            statuses = new ArrayList<>();
+            for (Future<Integer> answer : answers) {
+                statuses.add(answer.get());
+            }
+        }
+        assertThat(statuses).containsOnly(200, 409).containsOnlyOnce(200);
+        assertThat(dsl.fetchCount(ITERATIONS, ITERATIONS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000025")
+                .and(ITERATIONS.REQUEST_ID.isNotNull()))).isPositive();
     }
 
     @Test
