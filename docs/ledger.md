@@ -228,6 +228,15 @@ field errors), and saving an instance refuse it 422 `plugin.config_invalid` with
 the shipped plugins implement it where they parse something (JqCustody, MaterialType,
 ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
 
+### L113: Loading a generated seed takes minutes at production size
+
+Found on 2026-11-27 while preparing `make load`: resetting to the generated seed spends about
+30 ms per record after the inserts (placements and classifier suggestions per request, derived
+states per document), so 177 documents take 25 s and 18 000 (scale 1) about ten minutes, and the
+load runs at 10×–100× cannot start in reasonable time. The seed loader should place, suggest and
+recompute in batches (set-based SQL or one pass over all records), as the production paths that
+handle many records at once do. → backend.
+
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired

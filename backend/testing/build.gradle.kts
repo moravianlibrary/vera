@@ -138,7 +138,8 @@ val volumeSeed = tasks.register<Exec>("volumeSeed") {
     val seed = rootDir.resolve("../seeds/volume.json")
     onlyIf { !seed.exists() }
     workingDir(rootDir.resolve(".."))
-    commandLine("bun", "seeds/tools/seed-volume.ts", "--seed", "1", "--scale", "1")
+    // A small one: the reset is checked, not its speed (make load generates each scale).
+    commandLine("bun", "seeds/tools/seed-volume.ts", "--seed", "1", "--scale", "0.01")
 }
 
 tasks.named<Test>("test") {
