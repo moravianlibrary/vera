@@ -53,9 +53,11 @@ export type PublicationResult = z.infer<typeof publicationResultSchema>;
 // A page count someone counted: the manual source, above the catalog and the predictor
 // (document-properties.md §4). The one value entered in VERA; entering it runs the checks again.
 // Every other defect is repaired in the catalog and picked up by a recheck (decided 2026-10-06).
-export const pageCountSchema = z.object({
-  pages: z.number().int().positive(),
-});
+export const pageCountSchema = z
+  .object({
+    pages: z.number().int().positive(),
+  })
+  .strict();
 
 export type PageCount = z.infer<typeof pageCountSchema>;
 

@@ -62,13 +62,15 @@ export type AccessIndex = z.infer<typeof accessIndexSchema>;
 
 const nameField = z.string().trim().min(1, "Give it a name");
 
-export const roleDraftSchema = z.object({
-  names: namesSchema,
-  description: z.string().trim(),
-  grants: z.array(grantSchema),
-  proposalBatchLimit: z.number().int().nonnegative().nullable(),
-  proposalDailyLimit: z.number().int().nonnegative().nullable(),
-});
+export const roleDraftSchema = z
+  .object({
+    names: namesSchema,
+    description: z.string().trim(),
+    grants: z.array(grantSchema),
+    proposalBatchLimit: z.number().int().nonnegative().nullable(),
+    proposalDailyLimit: z.number().int().nonnegative().nullable(),
+  })
+  .strict();
 
 export type RoleDraft = z.infer<typeof roleDraftSchema>;
 
@@ -79,10 +81,12 @@ export const recordDraftSchema = z.object({
 
 export type RecordDraft = z.infer<typeof recordDraftSchema>;
 
-export const requestCustodyDraftSchema = z.object({
-  names: namesSchema,
-  description: z.string().trim(),
-});
+export const requestCustodyDraftSchema = z
+  .object({
+    names: namesSchema,
+    description: z.string().trim(),
+  })
+  .strict();
 
 export type CustodyDraft = z.infer<typeof requestCustodyDraftSchema>;
 

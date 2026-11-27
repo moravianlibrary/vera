@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.session.SessionFilter;
+import java.net.URI;
 import java.nio.file.Path;
 import java.time.OffsetDateTime;
 import java.util.Map;
@@ -82,6 +83,63 @@ class ApiBoundaryTests {
                 .jsonPath("$.detail").exists().jsonPath("$.errors[0].pointer").isEqualTo("/username");
         client.get().uri("/api/login?unexpected=yes").exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.errors[0].pointer").isEqualTo("");
+    }
+
+    @Test
+    void rejectsNulCharactersInQueryBeforeController() {
+        client.get().uri(URI.create("/api/login?x=%00"))
+                .exchange().expectStatus().isEqualTo(422).expectHeader().contentType("application/problem+json")
+                .expectBody().jsonPath("$.code").isEqualTo("invalid");
+    }
+
+    @Test
+    void refusesUnrepresentableRetentionAndUnknownSettings() {
+        String cookie = openU3Session();
+        client.put().uri("/api/tasks/retention").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"days\":2.8e14,\"failedDays\":7}").exchange().expectStatus().isEqualTo(422)
+                .expectHeader().contentType("application/problem+json").expectBody()
+                .jsonPath("$.errors[0].pointer").isEqualTo("/days");
+        client.patch().uri("/api/session/settings").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"unexpected\":true}").exchange().expectStatus().isEqualTo(422)
+                .expectBody().jsonPath("$.errors[0].code").isEqualTo("unrecognized_keys");
+    }
+
+    @Test
+    void refusesCustodyWithoutNameAndRoleWithoutGrants() {
+        String cookie = openU3Session();
+        client.post().uri("/api/access/custodies").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"description\":\"\"}").exchange().expectStatus().isEqualTo(422)
+                .expectBody().jsonPath("$.errors[0].pointer").isEqualTo("/names");
+        client.post().uri("/api/access/roles").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"names\":{\"en\":\"Empty\"},\"description\":\"\","
+                        + "\"proposalBatchLimit\":null,\"proposalDailyLimit\":null}")
+                .exchange().expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.errors[0].pointer").isEqualTo("/grants");
+    }
+
+    @Test
+    void refusesFuzzedBodiesAcrossReportedOperations() {
+        String cookie = openU3Session();
+        expectInvalidBody("/api/messages/send?subject=proposal&id=00000016-0000-7000-8000-000000000020",
+                "POST", cookie, "{\"text\":{}}");
+        expectInvalidBody("/api/proposals/lookup", "POST", cookie, "{\"items\":{}}");
+        expectInvalidBody("/api/proposals/record-link", "POST", cookie,
+                "{\"catalogInstanceId\":{},\"link\":\"x\"}");
+        expectInvalidBody("/api/proposals/barcode", "POST", cookie, "{\"\":1}");
+        expectInvalidBody("/api/iterations/00000018-0000-7000-8000-000000000011/page-count",
+                "POST", cookie, "{\"pages\":1e308}");
+        expectInvalidBody("/api/access/custodies/00000004-0000-7000-8000-000000000001", "PUT", cookie,
+                "{\"names\":{\"en\":\"x\"},\"description\":\"\",\"\":1}");
+        expectInvalidBody("/api/access/roles/admin", "PUT", cookie,
+                "{\"names\":{\"en\":\"x\"},\"description\":\"\",\"grants\":[],"
+                        + "\"proposalBatchLimit\":null,\"proposalDailyLimit\":null,\"\":1}");
+    }
+
+    private void expectInvalidBody(String path, String method, String cookie, String body) {
+        var request = method.equals("PUT") ? client.put().uri(path) : client.post().uri(path);
+        request.header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON).body(body)
+                .exchange().expectStatus().isEqualTo(422).expectHeader()
+                .contentType("application/problem+json").expectBody().jsonPath("$.code").isEqualTo("invalid");
     }
 
     @Test
@@ -178,7 +236,7 @@ class ApiBoundaryTests {
                 + "\"proposals\",\"pushDeviceRegister\",\"pushDevices\",\"requestApprove\",\"requestCustodies\","
                 + "\"requestDecline\",\"requestDetail\",\"requestPasswordReset\","
                 + "\"requestWithdraw\",\"requests\",\"resetPassword\",\"roleCreate\",\"roleDelete\","
-                + "\"roleSave\",\"roles\",\"runningTasks\",\"scheduleCreate\",\"scheduleDelete\",\"schedulePause\","
+                + "\"roleImpact\",\"roleSave\",\"roles\",\"runningTasks\",\"scheduleCreate\",\"scheduleDelete\",\"schedulePause\","
                 + "\"scheduleResume\",\"scheduleRun\",\"scheduleSave\",\"schedules\","
                 + "\"sendVerificationAgain\",\"session\",\"settingsGet\","
                 + "\"settingsPatch\",\"signUp\",\"taskCancel\",\"taskDetail\",\"taskLog\",\"taskRerun\","

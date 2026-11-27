@@ -156,10 +156,30 @@ public final class ContractFilter extends OncePerRequestFilter {
             throws IOException {
         boolean multipart = request.getContentType() != null
                 && request.getContentType().toLowerCase(java.util.Locale.ROOT).startsWith("multipart/form-data");
+        if (request.getQueryString() != null && request.getQueryString().indexOf('\0') >= 0) {
+            writeInvalid(response, request, List.of(new Issue("", "invalid_value", "NUL characters are not accepted")));
+            return null;
+        }
+        if (request.getQueryString() != null && Arrays.stream(request.getQueryString().split("&", -1))
+                .anyMatch(part -> !part.isEmpty() && part.startsWith("="))) {
+            writeProblem(response, request, 400, "A query parameter name cannot be empty.");
+            return null;
+        }
+        for (Map.Entry<String, String[]> parameter : request.getParameterMap().entrySet()) {
+            if (parameter.getKey().indexOf('\0') >= 0 || Arrays.stream(parameter.getValue())
+                    .anyMatch(value -> value.indexOf('\0') >= 0)) {
+                writeInvalid(response, request, List.of(new Issue("", "invalid_value", "NUL characters are not accepted")));
+                return null;
+            }
+        }
         if (multipart) {
             return new byte[0];
         }
         for (String queryName : request.getParameterMap().keySet()) {
+            if (queryName.isEmpty()) {
+                writeProblem(response, request, 400, "A query parameter name cannot be empty.");
+                return null;
+            }
             boolean declared = false;
             for (JsonNode parameter : found.operation().node().path("parameters")) {
                 if ("query".equals(parameter.path("in").asString())
@@ -224,15 +244,69 @@ public final class ContractFilter extends OncePerRequestFilter {
                 writeProblem(response, request, 400, "The body is not JSON.");
                 return false;
             }
+            if (containsNul(body)) {
+                writeInvalid(response, request, List.of(new Issue("", "invalid_value", "NUL characters are not accepted")));
+                return false;
+            }
             JsonNode schema = found.operation().node().path("requestBody").path("content")
                     .path("application/json").path("schema");
-            List<Issue> issues = validate(schema, body);
+            if (schema.isMissingNode() && found.operation().node().path("requestBody").path("content")
+                    .has("multipart/form-data")) {
+                writeInvalid(response, request, List.of(new Issue("", "invalid_type",
+                        "Expected multipart/form-data")));
+                return false;
+            }
+            List<Issue> issues = new ArrayList<>(validate(schema, body));
+            validateNamesRefinements(schema, body, "", new HashSet<>(), issues);
             if (!issues.isEmpty()) {
                 writeInvalid(response, request, issues);
                 return false;
             }
         }
         return true;
+    }
+
+    private void validateNamesRefinements(JsonNode schema, JsonNode value, String pointer, Set<String> resolving,
+            List<Issue> issues) {
+        if (schema == null || schema.isMissingNode()) return;
+        if (schema.has("$ref")) {
+            String ref = schema.path("$ref").asString();
+            if (!resolving.add(ref)) return;
+            validateNamesRefinements(document.at(ref.substring(1)), value, pointer, resolving, issues);
+            resolving.remove(ref);
+            return;
+        }
+        if (schema.path("x-vera-refined").asBoolean()
+                && schema.path("properties").has("cs") && schema.path("properties").has("en")
+                && value.isObject() && !value.hasNonNull("cs") && !value.hasNonNull("en")) {
+            issues.add(new Issue(pointer, "custom", "Give it a name in at least one language"));
+        }
+        if (schema.path("type").asString().equals("object") && value.isObject()) {
+            schema.path("properties").properties().forEach(entry -> {
+                if (value.has(entry.getKey())) validateNamesRefinements(entry.getValue(), value.path(entry.getKey()),
+                        pointer + "/" + entry.getKey(), resolving, issues);
+            });
+        } else if (schema.path("type").asString().equals("array") && value.isArray()) {
+            for (int i = 0; i < value.size(); i++) validateNamesRefinements(schema.path("items"), value.get(i),
+                    pointer + "/" + i, resolving, issues);
+        }
+        for (String branch : List.of("anyOf", "oneOf", "allOf")) {
+            JsonNode branches = schema.path(branch);
+            if (branches.isArray()) branches.forEach(child -> validateNamesRefinements(child, value, pointer, resolving, issues));
+        }
+    }
+
+    private boolean containsNul(JsonNode node) {
+        if (node.isString()) return node.asString().indexOf('\0') >= 0;
+        if (node.isArray()) {
+            for (JsonNode child : node) if (containsNul(child)) return true;
+        }
+        if (node.isObject()) {
+            for (Map.Entry<String, JsonNode> entry : node.properties()) {
+                if (entry.getKey().indexOf('\0') >= 0 || containsNul(entry.getValue())) return true;
+            }
+        }
+        return false;
     }
 
     private void runAndCheckAnswer(HttpServletRequest request, HttpServletResponse response, FilterChain chain,
@@ -283,6 +357,8 @@ public final class ContractFilter extends OncePerRequestFilter {
 
     private List<Issue> validate(JsonNode schemaNode, JsonNode value) {
         if (schemaNode == null || schemaNode.isMissingNode()) return List.of();
+        Issue unsupportedNumber = unsupportedNumber(value, "");
+        if (unsupportedNumber != null) return List.of(unsupportedNumber);
         try {
             JsonNode resolved = resolve(schemaNode, new HashSet<>());
             Schema schema = registry.getSchema(resolved);
@@ -304,6 +380,25 @@ public final class ContractFilter extends OncePerRequestFilter {
         } catch (RuntimeException exception) {
             throw new IllegalStateException("Could not validate OpenAPI schema " + schemaNode, exception);
         }
+    }
+
+    private Issue unsupportedNumber(JsonNode value, String pointer) {
+        if (value.isNumber() && value.decimalValue().abs().compareTo(java.math.BigDecimal.valueOf(Long.MAX_VALUE)) > 0) {
+            return new Issue(pointer, "too_big", "Number is outside the supported range");
+        }
+        if (value.isArray()) {
+            for (int i = 0; i < value.size(); i++) {
+                Issue issue = unsupportedNumber(value.get(i), pointer + "/" + i);
+                if (issue != null) return issue;
+            }
+        } else if (value.isObject()) {
+            for (Map.Entry<String, JsonNode> entry : value.properties()) {
+                Issue issue = unsupportedNumber(entry.getValue(), pointer + "/"
+                        + entry.getKey().replace("~", "~0").replace("/", "~1"));
+                if (issue != null) return issue;
+            }
+        }
+        return null;
     }
 
     // Recordings carry Zod's wording, so translate schema keywords from their schema values.

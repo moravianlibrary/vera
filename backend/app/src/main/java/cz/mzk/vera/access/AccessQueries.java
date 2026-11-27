@@ -456,6 +456,53 @@ public class AccessQueries {
         return result;
     }
 
+    @SuppressWarnings("unchecked")
+    public Map<String, Object> roleImpact(String roleId) {
+        Map<String, Object> role = role(roleId);
+        if (role == null) return null;
+        List<Map<String, Object>> holders = new ArrayList<>();
+        for (String userId : dsl.select(USERS.ID).from(USERS).orderBy(USERS.POSITION).fetch(USERS.ID)) {
+            Map<String, Object> user = user(userId);
+            List<String> held = new ArrayList<>((List<String>) user.get("handRoleIds"));
+            for (Map<String, Object> mapped : (List<Map<String, Object>>) user.get("mappedRoles")) {
+                held.add((String) mapped.get("roleId"));
+            }
+            if (!held.contains(roleId)) continue;
+            held.removeIf(roleId::equals);
+            holders.add(Map.of("userId", userId, "keptRoleIds", held.stream().distinct().toList()));
+        }
+        List<Map<String, Object>> mappings = identityInstances.all().stream().flatMap(instance -> {
+            var identity = instance.accessInstance();
+            List<Map<String, Object>> found = new ArrayList<>();
+            if (roleId.equals(identity.defaultRoleId())) {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("instanceId", identity.id()); item.put("claim", null); found.add(item);
+            }
+            identity.mappings().stream().filter(mapping -> roleId.equals(mapping.roleId())).forEach(mapping -> {
+                Map<String, Object> item = new LinkedHashMap<>();
+                item.put("instanceId", identity.id()); item.put("claim", mapping.claim()); found.add(item);
+            });
+            return found.stream();
+        }).toList();
+        boolean leavesNoManager = true;
+        for (String userId : dsl.select(USERS.ID).from(USERS).orderBy(USERS.POSITION).fetch(USERS.ID)) {
+            Map<String, Object> user = user(userId);
+            if (user.get("suspendedAt") != null) continue;
+            List<String> kept = new ArrayList<>((List<String>) user.get("handRoleIds"));
+            for (Map<String, Object> mapped : (List<Map<String, Object>>) user.get("mappedRoles")) {
+                kept.add((String) mapped.get("roleId"));
+            }
+            kept.removeIf(roleId::equals);
+            boolean hasManager = kept.stream().map(this::role).filter(java.util.Objects::nonNull)
+                    .flatMap(candidate -> ((List<Grant>) candidate.get("grants")).stream())
+                    .anyMatch(grant -> grant.permission().equals("access.manage"));
+            if (hasManager) { leavesNoManager = false; break; }
+        }
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("holders", holders); result.put("mappings", mappings); result.put("leavesNoManager", leavesNoManager);
+        return result;
+    }
+
     private List<String> ruleIdsForCustody(String custodyId) {
         return dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.SETTINGS)
                 .from(PLUGIN_INSTANCES.join(PLUGIN_IMPLEMENTATIONS)

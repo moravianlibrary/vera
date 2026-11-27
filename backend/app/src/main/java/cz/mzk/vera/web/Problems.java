@@ -11,7 +11,7 @@ import org.springframework.http.ResponseEntity;
 public final class Problems {
     private static final Map<Integer, ProblemKind> KINDS = Map.of(
             400, new ProblemKind("bad_request", "Bad request"),
-            401, new ProblemKind(null, "Not signed in"),
+            401, new ProblemKind("unauthenticated", "Not signed in"),
             403, new ProblemKind("forbidden", "Forbidden"),
             404, new ProblemKind("not_found", "Not found"),
             405, new ProblemKind("method_not_allowed", "Method not allowed"),

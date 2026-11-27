@@ -72,6 +72,25 @@ class AccessTests {
     }
 
     @Test
+    void roleImpactMatchesBaseAccessFixture() {
+        client.get().uri("/api/access/roles/admin/impact")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.holders.length()").isEqualTo(1)
+                .jsonPath("$.holders[0].userId").isEqualTo("00000001-0000-7000-8000-000000000003")
+                .jsonPath("$.holders[0].keptRoleIds[0]").isEqualTo("staff")
+                .jsonPath("$.mappings.length()").isEqualTo(0)
+                .jsonPath("$.leavesNoManager").isEqualTo(true);
+    }
+
+    private String session(String userId) {
+        String cookie = client.post().uri("/_engine/sessions").contentType(org.springframework.http.MediaType.APPLICATION_JSON)
+                .body(Map.of("userId", userId)).exchange().expectStatus().isOk().expectBody()
+                .returnResult().getResponseHeaders().getFirst("Set-Cookie");
+        return cookie.substring(0, cookie.indexOf(';'));
+    }
+
+    @Test
     void projectsGroupsForRecordedPerson() {
         assertThat(queries.user("00000001-0000-7000-8000-000000000004")).containsEntry("groupIds", List.of("00000003-0000-7000-8000-000000000003"));
     }
