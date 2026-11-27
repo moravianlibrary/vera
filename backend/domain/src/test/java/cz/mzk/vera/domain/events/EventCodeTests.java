@@ -16,6 +16,9 @@ class EventCodeTests {
     void matchesContractCatalogueInOrder() throws Exception {
         String contractDir = System.getenv("VERA_CONTRACT_DIR");
         if (contractDir == null) {
+            contractDir = System.getProperty("vera.contract.dir");
+        }
+        if (contractDir == null) {
             contractDir = Path.of("../contract").toAbsolutePath().toString();
         }
         Path catalogue = Path.of(contractDir, "events/catalogue.json");

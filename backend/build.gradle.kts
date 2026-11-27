@@ -1,10 +1,47 @@
+buildscript {
+    repositories { gradlePluginPortal() }
+    dependencies { classpath("info.solidsoft.gradle.pitest:gradle-pitest-plugin:1.19.0") }
+}
+
 allprojects {
     group = "cz.mzk.vera"
     version = "0.1.0-SNAPSHOT"
 }
 
+val mutationModules = setOf(
+    "domain",
+    "plugins:aleph-oai-catalog-adapter",
+    "plugins:kramerius-registry",
+    "plugins:priority-then-mix",
+    "plugins:jq-custody",
+    "plugins:material-type",
+    "plugins:shelf-mark-to-size",
+    "plugins:smtp-mailer",
+    "plugins:mailto-message",
+)
+
+tasks.register("pitest") {
+    group = "verification"
+    description = "Run mutation tests on the domain and shipped plugins."
+    dependsOn(mutationModules.map { project(":$it").tasks.named("pitest") })
+}
+
 subprojects {
     plugins.withId("java") {
+        if (path.removePrefix(":") in mutationModules) {
+            apply(plugin = "info.solidsoft.pitest")
+            extensions.configure<info.solidsoft.gradle.pitest.PitestPluginExtension> {
+                junit5PluginVersion.set("1.2.3")
+                outputFormats.set(setOf("HTML", "XML"))
+                timestampedReports.set(false)
+                // PIT's minions do not inherit the test task's properties and environment.
+                jvmArgs.set(listOf(
+                    "-Dvera.domain.cases=" + rootDir.resolve("../domain/cases").canonicalPath,
+                    "-Dvera.contract.dir=" + rootDir.resolve("../contract").canonicalPath,
+                ))
+            }
+        }
+
         extensions.configure<JavaPluginExtension> {
             toolchain.languageVersion.set(JavaLanguageVersion.of(25))
         }

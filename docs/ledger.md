@@ -266,7 +266,10 @@ Decided on 2026-11-26. Beside [L105](#l105-chaos-and-load-tests):
   not XML or JSON) fed to every parser end in the plugin API's outcomes (*unavailable*,
   *refused*), never an unexpected exception.
 - Locust is not used: k6 (L105) covers load.
-→ backend, deployment.
+Built 2026-11-26 (L106a): `make fuzz`. Built 2026-11-27 (L106c): `make mutation` (PIT on the domain
+and the shipped plugins, Stryker on `domain/` and `contract/src/queries/`, a dated summary). First
+scores: PIT domain 84 %, Stryker contract queries 31 % (the queries are mostly exercised by client
+tests, which Stryker does not run). → backend, deployment.
 
 ## For the frontend, the backend and deployment
 
