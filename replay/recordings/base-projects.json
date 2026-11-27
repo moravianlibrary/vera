@@ -2453,7 +2453,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -2915,7 +2915,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -3047,7 +3047,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -3065,7 +3065,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -5564,7 +5564,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -6026,7 +6026,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -6158,7 +6158,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -6176,7 +6176,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -7338,7 +7338,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -7800,7 +7800,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -7932,7 +7932,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -7950,7 +7950,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -9629,7 +9629,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -10091,7 +10091,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -10223,7 +10223,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -10241,7 +10241,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -11466,7 +11466,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -11928,7 +11928,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -12060,7 +12060,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -12078,7 +12078,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -13744,7 +13744,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-                        "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+                        "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
                       },
                       "firstSeenAt": "<time>"
                     }
@@ -14206,7 +14206,7 @@
                       },
                       "internalText": {
                         "en": "MARC 260$c reads \"190u-191u\"; neither bound resolves.",
-                        "cs": "MARC 260$c reads \"190u-191u\"; neither bound resolves."
+                        "cs": "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez."
                       },
                       "firstSeenAt": "<time>"
                     },
@@ -14338,7 +14338,7 @@
                     },
                     "internalText": {
                       "en": "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-                      "cs": "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty."
+                      "cs": "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let."
                     },
                     "foundAt": "<time>"
                   },
@@ -14356,7 +14356,7 @@
                       },
                       "internalText": {
                         "en": "MARC 041$a absent; 008/35-37 reads \"und\".",
-                        "cs": "MARC 041$a absent; 008/35-37 reads \"und\"."
+                        "cs": "MARC 041$a chybí; 008/35-37 obsahuje „und“."
                       },
                       "firstSeenAt": "<time>"
                     }

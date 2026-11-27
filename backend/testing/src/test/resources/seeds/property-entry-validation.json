@@ -24,15 +24,18 @@
               "rules": [
                 {
                   "code": "R03",
-                  "label": "title well-formed"
+                  "label": { "en": "title well-formed", "cs": "název má správný tvar" }
                 },
                 {
                   "code": "R07",
-                  "label": "publication year resolvable"
+                  "label": { "en": "publication year resolvable", "cs": "rok vydání lze určit" }
                 },
                 {
                   "code": "R11",
-                  "label": "extent matches what was delivered",
+                  "label": {
+                    "en": "extent matches what was delivered",
+                    "cs": "rozsah odpovídá dodanému dokumentu"
+                  },
                   "reads": ["page_count", "size"]
                 }
               ],
@@ -46,12 +49,22 @@
               {
                 "key": "severity",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": { "en": "Severity", "cs": "Závažnost" },
+                "help": {
+                  "en": "Configure severity for this plugin.",
+                  "cs": "Nastavte položku závažnost pro tento zásuvný modul."
+                }
               },
               {
                 "key": "rules",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": { "en": "Rules", "cs": "Pravidla" },
+                "help": {
+                  "en": "Configure rules for this plugin.",
+                  "cs": "Nastavte položku pravidla pro tento zásuvný modul."
+                }
               }
             ]
           }

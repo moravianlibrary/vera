@@ -161,8 +161,8 @@ public class FakeIngest {
 
     private Map<String, List<String>> properties(JsonNode iteration, JsonNode custom, String instanceId) {
         Map<String, List<String>> result = fields();
-        JsonNode values = iteration == null ? custom == null ? null : custom.path("properties")
-                : iteration.path("properties");
+        JsonNode values = custom != null && custom.has("properties") ? custom.path("properties")
+                : iteration == null ? null : iteration.path("properties");
         if (values == null || !values.isArray()) {
             return result;
         }
@@ -188,8 +188,8 @@ public class FakeIngest {
     private Map<String, List<String>> validation(JsonNode iteration, JsonNode custom, String instanceId,
             String catalogId) {
         Map<String, List<String>> result = fields();
-        JsonNode defects = iteration == null ? custom == null ? null : custom.path("defects")
-                : iteration.path("defects");
+        JsonNode defects = custom != null && custom.has("defects") ? custom.path("defects")
+                : iteration == null ? null : iteration.path("defects");
         List<String> repaired = repairs.getOrDefault(catalogId, List.of());
         if (defects != null && defects.isArray()) {
             for (JsonNode defect : defects) {
@@ -211,7 +211,7 @@ public class FakeIngest {
         Map<String, List<String>> result = fields();
         JsonNode restriction = iteration == null ? custom == null ? null : custom.path("restriction")
                 : iteration.path("restriction");
-        if (restriction != null && !restriction.isNull()) {
+        if (restriction != null && !restriction.isMissingNode() && !restriction.isNull()) {
             add(result, "findingRule", restriction.path("rule").asString());
             add(result, "findingForbidden", "true");
             add(result, "findingUntil", nullable(restriction.path("until")));

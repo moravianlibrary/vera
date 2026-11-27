@@ -33,7 +33,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         },
         internalText: {
           en: 'MARC 260$c reads "19uu"; publication year cannot be resolved.',
-          cs: 'MARC 260$c reads "19uu"; publication year cannot be resolved.',
+          cs: "MARC 260$c obsahuje „19uu“; rok vydání nelze určit.",
         },
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
@@ -189,7 +189,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
       },
       internalText: {
         en: "Binding unstable; conservation report 2026/114 prohibits handling until restored.",
-        cs: "Vazba je nestabilní; restaurátorská zpráva 2026/114 zakazuje manipulaci do opravy.",
+        cs: "Vazba je nestabilní; konzervační zpráva 2026/114 zakazuje manipulaci do restaurování.",
       },
       foundAt: "2026-04-02T09:00:00Z",
     },
@@ -338,7 +338,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         },
         internalText: {
           en: 'MARC 245$a contains an unbalanced bracket: "Dějiny Velehradu [díl I".',
-          cs: 'MARC 245$a contains an unbalanced bracket: "Dějiny Velehradu [díl I".',
+          cs: "MARC 245$a obsahuje neuzavřenou závorku: „Dějiny Velehradu [díl I“.",
         },
         firstSeenAt: "2026-06-19T09:00:00Z",
       },
@@ -473,7 +473,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         },
         internalText: {
           en: 'MARC 260$c reads "190u-191u"; neither bound resolves.',
-          cs: 'MARC 260$c reads "190u-191u"; neither bound resolves.',
+          cs: "MARC 260$c obsahuje „190u-191u“; nelze určit ani jednu mez.",
         },
         firstSeenAt: "2026-06-21T09:00:00Z",
       },
@@ -518,7 +518,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
       },
       internalText: {
         en: "Editor-in-chief died 1961: protected until 2031 under the 70-year rule.",
-        cs: "Šéfredaktor zemřel roku 1961: ochrana trvá do roku 2031 podle sedmdesátileté lhůty.",
+        cs: "Šéfredaktor zemřel v roce 1961: chráněno do roku 2031 podle pravidla 70 let.",
       },
       foundAt: "2026-06-21T09:00:00Z",
     },
@@ -536,7 +536,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         },
         internalText: {
           en: 'MARC 041$a absent; 008/35-37 reads "und".',
-          cs: 'MARC 041$a absent; 008/35-37 reads "und".',
+          cs: "MARC 041$a chybí; 008/35-37 obsahuje „und“.",
         },
         firstSeenAt: "2026-06-20T09:00:00Z",
       },
@@ -646,7 +646,7 @@ const attempts: readonly Omit<Iteration, "properties">[] = [
         },
         internalText: {
           en: 'MARC 260$c changed upstream from "1906" to "190-?"; the year no longer resolves.',
-          cs: 'MARC 260$c changed upstream from "1906" to "190-?"; the year no longer resolves.',
+          cs: "MARC 260$c se v katalogu změnilo z „1906“ na „190-?“; rok už nelze určit.",
         },
         firstSeenAt: "2026-06-24T09:00:00Z",
       },

@@ -164,14 +164,15 @@ final class GeneratorAlgorithm {
     private static void take(GenerateInput.PoolItem item, GenerateInput.Leaf covers, boolean advisor,
             PluginContext context, List<GenerateAnswer.Pick> picks, Set<String> picked,
             Map<String, Integer> got, int[] total) {
-        String why = reason(item, covers);
+        Map<String, String> why = reason(item, covers);
         if (advisor) {
             Map<String, List<String>> fields = Wire.fields();
             Wire.put(fields, "iterationId", item.iteration().id());
-            why = Wire.first(Wire.send(context, "advisorReasons", fields), "why");
-            if (why == null) {
-                why = "Fits the mix.";
+            String advisorWhy = Wire.first(Wire.send(context, "advisorReasons", fields), "why");
+            if (advisorWhy == null) {
+                advisorWhy = "Fits the mix.";
             }
+            why = Map.of("en", advisorWhy, "cs", "Odpovídá skladbě.");
         }
         picks.add(new GenerateAnswer.Pick(item.iteration().id(), why));
         picked.add(item.iteration().id());
@@ -179,13 +180,15 @@ final class GeneratorAlgorithm {
         got.merge(item.iteration().categoryId(), item.pages(), Integer::sum);
     }
 
-    private static String reason(GenerateInput.PoolItem item, GenerateInput.Leaf covers) {
+    private static Map<String, String> reason(GenerateInput.PoolItem item, GenerateInput.Leaf covers) {
         String day = LocalDate.parse(item.askedAt().substring(0, 10)).format(DAY);
         String reason = item.iteration().priority() + " priority · asked " + day;
+        String czech = item.iteration().priority() + " priorita · požádáno " + day;
         if (covers != null && !covers.category().id().equals(item.iteration().categoryId())) {
             reason += " · covers " + covers.category().name();
+            czech += " · pokrývá " + covers.category().name();
         }
-        return reason;
+        return Map.of("en", reason, "cs", czech);
     }
 
     private static ShortfallCause cause(double missing, Double share, boolean allowed, boolean supply) {

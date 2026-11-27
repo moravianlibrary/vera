@@ -25,6 +25,7 @@ const role = {
   grants: [],
   proposalBatchLimit: 10,
   proposalDailyLimit: 300,
+  listItemLimit: null,
 };
 const record = { name: "Recording record", description: "" };
 const custody = { names: { cs: "Záznamová úschova", en: "Recording custody" }, description: "" };

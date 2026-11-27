@@ -120,7 +120,7 @@ class RealPluginIntegrationTests {
                     new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null, null, null, null, null),
                     new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Periodical", null))).orElseThrow();
             assertThat(answer.category().id()).isEqualTo("00000005-0000-7000-8000-000000000022");
-            assertThat(answer.why()).isEqualTo("Document type: Periodical");
+            assertThat(answer.why()).isEqualTo(Map.of("en", "Document type: Periodical", "cs", "Typ dokumentu: Periodical"));
         }
 
         verifySigned(packages.resolve("shelf-mark-to-size-1.1.0.jar"));
@@ -173,8 +173,11 @@ class RealPluginIntegrationTests {
                     .containsExactly("00000018-0000-7000-8000-000000000030",
                             "00000018-0000-7000-8000-000000000031");
             assertThat(answer.picks()).extracting(GenerateAnswer.Pick::why)
-                    .containsExactly(Map.of("en", generated.path("picks").get(0).path("reason").path("en").asString()),
-                            Map.of("en", generated.path("picks").get(1).path("reason").path("en").asString()));
+                    .containsExactly(
+                            Map.of("en", generated.path("picks").get(0).path("reason").path("en").asString(),
+                                    "cs", generated.path("picks").get(0).path("reason").path("cs").asString()),
+                            Map.of("en", generated.path("picks").get(1).path("reason").path("en").asString(),
+                                    "cs", generated.path("picks").get(1).path("reason").path("cs").asString()));
         }
     }
 

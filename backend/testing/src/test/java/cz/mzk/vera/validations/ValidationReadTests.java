@@ -249,7 +249,22 @@ class ValidationReadTests {
     }
 
     private JsonNode canonical(JsonNode value) throws Exception {
-        return mapper.readTree(value.toString().replace(".000Z", "Z"));
+        return canonicalize(mapper.readTree(value.toString().replace(".000Z", "Z")));
+    }
+
+    private JsonNode canonicalize(JsonNode value) {
+        if (value.isArray()) {
+            var array = mapper.createArrayNode();
+            value.forEach(item -> array.add(canonicalize(item)));
+            return array;
+        }
+        if (value.isObject()) {
+            var object = mapper.createObjectNode();
+            value.properties().stream().sorted(Map.Entry.comparingByKey())
+                    .forEach(entry -> object.set(entry.getKey(), canonicalize(entry.getValue())));
+            return object;
+        }
+        return value;
     }
 
     private boolean hasFacetValue(JsonNode facets, String value) {

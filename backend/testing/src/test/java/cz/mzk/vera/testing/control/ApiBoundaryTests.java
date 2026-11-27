@@ -200,7 +200,7 @@ class ApiBoundaryTests {
                 + "\"categories\",\"categoryCreate\",\"categoryCustody\",\"categoryDelete\","
                 + "\"categoryImpact\",\"categoryIndex\",\"categoryRefine\",\"categorySave\",\"confirmEmail\","
                 + "\"custodyCreate\",\"custodyDelete\",\"custodyImpact\",\"custodyMembers\",\"custodySave\","
-                + "\"digitizationListCreate\",\"digitizationListPool\",\"digitizationLists\",\"documentDetail\","
+                + "\"digitizationListCreate\",\"digitizationListIntake\",\"digitizationListPool\",\"digitizationLists\",\"documentDetail\","
                 + "\"documentRelink\",\"documents\",\"groupCreate\",\"groupMembers\",\"groupSave\",\"groups\","
                 + "\"hookCreate\",\"hookDelete\",\"hookDeliveryDiscard\","
                 + "\"hookDeliveryRetry\",\"hookPause\",\"hookPreview\",\"hookResume\","

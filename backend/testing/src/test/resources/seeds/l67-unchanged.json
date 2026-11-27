@@ -151,11 +151,11 @@
             "subject": "260$c",
             "publicText": {
               "en": "Publication year is unclear on the record.",
-              "cs": "Publication year is unclear on the record."
+              "cs": "Rok vydání v záznamu není jasný."
             },
             "internalText": {
               "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-              "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+              "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
             },
             "firstSeenAt": "2026-06-19T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
@@ -328,22 +328,42 @@
               {
                 "key": "base_url",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": { "en": "Base URL", "cs": "Základní URL" },
+                "help": {
+                  "en": "Configure base url for this plugin.",
+                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                }
               },
               {
                 "key": "protocol",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": { "en": "Protocol", "cs": "Protokol" },
+                "help": {
+                  "en": "Configure protocol for this plugin.",
+                  "cs": "Nastavte položku protokol pro tento zásuvný modul."
+                }
               },
               {
                 "key": "timeout",
                 "isSecret": false,
-                "isRequired": true
+                "isRequired": true,
+                "label": { "en": "Timeout", "cs": "Časový limit" },
+                "help": {
+                  "en": "Configure timeout for this plugin.",
+                  "cs": "Nastavte položku časový limit pro tento zásuvný modul."
+                }
               },
               {
                 "key": "search",
                 "isSecret": false,
-                "isRequired": false
+                "isRequired": false,
+                "label": { "en": "Search", "cs": "Hledání" },
+                "help": {
+                  "en": "Configure search for this plugin.",
+                  "cs": "Nastavte položku hledání pro tento zásuvný modul."
+                }
               }
             ]
           }

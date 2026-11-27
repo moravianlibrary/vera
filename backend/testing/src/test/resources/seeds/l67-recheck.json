@@ -151,11 +151,11 @@
             "subject": "260$c",
             "publicText": {
               "en": "Publication year is unclear on the record.",
-              "cs": "Publication year is unclear on the record."
+              "cs": "Rok vydání v záznamu není jasný."
             },
             "internalText": {
               "en": "MARC 260$c reads \"19uu\"; publication year cannot be resolved.",
-              "cs": "MARC 260$c reads \"19uu\"; publication year cannot be resolved."
+              "cs": "MARC 260$c obsahuje „19uu“; rok vydání nelze určit."
             },
             "firstSeenAt": "2026-06-19T09:00:00Z",
             "instanceId": "00000010-0000-7000-8000-000000000009"
