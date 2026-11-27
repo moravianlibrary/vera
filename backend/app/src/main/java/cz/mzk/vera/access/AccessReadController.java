@@ -117,5 +117,14 @@ final class AccessReadController {
         return ResponseEntity.ok(impact);
     }
 
+    @GetMapping("/api/access/roles/{id}/impact")
+    ResponseEntity<?> roleImpact(HttpServletRequest request, @PathVariable String id) {
+        Caller caller = guard.callerOf(request);
+        ResponseEntity<?> refusal = guard.requireManage(caller);
+        if (refusal != null) return refusal;
+        Map<String, Object> impact = queries.roleImpact(id);
+        return impact == null ? Problems.response(404, "No such role") : ResponseEntity.ok(impact);
+    }
+
     record CustodyMembers(List<String> userIds, List<String> groupIds) {}
 }

@@ -79,7 +79,9 @@ export const proposalCheckSchema = z.discriminatedUnion("kind", [
 
 export type ProposalCheck = z.infer<typeof proposalCheckSchema>;
 
-export const proposalLookupSchema = z.object({ items: z.array(proposalItemSchema).min(1) });
+export const proposalLookupSchema = z
+  .object({ items: z.array(proposalItemSchema).min(1) })
+  .strict();
 
 export const proposalDraftSchema = z.object({
   items: z
@@ -129,10 +131,12 @@ export const catalogHitSchema = z.object({
 
 export type CatalogHit = z.infer<typeof catalogHitSchema>;
 
-export const recordLinkSchema = z.object({
-  catalogInstanceId: z.string(),
-  link: z.string().trim().min(1),
-});
+export const recordLinkSchema = z
+  .object({
+    catalogInstanceId: z.string(),
+    link: z.string().trim().min(1),
+  })
+  .strict();
 
 export type RecordLink = z.infer<typeof recordLinkSchema>;
 

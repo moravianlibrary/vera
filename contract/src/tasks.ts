@@ -186,8 +186,8 @@ export type Run = z.infer<typeof runSchema>;
 
 // Runs are removed after this many days, failed and cancelled ones after the second.
 export const retentionSchema = z.object({
-  days: z.number().int().min(7),
-  failedDays: z.number().int().min(7),
+  days: z.number().int().min(7).max(3650),
+  failedDays: z.number().int().min(7).max(3650),
 });
 
 export type Retention = z.infer<typeof retentionSchema>;

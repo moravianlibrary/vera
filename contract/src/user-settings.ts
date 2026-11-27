@@ -56,7 +56,7 @@ export const userSettingsSchema = z.object({
 export type UserSettings = z.infer<typeof userSettingsSchema>;
 
 // A change names only what it changes: each view it names replaces that view's entry.
-export const userSettingsChangeSchema = userSettingsSchema.partial();
+export const userSettingsChangeSchema = userSettingsSchema.partial().strict();
 
 export type UserSettingsChange = z.infer<typeof userSettingsChangeSchema>;
 

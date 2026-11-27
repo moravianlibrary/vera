@@ -74,10 +74,12 @@ export const messageHandOffSchema = z.object({
 export type MessageHandOff = z.infer<typeof messageHandOffSchema>;
 
 // Refusals: message.not_sending, message.unreachable, message.refused.
-export const sendMessageBodySchema = z.object({
-  // Both optional so a missing one answers its own refusal code, not the contract's.
-  channelId: z.uuid().optional(),
-  text: z.string().max(4000).optional(),
-});
+export const sendMessageBodySchema = z
+  .object({
+    // Both optional so a missing one answers its own refusal code, not the contract's.
+    channelId: z.uuid().optional(),
+    text: z.string().max(4000).optional(),
+  })
+  .strict();
 
 export const sendMessageResponseSchema = z.object({ reachedIds: z.array(z.uuid()) });

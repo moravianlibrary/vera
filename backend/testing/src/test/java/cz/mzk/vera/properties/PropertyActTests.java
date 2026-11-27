@@ -60,6 +60,15 @@ class PropertyActTests {
     }
 
     @Test
+    void propertyEntryRejectsNulBeforePersistence() {
+        client.post().uri("/api/properties").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"key\":\"nul_key\",\"draft\":{\"name\":\"bad\\u0000name\",\"kind\":\"text\",\"scope\":\"document\"}}")
+                .exchange().expectStatus().isEqualTo(422).expectHeader().contentType("application/problem+json")
+                .expectBody().jsonPath("$.code").isEqualTo("invalid");
+    }
+
+    @Test
     void definesSavesAndDeletesAPropertyWithAuditEvents() throws Exception {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         Map<String, Object> draft = draft("Archive note", "text", null, false, "document", 100);
