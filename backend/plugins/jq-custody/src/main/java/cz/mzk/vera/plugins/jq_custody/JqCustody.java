@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.custody.Custody;
+import cz.mzk.vera.plugin.custody.CustodyRefused;
 import cz.mzk.vera.plugin.custody.PlaceAnswer;
 import cz.mzk.vera.plugin.custody.PlaceInput;
 import cz.mzk.vera.plugin.records.Document;
@@ -36,8 +37,8 @@ public final class JqCustody implements Custody {
             query.apply(scope, jsonInput(input), results::add);
             boolean matches = results.stream().anyMatch(value -> value.isBoolean() && value.booleanValue());
             return new PlaceAnswer(matches ? List.of(input.custodyId()) : List.of());
-        } catch (JsonQueryException exception) {
-            throw new IllegalArgumentException("Could not evaluate custody expression.", exception);
+        } catch (JsonQueryException | IllegalArgumentException exception) {
+            throw new CustodyRefused("plugin.config_invalid", "Could not evaluate custody expression.");
         }
     }
 

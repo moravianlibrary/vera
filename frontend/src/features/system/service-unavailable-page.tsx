@@ -4,12 +4,18 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { SystemPage } from "./system-page";
 
-export function ServiceUnavailablePage({ onRetry }: { onRetry: () => void }) {
+export function ServiceUnavailablePage({
+  onRetry,
+  outage = false,
+}: {
+  onRetry: () => void;
+  outage?: boolean;
+}) {
   const { t } = useTranslation("system");
   return (
     <SystemPage
       title={t("unavailable.title")}
-      text={t("unavailable.text")}
+      text={t(outage ? "unavailable.outage" : "unavailable.text")}
       actions={<Button onClick={onRetry}>{t("action.tryAgain")}</Button>}
     />
   );
