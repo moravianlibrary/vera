@@ -6,6 +6,7 @@ import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
@@ -66,7 +67,6 @@ class ValidationReadTests {
     void recordedValidationReadsMatch(String callsJson) throws Exception {
         JsonNode calls = mapper.readTree(callsJson);
         Map<String, String> cookies = new HashMap<>();
-        Map<String, String> ids = new LinkedHashMap<>();
         for (JsonNode call : calls) {
             String path = call.path("path").asString();
             String userId = call.path("as").asString();
@@ -79,12 +79,10 @@ class ValidationReadTests {
                 continue;
             }
             JsonNode actual = mapper.readTree(body);
-            JsonNode masked = mapper.valueToTree(maskValue(actual, ids));
+            JsonNode masked = mapper.valueToTree(maskValue(actual, new LinkedHashMap<>()));
             if (path.startsWith("/api/validations")) {
                 if (call.has("body")) {
-                    JsonNode recorded = mapper.readTree(call.path("body").toString()
-                            .replace("pi9:", "00000010-0000-7000-8000-000000000009:")
-                            .replace("pi10:", "00000010-0000-7000-8000-000000000010:"));
+                    JsonNode recorded = Recorded.resolve(call.path("body"), actual);
                     assertThat(canonical(masked)).isEqualTo(canonical(mapper.valueToTree(
                             maskValue(recorded, new LinkedHashMap<>()))));
                 } else if (call.has("code")) {

@@ -146,7 +146,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R07:260$c",
+            "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "Publication year is unclear on the record.",

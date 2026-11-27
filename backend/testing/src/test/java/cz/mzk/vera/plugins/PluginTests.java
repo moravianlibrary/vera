@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.AUDIT_OUTBOX;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -208,8 +209,8 @@ class PluginTests {
 
     @Test
     void savesKeepingBlankSecretsAndDeletesWithoutDeletingRuns() throws Exception {
-        assertThat(send(call("save-and-delete-plugin-instance", 0), adminCookie))
-                .isEqualTo(call("save-and-delete-plugin-instance", 0).path("body"));
+        assertRecordedPluginRead(send(call("save-and-delete-plugin-instance", 0), adminCookie),
+                call("save-and-delete-plugin-instance", 0).path("body"));
         assertThat(send(call("save-and-delete-plugin-instance", 2), adminCookie).path("code").asString())
                 .isEqualTo("invalid");
         send(call("save-and-delete-plugin-instance", 3), adminCookie);
@@ -217,8 +218,8 @@ class PluginTests {
                 .exchange().expectStatus().isNoContent().expectBody(String.class)
                 .returnResult().getResponseBody();
         assertThat(deleted).isNullOrEmpty();
-        assertThat(send(call("save-and-delete-plugin-instance", 5), adminCookie))
-                .isEqualTo(call("save-and-delete-plugin-instance", 5).path("body"));
+        assertRecordedPluginRead(send(call("save-and-delete-plugin-instance", 5), adminCookie),
+                call("save-and-delete-plugin-instance", 5).path("body"));
         assertThat(send(call("save-and-delete-plugin-instance", 6), adminCookie).path("code").asString())
                 .isEqualTo("plugin.predefined");
         assertAuditCodes(List.of("plugin_instance.configured", "plugin_instance.configured",
@@ -244,7 +245,7 @@ class PluginTests {
             if (call.has("code")) {
                 assertThat(actual.path("code").asString()).isEqualTo(call.path("code").asString());
             } else {
-                assertThat(actual).isEqualTo(call.path("body"));
+                assertRecordedPluginRead(actual, call.path("body"));
             }
         }
         assertAuditCodes(List.of("plugin_instance.created", "plugin_instance.created", "plugin_instance.disabled",
@@ -388,7 +389,7 @@ class PluginTests {
     }
 
     private void assertRecordedPluginRead(JsonNode actual, JsonNode expected) {
-        JsonNode normalized = expected.deepCopy();
+        JsonNode normalized = Recorded.resolve(expected, actual);
         normalizeLegacyStrings(normalized);
         normalizeGeneratedIds(actual, normalized);
         assertThat(actual).isEqualTo(normalized);

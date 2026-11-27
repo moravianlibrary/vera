@@ -3,6 +3,7 @@ package cz.mzk.vera.plugins;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.pluginhost.PluginSignatures;
 import java.nio.file.Files;
@@ -67,7 +68,7 @@ class PluginPackageTests {
                 .put("signer", "VERA test plugin");
         assertThat(java.util.UUID.fromString(uploaded.path("id").asString()).version()).isEqualTo(7);
         ((ObjectNode) expected).put("id", uploaded.path("id").asString());
-        assertThat(uploaded).isEqualTo(expected);
+        assertThat(uploaded).isEqualTo(Recorded.resolve(expected, uploaded));
         client.post().uri("/api/plugin-implementations/uploads/" + uploaded.path("id").asString() + "/install").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.versions[0].version").isEqualTo("3.2.0");
@@ -76,11 +77,13 @@ class PluginPackageTests {
                 .isEqualTo("3.2.0");
         JsonNode preview = json(client.get().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade").header("Cookie", adminCookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
-        assertThat(preview).isEqualTo(recordingCall("GET", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200));
+        assertThat(preview).isEqualTo(Recorded.resolve(
+                recordingCall("GET", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200), preview));
         JsonNode moved = json(client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
-        assertThat(moved).isEqualTo(recordingCall("POST", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200));
+        assertThat(moved).isEqualTo(Recorded.resolve(
+                recordingCall("POST", "/api/plugin-instances/00000010-0000-7000-8000-000000000009/upgrade", 200), moved));
         List<String> auditCodes = new java.util.ArrayList<>();
         for (String record : jdbc.queryForList("SELECT record::text FROM audit_outbox ORDER BY id", String.class)) {
             auditCodes.add(mapper.readTree(record).path("code").asString());

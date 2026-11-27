@@ -2,6 +2,7 @@ package cz.mzk.vera.tasks;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
@@ -61,7 +62,7 @@ class SchedulesTests {
         JsonNode actual = mapper.readTree(client.get().uri(URI.create("/api/schedules?range=day"))
                 .header("Cookie", session("00000001-0000-7000-8000-000000000003")).header("Accept-Language", "en").exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
-        assertThat(actual).isEqualTo(expected);
+        assertThat(actual).isEqualTo(Recorded.resolve(expected, actual));
         assertThat(actual.path("schedules").get(7).path("source").path("kind").asString())
                 .isEqualTo("repeat");
     }

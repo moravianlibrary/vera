@@ -248,9 +248,12 @@ public class TasksQueries {
 
     private boolean matches(Record row, Map<String, String> query, Instant now) {
         String search = query.get("q");
-        if (search != null && !search.isBlank() && !row.get(RUNS.WHAT).toLowerCase().contains(search.trim().toLowerCase())
-                && !row.get(RUNS.ID).toLowerCase().contains(search.trim().toLowerCase())) {
-            return false;
+        if (search != null && !search.isBlank()) {
+            String needle = search.trim().toLowerCase();
+            if (!row.get(RUNS.WHAT).toLowerCase().contains(needle) && !row.get(RUNS.ID).toLowerCase().contains(needle)
+                    && !"t-%d".formatted(row.get(RUNS.NUMBER)).contains(needle)) {
+                return false;
+            }
         }
         if (!listMatches(query.get("state"), row.get(RUNS.STATE))) {
             return false;

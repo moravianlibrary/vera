@@ -8,6 +8,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.fakes.FakeRecords;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
@@ -84,7 +85,7 @@ class TasksTests {
                 } else {
                     JsonNode actual = mapper.readTree(response.getResponseBody());
                     if (call.path("status").asInt() == 200) {
-                        assertJson(call.path("body"), actual, path);
+                        assertJson(Recorded.resolve(call.path("body"), actual), actual, path);
                     } else if (call.path("body").has("detail")) {
                         assertThat(actual.path("detail").asString()).as(path)
                                 .isEqualTo(call.path("body").path("detail").asString());

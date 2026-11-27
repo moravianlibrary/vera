@@ -13,7 +13,7 @@ journey("reader/follow", ({ step, as, api, clock }) => {
         startsOn: "2026-06-25",
         endsOn: "2026-07-02",
         targetPages: 1,
-        memberIds: ["IT4"],
+        memberIds: ["00000018-0000-7000-8000-000000000004"],
       },
     });
     if (created.status() !== 201) {
@@ -69,9 +69,12 @@ journey("reader/follow", ({ step, as, api, clock }) => {
       );
     }
     const publisher = await api("admin");
-    const published = await publisher.post("/api/iterations/IT4/publish", {
-      data: { link: "https://www.digitalniknihovna.cz/mzk/uuid/it4" },
-    });
+    const published = await publisher.post(
+      "/api/iterations/00000018-0000-7000-8000-000000000004/publish",
+      {
+        data: { link: "https://www.digitalniknihovna.cz/mzk/uuid/it4" },
+      },
+    );
     if (!published.ok()) {
       throw new Error(`Publishing IT4 failed (${published.status()}): ${await published.text()}`);
     }

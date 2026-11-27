@@ -47,7 +47,7 @@ journey("cross-role/from-ask-to-scan", ({ step, as, api, clock, runJobs, outbox 
         instance.configuration.expr === '.document.type == "Periodical"' &&
         instance.settings?.kind === "Custody",
     );
-    expect(periodicalsCustody?.settings?.custodyId).toBe("pc1");
+    expect(periodicalsCustody?.settings?.custodyId).toBe("00000004-0000-7000-8000-000000000001");
     const existingRequests = new Set(seed.collections.requests.map(({ documentId }) => documentId));
     const existingVolumes = new Set(
       seed.collections.documents

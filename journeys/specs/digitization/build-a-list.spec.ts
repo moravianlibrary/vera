@@ -121,7 +121,7 @@ journey("digitization/build-a-list", ({ step, as, api, clock, outbox }) => {
     await future.click();
     await expect(page.getByText(/Blocked since listing/)).toBeVisible();
     const detailResponse = await (await api("dig-curator")).get(
-      "/api/digitization-lists/L-2026-015",
+      "/api/digitization-lists/00000015-0000-7000-8000-000002026015",
     );
     if (!detailResponse.ok()) {
       throw new Error(

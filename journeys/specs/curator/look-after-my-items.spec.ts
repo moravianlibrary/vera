@@ -21,7 +21,7 @@ journey("curator/look-after-my-items", ({ step, as, api }) => {
 
   step(2, "cancel an item on a running list", async () => {
     // L-2026-014 is the running Periodicals list in the base seed.
-    listId = "L-2026-014";
+    listId = "00000015-0000-7000-8000-000002026014";
     await page.reload();
     await expect(page.getByRole("button", { name: /Hlas Moravy/ })).toBeVisible();
     await page.getByRole("button", { name: /Hlas Moravy/ }).click();

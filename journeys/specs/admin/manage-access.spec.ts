@@ -98,14 +98,20 @@ journey("admin/manage-access", ({ step, as, api }) => {
     await page.getByRole("menuitem", { name: "Delete…" }).click();
     const dialog = page.getByRole("dialog");
     await expect(dialog.getByText(/5 open proposals in it lose this custody/)).toBeVisible();
-    const impactResponse = await (await api("admin")).get("/api/access/custodies/pc2/impact");
+    const impactResponse = await (await api("admin")).get(
+      "/api/access/custodies/00000004-0000-7000-8000-000000000002/impact",
+    );
     expect(impactResponse.ok()).toBeTruthy();
     const impact = (await impactResponse.json()) as {
       openCount: number;
       toFallbackCount: number;
       ruleIds: string[];
     };
-    expect(impact).toMatchObject({ openCount: 5, toFallbackCount: 0, ruleIds: ["pi34"] });
+    expect(impact).toMatchObject({
+      openCount: 5,
+      toFallbackCount: 0,
+      ruleIds: ["00000010-0000-7000-8000-000000000034"],
+    });
     await expect(dialog.getByText(/in no other custody and land in the Fallback/)).toHaveCount(0);
     await expect(
       dialog.getByText(

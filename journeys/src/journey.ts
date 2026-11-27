@@ -25,11 +25,11 @@ type JourneyBody = (tools: {
 }) => void;
 
 const people: Record<Role, string> = {
-  reader: "u5",
-  staff: "u4",
-  curator: "u8",
-  "dig-curator": "u2",
-  admin: "u3",
+  reader: "00000001-0000-7000-8000-000000000005",
+  staff: "00000001-0000-7000-8000-000000000004",
+  curator: "00000001-0000-7000-8000-000000000008",
+  "dig-curator": "00000001-0000-7000-8000-000000000002",
+  admin: "00000001-0000-7000-8000-000000000003",
 };
 const backend = process.env.VERA_JOURNEYS_BACKEND ?? "http://127.0.0.1:8091";
 const baseURL = process.env.VERA_JOURNEYS_URL ?? "http://127.0.0.1:5290";

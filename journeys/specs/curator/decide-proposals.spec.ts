@@ -53,7 +53,7 @@ journey("curator/decide-proposals", ({ step, as }) => {
   });
 
   step(7, "open a Moravica proposal without a decision", async () => {
-    await page.goto("/requests?id=D22");
+    await page.goto("/requests?id=00000016-0000-7000-8000-000000000022");
     await expect(page.getByText("This request is no longer within your reach")).toBeVisible();
     await expect(page.getByRole("button", { name: "Approve…", exact: true })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Decline…", exact: true })).toHaveCount(0);

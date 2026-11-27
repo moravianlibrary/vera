@@ -143,7 +143,7 @@ journey("cross-role/a-funded-project", ({ step, as, api, runJobs }) => {
     await expect(admin.getByRole("heading", { name: "Grant funded scanning" })).toBeVisible();
     await expect(admin.getByText("Approved", { exact: true })).toHaveCount(2);
     await expect(admin.getByText("High", { exact: true }).first()).toBeVisible();
-    await admin.goto("/requests?id=D24");
+    await admin.goto("/requests?id=00000016-0000-7000-8000-000000000024");
     await expect(admin.getByText(/rescan/i)).toBeVisible();
   });
 

@@ -6349,7 +6349,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R07:260$c",
+            "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "Publication year is unclear on the record.",
@@ -6435,7 +6435,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R02:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R02:pages",
             "ruleCode": "R02",
             "subject": "pages",
             "publicText": "The page count on file differs from the catalogue.",
@@ -6446,7 +6446,7 @@
         ],
         "verdicts": [
           {
-            "defectKeys": ["pi9:R02:pages"],
+            "defectKeys": ["00000010-0000-7000-8000-000000000009:R02:pages"],
             "verdict": "Approved",
             "actorId": "00000001-0000-7000-8000-000000000001",
             "at": "2026-06-20T14:02:00Z",
@@ -6679,7 +6679,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R03:245$a",
+            "key": "00000010-0000-7000-8000-000000000009:R03:245$a",
             "ruleCode": "R03",
             "subject": "245$a",
             "publicText": "The title on the record needs checking.",
@@ -6688,7 +6688,7 @@
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
           {
-            "key": "pi10:R01:041$a",
+            "key": "00000010-0000-7000-8000-000000000010:R01:041$a",
             "ruleCode": "R01",
             "subject": "041$a",
             "publicText": "The language of the item is not recorded.",
@@ -6720,7 +6720,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R01:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R01:pages",
             "ruleCode": "R01",
             "subject": "pages",
             "publicText": "No page count could be established.",
@@ -6731,7 +6731,7 @@
         ],
         "verdicts": [
           {
-            "defectKeys": ["pi9:R01:pages"],
+            "defectKeys": ["00000010-0000-7000-8000-000000000009:R01:pages"],
             "verdict": "Denied",
             "actorId": "00000001-0000-7000-8000-000000000001",
             "at": "2026-06-20T09:00:00Z",
@@ -6761,7 +6761,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R11:300$a",
+            "key": "00000010-0000-7000-8000-000000000009:R11:300$a",
             "ruleCode": "R11",
             "subject": "300$a",
             "publicText": "The extent recorded does not match what was scanned.",
@@ -6808,7 +6808,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R07:260$c",
+            "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "The publication years are unclear on the record.",
@@ -6817,7 +6817,7 @@
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
           {
-            "key": "pi9:R04:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R04:pages",
             "ruleCode": "R04",
             "subject": "pages",
             "publicText": "The page count looks unusually high for the years covered.",
@@ -6857,7 +6857,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi10:R01:041$a",
+            "key": "00000010-0000-7000-8000-000000000010:R01:041$a",
             "ruleCode": "R01",
             "subject": "041$a",
             "publicText": "The language of the item is not recorded.",
@@ -6911,7 +6911,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R03:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R03:pages",
             "ruleCode": "R03",
             "subject": "pages",
             "publicText": "The page count is an estimate, not a count.",
@@ -6943,7 +6943,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R03:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R03:pages",
             "ruleCode": "R03",
             "subject": "pages",
             "publicText": "The page count is an estimate, not a count.",
@@ -6952,7 +6952,7 @@
             "instanceId": "00000010-0000-7000-8000-000000000009"
           },
           {
-            "key": "pi9:R07:260$c",
+            "key": "00000010-0000-7000-8000-000000000009:R07:260$c",
             "ruleCode": "R07",
             "subject": "260$c",
             "publicText": "The publication year is unclear on the record.",
@@ -6963,7 +6963,7 @@
         ],
         "verdicts": [
           {
-            "defectKeys": ["pi9:R03:pages"],
+            "defectKeys": ["00000010-0000-7000-8000-000000000009:R03:pages"],
             "verdict": "Approved",
             "actorId": "00000001-0000-7000-8000-000000000001",
             "at": "2026-06-18T10:20:00Z",
@@ -6993,7 +6993,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R01:record",
+            "key": "00000010-0000-7000-8000-000000000009:R01:record",
             "ruleCode": "R01",
             "subject": "record",
             "publicText": "The catalogue record for this volume could not be found.",
@@ -7174,7 +7174,7 @@
         "cancellation": null,
         "defects": [
           {
-            "key": "pi9:R02:pages",
+            "key": "00000010-0000-7000-8000-000000000009:R02:pages",
             "ruleCode": "R02",
             "subject": "pages",
             "publicText": "The page count does not match the catalog.",

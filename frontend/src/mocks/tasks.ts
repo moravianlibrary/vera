@@ -164,7 +164,9 @@ function predicatesOf(query: RunQuery, now: Date) {
     predicates.push({
       field: "search",
       matches: (run) =>
-        run.what.toLocaleLowerCase().includes(search) || run.id.toLowerCase().includes(search),
+        run.what.toLocaleLowerCase().includes(search) ||
+        run.id.toLowerCase().includes(search) ||
+        run.number.toLowerCase().includes(search),
     });
   }
 

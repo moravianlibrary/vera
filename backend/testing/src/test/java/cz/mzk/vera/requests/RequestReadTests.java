@@ -12,6 +12,7 @@ import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
@@ -78,7 +79,7 @@ class RequestReadTests {
                 || path.contains("?batch=") || path.contains("?source=")) {
             assertRecordedIdFilter(path, mapper.readTree(expectedBody), actual);
         } else {
-            assertThat(canonical(actual)).isEqualTo(canonical(mapper.readTree(expectedBody)));
+            assertThat(canonical(actual)).isEqualTo(canonical(Recorded.resolve(mapper.readTree(expectedBody), actual)));
         }
     }
 
@@ -165,7 +166,7 @@ class RequestReadTests {
         }
         assertThat(expected).isNotNull();
         JsonNode detail = get("/api/requests/00000016-0000-7000-8000-000000000020", session("00000001-0000-7000-8000-000000000003"));
-        assertThat(canonical(detail.path("row"))).isEqualTo(canonical(expected));
+        assertThat(canonical(detail.path("row"))).isEqualTo(canonical(Recorded.resolve(expected, detail.path("row"))));
         assertThat(detail.path("canDecide").asBoolean()).isTrue();
         assertThat(detail.path("row").path("record").path("requests").size()).isEqualTo(4);
         Set<String> causes = new HashSet<>();

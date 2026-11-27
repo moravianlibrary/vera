@@ -13,7 +13,7 @@ journey("digitization/generate-for-an-intention", ({ step, as, api }) => {
         name: "NDK Periodika catch-up",
         description: "Catch up the periodicals scanning plan.",
         funding: { kind: "any" },
-        scopeCategoryId: "c2",
+        scopeCategoryId: "00000005-0000-7000-8000-000000000002",
         scopeConditions: [],
         countsFrom: "2026-01-01",
         endsOn: "2026-12-31",

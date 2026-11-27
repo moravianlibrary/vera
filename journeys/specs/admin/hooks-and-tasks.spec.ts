@@ -37,7 +37,7 @@ journey("admin/hooks-and-tasks", ({ step, as }) => {
     await expect(detail.getByText("2 deliveries gave up")).toBeVisible();
     await expect(detail.getByRole("button", { name: "Retry" })).toHaveCount(3);
     await detail
-      .getByText("IT7", { exact: true })
+      .getByText("00000018-0000-7000-8000-000000000007", { exact: true })
       .locator("xpath=../..")
       .getByRole("button", { name: "Retry" })
       .click();
@@ -57,16 +57,17 @@ journey("admin/hooks-and-tasks", ({ step, as }) => {
 
   step(4, "retry failed additions in their batch", async () => {
     for (const batch of [
-      { id: "B-0138", title: "Zemědělské listy", attempts: "4" },
+      { id: "00000014-0000-7000-8000-000000000138", title: "Zemědělské listy", attempts: "4" },
       {
-        id: "B-0141",
+        id: "00000014-0000-7000-8000-000000000141",
+        number: "B-0141",
         name: "proposals-2026-06-19.csv",
         title: "Brno — plán regulace",
         attempts: "2",
       },
     ]) {
       await page.goto("/documents?group=batch");
-      if (batch.id === "B-0138") {
+      if (batch.id === "00000014-0000-7000-8000-000000000138") {
         await page.getByRole("searchbox", { name: "Search documents" }).fill(batch.title);
         await page.getByRole("button", { name: /Zemědělské listy/ }).click();
         const detail = page.getByRole("complementary", { name: batch.title });
@@ -79,7 +80,8 @@ journey("admin/hooks-and-tasks", ({ step, as }) => {
         continue;
       }
 
-      const group = page.getByText(batch.id, { exact: true }).locator("xpath=../../..");
+      if (batch.number === undefined) throw new Error("The multi-item batch has no number");
+      const group = page.getByText(batch.number, { exact: true }).locator("xpath=../../..");
       if (batch.name === undefined) throw new Error("The multi-item batch has no name");
       await expect(group).toContainText(batch.name);
       const retry = group.getByRole("button", { name: "Retry the failed one" });

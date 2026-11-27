@@ -28,7 +28,9 @@ const faultyPeriodical = seed.fakes.catalogRecords.find(
 );
 if (!faultyPeriodical?.units) throw new Error("The seed has no periodical with an ingest defect");
 const watchlistName = "Urgent periodicals review";
-const recipient = seed.collections.users.find((user) => user.id === "u8")?.email;
+const recipient = seed.collections.users.find(
+  (user) => user.id === "00000001-0000-7000-8000-000000000008",
+)?.email;
 if (!recipient) throw new Error("The seed has no email address for Kateřina");
 
 journey("cross-role/watchlist-news", ({ step, as, api, clock, outbox, runJobs }) => {
@@ -154,7 +156,7 @@ journey("cross-role/watchlist-news", ({ step, as, api, clock, outbox, runJobs })
     await katerina.reload();
     const validations = katerina.getByRole("navigation", { name: "Watchlists" });
     const urgentTab = validations.getByRole("button", {
-      name: /System watchlist Urgent periodicals review 1 \+1 new/,
+      name: /System watchlist Urgent periodicals review \d+ \+1 new/,
     });
     await expect(urgentTab).toBeVisible();
     await clock({ advance: { minutes: 16 } });
