@@ -51,7 +51,7 @@ import {
 } from "@vera/domain/events";
 import { scopeOfIteration } from "@vera/domain/iterations";
 import { can, hasPermission, isWithinScope, scopesOf } from "@vera/domain/permissions";
-import { scopeOfProject } from "@vera/domain/projects";
+import { isProjectMember, scopeOfProject } from "@vera/domain/projects";
 import type { PropertyValues } from "@vera/domain/properties";
 import { isRestricted, validationOf } from "@vera/domain/status";
 import type { RecordStore } from "@vera/domain/store";
@@ -84,7 +84,15 @@ export function queryDocuments(
     .map((record) => redact(store, record, session, audience));
 
   const fields = audienceFields[audience];
-  const valuesOf = fieldValuesOf(store, userId);
+  const memberProjectIds =
+    audience === "public"
+      ? new Set(
+          store.projects
+            .filter((project) => isProjectMember(project, userId, session.groupIds))
+            .map((project) => project.id),
+        )
+      : null;
+  const valuesOf = fieldValuesOf(store, userId, memberProjectIds);
   // DOC-property-filter: a property is filtered on where it is read, against the current attempt.
   const properties = filterablePropertiesOf(store, session, audience === "public");
   const predicates = [
@@ -320,7 +328,8 @@ const audienceFields = {
     "existingCopies",
     "askerIds",
   ],
-  public: ["statuses"],
+  // ACCESS-project-members: a requester filters by the projects they are on.
+  public: ["statuses", "projectIds"],
 } as const satisfies Record<Audience, readonly DocumentListField[]>;
 
 type FieldValues = Record<DocumentListField, (record: DocumentRecord) => readonly string[]>;
@@ -405,7 +414,11 @@ function matchesSearch(record: DocumentRecord, search: string): boolean {
 // ---------------------------------------------------------------- facets
 
 // The values a record holds for each field; a record can hold several, or none.
-function fieldValuesOf(store: RecordStore, userId: string): FieldValues {
+function fieldValuesOf(
+  store: RecordStore,
+  userId: string,
+  memberProjectIds: ReadonlySet<string> | null,
+): FieldValues {
   const ofCurrent =
     <Value extends string>(stateOf: (iteration: Iteration) => Value) =>
     (record: DocumentRecord): Value[] => {
@@ -432,6 +445,16 @@ function fieldValuesOf(store: RecordStore, userId: string): FieldValues {
       categoryLineageOf(store.categories, iteration.categoryId),
     ),
     projectIds: (record) => {
+      // A requester sees only the projects they are on, from the asks made for them.
+      if (memberProjectIds !== null) {
+        return [
+          ...new Set(
+            askersOf(record)
+              .map((request) => request.projectId)
+              .filter((id): id is string => id !== null && memberProjectIds.has(id)),
+          ),
+        ];
+      }
       const projectId = projectIdOf(record);
       return projectId === null ? [] : [projectId];
     },

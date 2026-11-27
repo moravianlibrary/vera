@@ -14516,7 +14516,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000001",
+                  "count": 7
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -78031,7 +78036,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -80301,7 +80311,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -81266,7 +81281,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 2
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -82047,7 +82067,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -84481,7 +84506,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -84761,7 +84791,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []
@@ -85018,7 +85053,12 @@
               "forbidden": [],
               "cancelled": [],
               "categoryIds": [],
-              "projectIds": [],
+              "projectIds": [
+                {
+                  "value": "00000006-0000-7000-8000-000000000008",
+                  "count": 3
+                }
+              ],
               "priorities": [],
               "existingCopies": [],
               "askerIds": []

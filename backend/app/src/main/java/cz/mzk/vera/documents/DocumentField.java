@@ -92,7 +92,7 @@ enum DocumentField {
             case CANCELLED -> currentBoolean(search.cancelled(), ITERATIONS.CANCELLATION_CAUSE, false);
             case CATEGORY_IDS -> categoryCondition(dsl, search.categoryIds(), categories);
             case PROJECT_IDS -> audience == Audience.PUBLIC
-                ? publicProjectCondition(search.projectIds(), held)
+                ? publicProjectCondition(search.projectIds(), held, callerId)
                 : currentDocumentValue(search.projectIds(), DOCUMENT_STATES.PROJECT_ID);
             case PRIORITIES -> currentIterationValue(search.priorities(), ITERATIONS.PRIORITY);
             case EXISTING_COPIES -> currentDocumentValue(search.existingCopies(),
@@ -106,16 +106,23 @@ enum DocumentField {
         };
     }
 
-    private Condition publicProjectCondition(List<String> wanted, HeldScopes held) {
+    // ACCESS-project-members: a requester filters their own asks by the projects they are on.
+    private Condition publicProjectCondition(List<String> wanted, HeldScopes held, String callerId) {
         if (wanted.isEmpty()) {
             return DSL.noCondition();
         }
         List<String> memberProjects = wanted.stream().filter(held.projectIds()::contains).toList();
-        return memberProjects.isEmpty() ? DSL.falseCondition()
-            : currentRequestValue(memberProjects, REQUESTS.PROJECT_ID);
+        if (memberProjects.isEmpty()) {
+            return DSL.falseCondition();
+        }
+        return exists(selectOne().from(REQUESTS.join(REQUEST_STATES)
+            .on(REQUEST_STATES.REQUEST_ID.eq(REQUESTS.ID)))
+            .where(REQUESTS.DOCUMENT_ID.eq(DOCUMENTS.ID).and(REQUEST_STATES.IS_ASKER.isTrue())
+                .and(REQUESTS.REQUESTER_ID.eq(callerId)).and(REQUESTS.PROJECT_ID.in(memberProjects))));
     }
 
-    FacetSource facetSource(DSLContext dsl, String callerId, List<Category> categories, HeldScopes held) {
+    FacetSource facetSource(DSLContext dsl, String callerId, List<Category> categories, HeldScopes held,
+            Audience audience) {
         Select<Record3<String, String, Integer>> values = switch (this) {
             case STATUSES -> {
                 yield dsl.select(REQUEST_STATES.DOCUMENT_ID, REQUEST_STATES.PUBLIC_STATUS, inline(0))
@@ -144,8 +151,14 @@ enum DocumentField {
                 .from(DOCUMENT_STATES.join(ITERATIONS)
                     .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)));
             case CATEGORY_IDS -> categoryValues(dsl, categories);
-            case PROJECT_IDS -> dsl.select(DOCUMENT_STATES.DOCUMENT_ID, DOCUMENT_STATES.PROJECT_ID, inline(0))
-                .from(DOCUMENT_STATES).where(DOCUMENT_STATES.PROJECT_ID.isNotNull());
+            // ACCESS-project-members: a member without project.read sees only the projects they are on.
+            case PROJECT_IDS -> audience == Audience.PUBLIC
+                ? dsl.selectDistinct(REQUESTS.DOCUMENT_ID, REQUESTS.PROJECT_ID, inline(0))
+                    .from(REQUESTS.join(REQUEST_STATES).on(REQUEST_STATES.REQUEST_ID.eq(REQUESTS.ID)))
+                    .where(REQUEST_STATES.IS_ASKER.isTrue().and(REQUESTS.REQUESTER_ID.eq(callerId))
+                        .and(REQUESTS.PROJECT_ID.in(held.projectIds())))
+                : dsl.select(DOCUMENT_STATES.DOCUMENT_ID, DOCUMENT_STATES.PROJECT_ID, inline(0))
+                    .from(DOCUMENT_STATES).where(DOCUMENT_STATES.PROJECT_ID.isNotNull());
             case PRIORITIES -> dsl.select(DOCUMENT_STATES.DOCUMENT_ID, ITERATIONS.PRIORITY, inline(0))
                 .from(DOCUMENT_STATES.join(ITERATIONS)
                     .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)));

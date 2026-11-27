@@ -171,7 +171,7 @@ public class DocumentQueries {
                 .where(documentReach.and(filters(search, audience, callerId, categories,
                     field.facetName(), held, today)));
             facets.put(field.facetName(), facetQueries.count(
-                field.facetSource(dsl, callerId, categories, held), matching, false).values());
+                field.facetSource(dsl, callerId, categories, held, audience), matching, false).values());
         }
         return facets;
     }
