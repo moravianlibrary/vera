@@ -126,7 +126,7 @@ public class SeedReader {
     private JsonNode convertEmbeddedIds(JsonNode node, String key) {
         if (node.isObject()) {
             var object = (tools.jackson.databind.node.ObjectNode) node;
-            for (var field : node.properties().toList()) {
+            for (var field : new ArrayList<>(node.properties())) {
                 if (!List.of("code", "rule", "ruleCode", "externalId").contains(field.getKey())) {
                     object.set(field.getKey(), convertEmbeddedIds(field.getValue(), field.getKey()));
                 }

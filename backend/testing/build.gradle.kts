@@ -133,8 +133,16 @@ tasks.register("pluginPackages") {
     }
 }
 
+// The generated volume seed is not in git; ControlEndpointTests resets to it.
+val volumeSeed = tasks.register<Exec>("volumeSeed") {
+    val seed = rootDir.resolve("../seeds/volume.json")
+    onlyIf { !seed.exists() }
+    workingDir(rootDir.resolve(".."))
+    commandLine("bun", "seeds/tools/seed-volume.ts", "--seed", "1", "--scale", "1")
+}
+
 tasks.named<Test>("test") {
-    dependsOn("pluginPackages", ":plugins:packages")
+    dependsOn("pluginPackages", ":plugins:packages", volumeSeed)
     systemProperty("vera.plugin.packages", project(":plugins").layout.buildDirectory.dir("packages")
         .get().asFile.absolutePath)
 }

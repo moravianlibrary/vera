@@ -77,16 +77,19 @@ export function addValidation(random: Random, iterations: any[], staff: string[]
           instanceId: uuid(`pi${1000}`),
           ruleCode: code,
           subject,
-          publicText: pick(
-            random,
-            copy[
-              { DIFF: "different", MISSING: "missing", EXTRA: "extra" }[kind] as
-                | "different"
-                | "missing"
-                | "extra"
-            ],
-          ),
-          internalText: `MARC ${subject} differs from ${source}.`,
+          // Generated texts are English only; a viewer in another language falls back to it.
+          publicText: {
+            en: pick(
+              random,
+              copy[
+                { DIFF: "different", MISSING: "missing", EXTRA: "extra" }[kind] as
+                  | "different"
+                  | "missing"
+                  | "extra"
+              ],
+            ),
+          },
+          internalText: { en: `MARC ${subject} differs from ${source}.` },
           firstSeenAt: at.toISOString(),
         });
       } while (keys.has(defect.key));
