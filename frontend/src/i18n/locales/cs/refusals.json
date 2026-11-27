@@ -171,5 +171,10 @@
   "list.member_unknown": "Tato položka není k dispozici.",
   "hook.already_paused": "Hook je už pozastaven.",
   "schedule.already_paused": "Plán je už pozastaven.",
-  "iteration.not_digitized": "Ještě není digitalizováno."
+  "iteration.not_digitized": "Ještě není digitalizováno.",
+  "export.profile_kind": "Tento exportní profil tyto záznamy nebere.",
+  "export.too_large": "Export překračuje limit počtu řádků podle vaší role.",
+  "hook.channel_files": "Tento doručovací kanál neumí přenášet soubory.",
+  "hook.export_profile": "Vyberte zapnutý exportní profil.",
+  "hook.export_profile_kind": "Tento exportní profil nebere to, čeho se událost týká."
 }

@@ -171,5 +171,10 @@
   "list.member_unknown": "This item is not available.",
   "hook.already_paused": "It is already paused.",
   "schedule.already_paused": "It is already paused.",
-  "iteration.not_digitized": "It is not digitized yet."
+  "iteration.not_digitized": "It is not digitized yet.",
+  "export.profile_kind": "This export profile does not take these records.",
+  "export.too_large": "This export exceeds your role's row limit.",
+  "hook.channel_files": "This delivery channel cannot carry files.",
+  "hook.export_profile": "Choose an enabled export profile.",
+  "hook.export_profile_kind": "This export profile does not take what the event is about."
 }

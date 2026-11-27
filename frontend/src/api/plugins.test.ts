@@ -109,6 +109,8 @@ describe("getPluginIndex", () => {
       "SftpDrop",
       "SmtpMailer",
       "GmailAccountMailer",
+      "CsvExport",
+      "XlsxExport",
     ];
     const keptNames: string[] = [];
     expect(
