@@ -4,6 +4,10 @@ COPY package.json bun.lock ./
 COPY frontend/ frontend/
 COPY contract/ contract/
 COPY domain/ domain/
+# The mock reads the plugin descriptors and the base seed, the one source of their texts (L97).
+COPY backend/plugins/ backend/plugins/
+COPY backend/testing/fakes/ backend/testing/fakes/
+COPY seeds/ seeds/
 RUN bun install --frozen-lockfile
 ARG VITE_DEFAULT_LOCALE=cs
 # The telemetry endpoint is read when the page loads, from /telemetry.json (docker/telemetry.sh).

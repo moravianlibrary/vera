@@ -7,3 +7,5 @@
 **/*.log
 **/*.pid
 .git
+seeds/volume.json
+frontend/public/seeds/
