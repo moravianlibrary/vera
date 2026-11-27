@@ -1,0 +1,30 @@
+{
+  "$schema": "https://stryker-mutator.io/schema/stryker-config.json",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "bun test contract/src/queries"
+  },
+  "mutate": ["contract/src/queries/**/*.ts", "!contract/src/queries/**/*.test.ts"],
+  "reporters": ["clear-text", "html", "json"],
+  "jsonReporter": {
+    "fileName": "contract/reports/mutation/mutation.json"
+  },
+  "tempDirName": "contract/.stryker-tmp",
+  "concurrency": 2,
+  "htmlReporter": {
+    "fileName": "contract/reports/mutation/mutation.html"
+  },
+  "ignorePatterns": [
+    "/*",
+    "!/contract",
+    "!/domain",
+    "!/package.json",
+    "!/bun.lock",
+    "!/tsconfig*.json",
+    "!/bunfig.toml",
+    "/contract/reports",
+    "/contract/.stryker-tmp",
+    "/domain/reports",
+    "/domain/.stryker-tmp"
+  ]
+}

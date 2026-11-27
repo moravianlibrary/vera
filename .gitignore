@@ -21,6 +21,11 @@ frontend/public/seeds/
 journeys/test-results/
 journeys/playwright-report/
 /tools/chaos/out/
+/tools/mutation/out/
+/domain/.stryker-tmp/
+/contract/.stryker-tmp/
+/domain/reports/mutation/
+/contract/reports/mutation/
 backend/.gradle-home/
 backend/.gradle/
 backend/**/build/

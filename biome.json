@@ -17,7 +17,10 @@
       "!replay/recordings",
       "!contract/plugin/**",
       "!contract/events/**",
-      "!frontend/public/mockServiceWorker.js"
+      "!frontend/public/mockServiceWorker.js",
+      "!**/reports/mutation",
+      "!**/.stryker-tmp",
+      "!tools/mutation/out"
     ]
   },
   "formatter": {
