@@ -1870,159 +1870,22 @@
             {
               "id": "00000006-0000-7000-8000-000000000001",
               "name": "NDK Periodika",
-              "description": "National Digital Library grant for Czech periodicals: regional and national papers, 1850–1945.",
-              "startsOn": "2025-07-01",
-              "endsOn": "2027-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000002",
-              "name": "VISK 7 / 2026",
-              "description": "The ministry's yearly VISK 7 call: the approved backlog, any category.",
-              "startsOn": "2026-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
+              "state": "Approved"
             },
             {
               "id": "00000006-0000-7000-8000-000000000003",
               "name": "Moravica",
-              "description": "Regional literature about Moravia, with the regional authority. Extended by a closing year.",
-              "startsOn": "2024-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000004",
-              "name": "Hudebniny — NAKI III",
-              "description": "Printed music from the Brno collections. Applied for; the call closes in August.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2028-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
+              "state": "Approved"
             },
             {
               "id": "00000006-0000-7000-8000-000000000008",
               "name": "Brněnské kalendáře",
-              "description": "Brno almanacs and town plans for the local history society's index, with the city archive.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2027-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004",
-                "00000001-0000-7000-8000-000000000005"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
               "state": "Proposed"
             },
             {
               "id": "00000006-0000-7000-8000-000000000009",
               "name": "Pohlednice Brna",
-              "description": "The picture-postcard collection, for the city's anniversary.",
-              "startsOn": "2026-04-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Rejected",
-              "reason": "The postcard collection is not catalogued yet, so nothing in it can be proposed. Start a new project once it is in the catalog.",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000005",
-              "name": "VISK 7 / 2025",
-              "description": "The 2025 VISK 7 call.",
-              "startsOn": "2025-01-01",
-              "endsOn": "2025-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000006",
-              "name": "Staré tisky — restoration scans",
-              "description": "Scans of early prints before and after restoration.",
-              "startsOn": "2024-03-01",
-              "endsOn": "2025-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Urgent",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000007",
-              "name": "Mapy Moravy — NAKI II",
-              "description": "Historical maps of Moravia.",
-              "startsOn": "2022-01-01",
-              "endsOn": "2024-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000003",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000003",
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
+              "state": "Rejected"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000004"
@@ -2046,161 +1909,9 @@
           "status": 200,
           "body": [
             {
-              "id": "00000006-0000-7000-8000-000000000001",
-              "name": "NDK Periodika",
-              "description": "National Digital Library grant for Czech periodicals: regional and national papers, 1850–1945.",
-              "startsOn": "2025-07-01",
-              "endsOn": "2027-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000002",
-              "name": "VISK 7 / 2026",
-              "description": "The ministry's yearly VISK 7 call: the approved backlog, any category.",
-              "startsOn": "2026-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000003",
-              "name": "Moravica",
-              "description": "Regional literature about Moravia, with the regional authority. Extended by a closing year.",
-              "startsOn": "2024-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000004",
-              "name": "Hudebniny — NAKI III",
-              "description": "Printed music from the Brno collections. Applied for; the call closes in August.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2028-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
-            },
-            {
               "id": "00000006-0000-7000-8000-000000000008",
               "name": "Brněnské kalendáře",
-              "description": "Brno almanacs and town plans for the local history society's index, with the city archive.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2027-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004",
-                "00000001-0000-7000-8000-000000000005"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
               "state": "Proposed"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000009",
-              "name": "Pohlednice Brna",
-              "description": "The picture-postcard collection, for the city's anniversary.",
-              "startsOn": "2026-04-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Rejected",
-              "reason": "The postcard collection is not catalogued yet, so nothing in it can be proposed. Start a new project once it is in the catalog.",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000005",
-              "name": "VISK 7 / 2025",
-              "description": "The 2025 VISK 7 call.",
-              "startsOn": "2025-01-01",
-              "endsOn": "2025-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000006",
-              "name": "Staré tisky — restoration scans",
-              "description": "Scans of early prints before and after restoration.",
-              "startsOn": "2024-03-01",
-              "endsOn": "2025-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Urgent",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000007",
-              "name": "Mapy Moravy — NAKI II",
-              "description": "Historical maps of Moravia.",
-              "startsOn": "2022-01-01",
-              "endsOn": "2024-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000003",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000003",
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000005"
@@ -2222,165 +1933,7 @@
           "method": "GET",
           "path": "/api/projects",
           "status": 200,
-          "body": [
-            {
-              "id": "00000006-0000-7000-8000-000000000001",
-              "name": "NDK Periodika",
-              "description": "National Digital Library grant for Czech periodicals: regional and national papers, 1850–1945.",
-              "startsOn": "2025-07-01",
-              "endsOn": "2027-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000002",
-              "name": "VISK 7 / 2026",
-              "description": "The ministry's yearly VISK 7 call: the approved backlog, any category.",
-              "startsOn": "2026-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [
-                "00000003-0000-7000-8000-000000000002"
-              ],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000003",
-              "name": "Moravica",
-              "description": "Regional literature about Moravia, with the regional authority. Extended by a closing year.",
-              "startsOn": "2024-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000004",
-              "name": "Hudebniny — NAKI III",
-              "description": "Printed music from the Brno collections. Applied for; the call closes in August.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2028-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000008",
-              "name": "Brněnské kalendáře",
-              "description": "Brno almanacs and town plans for the local history society's index, with the city archive.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2027-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004",
-                "00000001-0000-7000-8000-000000000005"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000009",
-              "name": "Pohlednice Brna",
-              "description": "The picture-postcard collection, for the city's anniversary.",
-              "startsOn": "2026-04-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Rejected",
-              "reason": "The postcard collection is not catalogued yet, so nothing in it can be proposed. Start a new project once it is in the catalog.",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000005",
-              "name": "VISK 7 / 2025",
-              "description": "The 2025 VISK 7 call.",
-              "startsOn": "2025-01-01",
-              "endsOn": "2025-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000006",
-              "name": "Staré tisky — restoration scans",
-              "description": "Scans of early prints before and after restoration.",
-              "startsOn": "2024-03-01",
-              "endsOn": "2025-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Urgent",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000007",
-              "name": "Mapy Moravy — NAKI II",
-              "description": "Historical maps of Moravia.",
-              "startsOn": "2022-01-01",
-              "endsOn": "2024-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000003",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000003",
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            }
-          ],
+          "body": [],
           "as": "00000001-0000-7000-8000-000000000010"
         },
         {
@@ -2439,123 +1992,6 @@
               "state": "Approved",
               "priority": "Normal",
               "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000003",
-              "name": "Moravica",
-              "description": "Regional literature about Moravia, with the regional authority. Extended by a closing year.",
-              "startsOn": "2024-01-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "High",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000004",
-              "name": "Hudebniny — NAKI III",
-              "description": "Printed music from the Brno collections. Applied for; the call closes in August.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2028-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000008",
-              "name": "Brněnské kalendáře",
-              "description": "Brno almanacs and town plans for the local history society's index, with the city archive.",
-              "startsOn": "2026-09-01",
-              "endsOn": "2027-08-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004",
-                "00000001-0000-7000-8000-000000000005"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Proposed"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000009",
-              "name": "Pohlednice Brna",
-              "description": "The picture-postcard collection, for the city's anniversary.",
-              "startsOn": "2026-04-01",
-              "endsOn": "2026-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000004",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000004"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Rejected",
-              "reason": "The postcard collection is not catalogued yet, so nothing in it can be proposed. Start a new project once it is in the catalog.",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000005",
-              "name": "VISK 7 / 2025",
-              "description": "The 2025 VISK 7 call.",
-              "startsOn": "2025-01-01",
-              "endsOn": "2025-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000001",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000006",
-              "name": "Staré tisky — restoration scans",
-              "description": "Scans of early prints before and after restoration.",
-              "startsOn": "2024-03-01",
-              "endsOn": "2025-06-30",
-              "managerId": "00000001-0000-7000-8000-000000000002",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000002",
-                "00000001-0000-7000-8000-000000000001"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Urgent",
-              "actorId": "00000001-0000-7000-8000-000000000003",
-              "at": "<time>"
-            },
-            {
-              "id": "00000006-0000-7000-8000-000000000007",
-              "name": "Mapy Moravy — NAKI II",
-              "description": "Historical maps of Moravia.",
-              "startsOn": "2022-01-01",
-              "endsOn": "2024-12-31",
-              "managerId": "00000001-0000-7000-8000-000000000003",
-              "memberIds": [
-                "00000001-0000-7000-8000-000000000003",
-                "00000001-0000-7000-8000-000000000002"
-              ],
-              "memberGroupIds": [],
-              "createdAt": "<time>",
-              "state": "Approved",
-              "priority": "Normal",
-              "actorId": "00000001-0000-7000-8000-000000000003",
               "at": "<time>"
             }
           ],
@@ -2757,6 +2193,11 @@
                   "peopleCount": 2
                 }
               ]
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000001": true,
+              "00000001-0000-7000-8000-000000000004": false
             },
             "proposals": [
               {
@@ -4508,6 +3949,9 @@
               "listCount": 0,
               "memberGroups": []
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000008": true
+            },
             "proposals": [],
             "lists": [],
             "formerLists": [],
@@ -5259,6 +4703,9 @@
               "listCount": 0,
               "memberGroups": []
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000008": true
+            },
             "proposals": [],
             "lists": [],
             "formerLists": [],
@@ -5824,6 +5271,11 @@
                   "peopleCount": 2
                 }
               ]
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000001": true,
+              "00000001-0000-7000-8000-000000000004": false
             },
             "proposals": [
               {
@@ -7560,6 +7012,11 @@
                   "peopleCount": 2
                 }
               ]
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000001": true,
+              "00000001-0000-7000-8000-000000000004": false
             },
             "proposals": [
               {
@@ -9814,6 +9271,11 @@
                 }
               ]
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000001": true,
+              "00000001-0000-7000-8000-000000000004": false
+            },
             "proposals": [
               {
                 "documentId": "00000016-0000-7000-8000-000000000001",
@@ -11613,6 +11075,10 @@
                   "peopleCount": 1
                 }
               ]
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000004": false
             },
             "proposals": [
               {
@@ -13855,6 +13321,10 @@
                 }
               ]
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true,
+              "00000001-0000-7000-8000-000000000004": false
+            },
             "proposals": [
               {
                 "documentId": "00000016-0000-7000-8000-000000000001",
@@ -15664,6 +15134,10 @@
               "listCount": 0,
               "memberGroups": []
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000004": false,
+              "00000001-0000-7000-8000-000000000005": false
+            },
             "proposals": [
               {
                 "documentId": "00000016-0000-7000-8000-000000000029",
@@ -16250,6 +15724,10 @@
               "listCount": 0,
               "memberGroups": []
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000004": false,
+              "00000001-0000-7000-8000-000000000005": false
+            },
             "proposals": [
               {
                 "documentId": "00000016-0000-7000-8000-000000000029",
@@ -16379,6 +15857,9 @@
               "proposalCount": 0,
               "listCount": 0,
               "memberGroups": []
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true
             },
             "proposals": [],
             "lists": [],
@@ -16933,6 +16414,9 @@
               "listCount": 0,
               "memberGroups": []
             },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true
+            },
             "proposals": [],
             "lists": [],
             "formerLists": [],
@@ -17028,6 +16512,9 @@
               "proposalCount": 0,
               "listCount": 0,
               "memberGroups": []
+            },
+            "memberReadAccess": {
+              "00000001-0000-7000-8000-000000000002": true
             },
             "proposals": [],
             "lists": [],

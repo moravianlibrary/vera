@@ -3,9 +3,10 @@
 // approving a rescan, checks still running, the project, and the askers' reason verbatim, or how
 // many reasons there are when they differ, so that no one asker's reason stands for the rest.
 
+import type { ProjectReference } from "@vera/contract/projects";
 import type { RequestGroup, RequestGrouping } from "@vera/contract/requests";
 import { documentIdentifierOf, effectivePageCount, existingCopiesOf } from "@vera/domain/documents";
-import type { ExistingCopy, Project, RequestCustody, User } from "@vera/domain/entities";
+import type { ExistingCopy, RequestCustody, User } from "@vera/domain/entities";
 import type { RequestRow } from "@vera/domain/requests";
 import {
   askerIdsOf,
@@ -38,7 +39,7 @@ import { formatCount } from "@/lib/format-number";
 
 export interface RequestReferences {
   users: readonly User[];
-  projects: readonly Project[];
+  projects: readonly ProjectReference[];
   custodies: readonly RequestCustody[];
 }
 

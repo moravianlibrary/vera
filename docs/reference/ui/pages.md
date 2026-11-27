@@ -50,7 +50,7 @@ The filter fields and groupings of each page, as the code declares them:
 | Page | Watchlists | Filters | Groupings |
 |---|---|---|---|
 | Documents | `documents` | Status (on the bar) · Decision (on the bar) · Progress (on the bar) · Validation · Forbidden · Cancelled · Category · Project · Priority · Existing copy · Asked by · Pages (range) · Asked (range) · each property (by its type) | Group by batch · Group by project |
-| My Documents | `my-documents` | Status (on the bar) · each property (by its type) | — |
+| My Documents | `my-documents` | Status (on the bar) · Project · each property (by its type) | — |
 | Requests | `requests` | Decision (on the bar) · Request custody (on the bar) · Material type · Project · Existing copy · Asked by · Batch · Askers · After the project's approval · Asked (range) · each property (by its type) | Group by batch · Group by requester |
 | Documents Validations | `validations` | Review (on the bar) · Category (on the bar) · Forbidden · Defect · Priority · Project · Waiting since (range) · each property (by its type) | Group by category · Group by defect |
 | Digitization Lists | `lists` | State (on the bar) · Needs attention · Runs (range) | — |
@@ -78,7 +78,7 @@ of its own accord ([DOC-property-filter](../model/documents.md#doc-property-filt
 | List | Columns |
 |---|---|
 | Documents | Document · Status · Priority · Pages · Askers · Existing copy; a card per row when the list is narrow |
-| My Documents | Document · Status · Copy · Asked; a card per row when the list is narrow |
+| My Documents | Document · Status · Project · Copy · Asked; a card per row when the list is narrow |
 | Requests | Document · Status · Askers · Pages · Asked · Existing copy; a card per row when the list is narrow |
 | Documents Validations | Document · Status · Defects · Priority · Category · Since; a card per row when the list is narrow |
 | Digitization Lists | List · State · Runs · Items · Pages · Delivered; a card per row when the list is narrow |

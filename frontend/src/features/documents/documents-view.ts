@@ -167,10 +167,16 @@ export const documentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = {
 };
 
 // A requester's public properties are filtered on too; the server reads only those.
-const requesterQuery = ({ search, statuses, properties }: DocumentQuery): DocumentQuery => ({
+const requesterQuery = ({
   search,
   statuses,
   properties,
+  projectIds,
+}: DocumentQuery): DocumentQuery => ({
+  search,
+  statuses,
+  properties,
+  projectIds,
 });
 
 export const myDocumentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = {
@@ -179,7 +185,15 @@ export const myDocumentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = 
   parseSearchParams: (params) => requesterQuery(parseDocumentSearchParams(params)),
   isSameQuery: isSameDocumentQuery,
   filtersProperties: true,
-  fields: documentsView.fields.filter((field) => field.audience === "public"),
+  fields: [
+    ...documentsView.fields.filter((field) => field.audience === "public"),
+    {
+      key: "projectIds",
+      label: "documents:field.project",
+      field: { kind: "reference", reference: "projects" },
+      audience: "public",
+    },
+  ],
   groupings: [],
   groupingParam: documentGroupingParam,
 };

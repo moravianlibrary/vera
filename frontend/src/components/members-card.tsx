@@ -12,6 +12,7 @@ export interface Member {
   label: string;
   // "manager", "member", "3 people".
   role?: string;
+  note?: ReactNode;
 }
 
 interface MembersCardProps {
@@ -33,6 +34,7 @@ export function MembersCard({ title, members, action, emptyText, children }: Mem
           aside={member.role === undefined ? undefined : <Muted>{member.role}</Muted>}
         >
           {member.label}
+          {member.note !== undefined && <> · {member.note}</>}
           {member.kind === "group" && <Muted> · {t("members.group")}</Muted>}
         </DetailRow>
       ))}

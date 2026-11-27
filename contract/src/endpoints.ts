@@ -15,7 +15,6 @@ import {
   batchSchema,
   categorySchema,
   digitizationListSchema,
-  projectSchema,
   requestCustodySchema,
   sessionSchema,
   userSchema,
@@ -156,6 +155,7 @@ import {
   projectIndexSchema,
   projectMembersSchema,
   projectQueryParams,
+  projectReferencesSchema,
   projectRejectionSchema,
 } from "./projects";
 import {
@@ -1305,7 +1305,7 @@ export const endpoints = {
     method: "GET",
     path: apiRoutes.projects,
     summary: "Read projects.",
-    response: z.array(projectSchema),
+    response: projectReferencesSchema,
     codes: [],
   }),
   projectIndex: spec({

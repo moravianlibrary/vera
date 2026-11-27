@@ -39,6 +39,17 @@ export const projectStates = ["Proposed", "Approved", "Rejected"] as const;
 
 export const projectStateSchema = z.enum(projectStates);
 
+// A member without project.read may learn only which project it is.
+export const projectNameOnlySchema = z.object({
+  id: z.uuid(),
+  name: z.string(),
+  state: projectStateSchema,
+});
+
+export const projectReferenceSchema = z.union([projectSchema, projectNameOnlySchema]);
+export type ProjectReference = z.infer<typeof projectReferenceSchema>;
+export const projectReferencesSchema = z.array(projectReferenceSchema);
+
 export const projectPaces = ["BehindPace", "OnTrack"] as const;
 
 export const projectPaceSchema = z.enum(projectPaces);
@@ -218,6 +229,7 @@ export type FundedItem = z.infer<typeof fundedItemSchema>;
 
 export const projectDetailSchema = z.object({
   row: projectRowSchema,
+  memberReadAccess: z.record(z.uuid(), z.boolean()),
   proposals: z.array(projectProposalSchema),
   lists: z.array(projectListSchema),
   // A deleted list's items stop counting; its name is all that is left.

@@ -117,14 +117,15 @@ function ProjectScopeSelect({
 }) {
   const { data: projects = [] } = useProjectsQuery();
   const canUnscoped = can(session, "intention.edit", { kind: "unscoped" });
-  const offered = projects.filter(
+  const fullProjects = projects.filter((project) => "managerId" in project);
+  const offered = fullProjects.filter(
     (project) => project.id === value || can(session, "intention.edit", scopeOfProject(project)),
   );
   return (
     <Select
       value={value}
       onValueChange={(picked) =>
-        onChange(picked, projects.find((project) => project.id === picked) ?? null)
+        onChange(picked, fullProjects.find((project) => project.id === picked) ?? null)
       }
     >
       <SelectTrigger id={id} className="w-full">

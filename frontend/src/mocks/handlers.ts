@@ -280,6 +280,7 @@ import {
   listMemberGroups,
   previewDecision,
   previewProjectChange,
+  projectReferencesOf,
   queryProjectIndex,
   rejectProject,
   saveProject,
@@ -1135,7 +1136,9 @@ export function createHandlers(profile: MockUserProfile) {
       const outcome = refineCategory(currentSession(), String(params.id), draft.data);
       return namedOutcomeResponse(outcome, request);
     }),
-    http.get(route(apiRoutes.projects), () => HttpResponse.json(database.projects)),
+    http.get(route(apiRoutes.projects), () =>
+      HttpResponse.json(projectReferencesOf(currentSession())),
+    ),
     http.get(route(apiRoutes.groups), () => HttpResponse.json(listMemberGroups())),
 
     http.get(route(apiRoutes.intentionIndex), ({ request }) => {

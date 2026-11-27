@@ -73,13 +73,33 @@ public class ProjectReads {
         return access.scopesHeldBy(userId).hasPermission("project.read");
     }
 
-    public List<Map<String, Object>> projects() {
+    public List<Map<String, Object>> projects(String userId) {
+        HeldScopes scopes = access.scopesHeldBy(userId);
         List<String> ids = dsl.select(PROJECTS.ID)
                 .from(PROJECTS)
                 .orderBy(PROJECTS.POSITION)
                 .fetch(PROJECTS.ID);
         Map<String, Map<String, Object>> rows = projects.projectsOf(ids);
-        return ids.stream().map(rows::get).toList();
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (String id : ids) {
+            Map<String, Object> project = rows.get(id);
+            boolean readable = scopes.hasPermission("project.read") && scopes.reachesProject("project.read",
+                    (String) project.get("managerId"), strings(project.get("memberIds")),
+                    strings(project.get("memberGroupIds")));
+            boolean member = Projects.isProjectMember(new Projects.ProjectMembers(
+                    (String) project.get("managerId"), strings(project.get("memberIds")),
+                    strings(project.get("memberGroupIds"))), userId, scopes.groupIds());
+            if (readable) {
+                result.add(project);
+            } else if (member) {
+                Map<String, Object> name = new LinkedHashMap<>();
+                name.put("id", project.get("id"));
+                name.put("name", project.get("name"));
+                name.put("state", project.get("state"));
+                result.add(name);
+            }
+        }
+        return List.copyOf(result);
     }
 
     public Map<String, Object> overview(String userId, Map<String, String> params) {
@@ -387,6 +407,16 @@ public class ProjectReads {
             Map<String, Map<String, Object>> memberGroups) {
         Map<String, Object> detail = new LinkedHashMap<>();
         detail.put("row", row(project, data, stats, memberGroups));
+        String managerId = (String) project.get("managerId");
+        List<String> memberIds = strings(project.get("memberIds"));
+        List<String> memberGroupIds = strings(project.get("memberGroupIds"));
+        Map<String, Boolean> memberReadAccess = new LinkedHashMap<>();
+        for (String memberId : memberIds) {
+            HeldScopes scopes = access.scopesHeldBy(memberId);
+            memberReadAccess.put(memberId, scopes.hasPermission("project.read")
+                    && scopes.reachesProject("project.read", managerId, memberIds, memberGroupIds));
+        }
+        detail.put("memberReadAccess", memberReadAccess);
         detail.put("proposals", proposals((String) project.get("id")));
         List<Map<String, Object>> funded = funded((String) project.get("id"));
         detail.put("lists", lists(funded));

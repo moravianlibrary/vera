@@ -5,6 +5,7 @@
 // (plugins.md §4.13).
 // Beside the heading, *Message askers…* writes to everyone who asked (messaging.md §3).
 
+import type { ProjectReference } from "@vera/contract/projects";
 import type { Decline, RequestDetail } from "@vera/contract/requests";
 import { documentIdentifierOf, existingCopiesOf } from "@vera/domain/documents";
 import type { Category, Priority, Project, RequestCustody, Session } from "@vera/domain/entities";
@@ -155,7 +156,7 @@ export function RequestDetailPane({ detail, session, onDecided }: RequestDetailP
 // (projects.md §2.1); the decider may pick another.
 function prefilledPriorityOf(
   row: RequestRow,
-  projects: readonly Project[],
+  projects: readonly ProjectReference[],
 ): { project: Project; priority: Priority } | null {
   if (!isAfterProjectApproval(row)) {
     return null;
@@ -163,7 +164,7 @@ function prefilledPriorityOf(
 
   for (const projectId of projectIdsOf(row)) {
     const project = projects.find((candidate) => candidate.id === projectId);
-    if (project?.state === "Approved") {
+    if (project?.state === "Approved" && "priority" in project) {
       return { project, priority: project.priority };
     }
   }
@@ -173,7 +174,7 @@ function prefilledPriorityOf(
 
 interface DecideCardProps {
   row: RequestRow;
-  projects: readonly Project[];
+  projects: readonly ProjectReference[];
   onDecided: (outcome: DecisionOutcome) => void;
 }
 
@@ -485,7 +486,7 @@ function PlacedCard({
   custodies,
 }: {
   row: RequestRow;
-  projects: readonly Project[];
+  projects: readonly ProjectReference[];
   custodies: readonly RequestCustody[];
 }) {
   const { t } = useTranslation("requests");
@@ -526,6 +527,7 @@ function PlacedCard({
               <div className="text-muted-foreground">
                 {t(`projectState.${project.state.toLowerCase()}`)}
                 {project.state === "Approved" &&
+                  "priority" in project &&
                   ` at ${t(`priority.${project.priority.toLowerCase()}`)}`}
                 {isAfterProjectApproval(row) && ` · ${t("fact.proposedAfterApproval")}`}
               </div>

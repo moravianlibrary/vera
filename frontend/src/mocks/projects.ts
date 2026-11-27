@@ -39,6 +39,7 @@ import type { Permission } from "@vera/domain/permissions";
 import { can } from "@vera/domain/permissions";
 import {
   daysUntil,
+  isProjectMember,
   periodOf,
   projectPeriods,
   scopeOfProject,
@@ -55,6 +56,7 @@ import {
 } from "@/mocks/intentions";
 import type { Outcome, Refusal } from "@/mocks/mutations";
 import { writeLog } from "@/mocks/mutations";
+import { sessionOf } from "@/mocks/session";
 import { mockToday } from "@/mocks/today";
 
 const today = () => dayOf(mockToday);
@@ -63,6 +65,15 @@ const today = () => dayOf(mockToday);
 
 export function canReadProjects(session: Session): boolean {
   return can(session, "project.read");
+}
+
+export function projectReferencesOf(session: Session) {
+  return database.projects.flatMap((project) => {
+    if (isVisible(session, project)) return [project];
+    return isProjectMember(project, session.user.id, session.groupIds)
+      ? [{ id: project.id, name: project.name, state: project.state }]
+      : [];
+  });
 }
 
 // Deciding reads nothing by itself: it needs `project.read@any` (PERM-requires).
@@ -369,6 +380,15 @@ function detailOf(project: Project): ProjectDetail {
   const funded = fundedBy(project.id);
   return {
     row: rowOf(project),
+    memberReadAccess: Object.fromEntries(
+      project.memberIds.map((userId) => [
+        userId,
+        (() => {
+          const session = sessionOf(userId);
+          return session !== null && can(session, "project.read", scopeOfProject(project));
+        })(),
+      ]),
+    ),
     proposals: requestRowsOf(project.id),
     lists: listsOf(funded),
     formerLists: formerListsOf(funded),
