@@ -57,17 +57,19 @@ for scale in $SCALES; do
     "${COMPOSE[@]}" logs --no-color seed-loader >&2 || true
     exit 1
   fi
-  "${COMPOSE[@]}" up -d api worker
+  "${COMPOSE[@]}" up -d --wait api worker
   for scenario in $SCENARIOS; do
     script="tools/load/${scenario}.js"
     test -f "$script" || { echo "Unknown load scenario: $scenario" >&2; exit 1; }
     name="${scenario}"
     case "$scenario" in
-      browse|background|soak) role=staff; account_count="${VUS:-50}" ;;
+      # Readers of every page at the widest reach: the heaviest queries. A new curator holds no
+      # custody or category, so would see (and decide) nothing.
+      browse|background|soak) role=admin; account_count="${VUS:-50}" ;;
       propose-burst) role=staff; account_count=20 ;;
-      decide-race) role=curator; account_count=$((${RACE_PROPOSALS:-4} * ${RACE_CURATORS_PER_PROPOSAL:-3})) ;;
-      plan) role=curator; account_count="${VUS:-10}" ;;
-      spike) role=staff; account_count=200 ;;
+      decide-race) role=admin; account_count=$((${RACE_PROPOSALS:-4} * ${RACE_CURATORS_PER_PROPOSAL:-3})) ;;
+      plan) role=dig-curator; account_count="${VUS:-10}" ;;
+      spike) role=admin; account_count=200 ;;
       *) echo "No account role defined for scenario: $scenario" >&2; exit 1 ;;
     esac
     accounts="$run/accounts-${scenario}.json"
@@ -77,11 +79,11 @@ for scale in $SCALES; do
       -e RACE_PROPOSALS="${RACE_PROPOSALS:-4}" -e RACE_CURATORS_PER_PROPOSAL="${RACE_CURATORS_PER_PROPOSAL:-3}" \
       oven/bun:1.4.3 bun tools/load/accounts.ts "$scenario" "$account_count" "$role" "$accounts"
     if [ "$SMOKE" = 1 ] && [ "$scenario" = soak ]; then export SMOKE=1; fi
-    docker run --rm --network vera-load_default -v "$ROOT:/work" -w /work \
+    docker run --rm --user "$(id -u):$(id -g)" --network vera-load_default -v "$ROOT:/work" -w /work \
       -e API_URL="${API_URL:-http://frontend:8080/api}" \
       -e AUTH_URL="http://seed-loader:8081/api" -e LOAD_ACCOUNTS_FILE="/work/$accounts" \
       -e RACE_PROPOSALS="${RACE_PROPOSALS:-4}" -e RACE_CURATORS_PER_PROPOSAL="${RACE_CURATORS_PER_PROPOSAL:-3}" \
-      -e SMOKE="$SMOKE" -e DURATION="${DURATION:-}" -e VUS="${VUS:-}" \
+      -e SMOKE="$SMOKE" -e DURATION="${DURATION:-}" -e VUS="${VUS:-}" -e PROPOSAL_ITEMS="${PROPOSAL_ITEMS:-}" \
       grafana/k6:0.56.0 run --summary-export "$run/${name}.json" --out "csv=$run/${name}.csv" "$script"
   done
   RUNS+=("$run")

@@ -38,11 +38,14 @@ export function login(accountIndex = __VU - 1) {
 
 export function get(path, metric = null) {
   const response = http.get(`${api}${path}`, {
-    headers: cookie ? { Cookie: `VERA_SESSION=${cookie}` } : {},
+    headers: cookie ? { Cookie: `vera_session=${cookie}` } : {},
   });
   if (metric) metric.add(response.timings.duration);
-  apiErrors.add(response.status >= 500 || response.status === 0);
-  check(response, { [`${path} responds`]: (r) => r.status >= 200 && r.status < 500 });
+  // A lost session is an error too: every request after it measures nothing.
+  apiErrors.add(response.status >= 500 || response.status === 0 || response.status === 401);
+  check(response, {
+    [`${path} responds`]: (r) => r.status >= 200 && r.status < 500 && r.status !== 401,
+  });
   return response;
 }
 
@@ -54,10 +57,10 @@ export function post(path, body) {
   const response = http.post(`${api}${path}`, JSON.stringify(body), {
     headers: {
       "Content-Type": "application/json",
-      ...(cookie ? { Cookie: `VERA_SESSION=${cookie}` } : {}),
+      ...(cookie ? { Cookie: `vera_session=${cookie}` } : {}),
     },
   });
-  apiErrors.add(response.status >= 500 || response.status === 0);
+  apiErrors.add(response.status >= 500 || response.status === 0 || response.status === 401);
   return response;
 }
 

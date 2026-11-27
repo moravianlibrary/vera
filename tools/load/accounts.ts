@@ -52,7 +52,33 @@ async function login(base: string, username: string, password: string) {
   return value;
 }
 
-const adminCookie = await login(api, admin, adminPassword);
+// The generated seed replaces the installation's administrator; the seed loader (the testing
+// backend on the same database) opens a session for the seed's own administrator.
+async function seededAdminSession() {
+  const control = `${authApi.replace(/\/api$/, "")}/_engine`;
+  // The loader keeps the seed's clock; a session it opens then would already be expired for the API.
+  const clock = await fetch(`${control}/clock`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ at: new Date().toISOString() }),
+  });
+  // 409: the clock is already past now (a session opened earlier moved it), which is as good.
+  if (!clock.ok && clock.status !== 409)
+    throw new Error(`Could not set the seed loader's clock (${clock.status}).`);
+  const response = await fetch(`${control}/sessions`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ userId: seededAdminId }),
+  });
+  if (!response.ok)
+    throw new Error(`Could not open the seeded administrator's session (${response.status}).`);
+  const cookie = response.headers.getSetCookie().find((value) => value.startsWith("vera_session="));
+  if (!cookie) throw new Error("The seeded administrator's session set no cookie.");
+  return cookie.split(";", 1)[0] as string;
+}
+
+const seededAdminId = process.env.LOAD_ADMIN_ID || "00000001-0000-7000-8000-000000000003";
+const adminCookie = await login(api, admin, adminPassword).catch(seededAdminSession);
 const runKey = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
 const accounts: { username: string; password: string }[] = [];
 for (let index = 1; index <= Number(countText); index++) {
@@ -78,6 +104,19 @@ for (let index = 1; index <= Number(countText); index++) {
 const result: { accounts: typeof accounts; targets?: unknown[]; curatorsPerProposal?: number } = {
   accounts,
 };
+if (scenario === "propose-burst") {
+  // Real catalog records, those the seed has not asked for first: new documents, then joins.
+  const seed = JSON.parse(await Bun.file("seeds/volume.json").text()) as {
+    collections: { documents: { catalogId: string }[] };
+    fakes: { catalogRecords: { catalogId: string }[] };
+  };
+  const asked = new Set(seed.collections.documents.map((document) => document.catalogId));
+  const catalogIds = [...new Set(seed.fakes.catalogRecords.map((record) => record.catalogId))];
+  result.targets = [
+    ...catalogIds.filter((catalogId) => !asked.has(catalogId)),
+    ...catalogIds.filter((catalogId) => asked.has(catalogId)),
+  ];
+}
 if (scenario === "decide-race") {
   const firstCurator = accounts[0];
   if (!firstCurator) throw new Error("Race setup needs at least one curator account.");
