@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
@@ -27,6 +28,9 @@ import tools.jackson.databind.ObjectMapper;
 @Component
 public class SeedReader {
     private static final Pattern NAME = Pattern.compile("^[a-z0-9-]+$");
+    private static final Pattern EMBEDDED_ID =
+            Pattern.compile("(?<![A-Za-z0-9])(?:pi|pc|p|c|u|g|i|t|d|s|D|E|k)\\d+(?![A-Za-z0-9])");
+    private static final Pattern LEGACY_PATH_ID = Pattern.compile("(?<=id=)L-(\\d{4})-(\\d{3})");
     private static final List<String> CHANGELOG_FILES = List.of(
             "db/changelog/db.changelog-master.yaml",
             "db/changelog/0001-people.sql",
@@ -121,32 +125,66 @@ public class SeedReader {
 
     private JsonNode convertEmbeddedIds(JsonNode node, String key) {
         if (node.isObject()) {
-            var object = mapper.createObjectNode();
-            node.properties().forEach(field -> object.set(field.getKey(),
-                    List.of("code", "rule", "ruleCode", "externalId").contains(field.getKey())
-                            ? field.getValue() : convertEmbeddedIds(field.getValue(), field.getKey())));
+            var object = (tools.jackson.databind.node.ObjectNode) node;
+            for (var field : node.properties().toList()) {
+                if (!List.of("code", "rule", "ruleCode", "externalId").contains(field.getKey())) {
+                    object.set(field.getKey(), convertEmbeddedIds(field.getValue(), field.getKey()));
+                }
+            }
             return object;
         } else if (node.isArray()) {
-            var array = mapper.createArrayNode();
-            node.forEach(value -> array.add(convertEmbeddedIds(value, key)));
+            var array = (tools.jackson.databind.node.ArrayNode) node;
+            for (int index = 0; index < array.size(); index++) {
+                array.set(index, convertEmbeddedIds(array.get(index), key));
+            }
             return array;
         } else if (node.isString()) {
-            return mapper.valueToTree(embeddedIds(node.asString(), key));
+            String value = node.asString();
+            if (isCanonicalUuid(value)) return node;
+            String converted = embeddedIds(value, key);
+            return converted.equals(value) ? node : mapper.valueToTree(converted);
         }
         return node;
     }
 
+    private boolean isCanonicalUuid(String value) {
+        if (value.length() != 36) return false;
+        try {
+            return UUID.fromString(value).toString().equalsIgnoreCase(value);
+        } catch (IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
     private String embeddedIds(String value, String key) {
         if ("number".equals(key)) return value;
-        String converted = replace(value,
-                Pattern.compile("(?<![A-Za-z0-9])(?:pi|pc|p|c|u|g|i|t|d|s|D|E|k)\\d+(?![A-Za-z0-9])"),
-                token -> legacyUuid(token.group()));
-        if ("path".equals(key)) {
-            converted = replace(converted, Pattern.compile("(?<=id=)L-(\\d{4})-(\\d{3})"), match ->
+        String converted = value;
+        if (containsLegacyIdCandidate(value)) {
+            converted = replace(value, EMBEDDED_ID, token -> legacyUuid(token.group()));
+        }
+        if ("path".equals(key) && value.contains("id=L-")) {
+            converted = replace(converted, LEGACY_PATH_ID, match ->
                     "00000015-0000-7000-8000-%012d".formatted(
                             Integer.parseInt(match.group(1) + match.group(2))));
         }
         return converted;
+    }
+
+    private boolean containsLegacyIdCandidate(String value) {
+        if (value.length() < 2) return false;
+        for (int index = 0; index < value.length(); index++) {
+            char character = value.charAt(index);
+            if (!Character.isDigit(character)) continue;
+            int tokenStart = index - 1;
+            if (tokenStart >= 1 && value.charAt(tokenStart - 1) == 'p'
+                    && (value.charAt(tokenStart) == 'i' || value.charAt(tokenStart) == 'c')) tokenStart--;
+            if (tokenStart < 0) continue;
+            char token = value.charAt(tokenStart);
+            if ("pcug itdsDEk".indexOf(token) < 0 || (tokenStart > 0
+                    && Character.isLetterOrDigit(value.charAt(tokenStart - 1)))) continue;
+            if (tokenStart == index - 1 || tokenStart == index - 2) return true;
+        }
+        return false;
     }
 
     private String replace(String value, Pattern pattern, java.util.function.Function<Matcher, String> convert) {

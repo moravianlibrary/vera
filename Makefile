@@ -29,7 +29,7 @@ ROLES_BASE_PORT := 5200
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .DEFAULT_GOAL := help
-.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation
+.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env
 
 help: ## Show available tasks
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -432,6 +432,10 @@ compose-down: ## Stop VERA in Docker Compose; the volumes stay (compose-delete r
 
 compose-delete: ## Stop VERA in Docker Compose and delete its volumes, with everything it recorded
 	$(COMPOSE) down --volumes
+
+load: compose-env ## Run generated-data k6 performance scenarios (SCALES="1 10 50 100" SCENARIOS="browse propose-burst decide-race plan background spike soak" SMOKE=1)
+	cd backend && ./gradlew :testing:bootJar
+	bash tools/load/run.sh
 
 event-catalogue: ## Write the shared event catalogue
 	cd contract && bun tools/event-catalogue.ts

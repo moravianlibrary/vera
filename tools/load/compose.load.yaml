@@ -1,0 +1,39 @@
+services:
+  frontend:
+    ports: !reset []
+  hyperdx:
+    ports: !reset []
+  keycloak:
+    ports: !reset []
+  mailpit:
+    ports: !reset []
+  seed-loader:
+    build:
+      context: ${LOAD_DOCKER_CONTEXT:?load target must prepare the testing backend image context}
+      dockerfile: Dockerfile
+    profiles: [load]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      VERA_PORT: "8081"
+      VERA_ROLE: api
+      VERA_DB_URL: jdbc:postgresql://postgres:5432/vera
+      VERA_DB_USER: vera
+      VERA_DB_PASSWORD: ${VERA_DB_PASSWORD:?set VERA_DB_PASSWORD in .env}
+      SPRING_LIQUIBASE_ENABLED: "false"
+      VERA_DB_CONTEXTS: test
+      VERA_PUBLIC_URL: ${VERA_PUBLIC_URL:?set VERA_PUBLIC_URL in .env}
+      VERA_OTEL_ENDPOINT: ${VERA_OTEL_ENDPOINT:-}
+      VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
+      VERA_WATCHLIST_LINK_KEY: ${VERA_WATCHLIST_LINK_KEY:?set VERA_WATCHLIST_LINK_KEY in .env}
+      VERA_PUSH_VAPID_PUBLIC_KEY: ${VERA_PUSH_VAPID_PUBLIC_KEY:-}
+      VERA_PUSH_VAPID_PRIVATE_KEY: ${VERA_PUSH_VAPID_PRIVATE_KEY:-}
+      VERA_INSTALLATION_ENABLED: "false"
+      VERA_SEEDS_DIR: /seeds
+      VERA_CONTRACT_DIR: /contract
+      # The loader is the testing backend with test plugins: its own test certificate, never .env's path.
+      VERA_PLUGIN_TRUSTED_CERTIFICATES: classpath:test-plugin-cert.pem
+    volumes:
+      - ../../seeds:/seeds:ro
+      - ../../contract:/contract:ro

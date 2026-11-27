@@ -9,6 +9,7 @@ import cz.mzk.vera.events.Outbox;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.SeedReader;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Timeout;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -51,6 +52,13 @@ class ControlEndpointTests {
     private EventRecorder eventRecorder;
 
     private final ObjectMapper mapper = new ObjectMapper();
+
+    @Test
+    @Timeout(60)
+    void resetsGeneratedVolumeSeed() {
+        reset("volume", true);
+        assertUserCount("volume");
+    }
 
     @Test
     void resetBuildsAndReusesTemplatesAndReadsSeedUsers() {
