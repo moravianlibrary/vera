@@ -170,6 +170,8 @@ The secret `vera-config` holds the keys `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_AD
 `VERA_WATCHLIST_LINK_KEY`, `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
 `VERA_PUSH_SUBJECT` (the last three may be empty), and optionally `VERA_OTEL_KEY`:
 
+When installation is enabled, VERA refuses to start if a required secret is missing or too weak and names its environment variable.
+
 ```sh
 kubectl create namespace vera
 kubectl -n vera create secret generic vera-config \

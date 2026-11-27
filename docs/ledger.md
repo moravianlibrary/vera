@@ -201,8 +201,8 @@ hand. To build:
 
 Built 2026-11-26 (L104a): the wizard, `deploy/bare-metal/`, `make dist`, the chart's
 `values.schema.json`, `required` secrets and `vera.installationSeedFile`, INSTALLATION.md's
-quick way and bare-metal chapter. Remains (L104b): the backend's start-up check on required
-secrets. → backend.
+quick way and bare-metal chapter. Built 2026-11-27 (L104b): with the installation enabled, the
+backend refuses to start when a required secret is missing or too weak, naming each variable.
 
 ### L105: Chaos and load tests
 
