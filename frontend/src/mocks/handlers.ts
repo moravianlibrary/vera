@@ -542,7 +542,7 @@ export function createHandlers(profile: MockUserProfile) {
             entry: instance.implementationId === "cz.mzk.vera.local-accounts" ? "form" : "redirect",
             canSignUp:
               instance.implementationId === "cz.mzk.vera.local-accounts" &&
-              instance.configuration.signup === "on" &&
+              instance.configuration.signup === "true" &&
               instance.configuration.mail_channel !== undefined,
             canResetPassword:
               instance.implementationId === "cz.mzk.vera.local-accounts" &&

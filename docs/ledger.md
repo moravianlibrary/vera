@@ -32,9 +32,11 @@ configuration names a record. Its order of work lists the steps.
 Built 2026-11-26 (L96a–d on `feat/uuid-ids`): `uuid` columns read as `String` through a jOOQ
 converter; `Ids.next()` / `newId()` UUIDv7; numbers for lists, batches, runs and requests; seeds,
 fixtures, tests and recordings converted by `seeds/tools/legacy-ids.ts`; a malformed id answers
-404 (a filter value matches nothing). Remains: the category picker for configuration fields
-(L96g, with [L97](#built-2026-11-27)), and the reference's id examples
-(hook payloads). → frontend.
+404 (a filter value matches nothing). Built 2026-11-27 (L96g): a configuration field may be
+typed (`number`, `boolean`, `reference` to a category, plugin instance, custody or role, `table`
+with typed columns); the host checks a saved value against its type and the instance editor offers
+a picker; Local accounts' mail channel and Material type's table use them. Remains: the
+reference's id examples (hook payloads). → frontend.
 
 ### L103: Export profiles, and files from tasks
 

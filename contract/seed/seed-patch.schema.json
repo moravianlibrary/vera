@@ -11264,6 +11264,66 @@
                               "minLength": 1
                             }
                           },
+                          "type": {
+                            "type": "string",
+                            "enum": ["text", "number", "boolean", "reference", "table"]
+                          },
+                          "reference": {
+                            "type": "object",
+                            "properties": {
+                              "kind": {
+                                "type": "string",
+                                "enum": ["category", "pluginInstance", "custody", "role"]
+                              },
+                              "pluginKind": {
+                                "type": "string"
+                              }
+                            },
+                            "required": ["kind"]
+                          },
+                          "columns": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "key": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "object",
+                                  "properties": {
+                                    "en": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": ["en"],
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "type": {
+                                  "type": "string",
+                                  "enum": ["text", "number", "boolean", "reference"]
+                                },
+                                "reference": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": ["category", "pluginInstance", "custody", "role"]
+                                    },
+                                    "pluginKind": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": ["kind"]
+                                }
+                              },
+                              "required": ["key", "label", "type"]
+                            }
+                          },
                           "isSecret": {
                             "type": "boolean"
                           },
@@ -12157,6 +12217,66 @@
                           "additionalProperties": {
                             "type": "string",
                             "minLength": 1
+                          }
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": ["text", "number", "boolean", "reference", "table"]
+                        },
+                        "reference": {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "enum": ["category", "pluginInstance", "custody", "role"]
+                            },
+                            "pluginKind": {
+                              "type": "string"
+                            }
+                          },
+                          "required": ["kind"]
+                        },
+                        "columns": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": ["en"],
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              },
+                              "type": {
+                                "type": "string",
+                                "enum": ["text", "number", "boolean", "reference"]
+                              },
+                              "reference": {
+                                "type": "object",
+                                "properties": {
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": ["category", "pluginInstance", "custody", "role"]
+                                  },
+                                  "pluginKind": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": ["kind"]
+                              }
+                            },
+                            "required": ["key", "label", "type"]
                           }
                         },
                         "isSecret": {

@@ -32,7 +32,8 @@ class ContractVersionTests {
         assertTrue(ContractVersion.accepts("1.4"));
         assertTrue(ContractVersion.accepts("1.5"));
         assertTrue(ContractVersion.accepts("1.6"));
-        assertFalse(ContractVersion.accepts("1.7"));
+        assertTrue(ContractVersion.accepts("1.7"));
+        assertFalse(ContractVersion.accepts("1.8"));
         assertFalse(ContractVersion.accepts("2.0"));
     }
 }

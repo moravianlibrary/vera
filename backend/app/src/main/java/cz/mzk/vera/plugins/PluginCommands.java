@@ -4,6 +4,7 @@ import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
+import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODIES;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
@@ -429,10 +430,62 @@ public class PluginCommands {
                             "plugin.config_missing"));
                 }
             } else {
+                String error = configurationError(field, trimmed);
+                if (error != null) {
+                    return new Configuration(null, ActResult.refused(422, key + ": " + error, "plugin.config_invalid"));
+                }
                 config.put(key, trimmed);
             }
         }
         return new Configuration(config, null);
+    }
+
+    private String configurationError(JsonNode field, String value) {
+        String type = field.path("type").asString("text");
+        if ("number".equals(type)) {
+            try {
+                if (!Double.isFinite(Double.parseDouble(value))) return "Enter a number";
+            } catch (NumberFormatException exception) {
+                return "Enter a number";
+            }
+        }
+        if ("boolean".equals(type) && !"true".equalsIgnoreCase(value) && !"false".equalsIgnoreCase(value)) {
+            return "Enter true or false";
+        }
+        if ("reference".equals(type)) {
+            return referenceExists(field.path("reference"), value) ? null : "Choose an existing record";
+        }
+        if ("table".equals(type)) {
+            JsonNode columns = field.path("columns");
+            for (String row : value.split("\\R")) {
+                if (row.isBlank()) continue;
+                String[] cells = row.split("->", -1);
+                if (cells.length != columns.size()) return "Each row must have " + columns.size() + " columns";
+                for (int index = 0; index < cells.length; index++) {
+                    JsonNode reference = columns.get(index).path("reference");
+                    if (!reference.isMissingNode() && !referenceExists(reference, cells[index].trim())) {
+                        return "Choose an existing record for " + columns.get(index).path("key").asString();
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    private boolean referenceExists(JsonNode reference, String id) {
+        return switch (reference.path("kind").asString()) {
+            case "category" -> dsl.fetchExists(dsl.selectOne().from(CATEGORIES).where(CATEGORIES.ID.eq(id)));
+            case "custody" -> dsl.fetchExists(dsl.selectOne().from(REQUEST_CUSTODIES)
+                    .where(REQUEST_CUSTODIES.ID.eq(id)));
+            case "role" -> dsl.fetchExists(dsl.selectOne().from(ROLES).where(ROLES.ID.eq(id)));
+            case "pluginInstance" -> dsl.fetchExists(dsl.selectOne().from(PLUGIN_INSTANCES
+                    .join(PLUGIN_IMPLEMENTATIONS).on(PLUGIN_INSTANCES.IMPLEMENTATION_ID.eq(PLUGIN_IMPLEMENTATIONS.ID)))
+                    .where(PLUGIN_INSTANCES.ID.eq(id).and(PLUGIN_INSTANCES.IS_DELETED.isFalse())
+                            .and(reference.path("pluginKind").isMissingNode()
+                                    ? org.jooq.impl.DSL.trueCondition()
+                                    : PLUGIN_IMPLEMENTATIONS.KIND.eq(reference.path("pluginKind").asString()))));
+            default -> false;
+        };
     }
 
     private ActResult policyRefusal(JsonNode policy, JsonNode version) {

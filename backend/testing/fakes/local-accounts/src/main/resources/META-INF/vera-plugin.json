@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.local-accounts",
   "version": "1.0.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.7",
   "instances": {
     "max": 1
   },
@@ -29,7 +29,8 @@
       "help": {
         "en": "Configure allow signup for this plugin.",
         "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
-      }
+      },
+      "type": "boolean"
     },
     {
       "key": "password_min",
@@ -42,7 +43,8 @@
       "help": {
         "en": "Configure minimum password length for this plugin.",
         "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
-      }
+      },
+      "type": "number"
     },
     {
       "key": "mail_channel",
@@ -55,6 +57,11 @@
       "help": {
         "en": "Configure mail channel for this plugin.",
         "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+      },
+      "type": "reference",
+      "reference": {
+        "kind": "pluginInstance",
+        "pluginKind": "DeliveryChannel"
       }
     }
   ]

@@ -32,13 +32,9 @@ public final class MaterialType implements Classifier {
         if (table == null) {
             return result;
         }
-        for (String entry : table.split(",")) {
-            int arrow = entry.indexOf('→');
-            int arrowWidth = 1;
-            if (arrow < 0) {
-                arrow = entry.indexOf("->");
-                arrowWidth = 2;
-            }
+        for (String entry : table.split("\\R")) {
+            int arrow = entry.indexOf("->");
+            int arrowWidth = 2;
             if (arrow < 0) {
                 continue;
             }

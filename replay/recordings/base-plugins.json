@@ -22,7 +22,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -52,6 +52,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -65,6 +66,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -77,6 +79,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -1580,7 +1587,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -1610,6 +1617,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -3720,7 +3749,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -4566,7 +4595,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -4656,7 +4685,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -4686,6 +4715,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -4699,6 +4729,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -4711,6 +4742,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -6214,7 +6250,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -6244,6 +6280,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -8354,7 +8412,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -9200,7 +9258,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -12731,7 +12789,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -12761,6 +12819,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -12774,6 +12833,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -12786,6 +12846,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -14289,7 +14354,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -14319,6 +14384,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -16429,7 +16516,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -17275,7 +17362,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -17523,7 +17610,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -17553,6 +17640,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -17566,6 +17654,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -17578,6 +17667,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -19081,7 +19175,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -19111,6 +19205,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -21221,7 +21337,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -22067,7 +22183,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -22950,7 +23066,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -22980,6 +23096,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -22993,6 +23110,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -23005,6 +23123,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -24508,7 +24631,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -24538,6 +24661,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -26648,7 +26793,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -27494,7 +27639,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -27708,7 +27853,7 @@
             "version": "1.0.0",
             "isEnabled": false,
             "configuration": {
-              "signup": "on",
+              "signup": "true",
               "password_min": "12",
               "mail_channel": "00000010-0000-7000-8000-000000000016"
             },
@@ -27888,7 +28033,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -27918,6 +28063,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -27931,6 +28077,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -27943,6 +28090,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -29446,7 +29598,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -29476,6 +29628,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -31586,7 +31760,7 @@
                 "version": "1.0.0",
                 "isEnabled": false,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -32432,7 +32606,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -32687,7 +32861,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -32717,6 +32891,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -32730,6 +32905,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -32742,6 +32918,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -34245,7 +34426,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -34275,6 +34456,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -36385,7 +36588,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -37231,7 +37434,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -37443,7 +37646,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -37473,6 +37676,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -37486,6 +37690,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -37498,6 +37703,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -39001,7 +39211,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -39031,6 +39241,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -41141,7 +41373,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -41987,7 +42219,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -46478,7 +46710,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -46508,6 +46740,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -46521,6 +46754,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -46533,6 +46767,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -48036,7 +48275,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -48066,6 +48305,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -50171,7 +50432,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -51017,7 +51278,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -51873,7 +52134,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -51903,6 +52164,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -51916,6 +52178,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -51928,6 +52191,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -53506,7 +53774,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -53536,6 +53804,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -55646,7 +55936,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -56492,7 +56782,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -56741,7 +57031,7 @@
                 "versions": [
                   {
                     "version": "1.0.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": 1,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-01-15",
@@ -56771,6 +57061,7 @@
                           "en": "Configure allow signup for this plugin.",
                           "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
                         },
+                        "type": "boolean",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -56784,6 +57075,7 @@
                           "en": "Configure minimum password length for this plugin.",
                           "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
                         },
+                        "type": "number",
                         "isSecret": false,
                         "isRequired": true
                       },
@@ -56796,6 +57088,11 @@
                         "help": {
                           "en": "Configure mail channel for this plugin.",
                           "cs": "Nastavte položku mail channel pro tento zásuvný modul."
+                        },
+                        "type": "reference",
+                        "reference": {
+                          "kind": "pluginInstance",
+                          "pluginKind": "DeliveryChannel"
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -58374,7 +58671,7 @@
                 "versions": [
                   {
                     "version": "1.1.0",
-                    "contractVersion": "1.6",
+                    "contractVersion": "1.7",
                     "maxInstances": null,
                     "signer": "Moravská zemská knihovna v Brně",
                     "installedAt": "2026-10-07",
@@ -58404,6 +58701,28 @@
                           "en": "Configure type mapping for this plugin.",
                           "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
                         },
+                        "type": "table",
+                        "columns": [
+                          {
+                            "key": "materialType",
+                            "label": {
+                              "en": "Material type",
+                              "cs": "Typ dokumentu"
+                            },
+                            "type": "text"
+                          },
+                          {
+                            "key": "category",
+                            "label": {
+                              "en": "Category",
+                              "cs": "Kategorie"
+                            },
+                            "type": "reference",
+                            "reference": {
+                              "kind": "category"
+                            }
+                          }
+                        ],
                         "isSecret": false,
                         "isRequired": true
                       }
@@ -60514,7 +60833,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "signup": "on",
+                  "signup": "true",
                   "password_min": "12",
                   "mail_channel": "00000010-0000-7000-8000-000000000016"
                 },
@@ -61360,7 +61679,7 @@
                 "version": "1.1.0",
                 "isEnabled": true,
                 "configuration": {
-                  "table": "periodical→00000005-0000-7000-8000-000000000022, map→00000005-0000-7000-8000-000000000004"
+                  "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
                 },
                 "secretsSet": [],
                 "catalogBases": [],

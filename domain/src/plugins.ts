@@ -193,10 +193,30 @@ export function policyMismatchOf(policy: InstancePolicy, declares: Declarations)
 
 // One field of an instance's configuration (plugins.md §2.2): a secret is stored apart and never
 // sent back.
+const configColumnSchema = z.object({
+  key: z.string(),
+  label: languageTextSchema,
+  type: z.enum(["text", "number", "boolean", "reference"]),
+  reference: z
+    .object({
+      kind: z.enum(["category", "pluginInstance", "custody", "role"]),
+      pluginKind: z.string().optional(),
+    })
+    .optional(),
+});
+
 export const configFieldSchema = z.object({
   key: z.string(),
   label: languageTextSchema,
   help: languageTextSchema,
+  type: z.enum(["text", "number", "boolean", "reference", "table"]).optional(),
+  reference: z
+    .object({
+      kind: z.enum(["category", "pluginInstance", "custody", "role"]),
+      pluginKind: z.string().optional(),
+    })
+    .optional(),
+  columns: z.array(configColumnSchema).optional(),
   isSecret: z.boolean(),
   isRequired: z.boolean(),
 });

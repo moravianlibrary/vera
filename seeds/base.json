@@ -12913,7 +12913,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.7",
             "maxInstances": 1,
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
@@ -12933,6 +12933,7 @@
             "configFields": [
               {
                 "key": "signup",
+                "type": "boolean",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -12946,6 +12947,7 @@
               },
               {
                 "key": "password_min",
+                "type": "number",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -12959,6 +12961,8 @@
               },
               {
                 "key": "mail_channel",
+                "type": "reference",
+                "reference": {"kind": "pluginInstance", "pluginKind": "DeliveryChannel"},
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -13726,7 +13730,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.7",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13745,6 +13749,8 @@
             "configFields": [
               {
                 "key": "table",
+                "type": "table",
+                "columns": [{"key":"materialType","label":{"en":"Material type","cs":"Typ dokumentu"},"type":"text"},{"key":"category","label":{"en":"Category","cs":"Kategorie"},"type":"reference","reference":{"kind":"category"}}],
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -14618,7 +14624,7 @@
         },
         "implementationId": "cz.mzk.vera.local-accounts",
         "configuration": {
-          "signup": "on",
+          "signup": "true",
           "password_min": "12",
           "mail_channel": "00000010-0000-7000-8000-000000000016"
         },
@@ -15102,7 +15108,7 @@
         },
         "implementationId": "cz.mzk.vera.material-type",
         "configuration": {
-          "table": "periodical→c22, map→c4"
+          "table": "periodical->00000005-0000-7000-8000-000000000022\nmap->00000005-0000-7000-8000-000000000004"
         },
         "triggers": ["OnProposal"],
         "settings": {

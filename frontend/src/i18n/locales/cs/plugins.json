@@ -409,5 +409,11 @@
   "pluginActs.supplies": "Dodává: {{items}}",
   "pluginActs.configuredWith": "Nastaveno pomocí",
   "pluginActs.nothing": "nic",
-  "pluginTable.type": "Typ"
+  "pluginTable.type": "Typ",
+  "instanceEditor.chooseReference": "Vyberte záznam",
+  "instanceEditor.refusalConfigInvalid": "Hodnota nastavení není platná.",
+  "instanceEditor.addRow": "Přidat řádek",
+  "instanceEditor.removeRow": "Odebrat",
+  "instanceEditor.validationNumber": "Zadejte číslo.",
+  "instanceEditor.validationBoolean": "Zvolte ano nebo ne."
 }

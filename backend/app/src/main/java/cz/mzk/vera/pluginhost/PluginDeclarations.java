@@ -56,11 +56,32 @@ public class PluginDeclarations {
         for (JsonNode field : declaration.path("configFields")) {
             requireEnglish(field.path("label"));
             requireEnglish(field.path("help"));
+            String type = field.path("type").asString("text");
+            if ("reference".equals(type) && !hasReference(field.path("reference"))) {
+                throw new IllegalArgumentException("A reference configuration field needs its reference kind.");
+            }
+            if ("table".equals(type)) {
+                JsonNode columns = field.path("columns");
+                if (!columns.isArray() || columns.isEmpty()) {
+                    throw new IllegalArgumentException("A table configuration field needs columns.");
+                }
+                for (JsonNode column : columns) {
+                    if ("reference".equals(column.path("type").asString())
+                            && !hasReference(column.path("reference"))) {
+                        throw new IllegalArgumentException("A reference table column needs its reference kind.");
+                    }
+                }
+            }
         }
         List<Error> errors = schema.validate(declaration);
         if (!errors.isEmpty()) {
             throw new IllegalArgumentException("Plugin declarations do not match the schema: " + errors);
         }
+    }
+
+    private boolean hasReference(JsonNode reference) {
+        String kind = reference.path("kind").asString();
+        return List.of("category", "pluginInstance", "custody", "role").contains(kind);
     }
 
     private void requireEnglish(JsonNode texts) {
