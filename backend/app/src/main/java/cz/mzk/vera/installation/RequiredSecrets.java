@@ -17,19 +17,24 @@ public class RequiredSecrets implements ApplicationRunner {
     private final Environment environment;
     private final JdbcTemplate jdbc;
     private final boolean installationEnabled;
+    private final String role;
 
     public RequiredSecrets(Environment environment, JdbcTemplate jdbc,
-            @Value("${vera.installation.enabled:true}") boolean installationEnabled) {
+            @Value("${vera.installation.enabled:true}") boolean installationEnabled,
+            @Value("${vera.role:${VERA_ROLE:all}}") String role) {
         this.environment = environment;
         this.jdbc = jdbc;
         this.installationEnabled = installationEnabled;
+        this.role = role;
     }
 
     @Override
     public void run(ApplicationArguments args) {
-        if (!installationEnabled) return;
+        // VERA_ROLE=migrate only runs Liquibase and exits; only api and all apply the installation.
+        if (!installationEnabled || "migrate".equals(role)) return;
 
-        boolean firstStart = !jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM roles)", Boolean.class);
+        boolean firstStart = List.of("api", "all").contains(role)
+                && !jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM roles)", Boolean.class);
         List<String> problems = problems(
                 environment.getProperty("VERA_DB_PASSWORD"),
                 environment.getProperty("VERA_WATCHLIST_LINK_KEY"),
