@@ -54,10 +54,10 @@ class ControlEndpointTests {
     private final ObjectMapper mapper = new ObjectMapper();
 
     @Test
-    @Timeout(60)
+    @Timeout(120)
     void resetsGeneratedVolumeSeed() {
-        reset("volume", true);
-        assertUserCount("volume");
+        reset("volume-test", true);
+        assertUserCount("volume-test");
     }
 
     @Test

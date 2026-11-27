@@ -13,6 +13,7 @@ frontend/.env.*
 .dev-roles/
 plans/
 seeds/volume.json
+seeds/volume-test.json
 frontend/public/seeds/
 .backend.pid
 .backend.log

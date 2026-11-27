@@ -130,8 +130,12 @@ class ListGeneratorFakesTests {
         boolean advisor = root.path("isAdvisor").asBoolean();
         String instance = advisor ? "00000010-0000-7000-8000-000000000015" : "00000010-0000-7000-8000-000000000014";
         GenerateAnswer expected = answer(root.path("answer"));
-        GenerateAnswer actual = answer(calls.call(instance, ListGenerator.class, "generate",
+        GenerateAnswer answered = answer(calls.call(instance, ListGenerator.class, "generate",
                 (plugin, context) -> plugin.generate(context, input)));
+        // The shared cases give the English reason; the fake answers in each language (DEC-0025).
+        GenerateAnswer actual = new GenerateAnswer(answered.picks().stream()
+                .map(pick -> new GenerateAnswer.Pick(pick.iterationId(), pick.why().get("en"))).toList(),
+                answered.spreadCount(), answered.shortfalls());
         assertThat(actual).isEqualTo(expected);
     }
 
