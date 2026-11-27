@@ -109,6 +109,27 @@ public class ValidationQueries {
         return result;
     }
 
+    public List<String> exportIds(List<String> requested, Map<String, String> parameters, String callerId) {
+        HeldScopes held = access.scopesHeldBy(callerId);
+        ValidationSearch search = ValidationSearch.parse(parameters, documents.validationPropertyKeys(held));
+        Condition matching = reachCondition(held).and(filters(search, null, held));
+        var query = dsl.select(ITERATIONS.ID).from(base()).where(matching);
+        List<String> candidates = query.orderBy(order(search, groupingField(search.grouping())))
+                .fetch(ITERATIONS.ID);
+        if (requested != null && !requested.isEmpty()) {
+            Set<String> selected = new LinkedHashSet<>(requested);
+            candidates = candidates.stream().filter(selected::contains).toList();
+        }
+        return candidates;
+    }
+
+    public List<String> exportDocumentIds(List<String> requested, Map<String, String> parameters, String callerId) {
+        List<String> iterationIds = exportIds(requested, parameters, callerId);
+        if (iterationIds.isEmpty()) return List.of();
+        return dsl.select(ITERATIONS.DOCUMENT_ID).from(ITERATIONS).where(ITERATIONS.ID.in(iterationIds))
+                .orderBy(ITERATIONS.ID).fetch(ITERATIONS.DOCUMENT_ID);
+    }
+
     public boolean matches(Map<String, String> parameters, String callerId, String iterationId) {
         HeldScopes held = access.scopesHeldBy(callerId);
         ValidationSearch search = ValidationSearch.parse(parameters, documents.validationPropertyKeys(held));

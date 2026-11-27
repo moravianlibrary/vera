@@ -2,7 +2,8 @@
 
 import { describe, expect, it } from "vitest";
 import { database } from "@/mocks/database";
-import { recordHookEvent } from "@/mocks/hooks";
+import { createHook, hookChannels, recordHookEvent } from "@/mocks/hooks";
+import { resolveSession } from "@/mocks/session";
 
 describe("hook event collection", () => {
   it("delivers each subscribed code to an unbatched multi-code hook", () => {
@@ -108,5 +109,51 @@ describe("hook event collection", () => {
         .slice(before)
         .some((delivery) => delivery.hookId === "00000020-0000-7000-8000-aaaaaaaaaa04"),
     ).toBe(false);
+  });
+
+  it("attaches a generated export file and refuses channels without file support", () => {
+    const template = database.hooks[0];
+    const mail = hookChannels().find((channel) => channel.takesFiles);
+    const noFiles = hookChannels().find((channel) => !channel.takesFiles);
+    const profile = database.pluginInstances.find((instance) => instance.name === "For scanning");
+    if (!template || !mail || !noFiles || !profile) throw new Error("Missing export hook fixtures");
+    const draft = {
+      ...template,
+      name: "Export on list creation",
+      events: ["list.created" as const],
+      conditions: {},
+      channelId: mail.id,
+      recipient: "export@example.test",
+      batch: null,
+      exportProfileId: profile.id,
+    };
+    const created = createHook(resolveSession("admin"), draft);
+    if (!("value" in created)) throw new Error("The file-capable channel should accept the hook");
+    expect(created.value.exportProfileId).toBe(profile.id);
+    const refusal = createHook(resolveSession("admin"), { ...draft, channelId: noFiles.id });
+    if (!("refusal" in refusal))
+      throw new Error("A channel without file support should refuse the hook");
+    expect(refusal.refusal.code).toBe("hook.channel_files");
+    const iteration = database.iterations.find((candidate) => candidate.listId !== null);
+    const listId = iteration?.listId;
+    if (!listId) throw new Error("Missing list member fixture");
+    recordHookEvent("list.created", listId, "export@example.test", "A list was created");
+    const delivery = database.hookDeliveries.find(
+      (candidate) => candidate.hookId === created.value.id,
+    );
+    expect(delivery?.state).toBe("sent");
+    expect(database.hookAttachments.find((file) => file.deliveryId === delivery?.id)).toMatchObject(
+      {
+        name: "export.csv",
+        type: "text/csv; charset=utf-8",
+      },
+    );
+    database.hooks = database.hooks.filter((hook) => hook.id !== created.value.id);
+    database.hookDeliveries = database.hookDeliveries.filter(
+      (item) => item.hookId !== created.value.id,
+    );
+    database.hookAttachments = database.hookAttachments.filter(
+      (file) => file.deliveryId !== delivery?.id,
+    );
   });
 });

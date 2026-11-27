@@ -50,7 +50,13 @@ export function hookChannels(): HookChannel[] {
     }
 
     return [
-      { id: instance.id, name: instance.name, interface: iface, isEnabled: instance.isEnabled },
+      {
+        id: instance.id,
+        name: instance.name,
+        interface: iface,
+        isEnabled: instance.isEnabled,
+        takesFiles: version?.declares.takesFiles ?? false,
+      },
     ];
   });
 }
@@ -76,6 +82,14 @@ function channelRefusal(draft: HookDraft): Refusal | null {
     };
   }
 
+  if (draft.exportProfileId != null && !channel.takesFiles) {
+    return {
+      status: 422,
+      code: "hook.channel_files",
+      message: "Choose a delivery channel that takes files",
+    };
+  }
+
   const parsed = hookDraftSchema.safeParse(draft);
   if (!parsed.success) {
     const issue = parsed.error.issues[0];
@@ -84,6 +98,40 @@ function channelRefusal(draft: HookDraft): Refusal | null {
       code: issue?.code === "custom" ? issue.params?.code : "invalid",
       message: issue?.message ?? "Use valid hook conditions",
     };
+  }
+
+  if (draft.exportProfileId != null) {
+    const profile = database.pluginInstances.find(
+      (candidate) => candidate.id === draft.exportProfileId,
+    );
+    const implementation = profile === undefined ? undefined : implementationOf(profile);
+    const accepted =
+      profile === undefined
+        ? []
+        : (implementation?.versions.find((version) => version.version === profile.version)?.declares
+            .exportRecords ?? []);
+    if (profile === undefined || !profile.isEnabled || implementation?.kind !== "ExportProfile") {
+      return {
+        status: 422,
+        code: "hook.export_profile",
+        message: "Choose an enabled export profile",
+      };
+    }
+    if (
+      draft.events.some((event) => {
+        const kind = subjectKindOfEvent(event);
+        return (
+          (kind !== "documents" && kind !== "lists") ||
+          !accepted.includes(kind === "lists" ? "listMembers" : "documents")
+        );
+      })
+    ) {
+      return {
+        status: 422,
+        code: "hook.export_profile_kind",
+        message: "The export profile does not take this event's records",
+      };
+    }
   }
 
   return null;
@@ -138,6 +186,63 @@ function attemptDelivery(delivery: HookDelivery, now: Date): HookDelivery {
     ? "connect ETIMEDOUT ops.internal:443"
     : null;
   const attemptNumber = delivery.attempts + 1;
+  if (hook.exportProfileId != null) {
+    const profile = database.pluginInstances.find(
+      (candidate) => candidate.id === hook.exportProfileId,
+    );
+    const implementation = profile === undefined ? undefined : implementationOf(profile);
+    const fields = (profile?.configuration.fields ?? "")
+      .split(",")
+      .map((field) => field.trim())
+      .filter(Boolean);
+    const headings = (profile?.configuration.headings ?? "")
+      .split(",")
+      .map((heading) => heading.trim());
+    const records = delivery.subjects.flatMap((subject) => {
+      const direct = database.documents.find((candidate) => candidate.id === subject);
+      if (direct !== undefined) return [direct];
+      const iteration = database.iterations.find((candidate) => candidate.id === subject);
+      if (iteration !== undefined) {
+        const document = database.documents.find(
+          (candidate) => candidate.id === iteration.documentId,
+        );
+        return document === undefined ? [] : [document];
+      }
+      return database.iterations
+        .filter((candidate) => candidate.listId === subject)
+        .flatMap((candidate) => {
+          const document = database.documents.find((row) => row.id === candidate.documentId);
+          return document === undefined ? [] : [document];
+        });
+    });
+    const csv = [
+      headings.length ? headings : fields,
+      ...records.map((document) =>
+        fields.map((field) => {
+          if (field === "document.title") return document.title;
+          if (field === "document.catalogId") return document.catalogId;
+          if (field.startsWith("property."))
+            return String(
+              document.properties
+                .find((property) => property.key === field.slice(9))
+                ?.sources.at(-1)?.value ?? "",
+            );
+          return "";
+        }),
+      ),
+    ]
+      .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))
+      .join("\r\n");
+    database.hookAttachments.push({
+      deliveryId: delivery.id,
+      name: implementation?.name === "XlsxExport" ? "export.xlsx" : "export.csv",
+      type:
+        implementation?.name === "XlsxExport"
+          ? "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          : "text/csv; charset=utf-8",
+      content: new TextEncoder().encode(`\uFEFF${csv}\r\n`),
+    });
+  }
   const next = failure === null ? null : retryAtOf(now, attemptNumber, hook.retry);
   const updated: HookDelivery = {
     ...delivery,

@@ -7,6 +7,8 @@ import cz.mzk.vera.testing.seeds.TemplateResetService;
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.events.EventInput;
 import cz.mzk.vera.events.EventRecorder;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import java.time.Clock;
 import java.net.URI;
 import java.nio.file.Path;
@@ -23,6 +25,8 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.jooq.DSLContext;
+import org.jooq.JSONB;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.testcontainers.junit.jupiter.Container;
@@ -49,6 +53,8 @@ class HookTests {
     private TemplateResetService reset;
     @Autowired
     private JdbcTemplate jdbc;
+    @Autowired
+    private DSLContext dsl;
     @Autowired
     private EventRecorder events;
     @Autowired
@@ -135,6 +141,36 @@ class HookTests {
                 .isEqualTo("sent");
         assertThat(jdbc.queryForObject("SELECT payload->>'schema' FROM outbox WHERE recipient='#hook-tests'",
                 String.class)).isEqualTo("vera.hook/1");
+    }
+
+    @Test
+    void exportProfileDeliversTheListFileAsAMailAttachment() throws Exception {
+        configureTestExportProfile();
+        String hookId = createExportHook("00000010-0000-7000-8000-000000000099",
+                "00000010-0000-7000-8000-000000000016");
+        String iterationId = jdbc.queryForObject("SELECT id FROM iterations WHERE list_id IS NULL ORDER BY id LIMIT 1",
+                String.class);
+        createListWithMember("Hook export list", iterationId);
+        runJobs();
+        assertThat(jdbc.queryForObject("SELECT state FROM hook_deliveries WHERE hook_id=?", String.class, hookId))
+                .isEqualTo("sent");
+        assertThat(jdbc.queryForObject("SELECT payload->'attachments'->0->>'name' FROM outbox WHERE recipient='hooks@example.test'",
+                String.class)).isEqualTo("export.csv");
+        assertThat(jdbc.queryForObject("SELECT payload->'attachments'->0->>'content' FROM outbox WHERE recipient='hooks@example.test'",
+                String.class)).isNotBlank();
+    }
+
+    @Test
+    void exportProfileRefusesAChannelThatDoesNotTakeFiles() throws Exception {
+        configureTestExportProfile();
+        Map<String, Object> draft = draft(Map.of());
+        draft.put("events", List.of("list.created"));
+        draft.put("channelId", "00000010-0000-7000-8000-000000000018");
+        draft.put("recipient", "#hook-tests");
+        draft.put("exportProfileId", "00000010-0000-7000-8000-000000000099");
+        client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isEqualTo(422)
+                .expectBody().jsonPath("$.code").isEqualTo("hook.channel_files");
     }
 
     @Test
@@ -395,6 +431,50 @@ class HookTests {
         return client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
                 .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
+    }
+
+    private String createExportHook(String profileId, String channelId) throws Exception {
+        Map<String, Object> draft = draft(Map.of());
+        draft.put("name", "Export list hook");
+        draft.put("events", List.of("list.created"));
+        draft.put("channelId", channelId);
+        draft.put("recipient", "hooks@example.test");
+        draft.put("exportProfileId", profileId);
+        return client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
+                .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
+    }
+
+    private void configureTestExportProfile() {
+        dsl.insertInto(PLUGIN_IMPLEMENTATIONS)
+                .set(PLUGIN_IMPLEMENTATIONS.ID, "cz.mzk.vera.test-export-profile")
+                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, "cz.mzk.vera.test-export-profile")
+                .set(PLUGIN_IMPLEMENTATIONS.NAME, "TestExportProfile")
+                .set(PLUGIN_IMPLEMENTATIONS.KIND, "ExportProfile")
+                .set(PLUGIN_IMPLEMENTATIONS.POSITION, 99)
+                .set(PLUGIN_IMPLEMENTATIONS.VERSIONS, JSONB.valueOf("""
+                        [{"version":"1.0.0","contractVersion":"1.6","declares":{"exportRecords":["documents","listMembers"]}}]
+                        """))
+                .execute();
+        dsl.insertInto(PLUGIN_INSTANCES)
+                .set(PLUGIN_INSTANCES.ID, "00000010-0000-7000-8000-000000000099")
+                .set(PLUGIN_INSTANCES.NAME, "Test hook export")
+                .set(PLUGIN_INSTANCES.NAMES, JSONB.valueOf("{\"en\":\"Test hook export\",\"cs\":\"Testovací export\"}"))
+                .set(PLUGIN_INSTANCES.IMPLEMENTATION_ID, "cz.mzk.vera.test-export-profile")
+                .set(PLUGIN_INSTANCES.CONFIGURATION, JSONB.valueOf("{\"records\":\"documents,listMembers\",\"fields\":\"document.title\",\"headings\":\"Title\"}"))
+                .set(PLUGIN_INSTANCES.SETTINGS, (JSONB) null)
+                .set(PLUGIN_INSTANCES.TRIGGERS, JSONB.valueOf("[]"))
+                .set(PLUGIN_INSTANCES.IS_ENABLED, true)
+                .set(PLUGIN_INSTANCES.IS_DELETED, false)
+                .set(PLUGIN_INSTANCES.CREATED_AT, java.time.OffsetDateTime.parse("2026-06-25T08:40:00Z"))
+                .set(PLUGIN_INSTANCES.POSITION, 99)
+                .execute();
+    }
+
+    private void createListWithMember(String name, String iterationId) {
+        createList(name);
+        String listId = jdbc.queryForObject("SELECT id FROM digitization_lists WHERE name=?", String.class, name);
+        jdbc.update("UPDATE iterations SET list_id=?, former_list_name=NULL WHERE id=?", listId, iterationId);
     }
 
     private Map<String, Object> draft(Map<String, Object> conditions) {

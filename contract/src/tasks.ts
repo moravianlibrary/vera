@@ -251,6 +251,7 @@ export const runDetailSchema = z.object({
   errors: z.array(runItemSchema),
   items: z.array(runItemSchema),
   log: z.array(logLineSchema),
+  files: z.array(z.object({ id, name: z.string(), size: count, type: z.string() })),
 });
 
 export type RunDetail = z.infer<typeof runDetailSchema>;

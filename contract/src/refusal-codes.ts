@@ -1,6 +1,8 @@
 // The codes a server may use for a refusal (ACT-refusal-code).
 
 export const refusalCodes = [
+  "export.profile_kind",
+  "export.too_large",
   "access.agent_no_login",
   "access.fallback",
   "access.identity_taken",
@@ -35,6 +37,9 @@ export const refusalCodes = [
   "hook.active",
   "hook.already_paused",
   "hook.channel_unavailable",
+  "hook.channel_files",
+  "hook.export_profile",
+  "hook.export_profile_kind",
   "hook.condition_kind",
   "hook.condition_invalid",
   "hook.not_exhausted",

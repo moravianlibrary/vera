@@ -93,6 +93,21 @@ public class RequestQueries {
         return result;
     }
 
+    public List<String> exportDocumentIds(List<String> requested, Map<String, String> parameters, String callerId) {
+        HeldScopes held = heldAccess.scopesHeldBy(callerId);
+        RequestSearch search = RequestSearch.parse(parameters, documentQueries.requestPropertyKeys(held));
+        Condition matching = reach.condition(held, callerId, DocumentCodes.REQUEST_READ, DOCUMENTS.ID)
+                .and(filters(search, null, held));
+        Table<?> rows = readerRows();
+        Field<String> rowId = rows.field("document_id", String.class);
+        Field<String> rowDecision = rows.field("decision", String.class);
+        List<String> candidates = requested == null || requested.isEmpty()
+                ? listQuery.ids(orderedQuery(rowId, rowDecision, matching)) : requested.stream().distinct().toList();
+        return candidates.stream().filter(id -> dsl.fetchExists(dsl.selectOne()
+                .from(rows.join(DOCUMENTS).on(DOCUMENTS.ID.eq(rowId)))
+                .where(rowId.eq(id).and(matching)))).toList();
+    }
+
     public boolean matches(Map<String, String> parameters, String callerId, String requestId) {
         HeldScopes held = heldAccess.scopesHeldBy(callerId);
         RequestSearch search = RequestSearch.parse(parameters, documentQueries.requestPropertyKeys(held));

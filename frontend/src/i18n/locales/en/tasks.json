@@ -98,6 +98,7 @@
   "runDrawer.nothing": "Nothing.",
   "runDrawer.log": "Log",
   "runDrawer.downloadLog": "Download log",
+  "runDrawer.files": "Result files",
   "runDrawer.schedule": "Schedule, {{cadence}}",
   "runDrawer.seeSchedule": "see it",
   "runDrawer.intentionRepeat": "Intention repeat,",

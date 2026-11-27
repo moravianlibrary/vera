@@ -55,12 +55,9 @@ class ListIntakeQueries {
                     .where(ITERATIONS.LIST_ID.eq(request.listId())).fetch(ITERATIONS.ID);
         }
 
-        List<String> candidateIds;
-        if (request.selection().kind().equals("ids")) {
-            candidateIds = request.selection().documentIds().stream().distinct().toList();
-        } else {
-            candidateIds = documents.matchingIds(request.queryParameters(), userId, false);
-        }
+        List<String> candidateIds = documents.resolveExportIds(
+                request.selection().kind().equals("ids") ? request.selection().documentIds() : null,
+                request.queryParameters(), userId);
 
         Map<String, List<String>> refused = new LinkedHashMap<>();
         List<String> takeableIds = new ArrayList<>();

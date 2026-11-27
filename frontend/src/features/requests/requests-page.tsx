@@ -6,6 +6,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import type { RequestDetail, RequestGroup } from "@vera/contract/requests";
+import { toRequestSearchParams } from "@vera/contract/requests";
 import { hasPermission } from "@vera/domain/permissions";
 import { Inbox } from "lucide-react";
 import { useState } from "react";
@@ -19,6 +20,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import type { PaneState } from "@/components/pane-state";
 import { Pane, paneStateOf } from "@/components/pane-state";
 import { failureOf } from "@/components/query-state";
+import { ExportActions } from "@/features/exports/export-actions";
 import {
   filterablePropertiesOf,
   usePropertiesQuery,
@@ -119,6 +121,13 @@ export function RequestsPage() {
   return (
     <>
       <PageHeader title={t(title)} />
+      <div className="flex justify-end px-4">
+        <ExportActions
+          session={session}
+          source={{ kind: "requests", query: toRequestSearchParams(query).toString() }}
+          count={summary?.total ?? 0}
+        />
+      </div>
 
       {hasPermission(session, "watch") && (
         <WatchlistTabs

@@ -3,6 +3,7 @@ export * from "./catalog-adapter";
 export * from "./classifier";
 export * from "./custody";
 export * from "./delivery-channel";
+export * from "./export-profile";
 export * from "./harvester";
 export * from "./identifier";
 export * from "./identity";

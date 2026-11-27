@@ -17,7 +17,11 @@ import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
+import cz.mzk.vera.plugin.deliverychannel.DeliveryFile;
 import cz.mzk.vera.plugin.deliverychannel.SendInput;
+import cz.mzk.vera.plugin.export.ExportAnswer;
+import cz.mzk.vera.plugin.export.ExportInput;
+import cz.mzk.vera.plugin.export.ExportProfile;
 import cz.mzk.vera.pluginhost.PluginCalls;
 import cz.mzk.vera.pluginhost.PluginOutcome;
 import cz.mzk.vera.web.Instants;
@@ -36,6 +40,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import static org.jooq.impl.DSL.field;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -45,6 +50,7 @@ import tools.jackson.databind.node.ObjectNode;
 // HOOK-retry; HOOK-paused; HOOK-channel-off. Plugin calls are outside the worker's apply transaction.
 @Component
 public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
+    private static final org.jooq.Field<String> EXPORT_PROFILE_ID = field("export_profile_id", String.class);
     private final DSLContext dsl;
     private final JsonMapper json;
     private final Clock clock;
@@ -79,7 +85,7 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                         HOOK_DELIVERIES.SUBJECTS, HOOK_DELIVERIES.EVENTS, HOOK_DELIVERIES.FIRST_AT,
                         HOOKS.ID, HOOKS.RECIPIENT_PREFERENCE,
                         HOOKS.RETRY, HOOKS.INCLUDE_PRIVATE, HOOKS.STATE, PLUGIN_INSTANCES.IS_ENABLED,
-                        HOOK_DELIVERIES.STATE, HOOK_DELIVERIES.SEND_AT)
+                        HOOK_DELIVERIES.STATE, HOOK_DELIVERIES.SEND_AT, EXPORT_PROFILE_ID)
                 .from(HOOK_DELIVERIES).join(HOOKS).on(HOOKS.ID.eq(HOOK_DELIVERIES.HOOK_ID))
                 .leftJoin(PLUGIN_INSTANCES).on(PLUGIN_INSTANCES.ID.eq(HOOKS.CHANNEL_ID))
                 .where(HOOK_DELIVERIES.ID.eq(deliveryId)).fetchOne();
@@ -119,9 +125,28 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                         number, eventIds, row.get(HOOKS.INCLUDE_PRIVATE));
         payloads.validate(envelope);
         Instant started = clock.instant();
+        List<DeliveryFile> files = List.of();
+        String profileId = row.get(EXPORT_PROFILE_ID);
+        if (profileId != null) {
+            PluginOutcome<ExportAnswer> exported = calls.call(profileId, ExportProfile.class, "export",
+                    (profile, context) -> profile.export(context, hookExportInput(profileId, envelope)));
+            if (exported instanceof PluginOutcome.Answered<ExportAnswer> answer) {
+                ExportAnswer file = answer.answer();
+                files = List.of(new DeliveryFile(file.name(), file.type(), file.content()));
+            } else if (exported instanceof PluginOutcome.Refused<ExportAnswer> refused) {
+                return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false, refused.message(), started,
+                        0, number, retry, null, recipientUserId);
+            } else {
+                String detail = ((PluginOutcome.Unavailable<ExportAnswer>) exported).detail();
+                return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false,
+                        detail == null ? "Export profile unavailable." : detail, started, 0, number, retry, null,
+                        recipientUserId);
+            }
+        }
+        List<DeliveryFile> attachments = files;
         PluginOutcome<?> outcome = calls.call(row.get(HOOKS.CHANNEL_ID), DeliveryChannel.class, "send",
                 (channel, context) -> channel.send(context,
-                        new SendInput(row.get(HOOK_DELIVERIES.RECIPIENT), asJava(envelope))));
+                        new SendInput(row.get(HOOK_DELIVERIES.RECIPIENT), asJava(envelope), attachments)));
         long duration = Math.max(0, Duration.between(started, clock.instant()).toMillis());
         if (outcome instanceof PluginOutcome.Answered<?>) {
             return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), true, "Delivered", started, duration,
@@ -135,6 +160,59 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
         return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false,
                 detail == null ? "Delivery channel unavailable." : detail, started, duration,
                 number, retry, null, recipientUserId);
+    }
+
+    private ExportInput hookExportInput(String profileId, ObjectNode envelope) {
+        org.jooq.JSONB storedConfiguration = dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq(profileId)).fetchOne(PLUGIN_INSTANCES.CONFIGURATION);
+        JsonNode configuration = storedConfiguration == null ? json.createObjectNode()
+                : json.readTree(storedConfiguration.data());
+        List<String> fields = split(configuration.path("fields").asString(""));
+        List<String> headings = split(configuration.path("headings").asString(""));
+        List<ExportInput.Column> columns = new ArrayList<>();
+        for (int index = 0; index < fields.size(); index++) {
+            String field = fields.get(index);
+            String heading = index < headings.size() && !headings.get(index).isBlank() ? headings.get(index) : field;
+            columns.add(new ExportInput.Column(field, heading));
+        }
+        List<Map<String, Object>> rows = new ArrayList<>();
+        for (JsonNode event : envelope.path("events")) {
+            List<JsonNode> documents = new ArrayList<>();
+            if (event.path("document").isObject()) documents.add(event.path("document"));
+            event.path("documents").forEach(documents::add);
+            for (JsonNode document : documents) {
+                Map<String, Object> row = new LinkedHashMap<>();
+                for (String name : fields) row.put(name, exportValue(name, document, event));
+                rows.add(row);
+            }
+        }
+        return new ExportInput(columns, rows, Map.of());
+    }
+
+    private Object exportValue(String field, JsonNode document, JsonNode event) {
+        if (field.equals("document.title")) return document.path("title").asString("");
+        if (field.equals("document.catalogId")) return document.path("catalogId").asString("");
+        if (field.equals("iteration.shelfMark")) return nullable(document.path("shelfMark"));
+        if (field.equals("iteration.pages")) return nullable(document.path("pages"));
+        if (field.equals("iteration.status")) return document.path("iteration").path("progress").asString(null);
+        if (field.equals("iteration.category")) return document.path("iteration").path("category").asString(null);
+        if (field.equals("iteration.priority")) return document.path("iteration").path("priority").asString(null);
+        if (field.equals("iteration.project")) return nullable(document.path("iteration").path("project"));
+        if (field.equals("list.number")) return nullable(event.path("list").path("number"));
+        if (field.startsWith("property.")) {
+            JsonNode value = document.path("properties").path(field.substring("property.".length()));
+            return value.isMissingNode() || value.isNull() ? null : asJava(value);
+        }
+        return null;
+    }
+
+    private Object nullable(JsonNode value) {
+        return value.isMissingNode() || value.isNull() ? null : asJava(value);
+    }
+
+    private List<String> split(String value) {
+        if (value == null || value.isBlank()) return List.of();
+        return java.util.Arrays.stream(value.split(",")).map(String::trim).filter(part -> !part.isEmpty()).toList();
     }
 
     @Override

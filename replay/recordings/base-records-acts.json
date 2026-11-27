@@ -40109,6 +40109,11 @@
                 "pointer": "/listItemLimit",
                 "code": "invalid_type",
                 "detail": "Invalid input: expected number, received undefined"
+              },
+              {
+                "pointer": "/exportRowLimit",
+                "code": "invalid_type",
+                "detail": "Invalid input: expected number, received undefined"
               }
             ]
           },

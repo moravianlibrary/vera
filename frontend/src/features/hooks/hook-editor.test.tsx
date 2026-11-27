@@ -13,6 +13,10 @@ import { resolveSession } from "@/mocks/session";
 
 const server = setupServer(...createHandlers("admin"));
 beforeAll(() => {
+  Object.defineProperty(Element.prototype, "scrollIntoView", {
+    value: vi.fn(),
+    configurable: true,
+  });
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -99,5 +103,34 @@ it("offers unselected categories to a hook editor without system-watchlist permi
   ).toBeInTheDocument();
   expect(
     screen.getByRole("menuitemcheckbox", { name: /^Periodicals(?:\s+0)?$/ }),
+  ).toBeInTheDocument();
+});
+
+it("offers export profiles for the selected event records and warns when the channel cannot take files", async () => {
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={client}>
+      <HookEditor
+        hook={null}
+        channels={[
+          {
+            id: "webhook",
+            name: "Webhook",
+            interface: "Webhook",
+            isEnabled: true,
+            takesFiles: false,
+          },
+        ]}
+        onClose={vi.fn()}
+        onSave={vi.fn()}
+        onSaved={vi.fn()}
+      />
+    </QueryClientProvider>,
+  );
+  const exportPicker = await screen.findByRole("combobox", { name: "Attach an export profile" });
+  fireEvent.keyDown(exportPicker, { key: "ArrowDown" });
+  fireEvent.click(await screen.findByRole("option", { name: "For scanning" }));
+  expect(
+    await screen.findByText("Choose a delivery channel that takes files."),
   ).toBeInTheDocument();
 });

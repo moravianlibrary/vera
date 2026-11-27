@@ -1,6 +1,6 @@
 // Calls the tasks endpoints; what they take and answer is in @vera/contract/tasks.
 
-import { apiRoutes, taskActionRoute, taskRoute } from "@vera/contract/routes";
+import { apiRoutes, taskActionRoute, taskFileRoute, taskRoute } from "@vera/contract/routes";
 import type {
   Retention,
   Run,
@@ -57,4 +57,12 @@ export async function getRunLog(runId: string): Promise<string> {
   }
 
   return response.text();
+}
+
+export async function getRunFile(runId: string, fileId: string): Promise<Blob> {
+  const path = taskFileRoute(runId, fileId);
+  const response = await fetch(new URL(`${env.VITE_API_BASE_URL}${path}`, window.location.origin));
+  if (!response.ok)
+    throw new ApiError(response.status, path, `GET ${path} failed: HTTP ${response.status}`);
+  return response.blob();
 }

@@ -24,6 +24,7 @@ import {
   parseDocumentSearchParams,
   parseDocumentSliceParams,
 } from "@vera/contract/documents";
+import { type ExportField, exportRequestSchema } from "@vera/contract/exports";
 import { hookDraftSchema, hookPauseSchema } from "@vera/contract/hooks";
 import { newId } from "@vera/contract/ids";
 import {
@@ -136,6 +137,7 @@ import { watchlistViewSchema } from "@vera/domain/entities";
 import type { Names } from "@vera/domain/names";
 import { nameIn } from "@vera/domain/names";
 import { canOpenMyDocuments, hasPermission } from "@vera/domain/permissions";
+import { exportFields } from "@vera/domain/plugin-api/export-profile";
 import { propertyDraftSchema } from "@vera/domain/properties";
 import type { JsonBodyType } from "msw";
 import { HttpResponse, http } from "msw";
@@ -180,6 +182,7 @@ import {
 import type { StoredWatchlist } from "@/mocks/database";
 import { database, mockStore } from "@/mocks/database";
 import { findDocumentDetail, queryDocuments } from "@/mocks/documents";
+import { fileOf, startExport } from "@/mocks/exports";
 import {
   canReadHooks,
   createHook,
@@ -822,6 +825,17 @@ export function createHandlers(profile: MockUserProfile) {
         ? noSuchRun()
         : HttpResponse.json(pluginNamesInLanguage(detail, languageOf(request)));
     }),
+    http.get(route(`${apiRoutes.tasks}/:runId/files/:fileId`), ({ params }) => {
+      const file = fileOf(currentSession(), String(params.runId), String(params.fileId));
+      return file === null
+        ? noSuchRun()
+        : new HttpResponse(file.content, {
+            headers: {
+              "Content-Type": file.type,
+              "Content-Disposition": `attachment; filename="${file.name}"`,
+            },
+          });
+    }),
     http.get(route(`${apiRoutes.tasks}/:runId/log`), ({ params }) => {
       const session = currentSession();
       const text = canReadRuns(session) ? runLogText(session, String(params.runId)) : null;
@@ -893,6 +907,29 @@ export function createHandlers(profile: MockUserProfile) {
 
       const index = pluginIndex(currentSession());
       return HttpResponse.json(pluginNamesInLanguage(index, languageOf(request)));
+    }),
+    http.get(route(apiRoutes.exportFields), () => {
+      const fields: ExportField[] = exportFields.map(([name, en, cs, audience]) => ({
+        name,
+        label: { en, cs },
+        audience,
+      }));
+      for (const property of database.propertyDefinitions) {
+        fields.push({
+          name: `property.${property.key}`,
+          label: property.names,
+          audience: property.visibility,
+        });
+      }
+      return HttpResponse.json({ version: 1, fields });
+    }),
+    http.post(route(apiRoutes.exports), async ({ request }) => {
+      const parsed = exportRequestSchema.safeParse(await request.json());
+      if (!parsed.success) return invalidResponse(parsed.error);
+      const outcome = startExport(currentSession(), parsed.data);
+      return "refusal" in outcome
+        ? problemResponse(outcome.refusal)
+        : HttpResponse.json(outcome.value, { status: 202 });
     }),
     accessWrite(
       "post",

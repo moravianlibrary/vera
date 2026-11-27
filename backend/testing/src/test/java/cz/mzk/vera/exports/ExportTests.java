@@ -1,0 +1,196 @@
+package cz.mzk.vera.exports;
+
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
+import static org.assertj.core.api.Assertions.assertThat;
+
+import cz.mzk.vera.jobs.JobRunner;
+import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.testing.seeds.TemplateResetService;
+import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.Map;
+import org.jooq.DSLContext;
+import org.jooq.JSONB;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.client.RestTestClient;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
+import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+
+// EXPORT-documents: start document exports from the same scoped selection as Documents.
+@SpringBootTest(classes = VeraTestingApplication.class,
+        webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@AutoConfigureRestTestClient
+@ActiveProfiles("test")
+@Testcontainers
+class ExportTests {
+    private static final String PROFILE = "00000010-0000-7000-8000-000000000099";
+    private static final String IMPLEMENTATION = "cz.mzk.vera.test-export-profile";
+
+    @Container
+    @ServiceConnection
+    static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:18");
+
+    @Autowired private RestTestClient client;
+    @Autowired private TemplateResetService reset;
+    @Autowired private DSLContext dsl;
+    @Autowired private JdbcTemplate jdbc;
+    @Autowired private JobRunner runner;
+    private final ObjectMapper mapper = new ObjectMapper();
+    private String adminCookie;
+    private String readerCookie;
+
+    @BeforeEach
+    void resetBase() {
+        reset.reset("base", true);
+        dsl.insertInto(PLUGIN_IMPLEMENTATIONS)
+                .set(PLUGIN_IMPLEMENTATIONS.ID, IMPLEMENTATION)
+                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, IMPLEMENTATION)
+                .set(PLUGIN_IMPLEMENTATIONS.NAME, "TestExportProfile")
+                .set(PLUGIN_IMPLEMENTATIONS.KIND, "ExportProfile")
+                .set(PLUGIN_IMPLEMENTATIONS.POSITION, 99)
+                .set(PLUGIN_IMPLEMENTATIONS.VERSIONS, JSONB.valueOf("""
+                        [{"version":"1.0.0","contractVersion":"1.6","declares":{"exportRecords":["documents","requests","validations","tasks","listMembers"]}}]
+                        """))
+                .execute();
+        dsl.insertInto(PLUGIN_INSTANCES)
+                .set(PLUGIN_INSTANCES.ID, PROFILE)
+                .set(PLUGIN_INSTANCES.NAME, "Test document export")
+                .set(PLUGIN_INSTANCES.NAMES, JSONB.valueOf("{\"en\":\"Test document export\",\"cs\":\"Testovací export\"}"))
+                .set(PLUGIN_INSTANCES.IMPLEMENTATION_ID, IMPLEMENTATION)
+                .set(PLUGIN_INSTANCES.CONFIGURATION, JSONB.valueOf(
+                        "{\"records\":\"documents\",\"fields\":\"document.title,iteration.priority\","
+                                + "\"headings\":\"Title,Priority\",\"options\":\"\"}"))
+                .set(PLUGIN_INSTANCES.SETTINGS, (JSONB) null)
+                .set(PLUGIN_INSTANCES.TRIGGERS, JSONB.valueOf("[]"))
+                .set(PLUGIN_INSTANCES.IS_ENABLED, true)
+                .set(PLUGIN_INSTANCES.IS_DELETED, false)
+                .set(PLUGIN_INSTANCES.CREATED_AT, java.time.OffsetDateTime.parse("2026-06-25T08:40:00Z"))
+                .set(PLUGIN_INSTANCES.POSITION, 99)
+                .execute();
+        jdbc.update("INSERT INTO role_grants(role_id,position,permission) "
+                + "SELECT 'reader', coalesce(max(position)+1,0), 'task.read_own' FROM role_grants WHERE role_id='reader'");
+        adminCookie = session("00000001-0000-7000-8000-000000000003");
+        readerCookie = session("00000001-0000-7000-8000-000000000005");
+    }
+
+    @Test
+    void startsAnExportForSelectedDocumentIdsAndDownloadsItsFile() throws Exception {
+        List<String> ids = documentIds(adminCookie, 2);
+        JsonNode run = start(adminCookie, Map.of("kind", "documents", "ids", ids));
+        assertThat(run.path("state").asString()).isEqualTo("Running");
+        assertThat(run.path("what").asString()).isEqualTo("Test document export");
+        assertThat(run.path("itemCount").asInt()).isEqualTo(2);
+
+        runner.runDue();
+        JsonNode detail = get("/api/tasks/" + run.path("id").asString(), adminCookie);
+        assertThat(detail.path("run").path("state").asString()).isEqualTo("Done");
+        JsonNode file = detail.path("files").get(0);
+        byte[] bytes = client.get().uri("/api/tasks/" + run.path("id").asString() + "/files/"
+                        + file.path("id").asString()).header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(byte[].class).returnResult().getResponseBody();
+        assertThat(new String(bytes, StandardCharsets.UTF_8)).contains("\"Title\",\"Priority\"");
+    }
+
+    @Test
+    void resolvesAFilterThroughTheDocumentsView() throws Exception {
+        JsonNode documents = get("/api/documents?progress=Ready&limit=10", adminCookie);
+        JsonNode run = start(adminCookie, Map.of("kind", "documents", "query", "progress=Ready"));
+        assertThat(run.path("itemCount").asInt()).isEqualTo(documents.path("total").asInt());
+    }
+
+    @Test
+    void leavesStaffFieldsEmptyForAReader() throws Exception {
+        String id = documentIds(readerCookie, 1).getFirst();
+        JsonNode run = start(readerCookie, Map.of("kind", "documents", "ids", List.of(id)));
+        runner.runDue();
+        JsonNode detail = get("/api/tasks/" + run.path("id").asString(), readerCookie);
+        assertThat(detail.path("run").path("note").asString()).contains("iteration.priority");
+        JsonNode file = detail.path("files").get(0);
+        byte[] bytes = client.get().uri("/api/tasks/" + run.path("id").asString() + "/files/"
+                        + file.path("id").asString()).header("Cookie", readerCookie)
+                .exchange().expectStatus().isOk().expectBody(byte[].class).returnResult().getResponseBody();
+        assertThat(new String(bytes, StandardCharsets.UTF_8)).contains(",\"\"");
+    }
+
+    @Test
+    void refusesAnExportOverTheHeldRoleLimit() throws Exception {
+        jdbc.update("UPDATE roles SET export_row_limit=1");
+        List<String> ids = documentIds(adminCookie, 2);
+        client.post().uri("/api/exports").header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("profileId", PROFILE, "source", Map.of("kind", "documents", "ids", ids)))
+                .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("export.too_large");
+    }
+
+    @Test
+    void refusesAProfileThatDoesNotDeclareDocuments() {
+        jdbc.update("UPDATE plugin_implementations SET versions=jsonb_set(versions, '{0,declares,exportRecords}', '[\"tasks\"]') WHERE id=?",
+                IMPLEMENTATION);
+        client.post().uri("/api/exports").header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("profileId", PROFILE, "source", Map.of("kind", "documents")))
+                .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("export.profile_kind");
+    }
+
+    @Test
+    void startsExportsForRequestsValidationsTasksAndListMembers() throws Exception {
+        JsonNode requestPage = get("/api/requests?limit=10", adminCookie);
+        String documentId = requestPage.path("items").get(0).path("record").path("document").path("id").asString();
+        assertThat(start(adminCookie, Map.of("kind", "requests", "ids", List.of(documentId)))
+                .path("itemCount").asInt()).isEqualTo(1);
+
+        JsonNode validationPage = get("/api/validations?limit=10", adminCookie);
+        String iterationId = validationPage.path("items").get(0).path("iteration").path("id").asString();
+        assertThat(start(adminCookie, Map.of("kind", "validations", "ids", List.of(iterationId)))
+                .path("itemCount").asInt()).isEqualTo(1);
+
+        JsonNode tasksPage = get("/api/tasks", adminCookie);
+        String runId = tasksPage.path("finished").get(0).path("id").asString();
+        assertThat(start(adminCookie, Map.of("kind", "tasks", "ids", List.of(runId)))
+                .path("itemCount").asInt()).isEqualTo(1);
+
+        JsonNode listPage = get("/api/lists", adminCookie);
+        String listId = listPage.get(0).path("id").asString();
+        JsonNode listDetail = get("/api/digitization-lists/" + listId, adminCookie);
+        int memberCount = listDetail.path("members").size();
+        assertThat(memberCount).isPositive();
+        assertThat(start(adminCookie, Map.of("kind", "list", "listId", listId))
+                .path("itemCount").asInt()).isEqualTo(memberCount);
+    }
+
+    private JsonNode start(String cookie, Map<String, Object> source) throws Exception {
+        String response = client.post().uri("/api/exports").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("profileId", PROFILE, "source", source))
+                .exchange().expectStatus().isAccepted().expectBody(String.class).returnResult().getResponseBody();
+        return mapper.readTree(response);
+    }
+
+    private List<String> documentIds(String cookie, int count) throws Exception {
+        JsonNode page = get("/api/documents?limit=10", cookie);
+        return java.util.stream.StreamSupport.stream(page.path("items").spliterator(), false)
+                .limit(count).map(item -> item.path("document").path("id").asString()).toList();
+    }
+
+    private JsonNode get(String path, String cookie) throws Exception {
+        String body = client.get().uri(URI.create(path)).header("Cookie", cookie).exchange()
+                .expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        return mapper.readTree(body);
+    }
+
+    private String session(String userId) {
+        return client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("userId", userId)).exchange().expectStatus().isOk().expectBody()
+                .returnResult().getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
+    }
+}

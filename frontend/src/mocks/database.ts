@@ -6,6 +6,7 @@ import type { MixTree } from "@vera/contract/mixes";
 import type { Category, StatusLogEntry, Watchlist } from "@vera/domain/entities";
 import type { RecordStore } from "@vera/domain/store";
 import { env } from "@/config/env";
+import type { MockRunFile } from "@/mocks/exports";
 import { categoryMembers, groups, roles, userAccess } from "@/mocks/fixtures/access";
 import { batches } from "@/mocks/fixtures/batches";
 import type { CatalogRecord } from "@/mocks/fixtures/catalog";
@@ -99,9 +100,16 @@ export const database = {
   hooks: [...hooks],
   hookDeliveries: [...hookDeliveries],
   hookAttempts: [...hookAttempts],
+  hookAttachments: [] as Array<{
+    deliveryId: string;
+    name: string;
+    type: string;
+    content: Uint8Array;
+  }>,
   // Packages read and waiting to be installed.
   pluginUploads: [] as StoredUpload[],
   runs: [...runs],
+  runFiles: [] as MockRunFile[],
   schedules: [...schedules],
   // Written by the Properties page; a deleted key is kept so it is never defined again.
   propertyDefinitions: [...propertyDefinitions] as StoredPropertyDefinition[],

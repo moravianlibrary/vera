@@ -255,31 +255,36 @@
                 "id": "00000010-0000-7000-8000-000000000016",
                 "name": "MZK SMTP",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": true
               },
               {
                 "id": "00000010-0000-7000-8000-000000000017",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000018",
                 "name": "MZK Slack",
                 "interface": "Chat",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000020",
                 "name": "Webhooks",
                 "interface": "Webhook",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000021",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               }
             ],
             "deliveries": [
@@ -442,7 +447,8 @@
               "id": "00000010-0000-7000-8000-000000000018",
               "name": "MZK Slack",
               "interface": "Chat",
-              "isEnabled": true
+              "isEnabled": true,
+              "takesFiles": false
             },
             "recipient": "#digitalizace",
             "event": "run.failed",
@@ -809,31 +815,36 @@
                 "id": "00000010-0000-7000-8000-000000000016",
                 "name": "MZK SMTP",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": true
               },
               {
                 "id": "00000010-0000-7000-8000-000000000017",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000018",
                 "name": "MZK Slack",
                 "interface": "Chat",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000020",
                 "name": "Webhooks",
                 "interface": "Webhook",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000021",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               }
             ],
             "deliveries": [
@@ -2014,31 +2025,36 @@
                 "id": "00000010-0000-7000-8000-000000000016",
                 "name": "MZK SMTP",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": true
               },
               {
                 "id": "00000010-0000-7000-8000-000000000017",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000018",
                 "name": "MZK Slack",
                 "interface": "Chat",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000020",
                 "name": "Webhooks",
                 "interface": "Webhook",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000021",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               }
             ],
             "deliveries": [
@@ -2335,31 +2351,36 @@
                 "id": "00000010-0000-7000-8000-000000000016",
                 "name": "MZK SMTP",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": true
               },
               {
                 "id": "00000010-0000-7000-8000-000000000017",
                 "name": "Mailgun — requesters",
                 "interface": "Email",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000018",
                 "name": "MZK Slack",
                 "interface": "Chat",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000020",
                 "name": "Webhooks",
                 "interface": "Webhook",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               },
               {
                 "id": "00000010-0000-7000-8000-000000000021",
                 "name": "Scan-ops SFTP",
                 "interface": "File",
-                "isEnabled": true
+                "isEnabled": true,
+                "takesFiles": false
               }
             ],
             "deliveries": [

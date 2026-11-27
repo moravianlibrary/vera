@@ -3,6 +3,7 @@ package cz.mzk.vera.plugins.smtp_mailer;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.PluginUnavailable;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
+import cz.mzk.vera.plugin.deliverychannel.DeliveryFile;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannelRefusal;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannelRefused;
 import cz.mzk.vera.plugin.deliverychannel.SendAnswer;
@@ -20,6 +21,8 @@ import jakarta.mail.internet.InternetAddress;
 import jakarta.mail.internet.MimeBodyPart;
 import jakarta.mail.internet.MimeMessage;
 import jakarta.mail.internet.MimeMultipart;
+import jakarta.mail.util.ByteArrayDataSource;
+import jakarta.activation.DataHandler;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.Instant;
@@ -80,6 +83,25 @@ public final class SmtpMailer implements DeliveryChannel {
         String plain = body(payload);
         Object htmlValue = payload.get("html");
         if (htmlValue == null) htmlValue = payload.get("htmlBody");
+        if (input.files().isEmpty()) {
+            setBody(message, plain, htmlValue);
+        } else {
+            MimeMultipart mixed = new MimeMultipart("mixed");
+            MimeBodyPart bodyPart = new MimeBodyPart();
+            setBody(bodyPart, plain, htmlValue);
+            mixed.addBodyPart(bodyPart);
+            for (DeliveryFile file : input.files()) {
+                MimeBodyPart attachment = new MimeBodyPart();
+                attachment.setDataHandler(new DataHandler(new ByteArrayDataSource(file.content(), file.type())));
+                attachment.setFileName(file.name());
+                mixed.addBodyPart(attachment);
+            }
+            message.setContent(mixed);
+        }
+        return message;
+    }
+
+    private void setBody(MimeMessage message, String plain, Object htmlValue) throws MessagingException {
         if (htmlValue == null) {
             message.setText(plain, StandardCharsets.UTF_8.name());
         } else {
@@ -92,7 +114,21 @@ public final class SmtpMailer implements DeliveryChannel {
             alternative.addBodyPart(htmlPart);
             message.setContent(alternative);
         }
-        return message;
+    }
+
+    private void setBody(MimeBodyPart message, String plain, Object htmlValue) throws MessagingException {
+        if (htmlValue == null) {
+            message.setText(plain, StandardCharsets.UTF_8.name());
+        } else {
+            MimeBodyPart textPart = new MimeBodyPart();
+            textPart.setText(plain, StandardCharsets.UTF_8.name());
+            MimeBodyPart htmlPart = new MimeBodyPart();
+            htmlPart.setContent(string(htmlValue), "text/html; charset=UTF-8");
+            MimeMultipart alternative = new MimeMultipart("alternative");
+            alternative.addBodyPart(textPart);
+            alternative.addBodyPart(htmlPart);
+            message.setContent(alternative);
+        }
     }
 
     private String body(Map<?, ?> payload) {

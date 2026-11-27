@@ -173,3 +173,12 @@ databaseChangeLog:
   - include:
       file: 0550-numbers.sql
       relativeToChangelogFile: true
+  - include:
+      file: 0560-run-files.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 0570-export-row-limit.sql
+      relativeToChangelogFile: true
+  - include:
+      file: 0580-hook-export-profile.sql
+      relativeToChangelogFile: true

@@ -50,7 +50,8 @@
         ],
         "proposalBatchLimit": 10,
         "proposalDailyLimit": 20,
-        "listItemLimit": null
+        "listItemLimit": null,
+        "exportRowLimit": 1000
       },
       {
         "id": "curator",
@@ -73,7 +74,8 @@
         ],
         "proposalBatchLimit": null,
         "proposalDailyLimit": null,
-        "listItemLimit": null
+        "listItemLimit": null,
+        "exportRowLimit": 1000
       }
     ],
     "userAccess": {

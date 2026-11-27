@@ -2399,6 +2399,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -2457,6 +2458,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -4623,6 +4702,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -7033,6 +7190,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -7091,6 +7249,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -9264,6 +9500,84 @@
                 "lastRunAt": null,
                 "mirror": null,
                 "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
               }
             ]
           },
@@ -9724,6 +10038,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -10190,6 +10540,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000008"
@@ -10656,6 +11042,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000002"
@@ -11122,6 +11544,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000004"
@@ -11588,6 +12046,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000005"
@@ -12054,6 +12548,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000010"
@@ -12520,6 +13050,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000009"
@@ -15108,6 +15674,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -15166,6 +15733,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -17332,6 +17977,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -19900,6 +20623,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -19958,6 +20682,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -22131,6 +22933,84 @@
                 "lastRunAt": null,
                 "mirror": null,
                 "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
               }
             ]
           },
@@ -22617,6 +23497,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -25327,6 +26243,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -25385,6 +26302,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -27551,6 +28546,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -30265,6 +31338,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -30323,6 +31397,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -32489,6 +33641,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -35064,6 +36294,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -35122,6 +36353,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -37288,6 +38597,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -39820,6 +41207,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -39878,6 +41266,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -42044,6 +43510,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -48855,6 +50399,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -48913,6 +50458,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -51081,6 +52704,84 @@
                 "lastRunAt": null,
                 "mirror": null,
                 "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
               }
             ]
           },
@@ -51541,6 +53242,42 @@
               "plugin": "EntryLink",
               "kind": "Input",
               "isEnabled": true
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000046",
+              "name": "For scanning",
+              "names": {
+                "cs": "For scanning",
+                "en": "For scanning"
+              },
+              "plugin": "CsvExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
+            },
+            {
+              "id": "00000010-0000-7000-8000-000000000047",
+              "name": "Overview",
+              "names": {
+                "cs": "Overview",
+                "en": "Overview"
+              },
+              "plugin": "XlsxExport",
+              "kind": "ExportProfile",
+              "isEnabled": true,
+              "exportRecords": [
+                "documents",
+                "requests",
+                "validations",
+                "tasks",
+                "listMembers"
+              ]
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -54325,6 +56062,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -54383,6 +56121,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -56549,6 +58365,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],
@@ -59193,6 +61087,7 @@
                       "channelInterface": "Email",
                       "operations": [],
                       "loginEntry": null,
+                      "takesFiles": true,
                       "personReach": {
                         "by": "email"
                       }
@@ -59251,6 +61146,84 @@
                         "isRequired": true
                       }
                     ]
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.csv-export",
+                "descriptorId": "cz.mzk.vera.csv-export",
+                "name": "CsvExport",
+                "kind": "ExportProfile",
+                "description": "Writes UTF-8 CSV files.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
+                  }
+                ]
+              },
+              {
+                "id": "cz.mzk.vera.xlsx-export",
+                "descriptorId": "cz.mzk.vera.xlsx-export",
+                "name": "XlsxExport",
+                "kind": "ExportProfile",
+                "description": "Writes XLSX workbooks.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.6",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-11-27",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnDemand"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null,
+                      "exportRecords": [
+                        "documents",
+                        "requests",
+                        "validations",
+                        "tasks",
+                        "listMembers"
+                      ]
+                    },
+                    "configFields": []
                   }
                 ]
               }
@@ -61417,6 +63390,84 @@
                 },
                 "createdBy": "00000001-0000-7000-8000-000000000003",
                 "createdAt": "2026-10-29",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000046",
+                "name": "For scanning",
+                "names": {
+                  "cs": "For scanning",
+                  "en": "For scanning"
+                },
+                "implementationId": "cz.mzk.vera.csv-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
+                  "headings": "Shelf mark,Barcode,Title,Pages",
+                  "options": "sort=iteration.shelfMark"
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
+                "schedules": [],
+                "hooks": [],
+                "recentRuns": [],
+                "runCount": 0,
+                "lastRunAt": null,
+                "mirror": null,
+                "canReset": false
+              },
+              {
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
+                "names": {
+                  "cs": "Overview",
+                  "en": "Overview"
+                },
+                "implementationId": "cz.mzk.vera.xlsx-export",
+                "kind": "ExportProfile",
+                "version": "1.0.0",
+                "isEnabled": true,
+                "configuration": {
+                  "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
+                  "headings": "Title,Category,Priority,Project,Status,Pages,List",
+                  "options": ""
+                },
+                "secretsSet": [],
+                "catalogBases": [],
+                "requestLimit": null,
+                "triggers": [
+                  "OnDemand"
+                ],
+                "settings": null,
+                "isPredefined": false,
+                "policy": {
+                  "tiers": [],
+                  "copyStates": [],
+                  "agent": null
+                },
+                "createdBy": "00000001-0000-7000-8000-000000000003",
+                "createdAt": "2026-11-27",
                 "schedules": [],
                 "hooks": [],
                 "recentRuns": [],

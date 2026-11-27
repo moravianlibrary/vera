@@ -95,6 +95,7 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
     proposalBatchLimit: role === null ? 10 : role.proposalBatchLimit,
     proposalDailyLimit: role === null ? 300 : role.proposalDailyLimit,
     listItemLimit: role === null ? 500 : role.listItemLimit,
+    exportRowLimit: role === null ? 1000 : role.exportRowLimit,
   };
   const save = useActionMutation({
     call: (draft: RoleDraft) =>
@@ -127,6 +128,12 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
       (!Number.isInteger(draft.listItemLimit) || draft.listItemLimit < 0)
     ) {
       return t("role.validation.listItemLimit");
+    }
+    if (
+      draft.exportRowLimit !== null &&
+      (!Number.isInteger(draft.exportRowLimit) || draft.exportRowLimit < 0)
+    ) {
+      return t("role.validation.exportRowLimit");
     }
 
     const [missing] = missingRequirementsOf(draft.grants);
@@ -419,6 +426,31 @@ function RoleFields({
           {t("role.noListItemLimit")}
         </label>
       </div>
+      <div className="mt-3 grid gap-2 sm:grid-cols-[minmax(0,12rem)_1fr] sm:items-end">
+        <div className="grid gap-1.5">
+          <Label htmlFor={`${id}-export-limit`}>{t("role.exportRowLimit")}</Label>
+          <Input
+            id={`${id}-export-limit`}
+            type="number"
+            min={0}
+            step={1}
+            disabled={draft.exportRowLimit === null}
+            value={draft.exportRowLimit ?? ""}
+            onChange={(event) => onChange({ ...draft, exportRowLimit: Number(event.target.value) })}
+          />
+        </div>
+        <label htmlFor={`${id}-export-unlimited`} className="flex items-center gap-2 pb-2 text-sm">
+          <Checkbox
+            id={`${id}-export-unlimited`}
+            checked={draft.exportRowLimit === null}
+            onCheckedChange={(checked) =>
+              onChange({ ...draft, exportRowLimit: checked === true ? null : 1000 })
+            }
+          />
+          {t("role.noExportRowLimit")}
+        </label>
+      </div>
+      <p className="mt-1 text-xs text-muted-foreground">{t("role.exportRowLimitHelp")}</p>
       <p className="mt-1 text-xs text-muted-foreground">{t("role.scopeHelp")}</p>
       <div className="gap-8 md:columns-2">
         {permissionGroups.map((group) => (

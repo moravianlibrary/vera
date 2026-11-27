@@ -10,8 +10,10 @@ import com.icegreen.greenmail.util.ServerSetupTest;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.PluginUnavailable;
 import cz.mzk.vera.plugin.deliverychannel.SendInput;
+import cz.mzk.vera.plugin.deliverychannel.DeliveryFile;
 import cz.mzk.vera.plugin.deliverychannel.TestInput;
 import jakarta.mail.internet.MimeMultipart;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
@@ -45,6 +47,24 @@ class SmtpMailerTests {
         PluginContext context = context(Map.of("host", "127.0.0.1", "port", Integer.toString(ServerSetupTest.SMTP.getPort()),
                 "from", "mailer@example.org", "tls", "none", "username", "mailer@example.org"), Map.of("password", "secret"));
         assertThat(new SmtpMailer().send(context, new SendInput("reader@example.org", Map.of("subject", "Hello", "text", "Body"))).sent()).isTrue();
+    }
+
+    @Test
+    void sendsFilesAsMimeAttachments() throws Exception {
+        PluginContext context = context(Map.of("host", "127.0.0.1",
+                "port", Integer.toString(ServerSetupTest.SMTP.getPort()), "from", "vera@example.org", "tls", "none"),
+                Map.of());
+        var file = new DeliveryFile("scan.csv", "text/csv; charset=utf-8", "title,Book".getBytes(StandardCharsets.UTF_8));
+        new SmtpMailer().send(context, new SendInput("reader@example.org", Map.of("subject", "List", "text", "New list"),
+                java.util.List.of(file)));
+        var received = greenMail.getReceivedMessages()[0];
+        assertThat(received.getContent()).isInstanceOf(MimeMultipart.class);
+        MimeMultipart parts = (MimeMultipart) received.getContent();
+        assertThat(parts.getCount()).isEqualTo(2);
+        var attachment = parts.getBodyPart(1);
+        assertThat(attachment.getFileName()).isEqualTo("scan.csv");
+        assertThat(attachment.getContentType()).startsWith("text/csv");
+        assertThat(attachment.getInputStream().readAllBytes()).isEqualTo(file.content());
     }
 
     @Test

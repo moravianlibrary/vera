@@ -10,6 +10,8 @@ import cz.mzk.vera.plugin.deliverychannel.TestAnswer;
 import cz.mzk.vera.plugin.deliverychannel.TestInput;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.Base64;
 
 // PLG-api-kinds: Delivery channel; PLG-api-outcome.
 public class DeliverySupport implements DeliveryChannel {
@@ -19,7 +21,16 @@ public class DeliverySupport implements DeliveryChannel {
         Map<String, List<String>> fields = Wire.fields();
         Wire.put(fields, "channel", channel);
         Wire.put(fields, "recipient", input.recipient());
-        Wire.put(fields, "payload", jsonOf(input.payload()));
+        Object payload = input.payload();
+        if (!input.files().isEmpty()) {
+            Map<String, Object> withFiles = new java.util.LinkedHashMap<>();
+            withFiles.put("message", payload);
+            withFiles.put("attachments", input.files().stream().map(file -> Map.of(
+                    "name", file.name(), "type", file.type(),
+                    "content", Base64.getEncoder().encodeToString(file.content()))).toList());
+            payload = withFiles;
+        }
+        Wire.put(fields, "payload", jsonOf(payload));
         Map<String, List<String>> result = Wire.send(context, "deliverySend", fields);
         if ("unavailable".equals(Wire.first(result, "fault"))) {
             throw new cz.mzk.vera.plugin.PluginUnavailable(Wire.first(result, "detail"));

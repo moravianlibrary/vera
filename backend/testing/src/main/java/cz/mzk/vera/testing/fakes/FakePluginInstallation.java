@@ -35,6 +35,7 @@ public class FakePluginInstallation {
             installed.install(read("fakes/harvester-periodical-gaps.jar"));
             installed.install(read("fakes/harvester-kramerius.jar"));
             installed.install(read("fakes/publication-detector.jar"));
+            installed.install(read("fakes/export-profile.jar"));
             installed.install(read("fakes/smtp-mailer.jar"));
             installed.install(read("fakes/mailgun-mailer.jar"));
             installed.install(read("fakes/slack-notifier.jar"));

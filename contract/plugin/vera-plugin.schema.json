@@ -43,6 +43,22 @@
     "declares": {
       "type": "object",
       "properties": {
+        "takesFiles": {
+          "type": "boolean"
+        },
+        "exportRecords": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "documents",
+              "requests",
+              "validations",
+              "listMembers",
+              "tasks"
+            ]
+          }
+        },
         "operations": {
           "type": "array",
           "items": {

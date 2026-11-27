@@ -22,6 +22,7 @@ import { visibleNavigation } from "@/components/layout/navigation";
 import { HistoryCard, RecordHeading } from "@/components/record-cards";
 import { StatusWithFootnote } from "@/components/status-badge";
 import { StatusNote } from "@/components/status-note";
+import { ExportActions } from "@/features/exports/export-actions";
 import { ItemActions, useListActions } from "@/features/lists/list-actions";
 import { MixMeters } from "@/features/lists/list-intentions";
 import { useCategoriesQuery, useUsersQuery } from "@/hooks/use-reference-query";
@@ -67,7 +68,14 @@ export function ListDetailPane({ detail, session, onDeleted }: ListDetailPanePro
               : t("listDetail.generatedBy", { name: list.generated.generator }),
           ]}
         />
-        <ActionBar actions={actions} menuLabel={t("listDetail.more")} className="mb-4" />
+        <div className="flex items-center gap-2">
+          <ExportActions
+            session={session}
+            source={{ kind: "list", listId: list.id }}
+            count={row.itemCount}
+          />
+          <ActionBar actions={actions} menuLabel={t("listDetail.more")} className="mb-4" />
+        </div>
       </div>
       {dialogs}
       <StateNote detail={detail} nameOf={nameOf} />

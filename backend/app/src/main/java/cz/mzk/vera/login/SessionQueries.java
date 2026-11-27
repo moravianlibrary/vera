@@ -4,6 +4,7 @@ import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUP_CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
+import static cz.mzk.vera.db.tables.Tables.ROLES;
 
 import cz.mzk.vera.domain.access.Grant;
 import cz.mzk.vera.session.Caller;
@@ -31,6 +32,11 @@ public class SessionQueries {
             return null;
         }
         HeldAccessQueries.HeldAccess held = heldAccess.heldBy(caller.userId());
+        var limits = held.roleIds().isEmpty() ? List.<Integer>of()
+                : dsl.select(ROLES.EXPORT_ROW_LIMIT).from(ROLES).where(ROLES.ID.in(held.roleIds()))
+                        .fetch(ROLES.EXPORT_ROW_LIMIT);
+        Integer exportRowLimit = limits.contains(null) ? null
+                : limits.stream().filter(java.util.Objects::nonNull).mapToInt(Integer::intValue).max().orElse(0);
         List<String> groupIds = dsl.select(GROUP_MEMBERS.GROUP_ID).from(GROUP_MEMBERS)
             .where(GROUP_MEMBERS.USER_ID.eq(caller.userId()))
             .orderBy(GROUP_MEMBERS.POSITION)
@@ -49,11 +55,11 @@ public class SessionQueries {
             .forEach(custody::add);
         return new SessionView(
             new UserView(user.getId(), user.getName(), user.getKind(), user.getEmail()),
-            held.roleIds(), held.grants(), List.copyOf(custody), groupIds);
+            held.roleIds(), exportRowLimit, held.grants(), List.copyOf(custody), groupIds);
     }
 
     record UserView(String id, String name, String kind, String email) {}
 
-    record SessionView(UserView user, List<String> roleIds, List<Grant> grants,
+    record SessionView(UserView user, List<String> roleIds, Integer exportRowLimit, List<Grant> grants,
         List<String> custodyCategoryIds, List<String> groupIds) {}
 }

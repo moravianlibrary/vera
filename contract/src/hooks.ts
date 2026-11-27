@@ -149,6 +149,7 @@ export const hookChannelSchema = z.object({
   name: z.string(),
   interface: hookInterfaceSchema,
   isEnabled: z.boolean(),
+  takesFiles: z.boolean().optional(),
 });
 
 export type HookChannel = z.infer<typeof hookChannelSchema>;
@@ -191,6 +192,7 @@ export const hookDraftSchema = z
       })
       .nullable()
       .optional(),
+    exportProfileId: id.nullable().optional(),
   })
   .superRefine((draft, ctx) => {
     const kinds = new Set(draft.events.map(subjectKindOfEvent));

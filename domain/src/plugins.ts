@@ -27,6 +27,7 @@ export const pluginKinds = [
   "PublicationDetector",
   "Message",
   "DeliveryChannel",
+  "ExportProfile",
 ] as const;
 export const pluginKindSchema = z.enum(pluginKinds);
 export type PluginKind = z.infer<typeof pluginKindSchema>;
@@ -49,6 +50,7 @@ export const optionalOperationsByKind = {
   PublicationDetector: [],
   Message: [],
   DeliveryChannel: [],
+  ExportProfile: [],
 } as const satisfies Record<PluginKind, readonly string[]>;
 
 export function operationsMatchKind(kind: PluginKind, operations: readonly string[]): boolean {
@@ -65,6 +67,9 @@ export const pluginInstanceSchema = z.object({
   plugin: z.string(),
   kind: pluginKindSchema,
   isEnabled: z.boolean(),
+  exportRecords: z
+    .array(z.enum(["documents", "requests", "validations", "tasks", "listMembers"]))
+    .optional(),
 });
 export type PluginInstance = z.infer<typeof pluginInstanceSchema>;
 
@@ -97,6 +102,10 @@ export type EntryPoint = (typeof entryPoints)[number];
 // Its property tiers, which registry states count as a copy and its agent are only the defaults
 // of each instance's policy (PLG-upgrade).
 export const declarationsSchema = z.object({
+  takesFiles: z.boolean().optional(),
+  exportRecords: z
+    .array(z.enum(["documents", "requests", "validations", "listMembers", "tasks"]))
+    .optional(),
   // PLG-api-capabilities: optional operations are visible before plugin code loads.
   operations: z
     .array(z.enum(["readBarcode", "readPhoto", "entry", "readLink", "search", "changes", "sync"]))

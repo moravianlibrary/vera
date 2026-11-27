@@ -11,6 +11,7 @@
     "agent": null,
     "generatorClass": null,
     "channelInterface": "Email",
+    "takesFiles": true,
     "operations": [],
     "loginEntry": null,
     "personReach": {

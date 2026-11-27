@@ -277,12 +277,21 @@ export function openApiOf(table: Record<string, OpenApiEndpoint>) {
       };
     } else {
       const status = endpoint.status ?? (endpoint.response ? 200 : 204);
-      operation.responses[String(status)] = endpoint.response
+      operation.responses[String(status)] = endpoint.binary
         ? {
             description: "Success",
-            content: { "application/json": { schema: inlineSchema(endpoint.response, "output") } },
+            content: {
+              "application/octet-stream": { schema: { type: "string", format: "binary" } },
+            },
           }
-        : { description: "No content" };
+        : endpoint.response
+          ? {
+              description: "Success",
+              content: {
+                "application/json": { schema: inlineSchema(endpoint.response, "output") },
+              },
+            }
+          : { description: "No content" };
     }
     operation.responses.default = {
       description: "Problem",

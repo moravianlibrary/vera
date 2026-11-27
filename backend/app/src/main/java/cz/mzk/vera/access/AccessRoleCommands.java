@@ -81,6 +81,7 @@ class AccessRoleCommands {
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, body.proposalBatchLimit())
                 .set(ROLES.PROPOSAL_DAILY_LIMIT, body.proposalDailyLimit())
                 .set(ROLES.LIST_ITEM_LIMIT, body.listItemLimit())
+                .set(ROLES.EXPORT_ROW_LIMIT, body.exportRowLimit())
                 .set(ROLES.POSITION, position)
                 .execute();
         insertGrants(id, body.grants());
@@ -90,7 +91,8 @@ class AccessRoleCommands {
                 EventChanges.change("grants", List.of(), body.grants()),
                 EventChanges.change("proposalBatchLimit", null, body.proposalBatchLimit()),
                 EventChanges.change("proposalDailyLimit", null, body.proposalDailyLimit()),
-                EventChanges.change("listItemLimit", null, body.listItemLimit())));
+                EventChanges.change("listItemLimit", null, body.listItemLimit()),
+                EventChanges.change("exportRowLimit", null, body.exportRowLimit())));
         return ActResult.ok(queries.role(id));
     }
 
@@ -123,8 +125,9 @@ class AccessRoleCommands {
         updated.put("proposalBatchLimit", body.proposalBatchLimit());
         updated.put("proposalDailyLimit", body.proposalDailyLimit());
         updated.put("listItemLimit", body.listItemLimit());
+        updated.put("exportRowLimit", body.exportRowLimit());
         List<Map<String, Object>> changes = new ArrayList<>();
-        for (String field : List.of("name", "description", "grants", "proposalBatchLimit", "proposalDailyLimit", "listItemLimit")) {
+        for (String field : List.of("name", "description", "grants", "proposalBatchLimit", "proposalDailyLimit", "listItemLimit", "exportRowLimit")) {
             if (!Objects.equals(old.get(field), updated.get(field))) {
                 changes.add(EventChanges.change(field, old.get(field), updated.get(field)));
             }
@@ -136,6 +139,7 @@ class AccessRoleCommands {
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, body.proposalBatchLimit())
                 .set(ROLES.PROPOSAL_DAILY_LIMIT, body.proposalDailyLimit())
                 .set(ROLES.LIST_ITEM_LIMIT, body.listItemLimit())
+                .set(ROLES.EXPORT_ROW_LIMIT, body.exportRowLimit())
                 .where(ROLES.ID.eq(id))
                 .execute();
         dsl.deleteFrom(ROLE_GRANTS).where(ROLE_GRANTS.ROLE_ID.eq(id)).execute();
@@ -230,5 +234,5 @@ class AccessRoleCommands {
     }
 
     record Draft(Map<String, String> names, String description, List<Grant> grants,
-            Integer proposalBatchLimit, Integer proposalDailyLimit, Integer listItemLimit) {}
+            Integer proposalBatchLimit, Integer proposalDailyLimit, Integer listItemLimit, Integer exportRowLimit) {}
 }

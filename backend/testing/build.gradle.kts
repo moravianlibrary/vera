@@ -65,7 +65,7 @@ val fakeNames = listOf(
     "cover-recognition", "jq-custody", "place-of-publication", "material-type",
     "kramerius-registry", "rdcz-registry", "page-count-predictor", "catalog-validity",
     "language-check", "copyright-rule", "priority-first", "shelf-advisor",
-    "harvester-periodical-gaps", "harvester-kramerius", "publication-detector", "smtp-mailer",
+    "harvester-periodical-gaps", "harvester-kramerius", "publication-detector", "smtp-mailer", "export-profile",
     "mailgun-mailer", "slack-notifier", "http-webhook", "sftp-drop", "mailto-message",
     "slack-message", "slack-bot-message", "entry-link",
 )

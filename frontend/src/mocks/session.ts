@@ -41,12 +41,22 @@ export function sessionOf(userId: string): Session | null {
   return {
     user,
     roleIds,
+    exportRowLimit: exportLimitOf(roleIds),
     grants: grantsOf(database.roles, roleIds),
     custodyCategoryIds: custodyOf(userId),
     groupIds: database.groups
       .filter((group) => group.memberIds.includes(userId))
       .map(({ id }) => id),
   };
+}
+
+function exportLimitOf(roleIds: readonly string[]): number | null {
+  const limits = database.roles
+    .filter((role) => roleIds.includes(role.id))
+    .map((role) => role.exportRowLimit);
+  return limits.includes(null)
+    ? null
+    : Math.max(0, ...limits.filter((value): value is number => value !== null));
 }
 
 // The roles a person holds now, however they hold them; none for somebody never given one, and

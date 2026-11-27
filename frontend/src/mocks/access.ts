@@ -57,6 +57,15 @@ export function canReadAccess(session: Session): boolean {
   return hasPermission(session, "access.read");
 }
 
+export function exportRowLimitOf(session: Session): number | null {
+  const limits = database.roles
+    .filter((role) => session.roleIds.includes(role.id))
+    .map((role) => role.exportRowLimit);
+  return limits.includes(null)
+    ? null
+    : Math.max(0, ...limits.filter((limit): limit is number => limit !== null));
+}
+
 const mayNotManage: Refusal = { status: 403, message: "You may not change users, groups or roles" };
 
 const lastManager: Refusal = {
@@ -227,6 +236,7 @@ export function createRole(session: Session, draft: RoleDraft): Outcome<Role> {
     proposalBatchLimit: draft.proposalBatchLimit,
     proposalDailyLimit: draft.proposalDailyLimit,
     listItemLimit: draft.listItemLimit,
+    exportRowLimit: draft.exportRowLimit,
   };
   database.roles = [...database.roles, role];
   return { value: role };
@@ -262,6 +272,7 @@ export function saveRole(session: Session, roleId: string, draft: RoleDraft): Ou
     proposalBatchLimit: draft.proposalBatchLimit,
     proposalDailyLimit: draft.proposalDailyLimit,
     listItemLimit: draft.listItemLimit,
+    exportRowLimit: draft.exportRowLimit,
   };
   const roles = database.roles.map((candidate) => (candidate.id === roleId ? role : candidate));
   if (!keepsManager(roles, database.userAccess)) {

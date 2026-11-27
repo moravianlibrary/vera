@@ -161,6 +161,7 @@ describe("roles", () => {
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
+          exportRowLimit: null,
         }),
       ),
     ).toMatchObject({ status: 403 });
@@ -177,6 +178,7 @@ describe("roles", () => {
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
+          exportRowLimit: null,
           grants: [{ permission: "restriction.overrule", scope: "custody" }],
         }),
       ),
@@ -189,6 +191,7 @@ describe("roles", () => {
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
+          exportRowLimit: null,
           grants: [{ permission: "watch", scope: "any" }],
         }),
       ),
@@ -206,6 +209,7 @@ describe("roles", () => {
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
+          exportRowLimit: null,
           grants: [
             { permission: "iteration.publish", scope: "custody" },
             { permission: "iteration.read", scope: "project" },
@@ -223,6 +227,7 @@ describe("roles", () => {
       proposalBatchLimit: 10,
       proposalDailyLimit: 300,
       listItemLimit: null,
+      exportRowLimit: null,
       grants: [{ permission: "iteration.read", scope: "custody" }],
     });
 
@@ -246,6 +251,7 @@ describe("roles", () => {
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
+          exportRowLimit: null,
         }),
       ),
     ).toMatchObject({ status: 409, code: "access.name_taken" });
