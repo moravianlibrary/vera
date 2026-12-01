@@ -147,7 +147,7 @@ export function parseListSliceParams(params: URLSearchParams): {
 
 // ---------------------------------------------------------------- responses
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
 // One list as the browse rows and the pane's head read it. Pages are each member's page count
 // in use (document-properties.md §4); a member without one counts nothing.
@@ -194,7 +194,7 @@ export type ListItem = z.infer<typeof listItemSchema>;
 export const listPageSchema = z.object({
   items: z.array(listRowSchema),
   // Rows matching the whole filter.
-  total: z.number().int(),
+  total: z.int32(),
   nextCursor: z.string().nullable(),
   facets: z.object({
     states: facetCountsOf(listStateSchema),
@@ -267,7 +267,7 @@ export const listReadingRequestSchema = z.object({
   memberIds: z.array(z.uuid()),
   // Null reads it against Overall.
   intentionId: z.uuid().nullable(),
-  targetPages: z.number().int().positive().nullable(),
+  targetPages: z.int32().positive().nullable(),
   allocation: allocationSchema.nullable(),
 });
 
@@ -314,7 +314,7 @@ export function parsePoolSearchParams(params: URLSearchParams): PoolQuery {
 export const poolPageSchema = z.object({
   items: z.array(listItemSchema),
   // Matching the whole filter: how many, and their pages.
-  total: z.number().int(),
+  total: z.int32(),
   pages: count,
   nextCursor: z.string().nullable(),
   // What review still holds back, so a short pool explains itself (decided 2026-09-26): approved
@@ -384,7 +384,7 @@ export type ListGenerator = z.infer<typeof listGeneratorSchema>;
 // scope and the mix; a correcting run's allocation fixes the pages per category instead.
 export const generationRequestSchema = z.object({
   generatorId: z.uuid(),
-  pages: z.number().int().positive(),
+  pages: z.int32().positive(),
   // Top-level categories to draw from.
   categoryIds: z.array(z.uuid()),
   memberIds: z.array(z.uuid()),
@@ -439,7 +439,7 @@ export const listDraftSchema = z.object({
   name: z.string().trim().min(1, "Name the list"),
   startsOn: z.iso.date().nullable(),
   endsOn: z.iso.date(),
-  targetPages: z.number().int().positive().nullable(),
+  targetPages: z.int32().positive().nullable(),
   memberIds: z.array(z.uuid()),
   generated: listGenerationSchema.optional(),
 });

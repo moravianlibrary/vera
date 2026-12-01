@@ -14,7 +14,7 @@ const id = z.uuid();
 
 const timestamp = z.iso.datetime();
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
 // The timeline's window, from now: a day, a week, or a month (the user asked for the month).
 export const timelineRanges = ["day", "week", "month"] as const;

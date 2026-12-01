@@ -7,7 +7,7 @@ import { z } from "zod";
 export const problemSchema = z.object({
   type: z.string().default("about:blank"),
   title: z.string().optional(),
-  status: z.number().int().optional(),
+  status: z.int32().optional(),
   detail: z.string().optional(),
   instance: z.string().optional(),
   code: z.string().optional(),

@@ -5,7 +5,7 @@
 import { categorySchema, intentionSchema } from "@vera/domain/entities";
 import { z } from "zod";
 
-const pages = z.number().int().nonnegative();
+const pages = z.int32().nonnegative();
 
 const percent = z.number();
 
@@ -43,7 +43,7 @@ export const intentionMixSchema = z.object({
   mix: mixTreeSchema,
   archivedCategories: z.array(categorySchema).nullable().optional(),
   // The mix's revision as read.
-  revision: z.number().int().positive(),
+  revision: z.int32().positive(),
 });
 
 export type IntentionMixDetail = z.infer<typeof intentionMixSchema>;

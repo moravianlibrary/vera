@@ -100,9 +100,9 @@ export function isSameCategoryQuery(first: CategoryQuery, second: CategoryQuery)
   return canonical(first) === canonical(second);
 }
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
-const pages = z.number().int().nonnegative();
+const pages = z.int32().nonnegative();
 
 const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 

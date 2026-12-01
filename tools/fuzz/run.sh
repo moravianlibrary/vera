@@ -64,7 +64,7 @@ while read -r ROLE USER_ID; do
     "$IMAGE" run contract/openapi.json --url "$API_URL" \
     --header "Cookie: $COOKIE" \
     --checks not_a_server_error,response_schema_conformance,status_code_conformance,content_type_conformance \
-    --exclude-path-regex '^/(_engine|logout)(/|$)' \
+    --exclude-path-regex '^/(_engine(/|$)|session/logout$)' \
     --phases fuzzing --max-examples "$MAX_EXAMPLES" --report html,junit \
     --report-dir /results/report --report-junit-path /results/junit.xml \
     2>&1 | tee "$ROLE_OUT/schemathesis.log"

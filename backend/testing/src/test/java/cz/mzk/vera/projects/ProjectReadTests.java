@@ -122,6 +122,26 @@ class ProjectReadTests {
     }
 
     @Test
+    void rangeThatIsNotANumberMatchesNothing() {
+        client.get().uri("/api/projects/overview?pace=zz&delivered=..yy")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isOk().expectBody().jsonPath("$.rows.length()").isEqualTo(0);
+    }
+
+    @Test
+    void numberBeyondThirtyTwoBitsIsRefusedByTheContract() {
+        client.post().uri("/api/projects/00000006-0000-7000-8000-000000000008/preview")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"targetPages\":1050612927027,\"name\":\"N\",\"startsOn\":\"2026-01-01\","
+                        + "\"endsOn\":\"2026-10-23\",\"description\":\"\"}")
+                .exchange().expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.code").isEqualTo("invalid")
+                .jsonPath("$.errors[0].pointer").isEqualTo("/targetPages")
+                .jsonPath("$.errors[0].code").isEqualTo("too_big");
+    }
+
+    @Test
     void projectReadRefusalsAreStable() {
         client.get().uri("/api/projects/overview").exchange().expectStatus().isUnauthorized();
         client.get().uri("/api/projects/overview").header("Cookie", session("00000001-0000-7000-8000-000000000004"))

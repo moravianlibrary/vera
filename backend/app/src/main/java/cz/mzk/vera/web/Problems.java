@@ -18,7 +18,8 @@ public final class Problems {
             409, new ProblemKind("conflict", "Conflict"),
             422, new ProblemKind("invalid", "Not accepted"),
             429, new ProblemKind("rate_limited", "Too many requests"),
-            500, new ProblemKind("server_error", "Server error"));
+            500, new ProblemKind("server_error", "Server error"),
+            503, new ProblemKind("unavailable", "Unavailable"));
 
     private Problems() {}
 

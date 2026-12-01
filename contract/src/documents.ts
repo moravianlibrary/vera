@@ -266,9 +266,9 @@ export function parseDocumentSliceParams(params: URLSearchParams): Required<Docu
 
 const groupCounts = {
   // Rows of the group matching the whole filter, across every slice.
-  total: z.number().int(),
+  total: z.int32(),
   // How many of this slice's rows, next in order, fall into the group.
-  rowCount: z.number().int(),
+  rowCount: z.int32(),
 };
 
 // A group header. A null batch or project gathers the rows that have none.
@@ -278,8 +278,8 @@ export const documentGroupSchema = z.discriminatedUnion("kind", [
     batch: batchSchema.nullable(),
     // Every document of the batch within reach, filtered or not, and how many are in each
     // addition state (additionStateOf in src/domain/documents.ts).
-    size: z.number().int(),
-    additions: z.record(z.enum(additionStates), z.number().int()),
+    size: z.int32(),
+    additions: z.record(z.enum(additionStates), z.int32()),
     ...groupCounts,
   }),
   z.object({ kind: z.literal("project"), project: projectSchema.nullable(), ...groupCounts }),
@@ -292,7 +292,7 @@ export const documentPageSchema = z.object({
   // One slice of the rows, in the list's order.
   items: z.array(documentRecordSchema),
   // Rows matching the whole filter, across every slice.
-  total: z.number().int(),
+  total: z.int32(),
   // Null on the last slice.
   nextCursor: z.string().nullable(),
   // When grouped, the groups this slice's rows fall into, in order; empty otherwise. The rows

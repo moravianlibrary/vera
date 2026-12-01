@@ -14,7 +14,7 @@ const id = z.uuid();
 
 const timestamp = z.iso.datetime({ offset: true });
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
 export const hookGroups = ["Requests", "Documents", "Records", "Lists", "Tasks"] as const;
 
@@ -36,7 +36,7 @@ const hookPayloadDocumentSchema = z.object({
   type: z.string(),
   shelfMark: z.string().nullable(),
   identifiers: z.array(z.object({ type: z.string(), value: z.string() })),
-  pages: z.number().int().nonnegative().nullable(),
+  pages: z.int32().nonnegative().nullable(),
   properties: z.record(z.string(), z.unknown()),
   iteration: z
     .object({
@@ -102,7 +102,7 @@ const hookPayloadEventSchema = z
 export const hookPayloadSchema = z.object({
   schema: z.literal("vera.hook/1"),
   hook: z.object({ id, name: z.string() }),
-  delivery: z.object({ id, attempt: z.number().int().positive() }),
+  delivery: z.object({ id, attempt: z.int32().positive() }),
   events: z.array(hookPayloadEventSchema).min(1),
 });
 
@@ -155,14 +155,14 @@ export const hookChannelSchema = z.object({
 export type HookChannel = z.infer<typeof hookChannelSchema>;
 
 export const hookRetrySchema = z.object({
-  attempts: z.number().int().min(1).max(10),
+  attempts: z.int32().min(1).max(10),
   backoff: z.enum(["fixed", "exponential"]),
 });
 
 export const hookBatchSchema = z
   .object({
-    waitMinutes: z.number().int().min(1),
-    maxMinutes: z.number().int().min(1),
+    waitMinutes: z.int32().min(1),
+    maxMinutes: z.int32().min(1),
     by: z.enum(["recipient", "all"]),
   })
   .refine((batch) => batch.maxMinutes >= batch.waitMinutes, {

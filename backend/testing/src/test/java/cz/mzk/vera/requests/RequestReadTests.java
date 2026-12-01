@@ -185,9 +185,12 @@ class RequestReadTests {
 
     @Test
     void malformedUuidFilterMatchesNothing() throws Exception {
-        JsonNode result = get("/api/requests?asker=not-a-uuid", session("00000001-0000-7000-8000-000000000003"));
-        assertThat(result.path("total").asInt()).isZero();
-        assertThat(result.path("items")).isEmpty();
+        for (String filter : List.of("asker", "custody", "project", "batch", "source")) {
+            JsonNode result = get("/api/requests?" + filter + "=not-a-uuid",
+                    session("00000001-0000-7000-8000-000000000003"));
+            assertThat(result.path("total").asInt()).as(filter).isZero();
+            assertThat(result.path("items")).as(filter).isEmpty();
+        }
     }
 
     @Test

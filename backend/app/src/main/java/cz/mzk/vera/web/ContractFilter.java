@@ -165,7 +165,15 @@ public final class ContractFilter extends OncePerRequestFilter {
             writeProblem(response, request, 400, "A query parameter name cannot be empty.");
             return null;
         }
-        for (Map.Entry<String, String[]> parameter : request.getParameterMap().entrySet()) {
+        Map<String, String[]> parameters;
+        try {
+            parameters = request.getParameterMap();
+        } catch (IllegalStateException unreadable) {
+            // Tomcat reads a multipart body to collect its fields; a truncated one cannot be read.
+            writeProblem(response, request, 400, "The form data could not be read.");
+            return null;
+        }
+        for (Map.Entry<String, String[]> parameter : parameters.entrySet()) {
             if (parameter.getKey().indexOf('\0') >= 0 || Arrays.stream(parameter.getValue())
                     .anyMatch(value -> value.indexOf('\0') >= 0)) {
                 writeInvalid(response, request, List.of(new Issue("", "invalid_value", "NUL characters are not accepted")));

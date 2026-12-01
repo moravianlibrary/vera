@@ -13,7 +13,7 @@ const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 
 // What the server returns about rate limits for the current user.
 export const rateLimitStatusSchema = z.object({
-  perDay: z.number().int().nonnegative().nullable(),
+  perDay: z.int32().nonnegative().nullable(),
 });
 
 export type RateLimitStatus = z.infer<typeof rateLimitStatusSchema>;
@@ -112,10 +112,10 @@ export type ProposalDraft = z.input<typeof proposalDraftSchema>;
 
 export const proposalReportSchema = z.object({
   batch: batchSchema.nullable(),
-  proposed: z.number().int().nonnegative(),
+  proposed: z.int32().nonnegative(),
   // Approval follows the check; the submit reports zero approved (LC-REQ-approve-now).
-  approved: z.number().int().nonnegative(),
-  joined: z.number().int().nonnegative(),
+  approved: z.int32().nonnegative(),
+  joined: z.int32().nonnegative(),
   skipped: z.array(proposalItemSchema),
 });
 
@@ -176,7 +176,7 @@ export type BarcodeReading = z.infer<typeof barcodeReadingSchema>;
 // plugin is enabled (ACT-ways-in, PERM-absent-not-disabled).
 export const proposalSettingsSchema = z.object({
   // Effective role limit for the current user; null means unlimited.
-  maxAtOnce: z.number().int().nonnegative().nullable(),
+  maxAtOnce: z.int32().nonnegative().nullable(),
   // Whether an enabled Input instance reads each pasted line's type; without one the person
   // picks the type and every line is read as it.
   canDetectTypes: z.boolean(),

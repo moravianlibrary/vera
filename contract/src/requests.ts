@@ -205,9 +205,9 @@ export function parseRequestSliceParams(params: URLSearchParams): {
 
 const groupCounts = {
   // Rows of the group matching the whole filter, across every slice.
-  total: z.number().int(),
+  total: z.int32(),
   // How many of this slice's rows, next in order, fall into the group.
-  rowCount: z.number().int(),
+  rowCount: z.int32(),
 };
 
 export const requestGroupSchema = z.discriminatedUnion("kind", [
@@ -217,23 +217,23 @@ export const requestGroupSchema = z.discriminatedUnion("kind", [
     batch: batchSchema.nullable(),
     // The batch's asks that match the filter, and how many of those are on rows listed with an
     // earlier ask from elsewhere.
-    askCount: z.number().int(),
-    elsewhereCount: z.number().int(),
+    askCount: z.int32(),
+    elsewhereCount: z.int32(),
     // Over every open row in reach the batch asked for, filtered or not: what a bulk approve
     // takes, and what it leaves to be decided one at a time.
-    approvableCount: z.number().int(),
+    approvableCount: z.int32(),
     // Of those, how many a classifier suggested each leaf for; a bulk approve under one category
     // overrides the others (plugins.md §4.13).
-    suggestedCounts: z.array(z.object({ value: z.string(), count: z.number().int() })),
-    rescanCount: z.number().int(),
-    checkingCount: z.number().int(),
+    suggestedCounts: z.array(z.object({ value: z.string(), count: z.int32() })),
+    rescanCount: z.int32(),
+    checkingCount: z.int32(),
     ...groupCounts,
   }),
   z.object({
     kind: z.literal("requester"),
     userId: z.uuid(),
     // Rows in the group someone else asked for too.
-    sharedCount: z.number().int(),
+    sharedCount: z.int32(),
     ...groupCounts,
   }),
 ]);
@@ -243,8 +243,8 @@ export type RequestGroup = z.infer<typeof requestGroupSchema>;
 export const requestPageSchema = z.object({
   items: z.array(requestRowSchema),
   // Rows and asks matching the whole filter, across every slice.
-  total: z.number().int(),
-  askTotal: z.number().int(),
+  total: z.int32(),
+  askTotal: z.int32(),
   nextCursor: z.string().nullable(),
   groups: z.array(requestGroupSchema),
   // Each field's values with a match, counted over every other active filter.
@@ -309,7 +309,7 @@ export const decisionResultSchema = z.object({
   documentId: z.uuid(),
   decision: z.enum(["Approved", "Denied"]),
   // Every open ask the decision covered.
-  askCount: z.number().int(),
+  askCount: z.int32(),
 });
 
 export type DecisionResult = z.infer<typeof decisionResultSchema>;
@@ -325,9 +325,9 @@ export type WithdrawalResult = z.infer<typeof withdrawalResultSchema>;
 
 // What the bulk approve took, and what it left to be decided on its own, counted when it ran.
 export const bulkApprovalResultSchema = z.object({
-  approvedCount: z.number().int(),
-  rescanCount: z.number().int(),
-  checkingCount: z.number().int(),
+  approvedCount: z.int32(),
+  rescanCount: z.int32(),
+  checkingCount: z.int32(),
 });
 
 export type BulkApprovalResult = z.infer<typeof bulkApprovalResultSchema>;

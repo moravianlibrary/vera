@@ -15,9 +15,9 @@ import { namesSchema } from "@vera/domain/names";
 import { propertyConditionSchema } from "@vera/domain/properties";
 import { z } from "zod";
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
-const pages = z.number().int().nonnegative();
+const pages = z.int32().nonnegative();
 
 const percent = z.number();
 
@@ -33,7 +33,7 @@ const namedSchema = z.object({ id: z.uuid(), name: z.string() });
 export const intentionMixSummarySchema = z.object({
   id: z.uuid(),
   name: z.string(),
-  revision: z.number().int().positive(),
+  revision: z.int32().positive(),
 });
 
 export type IntentionMix = z.infer<typeof intentionMixSummarySchema>;
@@ -147,7 +147,7 @@ export const mixChoiceSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("use"),
     mixId: z.uuid(),
-    revision: z.number().int().positive().nullable(),
+    revision: z.int32().positive().nullable(),
   }),
 ]);
 
@@ -169,7 +169,7 @@ export const intentionDraftSchema = intentionScopeSchema
   .extend({
     name,
     description: z.string().trim(),
-    targetPages: z.number().int().positive().nullable(),
+    targetPages: z.int32().positive().nullable(),
     mix: mixChoiceSchema,
   })
   .refine((draft) => draft.endsOn === null || draft.endsOn >= draft.countsFrom, {
@@ -253,7 +253,7 @@ export const intentionTemplateDraftSchema = z.object({
   scopeCategoryId: z.uuid().nullable(),
   scopeConditions: z.array(propertyConditionSchema).optional(),
   mix: mixChoiceSchema,
-  targetPages: z.number().int().positive().nullable(),
+  targetPages: z.int32().positive().nullable(),
   isArchivingPrevious: z.boolean(),
 });
 

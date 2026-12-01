@@ -26,7 +26,7 @@ export const propertyIndexSchema = z.object({
   // Never defined again (DOC-property-delete); sent to those who define properties.
   deletedKeys: z.array(z.string()),
   // How many records hold a value of each, by key.
-  valueCounts: z.record(z.string(), z.number().int().nonnegative()),
+  valueCounts: z.record(z.string(), z.int32().nonnegative()),
 });
 
 export type PropertyIndex = z.infer<typeof propertyIndexSchema>;
@@ -37,7 +37,7 @@ export type NewProperty = z.infer<typeof newPropertySchema>;
 
 // What deleting a definition removes, counted by the server.
 export const propertyImpactSchema = z.object({
-  valueCount: z.number().int().nonnegative(),
+  valueCount: z.int32().nonnegative(),
   roleNames: z.array(z.string()),
   watchlists: z.array(z.object({ name: z.string(), isShared: z.boolean() })),
   // Intentions and repeats whose scope names it; they count more without the condition.
@@ -67,7 +67,7 @@ export const bulkPropertyEntrySchema = propertyEntrySchema.extend({
 export type BulkPropertyEntry = z.infer<typeof bulkPropertyEntrySchema>;
 
 export const bulkPropertyEntryResultSchema = z.object({
-  enteredCount: z.number().int().nonnegative(),
+  enteredCount: z.int32().nonnegative(),
   // Each document refused, as an attempt already scanned is.
   refusals: z.array(z.object({ documentId: id, message: z.string() })),
 });
@@ -98,7 +98,7 @@ export function bulkPropertyRoute(key: string): string {
 // value, counted over every other active filter (UI-facets).
 export const propertyFacetSchema = z.object({
   values: facetCountsOf(z.string()),
-  noValue: z.number().int().nonnegative(),
+  noValue: z.int32().nonnegative(),
 });
 
 export type PropertyFacet = z.infer<typeof propertyFacetSchema>;

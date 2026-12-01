@@ -9,7 +9,7 @@ import { namesSchema } from "./user-settings";
 export const groupSchema = z.object({
   id: z.uuid(),
   name: z.string(),
-  peopleCount: z.number().int().nonnegative(),
+  peopleCount: z.int32().nonnegative(),
 });
 
 export type Group = z.infer<typeof groupSchema>;

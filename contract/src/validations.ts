@@ -184,9 +184,9 @@ export const severalInstances = "several";
 
 const groupCounts = {
   // Rows of the group matching the whole filter, across every slice.
-  total: z.number().int(),
+  total: z.int32(),
   // How many of this slice's rows, next in order, fall into the group.
-  rowCount: z.number().int(),
+  rowCount: z.int32(),
 };
 
 // A group header. By defect, a row whose defects to rule on come from several instances is filed
@@ -206,8 +206,8 @@ export type ValidationGroup = z.infer<typeof validationGroupSchema>;
 export const validationPageSchema = z.object({
   items: z.array(validationRowSchema),
   // Rows matching the whole filter, across every slice, and the defects on them still to rule on.
-  total: z.number().int(),
-  outstandingTotal: z.number().int(),
+  total: z.int32(),
+  outstandingTotal: z.int32(),
   nextCursor: z.string().nullable(),
   // When grouped, the groups this slice's rows fall into, in order; empty otherwise.
   groups: z.array(validationGroupSchema),
@@ -269,7 +269,7 @@ export const verdictResultSchema = z.object({
   review: reviewStateSchema.nullable(),
   progress: progressSchema,
   // How many askers a denial is sent to.
-  askerCount: z.number().int(),
+  askerCount: z.int32(),
 });
 
 export type VerdictResult = z.infer<typeof verdictResultSchema>;

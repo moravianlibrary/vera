@@ -346,8 +346,18 @@ public class ProjectReads {
         String[] bounds = range.split("\\.\\.", -1);
         double value = ((Number) row.get(key)).doubleValue();
         double percent = key.equals("timeElapsed") ? Math.round(value * 100) : value;
-        return (bounds[0].isEmpty() || percent >= Double.parseDouble(bounds[0]))
-                && (bounds.length < 2 || bounds[1].isEmpty() || percent <= Double.parseDouble(bounds[1]));
+        // A bound that is not a number matches nothing, like an unknown value in the other filters.
+        double low = bounds[0].isEmpty() ? Double.NEGATIVE_INFINITY : bound(bounds[0]);
+        double high = bounds.length < 2 || bounds[1].isEmpty() ? Double.POSITIVE_INFINITY : bound(bounds[1]);
+        return percent >= low && percent <= high;
+    }
+
+    private static double bound(String text) {
+        try {
+            return Double.parseDouble(text);
+        } catch (NumberFormatException e) {
+            return Double.NaN;
+        }
     }
 
     private boolean matches(Map<String, Object> row, Map<String, String> p) {

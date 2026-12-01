@@ -4,5 +4,5 @@
 import { z } from "zod";
 
 export function facetCountsOf<Value extends z.ZodType>(value: Value) {
-  return z.array(z.object({ value, count: z.number().int() }));
+  return z.array(z.object({ value, count: z.int32() }));
 }

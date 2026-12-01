@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
 import cz.mzk.vera.access.ActResult;
+import cz.mzk.vera.db.UuidStringConverter;
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.events.EventChanges;
@@ -142,7 +143,8 @@ public class PluginPackageCommands {
                     value.put("sha", result.getString(4));
                     value.put("uploadedBy", result.getString(5));
                     return value;
-                }, uploadId, OffsetDateTime.ofInstant(clock.instant().minusSeconds(86_400), ZoneOffset.UTC))
+                }, new UuidStringConverter().to(uploadId),
+                OffsetDateTime.ofInstant(clock.instant().minusSeconds(86_400), ZoneOffset.UTC))
                 .stream().findFirst().orElse(null);
         if (row == null) {
             return ActResult.refused(404, "No such upload; upload the package again", "not_found");

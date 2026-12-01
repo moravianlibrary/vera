@@ -55,7 +55,7 @@ export type PublicationResult = z.infer<typeof publicationResultSchema>;
 // Every other defect is repaired in the catalog and picked up by a recheck (decided 2026-10-06).
 export const pageCountSchema = z
   .object({
-    pages: z.number().int().positive(),
+    pages: z.int32().positive(),
   })
   .strict();
 
@@ -89,7 +89,7 @@ export type CancellationRequest = z.infer<typeof cancellationRequestSchema>;
 export const cancellationResultSchema = z.object({
   progress: progressSchema,
   // How many askers are told.
-  askerCount: z.number().int(),
+  askerCount: z.int32(),
 });
 
 export type CancellationResult = z.infer<typeof cancellationResultSchema>;

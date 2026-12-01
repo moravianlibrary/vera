@@ -82,6 +82,25 @@ class DatabaseUnavailableTests {
         assertThat(dsl.fetchValue("select current_setting('statement_timeout')")).isEqualTo("30s");
     }
 
+    @Test
+    void theSessionLookupAnswersUnavailableToo() throws Exception {
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        try (Connection connection = dataSource.getConnection()) {
+            connection.setAutoCommit(false);
+            connection.createStatement().execute("LOCK TABLE sessions IN ACCESS EXCLUSIVE MODE");
+            try {
+                var result = CompletableFuture.supplyAsync(() -> client.get().uri(URI.create("/api/login"))
+                        .header("Cookie", cookie).exchange().expectBody(String.class).returnResult())
+                        .get(8, TimeUnit.SECONDS);
+                assertThat(result.getStatus().value()).isEqualTo(503);
+                assertThat(result.getResponseHeaders().getFirst("Retry-After")).isEqualTo("5");
+                assertThat(result.getResponseBody()).contains("\"code\":\"unavailable\"");
+            } finally {
+                connection.rollback();
+            }
+        }
+    }
+
     private String session(String userId) {
         return client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("userId", userId)).exchange().expectStatus().isOk().expectBody()

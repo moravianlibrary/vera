@@ -209,7 +209,7 @@ public class RequestQueries {
                             .and(readerRows().field("decision", String.class).in(values))));
             case "custodyIds" -> DSL.exists(DSL.selectOne().from(new RequestRows(dsl).custodies())
                     .where(DSL.field("document_id", String.class).eq(DOCUMENTS.ID)
-                            .and(DSL.field("custody_id", String.class).in(values))));
+                            .and(DSL.field("custody_id", REQUEST_CUSTODIES.ID.getDataType()).in(values))));
             case "documentTypes" -> DOCUMENTS.TYPE.in(values);
             case "projectIds" -> askExists(REQUESTS.PROJECT_ID.in(values));
             case "askerIds" -> askExists(REQUESTS.REQUESTER_ID.in(values));

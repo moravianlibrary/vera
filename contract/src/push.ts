@@ -7,7 +7,7 @@ import { z } from "zod";
 export const pushDevicesSchema = z.object({
   // The server's public key (VAPID), base64url, which a browser's subscription is made with.
   publicKey: z.string().min(1),
-  deviceCount: z.number().int().nonnegative(),
+  deviceCount: z.int32().nonnegative(),
 });
 
 export type PushDevices = z.infer<typeof pushDevicesSchema>;

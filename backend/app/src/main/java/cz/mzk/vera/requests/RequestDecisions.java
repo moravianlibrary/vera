@@ -329,7 +329,8 @@ public class RequestDecisions {
     private DecisionRow rowFor(String documentId) {
         var rowTable = rows.rows();
         String decision = dsl.select(rowTable.field("decision", String.class)).from(rowTable)
-                .where(rowTable.field("document_id", String.class).eq(documentId)).fetchOne(0, String.class);
+                .where(rowTable.field("document_id", DOCUMENTS.ID.getDataType()).eq(documentId))
+                .fetchOne(0, String.class);
         if (decision == null) {
             return null;
         }

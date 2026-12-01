@@ -3,6 +3,7 @@ package cz.mzk.vera.session;
 import static cz.mzk.vera.db.tables.Tables.SESSIONS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 
+import cz.mzk.vera.web.DatabaseUnavailableAdvice;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -48,7 +49,14 @@ public final class SessionFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain)
             throws IOException, ServletException {
         String token = cookieOf(request);
-        Caller caller = token == null ? null : callerOf(token);
+        Caller caller;
+        try {
+            caller = token == null ? null : callerOf(token);
+        } catch (RuntimeException failure) {
+            if (!DatabaseUnavailableAdvice.isUnavailable(failure)) throw failure;
+            DatabaseUnavailableAdvice.write(response);
+            return;
+        }
         if (caller != null) {
             request.setAttribute(Caller.class.getName(), caller);
             if (!("DELETE".equals(request.getMethod()) && "/api/session/logout".equals(request.getRequestURI()))) {

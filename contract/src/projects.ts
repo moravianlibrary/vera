@@ -29,9 +29,9 @@ import { facetCountsOf } from "./facets";
 import type { Group } from "./reference";
 import { groupSchema } from "./reference";
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
-const pages = z.number().int().nonnegative();
+const pages = z.int32().nonnegative();
 
 export const projectPeriodSchema = z.enum(projectPeriods);
 
@@ -252,7 +252,7 @@ export const projectDraftSchema = z
     startsOn: calendarDate,
     endsOn: calendarDate,
     // Its intention's target; none, and the intention only counts output.
-    targetPages: z.number().int().positive().nullable(),
+    targetPages: z.int32().positive().nullable(),
   })
   .refine((draft) => draft.endsOn >= draft.startsOn, {
     message: "It cannot end before it starts",

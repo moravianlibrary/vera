@@ -67,10 +67,10 @@ export const roleDraftSchema = z
     names: namesSchema,
     description: z.string().trim(),
     grants: z.array(grantSchema),
-    proposalBatchLimit: z.number().int().nonnegative().nullable(),
-    proposalDailyLimit: z.number().int().nonnegative().nullable(),
-    listItemLimit: z.number().int().nonnegative().nullable(),
-    exportRowLimit: z.number().int().nonnegative().nullable(),
+    proposalBatchLimit: z.int32().nonnegative().nullable(),
+    proposalDailyLimit: z.int32().nonnegative().nullable(),
+    listItemLimit: z.int32().nonnegative().nullable(),
+    exportRowLimit: z.int32().nonnegative().nullable(),
   })
   .strict();
 
@@ -143,8 +143,8 @@ export type RoleImpact = z.infer<typeof roleImpactSchema>;
 
 // What deleting a custody does: its open proposals placed again, some into the fallback.
 export const custodyImpactSchema = z.object({
-  openCount: z.number().int().nonnegative(),
-  toFallbackCount: z.number().int().nonnegative(),
+  openCount: z.int32().nonnegative(),
+  toFallbackCount: z.int32().nonnegative(),
   // The rules still naming it, which then name nothing.
   ruleIds: z.array(z.string()),
 });

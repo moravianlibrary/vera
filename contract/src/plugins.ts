@@ -27,7 +27,7 @@ const timestamp = z.iso.datetime();
 
 const day = z.iso.date();
 
-const count = z.number().int().nonnegative();
+const count = z.int32().nonnegative();
 
 // ---------------------------------------------------------------- the page
 
@@ -35,7 +35,7 @@ const count = z.number().int().nonnegative();
 export const pluginVersionSchema = z.object({
   version: z.string(),
   contractVersion: z.string(),
-  maxInstances: z.number().int().positive().nullable(),
+  maxInstances: z.int32().positive().nullable(),
   signer: z.string(),
   installedAt: day,
   installedBy: z.uuid(),
@@ -76,8 +76,8 @@ export const baseLimitedKinds = [
 // PLG-api-session: at most so many requests in so many minutes; an instance with none set has
 // VERA's default.
 export const requestLimitSchema = z.object({
-  requests: z.number().int().positive().max(100_000),
-  minutes: z.number().int().positive().max(1440),
+  requests: z.int32().positive().max(100_000),
+  minutes: z.int32().positive().max(1440),
 });
 
 export type RequestLimit = z.infer<typeof requestLimitSchema>;
@@ -89,7 +89,7 @@ export const identitySettingsSchema = z.object({
   kind: z.literal("Identity"),
   // The login page's button, in this order.
   labels: namesSchema,
-  order: z.number().int().positive(),
+  order: z.int32().positive(),
   // Fixed once users exist (identity.md §1).
   userIdClaim: z.string(),
   // Null gives a user first seen here nothing: they see "no access yet".
@@ -108,11 +108,11 @@ export const instanceSettingsSchema = z.discriminatedUnion("kind", [
   // until another is picked (ACCESS-custody-delete). The condition is its configuration.
   z.object({ kind: z.literal("Custody"), custodyId: id }),
   // Which the Message… dialog offers first.
-  z.object({ kind: z.literal("Message"), order: z.number().int().positive() }),
+  z.object({ kind: z.literal("Message"), order: z.int32().positive() }),
   // The first suggestion wins (§4.13).
-  z.object({ kind: z.literal("Classifier"), order: z.number().int().positive() }),
+  z.object({ kind: z.literal("Classifier"), order: z.int32().positive() }),
   // DOC-lines: the first that recognises a value gives its type.
-  z.object({ kind: z.literal("Identifier"), order: z.number().int().positive() }),
+  z.object({ kind: z.literal("Identifier"), order: z.int32().positive() }),
 ]);
 
 export type InstanceSettings = z.infer<typeof instanceSettingsSchema>;

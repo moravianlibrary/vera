@@ -40,7 +40,7 @@ export const watchlistChangeSchema = watchlistDraftSchema
 export type WatchlistChange = z.infer<typeof watchlistChangeSchema>;
 
 export const watchlistChangeResponseSchema = watchlistSchema.extend({
-  filterVersion: z.number().int().positive(),
+  filterVersion: z.int32().positive(),
 });
 
 // WATCH-delivery: every enabled Delivery channel instance that can reach a person, named by the
@@ -71,7 +71,7 @@ export const viewerChannelSchema = z.object({
 // What is the person's own about a watchlist they see (filtering.md §5 `watchlist_viewer`).
 export const watchlistViewerSchema = z.object({
   seenAt: z.iso.datetime().nullable(),
-  position: z.number().int().nonnegative(),
+  position: z.int32().nonnegative(),
   // WATCH-delivery: on for every watchlist, pushed once the person allows the site's
   // notifications in a browser.
   push: z.boolean().default(true),
@@ -102,11 +102,11 @@ export function isChannelOn(viewer: WatchlistViewer, channelId: string): boolean
 }
 
 export const watchlistSummarySchema = watchlistSchema.extend({
-  itemCount: z.number().int().nonnegative(),
-  newCount: z.number().int().nonnegative(),
+  itemCount: z.int32().nonnegative(),
+  newCount: z.int32().nonnegative(),
   createdBy: z.string(),
-  subscriberCount: z.number().int().nonnegative(),
-  filterVersion: z.number().int().positive(),
+  subscriberCount: z.int32().nonnegative(),
+  filterVersion: z.int32().positive(),
   isEditable: z.boolean(),
   viewer: watchlistViewerSchema,
 });
@@ -127,9 +127,9 @@ export const watchlistReachRequestSchema = watchlistDraftSchema
 export type WatchlistReachRequest = z.infer<typeof watchlistReachRequestSchema>;
 
 export const watchlistReachSchema = z.object({
-  userCount: z.number().int().nonnegative(),
-  outOfViewCount: z.number().int().nonnegative(),
-  duplicateCount: z.number().int().nonnegative(),
+  userCount: z.int32().nonnegative(),
+  outOfViewCount: z.int32().nonnegative(),
+  duplicateCount: z.int32().nonnegative(),
 });
 
 export type WatchlistReach = z.infer<typeof watchlistReachSchema>;
