@@ -5,7 +5,6 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
 import cz.mzk.vera.access.ActResult;
-import cz.mzk.vera.db.UuidStringConverter;
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.events.EventChanges;
@@ -135,7 +134,8 @@ public class PluginPackageCommands {
             return ActResult.refused(403, "You may not upload plugin code", "forbidden");
         }
         Map<String, Object> row = jdbc.query("SELECT file_name,package::text,jar,sha256,uploaded_by "
-                + "FROM plugin_uploads WHERE id=? AND uploaded_at > ?", (result, index) -> {
+                // id::text: a malformed id matches nothing instead of failing the cast.
+                + "FROM plugin_uploads WHERE id::text=? AND uploaded_at > ?", (result, index) -> {
                     Map<String, Object> value = new LinkedHashMap<>();
                     value.put("fileName", result.getString(1));
                     value.put("package", json.readTree(result.getString(2)));
@@ -143,7 +143,7 @@ public class PluginPackageCommands {
                     value.put("sha", result.getString(4));
                     value.put("uploadedBy", result.getString(5));
                     return value;
-                }, new UuidStringConverter().to(uploadId),
+                }, uploadId,
                 OffsetDateTime.ofInstant(clock.instant().minusSeconds(86_400), ZoneOffset.UTC))
                 .stream().findFirst().orElse(null);
         if (row == null) {

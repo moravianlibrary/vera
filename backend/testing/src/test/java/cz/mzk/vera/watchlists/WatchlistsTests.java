@@ -694,15 +694,16 @@ class WatchlistsTests {
         String system = "{\"names\":{\"en\":\"Recording shared watchlist\"},\"view\":\"documents\","
                 + "\"filter\":{\"q\":\"recording-watchlist-unique\"},"
                 + "\"audience\":{\"kind\":\"everyone\"}}";
-        String reachSystem = system.substring(0, system.length() - 1) + ",\"watchlistId\":null}";
+        // Reach takes the view, the filter and the audience, not the names.
+        String reachSystem = "{\"view\":\"documents\",\"filter\":{\"q\":\"recording-watchlist-unique\"},"
+                + "\"audience\":{\"kind\":\"everyone\"},\"watchlistId\":null}";
         client.get().uri("/api/watchlists?view=documents&mode=manage-system")
                 .header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005")).exchange().expectStatus().isForbidden();
         client.post().uri("/api/watchlists/reach").header(HttpHeaders.COOKIE, session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(reachSystem).exchange().expectStatus().isForbidden();
         client.post().uri("/api/watchlists/reach").header(HttpHeaders.COOKIE, admin)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body("{\"names\":{\"en\":\"Recording watchlist\"},\"view\":\"documents\","
-                        + "\"filter\":{\"q\":\"recording-watchlist-unique\"},"
+                .body("{\"view\":\"documents\",\"filter\":{\"q\":\"recording-watchlist-unique\"},"
                         + "\"audience\":{\"kind\":\"personal\"},\"watchlistId\":null}")
                 .exchange().expectStatus().isOk().expectBody().json("{\"userCount\":0,"
                         + "\"outOfViewCount\":0,\"duplicateCount\":0}");
