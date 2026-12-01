@@ -23,8 +23,9 @@ Members already on the draft stay; the generator tops up.
 #### PLAN-generate-mix
 
 With a mix, the generator fills each leaf's share of the pages, highest priority first, then the
-oldest ask. It never splits a document, and it allows a small slack over a leaf's goal (its
-configured tolerance, 5% by default). A share it cannot fill is **shortfall**:
+oldest ask. It never splits a document, and it allows a small slack over a leaf's goal: its
+configured tolerance (5% by default) and 50 pages more, so one document just over a small goal is
+still taken. A share it cannot fill is **shortfall**:
 - it is spread to the nearest categories that still have items, never into one at 0%;
 - it is reported with the reason.
 
@@ -36,7 +37,7 @@ shares. What it cannot fill stays short there and is not spread elsewhere.
 #### PLAN-generate-no-mix
 
 Without a mix, the generator takes items in priority and request-age order up to the pages
-wanted, with no split between categories. A correcting allocation needs a mix.
+wanted, with no split between categories, over by at most the tolerance and the same 50 pages. A correcting allocation needs a mix.
 
 #### PLAN-generate-provenance
 

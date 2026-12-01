@@ -19,166 +19,6 @@ None.
 
 ## Not built yet
 
-### L96: Ids are UUIDv7
-
-Rules: [DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md).
-
-Decided on 2026-11-26. Ids are `text`: counters made from the highest existing number (they collide
-under concurrent creation and are reused after a delete), and prefixed or plain random UUIDs.
-DEC-0024 makes every id a `uuid` v7 made by the application, with keys for roles, properties and
-plugin implementations, numbers for lists, batches, runs and requests, and pickers wherever
-configuration names a record. Its order of work lists the steps.
-
-Built 2026-11-26 (L96a–d on `feat/uuid-ids`): `uuid` columns read as `String` through a jOOQ
-converter; `Ids.next()` / `newId()` UUIDv7; numbers for lists, batches, runs and requests; seeds,
-fixtures, tests and recordings converted by `seeds/tools/legacy-ids.ts`; a malformed id answers
-404 (a filter value matches nothing). Built 2026-11-27 (L96g): a configuration field may be
-typed (`number`, `boolean`, `reference` to a category, plugin instance, custody or role, `table`
-with typed columns); the host checks a saved value against its type and the instance editor offers
-a picker; Local accounts' mail channel and Material type's table use them. Remains: the
-reference's id examples (hook payloads). → frontend.
-
-### L104: A deployment wizard
-
-Rules: [OBS-pipeline](reference/integrations/observability.md#obs-pipeline) (and
-[INSTALLATION.md](../INSTALLATION.md), which it follows).
-
-Decided on 2026-11-26. A first deployment means writing a seed and a stack's configuration by
-hand. To build:
-- **One self-contained page**, `deploy-wizard.html` (its scripts and styles inside, no server
-  and no network needed), built for each release with the seed schema and the plugin
-  descriptors of that release (`make deploy-wizard`).
-- **A shared profile, asked once**: the library, the address people open, the first
-  administrator's email, what it connects (Aleph bases, Kramerius, mail, the login provider with
-  group mappings: this becomes the seed, extending `installation`), observability. **Save** and
-  **Load** keep the profile as one JSON file.
-- **Paths with numbered steps**: bare metal, Docker Compose and Helm, each with its files to download
-  (`.env` or `values.yaml` and the secret command, the seed) and its commands to copy, then the
-  first start, the checks, the first login and what follows it (plugin secrets on Plugins,
-  resuming the catalog mirror, the observability ingestion key).
-- **The wizard never handles a secret**: the files leave each one empty, and a step lists each
-  with its file and how to fill it (`openssl rand -base64 32`, a password of 12 characters or
-  more). Plugin secrets are set on Plugins after the first login.
-- **Empty or weak secrets are refused before VERA runs**: Compose already stops on an empty one
-  (`${…:?}`); the chart uses `required` and gains a `values.schema.json` that Helm checks on every
-  install and upgrade (the first administrator's password at least 12 characters, the watchlist
-  link key at least 32, an email, a public URL with `https://` or `http://localhost`). With
-  `vera.existingSecret` Helm cannot see them, so **the backend checks at start-up** that each
-  required secret is present and long enough, and refuses to start naming the variable.
-- **Checked before download**: the seed against the seed schema, required fields from the plugin
-  descriptors.
-- **Helm takes a custom seed file**: `vera.installationSeedFile`, mounted from a ConfigMap; Compose
-  mounts the file. INSTALLATION.md points to the wizard as the easy way.
-- **Bare metal** is documented: a chapter in INSTALLATION.md and its path in the wizard, which
-  generates `vera.env`, systemd units for the API and the worker, and an nginx configuration
-  doing what the frontend image's does (`/api`, `/otel`, `/telemetry.json`, the client's
-  routes). Each release attaches a **tarball** (`make dist`): the backend jar, the plugin
-  packages, the contract files, the built client and the seeds.
-- **Where the page lives**: in the repository (built by `make deploy-wizard`) and on each
-  release's page, beside the tarball. VERA does not serve it.
-
-Built 2026-11-26 (L104a): the wizard, `deploy/bare-metal/`, `make dist`, the chart's
-`values.schema.json`, `required` secrets and `vera.installationSeedFile`, INSTALLATION.md's
-quick way and bare-metal chapter. Built 2026-11-27 (L104b): with the installation enabled, the
-backend refuses to start when a required secret is missing or too weak, naming each variable.
-
-### L105: Chaos and load tests
-
-Rules: [INSTALLATION.md](../INSTALLATION.md),
-[ACCESS-one-decision](reference/access/custody.md#access-one-decision),
-[OBS-pipeline](reference/integrations/observability.md#obs-pipeline).
-
-Decided on 2026-11-26. Nothing tests how VERA behaves when a dependency fails or under load. To
-build, beside the Compose project, run before releases or nightly (not in `make test`):
-- **`make chaos`**: a `chaos` profile in `deploy/compose` puts **Toxiproxy** between the API and
-  the worker and PostgreSQL, and between VERA and a stand-in catalog serving the recorded Aleph
-  answers (`backend/plugins/recorded`). A Bun runner starts the stack, acts through the API, injects
-  a fault, removes it and checks what VERA did during and after. Scenarios, all of them: the
-  database down 5–10 s and slow (2 s); the catalog down during a mirror sync, down while
-  proposing, and flaky; the worker killed mid-job (the job runs again, no effect twice); the API
-  restarted (sessions hold); the collector down (VERA unaffected); the mail server down
-  (deliveries retried). Added 2026-11-26: the login provider down (local accounts and existing
-  sessions unaffected), Kramerius down or slow during registry checks (*check failed*, retried,
-  blocking nothing), two workers at once (each job exactly once), a worker away for 10 minutes
-  (the backlog drained, schedules not fired many times over), a plugin that hangs (its call times
-  out by the instance's `timeout`), the database out of connections, a long lock on a busy table,
-  two APIs starting at once on an empty database (one migrates, the other waits), and, nice to
-  have, the database's disk full. The expected behaviour is learned from the first runs; each
-  failing scenario becomes its own entry.
-- **Later, in k3d**: CloudNativePG failover (the primary lost), which Compose cannot show.
-- **`make load`**: **k6** against the Compose stack with the production images and observability
-  on, on generated data only (`seeds/tools/seed-volume.ts`) at **1×, 10×, 50× and 100×**.
-  Scenarios: browsing (staff moving through Documents, Requests and Validations with filters,
-  facets, search and details), proposing in bursts, deciding the same proposals at once (exactly
-  one decision wins), planning (generating and saving large lists), background work during
-  browsing (a full mirror sync and thousands of checks), a spike (0 to 200 users in a minute) and
-  an hour's soak.
-- **Budgets**, failing a run: at 50 concurrent staff, list pages p95 < 500 ms, details
-  p95 < 300 ms, errors < 0.1 %, no growth of memory or database connections over the soak.
-- **Plots for the documentation**: each load run writes its results as data and as charts
-  (latency percentiles and throughput per scenario against the data size 1× to 100×, and over
-  time for the spike and the soak), kept in `docs/develop/performance.md` with the date, the
-  version and the machine they were measured on.
-→ deployment, backend.
-
-### L106: API fuzzing, mutation testing and plugin properties
-
-Rules: [PLG-api-outcome](reference/integrations/plugin-api.md#plg-api-outcome),
-[PLAN-generate](reference/planning/generation.md#plan-generate), and the contract
-(`contract/openapi.json`).
-
-Decided on 2026-11-26. Beside [L105](#l105-chaos-and-load-tests):
-- **`make fuzz`: Schemathesis** against the testing backend with the base seed, driven by
-  `contract/openapi.json`, logged in as reader, curator and admin in turn: no 5xx, every answer
-  matching its schema, every status among the documented ones. A short run in the release checks,
-  a long one nightly. Each finding becomes its own entry.
-- **Mutation testing**, run before a release, not in `make test`: **PIT** on the backend's pure
-  logic (`domain`: status, permissions, planning, generation; the pure parts of access and
-  custody) and on **the shipped plugins** (Aleph OAI parsing, MARC reading, Kramerius state
-  mapping, `PriorityThenMix`, `JqCustody`, the `MaterialType` and `ShelfMarkToSize` tables, the
-  SMTP message); **Stryker** on `domain/` and `contract/src/queries/`. The surviving mutants become
-  test tasks.
-- **Plugin properties (jqwik)**: `PriorityThenMix` never exceeds a share by more than its
-  tolerance and slack, never lists a document twice, reports a shortfall when a share cannot be
-  filled; a table either parses or is refused cleanly. **Malformed answers** (broken, truncated,
-  not XML or JSON) fed to every parser end in the plugin API's outcomes (*unavailable*,
-  *refused*), never an unexpected exception.
-- Locust is not used: k6 (L105) covers load.
-Built 2026-11-26 (L106a): `make fuzz`. Built 2026-11-27 (L106c): `make mutation` (PIT on the domain
-and the shipped plugins, Stryker on `domain/` and `contract/src/queries/`, a dated summary). First
-scores: PIT domain 84 %, Stryker contract queries 31 % (the queries are mostly exercised by client
-tests, which Stryker does not run). → backend, deployment.
-
-### L108: The API answers 500 while the database is away
-
-Found on 2026-11-27 by `make chaos` (`db-down`): with PostgreSQL unreachable for a few seconds,
-`/api/…` answers 500 `contract.response`; once it is back VERA recovers without a restart. A
-person should read that VERA is briefly unavailable: 503 with a problem saying so (and a
-`Retry-After`), the client showing it as a passing outage, not an error. → backend, frontend.
-
-### L109: A long lock on a busy table makes requests hang
-
-Found on 2026-11-27 by `make chaos` (`table-lock`): while a session holds
-`LOCK TABLE requests IN ACCESS EXCLUSIVE MODE` for 30 s, a request touching requests does not
-answer within 10 s; unrelated pages keep working. Requests should end within a bound: a
-`lock_timeout` and a `statement_timeout` on the application's connections (a few seconds for
-reads), answering 503 like L108 when one is hit. → backend.
-
-### L110: PriorityThenMix fills a share beyond what the reference allows
-
-Found on 2026-11-27 by the plugin properties (L106b): `PriorityThenMix` adds a fixed slack of 50
-pages (`PAGE_SLACK`) on top of a share's tolerance, so 132 pages asked can give 139 with a 5 %
-tolerance. [PLAN-generate-mix](reference/planning/generation.md#plan-generate-mix) names only the
-tolerance. Decide: the reference names the slack (and why: a document is never split), or the
-plugin drops it. The property waits `@Disabled` in `PriorityThenMixTests`. → backend.
-
-### L111: A broken jq expression throws in JqCustody
-
-Found on 2026-11-27 by the plugin properties (L106b): an expression that does not parse
-(`.document.type ==`) throws `IllegalArgumentException` from `JqCustody` instead of answering
-the plugin API's *refused* outcome; saving the instance should refuse it too. The property waits
-`@Disabled`. → backend.
-
 ### L112: A plugin checks its own configuration when an instance is saved
 
 Found on 2026-11-27 while building L111: VERA checks an instance's configuration only against the
@@ -258,6 +98,26 @@ client usage kept 13 months ([OBS-retention](reference/integrations/observabilit
 the collector keeps every table 30 days. → deployment.
 
 ## Done
+
+### Built, 2026-12-01
+
+- **L110:** `PriorityThenMix` keeps its 50 pages of slack over a share's tolerance, so one document
+  just over a small goal is still taken; [PLAN-generate-mix](reference/planning/generation.md#plan-generate-mix)
+  names it, and the property bounds a list by the tolerance and the slack of each share.
+- **L107 (second fuzz run):** integers in request bodies are bounded to 32 bits, request bodies
+  refuse unknown keys in the contract as the backend does, uuid filters match nothing on a
+  malformed value, the session filter answers 503 `unavailable` like the controllers, an
+  unreadable multipart body answers 400, and plugin packages load before the port opens.
+- **L96:** ids are UUIDv7 everywhere ([DEC-0024](decisions/DEC-0024-ids-are-uuidv7.md)); built
+  2026-11-26 (L96a–d) and 2026-11-27 (L96g, typed configuration fields with pickers); the
+  reference's examples carry no old ids.
+- **L104:** the deployment wizard, `deploy/bare-metal/`, `make dist`, the chart's schema and seed
+  file (L104a, 2026-11-26), and the start-up secret check (L104b, 2026-11-27).
+- **L105:** `make chaos` (Toxiproxy, eighteen scenarios) and `make load` (k6 at 1×–100× generated
+  data, budgets, plots in `docs/develop/performance.md`), built 2026-11-26/27; what they found is
+  L108, L109, L114 and L115. CloudNativePG failover waits for a k3d run. → deployment.
+- **L106:** `make fuzz` (Schemathesis), `make mutation` (PIT, Stryker) and the jqwik plugin
+  properties, built 2026-11-26/27; what they found is L107, L110 and L111.
 
 ### Built, 2026-11-27
 
