@@ -37,11 +37,51 @@ spec:
                   name: {{ include "vera.secretName" . }}
                   key: VERA_OTEL_KEY
                   optional: true
+            # OBS-streams (Access): a span per request, through the sidecar below.
+            - name: VERA_OTEL_ACCESS
+              value: {{ if .Values.observability.enabled }}127.0.0.1:4317{{ else }}""{{ end }}
           {{- with .Values.vera.resources.frontend }}
           resources:
             {{- toYaml . | nindent 12 }}
           {{- end }}
+        {{- if .Values.observability.enabled }}
+        # OBS-who: the web server's spans lose the filled path, query and caller's address here.
+        - name: web-otel
+          image: {{ .Values.observability.accessCollectorImage | quote }}
+          command: ["/otelcontribcol", "--config", "/etc/vera/web-otel.yaml"]
+          env:
+            - name: WEB_OTEL_LISTEN
+              value: 127.0.0.1:4317
+            - name: VERA_OTEL_UPSTREAM
+              value: http://{{ .Release.Name }}-clickstack-otel-collector:4318
+            - name: VERA_OTEL_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vera.secretName" . }}
+                  key: VERA_OTEL_KEY
+                  optional: true
+          volumeMounts:
+            - name: web-otel
+              mountPath: /etc/vera
+              readOnly: true
+      volumes:
+        - name: web-otel
+          configMap:
+            name: {{ .Release.Name }}-web-otel
+        {{- end }}
 ---
+{{- if .Values.observability.enabled }}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-web-otel
+  labels:
+    {{- include "vera.labels" . | nindent 4 }}
+data:
+  web-otel.yaml: |
+{{ .Files.Get "files/web-otel.yaml" | indent 4 }}
+---
+{{- end }}
 apiVersion: v1
 kind: Service
 metadata:

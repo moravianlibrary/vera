@@ -4,6 +4,9 @@ observability:
   # HyperDX's ingestion key (Team Settings), once HyperDX's first user exists: the collector
   # refuses telemetry without it. Or supply VERA_OTEL_KEY in vera.existingSecret.
   ingestionKey: ""
+  # The sidecar that takes the web server's Access spans to the collector (files/web-otel.yaml):
+  # ClickStack's own collector image, which carries the binary.
+  accessCollectorImage: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
 
 # Values for the ClickStack chart (hyperdxio/helm-charts, clickstack).
 clickstack:

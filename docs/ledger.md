@@ -89,8 +89,12 @@ Built 2026-12-01 ([OBS-retention](reference/integrations/observability.md#obs-re
 collector's tables keep 30 days; `files/retention.sql` (a Job per Helm revision, a
 `clickhouse-retention` service in Compose) copies audit records into `vera_audit` with no expiry
 and the client's page views and acts into `vera_client_usage` for 13 months, with daily counts per
-route and act kept for ever; HyperDX lists both as sources (*Audit*, *Client usage*). Remains: the
-reverse proxy's own Access stream (the web server has no OpenTelemetry module). → deployment.
+route and act kept for ever; HyperDX lists both as sources (*Audit*, *Client usage*). The web
+server's Access stream is built the same day: the image is nginx's `-otel` variant, and with
+`VERA_OTEL_ACCESS` it records a span per request (named by its location, in the client's trace,
+passed on to the API) through an access collector (`files/web-otel.yaml`: a Helm sidecar, the
+`web-otel` Compose service) that drops the filled path, query, user agent and caller's address
+before the collector (OBS-who); bare metal has the same, commented, in its nginx.conf.
 
 ## Done
 

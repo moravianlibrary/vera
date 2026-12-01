@@ -88,6 +88,7 @@ services:
       VERA_API_UPSTREAM: http://api:8081
       VERA_OTEL_UPSTREAM: ${VERA_OTEL_UPSTREAM:-}
       VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
+      VERA_OTEL_ACCESS: ${VERA_OTEL_ACCESS:-}
     ports:
       - ${VERA_BIND:-127.0.0.1}:${VERA_PORT:-8500}:8080
 
@@ -176,6 +177,20 @@ services:
       HYPERDX_OTEL_EXPORTER_CLICKHOUSE_DATABASE: default
       HYPERDX_LOG_LEVEL: info
       OPAMP_SERVER_URL: http://hyperdx:4320
+
+  # The web server's Access spans, without the filled path, query or caller's address, on to the
+  # collector (OBS-streams, OBS-who; files/web-otel.yaml). The collector image carries the binary.
+  web-otel:
+    image: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
+    profiles: [observability]
+    restart: unless-stopped
+    entrypoint: ["/otelcontribcol", "--config", "/etc/vera/web-otel.yaml"]
+    environment:
+      WEB_OTEL_LISTEN: 0.0.0.0:4317
+      VERA_OTEL_UPSTREAM: http://otel-collector:4318
+      VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
+    volumes:
+      - ../helm/vera/files/web-otel.yaml:/etc/vera/web-otel.yaml:ro
 
   # Once the collector has made its tables: audit records kept for ever, client usage 13 months
   # (OBS-retention, OBS-audit-delivery). It applies them once, then idles.

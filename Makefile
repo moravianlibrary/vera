@@ -406,7 +406,7 @@ obs-cluster-delete: ## Delete the local k3d cluster, with everything it recorded
 COMPOSE_DIR := deploy/compose
 COMPOSE = VERA_TAG=$(IMAGE_TAG) VERA_INSTALLATION_SEED=/app/installation-mzk.json \
 	COMPOSE_PROFILES=local$(if $(filter 1,$(OBS)),$(comma)observability) \
-	$(if $(filter 1,$(OBS)),VERA_OTEL_ENDPOINT=http://otel-collector:4318 VERA_OTEL_UPSTREAM=http://otel-collector:4318) \
+	$(if $(filter 1,$(OBS)),VERA_OTEL_ENDPOINT=http://otel-collector:4318 VERA_OTEL_UPSTREAM=http://otel-collector:4318 VERA_OTEL_ACCESS=web-otel:4317) \
 	docker compose --project-directory $(COMPOSE_DIR)
 comma := ,
 

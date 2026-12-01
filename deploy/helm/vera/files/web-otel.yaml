@@ -1,0 +1,31 @@
+# OBS-streams (Access); OBS-who: the web server's spans, from nginx's OpenTelemetry module, pass
+# through here on their way to the collector. The module always records the filled path, the
+# query, the user agent and the caller's address; only the method, the route (nginx's location),
+# status, size and duration go on.
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: ${env:WEB_OTEL_LISTEN}
+processors:
+  attributes/access:
+    actions:
+      - {key: http.target, action: delete}
+      - {key: http.user_agent, action: delete}
+      - {key: net.sock.peer.addr, action: delete}
+      - {key: net.sock.peer.port, action: delete}
+  batch:
+exporters:
+  otlphttp:
+    endpoint: ${env:VERA_OTEL_UPSTREAM}
+    headers:
+      authorization: ${env:VERA_OTEL_KEY}
+service:
+  telemetry:
+    metrics:
+      level: none
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [attributes/access, batch]
+      exporters: [otlphttp]
