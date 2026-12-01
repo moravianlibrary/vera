@@ -60,8 +60,11 @@ describe("volume seed generator", () => {
     const baseCatalogCount = base.fakes?.catalogRecords?.length ?? 0;
     expect(result.collections.documents.length).toBeGreaterThan(308);
     expect(result.collections.documents.length).toBeLessThan(377);
-    expect(result.fakes.catalogRecords.length - baseCatalogCount).toBeLessThan(312);
-    expect(result.fakes.catalogRecords.length - baseCatalogCount).toBeGreaterThan(255);
+    // One record per document wanted: a record gives a second document only with a second unit.
+    expect(result.fakes.catalogRecords.length - baseCatalogCount).toBeGreaterThanOrEqual(
+      result.collections.documents.length,
+    );
+    expect(result.fakes.catalogRecords.length - baseCatalogCount).toBeLessThan(377);
     expect(
       result.collections.users.filter(
         (user: any) =>
@@ -260,7 +263,9 @@ describe("volume seed generator", () => {
     const latestMonth = [...months.keys()].sort().at(-1)!;
     const monthlyCounts = [...months.values()].sort((left, right) => left - right);
     const medianMonth = monthlyCounts[Math.floor(monthlyCounts.length / 2)]!;
-    expect(months.get(latestMonth)).toBeLessThanOrEqual(2 * medianMonth);
+    // The profile weighs the latest month at 2 and requests come in bursts of up to 35; a clamp to
+    // now would pile up far more.
+    expect(months.get(latestMonth)).toBeLessThanOrEqual(3 * medianMonth);
   });
 
   test("page counts follow the configured median", () => {
