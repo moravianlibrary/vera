@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from "bun:test";
+import { beforeAll, describe, expect, it, setDefaultTimeout } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { endpointOf } from "./endpoints";
@@ -7,6 +7,9 @@ import { knownGapCall, knownGaps } from "./known-gaps";
 import { matchRecorded, tokenBindings } from "./matching";
 import { mediaTypeOf, type Recording, type RecordingCall, recordingSchema } from "./recording";
 import { selectScenario } from "./selection";
+
+// A scenario is a run of API calls; the longest take several seconds against a backend just started.
+setDefaultTimeout(30_000);
 
 const baseUrl = process.env.VERA_API_URL?.replace(/\/$/, "");
 if (baseUrl === undefined) throw new Error("Set VERA_API_URL, or run make replay");
