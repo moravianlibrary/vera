@@ -5,7 +5,8 @@ buildscript {
 
 allprojects {
     group = "cz.mzk.vera"
-    version = "0.1.0-SNAPSHOT"
+    // The release's version, from the repository's VERSION (make set-version).
+    version = rootProject.file("../VERSION").readText().trim()
 }
 
 val mutationModules = setOf(

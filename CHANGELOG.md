@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc1] - 2026-12-02
+
 ### Changed
 
 - Redirect identity logins now use a fixed callback URL and retain per-login flow data for the

@@ -332,13 +332,17 @@ test: ## Run the frontend tests and the shared packages' tests
 	cd seeds/tools && bun test
 	cd replay && bun test refusal-coverage.test.ts src/coverage.test.ts src/endpoints.test.ts src/instants.test.ts src/recording.test.ts src/selection.test.ts
 
-version-check: ## Ensure package version matches VERSION
+version-check: ## Ensure the frontend package and the Helm chart match VERSION
 	@test "$$(node -p "require('./frontend/package.json').version")" = "$$(cat VERSION)" || { echo "frontend/package.json and VERSION differ"; exit 1; }
+	@test "$$(sed -n 's/^appVersion: "\(.*\)"$$/\1/p' deploy/helm/vera/Chart.yaml)" = "$$(cat VERSION)" || { echo "the chart's appVersion and VERSION differ"; exit 1; }
+	@test "$$(sed -n 's/^version: //p' deploy/helm/vera/Chart.yaml)" = "$$(cat VERSION)" || { echo "the chart's version and VERSION differ"; exit 1; }
 
-set-version: ## Set VERSION and frontend package version (VERSION=x.y.z)
+set-version: ## Set VERSION, the frontend package, the Helm chart and the OpenAPI document (VERSION=x.y.z); Gradle reads VERSION
 	@test -n "$(VERSION)" || { echo "Usage: make set-version VERSION=x.y.z"; exit 1; }
 	@printf '%s\n' "$(VERSION)" > VERSION
 	cd frontend && bun -e 'const p = await Bun.file("package.json").json(); p.version = "$(VERSION)"; await Bun.write("package.json", JSON.stringify(p, null, 2) + "\n")'
+	sed -i 's/^version: .*/version: $(VERSION)/; s/^appVersion: .*/appVersion: "$(VERSION)"/' deploy/helm/vera/Chart.yaml
+	$(MAKE) openapi
 
 seed-volume: ## Generate the production-sized seed (SEED_NUMBER=1 SCALE=1)
 	bun seeds/tools/seed-volume.ts --seed $(SEED_NUMBER) --scale $(SCALE)
