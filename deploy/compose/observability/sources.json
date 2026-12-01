@@ -1,6 +1,9 @@
 [
   {
-    "from": {"databaseName": "default", "tableName": "otel_logs"},
+    "from": {
+      "databaseName": "default",
+      "tableName": "otel_logs"
+    },
     "kind": "log",
     "timestampValueExpression": "TimestampTime",
     "name": "Logs",
@@ -20,7 +23,10 @@
     "metricSourceId": "Metrics"
   },
   {
-    "from": {"databaseName": "default", "tableName": "otel_traces"},
+    "from": {
+      "databaseName": "default",
+      "tableName": "otel_traces"
+    },
     "kind": "trace",
     "timestampValueExpression": "Timestamp",
     "name": "Traces",
@@ -46,7 +52,10 @@
     "metricSourceId": "Metrics"
   },
   {
-    "from": {"databaseName": "default", "tableName": ""},
+    "from": {
+      "databaseName": "default",
+      "tableName": ""
+    },
     "kind": "metric",
     "timestampValueExpression": "TimeUnix",
     "name": "Metrics",
@@ -62,7 +71,10 @@
     "sessionSourceId": "Sessions"
   },
   {
-    "from": {"databaseName": "default", "tableName": "hyperdx_sessions"},
+    "from": {
+      "databaseName": "default",
+      "tableName": "hyperdx_sessions"
+    },
     "kind": "session",
     "timestampValueExpression": "TimestampTime",
     "name": "Sessions",
@@ -80,5 +92,52 @@
     "logSourceId": "Logs",
     "traceSourceId": "Traces",
     "metricSourceId": "Metrics"
+  },
+  {
+    "from": {
+      "databaseName": "default",
+      "tableName": "vera_audit"
+    },
+    "kind": "log",
+    "timestampValueExpression": "TimestampTime",
+    "name": "Audit",
+    "displayedTimestampValueExpression": "Timestamp",
+    "implicitColumnExpression": "Body",
+    "serviceNameExpression": "ServiceName",
+    "bodyExpression": "Body",
+    "eventAttributesExpression": "LogAttributes",
+    "resourceAttributesExpression": "ResourceAttributes",
+    "defaultTableSelectExpression": "Timestamp,LogAttributes['vera.event.code'],LogAttributes['vera.actor.name'],LogAttributes['vera.subject.kind'],LogAttributes['vera.subject.id']",
+    "severityTextExpression": "SeverityText",
+    "traceIdExpression": "TraceId",
+    "spanIdExpression": "SpanId",
+    "connection": "Local ClickHouse",
+    "traceSourceId": "Traces"
+  },
+  {
+    "from": {
+      "databaseName": "default",
+      "tableName": "vera_client_usage"
+    },
+    "kind": "trace",
+    "timestampValueExpression": "Timestamp",
+    "name": "Client usage",
+    "displayedTimestampValueExpression": "Timestamp",
+    "implicitColumnExpression": "SpanName",
+    "serviceNameExpression": "ServiceName",
+    "bodyExpression": "SpanName",
+    "eventAttributesExpression": "SpanAttributes",
+    "resourceAttributesExpression": "ResourceAttributes",
+    "defaultTableSelectExpression": "Timestamp,SpanName,SpanAttributes['vera.route'],SpanAttributes['vera.act'],SpanAttributes['vera.outcome']",
+    "traceIdExpression": "TraceId",
+    "spanIdExpression": "SpanId",
+    "durationExpression": "Duration",
+    "durationPrecision": 9,
+    "parentSpanIdExpression": "ParentSpanId",
+    "spanNameExpression": "SpanName",
+    "spanKindExpression": "SpanKind",
+    "statusCodeExpression": "StatusCode",
+    "statusMessageExpression": "StatusMessage",
+    "connection": "Local ClickHouse"
   }
 ]

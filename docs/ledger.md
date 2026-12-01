@@ -43,9 +43,9 @@ and deletes rows only after acceptance (built 2026-11-13).
 Decided on 2026-10-30 ([DEC-0018](decisions/DEC-0018-one-event-catalogue.md)): they go to the
 Audit stream in ClickStack, not to the log, with the configuration codes of the
 [catalogue](reference/model/events.md#configuration); no History card on the admin pages. The
-backend's durable outbox and worker sender are built; the collector's
-audit table with no expiry, and ready-made HyperDX dashboards remain. The mock records nothing.
-The collector's table and dashboards come with deployment. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12). →
+backend's durable outbox and worker sender are built, and the audit table with no expiry
+(2026-12-01, `vera_audit`, see L72); ready-made HyperDX dashboards remain. The mock records
+nothing. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12). →
 deployment.
 
 ### L70: Entry links
@@ -85,9 +85,12 @@ Decided on 2026-10-29 ([DEC-0017](decisions/DEC-0017-observability.md)). Needs:
   [OBS-audit](reference/integrations/observability.md#obs-audit)): see
   [L7](#l7-access-and-planning-changes-are-not-logged).
 
-Remains: the reverse proxy's own Access stream (the web server has no OpenTelemetry module), and
-client usage kept 13 months ([OBS-retention](reference/integrations/observability.md#obs-retention)):
-the collector keeps every table 30 days. → deployment.
+Built 2026-12-01 ([OBS-retention](reference/integrations/observability.md#obs-retention)): the
+collector's tables keep 30 days; `files/retention.sql` (a Job per Helm revision, a
+`clickhouse-retention` service in Compose) copies audit records into `vera_audit` with no expiry
+and the client's page views and acts into `vera_client_usage` for 13 months, with daily counts per
+route and act kept for ever; HyperDX lists both as sources (*Audit*, *Client usage*). Remains: the
+reverse proxy's own Access stream (the web server has no OpenTelemetry module). → deployment.
 
 ## Done
 

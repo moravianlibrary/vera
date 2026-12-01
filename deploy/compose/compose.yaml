@@ -120,7 +120,8 @@ services:
       - mongodb:/data/db
 
   # HyperDX reads ClickHouse and keeps its own users, dashboards and searches in MongoDB. It also
-  # hands the collector its pipelines (OpAMP), with ClickHouse tables kept 30 days (OBS-retention).
+  # hands the collector its pipelines (OpAMP), with ClickHouse tables kept 30 days (OBS-retention);
+  # clickhouse-retention adds the tables kept longer.
   hyperdx:
     image: docker.hyperdx.io/hyperdx/hyperdx:2.8.0
     profiles: [observability]
@@ -175,6 +176,24 @@ services:
       HYPERDX_OTEL_EXPORTER_CLICKHOUSE_DATABASE: default
       HYPERDX_LOG_LEVEL: info
       OPAMP_SERVER_URL: http://hyperdx:4320
+
+  # Once the collector has made its tables: audit records kept for ever, client usage 13 months
+  # (OBS-retention, OBS-audit-delivery). It applies them once, then idles.
+  clickhouse-retention:
+    image: clickhouse/clickhouse-server:25.7-alpine
+    profiles: [observability]
+    restart: unless-stopped
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    entrypoint: ["sh", "/etc/vera/retention.sh"]
+    environment:
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER:-vera}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD:-}
+      RETENTION_STAY: "1"
+    volumes:
+      - ../helm/vera/files/retention.sh:/etc/vera/retention.sh:ro
+      - ../helm/vera/files/retention.sql:/etc/vera/retention.sql:ro
 
   # --- local -----------------------------------------------------------------------------------
 

@@ -1,0 +1,56 @@
+{{- if .Values.observability.enabled }}
+{{- $clickhouse := (.Values.clickstack).clickhouse | default dict }}
+{{- $users := (($clickhouse.config | default dict).users) | default dict }}
+{{- $otel := (.Values.clickstack).otel | default dict }}
+# OBS-retention; OBS-audit-delivery: once the collector has made its tables, audit records kept for
+# ever and client usage 13 months (files/retention.sql). A Job per release revision; safe to rerun.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-clickhouse-retention
+  labels:
+    app.kubernetes.io/name: vera-clickhouse-retention
+    app.kubernetes.io/instance: {{ .Release.Name }}
+data:
+  retention.sh: |
+{{ .Files.Get "files/retention.sh" | indent 4 }}
+  retention.sql: |
+{{ .Files.Get "files/retention.sql" | indent 4 }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ .Release.Name }}-clickhouse-retention-{{ .Release.Revision }}
+  labels:
+    app.kubernetes.io/name: vera-clickhouse-retention
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  backoffLimit: 20
+  ttlSecondsAfterFinished: 86400
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vera-clickhouse-retention
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: retention
+          image: {{ $clickhouse.image | default "clickhouse/clickhouse-server:25.7-alpine" | quote }}
+          command: ["sh", "/etc/vera/retention.sh"]
+          env:
+            - name: CLICKHOUSE_HOST
+              value: {{ .Release.Name }}-clickstack-clickhouse
+            - name: CLICKHOUSE_USER
+              value: {{ $otel.clickhouseUser | default $users.otelUserName | default "otelcollector" | quote }}
+            - name: CLICKHOUSE_PASSWORD
+              value: {{ $otel.clickhousePassword | default $users.otelUserPassword | default "otelcollectorpass" | quote }}
+          volumeMounts:
+            - name: retention
+              mountPath: /etc/vera
+              readOnly: true
+      volumes:
+        - name: retention
+          configMap:
+            name: {{ .Release.Name }}-clickhouse-retention
+{{- end }}
