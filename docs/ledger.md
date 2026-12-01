@@ -58,8 +58,11 @@ Rules: [ACT-entry-link](reference/access/acts.md#act-entry-link),
 [ACCESS-login-return](reference/access/people.md#access-login-return).
 
 Decided on 2026-10-29 ([DEC-0015](decisions/DEC-0015-public-requests-by-entry-link.md)). VERA
-takes over Tlačítko digitalizovat. The real `EntryLink` plugin against the portal remains in step 5
-of [the order of work](develop/backend.md#order-of-work).
+takes over Tlačítko digitalizovat. Built: `/ask`, the return after logging in, and the real
+`EntryLink` plugin (1.1.0, `record_parameter`, `allowed_origins`). Remains, after 1.0.0 and outside
+the code: MZK registers VERA with Google and Seznam (two OIDC Identity instances, default role
+*reader*), an `EntryLink` instance for the portal in `seeds/installation-mzk.json`, and the
+portal's button linking to `/ask`. → deployment.
 
 ### L72: Observability
 
