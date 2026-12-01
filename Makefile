@@ -161,9 +161,9 @@ dev-frontend-bg: frontend-env $(backend-for-api) ## Run the frontend dev server 
 		echo "Frontend already running (pid $(frontend-pid))"; exit 0; \
 	fi; \
 	rm -f $(FRONTEND_PID); \
-	cd frontend && $(api-env) setsid sh -c '{ echo $$$$; ps -o lstart= -p $$$$; } > ../$(FRONTEND_PID).tmp && \
+	( cd frontend && $(api-env) setsid sh -c '{ echo $$$$; ps -o lstart= -p $$$$; } > ../$(FRONTEND_PID).tmp && \
 		mv ../$(FRONTEND_PID).tmp ../$(FRONTEND_PID) && exec bun run dev' \
-		> ../$(FRONTEND_LOG) 2>&1 < /dev/null & \
+	) > $(FRONTEND_LOG) 2>&1 < /dev/null & \
 	while ! test -f $(FRONTEND_PID); do sleep 0.1; done; \
 	echo "Frontend started (pid $(frontend-pid)), logs in $(FRONTEND_LOG)"
 
