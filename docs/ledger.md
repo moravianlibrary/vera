@@ -44,8 +44,11 @@ Decided on 2026-10-30 ([DEC-0018](decisions/DEC-0018-one-event-catalogue.md)): t
 Audit stream in ClickStack, not to the log, with the configuration codes of the
 [catalogue](reference/model/events.md#configuration); no History card on the admin pages. The
 backend's durable outbox and worker sender are built, and the audit table with no expiry
-(2026-12-01, `vera_audit`, see L72); ready-made HyperDX dashboards remain. The mock records
-nothing. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12). →
+(2026-12-01, `vera_audit`, see L72). Ready-made dashboards built 2026-12-01: access changes,
+plugin instances, and projects with their requests, in `deploy/observability/dashboards/`,
+checked against HyperDX 2.8's dashboard schema; HyperDX keeps dashboards in its own database and
+its API cannot point a tile at a source, so an admin imports them (INSTALLATION.md §10). The mock
+records nothing. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12). →
 deployment.
 
 ### L70: Entry links

@@ -1,0 +1,69 @@
+{
+  "version": "0.1.0",
+  "name": "VERA · Plugin instances",
+  "tags": [
+    "vera",
+    "audit"
+  ],
+  "tiles": [
+    {
+      "id": "t1",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 6,
+      "config": {
+        "source": "Audit",
+        "name": "Changes by event",
+        "displayType": "stacked_bar",
+        "select": [
+          {
+            "aggFn": "count",
+            "valueExpression": ""
+          }
+        ],
+        "where": "(LogAttributes['vera.event.code'] LIKE 'plugin_instance.%' OR LogAttributes['vera.event.code'] LIKE 'plugin.%')",
+        "whereLanguage": "sql",
+        "groupBy": "LogAttributes['vera.event.code']",
+        "granularity": "auto"
+      }
+    },
+    {
+      "id": "t2",
+      "x": 16,
+      "y": 0,
+      "w": 8,
+      "h": 6,
+      "config": {
+        "source": "Audit",
+        "name": "Changes per subject",
+        "displayType": "table",
+        "select": [
+          {
+            "aggFn": "count",
+            "valueExpression": "",
+            "alias": "changes"
+          }
+        ],
+        "where": "(LogAttributes['vera.event.code'] LIKE 'plugin_instance.%' OR LogAttributes['vera.event.code'] LIKE 'plugin.%')",
+        "whereLanguage": "sql",
+        "groupBy": "LogAttributes['vera.subject.name']"
+      }
+    },
+    {
+      "id": "t3",
+      "x": 0,
+      "y": 6,
+      "w": 24,
+      "h": 10,
+      "config": {
+        "source": "Audit",
+        "name": "Who changed what",
+        "displayType": "search",
+        "select": "Timestamp, LogAttributes['vera.event.code'] AS event, LogAttributes['vera.actor.name'] AS actor, LogAttributes['vera.subject.kind'] AS subject, LogAttributes['vera.subject.name'] AS name, LogAttributes['vera.subject.id'] AS id, LogAttributes['vera.changes'] AS changes",
+        "where": "(LogAttributes['vera.event.code'] LIKE 'plugin_instance.%' OR LogAttributes['vera.event.code'] LIKE 'plugin.%')",
+        "whereLanguage": "sql"
+      }
+    }
+  ]
+}

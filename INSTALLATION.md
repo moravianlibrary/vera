@@ -437,14 +437,17 @@ At least one person always keeps the right to manage access.
 
 With observability on, the API and the worker send traces, logs and metrics to the collector, and
 the browser sends its page views, actions, errors (with the reference the user sees), slow answers
-and web vitals to `/otel` on VERA's own address, which the web server passes on. A click and the
-work behind it are one trace in HyperDX. Records are kept 30 days.
+and web vitals to `/otel` on VERA's own address, which the web server passes on. The web server
+records each request too, by its route, without the filled path, query or the caller's address. A
+click and the work behind it are one trace in HyperDX. Records are kept 30 days; the audit trail
+(who changed what, the *Audit* source) for ever, and the client's page views and actions (*Client
+usage*) 13 months.
 
 - **Helm**: `observability.enabled: true` (the default). Reach HyperDX through an ingress of your
   own, or `kubectl -n vera port-forward svc/vera-clickstack-app 3000`.
 - **Compose**: in `.env`, `COMPOSE_PROFILES=observability`,
-  `VERA_OTEL_ENDPOINT=http://otel-collector:4318`, `VERA_OTEL_UPSTREAM=http://otel-collector:4318`
-  and a `CLICKHOUSE_PASSWORD`. HyperDX listens on `HYPERDX_BIND:HYPERDX_PORT`
+  `VERA_OTEL_ENDPOINT=http://otel-collector:4318`, `VERA_OTEL_UPSTREAM=http://otel-collector:4318`,
+  `VERA_OTEL_ACCESS=web-otel:4317` and a `CLICKHOUSE_PASSWORD`. HyperDX listens on `HYPERDX_BIND:HYPERDX_PORT`
   (default `127.0.0.1:8350`).
 
 HyperDX accepts nothing until it has its first user, and then asks for its ingestion key:
@@ -457,6 +460,10 @@ HyperDX accepts nothing until it has its first user, and then asks for its inges
 
 The key is added by the web server and never reaches the browser.
 
+VERA ships three dashboards for the audit trail in `deploy/observability/dashboards/`: access
+changes, plugin instances, and projects with their requests. In HyperDX open *Dashboards*, then
+*Import*, and drop a file; its tiles find the *Audit* source by name.
+
 ## 11. Upgrading
 
 Read the [changelog](CHANGELOG.md) first, and back up (chapter 12). Then build or pull the new
@@ -468,7 +475,9 @@ The database is migrated before the new API and worker start.
 
 ## 12. Backing up
 
-Everything VERA keeps is in PostgreSQL. HyperDX's data can be lost without harm.
+Everything VERA needs to run is in PostgreSQL. With observability on, ClickHouse's `vera_audit`
+table is the audit trail, kept for ever: back up its volume too if you must keep that history.
+The rest of HyperDX's data can be lost without harm.
 
 - **Helm**: CloudNativePG keeps replicas, not backups. Configure its backups to object storage (the
   `Cluster`'s `backup` section, see the CloudNativePG documentation), or dump the database:
