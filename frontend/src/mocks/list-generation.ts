@@ -27,7 +27,7 @@ export function canGenerate(session: Session): boolean {
   return hasPermission(session, "list.create") || hasPermission(session, "list.edit");
 }
 
-// Every enabled list generator instance; its tolerance is its configuration's, "5%".
+// Every enabled list generator instance.
 export function enabledGenerators(): ListGenerator[] {
   return enabledInstancesOf("ListGenerator").flatMap((instance) => {
     const implementation = implementationOf(instance);
@@ -44,7 +44,6 @@ export function enabledGenerators(): ListGenerator[] {
         version: instance.version,
         generatorClass,
         description: implementation.description,
-        tolerance: (Number.parseFloat(instance.configuration.tolerance ?? "") || 5) / 100,
       },
     ];
   });

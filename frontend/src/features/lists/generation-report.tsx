@@ -1,5 +1,5 @@
 // What a generator made of the request (intentions.md §4.2–4.3; page-lists.js run): the picks'
-// pages against the pages asked, within its tolerance, how many were re-spread, any late copies,
+// pages against the pages asked, how many were re-spread, any late copies,
 // and which categories ended short or unallocated, with why. A list silently short of its own
 // plan is worse than one that says so. Shown in the Generate preview and, once taken, in the
 // editor's top strip until dismissed.
@@ -44,7 +44,6 @@ export function GenerationReport({ draft, onDismiss }: GenerationReportProps) {
       total: formatCount(totalPages),
       requested: formatCount(requestedPages),
       off: `${off >= 0 ? "+" : ""}${offShare}`,
-      tolerance: Math.round(generator.tolerance * 100),
     }),
     spreadCount > 0 ? t("generationReport.respread", { count: spreadCount }) : null,
     lateCopies > 0 ? t("generationReport.lateCopies", { count: lateCopies }) : null,

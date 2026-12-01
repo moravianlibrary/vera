@@ -47,7 +47,10 @@
     "picks": [
       {
         "iterationId": "unknown",
-        "why": "Fits the mix."
+        "why": {
+          "en": "Fits the mix.",
+          "cs": "Odpovídá mixu."
+        }
       }
     ],
     "spreadCount": 0,

@@ -13171,16 +13171,16 @@
             },
             "configFields": [
               {
-                "key": "tolerance",
+                "key": "overfill",
                 "isSecret": false,
-                "isRequired": true,
+                "isRequired": false,
                 "label": {
-                  "en": "Tolerance",
-                  "cs": "Tolerance"
+                  "en": "Overfill",
+                  "cs": "Přeplnění"
                 },
                 "help": {
-                  "en": "Configure tolerance for this plugin.",
-                  "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                  "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                  "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                 }
               },
               {
@@ -13240,16 +13240,16 @@
                 }
               },
               {
-                "key": "tolerance",
+                "key": "overfill",
                 "isSecret": false,
-                "isRequired": true,
+                "isRequired": false,
                 "label": {
-                  "en": "Tolerance",
-                  "cs": "Tolerance"
+                  "en": "Overfill",
+                  "cs": "Přeplnění"
                 },
                 "help": {
-                  "en": "Configure tolerance for this plugin.",
-                  "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                  "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                  "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                 }
               }
             ]
@@ -15041,7 +15041,7 @@
         },
         "implementationId": "cz.mzk.vera.priority-then-mix",
         "configuration": {
-          "tolerance": "5%",
+          "overfill": "1",
           "order": "priority,asked"
         },
         "triggers": ["OnDemand"],
@@ -15063,7 +15063,7 @@
         "implementationId": "cz.mzk.vera.shelf-advisor",
         "configuration": {
           "model": "vera-advisor-2",
-          "tolerance": "8%"
+          "overfill": "1"
         },
         "triggers": ["OnDemand"],
         "createdAt": "2026-09-01",

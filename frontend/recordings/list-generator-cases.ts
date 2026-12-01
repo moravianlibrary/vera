@@ -44,7 +44,7 @@ const cases: Array<{
   isAdvisor: boolean;
 }> = [
   {
-    name: "no-mix-slack",
+    name: "no-mix-closest",
     input: {
       ...base,
       hasMix: false,
@@ -124,15 +124,28 @@ const cases: Array<{
     isAdvisor: false,
   },
   {
-    name: "tolerance-ten-percent",
+    name: "overfill-zero-stays-under",
     input: {
       ...base,
       pool: [
         item("a", "00000005-0000-7000-8000-000000000001", 55),
-        item("b", "00000005-0000-7000-8000-000000000002", 55),
+        item("b", "00000005-0000-7000-8000-000000000002", 45),
       ],
     },
-    configuration: { tolerance: "10%" },
+    configuration: { overfill: "0" },
+    isAdvisor: false,
+  },
+  {
+    name: "overfill-fills-up",
+    input: {
+      ...base,
+      pool: [
+        item("a", "00000005-0000-7000-8000-000000000001", 30),
+        item("b", "00000005-0000-7000-8000-000000000001", 45),
+        item("c", "00000005-0000-7000-8000-000000000002", 50),
+      ],
+    },
+    configuration: { overfill: "100" },
     isAdvisor: false,
   },
   {

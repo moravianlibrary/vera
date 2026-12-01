@@ -1,8 +1,10 @@
 {
   "implementation": "cz.mzk.vera.priority-then-mix",
-  "version": "1.3.0",
-  "contractVersion": "1.6",
-  "triggers": ["OnDemand"],
+  "version": "2.0.0",
+  "contractVersion": "1.8",
+  "triggers": [
+    "OnDemand"
+  ],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -16,16 +18,17 @@
   },
   "configFields": [
     {
-      "key": "tolerance",
+      "key": "overfill",
+      "type": "number",
       "isSecret": false,
-      "isRequired": true,
+      "isRequired": false,
       "label": {
-        "en": "Share tolerance",
-        "cs": "Tolerance podílu"
+        "en": "Overfill",
+        "cs": "Přeplnění"
       },
       "help": {
-        "en": "Allowed deviation from a category share, for example 5 pages.",
-        "cs": "Povolená odchylka od podílu kategorie, například 5 stran."
+        "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+        "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
       }
     },
     {

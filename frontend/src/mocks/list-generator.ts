@@ -7,15 +7,25 @@ import type {
 import { formatShortCalendarDay } from "@/lib/format-date";
 import { advisorReasons } from "@/mocks/fixtures/list-generators";
 
-// A little slack on a category's own goal, so one document just over it is still taken.
-const pageSlack = 50;
+// PLAN-generate-fit: while under the goal, an item that stays within it is taken; one that goes past
+// it only when the pages over are fewer than `overfill` times the pages missing before it.
+export function fits(filled: number, goal: number, pages: number, overfill: number): boolean {
+  const missing = goal - filled;
+  const over = filled + pages - goal;
+  return missing > 0 && (over <= 0 || over < overfill * missing);
+}
+
+function overfillOf(value: string | undefined): number {
+  const parsed = Number.parseFloat(value ?? "");
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 1;
+}
 
 export function generate(
   input: GenerateInput,
   configuration: Readonly<Record<string, string>>,
   isAdvisor: boolean,
 ): GenerateAnswer {
-  const tolerance = (Number.parseFloat(configuration.tolerance ?? "") || 5) / 100;
+  const overfill = overfillOf(configuration.overfill);
   const leaves = input.leaves;
   const pool = input.pool;
   const isAllowed = (categoryId: string) =>
@@ -32,8 +42,7 @@ export function generate(
   if (!input.hasMix) {
     const picks: GenerateAnswer["picks"] = [];
     for (const item of pool) {
-      if (total >= input.pages || total + item.pages > input.pages * (1 + tolerance) + pageSlack)
-        continue;
+      if (!fits(total, input.pages, item.pages, overfill)) continue;
       if (!isAllowed(item.iteration.categoryId)) continue;
       picks.push({
         iterationId: item.iteration.id,
@@ -88,22 +97,24 @@ export function generate(
     const target = goal.get(leaf.id) ?? 0;
     if ((leaf.share ?? 0) === 0 || !isAllowed(leaf.id)) continue;
     for (const item of pool.filter((candidate) => candidate.iteration.categoryId === leaf.id)) {
-      const filled = got.get(leaf.id) ?? 0;
-      if (filled < target && filled + item.pages <= target * (1 + tolerance) + pageSlack) {
-        take(item, null);
-      }
+      if (fits(got.get(leaf.id) ?? 0, target, item.pages, overfill)) take(item, null);
     }
   }
 
-  const shortOf = (categoryId: string) => {
-    const target = goal.get(categoryId) ?? 0;
-    const missing = target - (got.get(categoryId) ?? 0);
-    return missing > target * tolerance ? missing : 0;
-  };
+  const shortOf = (categoryId: string) =>
+    Math.max(0, (goal.get(categoryId) ?? 0) - (got.get(categoryId) ?? 0));
+  const hasSupplyLeft = (categoryId: string) =>
+    pool.some((item) => item.iteration.categoryId === categoryId && !picked.has(item.iteration.id));
 
-  // A share a mix cannot fill goes to the nearest categories with supply; corrections stay short.
+  // A share whose own category ran out goes to the nearest categories with supply; corrections stay
+  // short. One left under its goal with items still there is as close as `overfill` allows.
   let spreadCount = 0;
-  const short = input.allocation === null ? leaves.filter((leaf) => shortOf(leaf.id) > 0) : [];
+  const short =
+    input.allocation === null
+      ? leaves.filter(
+          (leaf) => isAllowed(leaf.id) && shortOf(leaf.id) > 0 && !hasSupplyLeft(leaf.id),
+        )
+      : [];
   for (const leaf of short.toSorted((first, second) => shortOf(second.id) - shortOf(first.id))) {
     let need = shortOf(leaf.id);
     const distanceOf = (item: (typeof pool)[number]) => {
@@ -117,7 +128,7 @@ export function generate(
       .filter((item) => (leaves.find(({ id }) => id === item.iteration.categoryId)?.share ?? 0) > 0)
       .toSorted((first, second) => distanceOf(first) - distanceOf(second));
     for (const item of candidates) {
-      if (need > 0 && total + item.pages <= input.pages * (1 + tolerance)) {
+      if (fits(0, need, item.pages, overfill)) {
         take(item, leaf);
         need -= item.pages;
         spreadCount += item.iteration.categoryId === leaf.id ? 0 : 1;
@@ -127,10 +138,7 @@ export function generate(
 
   const shortfalls = leaves.flatMap((leaf) => {
     const missing = shortOf(leaf.id);
-    const hasSupplyLeft = pool.some(
-      (item) => item.iteration.categoryId === leaf.id && !picked.has(item.iteration.id),
-    );
-    const cause = causeOf(missing, leaf.share, isAllowed(leaf.id), hasSupplyLeft);
+    const cause = causeOf(missing, leaf.share, isAllowed(leaf.id), hasSupplyLeft(leaf.id));
     return cause === null ? [] : [{ categoryId: leaf.id, pages: Math.round(missing), cause }];
   });
   return { picks, spreadCount, shortfalls };
@@ -145,5 +153,5 @@ function causeOf(
   if (share === null) return "unallocated";
   if (missing === 0) return null;
   if (!isAllowed) return "leftOut";
-  return hasSupplyLeft ? "overshoot" : "noSupply";
+  return hasSupplyLeft ? null : "noSupply";
 }

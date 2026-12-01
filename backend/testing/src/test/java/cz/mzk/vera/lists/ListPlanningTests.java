@@ -63,7 +63,7 @@ class ListPlanningTests {
         assertThat(generators.get(0).path("generatorClass").asString()).isEqualTo("RuleBased");
         assertThat(generators.get(0).path("description").asString())
                 .contains("highest priority first");
-        assertThat(generators.get(0).path("tolerance").asDouble()).isEqualTo(0.05);
+        assertThat(generators.get(0).has("tolerance")).isFalse();
         assertThat(generators.get(1).path("id").asString()).isEqualTo("00000010-0000-7000-8000-000000000015");
         assertThat(get("/api/digitization-lists/shapes", session("00000001-0000-7000-8000-000000000002")).get(0).path("id").asString())
                 .isEqualTo("00000007-0000-7000-8000-000000000004");

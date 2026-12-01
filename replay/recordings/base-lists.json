@@ -1807,8 +1807,7 @@
               "plugin": "PriorityThenMix",
               "version": "1.2.0",
               "generatorClass": "RuleBased",
-              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic.",
-              "tolerance": 0.05
+              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic."
             },
             {
               "id": "00000010-0000-7000-8000-000000000015",
@@ -1816,8 +1815,7 @@
               "plugin": "ShelfAdvisor",
               "version": "0.4.0",
               "generatorClass": "AiBased",
-              "description": "A model reads the pool and proposes a list, giving its own reason for every pick. Not deterministic.",
-              "tolerance": 0.08
+              "description": "A model reads the pool and proposes a list, giving its own reason for every pick. Not deterministic."
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -3889,8 +3887,7 @@
               "plugin": "PriorityThenMix",
               "version": "1.2.0",
               "generatorClass": "RuleBased",
-              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic.",
-              "tolerance": 0.05
+              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic."
             },
             {
               "id": "00000010-0000-7000-8000-000000000015",
@@ -3898,8 +3895,7 @@
               "plugin": "ShelfAdvisor",
               "version": "0.4.0",
               "generatorClass": "AiBased",
-              "description": "A model reads the pool and proposes a list, giving its own reason for every pick. Not deterministic.",
-              "tolerance": 0.08
+              "description": "A model reads the pool and proposes a list, giving its own reason for every pick. Not deterministic."
             }
           ],
           "as": "00000001-0000-7000-8000-000000000002"
@@ -6316,8 +6312,7 @@
               "plugin": "PriorityThenMix",
               "version": "1.2.0",
               "generatorClass": "RuleBased",
-              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic.",
-              "tolerance": 0.05
+              "description": "Fills each category to its share, highest priority first, then the oldest ask. Deterministic."
             },
             "shapedBy": {
               "intentionId": "00000007-0000-7000-8000-000000000004",
@@ -6708,13 +6703,13 @@
               {
                 "item": {
                   "iteration": {
-                    "id": "00000018-0000-7000-8000-000000000028",
-                    "documentId": "00000016-0000-7000-8000-000000000044",
+                    "id": "00000018-0000-7000-8000-000000000027",
+                    "documentId": "00000016-0000-7000-8000-000000000043",
                     "attempt": 1,
-                    "requestId": "00000017-0000-7000-8000-000000000048",
+                    "requestId": "00000017-0000-7000-8000-000000000047",
                     "categoryId": "00000005-0000-7000-8000-000000000022",
-                    "priority": "Normal",
-                    "projectId": null,
+                    "priority": "High",
+                    "projectId": "00000006-0000-7000-8000-000000000001",
                     "progress": "Ready",
                     "listId": null,
                     "formerListName": null,
@@ -6730,20 +6725,20 @@
                     "properties": []
                   },
                   "document": {
-                    "id": "00000016-0000-7000-8000-000000000044",
-                    "catalogId": "MZK01-001266104",
+                    "id": "00000016-0000-7000-8000-000000000043",
+                    "catalogId": "MZK01-001180225",
                     "unit": {
-                      "type": "volume-number",
-                      "value": "roč. 3"
+                      "type": "volume-name",
+                      "value": "1849"
                     },
-                    "title": "Lidové listy",
+                    "title": "Moravské noviny",
                     "type": "Periodical",
-                    "shelfMark": "ST1-0391",
+                    "shelfMark": "ST1-0077",
                     "pageSources": [
                       {
                         "source": "catalog",
                         "tier": 50,
-                        "value": 940,
+                        "value": 1620,
                         "observedAt": "<time>",
                         "setBy": null
                       }
@@ -6771,7 +6766,7 @@
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
-                            "value": "Lidové listy",
+                            "value": "Moravské noviny",
                             "observedAt": "<time>",
                             "setBy": null
                           }
@@ -6803,7 +6798,7 @@
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
-                            "value": "ST1-0391",
+                            "value": "ST1-0077",
                             "observedAt": "<time>",
                             "setBy": null
                           }
@@ -6811,14 +6806,130 @@
                       }
                     ]
                   },
-                  "pages": 940,
+                  "pages": 1620,
                   "askedAt": "<time>",
                   "blocker": null,
                   "lateCopy": null
                 },
                 "reason": {
-                  "en": "Normal priority · asked 1 Jun",
-                  "cs": "Normal priorita · požádáno 1 Jun"
+                  "en": "High priority · asked 9 May",
+                  "cs": "High priorita · požádáno 9 May"
+                }
+              },
+              {
+                "item": {
+                  "iteration": {
+                    "id": "00000018-0000-7000-8000-000000000029",
+                    "documentId": "00000016-0000-7000-8000-000000000045",
+                    "attempt": 1,
+                    "requestId": "00000017-0000-7000-8000-000000000049",
+                    "categoryId": "00000005-0000-7000-8000-000000000023",
+                    "priority": "Normal",
+                    "projectId": null,
+                    "progress": "Ready",
+                    "listId": null,
+                    "formerListName": null,
+                    "restriction": null,
+                    "restrictionOverride": null,
+                    "cancellation": null,
+                    "defects": [],
+                    "verdicts": [],
+                    "ingestFailure": null,
+                    "digitizedAt": null,
+                    "links": [],
+                    "scanDpi": null,
+                    "properties": []
+                  },
+                  "document": {
+                    "id": "00000016-0000-7000-8000-000000000045",
+                    "catalogId": "MZK01-001401996",
+                    "unit": {
+                      "type": "volume-number",
+                      "value": "roč. 40"
+                    },
+                    "title": "Časopis Matice moravské",
+                    "type": "Periodical",
+                    "shelfMark": "ST4-0012",
+                    "pageSources": [
+                      {
+                        "source": "catalog",
+                        "tier": 50,
+                        "value": 610,
+                        "observedAt": "<time>",
+                        "setBy": null
+                      }
+                    ],
+                    "registryRecords": [
+                      {
+                        "registry": "Kramerius",
+                        "state": "NotFound",
+                        "rawState": null,
+                        "linkKind": null,
+                        "url": null,
+                        "observedAt": "<time>",
+                        "checkedAt": "<time>",
+                        "error": null
+                      }
+                    ],
+                    "properties": [
+                      {
+                        "key": "title",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "Časopis Matice moravské",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      },
+                      {
+                        "key": "material_type",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "Periodical",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      },
+                      {
+                        "key": "shelf_mark",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "ST4-0012",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "pages": 610,
+                  "askedAt": "<time>",
+                  "blocker": null,
+                  "lateCopy": null
+                },
+                "reason": {
+                  "en": "Normal priority · asked 4 Jun",
+                  "cs": "Normal priorita · požádáno 4 Jun"
                 }
               },
               {
@@ -6937,187 +7048,13 @@
               {
                 "item": {
                   "iteration": {
-                    "id": "00000018-0000-7000-8000-000000000003",
-                    "documentId": "00000016-0000-7000-8000-000000000003",
+                    "id": "00000018-0000-7000-8000-000000000033",
+                    "documentId": "00000016-0000-7000-8000-000000000049",
                     "attempt": 1,
-                    "requestId": "00000017-0000-7000-8000-000000000003",
-                    "categoryId": "00000005-0000-7000-8000-000000000021",
-                    "priority": "Urgent",
+                    "requestId": "00000017-0000-7000-8000-000000000053",
+                    "categoryId": "00000005-0000-7000-8000-000000000032",
+                    "priority": "Normal",
                     "projectId": "00000006-0000-7000-8000-000000000003",
-                    "progress": "Ready",
-                    "listId": null,
-                    "formerListName": null,
-                    "restriction": null,
-                    "restrictionOverride": null,
-                    "cancellation": null,
-                    "defects": [
-                      {
-                        "key": "00000010-0000-7000-8000-000000000009:R02:pages",
-                        "instanceId": "00000010-0000-7000-8000-000000000009",
-                        "ruleCode": "R02",
-                        "subject": "pages",
-                        "publicText": {
-                          "en": "The page count on file differs from the catalogue.",
-                          "cs": "Zaznamenaný počet stran se liší od katalogu."
-                        },
-                        "internalText": {
-                          "en": "Manual page count 1120 differs from catalog 1098 by 22 pages.",
-                          "cs": "Ručně spočítaných 1120 stran se liší od katalogových 1098 o 22 stran."
-                        },
-                        "firstSeenAt": "<time>"
-                      }
-                    ],
-                    "verdicts": [
-                      {
-                        "defectKeys": [
-                          "00000010-0000-7000-8000-000000000009:R02:pages"
-                        ],
-                        "verdict": "Approved",
-                        "actorId": "00000001-0000-7000-8000-000000000001",
-                        "at": "<time>",
-                        "note": "accepted, 22-page difference is not material.",
-                        "publicText": null
-                      }
-                    ],
-                    "ingestFailure": null,
-                    "digitizedAt": null,
-                    "links": [],
-                    "scanDpi": null,
-                    "properties": []
-                  },
-                  "document": {
-                    "id": "00000016-0000-7000-8000-000000000003",
-                    "catalogId": "MZK01-000998431",
-                    "unit": {
-                      "type": "volume-name",
-                      "value": "1899"
-                    },
-                    "title": "Moravská orlice",
-                    "type": "Periodical",
-                    "shelfMark": "ST1-0104",
-                    "pageSources": [
-                      {
-                        "source": "manual",
-                        "tier": 100,
-                        "value": 1120,
-                        "observedAt": "<time>",
-                        "setBy": "00000001-0000-7000-8000-000000000004"
-                      },
-                      {
-                        "source": "catalog",
-                        "tier": 50,
-                        "value": 1098,
-                        "observedAt": "<time>",
-                        "setBy": null
-                      }
-                    ],
-                    "registryRecords": [
-                      {
-                        "registry": "Kramerius",
-                        "state": "NotFound",
-                        "rawState": null,
-                        "linkKind": null,
-                        "url": null,
-                        "observedAt": "<time>",
-                        "checkedAt": "<time>",
-                        "error": null
-                      },
-                      {
-                        "registry": "RDCZ",
-                        "state": "Unmapped",
-                        "rawState": "Revision",
-                        "linkKind": "record",
-                        "url": "https://www.registrdigitalizace.cz/rdcz/detail/demo3",
-                        "observedAt": "<time>",
-                        "checkedAt": "<time>",
-                        "error": null
-                      }
-                    ],
-                    "properties": [
-                      {
-                        "key": "title",
-                        "sources": [
-                          {
-                            "source": {
-                              "kind": "plugin",
-                              "instanceId": "00000010-0000-7000-8000-000000000001",
-                              "instanceName": "MZK Aleph"
-                            },
-                            "tier": 50,
-                            "value": "Moravská orlice",
-                            "observedAt": "<time>",
-                            "setBy": null
-                          }
-                        ]
-                      },
-                      {
-                        "key": "material_type",
-                        "sources": [
-                          {
-                            "source": {
-                              "kind": "plugin",
-                              "instanceId": "00000010-0000-7000-8000-000000000001",
-                              "instanceName": "MZK Aleph"
-                            },
-                            "tier": 50,
-                            "value": "Periodical",
-                            "observedAt": "<time>",
-                            "setBy": null
-                          }
-                        ]
-                      },
-                      {
-                        "key": "shelf_mark",
-                        "sources": [
-                          {
-                            "source": {
-                              "kind": "plugin",
-                              "instanceId": "00000010-0000-7000-8000-000000000001",
-                              "instanceName": "MZK Aleph"
-                            },
-                            "tier": 50,
-                            "value": "ST1-0104",
-                            "observedAt": "<time>",
-                            "setBy": null
-                          }
-                        ]
-                      },
-                      {
-                        "key": "size",
-                        "sources": [
-                          {
-                            "source": {
-                              "kind": "hand"
-                            },
-                            "tier": 100,
-                            "value": "A3",
-                            "observedAt": "<time>",
-                            "setBy": "00000001-0000-7000-8000-000000000008"
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "pages": 1120,
-                  "askedAt": "<time>",
-                  "blocker": null,
-                  "lateCopy": null
-                },
-                "reason": {
-                  "en": "Urgent priority · asked 17 Jun",
-                  "cs": "Urgent priorita · požádáno 17 Jun"
-                }
-              },
-              {
-                "item": {
-                  "iteration": {
-                    "id": "00000018-0000-7000-8000-000000000026",
-                    "documentId": "00000016-0000-7000-8000-000000000042",
-                    "attempt": 1,
-                    "requestId": "00000017-0000-7000-8000-000000000046",
-                    "categoryId": "00000005-0000-7000-8000-000000000021",
-                    "priority": "High",
-                    "projectId": "00000006-0000-7000-8000-000000000001",
                     "progress": "Ready",
                     "listId": null,
                     "formerListName": null,
@@ -7133,20 +7070,17 @@
                     "properties": []
                   },
                   "document": {
-                    "id": "00000016-0000-7000-8000-000000000042",
-                    "catalogId": "MZK01-001298430",
-                    "unit": {
-                      "type": "volume-name",
-                      "value": "1885"
-                    },
-                    "title": "Opavský týdeník",
-                    "type": "Periodical",
-                    "shelfMark": "ST2-0290",
+                    "id": "00000016-0000-7000-8000-000000000049",
+                    "catalogId": "MZK05-000007815",
+                    "unit": null,
+                    "title": "Kancionál brněnský",
+                    "type": "Manuscript",
+                    "shelfMark": "RKP-0190",
                     "pageSources": [
                       {
-                        "source": "catalog",
-                        "tier": 50,
-                        "value": 1080,
+                        "source": "manual",
+                        "tier": 100,
+                        "value": 356,
                         "observedAt": "<time>",
                         "setBy": null
                       }
@@ -7174,7 +7108,123 @@
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
-                            "value": "Opavský týdeník",
+                            "value": "Kancionál brněnský",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      },
+                      {
+                        "key": "material_type",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "Manuscript",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      },
+                      {
+                        "key": "shelf_mark",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "RKP-0190",
+                            "observedAt": "<time>",
+                            "setBy": null
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  "pages": 356,
+                  "askedAt": "<time>",
+                  "blocker": null,
+                  "lateCopy": null
+                },
+                "reason": {
+                  "en": "Normal priority · asked 3 Jun",
+                  "cs": "Normal priorita · požádáno 3 Jun"
+                }
+              },
+              {
+                "item": {
+                  "iteration": {
+                    "id": "00000018-0000-7000-8000-000000000015",
+                    "documentId": "00000016-0000-7000-8000-000000000015",
+                    "attempt": 1,
+                    "requestId": "00000017-0000-7000-8000-000000000025",
+                    "categoryId": "00000005-0000-7000-8000-000000000023",
+                    "priority": "Normal",
+                    "projectId": null,
+                    "progress": "Ready",
+                    "listId": null,
+                    "formerListName": null,
+                    "restriction": null,
+                    "restrictionOverride": null,
+                    "cancellation": null,
+                    "defects": [],
+                    "verdicts": [],
+                    "ingestFailure": null,
+                    "digitizedAt": null,
+                    "links": [],
+                    "scanDpi": null,
+                    "properties": []
+                  },
+                  "document": {
+                    "id": "00000016-0000-7000-8000-000000000015",
+                    "catalogId": "MZK01-001411903",
+                    "unit": {
+                      "type": "volume-number",
+                      "value": "roč. 6"
+                    },
+                    "title": "Hospodářský obzor",
+                    "type": "Periodical",
+                    "shelfMark": "ST4-0117",
+                    "pageSources": [
+                      {
+                        "source": "catalog",
+                        "tier": 50,
+                        "value": 540,
+                        "observedAt": "<time>",
+                        "setBy": null
+                      }
+                    ],
+                    "registryRecords": [
+                      {
+                        "registry": "Kramerius",
+                        "state": "Published",
+                        "rawState": "published",
+                        "linkKind": "content",
+                        "url": "https://kramerius.mzk.cz/view/uuid:demo15",
+                        "observedAt": "<time>",
+                        "checkedAt": "<time>",
+                        "error": null
+                      }
+                    ],
+                    "properties": [
+                      {
+                        "key": "title",
+                        "sources": [
+                          {
+                            "source": {
+                              "kind": "plugin",
+                              "instanceId": "00000010-0000-7000-8000-000000000001",
+                              "instanceName": "MZK Aleph"
+                            },
+                            "tier": 50,
+                            "value": "Hospodářský obzor",
                             "observedAt": "<time>",
                             "setBy": null
                           }
@@ -7206,7 +7256,7 @@
                               "instanceName": "MZK Aleph"
                             },
                             "tier": 50,
-                            "value": "ST2-0290",
+                            "value": "ST4-0117",
                             "observedAt": "<time>",
                             "setBy": null
                           }
@@ -7214,19 +7264,26 @@
                       }
                     ]
                   },
-                  "pages": 1080,
+                  "pages": 540,
                   "askedAt": "<time>",
                   "blocker": null,
-                  "lateCopy": null
+                  "lateCopy": {
+                    "source": "Kramerius",
+                    "state": "Published",
+                    "link": "https://kramerius.mzk.cz/view/uuid:demo15",
+                    "iterationId": null,
+                    "seenAt": "<time>",
+                    "foundAfterApproval": true
+                  }
                 },
                 "reason": {
-                  "en": "High priority · asked 26 May · covers 19th century",
-                  "cs": "High priorita · požádáno 26 May · pokrývá 19th century"
+                  "en": "Normal priority · asked 22 Jun · covers 19th century",
+                  "cs": "Normal priorita · požádáno 22 Jun · pokrývá 19th century"
                 }
               }
             ],
             "requestedPages": 4000,
-            "totalPages": 4116,
+            "totalPages": 4102,
             "limitReached": false,
             "spreadCount": 1,
             "shortfalls": [
@@ -7243,21 +7300,9 @@
                 "inReviewCount": 1
               },
               {
-                "categoryId": "00000005-0000-7000-8000-000000000023",
-                "pages": 360,
-                "cause": "overshoot",
-                "inReviewCount": 2
-              },
-              {
                 "categoryId": "00000005-0000-7000-8000-000000000031",
                 "pages": 148,
                 "cause": "noSupply",
-                "inReviewCount": 0
-              },
-              {
-                "categoryId": "00000005-0000-7000-8000-000000000032",
-                "pages": 240,
-                "cause": "overshoot",
                 "inReviewCount": 0
               },
               {

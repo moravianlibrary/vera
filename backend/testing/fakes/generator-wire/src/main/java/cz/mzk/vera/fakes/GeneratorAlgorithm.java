@@ -19,7 +19,6 @@ import java.util.Set;
 
 // PLAN-generate: the mock's list allocation rules are shared by both generator fakes.
 final class GeneratorAlgorithm {
-    private static final int PAGE_SLACK = 50;
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM", Locale.US);
 
     private GeneratorAlgorithm() {}
@@ -33,7 +32,7 @@ final class GeneratorAlgorithm {
         if ("malformed".equals(fault)) {
             return new GenerateAnswer(null, 0, List.of());
         }
-        double tolerance = tolerance(context.configuration().get("tolerance"));
+        double overfill = overfill(context.configuration().get("overfill"));
         List<GenerateAnswer.Pick> picks = new ArrayList<>();
         Map<String, Integer> got = new HashMap<>();
         Map<String, Double> goals = new HashMap<>();
@@ -48,7 +47,7 @@ final class GeneratorAlgorithm {
         }
         if (!input.hasMix()) {
             for (GenerateInput.PoolItem item : input.pool()) {
-                if (total[0] >= input.pages() || total[0] + item.pages() > input.pages() * (1 + tolerance) + PAGE_SLACK
+                if (!fits(total[0], input.pages(), item.pages(), overfill)
                         || !allowed(input, item.iteration().categoryId())) {
                     continue;
                 }
@@ -64,22 +63,19 @@ final class GeneratorAlgorithm {
                 continue;
             }
             for (GenerateInput.PoolItem item : input.pool()) {
-                if (!item.iteration().categoryId().equals(id)) {
-                    continue;
-                }
-                int filled = got.get(id);
-                if (filled < goal && filled + item.pages() <= goal * (1 + tolerance) + PAGE_SLACK) {
+                if (item.iteration().categoryId().equals(id) && fits(got.get(id), goal, item.pages(), overfill)) {
                     take(item, null, advisor, context, picks, picked, got, total);
                 }
             }
         }
         List<GenerateInput.Leaf> shortLeaves = input.allocation() == null ? input.leaves().stream()
-                .filter(leaf -> missing(leaf, got, goals, tolerance) > 0)
+                .filter(leaf -> allowed(input, leaf.category().id()))
+                .filter(leaf -> missing(leaf, got, goals) > 0 && !hasSupply(input, leaf, picked))
                 .sorted(Comparator.comparingDouble((GenerateInput.Leaf leaf) ->
-                        missing(leaf, got, goals, tolerance)).reversed()).toList() : List.of();
+                        missing(leaf, got, goals)).reversed()).toList() : List.of();
         int spreadCount = 0;
         for (GenerateInput.Leaf shortLeaf : shortLeaves) {
-            double need = missing(shortLeaf, got, goals, tolerance);
+            double need = missing(shortLeaf, got, goals);
             List<GenerateInput.PoolItem> candidates = input.pool().stream()
                     .filter(item -> !picked.contains(item.iteration().id()))
                     .filter(item -> allowed(input, item.iteration().categoryId()))
@@ -89,7 +85,7 @@ final class GeneratorAlgorithm {
                     .sorted(Comparator.comparingInt(item -> distance(input, shortLeaf, item.iteration())))
                     .toList();
             for (GenerateInput.PoolItem item : candidates) {
-                if (need > 0 && total[0] + item.pages() <= input.pages() * (1 + tolerance)) {
+                if (fits(0, need, item.pages(), overfill)) {
                     take(item, shortLeaf, advisor, context, picks, picked, got, total);
                     need -= item.pages();
                     if (!item.iteration().categoryId().equals(shortLeaf.category().id())) {
@@ -100,11 +96,9 @@ final class GeneratorAlgorithm {
         }
         List<GenerateAnswer.Shortfall> shortfalls = new ArrayList<>();
         for (GenerateInput.Leaf leaf : input.leaves()) {
-            double missing = missing(leaf, got, goals, tolerance);
-            boolean supply = input.pool().stream().anyMatch(item ->
-                    item.iteration().categoryId().equals(leaf.category().id())
-                            && !picked.contains(item.iteration().id()));
-            ShortfallCause cause = cause(missing, leaf.share(), allowed(input, leaf.category().id()), supply);
+            double missing = missing(leaf, got, goals);
+            ShortfallCause cause = cause(missing, leaf.share(), allowed(input, leaf.category().id()),
+                    hasSupply(input, leaf, picked));
             if (cause != null) {
                 shortfalls.add(new GenerateAnswer.Shortfall(leaf.category().id(), (int) Math.round(missing), cause));
             }
@@ -112,13 +106,20 @@ final class GeneratorAlgorithm {
         return new GenerateAnswer(List.copyOf(picks), spreadCount, List.copyOf(shortfalls));
     }
 
-    private static double tolerance(String value) {
+    private static double overfill(String value) {
         try {
-            double parsed = Double.parseDouble(value == null ? "" : value.replace("%", ""));
-            return (parsed == 0 ? 5 : parsed) / 100;
+            double parsed = Double.parseDouble(value == null ? "" : value.trim());
+            return Double.isFinite(parsed) && parsed >= 0 ? parsed : 1;
         } catch (NumberFormatException exception) {
-            return 0.05;
+            return 1;
         }
+    }
+
+    // PLAN-generate-fit, as PriorityThenMix.
+    private static boolean fits(double filled, double goal, int pages, double overfill) {
+        double missing = goal - filled;
+        double over = filled + pages - goal;
+        return missing > 0 && (over <= 0 || over < overfill * missing);
     }
 
     private static double goal(GenerateInput input, GenerateInput.Leaf leaf) {
@@ -142,11 +143,13 @@ final class GeneratorAlgorithm {
                 .anyMatch(leaf -> input.topCategoryIds().contains(leaf.topCategoryId()));
     }
 
-    private static double missing(GenerateInput.Leaf leaf, Map<String, Integer> got,
-            Map<String, Double> goals, double tolerance) {
-        double goal = goals.getOrDefault(leaf.category().id(), 0.0);
-        double missing = goal - got.getOrDefault(leaf.category().id(), 0);
-        return missing > goal * tolerance ? missing : 0;
+    private static double missing(GenerateInput.Leaf leaf, Map<String, Integer> got, Map<String, Double> goals) {
+        return Math.max(0, goals.getOrDefault(leaf.category().id(), 0.0) - got.getOrDefault(leaf.category().id(), 0));
+    }
+
+    private static boolean hasSupply(GenerateInput input, GenerateInput.Leaf leaf, Set<String> picked) {
+        return input.pool().stream().anyMatch(item -> item.iteration().categoryId().equals(leaf.category().id())
+                && !picked.contains(item.iteration().id()));
     }
 
     private static int distance(GenerateInput input, GenerateInput.Leaf target, Iteration iteration) {
@@ -195,6 +198,6 @@ final class GeneratorAlgorithm {
         if (share == null) return ShortfallCause.UNALLOCATED;
         if (missing == 0) return null;
         if (!allowed) return ShortfallCause.LEFT_OUT;
-        return supply ? ShortfallCause.OVERSHOOT : ShortfallCause.NO_SUPPLY;
+        return supply ? null : ShortfallCause.NO_SUPPLY;
     }
 }

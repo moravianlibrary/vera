@@ -57,8 +57,8 @@ class ListGeneratorFakesTests {
     }
 
     @Test
-    void noMixBudgetFillsAndLeavesSlack() throws IOException {
-        assertCase("no-mix-slack");
+    void noMixBudgetFillsAsCloseAsItCan() throws IOException {
+        assertCase("no-mix-closest");
     }
 
     @Test
@@ -87,10 +87,20 @@ class ListGeneratorFakesTests {
     }
 
     @Test
-    void tenPercentToleranceIsReadFromConfiguration() throws IOException {
+    void overfillZeroStaysUnderEveryGoal() throws IOException {
+        overfill("0");
+        assertCase("overfill-zero-stays-under");
+    }
+
+    @Test
+    void aLargeOverfillFillsUp() throws IOException {
+        overfill("100");
+        assertCase("overfill-fills-up");
+    }
+
+    private void overfill(String value) {
         jdbc.update("UPDATE plugin_instances SET configuration=?::jsonb WHERE id='00000010-0000-7000-8000-000000000014'",
-                "{\"tolerance\":\"10%\",\"order\":\"priority,asked\"}");
-        assertCase("tolerance-ten-percent");
+                "{\"overfill\":\"" + value + "\",\"order\":\"priority,asked\"}");
     }
 
     @Test
@@ -132,7 +142,7 @@ class ListGeneratorFakesTests {
         GenerateAnswer expected = answer(root.path("answer"));
         GenerateAnswer answered = answer(calls.call(instance, ListGenerator.class, "generate",
                 (plugin, context) -> plugin.generate(context, input)));
-        // The shared cases give the English reason; the fake answers in each language (DEC-0025).
+        // Compared by the English reason: the fake's Czech words are its own (DEC-0025).
         GenerateAnswer actual = new GenerateAnswer(answered.picks().stream()
                 .map(pick -> new GenerateAnswer.Pick(pick.iterationId(), pick.why().get("en"))).toList(),
                 answered.spreadCount(), answered.shortfalls());
@@ -187,7 +197,9 @@ class ListGeneratorFakesTests {
     private GenerateAnswer answer(JsonNode value) {
         List<GenerateAnswer.Pick> picks = new ArrayList<>();
         for (JsonNode pick : value.path("picks")) {
-            picks.add(new GenerateAnswer.Pick(pick.path("iterationId").asString(), pick.path("why").asString()));
+            JsonNode why = pick.path("why");
+            picks.add(new GenerateAnswer.Pick(pick.path("iterationId").asString(),
+                    why.isObject() ? why.path("en").asString() : why.asString()));
         }
         List<GenerateAnswer.Shortfall> shortfalls = new ArrayList<>();
         for (JsonNode shortfall : value.path("shortfalls")) {

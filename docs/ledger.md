@@ -101,9 +101,14 @@ the collector keeps every table 30 days. → deployment.
   are not http(s) URLs) check theirs; their packages move to 1.2.0 (Kramerius 1.1.0). Found
   while testing it: a package over 1 MB could not be uploaded (Spring's and nginx's default
   limits); the API and both nginx configurations now take 32 MB.
-- **L110:** `PriorityThenMix` keeps its 50 pages of slack over a share's tolerance, so one document
-  just over a small goal is still taken; [PLAN-generate-mix](reference/planning/generation.md#plan-generate-mix)
-  names it, and the property bounds a list by the tolerance and the slack of each share.
+- **L110:** decided: a list has no tolerance. Whole documents never hit a goal exactly, so the
+  generator gets as close as they allow, leaning over or under by the instance's `overfill`
+  ([PLAN-generate-fit](reference/planning/generation.md#plan-generate-fit)); a share is short only
+  when its category runs out. `PriorityThenMix` 2.0.0 (contract 1.8), the test fakes and the mock
+  follow it; `tolerance` is gone from the generator listing and the generation report. Properties:
+  with overfill 0 no list exceeds the pages asked, and no item left out would still fit. Found on
+  the way: the client sent a watchlist's names to its reach preview, which the API refuses since
+  the fuzz fixes; the replay gives a scenario 30 s.
 - **L107 (second fuzz run):** integers in request bodies are bounded to 32 bits, request bodies
   refuse unknown keys in the contract as the backend does, uuid filters match nothing on a
   malformed value, the session filter answers 503 `unavailable` like the controllers, an

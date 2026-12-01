@@ -1,5 +1,7 @@
 package cz.mzk.vera.plugins.priority_then_mix;
 
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.listgenerator.GenerateAnswer;
 import cz.mzk.vera.plugin.listgenerator.GenerateInput;
@@ -18,14 +20,15 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
-// PLAN-generate: allocate by priority, then request age, within the intention's mix.
-public final class PriorityThenMix implements ListGenerator {
-    private static final int PAGE_SLACK = 50;
+// PLAN-generate: allocate by priority, then request age, within the intention's mix; each share
+// as close to its goal as whole documents allow, leaning over or under by `overfill`
+// (PLAN-generate-fit).
+public final class PriorityThenMix implements ListGenerator, ConfigurationCheck {
     private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("d MMM", Locale.US);
 
     @Override
     public GenerateAnswer generate(PluginContext context, GenerateInput input) {
-        double tolerance = tolerance(context.configuration().get("tolerance"));
+        double overfill = overfill(context.configuration().get("overfill"));
         List<GenerateInput.PoolItem> pool = orderedPool(input.pool(), context.configuration().get("order"));
         List<GenerateAnswer.Pick> picks = new ArrayList<>();
         Map<String, Integer> got = new HashMap<>();
@@ -41,8 +44,7 @@ public final class PriorityThenMix implements ListGenerator {
         }
         if (!input.hasMix()) {
             for (GenerateInput.PoolItem item : pool) {
-                if (total[0] >= input.pages()
-                        || total[0] + item.pages() > input.pages() * (1 + tolerance) + PAGE_SLACK
+                if (!fits(total[0], input.pages(), item.pages(), overfill)
                         || !allowed(input, item.iteration().categoryId())) {
                     continue;
                 }
@@ -58,22 +60,20 @@ public final class PriorityThenMix implements ListGenerator {
                 continue;
             }
             for (GenerateInput.PoolItem item : pool) {
-                if (!item.iteration().categoryId().equals(id)) {
-                    continue;
-                }
-                int filled = got.get(id);
-                if (filled < goal && filled + item.pages() <= goal * (1 + tolerance) + PAGE_SLACK) {
+                if (item.iteration().categoryId().equals(id) && fits(got.get(id), goal, item.pages(), overfill)) {
                     take(item, null, picks, picked, got, total);
                 }
             }
         }
+        // PLAN-generate-mix: only a share whose own category ran out is short, and spread to others.
         List<GenerateInput.Leaf> shortLeaves = input.allocation() == null ? input.leaves().stream()
-                .filter(leaf -> missing(leaf, got, goals, tolerance) > 0)
+                .filter(leaf -> allowed(input, leaf.category().id()))
+                .filter(leaf -> missing(leaf, got, goals) > 0 && !hasSupply(leaf, pool, picked))
                 .sorted(Comparator.comparingDouble((GenerateInput.Leaf leaf) ->
-                        missing(leaf, got, goals, tolerance)).reversed()).toList() : List.of();
+                        missing(leaf, got, goals)).reversed()).toList() : List.of();
         int spreadCount = 0;
         for (GenerateInput.Leaf shortLeaf : shortLeaves) {
-            double need = missing(shortLeaf, got, goals, tolerance);
+            double need = missing(shortLeaf, got, goals);
             List<GenerateInput.PoolItem> candidates = pool.stream()
                     .filter(item -> !picked.contains(item.iteration().id()))
                     .filter(item -> allowed(input, item.iteration().categoryId()))
@@ -83,7 +83,7 @@ public final class PriorityThenMix implements ListGenerator {
                     .sorted(Comparator.comparingInt(item -> distance(input, shortLeaf, item.iteration())))
                     .toList();
             for (GenerateInput.PoolItem item : candidates) {
-                if (need > 0 && total[0] + item.pages() <= input.pages() * (1 + tolerance)) {
+                if (fits(0, need, item.pages(), overfill)) {
                     take(item, shortLeaf, picks, picked, got, total);
                     need -= item.pages();
                     if (!item.iteration().categoryId().equals(shortLeaf.category().id())) {
@@ -94,17 +94,42 @@ public final class PriorityThenMix implements ListGenerator {
         }
         List<GenerateAnswer.Shortfall> shortfalls = new ArrayList<>();
         for (GenerateInput.Leaf leaf : input.leaves()) {
-            double missing = missing(leaf, got, goals, tolerance);
-            boolean supply = pool.stream().anyMatch(item ->
-                    item.iteration().categoryId().equals(leaf.category().id())
-                            && !picked.contains(item.iteration().id()));
-            ShortfallCause cause = cause(missing, leaf.share(), allowed(input, leaf.category().id()), supply);
+            double missing = missing(leaf, got, goals);
+            ShortfallCause cause = cause(missing, leaf.share(), allowed(input, leaf.category().id()),
+                    hasSupply(leaf, pool, picked));
             if (cause != null) {
                 shortfalls.add(new GenerateAnswer.Shortfall(leaf.category().id(),
                         (int) Math.round(missing), cause));
             }
         }
         return new GenerateAnswer(List.copyOf(picks), spreadCount, List.copyOf(shortfalls));
+    }
+
+    @Override
+    public List<ConfigurationError> check(Map<String, String> configuration) {
+        String value = configuration.get("overfill");
+        if (value == null || value.isBlank()) {
+            return List.of();
+        }
+        try {
+            double parsed = Double.parseDouble(value.trim());
+            if (Double.isFinite(parsed) && parsed >= 0) {
+                return List.of();
+            }
+        } catch (NumberFormatException exception) {
+            // Refused below.
+        }
+        return List.of(new ConfigurationError("overfill", Map.of(
+                "en", "Enter 0 or more: 0 never goes over a goal, 1 takes whatever comes closest",
+                "cs", "Zadejte 0 nebo více: 0 cíl nikdy nepřekročí, 1 vezme to, co je nejblíž")));
+    }
+
+    // PLAN-generate-fit: while under the goal, an item that stays within it is taken; one that goes
+    // past it only when the pages over are fewer than `overfill` times the pages missing before it.
+    static boolean fits(double filled, double goal, int pages, double overfill) {
+        double missing = goal - filled;
+        double over = filled + pages - goal;
+        return missing > 0 && (over <= 0 || over < overfill * missing);
     }
 
     private List<GenerateInput.PoolItem> orderedPool(List<GenerateInput.PoolItem> pool, String order) {
@@ -114,12 +139,12 @@ public final class PriorityThenMix implements ListGenerator {
         return pool;
     }
 
-    private double tolerance(String value) {
+    private double overfill(String value) {
         try {
-            double parsed = Double.parseDouble(value == null ? "" : value.replace("%", ""));
-            return (parsed == 0 ? 5 : parsed) / 100;
+            double parsed = Double.parseDouble(value == null ? "" : value.trim());
+            return Double.isFinite(parsed) && parsed >= 0 ? parsed : 1;
         } catch (NumberFormatException exception) {
-            return 0.05;
+            return 1;
         }
     }
 
@@ -144,11 +169,13 @@ public final class PriorityThenMix implements ListGenerator {
                 .anyMatch(leaf -> input.topCategoryIds().contains(leaf.topCategoryId()));
     }
 
-    private double missing(GenerateInput.Leaf leaf, Map<String, Integer> got,
-            Map<String, Double> goals, double tolerance) {
-        double goal = goals.getOrDefault(leaf.category().id(), 0.0);
-        double missing = goal - got.getOrDefault(leaf.category().id(), 0);
-        return missing > goal * tolerance ? missing : 0;
+    private double missing(GenerateInput.Leaf leaf, Map<String, Integer> got, Map<String, Double> goals) {
+        return Math.max(0, goals.getOrDefault(leaf.category().id(), 0.0) - got.getOrDefault(leaf.category().id(), 0));
+    }
+
+    private boolean hasSupply(GenerateInput.Leaf leaf, List<GenerateInput.PoolItem> pool, Set<String> picked) {
+        return pool.stream().anyMatch(item -> item.iteration().categoryId().equals(leaf.category().id())
+                && !picked.contains(item.iteration().id()));
     }
 
     private int distance(GenerateInput input, GenerateInput.Leaf target, Iteration iteration) {
@@ -182,6 +209,7 @@ public final class PriorityThenMix implements ListGenerator {
         return Map.of("en", reason, "cs", czech);
     }
 
+    // A share left under its goal while it still has items is as close as `overfill` allows, not short.
     private ShortfallCause cause(double missing, Double share, boolean allowed, boolean supply) {
         if (share == null) {
             return ShortfallCause.UNALLOCATED;
@@ -192,6 +220,6 @@ public final class PriorityThenMix implements ListGenerator {
         if (!allowed) {
             return ShortfallCause.LEFT_OUT;
         }
-        return supply ? ShortfallCause.OVERSHOOT : ShortfallCause.NO_SUPPLY;
+        return supply ? null : ShortfallCause.NO_SUPPLY;
     }
 }

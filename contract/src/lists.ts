@@ -373,8 +373,6 @@ export const listGeneratorSchema = z.object({
   version: z.string(),
   generatorClass: generatorClassSchema,
   description: z.string(),
-  // How far over or under the pages it may land, as a fraction: lumpy page counts never hit it.
-  tolerance: z.number().nonnegative(),
 });
 
 export type ListGenerator = z.infer<typeof listGeneratorSchema>;

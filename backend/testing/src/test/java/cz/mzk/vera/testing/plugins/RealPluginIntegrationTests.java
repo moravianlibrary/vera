@@ -166,9 +166,9 @@ class RealPluginIntegrationTests {
                     });
         }
 
-        verifySigned(packages.resolve("priority-then-mix-1.3.0.jar"));
+        verifySigned(packages.resolve("priority-then-mix-2.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("priority-then-mix-1.3.0.jar")))) {
+                Files.readAllBytes(packages.resolve("priority-then-mix-2.0.0.jar")))) {
             ListGenerator plugin = (ListGenerator) loaded.implementation();
             GenerateInput input = new GenerateInput(new GenerateInput.ShapingIntention("00000007-0000-7000-8000-000000000004", "Overall output"),
                     false, List.of(

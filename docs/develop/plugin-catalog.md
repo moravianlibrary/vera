@@ -152,13 +152,16 @@ VERA's generator, there called *PriorityFirst*) · `ShelfAdvisor`.
 
 ### `PriorityThenMix`
 
-`tolerance` is a percentage, with or without `%` (for example `5%`); invalid or zero values use
-5%. `order` must be `priority,asked`; VERA supplies the pool in descending priority, then oldest
-request order. A mix is filled leaf by leaf within that order; whole documents may exceed a
-leaf goal by the tolerance and 50 pages of fixed slack. Unfilled shares spread to the nearest
-eligible category and are reported as shortfalls when they cannot be filled. Without a mix, the
+`overfill` (optional, 1 by default) weighs pages over a goal against pages short: 1 takes whatever
+lands closer, 0 never goes over, 100 fills up; saving refuses a value below 0 or not a number.
+`order` must be `priority,asked`; VERA supplies the pool in descending priority, then oldest
+request order. A mix is filled leaf by leaf within that order, each as close as
+[PLAN-generate-fit](../reference/planning/generation.md#plan-generate-fit) allows. A share whose
+category runs out of items spreads to the nearest eligible category and is reported as a shortfall. Without a mix, the
 same order fills the requested page total without a category split. A correcting allocation does
-not spread. These answers follow [PLAN-generate](../reference/planning/generation.md#plan-generate),
+not spread. Version 2.0.0 (contract 1.8) replaced the earlier `tolerance` and its 50 pages of slack. These
+answers follow [PLAN-generate](../reference/planning/generation.md#plan-generate),
+[PLAN-generate-fit](../reference/planning/generation.md#plan-generate-fit),
 [PLAN-generate-mix](../reference/planning/generation.md#plan-generate-mix),
 [PLAN-generate-correcting](../reference/planning/generation.md#plan-generate-correcting) and
 [PLAN-generate-no-mix](../reference/planning/generation.md#plan-generate-no-mix).

@@ -47,7 +47,10 @@
     "picks": [
       {
         "iterationId": "00000018-0000-7000-8000-000000000003",
-        "why": "Urgent and asked for an exhibition; its page count was reviewed and accepted."
+        "why": {
+          "en": "Urgent and asked for an exhibition; its page count was reviewed and accepted.",
+          "cs": "Odpovídá mixu."
+        }
       }
     ],
     "spreadCount": 0,

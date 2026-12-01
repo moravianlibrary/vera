@@ -44,8 +44,6 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import org.jooq.DSLContext;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
@@ -57,9 +55,6 @@ import tools.jackson.databind.json.JsonMapper;
 // PLAN-generate-*; LC-LIST-pool; PLAN-mix-within-scope; PLAN-counting.
 @Repository
 class ListPlanningQueries {
-    private static final Pattern TOLERANCE = Pattern.compile(
-            "^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:[eE][+-]?\\d+)?");
-
     private final DSLContext dsl;
     private final CountingReads counting;
     private final HeldAccessQueries access;
@@ -108,15 +103,11 @@ class ListPlanningQueries {
                     if (version == null || !version.path("declares").path("generatorClass").isString()) {
                         return;
                     }
-                    JsonNode configuration = mapper.readTree(row.get(PLUGIN_INSTANCES.CONFIGURATION).data());
-                    String tolerance = configuration.path("tolerance").asString("");
-                    double parsed = parseTolerance(tolerance);
                     result.add(ListQuerySupport.map("id", row.get(PLUGIN_INSTANCES.ID),
                             "name", row.get(PLUGIN_INSTANCES.NAME), "plugin",
                             row.get(PLUGIN_IMPLEMENTATIONS.NAME), "version", version.path("version").asString(),
                             "generatorClass", version.path("declares").path("generatorClass").asString(),
-                            "description", row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTION),
-                            "tolerance", parsed));
+                            "description", row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTION)));
                 });
         return ResponseEntity.ok(result);
     }
@@ -302,7 +293,7 @@ class ListPlanningQueries {
         }
         Map<String, Object> generatorWire = ListQuerySupport.map("id", generator.id(), "name", generator.name(),
                 "plugin", generator.plugin(), "version", generator.version(), "generatorClass",
-                generator.generatorClass(), "description", generator.description(), "tolerance", generator.tolerance());
+                generator.generatorClass(), "description", generator.description());
         List<Map<String, Object>> review = reviewCounts();
         List<Map<String, Object>> shortfalls = answer.shortfalls().stream().map(shortfall ->
                 ListQuerySupport.map("categoryId", shortfall.categoryId(), "pages", shortfall.pages(),
@@ -428,11 +419,9 @@ class ListPlanningQueries {
             return null;
         }
         String generatorClass = version.path("declares").path("generatorClass").asString();
-        JsonNode configuration = mapper.readTree(row.get(PLUGIN_INSTANCES.CONFIGURATION).data());
         return new GeneratorMeta(row.get(PLUGIN_INSTANCES.ID), row.get(PLUGIN_INSTANCES.NAME),
                 row.get(PLUGIN_IMPLEMENTATIONS.NAME), version.path("version").asString(), generatorClass,
-                row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTION),
-                parseTolerance(configuration.path("tolerance").asString("")));
+                row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTION));
     }
 
     private List<StoredIntention> shapeable(CountingSnapshot snapshot) {
@@ -479,19 +468,6 @@ class ListPlanningQueries {
         return mapper.convertValue(node, new TypeReference<>() {});
     }
 
-    private double parseTolerance(String value) {
-        try {
-            Matcher matcher = TOLERANCE.matcher(value);
-            if (!matcher.find()) {
-                return 0.05;
-            }
-            double parsed = Double.parseDouble(matcher.group());
-            return parsed == 0 || !Double.isFinite(parsed) ? 0.05 : parsed / 100;
-        } catch (NumberFormatException exception) {
-            return 0.05;
-        }
-    }
-
     private String cause(ShortfallCause cause) {
         return switch (cause) {
             case LEFT_OUT -> "leftOut";
@@ -502,5 +478,5 @@ class ListPlanningQueries {
     }
 
     private record GeneratorMeta(String id, String name, String plugin, String version,
-            String generatorClass, String description, double tolerance) {}
+            String generatorClass, String description) {}
 }

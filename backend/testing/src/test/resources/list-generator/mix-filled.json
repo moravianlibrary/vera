@@ -56,11 +56,17 @@
     "picks": [
       {
         "iterationId": "a",
-        "why": "Normal priority · asked 11 May"
+        "why": {
+          "en": "Normal priority · asked 11 May",
+          "cs": "Normal priorita · požádáno 11 May"
+        }
       },
       {
         "iterationId": "b",
-        "why": "Normal priority · asked 11 May"
+        "why": {
+          "en": "Normal priority · asked 11 May",
+          "cs": "Normal priorita · požádáno 11 May"
+        }
       }
     ],
     "spreadCount": 0,

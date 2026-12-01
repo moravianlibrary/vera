@@ -1722,17 +1722,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -1794,17 +1794,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -3674,7 +3674,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -3727,7 +3727,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -6542,17 +6542,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -6614,17 +6614,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -8494,7 +8494,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -8547,7 +8547,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -15055,17 +15055,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -15127,17 +15127,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -17007,7 +17007,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -17060,7 +17060,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -20033,17 +20033,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -20105,17 +20105,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -21985,7 +21985,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -22038,7 +22038,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -25682,17 +25682,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -25754,17 +25754,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -27634,7 +27634,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -27687,7 +27687,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -30806,17 +30806,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -30878,17 +30878,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -32758,7 +32758,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -32811,7 +32811,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -35791,17 +35791,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -35863,17 +35863,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -37743,7 +37743,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -37796,7 +37796,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -40733,17 +40733,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -40805,17 +40805,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -42685,7 +42685,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -42738,7 +42738,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -49954,17 +49954,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -50026,17 +50026,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -51901,7 +51901,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -51954,7 +51954,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -55646,17 +55646,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -55718,17 +55718,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -57598,7 +57598,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -57651,7 +57651,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -60700,17 +60700,17 @@
                     },
                     "configFields": [
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       },
                       {
                         "key": "order",
@@ -60772,17 +60772,17 @@
                         "isRequired": true
                       },
                       {
-                        "key": "tolerance",
+                        "key": "overfill",
                         "label": {
-                          "en": "Tolerance",
-                          "cs": "Tolerance"
+                          "en": "Overfill",
+                          "cs": "Přeplnění"
                         },
                         "help": {
-                          "en": "Configure tolerance for this plugin.",
-                          "cs": "Nastavte položku tolerance pro tento zásuvný modul."
+                          "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
+                          "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
                         },
                         "isSecret": false,
-                        "isRequired": true
+                        "isRequired": false
                       }
                     ]
                   }
@@ -62652,7 +62652,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "tolerance": "5%",
+                  "overfill": "1",
                   "order": "priority,asked"
                 },
                 "secretsSet": [],
@@ -62705,7 +62705,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "model": "vera-advisor-2",
-                  "tolerance": "8%"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
