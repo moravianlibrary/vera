@@ -29,8 +29,10 @@ const sharedDraft = {
   audience: { kind: "everyone" },
 };
 const invalidFilter = { ...draft, filter: { status: "Available" } };
-const reachDraft = { ...draft, watchlistId: null };
-const sharedReachDraft = { ...sharedDraft, watchlistId: null };
+// Reach takes the view, the filter and the audience, not the names.
+const reachOf = ({ names: _names, ...rest }: typeof draft) => ({ ...rest, watchlistId: null });
+const reachDraft = reachOf(draft);
+const sharedReachDraft = reachOf(sharedDraft);
 export default {
   seed: "base",
   moment: "2026-06-25T08:40:00.000Z",
@@ -151,7 +153,7 @@ export default {
           as: "admin",
           method: "POST",
           path: "/api/watchlists/reach",
-          requestBody: { ...invalidFilter, watchlistId: null },
+          requestBody: reachOf(invalidFilter),
           compare: "code",
         },
         {

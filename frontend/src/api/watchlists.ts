@@ -19,6 +19,7 @@ import type {
 import {
   watchlistChannelSchema,
   watchlistModeParam,
+  watchlistReachRequestSchema,
   watchlistReachSchema,
   watchlistSummarySchema,
   watchlistViewerSchema,
@@ -58,8 +59,14 @@ export async function updateWatchlist(
   return patchJson(watchlistRoute(watchlistId), change, watchlistSchema);
 }
 
+// A caller may hand over its whole draft; the request takes only what reach reads (the API
+// refuses keys it does not know).
 export async function getWatchlistReach(request: WatchlistReachRequest): Promise<WatchlistReach> {
-  return postJson(apiRoutes.watchlistReach, request, watchlistReachSchema);
+  return postJson(
+    apiRoutes.watchlistReach,
+    watchlistReachRequestSchema.parse(request),
+    watchlistReachSchema,
+  );
 }
 
 export async function deleteWatchlist(watchlistId: string): Promise<void> {

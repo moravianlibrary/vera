@@ -826,10 +826,6 @@
             "duplicateCount": 0
           },
           "requestBody": {
-            "names": {
-              "cs": "Záznamový seznam",
-              "en": "Recording watchlist"
-            },
             "view": "documents",
             "audience": {
               "kind": "personal"
@@ -1178,10 +1174,6 @@
           "status": 403,
           "code": "watchlist.manager_required",
           "requestBody": {
-            "names": {
-              "cs": "Záznamový seznam",
-              "en": "Recording watchlist"
-            },
             "view": "documents",
             "audience": {
               "kind": "personal"
@@ -1414,10 +1406,6 @@
           "status": 403,
           "code": "watchlist.manager_required",
           "requestBody": {
-            "names": {
-              "cs": "Sdílený záznamový seznam",
-              "en": "Recording shared watchlist"
-            },
             "view": "documents",
             "audience": {
               "kind": "everyone"
@@ -1435,10 +1423,6 @@
           "status": 422,
           "code": "watchlist.invalid_filter",
           "requestBody": {
-            "names": {
-              "cs": "Záznamový seznam",
-              "en": "Recording watchlist"
-            },
             "view": "documents",
             "audience": {
               "kind": "personal"
