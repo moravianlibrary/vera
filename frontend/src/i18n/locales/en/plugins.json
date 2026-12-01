@@ -119,7 +119,7 @@
   "instanceEditor.catalogBasesHint": "Empty reads every record. Separate with spaces: MZK01 MZK03.",
   "instanceEditor.validationBases": "A base is three or four capital letters and two digits, such as MZK01.",
   "instanceEditor.requestLimit": "Request limit",
-  "instanceEditor.requestLimitHint": "How often it may call the outside system. Empty keeps VERA's default: {{requests}} requests per {{minutes}} minutes.",
+  "instanceEditor.requestLimitHint": "How often it may call the outside system. Empty keeps VERA's default: $t(plugins:requestCount, {\"count\": {{requests}} }) per $t(plugins:minuteCount, {\"count\": {{minutes}} }).",
   "instanceEditor.requestLimitRequests": "Requests",
   "instanceEditor.requestLimitMinutes": "Minutes",
   "instanceEditor.requestLimitPer": "requests per",
@@ -228,8 +228,8 @@
   "pluginDrawers.catalogBases": "Catalog bases",
   "pluginDrawers.allBases": "Every base",
   "pluginDrawers.requestLimit": "Request limit",
-  "pluginDrawers.defaultRequestLimit": "{{requests}} requests per {{minutes}} minutes (default)",
-  "pluginDrawers.requestLimitValue": "{{requests}} requests per {{minutes}} minutes",
+  "pluginDrawers.defaultRequestLimit": "$t(plugins:requestCount, {\"count\": {{requests}} }) per $t(plugins:minuteCount, {\"count\": {{minutes}} }) (default)",
+  "pluginDrawers.requestLimitValue": "$t(plugins:requestCount, {\"count\": {{requests}} }) per $t(plugins:minuteCount, {\"count\": {{minutes}} })",
   "pluginDrawers.created": "Created",
   "pluginDrawers.hooksSending_one": "Hooks sending through it · {{count}}",
   "pluginDrawers.hooksSending_other": "Hooks sending through it · {{count}}",
@@ -387,5 +387,9 @@
   "instanceEditor.addRow": "Add row",
   "instanceEditor.removeRow": "Remove",
   "instanceEditor.validationNumber": "Enter a number.",
-  "instanceEditor.validationBoolean": "Choose true or false."
+  "instanceEditor.validationBoolean": "Choose true or false.",
+  "requestCount_one": "{{count}} request",
+  "requestCount_other": "{{count}} requests",
+  "minuteCount_one": "{{count}} minute",
+  "minuteCount_other": "{{count}} minutes"
 }
