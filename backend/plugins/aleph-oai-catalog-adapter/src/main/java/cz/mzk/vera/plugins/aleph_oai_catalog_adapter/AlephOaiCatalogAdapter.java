@@ -1,5 +1,7 @@
 package cz.mzk.vera.plugins.aleph_oai_catalog_adapter;
 
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.PluginHttp;
 import cz.mzk.vera.plugin.PluginUnavailable;
@@ -19,6 +21,7 @@ import cz.mzk.vera.plugin.catalog.SyncAnswer;
 import cz.mzk.vera.plugin.catalog.SyncInput;
 import java.io.ByteArrayInputStream;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.temporal.ChronoUnit;
@@ -37,7 +40,8 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
 // Reads MZK's public OAI-PMH records and holdings, and keeps a mirror of one set (PLG-api-mirror).
-public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader, ChangeFeed, MirroredCatalog {
+public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader, ChangeFeed, MirroredCatalog,
+        ConfigurationCheck {
     private static final String OAI_NS = "http://www.openarchives.org/OAI/2.0/";
     private static final String MARC_NS = "http://www.loc.gov/MARC21/slim";
     private static final Pattern DOC_NUMBER = Pattern.compile("(?:^|[?&])doc_number=([^&#]+)", Pattern.CASE_INSENSITIVE);
@@ -394,4 +398,28 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     private CatalogAdapterRefused refused(CatalogAdapterRefusal refusal) { return new CatalogAdapterRefused(refusal); }
     private record Document(Element root) {}
     private record Parsed(Map<String, Object> fields, List<String> units, String issuance, String type) {}
+    // PLG-config-check: each address an absolute http(s) URL; whether it answers shows at the first call.
+    @Override
+    public List<ConfigurationError> check(Map<String, String> configuration) {
+        List<ConfigurationError> errors = new ArrayList<>();
+        for (String key : List.of("oai_url", "opac_url")) {
+            String value = configuration.get(key);
+            if (value != null && !value.isBlank() && !isWebAddress(value)) {
+                errors.add(new ConfigurationError(key, Map.of(
+                        "en", "Enter a full address starting with https:// or http://",
+                        "cs", "Zadejte celou adresu začínající https:// nebo http://")));
+            }
+        }
+        return errors;
+    }
+
+    private static boolean isWebAddress(String value) {
+        try {
+            URI uri = new URI(value.trim());
+            return ("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme()))
+                    && uri.getHost() != null;
+        } catch (URISyntaxException exception) {
+            return false;
+        }
+    }
 }

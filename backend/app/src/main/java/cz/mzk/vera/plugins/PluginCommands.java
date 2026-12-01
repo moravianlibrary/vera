@@ -19,11 +19,16 @@ import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
+import cz.mzk.vera.pluginhost.InstalledPlugins;
+import cz.mzk.vera.pluginhost.PluginLoader;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.tasks.Runs;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.web.Instants;
+import cz.mzk.vera.web.RequestLanguage;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -40,6 +45,8 @@ import org.jooq.JSONB;
 import org.jooq.Record;
 import org.jooq.Record1;
 import org.jooq.SelectConditionStep;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.JsonNode;
@@ -51,6 +58,7 @@ import tools.jackson.databind.json.JsonMapper;
 // PLG-triggers; PLG-secrets; PLG-api-session; PLG-last-identity; ACCESS-last-identity; ACCESS-custody-by-plugins; L8.
 @Service
 public class PluginCommands {
+    private static final Logger LOGGER = LoggerFactory.getLogger(PluginCommands.class);
     // PLG-bases: the kinds that read a record's catalog data keep the bases sent; others keep none.
     private static final List<String> BASE_LIMITED_KINDS = List.of("PropertySource", "Validation",
             "Restriction", "Classifier", "Custody");
@@ -67,9 +75,10 @@ public class PluginCommands {
     private final EventRecorder events;
     private final Clock clock;
     private final JsonMapper json;
+    private final InstalledPlugins installed;
 
     public PluginCommands(DSLContext dsl, HeldAccessQueries access, PluginQueries queries, Runs runs,
-            TasksQueries tasks, EventRecorder events, Clock clock, JsonMapper json) {
+            TasksQueries tasks, EventRecorder events, Clock clock, JsonMapper json, InstalledPlugins installed) {
         this.dsl = dsl;
         this.access = access;
         this.queries = queries;
@@ -78,6 +87,7 @@ public class PluginCommands {
         this.events = events;
         this.clock = clock;
         this.json = json;
+        this.installed = installed;
     }
 
     @Transactional
@@ -110,6 +120,10 @@ public class PluginCommands {
         Configuration configuration = storedConfiguration(version, sentConfiguration, null);
         if (configuration.refusal() != null) {
             return configuration.refusal();
+        }
+        refusal = checkedConfiguration(implementation, version, configuration.value());
+        if (refusal != null) {
+            return refusal;
         }
         JsonNode policy = body.has("policy") ? body.path("policy") : defaultPolicy(version);
         refusal = policyRefusal(policy, version);
@@ -167,6 +181,10 @@ public class PluginCommands {
         Configuration configuration = storedConfiguration(version, body.path("configuration"), oldConfiguration);
         if (configuration.refusal() != null) {
             return configuration.refusal();
+        }
+        refusal = checkedConfiguration(implementation, version, configuration.value());
+        if (refusal != null) {
+            return refusal;
         }
         JsonNode policy = body.has("policy") ? body.path("policy") :
                 instance.get(PLUGIN_INSTANCES.POLICY) == null ? defaultPolicy(version)
@@ -438,6 +456,54 @@ public class PluginCommands {
             }
         }
         return new Configuration(config, null);
+    }
+
+    // PLG-config-check: an implementation that checks its configuration refuses what it cannot work with.
+    private ActResult checkedConfiguration(Record implementation, JsonNode version, ObjectNode configuration) {
+        PluginLoader.LoadedPlugin plugin = installed.find(implementation.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID),
+                version.path("version").asString());
+        if (plugin == null || !(plugin.implementation() instanceof ConfigurationCheck check)) {
+            return null;
+        }
+        Map<String, String> values = new LinkedHashMap<>();
+        for (JsonNode field : version.path("configFields")) {
+            String key = field.path("key").asString();
+            if (!field.path("isSecret").asBoolean() && configuration.has(key)) {
+                values.put(key, configuration.path(key).asString());
+            }
+        }
+        List<ConfigurationError> errors;
+        Thread thread = Thread.currentThread();
+        ClassLoader previous = thread.getContextClassLoader();
+        try {
+            thread.setContextClassLoader(plugin.classLoader());
+            errors = check.check(Map.copyOf(values));
+        } catch (RuntimeException failure) {
+            // A check that fails is the plugin's fault; the instance is saved and fails where it is called.
+            LOGGER.error("Plugin fault implementation={} operation=check", implementation.get(PLUGIN_IMPLEMENTATIONS.ID),
+                    failure);
+            return null;
+        } finally {
+            thread.setContextClassLoader(previous);
+        }
+        if (errors == null || errors.isEmpty()) {
+            return null;
+        }
+        String language = RequestLanguage.current();
+        List<Map<String, String>> problems = errors.stream().map(error -> Map.of(
+                "pointer", "/configuration/" + error.key(),
+                "code", "plugin.config_invalid",
+                "detail", textIn(error.message(), language))).toList();
+        return ActResult.refused(422, errors.getFirst().key() + ": " + problems.getFirst().get("detail"),
+                "plugin.config_invalid", problems);
+    }
+
+    // PLG-api-call: the viewer's language, else English, else the first given.
+    private static String textIn(Map<String, String> text, String language) {
+        if (text == null || text.isEmpty()) return "";
+        if (text.containsKey(language)) return text.get(language);
+        if (text.containsKey("en")) return text.get("en");
+        return text.values().iterator().next();
     }
 
     private String configurationError(JsonNode field, String value) {

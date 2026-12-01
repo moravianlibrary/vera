@@ -303,4 +303,14 @@ class AlephOaiCatalogAdapterTests {
         private Response response(String body) { return new Response(200, Map.of(), body.getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
         private String oai(String body) { return "<OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\">" + body + "</OAI-PMH>"; }
     }
+
+    @Test
+    void checkRefusesAddressesThatAreNotWebAddresses() {
+        var adapter = new AlephOaiCatalogAdapter();
+        org.junit.jupiter.api.Assertions.assertTrue(adapter.check(java.util.Map.of(
+                "oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01")).isEmpty());
+        org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of("oai_url"), adapter.check(java.util.Map.of(
+                "oai_url", "aleph.mzk.cz/OAI", "opac_url", "https://vufind.mzk.cz/Record/")).stream()
+                .map(cz.mzk.vera.plugin.ConfigurationError::key).toList());
+    }
 }

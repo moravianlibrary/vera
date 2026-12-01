@@ -36,6 +36,7 @@ import {
 } from "@vera/domain/plugins";
 import { schedulableKinds } from "@vera/domain/schedules";
 import { useId } from "react";
+import type { Path } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -59,6 +60,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { PluginNotice } from "@/features/plugins/plugin-acts";
 import { entryPointText } from "@/features/plugins/plugin-words";
 import { pluginInvalidations } from "@/features/plugins/use-plugins-query";
+import type { Refusal } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import {
   useCategoriesQuery,
@@ -142,6 +144,21 @@ export function refusalTextsFor(
     "plugin.identifier_taken": t("instanceEditor.refusalIdentifierTaken"),
     403: t("instanceEditor.refusalForbidden"),
   };
+}
+
+// PLG-config-check: a refused configuration value goes beside its field.
+function fieldOfRefusal(
+  refusal: Refusal,
+  fields: readonly { readonly key: string }[],
+): Path<InstanceForm> | null {
+  if (refusal.code === "plugin.name_taken") return "names";
+  if (refusal.code !== "plugin.config_invalid") return null;
+  const key = (refusal.errors ?? [])
+    .map((error) => /^\/configuration\/(.+)$/.exec(error.pointer)?.[1])
+    .find((candidate) => candidate !== undefined);
+  return key !== undefined && fields.some((field) => field.key === key)
+    ? `configuration.${key}`
+    : null;
 }
 
 // "group mzk-staff → staff", one a line, the role by its name.
@@ -424,7 +441,7 @@ export function InstanceEditorDialog({
         agentEntryPoint: policy.agent?.entryPoint ?? "proposals",
       }}
       submitLabel={isNew ? t("instanceEditor.createInstance") : t("instanceEditor.save")}
-      fieldOf={(refusal) => (refusal.code === "plugin.name_taken" ? "names" : null)}
+      fieldOf={(refusal) => fieldOfRefusal(refusal, version.configFields)}
       onSubmit={async (values) => {
         const secrets = new Set(
           version.configFields.filter((field) => field.isSecret).map((field) => field.key),

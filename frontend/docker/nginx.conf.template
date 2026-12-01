@@ -5,6 +5,8 @@ server {
     index index.html;
 
     location /api/ {
+        # A plugin package with its libraries runs to a few megabytes (PLG-upload).
+        client_max_body_size 32m;
         proxy_pass ${VERA_API_UPSTREAM};
         proxy_http_version 1.1;
         proxy_set_header Host $host;

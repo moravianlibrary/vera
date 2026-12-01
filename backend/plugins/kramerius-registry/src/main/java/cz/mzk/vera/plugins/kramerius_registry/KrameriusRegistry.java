@@ -2,6 +2,8 @@ package cz.mzk.vera.plugins.kramerius_registry;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.PluginHttp;
 import cz.mzk.vera.plugin.PluginUnavailable;
@@ -11,14 +13,16 @@ import cz.mzk.vera.plugin.registry.LookupInput;
 import cz.mzk.vera.plugin.registry.Registry;
 import java.io.IOException;
 import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
-// PLG-api-kinds: Registry.
-public final class KrameriusRegistry implements Registry {
+// PLG-api-kinds: Registry; PLG-config-check.
+public final class KrameriusRegistry implements Registry, ConfigurationCheck {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final String FIELDS = "pid,model,title.search,id_ccnb,id_barcode,id_urnnbn,root.pid,date.str,"
             + "part.number.str,accessibility,id_sysno";
@@ -147,5 +151,29 @@ public final class KrameriusRegistry implements Registry {
 
     private String encode(String value) {
         return URLEncoder.encode(value, StandardCharsets.UTF_8);
+    }
+    // PLG-config-check: each address an absolute http(s) URL; whether it answers shows at the first call.
+    @Override
+    public List<ConfigurationError> check(Map<String, String> configuration) {
+        List<ConfigurationError> errors = new ArrayList<>();
+        for (String key : List.of("api_url", "client_url")) {
+            String value = configuration.get(key);
+            if (value != null && !value.isBlank() && !isWebAddress(value)) {
+                errors.add(new ConfigurationError(key, Map.of(
+                        "en", "Enter a full address starting with https:// or http://",
+                        "cs", "Zadejte celou adresu začínající https:// nebo http://")));
+            }
+        }
+        return errors;
+    }
+
+    private static boolean isWebAddress(String value) {
+        try {
+            URI uri = new URI(value.trim());
+            return ("https".equalsIgnoreCase(uri.getScheme()) || "http".equalsIgnoreCase(uri.getScheme()))
+                    && uri.getHost() != null;
+        } catch (URISyntaxException exception) {
+            return false;
+        }
     }
 }

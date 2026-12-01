@@ -10,6 +10,11 @@ spring:
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
     contexts: ${VERA_DB_CONTEXTS:}
+  servlet:
+    # PLG-upload: a plugin package with its libraries runs to a few megabytes.
+    multipart:
+      max-file-size: 32MB
+      max-request-size: 32MB
   mvc:
     problemdetails:
       enabled: true

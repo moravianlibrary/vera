@@ -91,6 +91,41 @@ class PluginPackageTests {
         assertThat(auditCodes).contains("plugin.uploaded", "plugin_instance.upgraded");
     }
 
+    // PLG-config-check: an implementation that checks its configuration refuses a value it cannot read.
+    @Test
+    void savingAnInstanceRefusesWhatItsPluginsCheckRefuses() throws Exception {
+        byte[] jar = Files.readAllBytes(Path.of(System.getProperty("vera.plugin.packages"), "jq-custody-1.2.0.jar"));
+        JsonNode uploaded = json(client.post().uri("/api/plugin-implementations/uploads")
+                .header("Cookie", adminCookie).contentType(MediaType.parseMediaType(
+                        "multipart/form-data; boundary=vera-upload-boundary"))
+                .body(multipart("jq-custody-1.2.0.jar", jar, "cz.mzk.vera.jq-custody"))
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
+        client.post().uri("/api/plugin-implementations/uploads/" + uploaded.path("id").asString() + "/install")
+                .header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange()
+                .expectStatus().isOk();
+        String serials = "/api/plugin-instances/00000010-0000-7000-8000-000000000025";
+        client.post().uri(serials + "/upgrade").header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
+
+        ObjectNode body = mapper.createObjectNode();
+        body.set("names", mapper.readTree("{\"cs\":\"Periodika\",\"en\":\"Serials\"}"));
+        body.set("configuration", mapper.readTree("{\"expr\":\".document.type ==\"}"));
+        body.set("settings", mapper.readTree(
+                "{\"kind\":\"Custody\",\"custodyId\":\"00000004-0000-7000-8000-000000000001\"}"));
+        body.set("catalogBases", mapper.createArrayNode());
+        body.putNull("requestLimit");
+        client.put().uri(serials).header("Cookie", adminCookie).header("Accept-Language", "en")
+                .contentType(MediaType.APPLICATION_JSON).body(body).exchange()
+                .expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.code").isEqualTo("plugin.config_invalid")
+                .jsonPath("$.errors[0].pointer").isEqualTo("/configuration/expr")
+                .jsonPath("$.errors[0].detail").isEqualTo("Not a jq expression VERA can read");
+
+        ((ObjectNode) body.path("configuration")).put("expr", ".document.type == \"Periodical\"");
+        client.put().uri(serials).header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk();
+    }
+
     @Test
     void signedUploadNamesItsCertificateAndTheInstalledVersionKeepsIt() throws Exception {
         JsonNode uploaded = json(client.post().uri("/api/plugin-implementations/uploads")

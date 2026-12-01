@@ -2,6 +2,8 @@ package cz.mzk.vera.testing.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.LocalPasswords;
 import cz.mzk.vera.plugin.PasswordCheck;
 import cz.mzk.vera.plugin.PluginContext;
@@ -123,19 +125,23 @@ class RealPluginIntegrationTests {
             assertThat(answer.why()).isEqualTo(Map.of("en", "Document type: Periodical", "cs", "Typ dokumentu: Periodical"));
         }
 
-        verifySigned(packages.resolve("shelf-mark-to-size-1.1.0.jar"));
+        verifySigned(packages.resolve("shelf-mark-to-size-1.2.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("shelf-mark-to-size-1.1.0.jar")))) {
+                Files.readAllBytes(packages.resolve("shelf-mark-to-size-1.2.0.jar")))) {
             PropertySource plugin = (PropertySource) loaded.implementation();
             ValuesAnswer answer = plugin.values(new TestContext("00000010-0000-7000-8000-000000000048", Map.of(),
                             (username, password) -> PasswordCheck.NONE),
                     new ValuesInput(new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Book", "ST1-0032"), null));
             assertThat(answer.values()).isEmpty();
+            ConfigurationCheck check = (ConfigurationCheck) loaded.implementation();
+            assertThat(check.check(Map.of("table", "ST1 -> A4, ST2 -> A3", "tier", "40"))).isEmpty();
+            assertThat(check.check(Map.of("table", "ST1 A4", "tier", "high")))
+                    .extracting(ConfigurationError::key).containsExactly("table", "tier");
         }
 
-        verifySigned(packages.resolve("jq-custody-1.1.0.jar"));
+        verifySigned(packages.resolve("jq-custody-1.2.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("jq-custody-1.1.0.jar")))) {
+                Files.readAllBytes(packages.resolve("jq-custody-1.2.0.jar")))) {
             Custody plugin = (Custody) loaded.implementation();
             Request request = new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null,
                     "00000006-0000-7000-8000-000000000003", "Moravica", null, "Pending");
@@ -151,6 +157,13 @@ class RealPluginIntegrationTests {
                             (username, password) -> PasswordCheck.NONE),
                     new PlaceInput(request, document, custodyIds.get("00000010-0000-7000-8000-000000000035"))).custodies())
                     .containsExactly("00000004-0000-7000-8000-000000000003");
+            ConfigurationCheck check = (ConfigurationCheck) loaded.implementation();
+            assertThat(check.check(strings(configurations.get("00000010-0000-7000-8000-000000000034")))).isEmpty();
+            assertThat(check.check(Map.of("expr", ".document.type =="))).singleElement()
+                    .satisfies(error -> {
+                        assertThat(error.key()).isEqualTo("expr");
+                        assertThat(error.message()).containsKey("en");
+                    });
         }
 
         verifySigned(packages.resolve("priority-then-mix-1.3.0.jar"));

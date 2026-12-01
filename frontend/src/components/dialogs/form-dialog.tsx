@@ -73,7 +73,11 @@ export function FormDialog<Values extends FieldValues>({
       return;
     }
 
-    form.setError(field, { message: result.refusal.message });
+    // The server's words for that field, when its pointer names it (/configuration/expr).
+    const detail = result.refusal.errors?.find(
+      (error) => error.pointer.slice(1).replaceAll("/", ".") === field,
+    )?.detail;
+    form.setError(field, { message: detail ?? result.refusal.message });
   });
 
   return (

@@ -1,6 +1,7 @@
 package cz.mzk.vera.access;
 
 import cz.mzk.vera.web.Problems;
+import java.util.List;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 
@@ -21,6 +22,11 @@ public record ActResult(int status, String detail, String code, Object body) {
         return new ActResult(status, detail, code, null);
     }
 
+    // A refusal naming the fields it rejected, each as a problem error.
+    public static ActResult refused(int status, String detail, String code, List<?> errors) {
+        return new ActResult(status, detail, code, List.copyOf(errors));
+    }
+
     public static ActResult unknown(String what) {
         return refused(404, "No such " + what, "not_found");
     }
@@ -34,7 +40,8 @@ public record ActResult(int status, String detail, String code, Object body) {
             return ResponseEntity.noContent().build();
         }
         if (result.detail() != null) {
-            return Problems.response(result.status(), result.detail(), result.code(), null);
+            return Problems.response(result.status(), result.detail(), result.code(),
+                    result.body() instanceof List<?> errors ? errors : null);
         }
         return ResponseEntity.status(result.status()).body(result.body());
     }

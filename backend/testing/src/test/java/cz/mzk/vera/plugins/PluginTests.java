@@ -160,8 +160,6 @@ class PluginTests {
         capped.put("implementationId", localImplementation.path("id").asString());
         capped.put("names", Map.of("en", "Second local accounts", "cs", "Druhé místní účty"));
         capped.put("configuration", mapper.convertValue(localInstance.path("configuration"), Map.class));
-        capped.put("linkedCategoryId", localInstance.path("linkedCategoryId").isNull()
-                ? null : localInstance.path("linkedCategoryId").asString());
         capped.put("settings", mapper.convertValue(localInstance.path("settings"), Map.class));
         capped.put("catalogBases", List.of());
         capped.put("requestLimit", null);

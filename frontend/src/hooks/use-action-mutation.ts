@@ -4,7 +4,7 @@
 // and counts the action touches are refetched without being awaited, so the dialog closes at
 // once and the refetch takes the record off the list after. A refusal is worded by code, then
 // by the action's text for its status.
-// TODO(rrandiak): a 422's `errors` go beside their fields.
+// A 422's `errors` go beside their fields where the dialog has them (FormDialog).
 
 import type { QueryKey } from "@tanstack/react-query";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -21,6 +21,13 @@ export interface Refusal {
   // The Problem Details code, when the server gave one.
   readonly code: string | null;
   readonly message: string;
+  // The fields a 422 rejected, as JSON Pointers into what was sent, with the server's words.
+  readonly errors?: readonly RefusalError[];
+}
+
+export interface RefusalError {
+  readonly pointer: string;
+  readonly detail: string | null;
 }
 
 // By status, or by a Problem Details code such as "iteration.scanned".
@@ -99,5 +106,9 @@ function refusalOf(error: unknown, texts: RefusalTexts): Refusal {
     (codeWords || undefined) ??
     texts[status] ??
     i18n.t(defaultRefusalCodes[status], { ns: "refusals" });
-  return { status, code, message };
+  const errors = (error.problem?.errors ?? []).map((item) => ({
+    pointer: item.pointer,
+    detail: item.detail ?? null,
+  }));
+  return { status, code, message, errors };
 }

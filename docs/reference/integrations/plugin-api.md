@@ -185,13 +185,27 @@ includes descriptor rule labels and configuration field labels and help (help in
 example), validation defect text, restriction reasons, classifier suggestions, list picks and
 photo readings. VERA shows the viewer's language, else English, else the first available.
 
+#### PLG-config-check
+
+VERA checks an instance's configuration against its descriptor: required fields present, typed
+fields of their type. What a value means is the implementation's: an implementation that reads
+something out of its configuration (an expression, a table, an address) may check it when an
+instance is created or saved. It gets the values as saved, secrets left out, and answers the
+fields it cannot work with, each with a text in the language map. Saving is then refused 422
+`plugin.config_invalid`, each field an error pointing at `/configuration/<key>`, and the editor
+shows its text beside that field. The check works offline: whether an address answers shows at
+the first call. A check that fails is logged as the plugin's fault and does not stop the save.
+The shipped JqCustody, ShelfMarkToSize, Aleph OAI and Kramerius plugins check theirs.
+
 #### PLG-api-version
 
 The contract's minor versions only add: a new optional operation, a new refusal code, a new
 field in an answer or input. Contract 1.2 adds the optional sender to the Message `handOff` input;
 1.3 adds redirect identity callback details and per-login flow data; 1.4 adds what askers read to
 a Restriction finding; 1.5 adds the optional descriptor instance maximum; 1.6 adds language maps
-for plugin texts and configuration field labels and help. A plugin built for 1.2 runs on 1.6;
+for plugin texts and configuration field labels and help; 1.7 adds typed configuration fields
+(number, boolean, a reference to a record, a table); 1.8 adds the optional configuration check
+([PLG-config-check](#plg-config-check)). A plugin built for 1.2 runs on 1.8;
 one built for 1.4 declares an operation 1.2 does not know and is refused on a VERA running 1.2
 ([PLG-contract](plugins.md#plg-contract)).
 

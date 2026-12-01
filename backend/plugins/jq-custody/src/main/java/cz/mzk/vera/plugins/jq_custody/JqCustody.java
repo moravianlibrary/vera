@@ -2,6 +2,8 @@ package cz.mzk.vera.plugins.jq_custody;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.custody.Custody;
 import cz.mzk.vera.plugin.custody.CustodyRefused;
@@ -19,8 +21,8 @@ import net.thisptr.jackson.jq.Scope;
 import net.thisptr.jackson.jq.Version;
 import net.thisptr.jackson.jq.exception.JsonQueryException;
 
-// PLG-api-kinds: Custody; ACCESS-custody-by-plugins.
-public final class JqCustody implements Custody {
+// PLG-api-kinds: Custody; ACCESS-custody-by-plugins; PLG-config-check.
+public final class JqCustody implements Custody, ConfigurationCheck {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Version JQ_VERSION = Version.valueOf("1.6");
 
@@ -39,6 +41,18 @@ public final class JqCustody implements Custody {
             return new PlaceAnswer(matches ? List.of(input.custodyId()) : List.of());
         } catch (JsonQueryException | IllegalArgumentException exception) {
             throw new CustodyRefused("plugin.config_invalid", "Could not evaluate custody expression.");
+        }
+    }
+
+    @Override
+    public List<ConfigurationError> check(Map<String, String> configuration) {
+        try {
+            JsonQuery.compile(configuration.get("expr"), JQ_VERSION);
+            return List.of();
+        } catch (JsonQueryException | IllegalArgumentException | NullPointerException exception) {
+            return List.of(new ConfigurationError("expr", Map.of(
+                    "en", "Not a jq expression VERA can read",
+                    "cs", "Tomuto výrazu jq VERA nerozumí")));
         }
     }
 

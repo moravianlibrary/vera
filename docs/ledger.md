@@ -19,16 +19,6 @@ None.
 
 ## Not built yet
 
-### L112: A plugin checks its own configuration when an instance is saved
-
-Found on 2026-11-27 while building L111: VERA checks an instance's configuration only against the
-descriptor's fields (present, required, secret), so a JqCustody expression that does not parse,
-an unreachable URL or a malformed table is saved and fails at its first call. The plugin API
-should let an implementation check a configuration (an optional `check(configuration)` answering
-field errors), and saving an instance refuse it 422 `plugin.config_invalid` with those errors;
-the shipped plugins implement it where they parse something (JqCustody, MaterialType,
-ShelfMarkToSize, the URLs of Aleph and Kramerius). → backend, frontend.
-
 ## For the frontend, the backend and deployment
 
 The engine these entries once waited on is retired
@@ -101,6 +91,14 @@ the collector keeps every table 30 days. → deployment.
 
 ### Built, 2026-12-01
 
+- **L112:** a plugin may check its own configuration when an instance is saved (contract 1.8,
+  [PLG-config-check](reference/integrations/plugin-api.md#plg-config-check)): saving refuses 422
+  `plugin.config_invalid` with an error per field, and the instance editor shows the plugin's
+  words beside it. JqCustody (an expression that does not compile), ShelfMarkToSize (an entry
+  without an arrow, a tier that is not a whole number), Aleph OAI and Kramerius (addresses that
+  are not http(s) URLs) check theirs; their packages move to 1.2.0 (Kramerius 1.1.0). Found
+  while testing it: a package over 1 MB could not be uploaded (Spring's and nginx's default
+  limits); the API and both nginx configurations now take 32 MB.
 - **L110:** `PriorityThenMix` keeps its 50 pages of slack over a share's tolerance, so one document
   just over a small goal is still taken; [PLAN-generate-mix](reference/planning/generation.md#plan-generate-mix)
   names it, and the property bounds a list by the tolerance and the slack of each share.

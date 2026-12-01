@@ -234,4 +234,14 @@ class KrameriusRegistryTests {
             return "";
         }
     }
+
+    @Test
+    void checkRefusesAddressesThatAreNotWebAddresses() {
+        var registry = new KrameriusRegistry();
+        assertTrue(registry.check(java.util.Map.of("api_url", "https://api.kramerius.mzk.cz/search/api/client/v7.0",
+                "client_url", "https://www.digitalniknihovna.cz/mzk")).isEmpty());
+        assertEquals(java.util.List.of("api_url", "client_url"), registry.check(java.util.Map.of(
+                "api_url", "api.kramerius.mzk.cz", "client_url", "ftp://example.test")).stream()
+                .map(cz.mzk.vera.plugin.ConfigurationError::key).toList());
+    }
 }
