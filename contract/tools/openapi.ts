@@ -132,24 +132,11 @@ for (const { id, schema } of schemas) {
   }
 }
 
-// Zod strips unknown keys from a plain object on input, so its input schema allows them; VERA's
-// backend does not strip, so a request body refuses unknown keys as an answer does.
-function strictInput(io: "input" | "output") {
-  if (io === "output") return undefined;
-  return (context: { zodSchema: z.core.$ZodTypes; jsonSchema: JsonSchema }) => {
-    const def = context.zodSchema._zod.def;
-    if (def.type === "object" && def.catchall === undefined && context.jsonSchema.additionalProperties === undefined) {
-      context.jsonSchema.additionalProperties = false;
-    }
-  };
-}
-
 function registeredComponents(io: "input" | "output"): Record<string, JsonSchema> {
   const converted = z.toJSONSchema(registryOf(io), {
     target: "draft-2020-12",
     io,
     uri: (id) => `${componentPath}${id}`,
-    override: strictInput(io),
   }).schemas as Record<string, JsonSchema>;
   const result: Record<string, JsonSchema> = {};
   for (const { id, schema } of schemas) {
@@ -178,7 +165,6 @@ function inlineSchema(schema: z.ZodType, io: "input" | "output"): JsonSchema {
     target: "draft-2020-12",
     io,
     uri: (component) => `${componentPath}${component}`,
-    override: strictInput(io),
   }).schemas as Record<string, JsonSchema>;
   const result = { ...converted[inlineId] };
   delete result.$id;

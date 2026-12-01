@@ -468,8 +468,10 @@ function ProposeFlow({ session, viewTitle, onClose, ask }: ProposeFlowProps) {
                   ? [{ key, type, value, unit: check.unit, reason, source }]
                   : [],
               );
+              // Each item's own approval goes on the item; the dialog's working copy stays here.
+              const { itemApprovals: _itemApprovals, ...proposal } = details;
               submit.mutate({
-                ...details,
+                ...proposal,
                 entrySourceId: ask?.sourceId ?? null,
                 items: accepted.map(({ key, source: _source, ...item }) => ({
                   ...item,
