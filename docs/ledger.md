@@ -104,6 +104,30 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
 
 ## Done
 
+### Built, 2026-12-02
+
+- **L7, L72 in k3d** (`make deploy-local OBS=1`): the retention Job, the web server's Access spans
+  (no path, query, user agent or address; one trace from the browser through the web server to the
+  API) and the three audit dashboards, imported by HyperDX's own import page, work. Found on the
+  way, none of which the suites could see: the worker sent its telemetry and the Audit stream to
+  the collector's gRPC port; the audit sender sent no ingestion key, so the collector refused it
+  once HyperDX had its first user; it read OTLP's `{"partialSuccess":{}}` as a refusal and sent
+  every record again every 5 s; an upgrade with a new ingestion key restarted no pod (a checksum
+  of the secret now does); `make images` and `make journeys` named the jars by glob, which broke
+  when Gradle took its version from `VERSION`. `make deploy-local` passes `OTEL_KEY` from
+  `.deploy-local.env`.
+- **L117:** XlsxExport failed every run with `NoClassDefFoundError: XSSFWorkbook`: a plugin's class
+  loader sees only its own JAR, and this one was built against Apache POI without carrying it. It
+  now writes the workbook with the JDK alone (12 kB instead of a 25 MB POI bundle); POI only reads
+  it back in the tests, and a test refuses any library class in the plugin.
+- **L118 (EXPORT-records):** VERA's settings on an export profile name the views it is offered on,
+  among the records its package declares; none means all. The shipped *For scanning* profile is
+  offered only on Digitization Lists, so curators build a list before anything goes to scanning.
+  Exports, hooks and the instance list all read the same narrowing.
+- **L119:** Documents' selection is one line: *✕ · N picked · Pick all N · Actions*. Actions holds
+  a new list, *Add to list*, *Enter a property* and *Export*, with their reasons beside what they
+  disable; before, picking spread eight controls and two notes across the toolbar, which clipped.
+
 ### Built, 2026-12-01
 
 - **L112:** a plugin may check its own configuration when an instance is saved (contract 1.8,
