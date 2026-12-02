@@ -35,14 +35,18 @@ public final class AuditSender {
     private final HttpClient http;
     private final String role;
     private final String endpoint;
+    private final String key;
 
+    // key: the collector's ingestion key, sent as the agent sends it (OTEL_EXPORTER_OTLP_HEADERS).
     public AuditSender(DSLContext dsl, JsonMapper json,
             @Value("${vera.role:${VERA_ROLE:all}}") String role,
-            @Value("${VERA_OTEL_ENDPOINT:}") String endpoint) {
+            @Value("${VERA_OTEL_ENDPOINT:}") String endpoint,
+            @Value("${VERA_OTEL_KEY:}") String key) {
         this.dsl = dsl;
         this.json = json;
         this.role = role;
         this.endpoint = endpoint;
+        this.key = key;
         this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     }
 
@@ -54,8 +58,11 @@ public final class AuditSender {
         try {
             dsl.transaction(configuration -> send(DSL.using(configuration)));
         } catch (RuntimeException exception) {
-            // The rows stay in the outbox; a later poll sends them again.
-            LOGGER.warn("Audit records not sent fault={}", exception.getClass().getName());
+            // The rows stay in the outbox; a later poll sends them again. The transaction wraps an
+            // unreachable collector too, so the cause says which it was.
+            Throwable cause = exception.getCause() == null ? exception : exception.getCause();
+            LOGGER.warn("Audit records not sent fault={} cause={}", exception.getClass().getName(),
+                    cause.getClass().getName());
         }
     }
 
@@ -71,11 +78,14 @@ public final class AuditSender {
         if (rows.isEmpty()) {
             return;
         }
-        HttpRequest request = HttpRequest.newBuilder(URI.create(logsEndpoint()))
+        HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create(logsEndpoint()))
                 .timeout(Duration.ofSeconds(10))
                 .header("Content-Type", "application/json")
-                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(payload(rows))))
-                .build();
+                .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(payload(rows))));
+        if (!key.isBlank()) {
+            builder.header("Authorization", key);
+        }
+        HttpRequest request = builder.build();
         HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() < 200 || response.statusCode() >= 300 || !accepted(response.body())) {
             LOGGER.warn("Audit records refused by the collector status={}", response.statusCode());
@@ -103,8 +113,10 @@ public final class AuditSender {
             if (partialSuccess.isMissingNode()) {
                 return true;
             }
+            // OTLP/JSON leaves a zero out ({"partialSuccess":{}}) and writes an int64 as a string.
             JsonNode rejected = partialSuccess.path("rejectedLogRecords");
-            return partialSuccess.isObject() && rejected.isNumber() && rejected.asLong() == 0;
+            return partialSuccess.isObject() && (rejected.isMissingNode()
+                    || (rejected.isNumber() || rejected.isString()) && "0".equals(rejected.asString()));
         } catch (RuntimeException exception) {
             return false;
         }

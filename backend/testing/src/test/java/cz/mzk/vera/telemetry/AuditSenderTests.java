@@ -10,6 +10,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.time.ZoneOffset;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
@@ -48,7 +49,7 @@ class AuditSenderTests {
         AtomicReference<String> received = new AtomicReference<>();
         HttpServer server = server(200, received);
         try {
-            new AuditSender(dsl, json, "all", endpoint(server)).sendDue();
+            new AuditSender(dsl, json, "all", endpoint(server), "").sendDue();
         } finally {
             server.stop(0);
         }
@@ -60,12 +61,68 @@ class AuditSenderTests {
         assertThat(dsl.fetchCount(AUDIT_OUTBOX)).isZero();
     }
 
+    // OBS-audit-delivery: a collector that asks for its ingestion key gets it, as the agent sends it.
+    @Test
+    void sendsTheIngestionKey() throws Exception {
+        insertRecord("first.event");
+        AtomicReference<String> authorization = new AtomicReference<>();
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/logs", exchange -> {
+            exchange.getRequestBody().readAllBytes();
+            authorization.set(exchange.getRequestHeaders().getFirst("Authorization"));
+            exchange.sendResponseHeaders(200, -1);
+            exchange.close();
+        });
+        server.start();
+        try {
+            new AuditSender(dsl, json, "all", endpoint(server), "ingestion-key").sendDue();
+        } finally {
+            server.stop(0);
+        }
+
+        assertThat(authorization.get()).isEqualTo("ingestion-key");
+        assertThat(dsl.fetchCount(AUDIT_OUTBOX)).isZero();
+    }
+
+    // OTLP/JSON answers {"partialSuccess":{}} when nothing was rejected; a rejection names a count.
+    @Test
+    void readsTheCollectorsPartialSuccess() throws Exception {
+        for (String answer : List.of("{\"partialSuccess\":{}}", "{\"partialSuccess\":{\"rejectedLogRecords\":\"0\"}}")) {
+            insertRecord("accepted.event");
+            send(answer);
+            assertThat(dsl.fetchCount(AUDIT_OUTBOX)).as(answer).isZero();
+        }
+        for (String answer : List.of("{\"partialSuccess\":{\"rejectedLogRecords\":\"1\"}}", "{\"partialSuccess\":{\"rejectedLogRecords\":2}}")) {
+            dsl.deleteFrom(AUDIT_OUTBOX).execute();
+            insertRecord("refused.event");
+            send(answer);
+            assertThat(dsl.fetchCount(AUDIT_OUTBOX)).as(answer).isOne();
+        }
+    }
+
+    private void send(String answer) throws Exception {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        server.createContext("/v1/logs", exchange -> {
+            exchange.getRequestBody().readAllBytes();
+            byte[] body = answer.getBytes(StandardCharsets.UTF_8);
+            exchange.sendResponseHeaders(200, body.length);
+            exchange.getResponseBody().write(body);
+            exchange.close();
+        });
+        server.start();
+        try {
+            new AuditSender(dsl, json, "all", endpoint(server), "").sendDue();
+        } finally {
+            server.stop(0);
+        }
+    }
+
     @Test
     void keepsRowsWhenCollectorReturnsServerError() throws Exception {
         insertRecord("first.event");
         HttpServer server = server(500, new AtomicReference<>());
         try {
-            new AuditSender(dsl, json, "all", endpoint(server)).sendDue();
+            new AuditSender(dsl, json, "all", endpoint(server), "").sendDue();
         } finally {
             server.stop(0);
         }
@@ -77,7 +134,7 @@ class AuditSenderTests {
     void doesNothingWithoutAnEndpoint() {
         insertRecord("first.event");
 
-        new AuditSender(dsl, json, "all", "").sendDue();
+        new AuditSender(dsl, json, "all", "", "").sendDue();
 
         assertThat(dsl.fetchCount(AUDIT_OUTBOX)).isOne();
     }
