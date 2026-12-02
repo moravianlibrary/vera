@@ -47,7 +47,7 @@
         ],
         "where": "(LogAttributes['vera.event.code'] LIKE 'plugin_instance.%' OR LogAttributes['vera.event.code'] LIKE 'plugin.%')",
         "whereLanguage": "sql",
-        "groupBy": "LogAttributes['vera.subject.name']"
+        "groupBy": "if(LogAttributes['vera.subject.name'] = '', LogAttributes['vera.subject.id'], LogAttributes['vera.subject.name']) AS subject"
       }
     },
     {

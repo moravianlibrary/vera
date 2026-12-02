@@ -47,7 +47,7 @@
         ],
         "where": "(LogAttributes['vera.event.code'] LIKE 'project.%' OR LogAttributes['vera.event.code'] LIKE 'request.%')",
         "whereLanguage": "sql",
-        "groupBy": "LogAttributes['vera.subject.kind']"
+        "groupBy": "LogAttributes['vera.subject.kind'] AS kind"
       }
     },
     {

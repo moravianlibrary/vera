@@ -47,7 +47,7 @@
         ],
         "where": "(LogAttributes['vera.event.code'] LIKE 'role.%' OR LogAttributes['vera.event.code'] LIKE 'user.%' OR LogAttributes['vera.event.code'] LIKE 'group.%' OR LogAttributes['vera.event.code'] = 'plugin_instance.default_role_changed')",
         "whereLanguage": "sql",
-        "groupBy": "LogAttributes['vera.subject.name']"
+        "groupBy": "if(LogAttributes['vera.subject.name'] = '', LogAttributes['vera.subject.id'], LogAttributes['vera.subject.name']) AS subject"
       }
     },
     {
