@@ -106,7 +106,7 @@ plugins: ## Build and sign the shipped plugin packages
 images: ## Build the backend and frontend container images
 	cd backend && ./gradlew -q :app:bootJar :plugins:packages :app:otelDist
 	rm -rf backend/build/image && mkdir -p backend/build/image
-	cp "$$(ls backend/app/build/libs/app-*.jar | grep -v -- -plain)" backend/build/image/vera.jar
+	cp backend/app/build/libs/app-$$(cat VERSION).jar backend/build/image/vera.jar
 	cp -r backend/plugins/build/packages backend/build/image/plugins
 	cp seeds/installation.json seeds/installation-mzk.json backend/build/image/
 	cp -r backend/app/build/otel backend/build/image/otel
@@ -190,7 +190,7 @@ journeys-up: ## Start the isolated journeys backend and frontend
 	@if $(journeys-backend-is-running); then echo "Journeys backend already running (pid $(journeys-backend-pid))"; else \
 		rm -f .journeys-backend.pid; \
 		( cd backend && VERA_PORT=$(JOURNEYS_BACKEND_PORT) VERA_SEEDS_DIR=$(CURDIR)/seeds VERA_CONTRACT_DIR=$(CURDIR)/contract VERA_DB_URL=jdbc:postgresql://localhost:$(BACKEND_DB_PORT)/$(JOURNEYS_DB) setsid sh -c \
-			'{ echo $$$$; ps -o lstart= -p $$$$; } > ../.journeys-backend.pid.tmp && mv ../.journeys-backend.pid.tmp ../.journeys-backend.pid && exec "$$(cat ../.journeys-backend.java)" -jar testing/build/libs/testing-*-SNAPSHOT.jar' \
+			'{ echo $$$$; ps -o lstart= -p $$$$; } > ../.journeys-backend.pid.tmp && mv ../.journeys-backend.pid.tmp ../.journeys-backend.pid && exec "$$(cat ../.journeys-backend.java)" -jar testing/build/libs/testing-$$(cat ../VERSION).jar' \
 		) > .journeys-backend.log 2>&1 < /dev/null & \
 		while ! test -f .journeys-backend.pid; do sleep 0.1; done; \
 		tries=0; while ! grep -q "Started VeraTestingApplication" .journeys-backend.log && $(journeys-backend-is-running) && [ $$tries -lt 1200 ]; do sleep 0.1; tries=$$((tries + 1)); done; \
@@ -386,7 +386,8 @@ deploy-local: obs-cluster images images-import ## Install VERA into the local k3
 		--set observability.enabled=$(if $(filter 1,$(OBS)),true,false) \
 		--set-file vera.trustedCertificates=backend/testing/src/main/resources/test-plugin-cert.pem \
 		--set vera.secret.firstAdminEmail="$$ADMIN_EMAIL" --set vera.secret.firstAdminPassword="$$ADMIN_PASSWORD" \
-		--set vera.secret.watchlistLinkKey="$$LINK_KEY" --wait --timeout 15m
+		--set vera.secret.watchlistLinkKey="$$LINK_KEY" \
+		$${OTEL_KEY:+--set observability.ingestionKey="$$OTEL_KEY"} --wait --timeout 15m
 	@# CoreDNS reads the keycloak.localhost rewrite (coredns-custom) when it restarts.
 	kubectl --context $(OBS_CONTEXT) -n kube-system rollout restart deployment coredns
 	@. ./$(DEPLOY_ENV); echo "VERA on http://localhost:8400 — first administrator $$ADMIN_EMAIL / $$ADMIN_PASSWORD"; \
