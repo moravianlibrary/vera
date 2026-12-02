@@ -3,7 +3,8 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { setupServer } from "msw/node";
 import { MemoryRouter } from "react-router";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { ListIntakeActions } from "@/features/documents/list-intake-actions";
+import { DropdownMenu, DropdownMenuContent } from "@/components/ui/dropdown-menu";
+import { ListIntakeItems } from "@/features/documents/list-intake-actions";
 import { createHandlers } from "@/mocks/handlers";
 import { queryPool } from "@/mocks/lists";
 import { resolveSession } from "@/mocks/session";
@@ -14,35 +15,38 @@ afterEach(() => server.resetHandlers());
 afterAll(() => server.close());
 
 describe("Documents list intake actions", () => {
-  it("assesses picked rows and all matching Documents filters, then offers active lists", async () => {
+  it("assesses picked rows and all matching documents, then offers active lists", async () => {
     server.use(...createHandlers("digitization"));
     const firstDocumentId = queryPool({}, undefined, resolveSession("digitization")).items[0]
       ?.document.id;
     if (!firstDocumentId) throw new Error("Expected a takeable fixture document");
-    render(
-      <QueryClientProvider
-        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
-      >
+    const view = (allMatching: boolean) => (
+      <QueryClientProvider client={client}>
         <MemoryRouter>
-          <ListIntakeActions pickedIds={new Set([firstDocumentId])} query={{}} matchingCount={40} />
+          <DropdownMenu open>
+            <DropdownMenuContent>
+              <ListIntakeItems
+                pickedIds={new Set([firstDocumentId])}
+                allMatching={allMatching}
+                query={{}}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         </MemoryRouter>
-      </QueryClientProvider>,
+      </QueryClientProvider>
     );
-    expect(
-      await screen.findByRole("button", { name: /Create list from selection \(1 of 1\)/ }),
-    ).toBeEnabled();
-    expect(screen.getByRole("button", { name: /Add to list… \(1 of 1\)/ })).toBeEnabled();
-    fireEvent.click(screen.getByLabelText(/All matching/));
-    expect(
-      await screen.findByRole("button", { name: /Create list from selection \(\d+ of \d+\)/ }),
-    ).toBeInTheDocument();
-    fireEvent.pointerDown(screen.getByRole("button", { name: /Add to list…/ }), {
-      button: 0,
-      ctrlKey: false,
-    });
+    const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const { rerender } = render(view(false));
+    const newList = await screen.findByRole("menuitem", { name: /New list from these\s*1 of 1/ });
+    expect(newList).not.toHaveAttribute("data-disabled");
+    fireEvent.keyDown(screen.getByRole("menuitem", { name: /Add to list/ }), { key: "ArrowRight" });
     expect(
       await screen.findAllByRole("menuitem", { name: /Periodika|Regional weeklies|Manuscripts/ }),
     ).not.toHaveLength(0);
     expect(screen.queryByRole("menuitem", { name: /Moravica/ })).toBeNull();
+    rerender(view(true));
+    expect(
+      await screen.findByRole("menuitem", { name: /New list from these\s*\d+ of \d+/ }),
+    ).toBeInTheDocument();
   });
 });

@@ -1,34 +1,32 @@
 // Entering one property's value on several documents at once, picked on Documents
-// (DOC-property-hand): *Select* starts picking rows, and *Enter a property…* offers each property
-// the person may enter by hand. The server enters it document by document and says which refused,
+// (DOC-property-hand): *Select* starts picking rows, and the selection's *Enter a property* offers
+// each property the person may enter by hand. The server enters it document by document and says which refused,
 // as an attempt already scanned does.
 
 import type { BulkPropertyEntryResult } from "@vera/contract/properties";
 import type { Session } from "@vera/domain/entities";
 import type { PropertyDefinition } from "@vera/domain/properties";
-import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { RowPicking } from "@/components/lists/record-list";
 import { NoticeLine } from "@/components/notice-line";
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { canEnterProperty } from "@/features/properties/properties-card";
 import { propertyNameOf } from "@/features/properties/property-names";
 import { PropertyValueDialog } from "@/features/properties/property-value-dialog";
 import { usePropertiesQuery } from "@/features/properties/use-properties-query";
 
 export interface BulkPropertyEntryState {
+  // False when there is nothing to do with picked rows.
+  readonly canPick: boolean;
   readonly pickedIds: ReadonlySet<string> | null;
-  // Undefined when the person may enter no property by hand.
+  // Undefined until picking starts.
   readonly picking: RowPicking | undefined;
-  readonly toolbarActions: ReactNode;
+  // The properties the person may enter by hand.
+  readonly enterable: readonly PropertyDefinition[];
+  readonly enter: (definition: PropertyDefinition) => void;
+  readonly start: () => void;
+  readonly stop: () => void;
   readonly notice: ReactNode;
   readonly dialog: ReactNode;
   readonly startPicking: (id: string) => void;
@@ -54,9 +52,13 @@ export function useBulkPropertyEntry(
 
   if (enterable.length === 0 && !canPick) {
     return {
+      canPick: false,
       pickedIds: null,
       picking: undefined,
-      toolbarActions: null,
+      enterable,
+      enter: () => {},
+      start: () => {},
+      stop: () => {},
       notice: null,
       dialog: null,
       startPicking: () => {},
@@ -77,38 +79,6 @@ export function useBulkPropertyEntry(
           }),
       }
     : undefined;
-
-  const toolbarActions = isPicking ? (
-    <div className="flex items-center gap-1.5">
-      <span className="text-xs text-muted-foreground">
-        {t("bulkPropertyEntry.picked", { count: picked.size })}
-      </span>
-      {enterable.length > 0 && (
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button size="sm" variant="outline" className="h-7" disabled={picked.size === 0}>
-              {t("bulkPropertyEntry.enterProperty")}
-              <ChevronDown />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="start">
-            {enterable.map((definition) => (
-              <DropdownMenuItem key={definition.key} onSelect={() => setEntering(definition)}>
-                {propertyNameOf(definition)}
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      )}
-      <Button size="sm" variant="ghost" className="h-7" onClick={() => setPickedIds(null)}>
-        {t("bulkPropertyEntry.done")}
-      </Button>
-    </div>
-  ) : (
-    <Button size="sm" variant="ghost" className="h-7" onClick={() => setPickedIds(new Set())}>
-      {t("bulkPropertyEntry.select")}
-    </Button>
-  );
 
   const notice =
     result === null ? null : (
@@ -152,9 +122,13 @@ export function useBulkPropertyEntry(
     );
 
   return {
+    canPick: true,
     pickedIds,
     picking,
-    toolbarActions,
+    enterable,
+    enter: setEntering,
+    start: () => setPickedIds(new Set()),
+    stop: () => setPickedIds(null),
     notice,
     dialog,
     startPicking: (id) => setPickedIds(new Set([id])),

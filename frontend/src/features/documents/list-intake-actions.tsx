@@ -1,4 +1,5 @@
-// Documents offers a new list or an existing list from the picked rows or current filter.
+// Documents offers a new list or an existing list from the picked rows or current filter, as
+// items of its selection's Actions menu.
 
 import { useQueries } from "@tanstack/react-query";
 import type { DocumentQuery } from "@vera/contract/documents";
@@ -8,37 +9,32 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router";
 import { assessListIntake } from "@/api/lists";
-import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Label } from "@/components/ui/label";
-import { Separator } from "@/components/ui/separator";
 import { useListIntakeQuery, useListsQuery } from "@/features/lists/use-lists-query";
 import { saveListHandover } from "@/hooks/list-handover-storage";
 
-export function ListIntakeActions({
+export function ListIntakeItems({
   pickedIds,
+  allMatching,
   query,
-  matchingCount,
 }: {
-  pickedIds: ReadonlySet<string> | null;
+  pickedIds: ReadonlySet<string>;
+  allMatching: boolean;
   query: DocumentQuery;
-  matchingCount: number;
 }) {
   const { t } = useTranslation("documents");
   const navigate = useNavigate();
-  const [allMatching, setAllMatching] = useState(false);
   const [intakeRequest, setIntakeRequest] = useState<ListIntakeRequest | null>(null);
   const lists = useListsQuery({ states: ["Planned", "InProgress"] });
 
   useEffect(() => {
     setIntakeRequest(null);
-    if (pickedIds === null || (!allMatching && pickedIds.size === 0)) {
+    if (!allMatching && pickedIds.size === 0) {
       return;
     }
     const request: ListIntakeRequest = {
@@ -62,12 +58,14 @@ export function ListIntakeActions({
     })),
   });
 
-  if (pickedIds === null) return null;
-
   const answer = intake.data;
   const baseDisabled = answer === undefined || answer.takeable === 0 || answer.overLimit;
   const reason = answer?.notTaken[0]?.reason;
-  const reasonText = reason === undefined ? undefined : t(`intakeReason.${reason}`);
+  const why = answer?.overLimit
+    ? t("page.overListLimit", { count: answer.takeable, limit: answer.limit })
+    : answer?.takeable === 0 && reason !== undefined
+      ? t(`intakeReason.${reason}`)
+      : undefined;
   const handoverTo = (
     takeableIterationIds: string[],
     notTaken: NonNullable<typeof answer>["notTaken"],
@@ -82,34 +80,22 @@ export function ListIntakeActions({
 
   return (
     <>
-      <Separator orientation="vertical" className="mx-1 h-5" />
-      <Label className="flex items-center gap-1 text-xs">
-        <Checkbox
-          checked={allMatching}
-          onCheckedChange={(checked) => setAllMatching(checked === true)}
-        />
-        {t("page.allMatching", { count: matchingCount })}
-      </Label>
-      <Button
-        size="sm"
-        variant="outline"
-        className="h-7"
+      <DropdownMenuItem
         disabled={baseDisabled}
-        title={answer?.takeable === 0 ? reasonText : undefined}
-        onClick={() => answer && handoverTo(answer.takeableIterationIds, answer.notTaken, null)}
+        onSelect={() => answer && handoverTo(answer.takeableIterationIds, answer.notTaken, null)}
+        className="flex-col items-start gap-0"
       >
-        {t("page.createListFromSelection", {
-          count: answer?.takeable ?? 0,
-          total: answer?.total ?? 0,
-        })}
-      </Button>
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="outline" className="h-7" disabled={baseDisabled}>
-            {t("page.addToList", { count: answer?.takeable ?? 0, total: answer?.total ?? 0 })}
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="start">
+        <span className="flex w-full items-center gap-3">
+          {t("selection.newList")}
+          <Takeable count={answer?.takeable} total={answer?.total} />
+        </span>
+        {why !== undefined && <span className="text-xs text-muted-foreground">{why}</span>}
+      </DropdownMenuItem>
+      <DropdownMenuSub>
+        <DropdownMenuSubTrigger disabled={baseDisabled || availableLists.length === 0}>
+          {t("selection.addToList")}
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
           {availableLists.map((row, index) => {
             const targetAnswer = listAnswers[index]?.data;
             const disabled =
@@ -133,20 +119,25 @@ export function ListIntakeActions({
                   }
                 }}
               >
-                {row.list.name} ({targetAnswer?.takeable ?? 0} of {targetAnswer?.total ?? 0})
+                <span className="flex w-full items-center gap-3">
+                  {row.list.name}
+                  <Takeable count={targetAnswer?.takeable} total={targetAnswer?.total} />
+                </span>
               </DropdownMenuItem>
             );
           })}
-        </DropdownMenuContent>
-      </DropdownMenu>
-      {answer?.overLimit && (
-        <span className="text-xs text-muted-foreground">
-          {t("page.overListLimit", { count: answer.takeable, limit: answer.limit })}
-        </span>
-      )}
-      {answer?.takeable === 0 && reasonText && (
-        <span className="text-xs text-muted-foreground">{reasonText}</span>
-      )}
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
     </>
+  );
+}
+
+// How many of the picked documents the list would take.
+function Takeable({ count, total }: { count: number | undefined; total: number | undefined }) {
+  const { t } = useTranslation("documents");
+  return (
+    <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+      {t("selection.takeable", { count: count ?? 0, total: total ?? 0 })}
+    </span>
   );
 }

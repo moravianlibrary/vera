@@ -5,7 +5,6 @@
 // A link from elsewhere names a document by searching for it: a search with exactly one match
 // opens that match.
 
-import { toDocumentSearchParams } from "@vera/contract/documents";
 import { hasPermission, proposeActOf } from "@vera/domain/permissions";
 import { BookOpen, Plus } from "lucide-react";
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
@@ -24,10 +23,9 @@ import { DocumentDetailPane } from "@/features/documents/document-detail";
 import { DocumentList } from "@/features/documents/document-list";
 import { documentsView, myDocumentsView } from "@/features/documents/documents-view";
 import { entryAskOf } from "@/features/documents/entry-link";
-import { ListIntakeActions } from "@/features/documents/list-intake-actions";
 import { ProposeDialog } from "@/features/documents/propose-dialog";
+import { SelectionBar } from "@/features/documents/selection-bar";
 import { useDocumentQuery, useDocumentsQuery } from "@/features/documents/use-documents-query";
-import { ExportActions } from "@/features/exports/export-actions";
 import { useBulkPropertyEntry } from "@/features/properties/bulk-property-entry";
 import {
   filterablePropertiesOf,
@@ -58,7 +56,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
   const bulk = useBulkPropertyEntry(
     session,
     !isMy,
-    session !== undefined && hasPermission(session, "list.create"),
+    !isMy && session !== undefined && hasPermission(session, "list.create"),
   );
   const { data: propertyIndex } = usePropertiesQuery();
 
@@ -113,28 +111,14 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
 
   const canPropose = hasPermission(session, "request.create");
   const canCreateList = hasPermission(session, "list.create") && !isMy;
-  const toolbarActions = (
-    <div className="flex items-center gap-1.5">
-      {!isMy && (
-        <ExportActions
-          session={session}
-          source={{
-            kind: "documents",
-            ids: bulk.pickedIds === null ? undefined : [...bulk.pickedIds],
-            query: toDocumentSearchParams(query).toString(),
-          }}
-          count={bulk.pickedIds?.size ?? summary?.total ?? 0}
-        />
-      )}
-      {bulk.toolbarActions}
-      {canCreateList && bulk.pickedIds !== null && (
-        <ListIntakeActions
-          pickedIds={bulk.pickedIds}
-          query={query}
-          matchingCount={summary?.total ?? 0}
-        />
-      )}
-    </div>
+  const toolbarActions = isMy ? null : (
+    <SelectionBar
+      session={session}
+      bulk={bulk}
+      query={query}
+      total={summary?.total ?? 0}
+      canCreateList={canCreateList}
+    />
   );
 
   return (
