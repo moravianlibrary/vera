@@ -391,5 +391,14 @@
   "requestCount_one": "{{count}} request",
   "requestCount_other": "{{count}} requests",
   "minuteCount_one": "{{count}} minute",
-  "minuteCount_other": "{{count}} minutes"
+  "minuteCount_other": "{{count}} minutes",
+  "instanceEditor.offeredOn": "Offered on",
+  "instanceEditor.offeredOnFinePrint": "Its Export… menu shows only on these views. A scanning export belongs on Digitization Lists, so curators build a list first.",
+  "instanceEditor.validationExportRecords": "Pick at least one view to offer it on.",
+  "pluginDrawers.offeredOn": "Offered on",
+  "exportRecord.documents": "Documents",
+  "exportRecord.requests": "Requests",
+  "exportRecord.validations": "Documents Validations",
+  "exportRecord.tasks": "Tasks",
+  "exportRecord.listMembers": "Digitization Lists"
 }

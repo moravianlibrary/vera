@@ -34,12 +34,32 @@ describe("Export actions", () => {
       button: 0,
       ctrlKey: false,
     });
-    const scanning = await screen.findByRole("menuitem", { name: /For scanning/ });
-    expect(scanning).toHaveAttribute("aria-disabled", "true");
-    expect(scanning).toHaveAttribute("title", "Over the 5000 row limit (5001 rows)");
-    expect(screen.getByRole("menuitem", { name: /Overview/ })).toHaveAttribute(
+    const overview = await screen.findByRole("menuitem", { name: /Overview/ });
+    expect(overview).toHaveAttribute("aria-disabled", "true");
+    expect(overview).toHaveAttribute("title", "Over the 5000 row limit (5001 rows)");
+    // EXPORT-records: the scanning export is offered only on a digitization list.
+    expect(screen.queryByRole("menuitem", { name: /For scanning/ })).toBeNull();
+  });
+
+  it("offers the scanning export on a digitization list", async () => {
+    server.use(...createHandlers("admin"));
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <ExportActions
+          session={resolveSession("admin")}
+          source={{ kind: "list", listId: "00000008-0000-7000-8000-000000000001" }}
+          count={3}
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.pointerDown(await screen.findByRole("button", { name: "Export…" }), {
+      button: 0,
+      ctrlKey: false,
+    });
+    expect(await screen.findByRole("menuitem", { name: /For scanning/ })).not.toHaveAttribute(
       "aria-disabled",
-      "true",
     );
   });
 });

@@ -760,5 +760,20 @@ function SettingsCard({
           </FinePrint>
         </DetailCard>
       );
+    case "ExportProfile":
+      return (
+        <DetailCard title={i18n.t("plugins:pluginDrawers.offeredOn")}>
+          <FactGrid
+            facts={[
+              {
+                label: i18n.t("plugins:pluginDrawers.offeredOn"),
+                value: settings.records
+                  .map((record) => i18n.t(`plugins:exportRecord.${record}`))
+                  .join(", "),
+              },
+            ]}
+          />
+        </DetailCard>
+      );
   }
 }

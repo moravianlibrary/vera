@@ -31,7 +31,7 @@ describe("exports", () => {
     server.use(...createHandlers("admin"));
     const run = await startExport({
       profileId: "00000010-0000-7000-8000-000000000046",
-      source: { kind: "documents" },
+      source: { kind: "list", listId: "00000015-0000-7000-8000-000002026012" },
     });
     // Answered as started, as the backend does; the run is done by the next read.
     expect(run.state).toBe("Running");
@@ -43,6 +43,17 @@ describe("exports", () => {
     expect(file.type).toContain("text/csv");
   });
 
+  // EXPORT-records: the scanning export is offered only on a digitization list.
+  it("refuses the scanning export on documents", async () => {
+    server.use(...createHandlers("admin"));
+    await expect(
+      startExport({
+        profileId: "00000010-0000-7000-8000-000000000046",
+        source: { kind: "documents" },
+      }),
+    ).rejects.toThrow();
+  });
+
   it("starts runs for requests, validations, tasks, and list members", async () => {
     server.use(...createHandlers("admin"));
     for (const source of [
@@ -52,7 +63,7 @@ describe("exports", () => {
       { kind: "list" as const, listId: "00000015-0000-7000-8000-000002026012" },
     ]) {
       const run = await startExport({
-        profileId: "00000010-0000-7000-8000-000000000046",
+        profileId: "00000010-0000-7000-8000-000000000047",
         source,
       });
       expect(run.state).toBe("Running");

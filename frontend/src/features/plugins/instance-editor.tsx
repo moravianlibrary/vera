@@ -27,7 +27,7 @@ import {
 import { categoryPathOf, leafCategoriesOf } from "@vera/domain/categories";
 import type { Names } from "@vera/domain/names";
 import { namesToSave, textIn } from "@vera/domain/names";
-import type { EntryPoint, InstancePolicy } from "@vera/domain/plugins";
+import type { EntryPoint, ExportRecord, InstancePolicy } from "@vera/domain/plugins";
 import {
   defaultPolicyOf,
   entryPoints,
@@ -119,6 +119,8 @@ interface InstanceForm {
   // PLG-upgrade: by property key.
   tiers: Record<string, string>;
   copyStates: string[];
+  // EXPORT-records: the records an export profile is offered on.
+  exportRecords: string[];
   agentName: string;
   agentEntryPoint: EntryPoint;
 }
@@ -207,6 +209,7 @@ function formSchemaOf(
       custodyId: z.string(),
       tiers: z.record(z.string(), z.string()),
       copyStates: z.array(z.string()),
+      exportRecords: z.array(z.string()),
       agentName: z.string(),
       agentEntryPoint: z.enum(entryPoints),
     })
@@ -248,6 +251,14 @@ function formSchemaOf(
             message: t("instanceEditor.validationTier", { max: maxPluginTier }),
           });
         }
+      }
+
+      if ((version.declares.exportRecords ?? []).length > 0 && values.exportRecords.length === 0) {
+        context.addIssue({
+          code: "custom",
+          path: ["exportRecords"],
+          message: t("instanceEditor.validationExportRecords"),
+        });
       }
 
       if (requestLimitOf(values) === undefined) {
@@ -293,6 +304,7 @@ function settingsOf(
   kind: PluginImplementation["kind"],
   values: InstanceForm,
   roles: readonly NamedRole[],
+  declared: readonly ExportRecord[],
 ): InstanceSettings | null {
   const order = Math.max(1, Number.parseInt(values.order, 10) || 1);
   switch (kind) {
@@ -314,6 +326,11 @@ function settingsOf(
     case "Classifier":
     case "Identifier":
       return { kind, order };
+    case "ExportProfile": {
+      // Every record it declares is no narrowing, so it keeps offering what a new version adds.
+      const records = declared.filter((record) => values.exportRecords.includes(record));
+      return records.length === declared.length ? null : { kind, records };
+    }
     default:
       return null;
   }
@@ -437,6 +454,10 @@ export function InstanceEditorDialog({
             : "",
         tiers: Object.fromEntries(policy.tiers.map(({ key, tier }) => [key, String(tier)])),
         copyStates: [...policy.copyStates],
+        exportRecords:
+          settings?.kind === "ExportProfile"
+            ? [...settings.records]
+            : [...(declares.exportRecords ?? [])],
         agentName: policy.agent?.name ?? "",
         agentEntryPoint: policy.agent?.entryPoint ?? "proposals",
       }}
@@ -456,7 +477,7 @@ export function InstanceEditorDialog({
           ),
           ...(readsBases ? { catalogBases: basesOf(values.catalogBases) } : {}),
           requestLimit: requestLimitOf(values) ?? null,
-          settings: settingsOf(implementation.kind, values, roles),
+          settings: settingsOf(implementation.kind, values, roles, declares.exportRecords ?? []),
           policy: policyOf(version, values),
         });
         if (result.isDone) {
@@ -921,6 +942,46 @@ export function InstanceEditorDialog({
                 </div>
               ))}
               <p className="text-xs text-muted-foreground">{t("instanceEditor.tierFinePrint")}</p>
+            </fieldset>
+          )}
+
+          {implementation.kind === "ExportProfile" && (declares.exportRecords ?? []).length > 0 && (
+            <fieldset className="grid gap-2">
+              <legend className="mb-2 text-xs font-semibold text-muted-foreground">
+                {t("instanceEditor.offeredOn")}
+              </legend>
+              <Controller
+                control={form.control}
+                name="exportRecords"
+                render={({ field }) => (
+                  <div className="grid gap-1.5">
+                    {(declares.exportRecords ?? []).map((record) => (
+                      <label
+                        key={record}
+                        htmlFor={`${id}-records-${record}`}
+                        className="flex items-center gap-2 text-sm"
+                      >
+                        <Checkbox
+                          id={`${id}-records-${record}`}
+                          checked={field.value.includes(record)}
+                          onCheckedChange={(checked) =>
+                            field.onChange(
+                              checked === true
+                                ? [...field.value, record]
+                                : field.value.filter((value) => value !== record),
+                            )
+                          }
+                        />
+                        {t(`exportRecord.${record}`)}
+                      </label>
+                    ))}
+                  </div>
+                )}
+              />
+              <FieldError message={form.formState.errors.exportRecords?.message} />
+              <p className="text-xs text-muted-foreground">
+                {t("instanceEditor.offeredOnFinePrint")}
+              </p>
             </fieldset>
           )}
 

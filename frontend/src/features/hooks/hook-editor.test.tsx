@@ -129,7 +129,7 @@ it("offers export profiles for the selected event records and warns when the cha
   );
   const exportPicker = await screen.findByRole("combobox", { name: "Attach an export profile" });
   fireEvent.keyDown(exportPicker, { key: "ArrowDown" });
-  fireEvent.click(await screen.findByRole("option", { name: "For scanning" }));
+  fireEvent.click(await screen.findByRole("option", { name: "Overview" }));
   expect(
     await screen.findByText("Choose a delivery channel that takes files."),
   ).toBeInTheDocument();

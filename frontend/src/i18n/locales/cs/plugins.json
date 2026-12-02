@@ -426,5 +426,14 @@
   "minuteCount_one": "{{count}} minutu",
   "minuteCount_few": "{{count}} minuty",
   "minuteCount_many": "{{count}} minuty",
-  "minuteCount_other": "{{count}} minut"
+  "minuteCount_other": "{{count}} minut",
+  "instanceEditor.offeredOn": "Nabízet v",
+  "instanceEditor.offeredOnFinePrint": "Nabídka Export… se ukáže jen v těchto pohledech. Export pro skenování patří do Digitalizačních seznamů, aby kurátoři nejdřív sestavili seznam.",
+  "instanceEditor.validationExportRecords": "Vyberte aspoň jeden pohled, kde se bude nabízet.",
+  "pluginDrawers.offeredOn": "Nabízí se v",
+  "exportRecord.documents": "Digitalizace",
+  "exportRecord.requests": "Žádosti",
+  "exportRecord.validations": "Validace",
+  "exportRecord.tasks": "Úlohy",
+  "exportRecord.listMembers": "Digitalizační seznamy"
 }

@@ -12,6 +12,7 @@ import {
   configFieldSchema,
   declarationsSchema,
   declaredNameKinds,
+  exportRecordSchema,
   instancePolicySchema,
   pluginKindSchema,
   pluginTriggerSchema,
@@ -113,6 +114,9 @@ export const instanceSettingsSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("Classifier"), order: z.int32().positive() }),
   // DOC-lines: the first that recognises a value gives its type.
   z.object({ kind: z.literal("Identifier"), order: z.int32().positive() }),
+  // EXPORT-records: the records it is offered on, among those its package declares; an export
+  // with no settings is offered on all of them.
+  z.object({ kind: z.literal("ExportProfile"), records: z.array(exportRecordSchema).min(1) }),
 ]);
 
 export type InstanceSettings = z.infer<typeof instanceSettingsSchema>;

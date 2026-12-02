@@ -28,7 +28,7 @@ import type { Run } from "@vera/contract/tasks";
 import type { Session } from "@vera/domain/entities";
 import { nameIn } from "@vera/domain/names";
 import { hasPermission } from "@vera/domain/permissions";
-import type { InstancePolicy, PluginKind } from "@vera/domain/plugins";
+import type { ExportRecord, InstancePolicy, PluginKind } from "@vera/domain/plugins";
 import {
   compareVersions,
   declarationDifferenceOf,
@@ -223,14 +223,32 @@ function settingsRefusal(
   kind: PluginKind,
   settings: InstanceSettings | null,
   existing: StoredPluginInstance | null,
+  declared: readonly ExportRecord[],
 ): Refusal | null {
   const needsSettings = (settingsKinds as readonly string[]).includes(kind);
-  if (needsSettings !== (settings !== null) || (settings !== null && settings.kind !== kind)) {
+  // EXPORT-records: an export profile's settings are optional; none offer everything it declares.
+  const mayHaveSettings = needsSettings || kind === "ExportProfile";
+  if (
+    (needsSettings && settings === null) ||
+    (!mayHaveSettings && settings !== null) ||
+    (settings !== null && settings.kind !== kind)
+  ) {
     return {
       status: 422,
       message: `A ${kind} instance takes its own settings`,
       code: "plugin.settings",
     };
+  }
+
+  if (settings?.kind === "ExportProfile") {
+    return settings.records.length > 0 &&
+      settings.records.every((record) => declared.includes(record))
+      ? null
+      : {
+          status: 422,
+          message: "Pick at least one of the records this package exports",
+          code: "plugin.export_records",
+        };
   }
 
   // ACCESS-custody-by-plugins: a rule picks a custody that exists; the fallback holds only what no
@@ -395,7 +413,15 @@ function draftRefusal(
     implementation.name === patternImplementationName
       ? patternRefusal(draft.configuration, existing?.id ?? null)
       : null;
-  return patternProblem ?? settingsRefusal(implementation.kind, draft.settings, existing);
+  return (
+    patternProblem ??
+    settingsRefusal(
+      implementation.kind,
+      draft.settings,
+      existing,
+      implementation.versions[0]?.declares.exportRecords ?? [],
+    )
+  );
 }
 
 // ---------------------------------------------------------------- an instance

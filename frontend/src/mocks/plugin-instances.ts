@@ -10,7 +10,7 @@ import {
   liveInstances as liveInstancesShared,
 } from "@vera/contract/queries/plugin-instances";
 import type { IdentityInstance } from "@vera/domain/access";
-import type { PluginInstance, PluginKind } from "@vera/domain/plugins";
+import type { ExportRecord, PluginInstance, PluginKind } from "@vera/domain/plugins";
 import { database } from "@/mocks/database";
 import type { StoredPluginImplementation, StoredPluginInstance } from "@/mocks/fixtures/plugins";
 
@@ -36,9 +36,18 @@ export function summaryOf(instance: StoredPluginInstance): PluginInstance {
     kind: kindOf(instance),
     isEnabled: instance.isEnabled,
     ...(implementation?.kind === "ExportProfile"
-      ? { exportRecords: implementation.versions[0]?.declares.exportRecords ?? [] }
+      ? { exportRecords: offeredExportRecords(instance) }
       : {}),
   };
+}
+
+// EXPORT-records: what its package declares, narrowed by VERA's settings on it.
+export function offeredExportRecords(instance: StoredPluginInstance): ExportRecord[] {
+  const declared = implementationOf(instance)?.versions[0]?.declares.exportRecords ?? [];
+  const settings = instance.settings;
+  return settings?.kind === "ExportProfile"
+    ? declared.filter((record) => settings.records.includes(record))
+    : declared;
 }
 
 // Deleted ones too, for the runs they made.

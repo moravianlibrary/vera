@@ -21,6 +21,7 @@ import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.plugin.ConfigurationCheck;
 import cz.mzk.vera.plugin.ConfigurationError;
+import cz.mzk.vera.pluginhost.ExportRecords;
 import cz.mzk.vera.pluginhost.InstalledPlugins;
 import cz.mzk.vera.pluginhost.PluginLoader;
 import cz.mzk.vera.session.Caller;
@@ -388,9 +389,21 @@ public class PluginCommands {
         JsonNode settings = body.path("settings");
         String kind = implementation.get(PLUGIN_IMPLEMENTATIONS.KIND);
         boolean needsSettings = SETTINGS_KINDS.contains(kind);
-        if (needsSettings != !settings.isNull() || (!settings.isNull()
-                && !kind.equals(settings.path("kind").asString()))) {
+        // EXPORT-records: an export profile's settings are optional; none offer every record it declares.
+        boolean mayHaveSettings = needsSettings || "ExportProfile".equals(kind);
+        if ((needsSettings && settings.isNull()) || (!mayHaveSettings && !settings.isNull())
+                || (!settings.isNull() && !kind.equals(settings.path("kind").asString()))) {
             return ActResult.refused(422, "A " + kind + " instance takes its own settings", "plugin.settings");
+        }
+        if ("ExportProfile".equals(kind) && !settings.isNull()) {
+            List<String> declared = ExportRecords.offered(version, null);
+            JsonNode records = settings.path("records");
+            boolean valid = records.isArray() && !records.isEmpty();
+            for (JsonNode record : records) valid &= declared.contains(record.asString());
+            if (!valid) {
+                return ActResult.refused(422, "Pick at least one of the records this package exports",
+                        "plugin.export_records");
+            }
         }
         if ("Custody".equals(kind)) {
             String custodyId = settings.path("custodyId").asString();

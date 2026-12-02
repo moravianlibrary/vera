@@ -21,7 +21,12 @@ import { hasPermission, permissionKeys } from "@vera/domain/permissions";
 import { database } from "@/mocks/database";
 import type { Outcome, Refusal } from "@/mocks/mutations";
 import { issueNotificationToken } from "@/mocks/notification-tokens";
-import { implementationOf, kindOf, liveInstances } from "@/mocks/plugin-instances";
+import {
+  implementationOf,
+  kindOf,
+  liveInstances,
+  offeredExportRecords,
+} from "@/mocks/plugin-instances";
 import { mockNow } from "@/mocks/today";
 import { userSettingsOf } from "@/mocks/user-settings";
 
@@ -105,11 +110,7 @@ function channelRefusal(draft: HookDraft): Refusal | null {
       (candidate) => candidate.id === draft.exportProfileId,
     );
     const implementation = profile === undefined ? undefined : implementationOf(profile);
-    const accepted =
-      profile === undefined
-        ? []
-        : (implementation?.versions.find((version) => version.version === profile.version)?.declares
-            .exportRecords ?? []);
+    const accepted = profile === undefined ? [] : offeredExportRecords(profile);
     if (profile === undefined || !profile.isEnabled || implementation?.kind !== "ExportProfile") {
       return {
         status: 422,

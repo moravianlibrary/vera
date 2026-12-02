@@ -13,6 +13,7 @@ import { database, mockStore } from "@/mocks/database";
 import { audienceOf, findDocumentDetail, queryDocuments } from "@/mocks/documents";
 import { findListDetail } from "@/mocks/lists";
 import type { Outcome } from "@/mocks/mutations";
+import { offeredExportRecords } from "@/mocks/plugin-instances";
 import { mockRequestPlugins } from "@/mocks/requests";
 import { publicRunOf, queryRuns, startRun } from "@/mocks/tasks";
 import { mockNow } from "@/mocks/today";
@@ -37,11 +38,11 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
     return { refusal: { status: 404, message: "No such export profile" } };
   }
   const takes = request.source.kind === "list" ? "listMembers" : request.source.kind;
-  if (!implementation.versions[0]?.declares.exportRecords?.includes(takes)) {
+  if (!offeredExportRecords(instance).includes(takes)) {
     return {
       refusal: {
         status: 422,
-        message: "This profile does not export this source",
+        message: `This profile does not export ${takes}`,
         code: "export.profile_kind",
       },
     };

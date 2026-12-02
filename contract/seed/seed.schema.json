@@ -156,6 +156,31 @@
                           },
                           "required": ["kind", "order"],
                           "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
+                              "const": "ExportProfile"
+                            },
+                            "records": {
+                              "minItems": 1,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": [
+                                  "documents",
+                                  "requests",
+                                  "validations",
+                                  "tasks",
+                                  "listMembers"
+                                ]
+                              }
+                            }
+                          },
+                          "required": ["kind", "records"],
+                          "additionalProperties": false
                         }
                       ]
                     },
@@ -11291,7 +11316,7 @@
                           "type": "array",
                           "items": {
                             "type": "string",
-                            "enum": ["documents", "requests", "validations", "listMembers", "tasks"]
+                            "enum": ["documents", "requests", "validations", "tasks", "listMembers"]
                           }
                         },
                         "operations": {
@@ -11795,6 +11820,31 @@
                         },
                         "required": ["kind", "order"],
                         "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "ExportProfile"
+                          },
+                          "records": {
+                            "minItems": 1,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "documents",
+                                "requests",
+                                "validations",
+                                "tasks",
+                                "listMembers"
+                              ]
+                            }
+                          }
+                        },
+                        "required": ["kind", "records"],
+                        "additionalProperties": false
                       }
                     ]
                   },
@@ -12257,7 +12307,7 @@
                         "type": "array",
                         "items": {
                           "type": "string",
-                          "enum": ["documents", "requests", "validations", "listMembers", "tasks"]
+                          "enum": ["documents", "requests", "validations", "tasks", "listMembers"]
                         }
                       },
                       "operations": {

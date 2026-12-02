@@ -18,6 +18,7 @@ import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
 import cz.mzk.vera.plugin.deliverychannel.TestAnswer;
 import cz.mzk.vera.plugin.deliverychannel.TestInput;
+import cz.mzk.vera.pluginhost.ExportRecords;
 import cz.mzk.vera.pluginhost.PluginCalls;
 import cz.mzk.vera.pluginhost.PluginOutcome;
 import cz.mzk.vera.session.Caller;
@@ -368,7 +369,7 @@ class HooksController {
                         "hook.channel_files", null);
             }
             Record profile = dsl.select(PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.IS_DELETED,
-                            PLUGIN_IMPLEMENTATIONS.VERSIONS)
+                            PLUGIN_INSTANCES.SETTINGS, PLUGIN_IMPLEMENTATIONS.VERSIONS)
                     .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                     .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
                     .where(PLUGIN_INSTANCES.ID.eq(profileId))
@@ -378,8 +379,9 @@ class HooksController {
                 return Problems.response(422, "Choose an enabled export profile", "hook.export_profile", null);
             }
             JsonNode profileVersions = json.readTree(profile.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data());
-            List<String> accepted = new ArrayList<>();
-            profileVersions.get(0).path("declares").path("exportRecords").forEach(item -> accepted.add(item.asString()));
+            JSONB profileSettings = profile.get(PLUGIN_INSTANCES.SETTINGS);
+            List<String> accepted = ExportRecords.offered(profileVersions.get(0),
+                    profileSettings == null ? null : json.readTree(profileSettings.data()));
             for (JsonNode event : draft.path("events")) {
                 String eventKind = HookMatchJob.subjectKindOfEvent(event.asString());
                 if (!eventKind.equals("documents") && !eventKind.equals("lists")) {

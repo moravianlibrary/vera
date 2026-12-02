@@ -773,7 +773,7 @@
             "headings": "Shelf mark,Barcode,Title,Pages",
             "options": "sort=iteration.shelfMark"
           },
-          "settings": null,
+          "settings": { "kind": "ExportProfile", "records": ["listMembers"] },
           "triggers": ["OnDemand"],
           "isEnabled": true
         }

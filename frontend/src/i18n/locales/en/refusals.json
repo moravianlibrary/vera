@@ -96,6 +96,7 @@
   "category.not_leaf": "Choose a category with no subcategories",
   "plugin.policy": "These settings break the plugin's policy.",
   "plugin.settings": "Each instance takes its own settings.",
+  "plugin.export_records": "Pick at least one of the records this package exports.",
   "plugin.instance_limit": "This plugin allows no more instances.",
   "plugin.no_such_custody": "Pick a request custody",
   "plugin.no_such_role": "No such role",

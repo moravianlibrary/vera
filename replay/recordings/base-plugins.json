@@ -4761,7 +4761,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -9581,7 +9586,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -10108,10 +10118,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -10610,10 +10616,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -11112,10 +11114,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -11614,10 +11612,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -12116,10 +12110,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -12618,10 +12608,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -13120,10 +13106,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -18094,7 +18076,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -23072,7 +23059,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -23625,10 +23617,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -28721,7 +28709,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -33845,7 +33838,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -38830,7 +38828,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -43772,7 +43775,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -52988,7 +52996,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -53515,10 +53528,6 @@
               "kind": "ExportProfile",
               "isEnabled": true,
               "exportRecords": [
-                "documents",
-                "requests",
-                "validations",
-                "tasks",
                 "listMembers"
               ]
             },
@@ -58685,7 +58694,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],
@@ -63739,7 +63753,12 @@
                 "triggers": [
                   "OnDemand"
                 ],
-                "settings": null,
+                "settings": {
+                  "kind": "ExportProfile",
+                  "records": [
+                    "listMembers"
+                  ]
+                },
                 "isPredefined": false,
                 "policy": {
                   "tiers": [],

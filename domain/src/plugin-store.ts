@@ -2,6 +2,7 @@
 
 import type {
   ConfigField,
+  ExportRecord,
   Declarations,
   InstancePolicy,
   PluginKind,
@@ -31,7 +32,8 @@ export type StoredInstanceSettings =
       mappings: { claim: string; roleId: string }[];
     }
   | { kind: "Custody"; custodyId: string }
-  | { kind: "Message" | "Classifier" | "Identifier"; order: number };
+  | { kind: "Message" | "Classifier" | "Identifier"; order: number }
+  | { kind: "ExportProfile"; records: ExportRecord[] };
 
 export interface StoredPluginImplementation {
   readonly id: string;

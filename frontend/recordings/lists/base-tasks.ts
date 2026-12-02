@@ -72,7 +72,7 @@ export default {
           method: "POST",
           path: "/api/exports",
           requestBody: {
-            profileId: "00000010-0000-7000-8000-000000000046",
+            profileId: "00000010-0000-7000-8000-000000000047",
             source: { kind: "documents", ids: ["00000016-0000-7000-8000-000000000003"] },
           },
           compare: "status",
@@ -82,8 +82,19 @@ export default {
           method: "POST",
           path: "/api/exports",
           requestBody: {
-            profileId: "00000010-0000-7000-8000-000000000046",
+            profileId: "00000010-0000-7000-8000-000000000047",
             source: { kind: "tasks" },
+          },
+          compare: "status",
+        },
+        // EXPORT-records: the scanning export is offered only on a digitization list.
+        {
+          as: "admin",
+          method: "POST",
+          path: "/api/exports",
+          requestBody: {
+            profileId: "00000010-0000-7000-8000-000000000046",
+            source: { kind: "documents", ids: ["00000016-0000-7000-8000-000000000003"] },
           },
           compare: "status",
         },

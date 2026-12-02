@@ -5126,17 +5126,17 @@
           "body": {
             "id": "<U1>",
             "number": "<T1>",
-            "what": "For scanning",
+            "what": "Overview",
             "source": {
               "kind": "plugin",
               "instance": {
-                "id": "00000010-0000-7000-8000-000000000046",
-                "name": "For scanning",
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
                 "names": {
-                  "cs": "Pro skenování",
-                  "en": "For scanning"
+                  "cs": "Přehled",
+                  "en": "Overview"
                 },
-                "plugin": "CsvExport",
+                "plugin": "XlsxExport",
                 "kind": "ExportProfile",
                 "isEnabled": true
               }
@@ -5164,7 +5164,7 @@
             "isRerunnable": true
           },
           "requestBody": {
-            "profileId": "00000010-0000-7000-8000-000000000046",
+            "profileId": "00000010-0000-7000-8000-000000000047",
             "source": {
               "kind": "documents",
               "ids": [
@@ -5181,17 +5181,17 @@
           "body": {
             "id": "<U2>",
             "number": "<T2>",
-            "what": "For scanning",
+            "what": "Overview",
             "source": {
               "kind": "plugin",
               "instance": {
-                "id": "00000010-0000-7000-8000-000000000046",
-                "name": "For scanning",
+                "id": "00000010-0000-7000-8000-000000000047",
+                "name": "Overview",
                 "names": {
-                  "cs": "Pro skenování",
-                  "en": "For scanning"
+                  "cs": "Přehled",
+                  "en": "Overview"
                 },
-                "plugin": "CsvExport",
+                "plugin": "XlsxExport",
                 "kind": "ExportProfile",
                 "isEnabled": true
               }
@@ -5219,9 +5219,31 @@
             "isRerunnable": true
           },
           "requestBody": {
-            "profileId": "00000010-0000-7000-8000-000000000046",
+            "profileId": "00000010-0000-7000-8000-000000000047",
             "source": {
               "kind": "tasks"
+            }
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "POST",
+          "path": "/api/exports",
+          "status": 422,
+          "body": {
+            "type": "https://vera.mzk.cz/problems/export.profile_kind",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "This profile does not export documents",
+            "code": "export.profile_kind"
+          },
+          "requestBody": {
+            "profileId": "00000010-0000-7000-8000-000000000046",
+            "source": {
+              "kind": "documents",
+              "ids": [
+                "00000016-0000-7000-8000-000000000003"
+              ]
             }
           },
           "as": "00000001-0000-7000-8000-000000000003"

@@ -143,6 +143,22 @@ class ExportTests {
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("export.profile_kind");
     }
 
+    // EXPORT-records: VERA's settings on the instance narrow what its package declares.
+    @Test
+    void refusesARecordItsSettingsDoNotOffer() throws Exception {
+        jdbc.update("UPDATE plugin_instances SET settings='{\"kind\":\"ExportProfile\",\"records\":[\"listMembers\"]}' WHERE id=?",
+                PROFILE);
+        client.post().uri("/api/exports").header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("profileId", PROFILE, "source", Map.of("kind", "documents")))
+                .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("export.profile_kind");
+        JsonNode profile = null;
+        for (JsonNode summary : get("/api/plugin-instances", adminCookie)) {
+            if (PROFILE.equals(summary.path("id").asString())) profile = summary;
+        }
+        assertThat(profile).isNotNull();
+        assertThat(profile.path("exportRecords").toString()).isEqualTo("[\"listMembers\"]");
+    }
+
     @Test
     void startsExportsForRequestsValidationsTasksAndListMembers() throws Exception {
         JsonNode requestPage = get("/api/requests?limit=10", adminCookie);

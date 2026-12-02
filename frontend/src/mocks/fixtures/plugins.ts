@@ -1357,6 +1357,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
       headings: "Shelf mark,Barcode,Title,Pages",
       options: "sort=iteration.shelfMark",
     },
+    settings: { kind: "ExportProfile", records: ["listMembers"] },
     triggers: ["OnDemand"],
     createdAt: "2026-11-27",
     lastRunAt: null,

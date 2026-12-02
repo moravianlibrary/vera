@@ -14,6 +14,7 @@ import static cz.mzk.vera.db.tables.Tables.USER_IDENTITIES;
 
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.domain.Names;
+import cz.mzk.vera.pluginhost.ExportRecords;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.web.Instants;
@@ -84,7 +85,7 @@ public class PluginQueries {
     public List<Map<String, Object>> instances() {
         List<Map<String, Object>> result = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME, PLUGIN_INSTANCES.NAMES,
                         PLUGIN_IMPLEMENTATIONS.NAME, PLUGIN_IMPLEMENTATIONS.VERSIONS,
-                        PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED)
+                        PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.SETTINGS)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
                 .where(PLUGIN_INSTANCES.IS_DELETED.isFalse())
@@ -175,7 +176,7 @@ public class PluginQueries {
     public Map<String, Object> instanceSummary(String id) {
         Record row = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME, PLUGIN_INSTANCES.NAMES, PLUGIN_IMPLEMENTATIONS.NAME,
                         PLUGIN_IMPLEMENTATIONS.VERSIONS,
-                        PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED)
+                        PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.SETTINGS)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
                 .where(PLUGIN_INSTANCES.ID.eq(id)).fetchOne();
@@ -324,12 +325,8 @@ public class PluginQueries {
         result.put("kind", row.get(PLUGIN_IMPLEMENTATIONS.KIND));
         result.put("isEnabled", row.get(PLUGIN_INSTANCES.IS_ENABLED));
         if ("ExportProfile".equals(row.get(PLUGIN_IMPLEMENTATIONS.KIND))) {
-            JsonNode version = profileVersion(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS));
-            List<String> records = new ArrayList<>();
-            version.path("declares").path("exportRecords").forEach(item -> {
-                if (item.isString()) records.add(item.asString());
-            });
-            result.put("exportRecords", records);
+            result.put("exportRecords", ExportRecords.offered(profileVersion(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS)),
+                    node(row.get(PLUGIN_INSTANCES.SETTINGS))));
         }
         return result;
     }

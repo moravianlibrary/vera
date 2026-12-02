@@ -111,6 +111,7 @@ export const refusalCodes = [
   "plugin.contract",
   "plugin.disabled",
   "plugin.english_text_required",
+  "plugin.export_records",
   "plugin.identifier",
   "plugin.identifier_taken",
   "plugin.instance_limit",

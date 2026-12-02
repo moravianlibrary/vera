@@ -35,6 +35,7 @@ import type { StoredPluginImplementation } from "@vera/domain/plugin-store";
 import {
   configFieldSchema,
   declarationsSchema,
+  exportRecordSchema,
   instancePolicySchema,
   pluginKindSchema,
   pluginTriggerSchema,
@@ -86,6 +87,7 @@ const settings = z.discriminatedUnion("kind", [
   }),
   z.strictObject({ kind: z.literal("Custody"), custodyId: id }),
   z.strictObject({ kind: z.enum(["Message", "Classifier", "Identifier"]), order: z.number() }),
+  z.strictObject({ kind: z.literal("ExportProfile"), records: z.array(exportRecordSchema).min(1) }),
 ]);
 const storedPluginInstance = z.strictObject({
   id: entityId,

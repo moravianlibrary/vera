@@ -4,8 +4,6 @@ import { join } from "node:path";
 import { endpoints } from "@vera/contract/endpoints";
 
 const unreachable = {
-  "export.profile_kind":
-    "seeds/base.json — both shipped export profiles take every kind of record, so no export reaches it.",
   "export.too_large":
     "seeds/base.json — the base seed holds fewer documents than the smallest shipped export row limit (1000).",
   "list.too_large":
@@ -16,6 +14,8 @@ const unreachable = {
     "frontend/src/mocks/intentions.ts:464 — primary changes always select another mix, while archive and delete refuse the primary; no API action leaves none active.",
   "plugin.contract":
     "frontend/src/mocks/plugins.ts:449 — createInstance selects only runnable versions and upgrades select newestRunnable, so no API action makes an instance select an unsupported contract.",
+  "plugin.export_records":
+    "seeds/base.json — both shipped export packages declare every kind of record, and the request schema already refuses an empty pick.",
 } satisfies Record<string, string>;
 
 function collectCodes(value: unknown, found: Set<string>) {

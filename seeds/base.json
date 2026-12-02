@@ -15665,7 +15665,7 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "settings": null,
+        "settings": { "kind": "ExportProfile", "records": ["listMembers"] },
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },

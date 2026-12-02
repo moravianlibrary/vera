@@ -59,6 +59,16 @@ export function operationsMatchKind(kind: PluginKind, operations: readonly strin
 }
 
 // An instance as other records name it: what a run, a schedule or a filter points at.
+// The records an export profile takes (EXPORT-records).
+export const exportRecordSchema = z.enum([
+  "documents",
+  "requests",
+  "validations",
+  "tasks",
+  "listMembers",
+]);
+export type ExportRecord = z.infer<typeof exportRecordSchema>;
+
 export const pluginInstanceSchema = z.object({
   id: z.uuid(),
   name: z.string(),
@@ -67,9 +77,7 @@ export const pluginInstanceSchema = z.object({
   plugin: z.string(),
   kind: pluginKindSchema,
   isEnabled: z.boolean(),
-  exportRecords: z
-    .array(z.enum(["documents", "requests", "validations", "tasks", "listMembers"]))
-    .optional(),
+  exportRecords: z.array(exportRecordSchema).optional(),
 });
 export type PluginInstance = z.infer<typeof pluginInstanceSchema>;
 
@@ -103,9 +111,7 @@ export type EntryPoint = (typeof entryPoints)[number];
 // of each instance's policy (PLG-upgrade).
 export const declarationsSchema = z.object({
   takesFiles: z.boolean().optional(),
-  exportRecords: z
-    .array(z.enum(["documents", "requests", "validations", "listMembers", "tasks"]))
-    .optional(),
+  exportRecords: z.array(exportRecordSchema).optional(),
   // PLG-api-capabilities: optional operations are visible before plugin code loads.
   operations: z
     .array(z.enum(["readBarcode", "readPhoto", "entry", "readLink", "search", "changes", "sync"]))

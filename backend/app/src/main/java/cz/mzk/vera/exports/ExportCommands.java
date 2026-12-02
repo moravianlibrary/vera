@@ -12,6 +12,7 @@ import cz.mzk.vera.validations.ValidationQueries;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.lists.ListsQueries;
 import cz.mzk.vera.jobs.Jobs;
+import cz.mzk.vera.pluginhost.ExportRecords;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.web.RequestLanguage;
@@ -66,7 +67,7 @@ class ExportCommands {
             return ActResult.refused(422, "This export source is not supported", "export.profile_kind");
         }
         Record profile = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAMES,
-                        PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.IS_DELETED,
+                        PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.IS_DELETED, PLUGIN_INSTANCES.SETTINGS,
                         PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_IMPLEMENTATIONS.VERSIONS)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
@@ -78,8 +79,9 @@ class ExportCommands {
         }
         JsonNode version = profileVersion(profile.get(PLUGIN_IMPLEMENTATIONS.VERSIONS));
         String declaredKind = "list".equals(request.source().kind()) ? "listMembers" : request.source().kind();
-        if (!version.path("declares").path("exportRecords").isArray()
-                || !contains(version.path("declares").path("exportRecords"), declaredKind)) {
+        JSONB settings = profile.get(PLUGIN_INSTANCES.SETTINGS);
+        if (!ExportRecords.offered(version, settings == null ? null : json.readTree(settings.data()))
+                .contains(declaredKind)) {
             return ActResult.refused(422, "This profile does not export " + declaredKind, "export.profile_kind");
         }
 
@@ -151,11 +153,6 @@ class ExportCommands {
     private JsonNode profileVersion(org.jooq.JSONB versions) {
         JsonNode all = json.readTree(versions.data());
         return all.isArray() && !all.isEmpty() ? all.get(0) : json.createObjectNode();
-    }
-
-    private boolean contains(JsonNode values, String value) {
-        for (JsonNode item : values) if (item.isString() && item.asString().equals(value)) return true;
-        return false;
     }
 
     private Map<String, String> queryParameters(String query) {
