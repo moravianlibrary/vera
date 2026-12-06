@@ -29,7 +29,7 @@ ROLES_BASE_PORT := 5200
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .DEFAULT_GOAL := help
-.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env
+.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env release-signed release-assets images-push
 
 help: ## Show available tasks
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -384,7 +384,7 @@ deploy-local: obs-cluster images images-import ## Install VERA into the local k3
 	@. ./$(DEPLOY_ENV); helm upgrade --install vera deploy/helm/vera -f deploy/helm/vera/values-local.yaml \
 		--namespace vera --create-namespace --kube-context $(OBS_CONTEXT) \
 		--set observability.enabled=$(if $(filter 1,$(OBS)),true,false) \
-		--set-file vera.trustedCertificates=backend/testing/src/main/resources/test-plugin-cert.pem \
+		--set vera.allowTestPluginKey=true \
 		--set vera.secret.firstAdminEmail="$$ADMIN_EMAIL" --set vera.secret.firstAdminPassword="$$ADMIN_PASSWORD" \
 		--set vera.secret.watchlistLinkKey="$$LINK_KEY" \
 		$${OTEL_KEY:+--set observability.ingestionKey="$$OTEL_KEY"} --wait --timeout 15m
@@ -422,9 +422,8 @@ compose-env: ## Create the local Compose environment file if it is missing
 			-e "s|^VERA_DB_PASSWORD=.*|VERA_DB_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
 			-e "s|^VERA_WATCHLIST_LINK_KEY=.*|VERA_WATCHLIST_LINK_KEY=$$(head -c 32 /dev/urandom | base64 | tr -d '/+=')|" \
 			-e "s|^CLICKHOUSE_PASSWORD=.*|CLICKHOUSE_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
-			$(COMPOSE_DIR)/.env.example > $(COMPOSE_DIR)/.env; }
-	@test -f $(COMPOSE_DIR)/certificates/plugins.pem || \
-		cp backend/testing/src/main/resources/test-plugin-cert.pem $(COMPOSE_DIR)/certificates/plugins.pem
+			$(COMPOSE_DIR)/.env.example > $(COMPOSE_DIR)/.env; \
+		sed -i 's|^VERA_PLUGIN_ALLOW_TEST_KEY=.*|VERA_PLUGIN_ALLOW_TEST_KEY=true|' $(COMPOSE_DIR)/.env; }
 
 compose-up: images compose-env ## Run VERA with Docker Compose (http://localhost:8500; OBS=1 adds HyperDX on 8350)
 	$(COMPOSE) up -d --wait
@@ -489,3 +488,31 @@ dist: images deploy-wizard ## Build the release tarball
 	cp -r frontend/dist/. dist/vera-$(IMAGE_TAG)/client/
 	tar -C dist -czf dist/vera-$(IMAGE_TAG).tar.gz vera-$(IMAGE_TAG)
 	rm -rf dist/vera-$(IMAGE_TAG)
+
+PASS_KEYSTORE ?= mzk/vera/plugin-signing/keystore
+PASS_PASSWORD ?= mzk/vera/plugin-signing/password
+PLUGIN_KEY_ALIAS ?= vera-plugins
+
+release-signed: ## Build dist with MZK's signing key and verify every plugin
+	@set -eu; runtime=/run/user/$$(id -u); test -d "$$runtime" || runtime="$${TMPDIR:-/tmp}"; \
+	keystore=$$(mktemp "$$runtime/vera-plugin-keystore.XXXXXX"); trap 'rm -f "$$keystore"' EXIT HUP INT TERM; chmod 600 "$$keystore"; \
+	pass show "$(PASS_KEYSTORE)" | base64 -d > "$$keystore"; test -s "$$keystore" || { echo "No keystore from pass $(PASS_KEYSTORE)"; exit 1; }; \
+	password=$$(pass show "$(PASS_PASSWORD)"); test -n "$$password" || { echo "No password from pass $(PASS_PASSWORD)"; exit 1; }; \
+	export VERA_PLUGIN_KEYSTORE="$$keystore" VERA_PLUGIN_KEYSTORE_PASSWORD="$$password" VERA_PLUGIN_KEY_ALIAS="$(PLUGIN_KEY_ALIAS)"; \
+	$(MAKE) dist; tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
+
+release-assets: ## Assemble verified release artifacts under dist/assets
+	@test -f "dist/vera-$(IMAGE_TAG).tar.gz" || { echo "Missing dist/vera-$(IMAGE_TAG).tar.gz; run make release-signed first"; exit 1; }
+	@tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
+	rm -rf dist/assets && mkdir -p dist/assets
+	cp backend/plugins/build/packages/*.jar deploy/certificates/vera-plugins.pem dist/vera-$(IMAGE_TAG).tar.gz dist/assets/
+	helm dependency build deploy/helm/vera
+	helm package deploy/helm/vera -d dist/assets
+	cd dist/assets && sha256sum *.jar *.pem *.tar.gz *.tgz > SHA256SUMS
+
+images-push: ## Push tagged VERA images to REGISTRY
+	@test -n "$(REGISTRY)" || { echo "Usage: make images-push REGISTRY=registry.example/vera"; exit 1; }
+	docker tag vera-backend:$(IMAGE_TAG) $(REGISTRY)/vera-backend:$(IMAGE_TAG)
+	docker tag vera-frontend:$(IMAGE_TAG) $(REGISTRY)/vera-frontend:$(IMAGE_TAG)
+	docker push $(REGISTRY)/vera-backend:$(IMAGE_TAG)
+	docker push $(REGISTRY)/vera-frontend:$(IMAGE_TAG)

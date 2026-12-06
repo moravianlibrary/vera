@@ -69,6 +69,8 @@ spec:
                 secretKeyRef:
                   name: {{ include "vera.secretName" . }}
                   key: VERA_PUSH_VAPID_PRIVATE_KEY
+            - name: VERA_PLUGIN_ALLOW_TEST_KEY
+              value: {{ .Values.vera.allowTestPluginKey | quote }}
           {{- if .Values.vera.trustedCertificates }}
             - name: VERA_PLUGIN_TRUSTED_CERTIFICATES
               value: /etc/vera/trusted-certificates/certificates.pem

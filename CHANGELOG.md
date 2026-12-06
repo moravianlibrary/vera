@@ -4,12 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- Images trust the certificate of the key that signed their plugins; using the test key requires
+  `VERA_PLUGIN_ALLOW_TEST_KEY`.
+
 ### Added
 
+- Release targets and a maintainer release guide.
 - The Helm chart pulls VERA's images from a private registry with `vera.image.pullSecrets`.
 
 ### Fixed
 
+- Rebuilding with another key now re-signs the plugin packages.
 - The Helm chart installs with `vera.existingSecret`: it checked the empty `vera.secret.*`
   defaults as if it were to make the secret itself.
 

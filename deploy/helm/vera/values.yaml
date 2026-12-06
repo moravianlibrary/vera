@@ -217,4 +217,6 @@ vera:
     pushVapidPrivateKey: ""
     pushSubject: ""
   existingSecret: ""
+  allowTestPluginKey: false
+  # Only for signers beyond the one the images were built with.
   trustedCertificates: ""

@@ -4,6 +4,7 @@ vera:
     link-key: test-watchlist-link-signing-key-32-bytes-long
   plugins:
     trusted-certificates: ""
+    allow-test-key: true
   jobs:
     poll: false
   installation:

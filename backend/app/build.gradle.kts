@@ -45,6 +45,15 @@ val generateJooq = tasks.register<JavaExec>("generateJooq") {
 sourceSets.main { java.srcDir(layout.buildDirectory.dir("generated-sources/jooq")) }
 tasks.named("compileJava") { dependsOn(generateJooq) }
 
+tasks.named<ProcessResources>("processResources") {
+    val packages = project(":plugins").tasks.named("packages")
+    dependsOn(packages)
+    from(packages.map { project(":plugins").layout.buildDirectory.file("signer/plugin-signer.pem") }) {
+        into("cz/mzk/vera/pluginhost")
+        rename { "shipped-plugin-signer.pem" }
+    }
+}
+
 dependencies {
     implementation(platform(libs.spring.boot.dependencies))
     implementation(platform(libs.spring.modulith.bom))

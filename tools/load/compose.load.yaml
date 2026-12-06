@@ -35,8 +35,7 @@ services:
       VERA_INSTALLATION_ENABLED: "false"
       VERA_SEEDS_DIR: /seeds
       VERA_CONTRACT_DIR: /contract
-      # The loader is the testing backend with test plugins: its own test certificate, never .env's path.
-      VERA_PLUGIN_TRUSTED_CERTIFICATES: classpath:test-plugin-cert.pem
+      VERA_PLUGIN_ALLOW_TEST_KEY: "true"
     volumes:
       - ../../seeds:/seeds:ro
       - ../../contract:/contract:ro

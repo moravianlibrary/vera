@@ -47,3 +47,4 @@ vera:
   plugins:
     # B6 Signed: the deployment's trusted signers, never a page in VERA.
     trusted-certificates: ${VERA_PLUGIN_TRUSTED_CERTIFICATES:}
+    allow-test-key: ${VERA_PLUGIN_ALLOW_TEST_KEY:false}

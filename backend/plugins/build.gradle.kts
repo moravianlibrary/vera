@@ -24,11 +24,20 @@ subprojects {
 }
 
 val packageOutput = layout.buildDirectory.dir("packages")
+val signerOutput = layout.buildDirectory.file("signer/plugin-signer.pem")
 val packages = tasks.register("packages") {
     dependsOn(subprojects.map { it.tasks.named("jar") })
     // The signed copies follow the JARs: without inputs Gradle kept stale packages up to date.
     inputs.files(subprojects.map { it.tasks.named("jar") })
+    val configuredKey = providers.environmentVariable("VERA_PLUGIN_KEYSTORE")
+    val keystore = configuredKey.orNull?.let(::file)
+        ?: rootProject.file("testing/src/main/resources/test-plugin-key.p12")
+    val alias = providers.environmentVariable("VERA_PLUGIN_KEY_ALIAS").orElse("vera-test-plugin")
+    inputs.file(keystore)
+    inputs.property("pluginKeyAlias", alias)
+    inputs.property("pluginKeyConfigured", configuredKey.isPresent)
     outputs.dir(packageOutput)
+    outputs.file(signerOutput)
     doLast {
         val output = packageOutput.get().asFile
         output.mkdirs()
@@ -67,6 +76,17 @@ val packages = tasks.register("packages") {
             ).inheritIO().start()
             check(signer.waitFor() == 0) { "jarsigner failed for ${target.name}" }
         }
+        val passwords = if (configuredKey == null) {
+            listOf("-storepass", storePassword)
+        } else {
+            listOf("-storepass:env", "VERA_PLUGIN_KEYSTORE_PASSWORD")
+        }
+        signerOutput.get().asFile.parentFile.mkdirs()
+        val certificate = ProcessBuilder(
+            listOf("keytool", "-exportcert", "-rfc", "-keystore", keystore.absolutePath,
+                "-storetype", "PKCS12") + passwords + listOf("-alias", alias, "-file", signerOutput.get().asFile.absolutePath),
+        ).inheritIO().start()
+        check(certificate.waitFor() == 0) { "Could not export plugin signer certificate" }
     }
 }
 

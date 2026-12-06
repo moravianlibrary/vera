@@ -40,6 +40,15 @@ portal's button linking to `/ask`.
 
 ## Done
 
+### Built, 2026-12-06
+
+- **L120:** plugin packages could keep stale signatures after the signing key changed, production
+  trust existed only in configuration, and the test key was trusted without warning. The package
+  build now re-signs when its key inputs change and exports the signer certificate for the
+  application to embed; configured signers extend that trust, while the test key requires an
+  explicit opt-in. Helm, Compose and bare-metal settings, release targets and the MZK release guide
+  are in place.
+
 ### Built, 2026-12-02
 
 - **L7, L72 in k3d** (`make deploy-local OBS=1`): the retention Job, the web server's Access spans

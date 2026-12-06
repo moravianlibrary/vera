@@ -1,11 +1,9 @@
 package cz.mzk.vera.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
-import cz.mzk.vera.pluginhost.PluginSignatures;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -188,13 +186,6 @@ class PluginPackageTests {
                 .body("--vera-upload-boundary--\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8))
                 .exchange());
         assertThat(answer.path("code").asString()).isEqualTo("plugin.package_missing");
-    }
-
-    @Test
-    void emptyTrustStoreRefusesASignedPackage() throws Exception {
-        PluginSignatures signatures = new PluginSignatures("");
-        assertThatThrownBy(() -> signatures.verify(packageBytes("catalog-validity-3.2.0.jar")))
-                .isInstanceOf(SecurityException.class);
     }
 
     private RestTestClient.ResponseSpec upload(String fileName, byte[] bytes, String implementationId) {

@@ -16,6 +16,7 @@ vera:
     subject: mailto:test@example.test
   plugins:
     trusted-certificates: ${VERA_PLUGIN_TRUSTED_CERTIFICATES:classpath:test-plugin-cert.pem}
+    allow-test-key: true
   jobs:
     poll: false
   proposals:

@@ -68,8 +68,12 @@ docker push registry.library.example/vera-backend:1.0.0
 
 ### Plugin signing
 
-VERA loads only plugin packages signed by a certificate it trusts, the shipped ones included.
-`make images` signs them with the repository's **test key** unless you give it your own:
+Images trust the certificate of the key used to sign their shipped plugins. MZK's certificate is
+`deploy/certificates/vera-plugins.pem`. `VERA_PLUGIN_TRUSTED_CERTIFICATES` (Helm:
+`trustedCertificates`) adds signers beyond the image's built-in certificate.
+
+The repository test key is refused unless `VERA_PLUGIN_ALLOW_TEST_KEY=true`; use that setting only
+to try VERA out. For a build signed with your own key:
 
 ```sh
 export VERA_PLUGIN_KEYSTORE=/secure/vera-plugins.p12     # a PKCS12 keystore
@@ -79,9 +83,7 @@ export VERA_PLUGIN_KEY_ALIAS=vera-plugins
 make images
 ```
 
-Give VERA the certificate of that key as a PEM bundle (`VERA_PLUGIN_TRUSTED_CERTIFICATES`). Trust
-the test key's certificate (`backend/testing/src/main/resources/test-plugin-cert.pem`) only to try
-VERA out: anyone can sign with it.
+The resulting image trusts your certificate by itself.
 
 ### The address and TLS
 
@@ -146,10 +148,9 @@ vera:
       size: 10Gi
       class: ""           # the cluster's default storage class
   existingSecret: vera-config
-  trustedCertificates: |
-    -----BEGIN CERTIFICATE-----
-    ...
-    -----END CERTIFICATE-----
+  # Optional PEM bundle for signers beyond the certificate built into these images.
+  trustedCertificates: ""
+  allowTestPluginKey: false
 
 observability:
   enabled: true           # false leaves out ClickStack
@@ -220,7 +221,8 @@ Fill in `.env`:
 | `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD` | the first administrator |
 | `VERA_DB_PASSWORD`, `VERA_WATCHLIST_LINK_KEY` | secrets |
 | `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` | optional, for web push |
-| `VERA_PLUGIN_TRUSTED_CERTIFICATES` | the trusted certificates' path in the container; put the bundle in `certificates/plugins.pem` |
+| `VERA_PLUGIN_TRUSTED_CERTIFICATES` | optional extra signers; put a PEM bundle in `certificates/plugins.pem` |
+| `VERA_PLUGIN_ALLOW_TEST_KEY` | `true` only when trying VERA out with packages signed by the public test key |
 
 Start:
 
