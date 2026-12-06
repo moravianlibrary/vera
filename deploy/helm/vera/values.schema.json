@@ -7,13 +7,19 @@
       "properties": {
         "publicUrl": { "type": "string", "pattern": "^(https://|http://localhost)" },
         "existingSecret": { "type": "string" },
+        "image": {
+          "type": "object",
+          "properties": {
+            "pullSecrets": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+          }
+        },
         "installationSeedFile": { "type": "string" },
         "secret": {
           "type": "object",
           "properties": {
-            "firstAdminEmail": { "type": "string", "format": "email" },
-            "firstAdminPassword": { "type": "string", "minLength": 12 },
-            "watchlistLinkKey": { "type": "string", "minLength": 32 }
+            "firstAdminEmail": { "type": "string" },
+            "firstAdminPassword": { "type": "string" },
+            "watchlistLinkKey": { "type": "string" }
           }
         }
       }
@@ -32,7 +38,14 @@
       "vera": {
         "required": ["publicUrl", "secret"],
         "properties": {
-          "secret": { "required": ["firstAdminEmail", "firstAdminPassword", "watchlistLinkKey"] }
+          "secret": {
+            "required": ["firstAdminEmail", "firstAdminPassword", "watchlistLinkKey"],
+            "properties": {
+              "firstAdminEmail": { "format": "email" },
+              "firstAdminPassword": { "minLength": 12 },
+              "watchlistLinkKey": { "minLength": 32 }
+            }
+          }
         }
       }
     }

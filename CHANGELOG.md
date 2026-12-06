@@ -4,6 +4,15 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- The Helm chart pulls VERA's images from a private registry with `vera.image.pullSecrets`.
+
+### Fixed
+
+- The Helm chart installs with `vera.existingSecret`: it checked the empty `vera.secret.*`
+  defaults as if it were to make the secret itself.
+
 ## [1.0.0-rc1] - 2026-12-02
 
 ### Changed

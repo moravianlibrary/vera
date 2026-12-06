@@ -179,6 +179,8 @@ vera:
     api: 1
     worker: 1
   image:
+    # Secrets for pulling VERA's images from a private registry, by name.
+    pullSecrets: []
     backend:
       repository: vera-backend
       tag: ""

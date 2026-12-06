@@ -21,6 +21,7 @@ spec:
         {{- include "vera.labels" . | nindent 8 }}
         app.kubernetes.io/component: frontend
     spec:
+      {{- include "vera.imagePullSecrets" . | nindent 6 }}
       containers:
         - name: frontend
           image: {{ include "vera.frontendImage" . | quote }}

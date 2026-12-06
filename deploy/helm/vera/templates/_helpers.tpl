@@ -8,6 +8,14 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- define "vera.frontendImage" -}}
 {{ .Values.vera.image.frontend.repository }}:{{ default .Chart.AppVersion .Values.vera.image.frontend.tag }}
 {{- end -}}
+{{- define "vera.imagePullSecrets" -}}
+{{- with .Values.vera.image.pullSecrets }}
+imagePullSecrets:
+  {{- range . }}
+  - name: {{ . | quote }}
+  {{- end }}
+{{- end }}
+{{- end -}}
 {{- define "vera.secretName" -}}
 {{ default (printf "%s-config" .Release.Name) .Values.vera.existingSecret }}
 {{- end -}}

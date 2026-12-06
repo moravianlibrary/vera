@@ -21,6 +21,7 @@ spec:
         {{- include "vera.labels" . | nindent 8 }}
         app.kubernetes.io/component: api
     spec:
+      {{- include "vera.imagePullSecrets" . | nindent 6 }}
       {{- include "vera.migrateInit" . | nindent 6 }}
       containers:
         - name: api

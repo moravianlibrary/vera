@@ -128,6 +128,7 @@ vera:
   publicUrl: https://vera.library.example
   installationSeed: /app/installation.json
   image:
+    pullSecrets: [registry-credentials]   # for a private registry; leave out otherwise
     backend:
       repository: registry.library.example/vera-backend
       tag: "1.0.0"
