@@ -10,8 +10,9 @@ How to read a row:
 - **Allowed when** is the state the record must be in.
 - **Writes** is what the act adds to the status log ([log](../model/log.md)) and the hook event
   it fires ([HOOK-events](../integrations/hooks.md#hook-events)).
-- *(no log)* marks an act whose change the log does not record yet. Each one is a
-  [ledger](../../ledger.md#l7-access-and-planning-changes-are-not-logged) entry.
+- *(no log)* marks an act whose change the log does not record; it goes to the Audit stream
+  ([OBS-audit](../integrations/observability.md#obs-audit),
+  [L7](../../ledger.md#l7-access-and-planning-changes-are-not-logged)).
 
 ## Rules for every act
 

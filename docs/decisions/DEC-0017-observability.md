@@ -25,4 +25,4 @@ user id, readers and visitors without one, and no content or personal data in an
   needs counts.
 
 **Rules.** [OBS-pipeline](../reference/integrations/observability.md#obs-pipeline) and the rules
-after it. Not built ([L72](../ledger.md#l72-observability)).
+after it. Built ([L72](../ledger.md#l72-observability)).

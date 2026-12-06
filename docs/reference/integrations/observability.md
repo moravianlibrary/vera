@@ -78,5 +78,5 @@ trail must have no gaps.
 The engine sends the same streams when given an endpoint, so the pipeline and HyperDX can be
 tried against the fake engine and its simulation before the Java application exists.
 
-> **Built** for the engine ([L72](../../ledger.md#l72-observability)): API calls, jobs and Identity
-> plugin calls. The Java application's agent waits on the backend.
+> **Built** ([L72](../../ledger.md#l72-observability)): the engine's API calls, jobs and Identity
+> plugin calls, and the Java application, its workers and the web server.

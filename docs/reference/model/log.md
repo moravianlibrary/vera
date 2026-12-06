@@ -23,8 +23,8 @@ An entry is about one subject: a request, an iteration, a document, a list or a 
 Changes to access, categories, intentions, mixes, plugins, hooks and schedules are not in the
 log; they go to the Audit stream ([OBS-audit](../integrations/observability.md#obs-audit)).
 
-> **Open — [L7](../../ledger.md#l7-access-and-planning-changes-are-not-logged).** No admin change
-> is recorded yet: the Audit stream is not built.
+> **Built — [L7](../../ledger.md#l7-access-and-planning-changes-are-not-logged).** Admin changes
+> go to the Audit stream and are kept in `vera_audit` with no expiry.
 
 #### LOG-actor
 

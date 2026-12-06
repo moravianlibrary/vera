@@ -21,35 +21,9 @@ None.
 
 None.
 
-## For the frontend, the backend and deployment
+## After 1.0.0
 
-The engine these entries once waited on is retired
-([DEC-0023](decisions/DEC-0023-the-engine-is-retired.md)); what it was left, the backend does.
-
-### L7: Access and planning changes are not logged
-
-Rules: [ACCESS-provenance](reference/access/people.md#access-provenance),
-[LOG-subjects](reference/model/log.md#log-subjects),
-[OBS-audit](reference/integrations/observability.md#obs-audit),
-[OBS-audit-delivery](reference/integrations/observability.md#obs-audit-delivery).
-
-Changes on Plugins, Hooks and Schedules are recorded nowhere (`TODO(rrandiak)` in
-`mocks/access.ts`). Users & Groups, first login, the mappings at login and sign-up record their
-configuration codes in the engine (built 2026-11-03), and the engine sends them to the
-collector. Categories, intentions, repeats and mixes record theirs in the backend (built
-2026-11-09); the mock records none. The backend sends its ordered `audit_outbox` to the collector
-and deletes rows only after acceptance (built 2026-11-13).
-
-Decided on 2026-10-30 ([DEC-0018](decisions/DEC-0018-one-event-catalogue.md)): they go to the
-Audit stream in ClickStack, not to the log, with the configuration codes of the
-[catalogue](reference/model/events.md#configuration); no History card on the admin pages. The
-backend's durable outbox and worker sender are built, and the audit table with no expiry
-(2026-12-01, `vera_audit`, see L72). Ready-made dashboards built 2026-12-01: access changes,
-plugin instances, and projects with their requests, in `deploy/observability/dashboards/`,
-checked against HyperDX 2.8's dashboard schema; HyperDX keeps dashboards in its own database and
-its API cannot point a tile at a source, so an admin imports them (INSTALLATION.md §10). The mock
-records nothing. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12). →
-deployment.
+What remains is outside the code.
 
 ### L70: Entry links
 
@@ -62,9 +36,57 @@ takes over Tlačítko digitalizovat. Built: `/ask`, the return after logging in,
 `EntryLink` plugin (1.1.0, `record_parameter`, `allowed_origins`). Remains, after 1.0.0 and outside
 the code: MZK registers VERA with Google and Seznam (two OIDC Identity instances, default role
 *reader*), an `EntryLink` instance for the portal in `seeds/installation-mzk.json`, and the
-portal's button linking to `/ask`. → deployment.
+portal's button linking to `/ask`.
 
-### L72: Observability
+## Done
+
+### Built, 2026-12-02
+
+- **L7, L72 in k3d** (`make deploy-local OBS=1`): the retention Job, the web server's Access spans
+  (no path, query, user agent or address; one trace from the browser through the web server to the
+  API) and the three audit dashboards, imported by HyperDX's own import page, work. Found on the
+  way, none of which the suites could see: the worker sent its telemetry and the Audit stream to
+  the collector's gRPC port; the audit sender sent no ingestion key, so the collector refused it
+  once HyperDX had its first user; it read OTLP's `{"partialSuccess":{}}` as a refusal and sent
+  every record again every 5 s; an upgrade with a new ingestion key restarted no pod (a checksum
+  of the secret now does); `make images` and `make journeys` named the jars by glob, which broke
+  when Gradle took its version from `VERSION`. `make deploy-local` passes `OTEL_KEY` from
+  `.deploy-local.env`.
+- **L117:** XlsxExport failed every run with `NoClassDefFoundError: XSSFWorkbook`: a plugin's class
+  loader sees only its own JAR, and this one was built against Apache POI without carrying it. It
+  now writes the workbook with the JDK alone (12 kB instead of a 25 MB POI bundle); POI only reads
+  it back in the tests, and a test refuses any library class in the plugin.
+- **L118 (EXPORT-records):** VERA's settings on an export profile name the views it is offered on,
+  among the records its package declares; none means all. The shipped *For scanning* profile is
+  offered only on Digitization Lists, so curators build a list before anything goes to scanning.
+  Exports, hooks and the instance list all read the same narrowing.
+- **L119:** Documents' selection is one line: *✕ · N picked · Pick all N · Actions*. Actions holds
+  a new list, *Add to list*, *Enter a property* and *Export*, with their reasons beside what they
+  disable; before, picking spread eight controls and two notes across the toolbar, which clipped.
+
+#### L7: Access and planning changes are not logged
+
+Rules: [ACCESS-provenance](reference/access/people.md#access-provenance),
+[LOG-subjects](reference/model/log.md#log-subjects),
+[OBS-audit](reference/integrations/observability.md#obs-audit),
+[OBS-audit-delivery](reference/integrations/observability.md#obs-audit-delivery).
+
+Users & Groups, first login, the mappings at login and sign-up record their configuration codes
+in the engine (built 2026-11-03), and the engine sends them to the collector. Categories, intentions, repeats and mixes record theirs in the backend (built
+2026-11-09); the mock records none. The backend sends its ordered `audit_outbox` to the collector
+and deletes rows only after acceptance (built 2026-11-13).
+
+Decided on 2026-10-30 ([DEC-0018](decisions/DEC-0018-one-event-catalogue.md)): they go to the
+Audit stream in ClickStack, not to the log, with the configuration codes of the
+[catalogue](reference/model/events.md#configuration); no History card on the admin pages. The
+backend's durable outbox and worker sender are built, and the audit table with no expiry
+(2026-12-01, `vera_audit`, see L72). Ready-made dashboards built 2026-12-01: access changes,
+plugin instances, and projects with their requests, in `deploy/observability/dashboards/`,
+checked against HyperDX 2.8's dashboard schema; HyperDX keeps dashboards in its own database and
+its API cannot point a tile at a source, so an admin imports them (INSTALLATION.md §10). The mock
+records nothing. Plugins, Hooks and Schedules record theirs in the backend (built 2026-11-12).
+
+#### L72: Observability
 
 Rules: [OBS-pipeline](reference/integrations/observability.md#obs-pipeline) and the rules after
 it.
@@ -101,32 +123,6 @@ server's Access stream is built the same day: the image is nginx's `-otel` varia
 passed on to the API) through an access collector (`files/web-otel.yaml`: a Helm sidecar, the
 `web-otel` Compose service) that drops the filled path, query, user agent and caller's address
 before the collector (OBS-who); bare metal has the same, commented, in its nginx.conf.
-
-## Done
-
-### Built, 2026-12-02
-
-- **L7, L72 in k3d** (`make deploy-local OBS=1`): the retention Job, the web server's Access spans
-  (no path, query, user agent or address; one trace from the browser through the web server to the
-  API) and the three audit dashboards, imported by HyperDX's own import page, work. Found on the
-  way, none of which the suites could see: the worker sent its telemetry and the Audit stream to
-  the collector's gRPC port; the audit sender sent no ingestion key, so the collector refused it
-  once HyperDX had its first user; it read OTLP's `{"partialSuccess":{}}` as a refusal and sent
-  every record again every 5 s; an upgrade with a new ingestion key restarted no pod (a checksum
-  of the secret now does); `make images` and `make journeys` named the jars by glob, which broke
-  when Gradle took its version from `VERSION`. `make deploy-local` passes `OTEL_KEY` from
-  `.deploy-local.env`.
-- **L117:** XlsxExport failed every run with `NoClassDefFoundError: XSSFWorkbook`: a plugin's class
-  loader sees only its own JAR, and this one was built against Apache POI without carrying it. It
-  now writes the workbook with the JDK alone (12 kB instead of a 25 MB POI bundle); POI only reads
-  it back in the tests, and a test refuses any library class in the plugin.
-- **L118 (EXPORT-records):** VERA's settings on an export profile name the views it is offered on,
-  among the records its package declares; none means all. The shipped *For scanning* profile is
-  offered only on Digitization Lists, so curators build a list before anything goes to scanning.
-  Exports, hooks and the instance list all read the same narrowing.
-- **L119:** Documents' selection is one line: *✕ · N picked · Pick all N · Actions*. Actions holds
-  a new list, *Add to list*, *Enter a property* and *Export*, with their reasons beside what they
-  disable; before, picking spread eight controls and two notes across the toolbar, which clipped.
 
 ### Built, 2026-12-01
 
