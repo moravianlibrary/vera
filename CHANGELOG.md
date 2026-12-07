@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc2] - 2026-12-07
+
 ### Changed
 
 - Every shipped plugin is version 1.0.0, the first released; their earlier numbers counted
