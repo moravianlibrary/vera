@@ -2,8 +2,24 @@ apiVersion: v1
 entries:
   vera:
   - apiVersion: v2
+    appVersion: 1.0.0-rc2
+    created: "2026-12-07T18:05:33.366312577+01:00"
+    dependencies:
+    - condition: observability.enabled
+      name: clickstack
+      repository: https://hyperdxio.github.io/helm-charts
+      version: 1.1.1
+    description: VERA, the Moravian Library's digitization planner, with its database
+      and optional observability stack.
+    digest: f68168322e78270e4c5ed63226b7b488c0c802461741f3b23e98123dc6500f7f
+    name: vera
+    type: application
+    urls:
+    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc2.tgz
+    version: 1.0.0-rc2
+  - apiVersion: v2
     appVersion: 1.0.0-rc1
-    created: "2026-12-06T21:51:22.216519954+01:00"
+    created: "2026-12-07T18:05:33.359810653+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -17,4 +33,4 @@ entries:
     urls:
     - https://moravianlibrary.github.io/vera/vera-1.0.0-rc1.tgz
     version: 1.0.0-rc1
-generated: "2026-12-06T21:51:22.209072454+01:00"
+generated: "2026-12-07T18:05:33.350857422+01:00"
