@@ -2,6 +2,46 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "properties": {
+    "observability": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ingestionKey": { "type": "string" },
+        "accessCollectorImage": { "type": "string" },
+        "clickhouse": {
+          "type": "object",
+          "required": ["image", "user", "storage", "resources"],
+          "properties": {
+            "image": { "type": "string" },
+            "user": { "type": "string" },
+            "storage": { "$ref": "#/definitions/storage" },
+            "resources": { "$ref": "#/definitions/resources" }
+          }
+        },
+        "mongodb": { "$ref": "#/definitions/component" },
+        "collector": { "$ref": "#/definitions/imageComponent" },
+        "hyperdx": {
+          "type": "object",
+          "required": ["image", "frontendUrl", "ingress", "resources"],
+          "properties": {
+            "image": { "type": "string" },
+            "frontendUrl": { "type": "string", "format": "uri-reference" },
+            "ingress": {
+              "type": "object",
+              "required": ["enabled", "className", "host", "tlsSecret", "annotations"],
+              "properties": {
+                "enabled": { "type": "boolean" },
+                "className": { "type": "string" },
+                "host": { "type": "string" },
+                "tlsSecret": { "type": "string" },
+                "annotations": { "type": "object" }
+              }
+            },
+            "resources": { "$ref": "#/definitions/resources" }
+          }
+        }
+      }
+    },
     "vera": {
       "type": "object",
       "properties": {
@@ -19,34 +59,123 @@
           "type": "object",
           "properties": {
             "firstAdminEmail": { "type": "string" },
-            "firstAdminPassword": { "type": "string" }
+            "firstAdminPassword": { "type": "string" },
+            "clickhousePassword": { "type": "string" }
           }
         }
       }
     }
   },
-  "if": {
-    "properties": {
-      "vera": {
-        "properties": { "existingSecret": { "const": "" } },
-        "required": ["existingSecret"]
+  "definitions": {
+    "storage": {
+      "type": "object",
+      "required": ["size", "class"],
+      "properties": { "size": { "type": "string" }, "class": { "type": "string" } }
+    },
+    "resources": {
+      "type": "object",
+      "properties": { "requests": { "type": "object" }, "limits": { "type": "object" } }
+    },
+    "component": {
+      "type": "object",
+      "required": ["image", "storage", "resources"],
+      "properties": {
+        "image": { "type": "string" },
+        "storage": { "$ref": "#/definitions/storage" },
+        "resources": { "$ref": "#/definitions/resources" }
+      }
+    },
+    "imageComponent": {
+      "type": "object",
+      "required": ["image", "resources"],
+      "properties": {
+        "image": { "type": "string" },
+        "resources": { "$ref": "#/definitions/resources" }
       }
     }
   },
-  "then": {
-    "properties": {
-      "vera": {
-        "required": ["publicUrl", "secret"],
+  "allOf": [
+    {
+      "if": {
         "properties": {
-          "secret": {
-            "required": ["firstAdminEmail", "firstAdminPassword"],
+          "vera": {
+            "properties": { "existingSecret": { "const": "" } },
+            "required": ["existingSecret"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "vera": {
+            "required": ["publicUrl", "secret"],
             "properties": {
-              "firstAdminEmail": { "format": "email" },
-              "firstAdminPassword": { "minLength": 12 }
+              "secret": {
+                "required": ["firstAdminEmail", "firstAdminPassword"],
+                "properties": {
+                  "firstAdminEmail": { "format": "email" },
+                  "firstAdminPassword": { "minLength": 12 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observability": {
+            "properties": { "enabled": { "const": true } },
+            "required": ["enabled"]
+          },
+          "vera": {
+            "properties": { "existingSecret": { "const": "" } },
+            "required": ["existingSecret"]
+          }
+        },
+        "required": ["observability", "vera"]
+      },
+      "then": {
+        "properties": {
+          "vera": {
+            "properties": {
+              "secret": {
+                "required": ["clickhousePassword"],
+                "properties": { "clickhousePassword": { "minLength": 16 } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "observability": {
+            "properties": {
+              "hyperdx": {
+                "properties": {
+                  "ingress": {
+                    "properties": { "enabled": { "const": true } },
+                    "required": ["enabled"]
+                  }
+                }
+              }
+            },
+            "required": ["hyperdx"]
+          }
+        },
+        "required": ["observability"]
+      },
+      "then": {
+        "properties": {
+          "observability": {
+            "properties": {
+              "hyperdx": { "properties": { "frontendUrl": { "format": "uri", "minLength": 1 } } }
             }
           }
         }
       }
     }
-  }
+  ]
 }

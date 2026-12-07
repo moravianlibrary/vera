@@ -119,7 +119,6 @@ cluster:
 ```sh
 helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts \
   --namespace cnpg-system --create-namespace --wait
-helm dependency build deploy/helm/vera
 ```
 
 Write your values, for example `values-library.yaml`:
@@ -154,27 +153,30 @@ vera:
   allowTestPluginKey: false
 
 observability:
-  enabled: true           # false leaves out ClickStack
+  enabled: true           # false leaves out HyperDX, ClickHouse, MongoDB and the collector
   ingestionKey: ""        # chapter 10
-
-global:
-  storageClassName: ""    # ClickStack's volumes; empty = the cluster's default storage class
-
-clickstack:
+  clickhouse:
+    user: vera
+    storage: { size: 20Gi, class: "" }  # the cluster's default storage class
+  mongodb:
+    storage: { size: 2Gi, class: "" }   # the cluster's default storage class
   hyperdx:
     frontendUrl: https://hyperdx.library.example
-  clickhouse:
-    config:
-      users:
-        appUserPassword: ...      # change both from the chart's defaults
-        otelUserPassword: ...
+    ingress:
+      enabled: true
+      className: nginx
+      host: hyperdx.library.example
+      tlsSecret: hyperdx-tls
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
 ```
 
 The chart validates secret values with `values.schema.json`. To supply a seed as a file, use `--set-file vera.installationSeedFile=my-library.json`; the chart mounts it into the API pod.
 
 The secret `vera-config` holds the keys `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD`,
 `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
-`VERA_PUSH_SUBJECT` (the last three may be empty), and optionally `VERA_OTEL_KEY`:
+`VERA_PUSH_SUBJECT` (the last three may be empty), optionally `VERA_OTEL_KEY`, and
+`VERA_CLICKHOUSE_PASSWORD` (at least 16 characters when observability is enabled):
 
 When installation is enabled, VERA refuses to start if a required secret is missing or too weak and names its environment variable.
 
@@ -185,7 +187,8 @@ kubectl -n vera create secret generic vera-config \
   --from-literal=VERA_FIRST_ADMIN_PASSWORD="$(openssl rand -base64 18)" \
   --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \
   --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \
-  --from-literal=VERA_PUSH_SUBJECT=
+  --from-literal=VERA_PUSH_SUBJECT= \
+  --from-literal=VERA_CLICKHOUSE_PASSWORD="$(openssl rand -base64 24)"
 ```
 
 Without `existingSecret`, the chart makes the secret from `vera.secret.*` in your values; keep that
@@ -449,22 +452,19 @@ click and the work behind it are one trace in HyperDX. Records are kept 30 days;
 (who changed what, the *Audit* source) for ever, and the client's page views and actions (*Client
 usage*) 13 months.
 
-- **Helm**: `observability.enabled: true` (the default). Reach HyperDX through ClickStack's own
-  ingress, or `kubectl -n vera port-forward svc/vera-clickstack-app 3000`:
+- **Helm**: `observability.enabled: true` (the default). Reach HyperDX at its configured ingress,
+  or use `kubectl -n vera port-forward svc/vera-hyperdx 8080`:
 
   ```yaml
-  clickstack:
-    hyperdx:
-      frontendUrl: https://hyperdx.library.example   # the same host, or HyperDX links to localhost
-      ingress:
-        enabled: true
-        ingressClassName: nginx
-        host: hyperdx.library.example
-        annotations:
-          cert-manager.io/cluster-issuer: letsencrypt  # if cert-manager issues the certificate
-        tls:
-          enabled: true
-          secretName: hyperdx-tls
+  hyperdx:
+    frontendUrl: https://hyperdx.library.example
+    ingress:
+      enabled: true
+      className: nginx
+      host: hyperdx.library.example
+      tlsSecret: hyperdx-tls
+      annotations:
+        cert-manager.io/cluster-issuer: letsencrypt
   ```
 
   Create HyperDX's first user (below) as soon as it is reachable: until then, anyone who opens it

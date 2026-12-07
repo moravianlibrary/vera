@@ -1,7 +1,4 @@
 {{- if .Values.observability.enabled }}
-{{- $clickhouse := (.Values.clickstack).clickhouse | default dict }}
-{{- $users := (($clickhouse.config | default dict).users) | default dict }}
-{{- $otel := (.Values.clickstack).otel | default dict }}
 # OBS-retention; OBS-audit-delivery: once the collector has made its tables, audit records kept for
 # ever and client usage 13 months (files/retention.sql). A Job per release revision; safe to rerun.
 apiVersion: v1
@@ -36,15 +33,18 @@ spec:
       restartPolicy: OnFailure
       containers:
         - name: retention
-          image: {{ $clickhouse.image | default "clickhouse/clickhouse-server:25.7-alpine" | quote }}
+          image: {{ .Values.observability.clickhouse.image | quote }}
           command: ["sh", "/etc/vera/retention.sh"]
           env:
             - name: CLICKHOUSE_HOST
-              value: {{ .Release.Name }}-clickstack-clickhouse
+              value: {{ .Release.Name }}-clickhouse
             - name: CLICKHOUSE_USER
-              value: {{ $otel.clickhouseUser | default $users.otelUserName | default "otelcollector" | quote }}
+              value: {{ .Values.observability.clickhouse.user | quote }}
             - name: CLICKHOUSE_PASSWORD
-              value: {{ $otel.clickhousePassword | default $users.otelUserPassword | default "otelcollectorpass" | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vera.secretName" . }}
+                  key: VERA_CLICKHOUSE_PASSWORD
           volumeMounts:
             - name: retention
               mountPath: /etc/vera

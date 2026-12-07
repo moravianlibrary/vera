@@ -104,7 +104,9 @@ services:
       CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: "1"
     volumes:
       - clickhouse:/var/lib/clickhouse
-      - ./observability/clickhouse.xml:/etc/clickhouse-server/config.d/vera.xml:ro
+      - ../helm/vera/files/clickhouse.xml:/etc/clickhouse-server/config.d/clickhouse.xml:ro
+      - ../helm/vera/files/clickhouse-logger.xml:/etc/clickhouse-server/config.d/clickhouse-logger.xml:ro
+      - ../helm/vera/files/clickhouse-system-logs.xml:/etc/clickhouse-server/config.d/clickhouse-system-logs.xml:ro
     ulimits:
       nofile: {soft: 262144, hard: 262144}
     healthcheck:
@@ -154,7 +156,7 @@ services:
       # HyperDX does not report its own usage to its makers.
       USAGE_STATS_ENABLED: "false"
     volumes:
-      - ./observability/sources.json:/etc/vera/sources.json:ro
+      - ../helm/vera/files/sources.json:/etc/vera/sources.json:ro
     ports:
       - ${HYPERDX_BIND:-127.0.0.1}:${HYPERDX_PORT:-8350}:8080
 

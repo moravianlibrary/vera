@@ -4,9 +4,3 @@ description: VERA, the Moravian Library's digitization planner, with its databas
 type: application
 version: 1.0.0-rc3
 appVersion: "1.0.0-rc3"
-dependencies:
-  # HyperDX, ClickHouse and the OpenTelemetry collector (OBS-pipeline).
-  - name: clickstack
-    version: 1.1.1
-    repository: https://hyperdxio.github.io/helm-charts
-    condition: observability.enabled

@@ -47,7 +47,7 @@ spec:
             - name: VERA_PUBLIC_URL
               value: {{ .Values.vera.publicUrl | quote }}
             - name: VERA_OTEL_ENDPOINT
-              value: {{ if .Values.observability.enabled }}http://{{ .Release.Name }}-clickstack-otel-collector:4318{{ else }}""{{ end }}
+              value: {{ if .Values.observability.enabled }}http://{{ .Release.Name }}-otel-collector:4318{{ else }}""{{ end }}
             - name: VERA_OTEL_KEY
               valueFrom:
                 secretKeyRef:

@@ -468,7 +468,8 @@ with the generator in `seeds/tools/`.
   (each pod migrates first in an init container, `VERA_ROLE=migrate`, which exits once Liquibase
   has run; its lock lets one pod at a time do it, and a hook could not, since on a first install
   the database is created by the same release), the frontend behind the proxy, and optional
-  ingress and local-cluster access; ClickStack remains optional observability.
+  ingress and local-cluster access; the chart also runs HyperDX, ClickHouse, MongoDB and the
+  OpenTelemetry collector as optional observability services.
 - **Telemetry**: with `VERA_OTEL_ENDPOINT` set, `make backend` and `backend-bg` attach the
   Gradle-fetched OpenTelemetry Java agent 2.33.1. System properties set `service.name=vera-backend`,
   `vera.role` from `VERA_ROLE`, disable HTTP request and response header capture, and enable JDBC

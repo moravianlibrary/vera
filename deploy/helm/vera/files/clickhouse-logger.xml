@@ -1,0 +1,8 @@
+<clickhouse>
+  <logger>
+    <console>true</console>
+    <log remove="1"/>
+    <errorlog remove="1"/>
+    <level>information</level>
+  </logger>
+</clickhouse>

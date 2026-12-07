@@ -40,6 +40,11 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-07
 
+- **L123:** the ClickStack chart could not configure ClickHouse's system log tables or console-only
+  logging, set MongoDB resources, or support the chart's storage and volume needs. Helm now runs
+  ClickHouse, MongoDB, HyperDX and the collector from VERA's own templates, with shared Compose
+  configuration and a Secret for the ClickHouse password.
+
 - **L122:** every notification link now opens the same limited preferences page. Hook delivery
   stores its token only after a successful send; watchlist mail, chat and notices use hashed tokens
   with the same expiry. The SMTP mailer prints the absolute link, and deployment no longer needs

@@ -4,6 +4,17 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Changed
+
+- The Helm chart runs HyperDX, ClickHouse, MongoDB and the collector itself. The `clickstack.*`
+  and `global.storageClassName` values are gone; configure the stack under `observability.*`.
+  An existing install starts with empty telemetry and should delete its `vera-clickstack-*` claims.
+
+### Added
+
+- ClickHouse system log tables expire, ClickHouse logs to the console only, and its password is a
+  Kubernetes Secret.
+
 ### Fixed
 
 - Notification emails and chat messages link to a page that works without logging in.

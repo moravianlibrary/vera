@@ -1,178 +1,30 @@
 # VERA's chart installs the application and optional observability stack.
-global:
-  # ClickStack's volumes. Empty: the cluster's default storage class (ClickStack's own default,
-  # local-path, exists on few clusters).
-  storageClassName: ""
 observability:
   enabled: true
-  # HyperDX's ingestion key (Team Settings), once HyperDX's first user exists: the collector
-  # refuses telemetry without it. Or supply VERA_OTEL_KEY in vera.existingSecret.
   ingestionKey: ""
-  # The sidecar that takes the web server's Access spans to the collector (files/web-otel.yaml):
-  # ClickStack's own collector image, which carries the binary.
   accessCollectorImage: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
-
-# Values for the ClickStack chart (hyperdxio/helm-charts, clickstack).
-clickstack:
-  hyperdx:
-    # The chart's Logs, Traces, Metrics and Sessions, and VERA's Audit and Client usage tables
-    # (templates/clickhouse-retention.yaml). Keep in step with deploy/compose/observability/sources.json.
-    defaultSources: |
-      [
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": "otel_logs"
-          },
-          "kind": "log",
-          "timestampValueExpression": "TimestampTime",
-          "name": "Logs",
-          "displayedTimestampValueExpression": "Timestamp",
-          "implicitColumnExpression": "Body",
-          "serviceNameExpression": "ServiceName",
-          "bodyExpression": "Body",
-          "eventAttributesExpression": "LogAttributes",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "defaultTableSelectExpression": "Timestamp,ServiceName,SeverityText,Body",
-          "severityTextExpression": "SeverityText",
-          "traceIdExpression": "TraceId",
-          "spanIdExpression": "SpanId",
-          "connection": "Local ClickHouse",
-          "traceSourceId": "Traces",
-          "sessionSourceId": "Sessions",
-          "metricSourceId": "Metrics"
-        },
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": "otel_traces"
-          },
-          "kind": "trace",
-          "timestampValueExpression": "Timestamp",
-          "name": "Traces",
-          "displayedTimestampValueExpression": "Timestamp",
-          "implicitColumnExpression": "SpanName",
-          "serviceNameExpression": "ServiceName",
-          "bodyExpression": "SpanName",
-          "eventAttributesExpression": "SpanAttributes",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "defaultTableSelectExpression": "Timestamp,ServiceName,StatusCode,round(Duration/1e6),SpanName",
-          "traceIdExpression": "TraceId",
-          "spanIdExpression": "SpanId",
-          "durationExpression": "Duration",
-          "durationPrecision": 9,
-          "parentSpanIdExpression": "ParentSpanId",
-          "spanNameExpression": "SpanName",
-          "spanKindExpression": "SpanKind",
-          "statusCodeExpression": "StatusCode",
-          "statusMessageExpression": "StatusMessage",
-          "connection": "Local ClickHouse",
-          "logSourceId": "Logs",
-          "sessionSourceId": "Sessions",
-          "metricSourceId": "Metrics"
-        },
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": ""
-          },
-          "kind": "metric",
-          "timestampValueExpression": "TimeUnix",
-          "name": "Metrics",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "metricTables": {
-            "gauge": "otel_metrics_gauge",
-            "histogram": "otel_metrics_histogram",
-            "sum": "otel_metrics_sum"
-          },
-          "connection": "Local ClickHouse",
-          "logSourceId": "Logs",
-          "traceSourceId": "Traces",
-          "sessionSourceId": "Sessions"
-        },
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": "hyperdx_sessions"
-          },
-          "kind": "session",
-          "timestampValueExpression": "TimestampTime",
-          "name": "Sessions",
-          "displayedTimestampValueExpression": "Timestamp",
-          "implicitColumnExpression": "Body",
-          "serviceNameExpression": "ServiceName",
-          "bodyExpression": "Body",
-          "eventAttributesExpression": "LogAttributes",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "defaultTableSelectExpression": "Timestamp,ServiceName,SeverityText,Body",
-          "severityTextExpression": "SeverityText",
-          "traceIdExpression": "TraceId",
-          "spanIdExpression": "SpanId",
-          "connection": "Local ClickHouse",
-          "logSourceId": "Logs",
-          "traceSourceId": "Traces",
-          "metricSourceId": "Metrics"
-        },
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": "vera_audit"
-          },
-          "kind": "log",
-          "timestampValueExpression": "TimestampTime",
-          "name": "Audit",
-          "displayedTimestampValueExpression": "Timestamp",
-          "implicitColumnExpression": "Body",
-          "serviceNameExpression": "ServiceName",
-          "bodyExpression": "Body",
-          "eventAttributesExpression": "LogAttributes",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "defaultTableSelectExpression": "Timestamp,LogAttributes['vera.event.code'],LogAttributes['vera.actor.name'],LogAttributes['vera.subject.kind'],LogAttributes['vera.subject.id']",
-          "severityTextExpression": "SeverityText",
-          "traceIdExpression": "TraceId",
-          "spanIdExpression": "SpanId",
-          "connection": "Local ClickHouse",
-          "traceSourceId": "Traces"
-        },
-        {
-          "from": {
-            "databaseName": "default",
-            "tableName": "vera_client_usage"
-          },
-          "kind": "trace",
-          "timestampValueExpression": "Timestamp",
-          "name": "Client usage",
-          "displayedTimestampValueExpression": "Timestamp",
-          "implicitColumnExpression": "SpanName",
-          "serviceNameExpression": "ServiceName",
-          "bodyExpression": "SpanName",
-          "eventAttributesExpression": "SpanAttributes",
-          "resourceAttributesExpression": "ResourceAttributes",
-          "defaultTableSelectExpression": "Timestamp,SpanName,SpanAttributes['vera.route'],SpanAttributes['vera.act'],SpanAttributes['vera.outcome']",
-          "traceIdExpression": "TraceId",
-          "spanIdExpression": "SpanId",
-          "durationExpression": "Duration",
-          "durationPrecision": 9,
-          "parentSpanIdExpression": "ParentSpanId",
-          "spanNameExpression": "SpanName",
-          "spanKindExpression": "SpanKind",
-          "statusCodeExpression": "StatusCode",
-          "statusMessageExpression": "StatusMessage",
-          "connection": "Local ClickHouse"
-        }
-      ]
-    # HyperDX does not report its own usage to its makers.
-    usageStatsEnabled: false
-    resources:
-      requests: { cpu: 50m, memory: 512Mi, ephemeral-storage: 256Mi }
-      limits: { memory: 1Gi }
-  # ClickHouse sizes its caches and its own memory ceiling from the limit. Requests, ephemeral
-  # storage included, keep a node short of space from evicting it before pods that ask for nothing.
   clickhouse:
+    image: clickhouse/clickhouse-server:25.7-alpine
+    user: vera
+    storage: { size: 20Gi, class: "" }
     resources:
       requests: { cpu: 250m, memory: 1Gi, ephemeral-storage: 256Mi }
       limits: { memory: 2Gi }
-  otel:
+  mongodb:
+    image: mongo:5.0.32-focal
+    storage: { size: 2Gi, class: "" }
+    resources:
+      requests: { cpu: 50m, memory: 128Mi, ephemeral-storage: 128Mi }
+      limits: { memory: 512Mi }
+  hyperdx:
+    image: docker.hyperdx.io/hyperdx/hyperdx:2.8.0
+    frontendUrl: ""
+    ingress: { enabled: false, className: "", host: "", tlsSecret: "", annotations: {} }
+    resources:
+      requests: { cpu: 50m, memory: 512Mi, ephemeral-storage: 256Mi }
+      limits: { memory: 1Gi }
+  collector:
+    image: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
     resources:
       requests: { cpu: 50m, memory: 128Mi, ephemeral-storage: 128Mi }
       limits: { memory: 512Mi }
@@ -236,6 +88,7 @@ vera:
     # Supply these through a private values file, or use vera.existingSecret.
     firstAdminEmail: ""
     firstAdminPassword: ""
+    clickhousePassword: ""
     pushVapidPublicKey: ""
     pushVapidPrivateKey: ""
     pushSubject: ""

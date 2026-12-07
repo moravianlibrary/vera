@@ -1,0 +1,58 @@
+{{- if .Values.observability.enabled }}
+{{- $name := printf "%s-otel-collector" .Release.Name }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: vera-otel-collector
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  selector:
+    app.kubernetes.io/name: vera-otel-collector
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - { name: otlp-grpc, port: 4317, targetPort: 4317 }
+    - { name: otlp-http, port: 4318, targetPort: 4318 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: vera-otel-collector
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vera-otel-collector
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vera-otel-collector
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: otel-collector
+          image: {{ .Values.observability.collector.image | quote }}
+          ports:
+            - { name: otlp-grpc, containerPort: 4317 }
+            - { name: otlp-http, containerPort: 4318 }
+          env:
+            - { name: CLICKHOUSE_ENDPOINT, value: "tcp://{{ .Release.Name }}-clickhouse:9000?dial_timeout=10s" }
+            - { name: CLICKHOUSE_SERVER_ENDPOINT, value: "{{ .Release.Name }}-clickhouse:9000" }
+            - { name: CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT, value: "{{ .Release.Name }}-clickhouse:9363" }
+            - { name: CLICKHOUSE_USER, value: {{ .Values.observability.clickhouse.user | quote }} }
+            - name: CLICKHOUSE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vera.secretName" . }}
+                  key: VERA_CLICKHOUSE_PASSWORD
+            - { name: HYPERDX_OTEL_EXPORTER_CLICKHOUSE_DATABASE, value: default }
+            - { name: HYPERDX_LOG_LEVEL, value: info }
+            - { name: OPAMP_SERVER_URL, value: "http://{{ .Release.Name }}-hyperdx:4320" }
+          resources:
+            {{- toYaml .Values.observability.collector.resources | nindent 12 }}
+{{- end }}

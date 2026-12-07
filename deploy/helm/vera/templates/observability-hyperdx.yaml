@@ -1,0 +1,107 @@
+{{- if .Values.observability.enabled }}
+{{- $name := printf "%s-hyperdx" .Release.Name }}
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: vera-hyperdx
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  selector:
+    app.kubernetes.io/name: vera-hyperdx
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  ports:
+    - { name: app, port: 8080, targetPort: 8080 }
+    - { name: api, port: 8000, targetPort: 8000 }
+    - { name: opamp, port: 4320, targetPort: 4320 }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: vera-hyperdx
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vera-hyperdx
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vera-hyperdx
+        app.kubernetes.io/instance: {{ .Release.Name }}
+    spec:
+      containers:
+        - name: hyperdx
+          image: {{ .Values.observability.hyperdx.image | quote }}
+          command:
+            - sh
+            - -c
+            - >-
+              export DEFAULT_SOURCES="$(cat /etc/vera/sources.json)"
+              DEFAULT_CONNECTIONS="[{\"name\":\"Local ClickHouse\",\"host\":\"http://{{ .Release.Name }}-clickhouse:8123\",\"port\":8123,\"username\":\"$CLICKHOUSE_USER\",\"password\":\"$CLICKHOUSE_PASSWORD\"}]"
+              && exec sh /etc/local/entry.sh
+          ports:
+            - { name: app, containerPort: 8080 }
+            - { name: api, containerPort: 8000 }
+            - { name: opamp, containerPort: 4320 }
+          env:
+            - { name: CLICKHOUSE_USER, value: {{ .Values.observability.clickhouse.user | quote }} }
+            - name: CLICKHOUSE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "vera.secretName" . }}
+                  key: VERA_CLICKHOUSE_PASSWORD
+            - { name: FRONTEND_URL, value: {{ .Values.observability.hyperdx.frontendUrl | quote }} }
+            - { name: HYPERDX_APP_PORT, value: "8080" }
+            - { name: HYPERDX_API_PORT, value: "8000" }
+            - { name: HYPERDX_OPAMP_PORT, value: "4320" }
+            - { name: HYPERDX_LOG_LEVEL, value: info }
+            - { name: MONGO_URI, value: "mongodb://{{ .Release.Name }}-mongodb:27017/hyperdx" }
+            - { name: OTEL_SERVICE_NAME, value: hdx-oss-api }
+            - { name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://{{ .Release.Name }}-otel-collector:4318" }
+            - { name: RUN_SCHEDULED_TASKS_EXTERNALLY, value: "false" }
+            - { name: USAGE_STATS_ENABLED, value: "false" }
+          volumeMounts:
+            - { name: sources, mountPath: /etc/vera/sources.json, subPath: sources.json, readOnly: true }
+          resources:
+            {{- toYaml .Values.observability.hyperdx.resources | nindent 12 }}
+      volumes:
+        - name: sources
+          configMap: { name: {{ .Release.Name }}-clickhouse-sources }
+{{- if .Values.observability.hyperdx.ingress.enabled }}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ $name }}
+  labels:
+    app.kubernetes.io/name: vera-hyperdx
+    app.kubernetes.io/instance: {{ .Release.Name }}
+  {{- with .Values.observability.hyperdx.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  {{- with .Values.observability.hyperdx.ingress.className }}
+  ingressClassName: {{ . | quote }}
+  {{- end }}
+  tls:
+    - hosts: [{{ .Values.observability.hyperdx.ingress.host | quote }}]
+      secretName: {{ .Values.observability.hyperdx.ingress.tlsSecret | quote }}
+  rules:
+    - host: {{ .Values.observability.hyperdx.ingress.host | quote }}
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ $name }}
+                port: { number: 8080 }
+{{- end }}
+{{- end }}

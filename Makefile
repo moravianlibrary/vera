@@ -299,13 +299,16 @@ typecheck: ## Type-check the frontend and the shared packages
 	cd journeys && bun run typecheck
 
 # check and test do not build the backend; they will once the backend builds in CI.
-check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check ## Run the project checks
+check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check helm-check ## Run the project checks
 
 docs: ## Rewrite the generated blocks in the reference from the code
 	cd frontend && bun ../docs/tools/docs.ts
 
 docs-check: ## Check the reference: generated blocks, rule IDs, links
 	cd frontend && bun ../docs/tools/docs.ts --check
+
+helm-check: ## Lint and render the Helm chart observability variants
+	tools/helm/check.sh
 
 openapi: ## Write contract/openapi.json from the endpoint table
 	cd contract && bun tools/openapi.ts
@@ -363,7 +366,6 @@ obs-cluster: ## Create the local k3d cluster (VERA, Keycloak, Mailpit, observabi
 	@k3d cluster start $(K3D_CLUSTER) >/dev/null 2>&1 || true
 
 obs-up: obs-cluster ## Install or upgrade the local observability stack (HyperDX on http://localhost:8300)
-	helm dependency build deploy/helm/vera
 	helm upgrade --install vera deploy/helm/vera -f deploy/helm/vera/values-local.yaml \
 		--namespace vera --create-namespace --kube-context $(OBS_CONTEXT) --wait --timeout 15m
 
@@ -377,15 +379,17 @@ deploy-local: obs-cluster images images-import ## Install VERA into the local k3
 	@test -f $(DEPLOY_ENV) || { \
 		echo "ADMIN_EMAIL=admin@vera.localhost"; \
 		echo "ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')"; \
+		echo "CLICKHOUSE_PASSWORD=$$(head -c 24 /dev/urandom | base64 | tr -d '/+=')"; \
 		} > $(DEPLOY_ENV)
+	@grep -q '^CLICKHOUSE_PASSWORD=' $(DEPLOY_ENV) || echo "CLICKHOUSE_PASSWORD=$$(head -c 24 /dev/urandom | base64 | tr -d '/+=')" >> $(DEPLOY_ENV)
 	helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts \
 		--namespace cnpg-system --create-namespace --kube-context $(OBS_CONTEXT) --wait
-	helm dependency build deploy/helm/vera
 	@. ./$(DEPLOY_ENV); helm upgrade --install vera deploy/helm/vera -f deploy/helm/vera/values-local.yaml \
 		--namespace vera --create-namespace --kube-context $(OBS_CONTEXT) \
 		--set observability.enabled=$(if $(filter 1,$(OBS)),true,false) \
 		--set vera.allowTestPluginKey=true \
 		--set vera.secret.firstAdminEmail="$$ADMIN_EMAIL" --set vera.secret.firstAdminPassword="$$ADMIN_PASSWORD" \
+		$(if $(filter 1,$(OBS)),--set vera.secret.clickhousePassword="$$CLICKHOUSE_PASSWORD") \
 		$${OTEL_KEY:+--set observability.ingestionKey="$$OTEL_KEY"} --wait --timeout 15m
 	@# CoreDNS reads the keycloak.localhost rewrite (coredns-custom) when it restarts.
 	kubectl --context $(OBS_CONTEXT) -n kube-system rollout restart deployment coredns
@@ -504,7 +508,6 @@ release-assets: ## Assemble verified release artifacts under dist/assets
 	@tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
 	rm -rf dist/assets && mkdir -p dist/assets
 	cp backend/plugins/build/packages/*.jar deploy/certificates/vera-plugins.pem dist/vera-$(IMAGE_TAG).tar.gz dist/assets/
-	helm dependency build deploy/helm/vera
 	helm package deploy/helm/vera -d dist/assets
 	cd dist/assets && sha256sum *.jar *.pem *.tar.gz *.tgz > SHA256SUMS
 
