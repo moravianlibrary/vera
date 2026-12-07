@@ -19,7 +19,17 @@ None.
 
 ## Not built yet
 
-None.
+### L122: Manage links
+
+Rules: [WATCH-manage-link](reference/integrations/watchlists.md#watch-manage-link),
+[WATCH-channel-off](reference/integrations/watchlists.md#watch-channel-off).
+
+No notification carries a working link. Hook email: the token is issued after sending and only
+stored on the delivery, never put in the mail. Watchlist mail, chat and notices: they carry a
+relative `/api/watchlists/manage?token=…` that nothing serves, signed with
+`VERA_WATCHLIST_LINK_KEY`; the digest signs it for its first watchlist only. Decided on
+2026-12-07: one limited page for every link, on the stored tokens hooks already use; the link key
+goes. **Backend**, **frontend**, **deployment**.
 
 ## After 1.0.0
 

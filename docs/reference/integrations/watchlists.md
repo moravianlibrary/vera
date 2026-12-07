@@ -126,6 +126,18 @@ its kind is off for all. *Do not send notifications* still stops everything.
 
 #### WATCH-manage-link
 
-A hook email links to *Manage email notifications*. Logged in, it opens Preferences on that
-hook. Without logging in, it opens a limited signed page that can only switch hook mail off, or
-set *Do not send notifications*. It never changes another logged-in account.
+Every notification sent to a person links to *Manage notifications*: hook email addressed to a
+user, watchlist mail and chat, and watchlist notices. The link is absolute, from the public URL,
+and works for 30 days. Logged in as that person, it opens Preferences on the hook or watchlist it
+came from. Logged in as someone else, it says so and changes nothing. Without logging in, it opens
+a limited page that can only:
+- set *Do not send notifications* ([WATCH-do-not-send](#watch-do-not-send));
+- switch a kind off for all, each watchlist channel and *No hook email*
+  ([WATCH-channel-off](#watch-channel-off));
+- switch hook mail off hook by hook;
+- from a watchlist's link, stop that watchlist's notifications.
+
+It never changes another logged-in account.
+
+> **Not built yet** ([L122](../../ledger.md#l122-manage-links)): no notification carries a
+> working link.
