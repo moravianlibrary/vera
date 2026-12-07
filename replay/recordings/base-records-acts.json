@@ -40096,7 +40096,9 @@
               "cs": "Editor katalogových názvů",
               "en": "Catalog title editor"
             },
-            "description": "May edit catalog-sourced properties.",
+            "descriptions": {
+              "en": "May edit catalog-sourced properties."
+            },
             "isShipped": false,
             "grants": [
               {
@@ -40126,7 +40128,9 @@
               "cs": "Editor katalogových názvů",
               "en": "Catalog title editor"
             },
-            "description": "May edit catalog-sourced properties.",
+            "descriptions": {
+              "en": "May edit catalog-sourced properties."
+            },
             "grants": [
               {
                 "permission": "access.read",

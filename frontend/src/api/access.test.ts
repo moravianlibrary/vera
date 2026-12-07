@@ -156,7 +156,7 @@ describe("roles", () => {
       await refusalOf(
         createRole({
           names: { en: "maps", cs: "mapy" },
-          description: "",
+          descriptions: {},
           grants: [],
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
@@ -174,7 +174,7 @@ describe("roles", () => {
       await refusalOf(
         createRole({
           names: { en: "maps-curator", cs: "kurátor map" },
-          description: "",
+          descriptions: {},
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
@@ -187,7 +187,7 @@ describe("roles", () => {
       await refusalOf(
         createRole({
           names: { en: "maps-curator", cs: "kurátor map" },
-          description: "",
+          descriptions: {},
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
@@ -205,7 +205,7 @@ describe("roles", () => {
       await refusalOf(
         createRole({
           names: { en: "maps-curator", cs: "kurátor map" },
-          description: "",
+          descriptions: {},
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
           listItemLimit: null,
@@ -223,7 +223,7 @@ describe("roles", () => {
     signInAs("admin");
     const role = await createRole({
       names: { en: "Maps Curator", cs: "Kurátor map" },
-      description: "Maps only.",
+      descriptions: { en: "Maps only." },
       proposalBatchLimit: 10,
       proposalDailyLimit: 300,
       listItemLimit: null,
@@ -246,7 +246,7 @@ describe("roles", () => {
       await refusalOf(
         createRole({
           names: { en: "maps curator copy", cs: "kurátor map" },
-          description: "",
+          descriptions: {},
           grants: [],
           proposalBatchLimit: 10,
           proposalDailyLimit: 300,
@@ -595,7 +595,7 @@ describe("groups and custodies", () => {
       await refusalOf(
         saveCustody({
           custodyId: "00000004-0000-7000-8000-000000000000",
-          draft: { names: { en: "Other", cs: "Jiná" }, description: "" },
+          draft: { names: { en: "Other", cs: "Jiná" }, descriptions: {} },
         }),
       ),
     ).toMatchObject({ status: 422, code: "access.fallback" });
@@ -621,13 +621,15 @@ describe("groups and custodies", () => {
     signInAs("admin");
     const custody = await createCustody({
       names: { en: "Maps", cs: "Mapy" },
-      description: "Cartographic material.",
+      descriptions: { en: "Cartographic material." },
     });
 
     expect(custody).toMatchObject({ openCount: 0, placedByIds: [], isFallback: false });
     expect(custody).toMatchObject({ name: "Maps", names: { en: "Maps", cs: "Mapy" } });
     expect(
-      await refusalOf(createCustody({ names: { en: "Cartography", cs: "Mapy" }, description: "" })),
+      await refusalOf(
+        createCustody({ names: { en: "Cartography", cs: "Mapy" }, descriptions: {} }),
+      ),
     ).toMatchObject({ status: 409, code: "access.name_taken" });
   });
 
@@ -642,7 +644,7 @@ describe("groups and custodies", () => {
       custodyId: "00000004-0000-7000-8000-000000000002",
       draft: {
         names: { en: "Prints 1800–1899", cs: "Tisky 1800–1899" },
-        description: "Anything published 1800–1899.",
+        descriptions: { en: "Anything published 1800–1899." },
       },
     });
 

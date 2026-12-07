@@ -830,7 +830,7 @@ export default {
           path: "/api/access/roles",
           requestBody: {
             names: { cs: "Editor katalogových názvů", en: "Catalog title editor" },
-            description: "May edit catalog-sourced properties.",
+            descriptions: { en: "May edit catalog-sourced properties." },
             grants: [
               { permission: "access.read", scope: "any" },
               { permission: "access.manage", scope: "any" },

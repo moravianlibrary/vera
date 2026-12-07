@@ -17064,7 +17064,10 @@
                 "cs": "Výchozí",
                 "en": "Fallback"
               },
-              "description": "What no Custody rule placed.",
+              "descriptions": {
+                "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                "en": "What no Custody rule placed."
+              },
               "isFallback": true
             },
             {
@@ -17074,7 +17077,9 @@
                 "cs": "Periodika",
                 "en": "Periodicals"
               },
-              "description": "Serials and newspapers, by material type.",
+              "descriptions": {
+                "en": "Serials and newspapers, by material type."
+              },
               "isFallback": false
             },
             {
@@ -17084,7 +17089,9 @@
                 "cs": "Tisky 19. století",
                 "en": "19th-century prints"
               },
-              "description": "Anything published 1800–1899, from field 260.",
+              "descriptions": {
+                "en": "Anything published 1800–1899, from field 260."
+              },
               "isFallback": false
             },
             {
@@ -17094,7 +17101,9 @@
                 "cs": "Moravica",
                 "en": "Moravica"
               },
-              "description": "Proposals into the Moravica project.",
+              "descriptions": {
+                "en": "Proposals into the Moravica project."
+              },
               "isFallback": false
             }
           ],
@@ -34047,7 +34056,10 @@
                 "cs": "Výchozí",
                 "en": "Fallback"
               },
-              "description": "What no Custody rule placed.",
+              "descriptions": {
+                "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                "en": "What no Custody rule placed."
+              },
               "isFallback": true
             },
             {
@@ -34057,7 +34069,9 @@
                 "cs": "Periodika",
                 "en": "Periodicals"
               },
-              "description": "Serials and newspapers, by material type.",
+              "descriptions": {
+                "en": "Serials and newspapers, by material type."
+              },
               "isFallback": false
             },
             {
@@ -34067,7 +34081,9 @@
                 "cs": "Tisky 19. století",
                 "en": "19th-century prints"
               },
-              "description": "Anything published 1800–1899, from field 260.",
+              "descriptions": {
+                "en": "Anything published 1800–1899, from field 260."
+              },
               "isFallback": false
             },
             {
@@ -34077,7 +34093,9 @@
                 "cs": "Moravica",
                 "en": "Moravica"
               },
-              "description": "Proposals into the Moravica project.",
+              "descriptions": {
+                "en": "Proposals into the Moravica project."
+              },
               "isFallback": false
             }
           ],
@@ -51605,7 +51623,10 @@
                 "cs": "Výchozí",
                 "en": "Fallback"
               },
-              "description": "What no Custody rule placed.",
+              "descriptions": {
+                "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                "en": "What no Custody rule placed."
+              },
               "isFallback": true
             },
             {
@@ -51615,7 +51636,9 @@
                 "cs": "Periodika",
                 "en": "Periodicals"
               },
-              "description": "Serials and newspapers, by material type.",
+              "descriptions": {
+                "en": "Serials and newspapers, by material type."
+              },
               "isFallback": false
             },
             {
@@ -51625,7 +51648,9 @@
                 "cs": "Tisky 19. století",
                 "en": "19th-century prints"
               },
-              "description": "Anything published 1800–1899, from field 260.",
+              "descriptions": {
+                "en": "Anything published 1800–1899, from field 260."
+              },
               "isFallback": false
             },
             {
@@ -51635,7 +51660,9 @@
                 "cs": "Moravica",
                 "en": "Moravica"
               },
-              "description": "Proposals into the Moravica project.",
+              "descriptions": {
+                "en": "Proposals into the Moravica project."
+              },
               "isFallback": false
             }
           ],

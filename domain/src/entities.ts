@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { eventEntrySchema } from "./events";
 import { languageTextSchema } from "./language-text";
-import { namesSchema } from "./names";
+import { namesSchema, textSchema } from "./names";
 import { grantSchema } from "./permissions";
 import { propertyConditionSchema, propertyValuesSchema } from "./properties";
 
@@ -65,7 +65,7 @@ export const requestCustodySchema = z.object({
   id,
   name: z.string(),
   names: namesSchema,
-  description: z.string(),
+  descriptions: textSchema,
   isFallback: z.boolean(),
 });
 export type RequestCustody = z.infer<typeof requestCustodySchema>;

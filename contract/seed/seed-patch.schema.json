@@ -412,8 +412,18 @@
                   }
                 }
               },
-              "description": {
-                "type": "string"
+              "descriptions": {
+                "type": "object",
+                "properties": {
+                  "cs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
               },
               "isShipped": {
                 "type": "boolean"
@@ -556,7 +566,7 @@
               "id",
               "name",
               "names",
-              "description",
+              "descriptions",
               "isShipped",
               "grants",
               "proposalBatchLimit",
@@ -2943,8 +2953,18 @@
                   }
                 }
               },
-              "description": {
-                "type": "string"
+              "descriptions": {
+                "type": "object",
+                "properties": {
+                  "cs": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "en": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
               },
               "isFallback": {
                 "type": "boolean"
@@ -2968,7 +2988,7 @@
               "id",
               "name",
               "names",
-              "description",
+              "descriptions",
               "isFallback",
               "memberIds",
               "groupIds"

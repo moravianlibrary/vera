@@ -8,6 +8,7 @@ import {
   projectsOf,
   requestCustodyOf,
 } from "@vera/domain/access";
+import { textIn } from "@vera/domain/names";
 import { hasPermission } from "@vera/domain/permissions";
 import { useState } from "react";
 import { useSearchParams } from "react-router";
@@ -149,7 +150,7 @@ function rowsOf(
       id: role.id,
       kind: "roles",
       title: role.name,
-      secondary: role.description,
+      secondary: textIn(role.descriptions, i18n.language.startsWith("cs") ? "cs" : "en"),
       third: message("managementRow.grants", { count: role.grants.length }),
       access: `${message("managementRow.holders", { count: holdersOf(index.users, role.id).length })}${role.isShipped ? ` · ${message("managementRow.shipped")}` : ""}`,
     }));
@@ -191,7 +192,7 @@ function rowsOf(
       id: custody.id,
       kind: "custodies",
       title: custody.name,
-      secondary: custody.description,
+      secondary: textIn(custody.descriptions, i18n.language.startsWith("cs") ? "cs" : "en"),
       third: message("managementRow.custodyMembers", {
         direct: custody.memberIds.length,
         groups: custody.groupIds.length,

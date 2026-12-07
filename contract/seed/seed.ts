@@ -29,7 +29,7 @@ import {
 } from "@vera/domain/entities";
 import { eventEntrySchema } from "@vera/domain/events";
 import { languageTextSchema } from "@vera/domain/language-text";
-import { namesSchema } from "@vera/domain/names";
+import { namesSchema, textSchema } from "@vera/domain/names";
 import { proposalItemSchema } from "@vera/domain/plugin-api/input";
 import type { StoredPluginImplementation } from "@vera/domain/plugin-store";
 import {
@@ -139,7 +139,7 @@ const storedRequestCustody = z.strictObject({
   id: entityId,
   name: z.string(),
   names: namesSchema,
-  description: z.string(),
+  descriptions: textSchema,
   isFallback: z.boolean(),
   memberIds: z.array(id),
   groupIds: z.array(id),

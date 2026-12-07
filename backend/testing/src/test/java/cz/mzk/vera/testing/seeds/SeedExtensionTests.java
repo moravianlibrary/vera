@@ -31,9 +31,9 @@ class SeedExtensionTests {
                   "collections": {
                     "users": [],
                     "roles": [
-                      {"id":"reader","name":"Reader","names":{"cs":"Čtenář","en":"Reader"},"description":"reader","isShipped":true,
+                      {"id":"reader","name":"Reader","names":{"cs":"Čtenář","en":"Reader"},"descriptions":{"en":"reader"},"isShipped":true,
                        "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000},
-                      {"id":"admin","name":"Admin","names":{"cs":"Správce","en":"Admin"},"description":"admin","isShipped":true,
+                      {"id":"admin","name":"Admin","names":{"cs":"Správce","en":"Admin"},"descriptions":{"en":"admin"},"isShipped":true,
                        "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000}
                     ],
                     "groups": [
@@ -59,7 +59,7 @@ class SeedExtensionTests {
                       {"id":"00000003-0000-7000-8000-000000000002","name":"Other","description":"other","memberIds":[],"categoryIds":[]}
                     ],
                     "roles": [
-                      {"id":"admin","name":"Changed Admin","names":{"cs":"Změněný správce","en":"Changed Admin"},"description":"admin","isShipped":true,
+                      {"id":"admin","name":"Changed Admin","names":{"cs":"Změněný správce","en":"Changed Admin"},"descriptions":{"en":"admin"},"isShipped":true,
                        "grants":[],"proposalBatchLimit":1,"proposalDailyLimit":1,"listItemLimit":null,"exportRowLimit":1000}
                     ]
                   }

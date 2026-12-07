@@ -7,7 +7,7 @@
 
 import { z } from "zod";
 import { requestCustodySchema, userSchema } from "./entities";
-import { namesSchema } from "./names";
+import { namesSchema, textSchema } from "./names";
 import type { Grant, GrantScope, Permission } from "./permissions";
 import { catalogOrderOf, grantSchema } from "./permissions";
 
@@ -20,7 +20,7 @@ export const roleSchema = z.object({
   id: z.string(),
   name: z.string().min(1),
   names: namesSchema,
-  description: z.string(),
+  descriptions: textSchema,
   // Came with VERA; editable all the same (decided 2026-09-26).
   isShipped: z.boolean(),
   grants: z.array(grantSchema),

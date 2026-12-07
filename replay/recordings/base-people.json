@@ -335,7 +335,10 @@
                 "proposalDailyLimit": 100,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+                "descriptions": {
+                  "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe.",
+                  "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -367,7 +370,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Library staff: the reader grants with a higher daily proposal limit.",
+                "descriptions": {
+                  "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů.",
+                  "en": "Library staff: the reader grants with a higher daily proposal limit."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -399,7 +405,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+                "descriptions": {
+                  "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem.",
+                  "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -455,7 +464,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+                "descriptions": {
+                  "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech.",
+                  "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -579,7 +591,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": 500,
                 "exportRowLimit": 5000,
-                "description": "Plans the work: lists, intentions, projects.",
+                "descriptions": {
+                  "cs": "Plánuje práci: seznamy, záměry a projekty.",
+                  "en": "Plans the work: lists, intentions, projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -743,7 +758,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": null,
-                "description": "Everything, at any scope.",
+                "descriptions": {
+                  "cs": "Všechna oprávnění v každém rozsahu.",
+                  "en": "Everything, at any scope."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -1011,7 +1029,10 @@
                   "cs": "Výchozí",
                   "en": "Fallback"
                 },
-                "description": "What no Custody rule placed.",
+                "descriptions": {
+                  "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                  "en": "What no Custody rule placed."
+                },
                 "isFallback": true,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000003"
@@ -1027,7 +1048,9 @@
                   "cs": "Periodika",
                   "en": "Periodicals"
                 },
-                "description": "Serials and newspapers, by material type.",
+                "descriptions": {
+                  "en": "Serials and newspapers, by material type."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000008"
@@ -1047,7 +1070,9 @@
                   "cs": "Tisky 19. století",
                   "en": "19th-century prints"
                 },
-                "description": "Anything published 1800–1899, from field 260.",
+                "descriptions": {
+                  "en": "Anything published 1800–1899, from field 260."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000001"
@@ -1065,7 +1090,9 @@
                   "cs": "Moravica",
                   "en": "Moravica"
                 },
-                "description": "Proposals into the Moravica project.",
+                "descriptions": {
+                  "en": "Proposals into the Moravica project."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000002"
@@ -3506,7 +3533,7 @@
               "cs": "Záznamová role",
               "en": "Recording Role"
             },
-            "description": "",
+            "descriptions": {},
             "isShipped": false,
             "grants": [],
             "proposalBatchLimit": 10,
@@ -3519,7 +3546,7 @@
               "cs": "Záznamová role",
               "en": "Recording Role"
             },
-            "description": "",
+            "descriptions": {},
             "grants": [],
             "proposalBatchLimit": 10,
             "proposalDailyLimit": 300,
@@ -3603,7 +3630,9 @@
               "cs": "Záznamová role",
               "en": "Recording Role"
             },
-            "description": "Updated.",
+            "descriptions": {
+              "en": "Updated."
+            },
             "isShipped": false,
             "grants": [],
             "proposalBatchLimit": 10,
@@ -3616,7 +3645,9 @@
               "cs": "Záznamová role",
               "en": "Recording Role"
             },
-            "description": "Updated.",
+            "descriptions": {
+              "en": "Updated."
+            },
             "grants": [],
             "proposalBatchLimit": 10,
             "proposalDailyLimit": 300,
@@ -3955,7 +3986,10 @@
                 "proposalDailyLimit": 100,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+                "descriptions": {
+                  "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe.",
+                  "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -3987,7 +4021,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Library staff: the reader grants with a higher daily proposal limit.",
+                "descriptions": {
+                  "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů.",
+                  "en": "Library staff: the reader grants with a higher daily proposal limit."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -4019,7 +4056,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+                "descriptions": {
+                  "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem.",
+                  "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -4075,7 +4115,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+                "descriptions": {
+                  "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech.",
+                  "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -4199,7 +4242,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": 500,
                 "exportRowLimit": 5000,
-                "description": "Plans the work: lists, intentions, projects.",
+                "descriptions": {
+                  "cs": "Plánuje práci: seznamy, záměry a projekty.",
+                  "en": "Plans the work: lists, intentions, projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -4363,7 +4409,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": null,
-                "description": "Everything, at any scope.",
+                "descriptions": {
+                  "cs": "Všechna oprávnění v každém rozsahu.",
+                  "en": "Everything, at any scope."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -4596,7 +4645,9 @@
                   "cs": "Záznamová role",
                   "en": "Recording Role"
                 },
-                "description": "Updated.",
+                "descriptions": {
+                  "en": "Updated."
+                },
                 "isShipped": false,
                 "grants": [],
                 "proposalBatchLimit": 10,
@@ -4646,7 +4697,10 @@
                   "cs": "Výchozí",
                   "en": "Fallback"
                 },
-                "description": "What no Custody rule placed.",
+                "descriptions": {
+                  "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                  "en": "What no Custody rule placed."
+                },
                 "isFallback": true,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000003"
@@ -4662,7 +4716,9 @@
                   "cs": "Periodika",
                   "en": "Periodicals"
                 },
-                "description": "Serials and newspapers, by material type.",
+                "descriptions": {
+                  "en": "Serials and newspapers, by material type."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000008"
@@ -4682,7 +4738,9 @@
                   "cs": "Tisky 19. století",
                   "en": "19th-century prints"
                 },
-                "description": "Anything published 1800–1899, from field 260.",
+                "descriptions": {
+                  "en": "Anything published 1800–1899, from field 260."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000001"
@@ -4700,7 +4758,9 @@
                   "cs": "Moravica",
                   "en": "Moravica"
                 },
-                "description": "Proposals into the Moravica project.",
+                "descriptions": {
+                  "en": "Proposals into the Moravica project."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000002"
@@ -6116,7 +6176,10 @@
                 "proposalDailyLimit": 100,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+                "descriptions": {
+                  "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe.",
+                  "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6148,7 +6211,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Library staff: the reader grants with a higher daily proposal limit.",
+                "descriptions": {
+                  "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů.",
+                  "en": "Library staff: the reader grants with a higher daily proposal limit."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6180,7 +6246,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+                "descriptions": {
+                  "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem.",
+                  "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6236,7 +6305,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+                "descriptions": {
+                  "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech.",
+                  "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6360,7 +6432,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": 500,
                 "exportRowLimit": 5000,
-                "description": "Plans the work: lists, intentions, projects.",
+                "descriptions": {
+                  "cs": "Plánuje práci: seznamy, záměry a projekty.",
+                  "en": "Plans the work: lists, intentions, projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6524,7 +6599,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": null,
-                "description": "Everything, at any scope.",
+                "descriptions": {
+                  "cs": "Všechna oprávnění v každém rozsahu.",
+                  "en": "Everything, at any scope."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -6792,7 +6870,10 @@
                   "cs": "Výchozí",
                   "en": "Fallback"
                 },
-                "description": "What no Custody rule placed.",
+                "descriptions": {
+                  "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                  "en": "What no Custody rule placed."
+                },
                 "isFallback": true,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000003"
@@ -6808,7 +6889,9 @@
                   "cs": "Periodika",
                   "en": "Periodicals"
                 },
-                "description": "Serials and newspapers, by material type.",
+                "descriptions": {
+                  "en": "Serials and newspapers, by material type."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000008"
@@ -6828,7 +6911,9 @@
                   "cs": "Tisky 19. století",
                   "en": "19th-century prints"
                 },
-                "description": "Anything published 1800–1899, from field 260.",
+                "descriptions": {
+                  "en": "Anything published 1800–1899, from field 260."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000001"
@@ -6846,7 +6931,9 @@
                   "cs": "Moravica",
                   "en": "Moravica"
                 },
-                "description": "Proposals into the Moravica project.",
+                "descriptions": {
+                  "en": "Proposals into the Moravica project."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000002"
@@ -8159,7 +8246,7 @@
               "cs": "Záznamová úschova",
               "en": "Recording custody"
             },
-            "description": "",
+            "descriptions": {},
             "name": "Recording custody",
             "isFallback": false,
             "memberIds": [],
@@ -8172,7 +8259,7 @@
               "cs": "Záznamová úschova",
               "en": "Recording custody"
             },
-            "description": ""
+            "descriptions": {}
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -8187,7 +8274,7 @@
               "cs": "Mapy",
               "en": "Maps"
             },
-            "description": "",
+            "descriptions": {},
             "isFallback": false,
             "memberIds": [
               "00000001-0000-7000-8000-000000000001"
@@ -8203,7 +8290,7 @@
               "cs": "Mapy",
               "en": "Maps"
             },
-            "description": ""
+            "descriptions": {}
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -8218,7 +8305,7 @@
               "cs": "Mapy",
               "en": "Maps"
             },
-            "description": "",
+            "descriptions": {},
             "isFallback": false,
             "memberIds": [
               "00000001-0000-7000-8000-000000000001"
@@ -8721,7 +8808,10 @@
                 "proposalDailyLimit": 100,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+                "descriptions": {
+                  "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe.",
+                  "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -8753,7 +8843,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Library staff: the reader grants with a higher daily proposal limit.",
+                "descriptions": {
+                  "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů.",
+                  "en": "Library staff: the reader grants with a higher daily proposal limit."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -8785,7 +8878,10 @@
                 "proposalDailyLimit": 300,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+                "descriptions": {
+                  "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem.",
+                  "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -8841,7 +8937,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": 1000,
-                "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+                "descriptions": {
+                  "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech.",
+                  "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -8965,7 +9064,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": 500,
                 "exportRowLimit": 5000,
-                "description": "Plans the work: lists, intentions, projects.",
+                "descriptions": {
+                  "cs": "Plánuje práci: seznamy, záměry a projekty.",
+                  "en": "Plans the work: lists, intentions, projects."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -9129,7 +9231,10 @@
                 "proposalDailyLimit": null,
                 "listItemLimit": null,
                 "exportRowLimit": null,
-                "description": "Everything, at any scope.",
+                "descriptions": {
+                  "cs": "Všechna oprávnění v každém rozsahu.",
+                  "en": "Everything, at any scope."
+                },
                 "grants": [
                   {
                     "permission": "request.create",
@@ -9404,7 +9509,10 @@
                   "cs": "Výchozí",
                   "en": "Fallback"
                 },
-                "description": "What no Custody rule placed.",
+                "descriptions": {
+                  "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+                  "en": "What no Custody rule placed."
+                },
                 "isFallback": true,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000003"
@@ -9420,7 +9528,9 @@
                   "cs": "Periodika",
                   "en": "Periodicals"
                 },
-                "description": "Serials and newspapers, by material type.",
+                "descriptions": {
+                  "en": "Serials and newspapers, by material type."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000008"
@@ -9440,7 +9550,9 @@
                   "cs": "Moravica",
                   "en": "Moravica"
                 },
-                "description": "Proposals into the Moravica project.",
+                "descriptions": {
+                  "en": "Proposals into the Moravica project."
+                },
                 "isFallback": false,
                 "memberIds": [
                   "00000001-0000-7000-8000-000000000002"
@@ -9459,7 +9571,7 @@
                   "cs": "Záznamová úschova",
                   "en": "Recording custody"
                 },
-                "description": "",
+                "descriptions": {},
                 "name": "Recording custody",
                 "isFallback": false,
                 "memberIds": [],
@@ -10514,7 +10626,7 @@
               "cs": "Záznamová role",
               "en": "Recording Role"
             },
-            "description": "",
+            "descriptions": {},
             "grants": [
               {
                 "permission": "restriction.overrule",
@@ -10741,7 +10853,9 @@
               "cs": "Periodika",
               "en": "Periodicals"
             },
-            "description": "duplicate"
+            "descriptions": {
+              "en": "duplicate"
+            }
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -10763,7 +10877,7 @@
               "cs": "Záznamová úschova",
               "en": "Recording custody"
             },
-            "description": ""
+            "descriptions": {}
           },
           "as": "00000001-0000-7000-8000-000000000005"
         },
@@ -10777,7 +10891,9 @@
               "cs": "Periodika",
               "en": "Periodicals"
             },
-            "description": "duplicate"
+            "descriptions": {
+              "en": "duplicate"
+            }
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -10791,7 +10907,7 @@
               "cs": "Přejmenováno",
               "en": "Renamed fallback"
             },
-            "description": ""
+            "descriptions": {}
           },
           "as": "00000001-0000-7000-8000-000000000003"
         },
@@ -10813,7 +10929,7 @@
               "cs": "Záznamová úschova",
               "en": "Recording custody"
             },
-            "description": ""
+            "descriptions": {}
           },
           "as": "00000001-0000-7000-8000-000000000005"
         },

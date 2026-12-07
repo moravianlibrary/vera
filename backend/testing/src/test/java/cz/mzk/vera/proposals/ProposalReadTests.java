@@ -421,7 +421,7 @@ class ProposalReadTests {
                 .set(ROLES.ID, id)
                 .set(ROLES.NAME, id)
                 .set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"" + id + "\"}"))
-                .set(ROLES.DESCRIPTION, "Test proposal limits")
+                .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}"))
                 .set(ROLES.IS_SHIPPED, false)
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, batchLimit)
                 .set(ROLES.PROPOSAL_DAILY_LIMIT, dailyLimit)

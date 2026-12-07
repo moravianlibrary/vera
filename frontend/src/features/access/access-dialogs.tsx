@@ -11,7 +11,7 @@ import type { AccessIndex, CustodyDraft, LocalAccount, RecordDraft } from "@vera
 import { identityLinkSchema, localAccountSchema, recordDraftSchema } from "@vera/contract/access";
 import type { AccessGroup, AccessUser, CustodyRecord, Role } from "@vera/domain/access";
 import { heldRoleIdsOf, requestReachOf } from "@vera/domain/access";
-import { namesToSave } from "@vera/domain/names";
+import { namesToSave, textIn, textsToSave } from "@vera/domain/names";
 import { useId } from "react";
 import { z } from "zod";
 import {
@@ -87,7 +87,10 @@ const custodyEditorSchema = z.object({
       message: t("watchlist.nameRequired"),
       path: ["cs"],
     }),
-  description: z.string().trim(),
+  descriptions: z.object({
+    cs: z.string().trim().min(1).optional(),
+    en: z.string().trim().min(1).optional(),
+  }),
 });
 
 interface DialogProps {
@@ -185,9 +188,9 @@ function RoleOption({ role }: { role: Role }) {
       <b className="font-medium">{role.name}</b>{" "}
       <span className="text-muted-foreground">
         —{" "}
-        {role.description === ""
+        {textIn(role.descriptions, i18n.language.startsWith("cs") ? "cs" : "en") === ""
           ? t("dialog.grantCount", { count: role.grants.length })
-          : role.description}
+          : textIn(role.descriptions, i18n.language.startsWith("cs") ? "cs" : "en")}
       </span>
     </span>
   );
@@ -719,7 +722,7 @@ export function CustodyEditorDialog({
       schema={custodyEditorSchema}
       defaultValues={{
         names: custody?.names ?? { [language]: "" },
-        description: custody?.description ?? "",
+        descriptions: custody?.descriptions ?? {},
       }}
       submitLabel={custody === null ? t("dialog.createCustody") : t("dialog.save")}
       fieldOf={(refusal) =>
@@ -728,7 +731,11 @@ export function CustodyEditorDialog({
           : null
       }
       onSubmit={async (draft) => {
-        const result = await save.run({ ...draft, names: namesToSave(draft.names) });
+        const result = await save.run({
+          ...draft,
+          names: namesToSave(draft.names),
+          descriptions: textsToSave(draft.descriptions),
+        });
         if (result.isDone) {
           onSaved(
             custody === null
@@ -758,9 +765,15 @@ export function CustodyEditorDialog({
               form.formState.errors.names?.cs?.message ?? form.formState.errors.names?.en?.message
             }
           />
-          <Field id={`${id}-description`} label={t("dialog.custodyCoverage")}>
-            <Input id={`${id}-description`} {...form.register("description")} />
-          </Field>
+          <NamesField
+            id={`${id}-description`}
+            label={t("dialog.custodyCoverage")}
+            valueKind="description"
+            names={form.watch("descriptions")}
+            onChange={(descriptions) =>
+              form.setValue("descriptions", descriptions, { shouldDirty: true })
+            }
+          />
           <p className="text-xs text-muted-foreground">
             {custody === null
               ? t("dialog.custodyRuleNeeded")

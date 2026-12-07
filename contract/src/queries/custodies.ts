@@ -27,7 +27,7 @@ export function custodyRecordOf(
     id: string;
     name: string;
     names: { cs?: string; en?: string };
-    description: string;
+    descriptions: { cs?: string; en?: string };
     isFallback: boolean;
     memberIds: readonly string[];
     groupIds: readonly string[];

@@ -29,6 +29,7 @@ import {
   requestCustodyOf,
   requestReachOf,
 } from "@vera/domain/access";
+import { textIn } from "@vera/domain/names";
 import type { GrantScope, Permission } from "@vera/domain/permissions";
 import { byCatalogOrder, catalogEntryOf, permissionGroups } from "@vera/domain/permissions";
 import type { ReactNode } from "react";
@@ -581,6 +582,7 @@ export function RoleRecord({
   role,
 }: RecordProps & { role: Role }) {
   const { t } = useTranslation("access");
+  const description = textIn(role.descriptions, i18n.language.startsWith("cs") ? "cs" : "en");
   const holders = holdersOf(index.users, role.id);
   const included = includedRolesOf(index.roles, role);
   const mappings = mappingsOf(index.identityInstances, role.id);
@@ -594,10 +596,10 @@ export function RoleRecord({
       }
       sub={
         <>
-          {role.description}
+          {description}
           {included.length > 0 && (
             <>
-              {role.description !== "" && " · "}
+              {description !== "" && " · "}
               {t("record.includesEverything")}{" "}
               {included.map((other, position) => (
                 <span key={other.id}>
@@ -780,6 +782,7 @@ export function CustodyRecordView({
   custody,
 }: RecordProps & { custody: CustodyRecord }) {
   const { t } = useTranslation("access");
+  const description = textIn(custody.descriptions, i18n.language.startsWith("cs") ? "cs" : "en");
   const members = custodyMembersOf(custody, index.groups);
   const placedProposals = index.proposals.filter((proposal) =>
     proposal.custodyIds.includes(custody.id),
@@ -796,8 +799,8 @@ export function CustodyRecordView({
       }
       sub={
         <>
-          {custody.description}
-          {custody.description !== "" && " · "}
+          {description}
+          {description !== "" && " · "}
           <Link to={`/requests?custody=${encodeURIComponent(custody.id)}`} className={linkClass}>
             {t("record.openProposalCount", { count: custody.openCount })}
           </Link>

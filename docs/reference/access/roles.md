@@ -3,6 +3,7 @@
 A role is a named bundle of grants ([permissions](permissions.md)), with proposal and list limits.
 VERA ships six roles. They are ordinary roles: editable, deletable, and nothing marks them
 apart from roles created later except that they came with the installation.
+Names and descriptions are stored in each language the library uses.
 
 ## The rules
 

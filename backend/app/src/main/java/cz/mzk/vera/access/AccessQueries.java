@@ -105,7 +105,7 @@ public class AccessQueries {
                 Map<String, Object> custody = new LinkedHashMap<>();
                 custody.put("id", id);
                 putNames(custody, row.getNames().data());
-                custody.put("description", row.getDescription());
+                custody.put("descriptions", json.readTree(row.getDescriptions().data()));
                 custody.put("isFallback", row.getIsFallback());
                 custody.put("memberIds", dsl.select(REQUEST_CUSTODY_MEMBERS.USER_ID)
                     .from(REQUEST_CUSTODY_MEMBERS).where(REQUEST_CUSTODY_MEMBERS.CUSTODY_ID.eq(id))
@@ -346,7 +346,7 @@ public class AccessQueries {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", role.getId());
         putNames(result, role.getNames().data());
-        result.put("description", role.getDescription());
+        result.put("descriptions", json.readTree(role.getDescriptions().data()));
         result.put("isShipped", role.getIsShipped());
         result.put("grants", dsl.selectFrom(ROLE_GRANTS).where(ROLE_GRANTS.ROLE_ID.eq(roleId))
             .orderBy(ROLE_GRANTS.POSITION)
@@ -372,7 +372,7 @@ public class AccessQueries {
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("id", row.getId());
             putNames(result, row.getNames().data());
-            result.put("description", row.getDescription());
+            result.put("descriptions", json.readTree(row.getDescriptions().data()));
             result.put("isShipped", row.getIsShipped());
             result.put("grants", grantsByRole.getOrDefault(row.getId(), List.of()));
             result.put("proposalBatchLimit", row.getProposalBatchLimit());
@@ -410,7 +410,7 @@ public class AccessQueries {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", custody.getId());
         putNames(result, custody.getNames().data());
-        result.put("description", custody.getDescription());
+        result.put("descriptions", json.readTree(custody.getDescriptions().data()));
         result.put("isFallback", custody.getIsFallback());
         result.put("memberIds", dsl.select(REQUEST_CUSTODY_MEMBERS.USER_ID)
                 .from(REQUEST_CUSTODY_MEMBERS).where(REQUEST_CUSTODY_MEMBERS.CUSTODY_ID.eq(custodyId))

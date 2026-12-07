@@ -912,7 +912,9 @@ export default {
           path: "/api/access/roles/reader",
           requestBody: {
             names: { cs: "Čtenář", en: "Reader" },
-            description: "Proposes and follows their own requests. Holds only self-scoped grants.",
+            descriptions: {
+              en: "Proposes and follows their own requests. Holds only self-scoped grants.",
+            },
             grants: [
               { permission: "request.create", scope: null },
               { permission: "request.read_mine", scope: null },

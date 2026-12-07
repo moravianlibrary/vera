@@ -360,7 +360,7 @@ public class RequestQueries {
                             property.getValue().asString()));
                     custody.put("name", Names.nameIn(values, RequestLanguage.current()));
                     custody.put("names", names);
-                    custody.put("description", row.getDescription());
+                    custody.put("descriptions", json.readTree(row.getDescriptions().data()));
                     custody.put("isFallback", row.getIsFallback());
                     return custody;
                 });

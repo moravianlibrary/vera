@@ -8628,7 +8628,9 @@
               "cs": "Čtenář",
               "en": "Reader"
             },
-            "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+            "descriptions": {
+              "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+            },
             "grants": [
               {
                 "permission": "request.create",
@@ -8658,7 +8660,9 @@
             "proposalDailyLimit": 2,
             "listItemLimit": null,
             "exportRowLimit": null,
-            "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
+            "descriptions": {
+              "en": "Proposes and follows their own requests. Holds only self-scoped grants."
+            },
             "grants": [
               {
                 "permission": "request.create",

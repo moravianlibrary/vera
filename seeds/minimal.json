@@ -36,7 +36,6 @@
           "cs": "Čtenář",
           "en": "Reader"
         },
-        "description": "Asks for documents.",
         "isShipped": true,
         "grants": [
           {
@@ -51,7 +50,10 @@
         "proposalBatchLimit": 10,
         "proposalDailyLimit": 20,
         "listItemLimit": null,
-        "exportRowLimit": 1000
+        "exportRowLimit": 1000,
+        "descriptions": {
+          "en": "Asks for documents."
+        }
       },
       {
         "id": "curator",
@@ -60,7 +62,6 @@
           "cs": "Kurátor",
           "en": "Curator"
         },
-        "description": "Decides requests in custody.",
         "isShipped": true,
         "grants": [
           {
@@ -75,7 +76,10 @@
         "proposalBatchLimit": null,
         "proposalDailyLimit": null,
         "listItemLimit": null,
-        "exportRowLimit": 1000
+        "exportRowLimit": 1000,
+        "descriptions": {
+          "en": "Decides requests in custody."
+        }
       }
     ],
     "userAccess": {

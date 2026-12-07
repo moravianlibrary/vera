@@ -40,6 +40,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-07
 
+- **L124:** Roles and request custodies had single-language descriptions, so VERA's own English
+  seed text appeared on Czech screens. Descriptions are now stored, edited and shown in each
+  language; existing text remains English, and new installations ship Czech and English text.
+
 - **L123:** the ClickStack chart could not configure ClickHouse's system log tables or console-only
   logging, set MongoDB resources, or support the chart's storage and volume needs. Helm now runs
   ClickHouse, MongoDB, HyperDX and the collector from VERA's own templates, with shared Compose

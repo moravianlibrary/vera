@@ -467,7 +467,7 @@ class DocumentReadTests {
     private void grant(String userId, String roleId, String permission, String scope) {
         dsl.insertInto(ROLES).set(ROLES.ID, roleId).set(ROLES.NAME, roleId)
             .set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"" + roleId + "\"}"))
-            .set(ROLES.DESCRIPTION, "test role").set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 100)
+            .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}")).set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 100)
             .execute();
         dsl.insertInto(ROLE_GRANTS).set(ROLE_GRANTS.ROLE_ID, roleId).set(ROLE_GRANTS.POSITION, 0)
             .set(ROLE_GRANTS.PERMISSION, permission).set(ROLE_GRANTS.SCOPE, scope).execute();

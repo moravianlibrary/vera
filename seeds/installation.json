@@ -10,7 +10,6 @@
         "proposalDailyLimit": 100,
         "listItemLimit": null,
         "exportRowLimit": 1000,
-        "description": "Proposes and follows their own requests. Holds only self-scoped grants.",
         "grants": [
           {
             "permission": "request.create",
@@ -34,7 +33,11 @@
           "cs": "Čtenář",
           "en": "reader"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Proposes and follows their own requests. Holds only self-scoped grants.",
+          "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe."
+        }
       },
       {
         "id": "staff",
@@ -42,7 +45,6 @@
         "proposalDailyLimit": 300,
         "listItemLimit": null,
         "exportRowLimit": 1000,
-        "description": "Library staff: the reader grants with a higher daily proposal limit.",
         "grants": [
           {
             "permission": "request.create",
@@ -66,7 +68,11 @@
           "cs": "Zaměstnanec",
           "en": "staff"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Library staff: the reader grants with a higher daily proposal limit.",
+          "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů."
+        }
       },
       {
         "id": "project-user",
@@ -74,7 +80,6 @@
         "proposalDailyLimit": 300,
         "listItemLimit": null,
         "exportRowLimit": 1000,
-        "description": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
         "grants": [
           {
             "permission": "request.create",
@@ -122,7 +127,11 @@
           "cs": "Projektový pracovník",
           "en": "project-user"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+          "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem."
+        }
       },
       {
         "id": "curator",
@@ -130,7 +139,6 @@
         "proposalDailyLimit": null,
         "listItemLimit": null,
         "exportRowLimit": 1000,
-        "description": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
         "grants": [
           {
             "permission": "request.create",
@@ -246,7 +254,11 @@
           "cs": "Kurátor",
           "en": "curator"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+          "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech."
+        }
       },
       {
         "id": "dig-curator",
@@ -254,7 +266,6 @@
         "proposalDailyLimit": null,
         "listItemLimit": 500,
         "exportRowLimit": 5000,
-        "description": "Plans the work: lists, intentions, projects.",
         "grants": [
           {
             "permission": "request.create",
@@ -402,7 +413,11 @@
           "cs": "Digitalizační kurátor",
           "en": "dig-curator"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Plans the work: lists, intentions, projects.",
+          "cs": "Plánuje práci: seznamy, záměry a projekty."
+        }
       },
       {
         "id": "admin",
@@ -410,7 +425,6 @@
         "proposalDailyLimit": null,
         "listItemLimit": null,
         "exportRowLimit": null,
-        "description": "Everything, at any scope.",
         "grants": [
           {
             "permission": "request.create",
@@ -626,7 +640,11 @@
           "cs": "Správce",
           "en": "admin"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {
+          "en": "Everything, at any scope.",
+          "cs": "Všechna oprávnění v každém rozsahu."
+        }
       }
     ],
     "userAccess": {},
@@ -641,10 +659,13 @@
           "cs": "Výchozí",
           "en": "Fallback"
         },
-        "description": "What no Custody rule placed.",
         "isFallback": true,
         "memberIds": [],
-        "groupIds": []
+        "groupIds": [],
+        "descriptions": {
+          "en": "What no Custody rule placed.",
+          "cs": "Žádosti, které nezařadilo žádné pravidlo správy."
+        }
       }
     ],
     "taskRetention": {
@@ -669,7 +690,10 @@
           },
           "settings": {
             "kind": "Identity",
-            "labels": { "cs": "Přihlásit se účtem VERA", "en": "Log in with a VERA account" },
+            "labels": {
+              "cs": "Přihlásit se účtem VERA",
+              "en": "Log in with a VERA account"
+            },
             "order": 1,
             "userIdClaim": "username",
             "defaultRoleId": "reader",
@@ -767,13 +791,19 @@
       "instances": [
         {
           "id": "ff000010-0000-7000-8000-000000000046",
-          "names": { "cs": "Pro skenování", "en": "For scanning" },
+          "names": {
+            "cs": "Pro skenování",
+            "en": "For scanning"
+          },
           "configuration": {
             "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
             "headings": "Shelf mark,Barcode,Title,Pages",
             "options": "sort=iteration.shelfMark"
           },
-          "settings": { "kind": "ExportProfile", "records": ["listMembers"] },
+          "settings": {
+            "kind": "ExportProfile",
+            "records": ["listMembers"]
+          },
           "triggers": ["OnDemand"],
           "isEnabled": true
         }
@@ -784,7 +814,10 @@
       "instances": [
         {
           "id": "ff000010-0000-7000-8000-000000000047",
-          "names": { "cs": "Přehled", "en": "Overview" },
+          "names": {
+            "cs": "Přehled",
+            "en": "Overview"
+          },
           "configuration": {
             "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
             "headings": "Title,Category,Priority,Project,Status,Pages,List",

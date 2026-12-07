@@ -12,6 +12,7 @@ import static org.jooq.impl.DSL.max;
 
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.Names;
+import cz.mzk.vera.domain.Texts;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
@@ -48,6 +49,7 @@ class AccessCustodyCommands {
 
     @Transactional
     ActResult create(Caller caller, Draft body) {
+        Map<String, String> descriptions = Texts.toSave(body.descriptions());
         if (taken(body.names(), null)) {
             return ActResult.nameTaken(legacyName(body.names()));
         }
@@ -59,12 +61,12 @@ class AccessCustodyCommands {
         dsl.insertInto(REQUEST_CUSTODIES).set(REQUEST_CUSTODIES.ID, id)
                 .set(REQUEST_CUSTODIES.NAME, legacyName(body.names()))
                 .set(REQUEST_CUSTODIES.NAMES, JSONB.valueOf(json.valueToTree(body.names()).toString()))
-                .set(REQUEST_CUSTODIES.DESCRIPTION, body.description())
+                .set(REQUEST_CUSTODIES.DESCRIPTIONS, JSONB.valueOf(json.valueToTree(descriptions).toString()))
                 .set(REQUEST_CUSTODIES.IS_FALLBACK, false)
                 .set(REQUEST_CUSTODIES.POSITION, position).execute();
         events.recordAct(EventCode.CUSTODY_CREATED, "custody", id, caller, List.of(
                 EventChanges.change("name", null, legacyName(body.names())),
-                EventChanges.change("description", null, body.description())));
+                EventChanges.change("descriptions", null, descriptions)));
         return ActResult.ok(queries.custody(id));
     }
 
@@ -75,6 +77,7 @@ class AccessCustodyCommands {
             return ActResult.unknown("custody");
         }
         String name = legacyName(body.names());
+        Map<String, String> descriptions = Texts.toSave(body.descriptions());
         if (Boolean.TRUE.equals(before.get("isFallback"))
                 && !json.valueToTree(body.names()).equals(before.get("names"))) {
             return ActResult.refused(422, "The fallback keeps its name", "access.fallback");
@@ -87,12 +90,12 @@ class AccessCustodyCommands {
             changes.add(EventChanges.change("name", before.get("name"),
                     Names.nameIn(body.names(), RequestLanguage.current())));
         }
-        if (!before.get("description").equals(body.description())) {
-            changes.add(EventChanges.change("description", before.get("description"), body.description()));
+        if (!json.valueToTree(descriptions).equals(before.get("descriptions"))) {
+            changes.add(EventChanges.change("descriptions", before.get("descriptions"), descriptions));
         }
         dsl.update(REQUEST_CUSTODIES).set(REQUEST_CUSTODIES.NAME, name)
                 .set(REQUEST_CUSTODIES.NAMES, JSONB.valueOf(json.valueToTree(body.names()).toString()))
-                .set(REQUEST_CUSTODIES.DESCRIPTION, body.description())
+                .set(REQUEST_CUSTODIES.DESCRIPTIONS, JSONB.valueOf(json.valueToTree(descriptions).toString()))
                 .where(REQUEST_CUSTODIES.ID.eq(id)).execute();
         if (!changes.isEmpty()) {
             events.recordAct(EventCode.CUSTODY_CHANGED, "custody", id, caller, changes);
@@ -172,5 +175,5 @@ class AccessCustodyCommands {
         return names.getOrDefault("en", names.get("cs"));
     }
 
-    record Draft(Map<String, String> names, String description) {}
+    record Draft(Map<String, String> names, Map<String, String> descriptions) {}
 }

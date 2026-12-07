@@ -21,6 +21,7 @@ interface NamesFieldProps {
   disabled?: boolean;
   // Enter in either name, where a form moves on without a submit button.
   onEnter?: () => void;
+  valueKind?: "name" | "description";
 }
 
 export function NamesField({
@@ -32,6 +33,7 @@ export function NamesField({
   autoFocus,
   disabled,
   onEnter,
+  valueKind = "name",
 }: NamesFieldProps) {
   const { t } = useTranslation("common");
   const language = i18n.language.startsWith("cs") ? "cs" : "en";
@@ -71,7 +73,15 @@ export function NamesField({
       {showOther ? (
         <div className="grid gap-1.5">
           <Label htmlFor={`${id}-${otherId}`}>
-            {t(other === "en" ? "names.english" : "names.czech")}
+            {t(
+              valueKind === "name"
+                ? other === "en"
+                  ? "names.english"
+                  : "names.czech"
+                : other === "en"
+                  ? "names.descriptionEnglish"
+                  : "names.descriptionCzech",
+            )}
           </Label>
           <Input
             ref={otherInput}
@@ -94,7 +104,15 @@ export function NamesField({
             setShowOther(true);
           }}
         >
-          {t(other === "en" ? "names.addEnglish" : "names.addCzech")}
+          {t(
+            valueKind === "name"
+              ? other === "en"
+                ? "names.addEnglish"
+                : "names.addCzech"
+              : other === "en"
+                ? "names.addEnglishDescription"
+                : "names.addCzechDescription",
+          )}
         </Button>
       )}
     </div>

@@ -20,7 +20,7 @@ import {
 import { categorySchema, watchlistSchema } from "@vera/domain/entities";
 import { grantSchema } from "@vera/domain/permissions";
 import { z } from "zod";
-import { namesSchema } from "./user-settings";
+import { namesSchema, textSchema } from "./user-settings";
 
 export const accessProposalSchema = z.object({
   id: z.uuid(),
@@ -65,7 +65,7 @@ const nameField = z.string().trim().min(1, "Give it a name");
 export const roleDraftSchema = z
   .object({
     names: namesSchema,
-    description: z.string().trim(),
+    descriptions: textSchema,
     grants: z.array(grantSchema),
     proposalBatchLimit: z.int32().nonnegative().nullable(),
     proposalDailyLimit: z.int32().nonnegative().nullable(),
@@ -86,7 +86,7 @@ export type RecordDraft = z.infer<typeof recordDraftSchema>;
 export const requestCustodyDraftSchema = z
   .object({
     names: namesSchema,
-    description: z.string().trim(),
+    descriptions: textSchema,
   })
   .strict();
 

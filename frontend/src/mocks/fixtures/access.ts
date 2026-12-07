@@ -13,7 +13,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: 100,
     listItemLimit: null,
     exportRowLimit: 1000,
-    description: "Proposes and follows their own requests. Holds only self-scoped grants.",
+    descriptions: {
+      cs: "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe.",
+      en: "Proposes and follows their own requests. Holds only self-scoped grants.",
+    },
     grants: [
       {
         permission: "request.create",
@@ -39,7 +42,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: 300,
     listItemLimit: null,
     exportRowLimit: 1000,
-    description: "Library staff: the reader grants with a higher daily proposal limit.",
+    descriptions: {
+      cs: "Oprávnění čtenáře s vyšším denním limitem návrhů.",
+      en: "Library staff: the reader grants with a higher daily proposal limit.",
+    },
     grants: [
       {
         permission: "request.create",
@@ -67,8 +73,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: 300,
     listItemLimit: null,
     exportRowLimit: 1000,
-    description:
-      "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+    descriptions: {
+      cs: "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem.",
+      en: "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+    },
     grants: [
       { permission: "request.create", scope: null },
       { permission: "request.read_mine", scope: "project" },
@@ -88,8 +96,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: null,
     listItemLimit: null,
     exportRowLimit: 1000,
-    description:
-      "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+    descriptions: {
+      cs: "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech.",
+      en: "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+    },
     grants: [
       {
         permission: "request.create",
@@ -207,7 +217,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: null,
     listItemLimit: 500,
     exportRowLimit: 5000,
-    description: "Plans the work: lists, intentions, projects.",
+    descriptions: {
+      cs: "Plánuje práci: seznamy, záměry a projekty.",
+      en: "Plans the work: lists, intentions, projects.",
+    },
     grants: [
       {
         permission: "request.create",
@@ -315,7 +328,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
     proposalDailyLimit: null,
     listItemLimit: null,
     exportRowLimit: null,
-    description: "Everything, at any scope.",
+    descriptions: {
+      cs: "Všechna oprávnění v každém rozsahu.",
+      en: "Everything, at any scope.",
+    },
     grants: [
       {
         permission: "request.create",

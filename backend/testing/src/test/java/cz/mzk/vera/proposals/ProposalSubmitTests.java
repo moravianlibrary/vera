@@ -612,7 +612,7 @@ class ProposalSubmitTests {
         dsl.deleteFrom(USER_MAPPED_ROLES).where(USER_MAPPED_ROLES.USER_ID.eq(userId)).execute();
         dsl.insertInto(ROLES).set(ROLES.ID, "submit-limit").set(ROLES.NAME, "submit-limit")
                 .set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"submit-limit\"}"))
-                .set(ROLES.DESCRIPTION, "Proposal test").set(ROLES.IS_SHIPPED, false)
+                .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}")).set(ROLES.IS_SHIPPED, false)
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, batchLimit).set(ROLES.PROPOSAL_DAILY_LIMIT, dailyLimit)
                 .set(ROLES.POSITION, 100).execute();
         dsl.insertInto(ROLE_GRANTS).set(ROLE_GRANTS.ROLE_ID, "submit-limit")

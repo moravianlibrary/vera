@@ -21,7 +21,7 @@ const user = {
 };
 const role = {
   names: { cs: "Záznamová role", en: "Recording Role" },
-  description: "",
+  descriptions: {},
   grants: [],
   proposalBatchLimit: 10,
   proposalDailyLimit: 300,
@@ -29,7 +29,7 @@ const role = {
   exportRowLimit: null,
 };
 const record = { name: "Recording record", description: "" };
-const custody = { names: { cs: "Záznamová úschova", en: "Recording custody" }, description: "" };
+const custody = { names: { cs: "Záznamová úschova", en: "Recording custody" }, descriptions: {} };
 export default {
   seed: "base",
   moment: "2026-06-25T08:40:00.000Z",
@@ -69,7 +69,7 @@ export default {
           as: "admin",
           method: "PUT",
           path: "/api/access/roles/recording-role",
-          requestBody: { ...role, description: "Updated." },
+          requestBody: { ...role, descriptions: { en: "Updated." } },
           compare: "body",
         },
         { as: "admin", method: "GET", path: "/api/access", compare: "body" },
@@ -403,7 +403,10 @@ export default {
           as: "admin",
           method: "POST",
           path: "/api/access/custodies",
-          requestBody: { names: { cs: "Periodika", en: "Periodicals" }, description: "duplicate" },
+          requestBody: {
+            names: { cs: "Periodika", en: "Periodicals" },
+            descriptions: { en: "duplicate" },
+          },
           compare: "code",
         },
         {
@@ -424,14 +427,17 @@ export default {
           as: "admin",
           method: "PUT",
           path: "/api/access/custodies/00000004-0000-7000-8000-000000000002",
-          requestBody: { names: { cs: "Periodika", en: "Periodicals" }, description: "duplicate" },
+          requestBody: {
+            names: { cs: "Periodika", en: "Periodicals" },
+            descriptions: { en: "duplicate" },
+          },
           compare: "code",
         },
         {
           as: "admin",
           method: "PUT",
           path: "/api/access/custodies/00000004-0000-7000-8000-000000000000",
-          requestBody: { names: { cs: "Přejmenováno", en: "Renamed fallback" }, description: "" },
+          requestBody: { names: { cs: "Přejmenováno", en: "Renamed fallback" }, descriptions: {} },
           compare: "code",
         },
         {

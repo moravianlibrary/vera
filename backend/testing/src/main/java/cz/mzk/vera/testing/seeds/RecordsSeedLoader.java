@@ -379,7 +379,7 @@ class RecordsSeedLoader {
                     .set(REQUEST_CUSTODIES.ID, id)
                     .set(REQUEST_CUSTODIES.NAME, string(row, "name"))
                     .set(REQUEST_CUSTODIES.NAMES, JSONB.valueOf(namesJson(row)))
-                    .set(REQUEST_CUSTODIES.DESCRIPTION, string(row, "description"))
+                    .set(REQUEST_CUSTODIES.DESCRIPTIONS, JSONB.valueOf(row.path("descriptions").toString()))
                     .set(REQUEST_CUSTODIES.IS_FALLBACK, row.path("isFallback").asBoolean())
                     .set(REQUEST_CUSTODIES.POSITION, position++)
                     .execute();

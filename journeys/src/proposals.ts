@@ -84,7 +84,7 @@ export async function setDailyLimit(
     roles: {
       id: string;
       names: Record<string, string>;
-      description: string;
+      descriptions: Record<string, string>;
       grants: unknown[];
       proposalBatchLimit: number;
       proposalDailyLimit: number;
@@ -97,7 +97,7 @@ export async function setDailyLimit(
   const saved = await admin.put(`/api/access/roles/${role.id}`, {
     data: {
       names: role.names,
-      description: role.description,
+      descriptions: role.descriptions,
       grants: role.grants,
       proposalBatchLimit: role.proposalBatchLimit,
       proposalDailyLimit,

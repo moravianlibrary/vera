@@ -1,14 +1,14 @@
 import { z } from "zod";
 
-export const namesSchema = z
-  .object({
-    cs: z.string().trim().min(1).optional(),
-    en: z.string().trim().min(1).optional(),
-  })
-  .refine(
-    (names) => names.cs !== undefined || names.en !== undefined,
-    "Give it a name in at least one language",
-  );
+export const textSchema = z.object({
+  cs: z.string().trim().min(1).optional(),
+  en: z.string().trim().min(1).optional(),
+});
+
+export const namesSchema = textSchema.refine(
+  (names) => names.cs !== undefined || names.en !== undefined,
+  "Give it a name in at least one language",
+);
 
 export type Names = z.infer<typeof namesSchema>;
 
@@ -36,6 +36,15 @@ export function namesAfterEdit(names: Names, language: "cs" | "en", value: strin
 export function namesToSave(names: Names): Names {
   const cs = names.cs?.trim();
   const en = names.en?.trim();
+  return {
+    ...(cs ? { cs } : {}),
+    ...(en ? { en } : {}),
+  };
+}
+
+export function textsToSave(texts: z.infer<typeof textSchema>): z.infer<typeof textSchema> {
+  const cs = texts.cs?.trim();
+  const en = texts.en?.trim();
   return {
     ...(cs ? { cs } : {}),
     ...(en ? { en } : {}),

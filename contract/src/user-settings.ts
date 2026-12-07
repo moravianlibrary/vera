@@ -4,11 +4,11 @@
 
 import { categoryTreeValues } from "@vera/domain/categories";
 import { watchlistViewSchema } from "@vera/domain/entities";
-import { nameIn, namesSchema } from "@vera/domain/names";
+import { nameIn, namesSchema, textSchema } from "@vera/domain/names";
 import { z } from "zod";
 
 export type { Names } from "@vera/domain/names";
-export { nameIn, namesSchema };
+export { nameIn, namesSchema, textSchema };
 
 // The boards whose sections a person opens and closes (G-COMP-5).
 export const sectionBoards = ["projects", "intentions"] as const;

@@ -17,7 +17,7 @@ import {
   roleChangeReachOf,
   roleNameOf,
 } from "@vera/domain/access";
-import { namesToSave } from "@vera/domain/names";
+import { namesToSave, textsToSave } from "@vera/domain/names";
 import type { CatalogScope, Grant, Permission } from "@vera/domain/permissions";
 import {
   byCatalogOrder,
@@ -90,7 +90,7 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
             ...role.names,
             ...(isCopy ? { [language]: `${role.names[language] ?? role.name}-copy` } : {}),
           },
-    description: role?.description ?? "",
+    descriptions: role?.descriptions ?? {},
     grants: role?.grants ?? [],
     proposalBatchLimit: role === null ? 10 : role.proposalBatchLimit,
     proposalDailyLimit: role === null ? 300 : role.proposalDailyLimit,
@@ -99,7 +99,20 @@ export function RoleEditorDialog({ isOpen, onClose, index, source, onSaved }: Ro
   };
   const save = useActionMutation({
     call: (draft: RoleDraft) =>
-      isNew || role === null ? createRole(draft) : saveRole({ roleId: role.id, draft }),
+      isNew || role === null
+        ? createRole({
+            ...draft,
+            names: namesToSave(draft.names),
+            descriptions: textsToSave(draft.descriptions),
+          })
+        : saveRole({
+            roleId: role.id,
+            draft: {
+              ...draft,
+              names: namesToSave(draft.names),
+              descriptions: textsToSave(draft.descriptions),
+            },
+          }),
     invalidates: accessInvalidations,
     refusalTexts,
   });
@@ -341,11 +354,12 @@ function RoleFields({
           onChange={(names) => onChange({ ...draft, names })}
         />
         <div className="grid gap-1.5">
-          <Label htmlFor={`${id}-description`}>{t("role.purpose")}</Label>
-          <Input
+          <NamesField
             id={`${id}-description`}
-            value={draft.description}
-            onChange={(event) => onChange({ ...draft, description: event.target.value })}
+            label={t("role.purpose")}
+            valueKind="description"
+            names={draft.descriptions}
+            onChange={(descriptions) => onChange({ ...draft, descriptions })}
           />
         </div>
       </div>

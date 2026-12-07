@@ -37,7 +37,8 @@ own subtree; at `any`, every category.
 #### ACCESS-request-custody
 
 A request custody is a named set of people and groups who look after proposals before
-approval. Its members are people (never agents) or groups.
+approval. Its members are people (never agents) or groups. Names and descriptions are stored in
+each language the library uses.
 
 #### ACCESS-membership-not-capability
 

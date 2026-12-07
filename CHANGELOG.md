@@ -9,6 +9,9 @@ All notable changes to this project are documented here.
 - The Helm chart runs HyperDX, ClickHouse, MongoDB and the collector itself. The `clickstack.*`
   and `global.storageClassName` values are gone; configure the stack under `observability.*`.
   An existing install starts with empty telemetry and should delete its `vera-clickstack-*` claims.
+- Roles and request custodies are described in each language; existing descriptions are kept as
+  English. New installations include Czech and English descriptions for the shipped roles and
+  fallback custody.
 
 ### Added
 

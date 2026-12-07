@@ -20,7 +20,7 @@ export default {
           path: "/api/access/roles",
           requestBody: {
             names: { cs: "Kurátor map", en: "Maps Curator" },
-            description: "Maps only.",
+            descriptions: { en: "Maps only." },
             grants: [],
             proposalBatchLimit: 10,
             proposalDailyLimit: 300,
@@ -35,7 +35,7 @@ export default {
           path: "/api/access/roles/maps-curator",
           requestBody: {
             names: { cs: "Kurátor map", en: "Maps Curator" },
-            description: "Updated.",
+            descriptions: { en: "Updated." },
             grants: [],
             proposalBatchLimit: 10,
             proposalDailyLimit: 300,
@@ -50,7 +50,7 @@ export default {
           path: "/api/access/roles",
           requestBody: {
             names: { cs: "Specialista map", en: "Maps Specialist" },
-            description: "",
+            descriptions: {},
             grants: [
               { permission: "iteration.publish", scope: "custody" },
               { permission: "iteration.read", scope: "project" },
@@ -68,7 +68,7 @@ export default {
           path: "/api/access/roles/curator",
           requestBody: {
             names: { cs: "Čtenář", en: "Reader" },
-            description: "",
+            descriptions: {},
             grants: [],
             proposalBatchLimit: 10,
             proposalDailyLimit: 300,
@@ -83,7 +83,7 @@ export default {
           path: "/api/access/roles/curator",
           requestBody: {
             names: { cs: "Kurátor", en: "Curator" },
-            description: "",
+            descriptions: {},
             grants: [
               { permission: "iteration.publish", scope: "custody" },
               { permission: "iteration.read", scope: "project" },
@@ -102,7 +102,7 @@ export default {
           path: "/api/access/roles",
           requestBody: {
             names: { cs: "Čtenář", en: "Reader" },
-            description: "",
+            descriptions: {},
             grants: [],
             proposalBatchLimit: 10,
             proposalDailyLimit: 300,
@@ -117,7 +117,7 @@ export default {
           path: "/api/access/roles/admin",
           requestBody: {
             names: { cs: "Správci", en: "Administrators" },
-            description: "",
+            descriptions: {},
             grants: [],
             proposalBatchLimit: 10,
             proposalDailyLimit: 300,

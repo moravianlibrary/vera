@@ -108,10 +108,10 @@ class ApiBoundaryTests {
     void refusesCustodyWithoutNameAndRoleWithoutGrants() {
         String cookie = openU3Session();
         client.post().uri("/api/access/custodies").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
-                .body("{\"description\":\"\"}").exchange().expectStatus().isEqualTo(422)
+                .body("{\"descriptions\":{}}").exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.errors[0].pointer").isEqualTo("/names");
         client.post().uri("/api/access/roles").header("Cookie", cookie).contentType(MediaType.APPLICATION_JSON)
-                .body("{\"names\":{\"en\":\"Empty\"},\"description\":\"\","
+                .body("{\"names\":{\"en\":\"Empty\"},\"descriptions\":{},"
                         + "\"proposalBatchLimit\":null,\"proposalDailyLimit\":null}")
                 .exchange().expectStatus().isEqualTo(422).expectBody()
                 .jsonPath("$.errors[0].pointer").isEqualTo("/grants");
@@ -129,9 +129,9 @@ class ApiBoundaryTests {
         expectInvalidBody("/api/iterations/00000018-0000-7000-8000-000000000011/page-count",
                 "POST", cookie, "{\"pages\":1e308}");
         expectInvalidBody("/api/access/custodies/00000004-0000-7000-8000-000000000001", "PUT", cookie,
-                "{\"names\":{\"en\":\"x\"},\"description\":\"\",\"\":1}");
+                "{\"names\":{\"en\":\"x\"},\"descriptions\":{},\"\":1}");
         expectInvalidBody("/api/access/roles/admin", "PUT", cookie,
-                "{\"names\":{\"en\":\"x\"},\"description\":\"\",\"grants\":[],"
+                "{\"names\":{\"en\":\"x\"},\"descriptions\":{},\"grants\":[],"
                         + "\"proposalBatchLimit\":null,\"proposalDailyLimit\":null,\"\":1}");
     }
 

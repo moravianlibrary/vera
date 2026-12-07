@@ -90,7 +90,6 @@
         "proposalDailyLimit": null,
         "listItemLimit": 500,
         "exportRowLimit": 5000,
-        "description": "Plans the work: lists, intentions, projects.",
         "grants": [
           {
             "permission": "request.create",
@@ -246,7 +245,8 @@
           "cs": "Digitalizační kurátor",
           "en": "dig-curator"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {"cs": "Plánuje práci: seznamy, záměry a projekty.", "en": "Plans the work: lists, intentions, projects."}
       },
       {
         "id": "admin",
@@ -254,7 +254,6 @@
         "proposalDailyLimit": null,
         "listItemLimit": null,
         "exportRowLimit": null,
-        "description": "Everything, at any scope.",
         "grants": [
           {
             "permission": "request.create",
@@ -478,7 +477,8 @@
           "cs": "Správce",
           "en": "admin"
         },
-        "isShipped": true
+        "isShipped": true,
+        "descriptions": {"cs": "Všechna oprávnění v každém rozsahu.", "en": "Everything, at any scope."}
       }
     ],
     "userAccess": {
@@ -1834,10 +1834,10 @@
           "cs": "Výchozí",
           "en": "Fallback"
         },
-        "description": "What no Custody rule placed.",
         "isFallback": true,
         "memberIds": ["00000001-0000-7000-8000-000000000003"],
-        "groupIds": []
+        "groupIds": [],
+        "descriptions": {"cs": "Žádosti, které nezařadilo žádné pravidlo správy.", "en": "What no Custody rule placed."}
       },
       {
         "id": "00000004-0000-7000-8000-000000000001",
@@ -1846,10 +1846,12 @@
           "cs": "Periodika",
           "en": "Periodicals"
         },
-        "description": "Serials and newspapers, by material type.",
         "isFallback": false,
         "memberIds": ["00000001-0000-7000-8000-000000000008"],
-        "groupIds": ["00000003-0000-7000-8000-000000000001"]
+        "groupIds": ["00000003-0000-7000-8000-000000000001"],
+        "descriptions": {
+          "en": "Serials and newspapers, by material type."
+        }
       },
       {
         "id": "00000004-0000-7000-8000-000000000002",
@@ -1858,10 +1860,12 @@
           "cs": "Tisky 19. století",
           "en": "19th-century prints"
         },
-        "description": "Anything published 1800–1899, from field 260.",
         "isFallback": false,
         "memberIds": ["00000001-0000-7000-8000-000000000001"],
-        "groupIds": []
+        "groupIds": [],
+        "descriptions": {
+          "en": "Anything published 1800–1899, from field 260."
+        }
       },
       {
         "id": "00000004-0000-7000-8000-000000000003",
@@ -1870,10 +1874,12 @@
           "cs": "Moravica",
           "en": "Moravica"
         },
-        "description": "Proposals into the Moravica project.",
         "isFallback": false,
         "memberIds": ["00000001-0000-7000-8000-000000000002"],
-        "groupIds": ["00000003-0000-7000-8000-000000000002"]
+        "groupIds": ["00000003-0000-7000-8000-000000000002"],
+        "descriptions": {
+          "en": "Proposals into the Moravica project."
+        }
       }
     ],
     "documents": [
@@ -15665,7 +15671,10 @@
         "lastRunAt": null,
         "version": "1.0.0",
         "isEnabled": true,
-        "settings": { "kind": "ExportProfile", "records": ["listMembers"] },
+        "settings": {
+          "kind": "ExportProfile",
+          "records": ["listMembers"]
+        },
         "createdBy": "00000001-0000-7000-8000-000000000003",
         "isDeleted": false
       },

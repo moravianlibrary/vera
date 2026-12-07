@@ -112,9 +112,9 @@ class DatabaseTests {
         dsl.insertInto(USERS).set(USERS.ID, "00000001-0000-7000-8000-000000000010").set(USERS.NAME, "Ada")
                 .set(USERS.KIND, "person").set(USERS.POSITION, 20).execute();
         dsl.insertInto(ROLES).set(ROLES.ID, "event-admin-role").set(ROLES.NAME, "Administrator").set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"Administrator\"}"))
-                .set(ROLES.DESCRIPTION, "Staff").set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 20).execute();
+                .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}")).set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 20).execute();
         dsl.insertInto(ROLES).set(ROLES.ID, "reader").set(ROLES.NAME, "Reader").set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"Reader\"}"))
-                .set(ROLES.DESCRIPTION, "Read only").set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 21).execute();
+                .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}")).set(ROLES.IS_SHIPPED, false).set(ROLES.POSITION, 21).execute();
         dsl.insertInto(USERS).set(USERS.ID, "00000001-0000-7000-8000-000000000011").set(USERS.NAME, "Rory")
                 .set(USERS.KIND, "person").set(USERS.POSITION, 21).execute();
         dsl.insertInto(USER_HAND_ROLES)
@@ -160,7 +160,7 @@ class DatabaseTests {
         dsl.insertInto(USERS).set(USERS.ID, "00000001-0000-7000-8000-000000000001").set(USERS.NAME, "Ada")
                 .set(USERS.KIND, "person").set(USERS.POSITION, 0).execute();
         dsl.insertInto(ROLES).set(ROLES.ID, "r1").set(ROLES.NAME, "Reader").set(ROLES.NAMES, JSONB.valueOf("{\"en\":\"Reader\"}"))
-                .set(ROLES.DESCRIPTION, "Can read").set(ROLES.IS_SHIPPED, false)
+                .set(ROLES.DESCRIPTIONS, org.jooq.JSONB.valueOf("{}")).set(ROLES.IS_SHIPPED, false)
                 .set(ROLES.POSITION, 0).execute();
         dsl.insertInto(ROLE_GRANTS).set(ROLE_GRANTS.ROLE_ID, "r1").set(ROLE_GRANTS.POSITION, 1)
                 .set(ROLE_GRANTS.PERMISSION, "request.read").set(ROLE_GRANTS.SCOPE, "any")

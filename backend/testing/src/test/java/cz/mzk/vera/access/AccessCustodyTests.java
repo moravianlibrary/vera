@@ -44,12 +44,12 @@ class AccessCustodyTests {
     void createsChangesAndAddsCustodyMembersWithAuditRows() {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/access/custodies").header("Cookie", cookie)
-                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "description", "Review"))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "descriptions", Map.of("en", "Review")))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.id").value(value -> assertThat(value.toString()).matches("[0-9a-f-]{36}"));
         String custodyId = jdbc.queryForObject("SELECT id::text FROM request_custodies WHERE name='New desk'", String.class);
         client.put().uri("/api/access/custodies/" + custodyId).header("Cookie", cookie)
-                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "description", "Updated"))
-                .exchange().expectStatus().isOk().expectBody().jsonPath("$.description").isEqualTo("Updated");
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "New desk"), "descriptions", Map.of("en", "Updated")))
+                .exchange().expectStatus().isOk().expectBody().jsonPath("$.descriptions.en").isEqualTo("Updated");
         client.put().uri("/api/access/custodies/" + custodyId + "/members").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("userIds", java.util.List.of("00000001-0000-7000-8000-000000000001"), "groupIds", java.util.List.of("00000003-0000-7000-8000-000000000001")))
@@ -63,7 +63,7 @@ class AccessCustodyTests {
     void refusesFallbackRenameAndDeleteAndReportsUnknownImpact() {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         client.put().uri("/api/access/custodies/00000004-0000-7000-8000-000000000000").header("Cookie", cookie)
-                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "Changed"), "description", ""))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "Changed"), "descriptions", Map.of()))
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("access.fallback");
         client.delete().uri("/api/access/custodies/00000004-0000-7000-8000-000000000000").header("Cookie", cookie)
                 .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code").isEqualTo("access.fallback");
@@ -95,7 +95,7 @@ class AccessCustodyTests {
     @Test
     void deniesCustodyChangesToPersonWithoutAccessManage() {
         client.post().uri("/api/access/custodies").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
-                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "No"), "description", ""))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("names", Map.of("en", "No"), "descriptions", Map.of()))
                 .exchange().expectStatus().isForbidden();
     }
 
@@ -104,12 +104,12 @@ class AccessCustodyTests {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/access/custodies").header("Cookie", cookie)
                 .header("Accept-Language", "cs").contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("names", Map.of("cs", "Nová kontrola", "en", "New review"), "description", ""))
+                .body(Map.of("names", Map.of("cs", "Nová kontrola", "en", "New review"), "descriptions", Map.of()))
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.name").isEqualTo("Nová kontrola")
                 .jsonPath("$.names.en").isEqualTo("New review");
         client.post().uri("/api/access/custodies").header("Cookie", cookie)
                 .contentType(MediaType.APPLICATION_JSON)
-                .body(Map.of("names", Map.of("cs", "Nová kontrola", "en", "Different"), "description", ""))
+                .body(Map.of("names", Map.of("cs", "Nová kontrola", "en", "Different"), "descriptions", Map.of()))
                 .exchange().expectStatus().isEqualTo(409);
     }
 

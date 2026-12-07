@@ -181,7 +181,7 @@ function roleLimitsTable(): string {
     "|---|---|---|---|---|",
     ...roles.map(
       (role) =>
-        `| \`${role.name}\` | ${role.description} | ${limitText(role.proposalBatchLimit)} | ${limitText(role.proposalDailyLimit)} | ${role.grants.some((grant) => grant.permission === "list.create") ? limitText(role.listItemLimit) : "—"} |`,
+        `| \`${role.name}\` | ${role.descriptions.en ?? ""} | ${limitText(role.proposalBatchLimit)} | ${limitText(role.proposalDailyLimit)} | ${role.grants.some((grant) => grant.permission === "list.create") ? limitText(role.listItemLimit) : "—"} |`,
     ),
   ].join("\n");
 }

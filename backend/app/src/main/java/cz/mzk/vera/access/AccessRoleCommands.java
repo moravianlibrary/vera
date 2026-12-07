@@ -11,6 +11,7 @@ import static org.jooq.impl.DSL.trueCondition;
 
 import cz.mzk.vera.domain.access.Access;
 import cz.mzk.vera.domain.Names;
+import cz.mzk.vera.domain.Texts;
 import cz.mzk.vera.domain.access.Grant;
 import cz.mzk.vera.domain.access.MappedRole;
 import cz.mzk.vera.domain.access.Role;
@@ -62,6 +63,7 @@ class AccessRoleCommands {
             return invalid;
         }
         String name = legacyName(body.names());
+        Map<String, String> descriptions = Texts.toSave(body.descriptions());
         if (taken(body.names(), null)) {
             return ActResult.nameTaken(name);
         }
@@ -76,7 +78,7 @@ class AccessRoleCommands {
                 .set(ROLES.ID, id)
                 .set(ROLES.NAME, name)
                 .set(ROLES.NAMES, JSONB.valueOf(json.valueToTree(body.names()).toString()))
-                .set(ROLES.DESCRIPTION, body.description())
+                .set(ROLES.DESCRIPTIONS, JSONB.valueOf(json.valueToTree(descriptions).toString()))
                 .set(ROLES.IS_SHIPPED, false)
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, body.proposalBatchLimit())
                 .set(ROLES.PROPOSAL_DAILY_LIMIT, body.proposalDailyLimit())
@@ -87,7 +89,7 @@ class AccessRoleCommands {
         insertGrants(id, body.grants());
         events.recordAct(EventCode.ROLE_CREATED, "role", id, caller, List.of(
                 EventChanges.change("name", null, name),
-                EventChanges.change("description", null, body.description()),
+                EventChanges.change("descriptions", null, descriptions),
                 EventChanges.change("grants", List.of(), body.grants()),
                 EventChanges.change("proposalBatchLimit", null, body.proposalBatchLimit()),
                 EventChanges.change("proposalDailyLimit", null, body.proposalDailyLimit()),
@@ -107,6 +109,7 @@ class AccessRoleCommands {
             return invalid;
         }
         String name = legacyName(body.names());
+        Map<String, String> descriptions = Texts.toSave(body.descriptions());
         if (taken(body.names(), id)) {
             return ActResult.nameTaken(name);
         }
@@ -120,14 +123,14 @@ class AccessRoleCommands {
         Map<String, Object> updated = new LinkedHashMap<>(old);
         updated.put("name", nameIn(body.names()));
         updated.put("names", json.valueToTree(body.names()));
-        updated.put("description", body.description());
+        updated.put("descriptions", json.valueToTree(descriptions));
         updated.put("grants", body.grants());
         updated.put("proposalBatchLimit", body.proposalBatchLimit());
         updated.put("proposalDailyLimit", body.proposalDailyLimit());
         updated.put("listItemLimit", body.listItemLimit());
         updated.put("exportRowLimit", body.exportRowLimit());
         List<Map<String, Object>> changes = new ArrayList<>();
-        for (String field : List.of("name", "description", "grants", "proposalBatchLimit", "proposalDailyLimit", "listItemLimit", "exportRowLimit")) {
+        for (String field : List.of("name", "descriptions", "grants", "proposalBatchLimit", "proposalDailyLimit", "listItemLimit", "exportRowLimit")) {
             if (!Objects.equals(old.get(field), updated.get(field))) {
                 changes.add(EventChanges.change(field, old.get(field), updated.get(field)));
             }
@@ -135,7 +138,7 @@ class AccessRoleCommands {
         dsl.update(ROLES)
                 .set(ROLES.NAME, name)
                 .set(ROLES.NAMES, JSONB.valueOf(json.valueToTree(body.names()).toString()))
-                .set(ROLES.DESCRIPTION, body.description())
+                .set(ROLES.DESCRIPTIONS, JSONB.valueOf(json.valueToTree(descriptions).toString()))
                 .set(ROLES.PROPOSAL_BATCH_LIMIT, body.proposalBatchLimit())
                 .set(ROLES.PROPOSAL_DAILY_LIMIT, body.proposalDailyLimit())
                 .set(ROLES.LIST_ITEM_LIMIT, body.listItemLimit())
@@ -146,7 +149,7 @@ class AccessRoleCommands {
         insertGrants(id, body.grants());
         if (!changes.isEmpty()) {
             boolean renamed = changes.stream().allMatch(change ->
-                    List.of("name", "description").contains(change.get("field")));
+                    List.of("name", "descriptions").contains(change.get("field")));
             events.recordAct(renamed ? EventCode.ROLE_RENAMED : EventCode.ROLE_PERMISSIONS_CHANGED,
                     "role", id, caller, changes);
         }
@@ -233,6 +236,6 @@ class AccessRoleCommands {
         }
     }
 
-    record Draft(Map<String, String> names, String description, List<Grant> grants,
+    record Draft(Map<String, String> names, Map<String, String> descriptions, List<Grant> grants,
             Integer proposalBatchLimit, Integer proposalDailyLimit, Integer listItemLimit, Integer exportRowLimit) {}
 }

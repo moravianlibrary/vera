@@ -67,7 +67,7 @@ public class InstallationCollectionsWriter {
                     .set(ROLES.ID, roleId)
                     .set(ROLES.NAME, string(role, "name"))
                     .set(ROLES.NAMES, JSONB.valueOf(namesJson(role)))
-                    .set(ROLES.DESCRIPTION, string(role, "description"))
+                    .set(ROLES.DESCRIPTIONS, JSONB.valueOf(role.path("descriptions").toString()))
                     .set(ROLES.IS_SHIPPED, role.path("isShipped").asBoolean())
                     .set(ROLES.PROPOSAL_BATCH_LIMIT, nullableInteger(role, "proposalBatchLimit"))
                     .set(ROLES.PROPOSAL_DAILY_LIMIT, nullableInteger(role, "proposalDailyLimit"))
@@ -177,7 +177,7 @@ public class InstallationCollectionsWriter {
             transaction.insertInto(REQUEST_CUSTODIES).set(REQUEST_CUSTODIES.ID, id)
                     .set(REQUEST_CUSTODIES.NAME, string(custody, "name"))
                     .set(REQUEST_CUSTODIES.NAMES, JSONB.valueOf(namesJson(custody)))
-                    .set(REQUEST_CUSTODIES.DESCRIPTION, string(custody, "description"))
+                    .set(REQUEST_CUSTODIES.DESCRIPTIONS, JSONB.valueOf(custody.path("descriptions").toString()))
                     .set(REQUEST_CUSTODIES.IS_FALLBACK, custody.path("isFallback").asBoolean())
                     .set(REQUEST_CUSTODIES.POSITION, custodyPosition++).execute();
             int memberPosition = 0;
