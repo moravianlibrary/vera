@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The ClickHouse retention Job is named after what it runs: under Argo CD every version rendered
+  the same name, and a changed Job could not be applied.
+
 ## [1.0.0-rc4] - 2026-12-07
 
 ### Changed

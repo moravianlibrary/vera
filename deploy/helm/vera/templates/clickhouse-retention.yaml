@@ -1,6 +1,7 @@
 {{- if .Values.observability.enabled }}
 # OBS-retention; OBS-audit-delivery: once the collector has made its tables, audit records kept for
-# ever and client usage 13 months (files/retention.sql). A Job per release revision; safe to rerun.
+# ever and client usage 13 months (files/retention.sql). A Job per content, safe to rerun: a pod
+# template cannot change, and helm template (Argo CD) always renders revision 1.
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -17,7 +18,7 @@ data:
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: {{ .Release.Name }}-clickhouse-retention-{{ .Release.Revision }}
+  name: {{ .Release.Name }}-clickhouse-retention-{{ printf "%s%s%s%s" (.Files.Get "files/retention.sh") (.Files.Get "files/retention.sql") .Values.observability.clickhouse.image .Values.observability.clickhouse.user | sha256sum | trunc 8 }}
   labels:
     app.kubernetes.io/name: vera-clickhouse-retention
     app.kubernetes.io/instance: {{ .Release.Name }}
