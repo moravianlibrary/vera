@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc4] - 2026-12-07
+
 ### Changed
 
 - The Helm chart runs HyperDX, ClickHouse, MongoDB and the collector itself. The `clickstack.*`
