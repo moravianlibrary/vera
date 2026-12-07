@@ -218,6 +218,12 @@ export default {
         {
           as: "admin",
           method: "POST",
+          path: "/api/notification-preferences/expired-recording-token/stop-watchlist",
+          compare: "code",
+        },
+        {
+          as: "admin",
+          method: "POST",
           path: "/api/proposals/photo",
           form: { photo: { photoBytes: 4, fileName: "photo.jpg" } },
           compare: "body",

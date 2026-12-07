@@ -169,7 +169,6 @@ These conventions describe the backend at step 7. Each item points to its source
   them; the test profile supplies them. Public links use `web.PublicUrl`; secrets are never logged
   (`backend/app/src/main/java/cz/mzk/vera/pluginhost/PluginSignatures.java`,
   `backend/app/src/main/java/cz/mzk/vera/watchlists/RealPushSender.java`,
-  `backend/app/src/main/java/cz/mzk/vera/watchlists/WatchlistManageLinks.java`,
   `backend/app/src/main/java/cz/mzk/vera/web/PublicUrl.java`,
   `backend/testing/src/main/resources/application-test.yaml`).
 - **Test delivery doubles:** under the test profile, the capturing push sender and fake delivery

@@ -47,7 +47,7 @@ function render() {
     )
     .join(
       "",
-    )}<h2>Secrets to fill</h2><ul>${["VERA_DB_PASSWORD", "VERA_FIRST_ADMIN_PASSWORD", "VERA_WATCHLIST_LINK_KEY"].map((x) => `<li>${x} — ${active === "Bare metal" ? "vera.env" : active === "Docker Compose" ? ".env" : "Kubernetes Secret"}: leave blank here, then fill with <code>openssl rand -base64 32</code>. Use a password of at least 12 characters.</li>`).join("")}</ul></section>`;
+    )}<h2>Secrets to fill</h2><ul>${["VERA_DB_PASSWORD", "VERA_FIRST_ADMIN_PASSWORD"].map((x) => `<li>${x} — ${active === "Bare metal" ? "vera.env" : active === "Docker Compose" ? ".env" : "Kubernetes Secret"}: leave blank here, then fill with <code>openssl rand -base64 32</code>. Use a password of at least 12 characters.</li>`).join("")}</ul></section>`;
   app.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-key]").forEach((el) => {
     if (el.dataset.key === "smtp.tls") el.value = profile.smtp.tls;
     el.addEventListener("change", () => {

@@ -188,7 +188,53 @@ class AccountTests {
                 .exchange().expectStatus().isOk().expectBody().jsonPath("$.notifications.doNotSend").isEqualTo(true)
                 .jsonPath("$.notifications.hooks['00000020-0000-7000-8000-000000000001']").isEqualTo(false);
         client.get().uri("/api/notification-preferences/{token}", token).exchange()
-                .expectStatus().isOk().expectBody().jsonPath("$.notifications.hooks['00000020-0000-7000-8000-000000000001']").isEqualTo(false);
+                .expectStatus().isOk().expectBody().jsonPath("$.notifications.hooks['00000020-0000-7000-8000-000000000001']").isEqualTo(false)
+                .jsonPath("$.focusedHookId").isEqualTo("00000020-0000-7000-8000-000000000001")
+                .jsonPath("$.focusedWatchlistId").isEqualTo(null);
+    }
+
+    @Test
+    void watchlistTokenChangesGlobalChoicesAndStopsItsWatchlist() {
+        String watchlistId = "ff000026-0000-7000-8000-10322b9e2b33";
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String token = "watchlist-notification-token";
+        jdbc.update("INSERT INTO notification_tokens(token_hash,user_id,hook_id,watchlist_id,created_at,expires_at) "
+                + "VALUES (?,?,NULL,?,?,?)", SessionFilter.hashOf(token), userId, watchlistId,
+                OffsetDateTime.parse("2026-01-01T00:00:00Z"), OffsetDateTime.parse("2099-01-01T00:00:00Z"));
+        client.get().uri("/api/notification-preferences/{token}", token).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.focusedHookId").isEqualTo(null)
+                .jsonPath("$.focusedWatchlistId").isEqualTo(watchlistId)
+                .jsonPath("$.focusedWatchlistName").exists()
+                .jsonPath("$.channels[0].id").exists();
+        client.patch().uri("/api/notification-preferences/{token}", token)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"notifications\":{\"doNotSend\":false,\"hooks\":{},"
+                        + "\"channelsOff\":[\"00000010-0000-7000-8000-000000000016\",\"foreign\"],"
+                        + "\"noHookEmail\":true}}")
+                .exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.notifications.channelsOff[0]").isEqualTo("00000010-0000-7000-8000-000000000016")
+                .jsonPath("$.notifications.channelsOff.length()").isEqualTo(1)
+                .jsonPath("$.notifications.noHookEmail").isEqualTo(true);
+        client.post().uri("/api/notification-preferences/{token}/stop-watchlist", token).exchange()
+                .expectStatus().isOk().expectBody().jsonPath("$.focusedWatchlistId").isEqualTo(watchlistId);
+        assertThat(jdbc.queryForObject("SELECT push FROM watchlist_viewers WHERE user_id=? AND watchlist_id=?",
+                Boolean.class, userId, watchlistId)).isFalse();
+        assertThat(jdbc.queryForObject("SELECT NOT EXISTS (SELECT 1 FROM watchlist_viewers v "
+                + "CROSS JOIN LATERAL jsonb_each(v.channels) channel WHERE v.user_id=? AND v.watchlist_id=? "
+                + "AND channel.value->>'isOn'='true')", Boolean.class, userId, watchlistId)).isTrue();
+    }
+
+    @Test
+    void digestTokenHasNoFocusAndCannotStopWatchlist() {
+        String token = "digest-notification-token";
+        jdbc.update("INSERT INTO notification_tokens(token_hash,user_id,hook_id,created_at,expires_at) VALUES (?,?,NULL,?,?)",
+                SessionFilter.hashOf(token), "00000001-0000-7000-8000-000000000003",
+                OffsetDateTime.parse("2026-01-01T00:00:00Z"), OffsetDateTime.parse("2099-01-01T00:00:00Z"));
+        client.get().uri("/api/notification-preferences/{token}", token).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.focusedHookId").isEqualTo(null)
+                .jsonPath("$.focusedWatchlistId").isEqualTo(null);
+        client.post().uri("/api/notification-preferences/{token}/stop-watchlist", token).exchange()
+                .expectStatus().isNotFound();
     }
 
     @Test

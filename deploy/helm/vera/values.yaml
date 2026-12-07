@@ -236,7 +236,6 @@ vera:
     # Supply these through a private values file, or use vera.existingSecret.
     firstAdminEmail: ""
     firstAdminPassword: ""
-    watchlistLinkKey: ""
     pushVapidPublicKey: ""
     pushVapidPrivateKey: ""
     pushSubject: ""

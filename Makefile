@@ -369,7 +369,7 @@ obs-up: obs-cluster ## Install or upgrade the local observability stack (HyperDX
 
 # ─── The local deployment: VERA as production runs it, in the k3d cluster ───
 # OBS=1 adds the observability stack (ClickHouse alone wants about 2 GB). The first administrator's
-# password and the watchlist link key are made once and kept in .deploy-local.env.
+# password is made once and kept in .deploy-local.env.
 OBS ?= 0
 DEPLOY_ENV := .deploy-local.env
 
@@ -377,7 +377,7 @@ deploy-local: obs-cluster images images-import ## Install VERA into the local k3
 	@test -f $(DEPLOY_ENV) || { \
 		echo "ADMIN_EMAIL=admin@vera.localhost"; \
 		echo "ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')"; \
-		echo "LINK_KEY=$$(head -c 32 /dev/urandom | base64)"; } > $(DEPLOY_ENV)
+		} > $(DEPLOY_ENV)
 	helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts \
 		--namespace cnpg-system --create-namespace --kube-context $(OBS_CONTEXT) --wait
 	helm dependency build deploy/helm/vera
@@ -386,7 +386,6 @@ deploy-local: obs-cluster images images-import ## Install VERA into the local k3
 		--set observability.enabled=$(if $(filter 1,$(OBS)),true,false) \
 		--set vera.allowTestPluginKey=true \
 		--set vera.secret.firstAdminEmail="$$ADMIN_EMAIL" --set vera.secret.firstAdminPassword="$$ADMIN_PASSWORD" \
-		--set vera.secret.watchlistLinkKey="$$LINK_KEY" \
 		$${OTEL_KEY:+--set observability.ingestionKey="$$OTEL_KEY"} --wait --timeout 15m
 	@# CoreDNS reads the keycloak.localhost rewrite (coredns-custom) when it restarts.
 	kubectl --context $(OBS_CONTEXT) -n kube-system rollout restart deployment coredns
@@ -420,7 +419,6 @@ compose-env: ## Create the local Compose environment file if it is missing
 		sed -e "s|^VERA_FIRST_ADMIN_EMAIL=.*|VERA_FIRST_ADMIN_EMAIL=admin@vera.localhost|" \
 			-e "s|^VERA_FIRST_ADMIN_PASSWORD=.*|VERA_FIRST_ADMIN_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
 			-e "s|^VERA_DB_PASSWORD=.*|VERA_DB_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
-			-e "s|^VERA_WATCHLIST_LINK_KEY=.*|VERA_WATCHLIST_LINK_KEY=$$(head -c 32 /dev/urandom | base64 | tr -d '/+=')|" \
 			-e "s|^CLICKHOUSE_PASSWORD=.*|CLICKHOUSE_PASSWORD=$$(head -c 18 /dev/urandom | base64 | tr -d '/+=')|" \
 			$(COMPOSE_DIR)/.env.example > $(COMPOSE_DIR)/.env; \
 		sed -i 's|^VERA_PLUGIN_ALLOW_TEST_KEY=.*|VERA_PLUGIN_ALLOW_TEST_KEY=true|' $(COMPOSE_DIR)/.env; }

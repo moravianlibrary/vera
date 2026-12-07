@@ -6,6 +6,10 @@
       "type": "string",
       "const": "vera.hook/1"
     },
+    "manageUrl": {
+      "type": "string",
+      "format": "uri"
+    },
     "hook": {
       "type": "object",
       "properties": {

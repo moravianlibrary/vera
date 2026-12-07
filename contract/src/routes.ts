@@ -152,6 +152,10 @@ export function notificationPreferencePath(token: string): string {
   return `${apiRoutes.notificationPreferences}/${encodeURIComponent(token)}`;
 }
 
+export function stopWatchlistNotificationPath(token: string): string {
+  return `${notificationPreferencePath(token)}/stop-watchlist`;
+}
+
 export function requestRoute(documentId: string): string {
   return `${apiRoutes.requests}/${encodeURIComponent(documentId)}`;
 }

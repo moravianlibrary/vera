@@ -11,6 +11,7 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 
 import cz.mzk.vera.account.IdentityClaims;
+import cz.mzk.vera.account.NotificationLinks;
 import cz.mzk.vera.account.WatchlistChannels;
 import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.session.Caller;
@@ -61,11 +62,11 @@ final class WatchlistsController {
     private final Jobs jobs;
     private final WatchlistChannels channels;
     private final IdentityClaims claims;
-    private final WatchlistManageLinks links;
+    private final NotificationLinks links;
 
     WatchlistsController(DSLContext dsl, WatchlistQueries queries, HeldAccessQueries held,
             ObjectMapper mapper, Clock clock, PropertyDefinitions propertyDefinitions,
-            Jobs jobs, WatchlistChannels channels, IdentityClaims claims, WatchlistManageLinks links) {
+            Jobs jobs, WatchlistChannels channels, IdentityClaims claims, NotificationLinks links) {
         this.dsl = dsl;
         this.queries = queries;
         this.held = held;
@@ -390,7 +391,7 @@ final class WatchlistsController {
                 jobs.enqueue(dsl, "watchlist.notice", clock.instant(), Map.of(
                         "userId", userId, "watchlistId", watchlistId, "channelId", channelId,
                         "recipient", recipient, "name", name, "reason", reason,
-                        "manageUrl", "/api/watchlists/manage?token=" + links.issue(userId, watchlistId)));
+                        "manageUrl", links.issue(dsl, userId, null, watchlistId)));
             }
         }
     }

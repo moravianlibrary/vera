@@ -6,13 +6,19 @@ import type {
   PublicNotificationPreferences,
 } from "@vera/contract/notification-preferences";
 import { publicNotificationPreferencesSchema } from "@vera/contract/notification-preferences";
-import { notificationPreferencePath } from "@vera/contract/routes";
-import { getJson, patchJson } from "@/api/http";
+import { notificationPreferencePath, stopWatchlistNotificationPath } from "@vera/contract/routes";
+import { getJson, patchJson, postJson } from "@/api/http";
 
 export function getPublicNotificationPreferences(
   token: string,
 ): Promise<PublicNotificationPreferences> {
   return getJson(notificationPreferencePath(token), publicNotificationPreferencesSchema);
+}
+
+export function stopPublicWatchlistNotifications(
+  token: string,
+): Promise<PublicNotificationPreferences> {
+  return postJson(stopWatchlistNotificationPath(token), {}, publicNotificationPreferencesSchema);
 }
 
 export function updatePublicNotificationPreferences(

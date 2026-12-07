@@ -1110,6 +1110,14 @@ export const endpoints = {
     response: publicNotificationPreferencesSchema,
     codes: ["notification.link_expired"],
   }),
+  notificationPreferenceStopWatchlist: spec({
+    method: "POST",
+    path: `${apiRoutes.notificationPreferences}/:token/stop-watchlist`,
+    summary: "Stops watchlist notifications from a public notification link.",
+    params: z.object({ token: z.string() }),
+    response: publicNotificationPreferencesSchema,
+    codes: ["notification.link_expired"],
+  }),
   // Notification hooks.
   notificationHooks: spec({
     method: "GET",

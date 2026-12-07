@@ -8301,6 +8301,13 @@
         },
         {
           "method": "POST",
+          "path": "/api/notification-preferences/expired-recording-token/stop-watchlist",
+          "status": 404,
+          "code": "notification.link_expired",
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "POST",
           "path": "/api/proposals/photo",
           "status": 200,
           "body": {

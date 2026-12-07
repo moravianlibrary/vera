@@ -142,9 +142,11 @@ export const blankProfile: Profile = {
 export function deploymentFiles(profile: Profile, seed: any) {
   return {
     "my-library.json": JSON.stringify(seed, null, 2),
-    "vera.env": `VERA_DB_URL=jdbc:postgresql://127.0.0.1:5432/vera\nVERA_DB_USER=vera\nVERA_DB_PASSWORD=\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/opt/vera/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\nVERA_WATCHLIST_LINK_KEY=\n`,
-    ".env": `VERA_TAG=1.0.0\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/app/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\nVERA_DB_PASSWORD=\nVERA_WATCHLIST_LINK_KEY=\n`,
-    "values.yaml": `vera:\n  publicUrl: ${profile.publicUrl}\n  installationSeed: /app/installation.json\n  installationSeedFile: ""\n  existingSecret: vera-config\n  secret:\n    firstAdminEmail: ""\n    firstAdminPassword: ""\n    watchlistLinkKey: ""\n`,
-    "kubectl-secret.sh": `kubectl create secret generic vera-config -n vera \\\n  --from-literal=VERA_FIRST_ADMIN_EMAIL=${profile.adminEmail} \\\n  --from-literal=VERA_FIRST_ADMIN_PASSWORD= \\\n  --from-literal=VERA_WATCHLIST_LINK_KEY=`,
+    "vera.env": `VERA_DB_URL=jdbc:postgresql://127.0.0.1:5432/vera\nVERA_DB_USER=vera\nVERA_DB_PASSWORD=\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/opt/vera/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\n`,
+    ".env": `VERA_TAG=1.0.0\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/app/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\nVERA_DB_PASSWORD=\n`,
+    "values.yaml": `vera:\n  publicUrl: ${profile.publicUrl}\n  installationSeed: /app/installation.json\n  installationSeedFile: ""\n  existingSecret: vera-config\n  secret:\n    firstAdminEmail: ""\n    firstAdminPassword: ""\n`,
+    "kubectl-secret.sh": `kubectl create secret generic vera-config -n vera \\
+  --from-literal=VERA_FIRST_ADMIN_EMAIL=${profile.adminEmail} \\
+  --from-literal=VERA_FIRST_ADMIN_PASSWORD=`,
   };
 }

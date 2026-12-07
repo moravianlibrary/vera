@@ -5,6 +5,7 @@ import type { WatchlistView } from "@vera/domain/entities";
 import type { PushNotice } from "@vera/domain/watchlist-push";
 import { isPushDue, pushNoticeOf } from "@vera/domain/watchlist-push";
 import { database } from "@/mocks/database";
+import { issueNotificationToken } from "@/mocks/notification-tokens";
 import { pushAllowedSince } from "@/mocks/push";
 import { sessionOf } from "@/mocks/session";
 import {
@@ -30,6 +31,7 @@ export interface MockWatchlistNotice {
   at: string;
   reason: "filter_changed" | "audience_removed" | "removed";
   channelId: string;
+  manageUrl: string;
 }
 
 export const watchlistMailOutbox: MockWatchlistMail[] = [];
@@ -116,7 +118,7 @@ export function flushWatchlistMail(now = new Date()): MockWatchlistMail[] {
         channelId: channel.id,
         sentAt: now.toISOString(),
         records: [...records.values()],
-        manageUrl: "/preferences/watchlists",
+        manageUrl: `/email-notifications/${issueNotificationToken(user.id, null)}`,
       };
       watchlistMailOutbox.push(mail);
       sent.push(mail);
@@ -146,7 +148,7 @@ export function flushWatchlistChat(now = new Date()): void {
           view: summary.view,
           recordId: entry.recordId,
           sentAt: now.toISOString(),
-          manageUrl: `/preferences/watchlists?watchlist=${encodeURIComponent(entry.watchlistId)}`,
+          manageUrl: `/email-notifications/${issueNotificationToken(user.id, null, entry.watchlistId)}`,
         });
         entry.deliveredAt = { ...entry.deliveredAt, [channel.id]: now.toISOString() };
         changed = true;
@@ -268,7 +270,14 @@ export function noteSystemWatchlistChange(
         viewer?.channels[channel.id]?.isOn === true &&
         !isChannelOffForAll(userId, channel.id)
       )
-        watchlistNoticeOutbox.push({ userId, watchlistId, at, reason, channelId: channel.id });
+        watchlistNoticeOutbox.push({
+          userId,
+          watchlistId,
+          at,
+          reason,
+          channelId: channel.id,
+          manageUrl: `/email-notifications/${issueNotificationToken(userId, null, watchlistId)}`,
+        });
     }
   }
 }

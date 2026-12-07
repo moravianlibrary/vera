@@ -19,8 +19,7 @@
           "type": "object",
           "properties": {
             "firstAdminEmail": { "type": "string" },
-            "firstAdminPassword": { "type": "string" },
-            "watchlistLinkKey": { "type": "string" }
+            "firstAdminPassword": { "type": "string" }
           }
         }
       }
@@ -40,11 +39,10 @@
         "required": ["publicUrl", "secret"],
         "properties": {
           "secret": {
-            "required": ["firstAdminEmail", "firstAdminPassword", "watchlistLinkKey"],
+            "required": ["firstAdminEmail", "firstAdminPassword"],
             "properties": {
               "firstAdminEmail": { "format": "email" },
-              "firstAdminPassword": { "minLength": 12 },
-              "watchlistLinkKey": { "minLength": 32 }
+              "firstAdminPassword": { "minLength": 12 }
             }
           }
         }

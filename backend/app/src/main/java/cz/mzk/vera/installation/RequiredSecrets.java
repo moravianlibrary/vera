@@ -37,7 +37,6 @@ public class RequiredSecrets implements ApplicationRunner {
                 && !jdbc.queryForObject("SELECT EXISTS (SELECT 1 FROM roles)", Boolean.class);
         List<String> problems = problems(
                 environment.getProperty("VERA_DB_PASSWORD"),
-                environment.getProperty("VERA_WATCHLIST_LINK_KEY"),
                 firstStart,
                 environment.getProperty("VERA_FIRST_ADMIN_PASSWORD"),
                 environment.getProperty("VERA_PUBLIC_URL"));
@@ -46,13 +45,10 @@ public class RequiredSecrets implements ApplicationRunner {
         }
     }
 
-    static List<String> problems(String databasePassword, String watchlistKey, boolean firstStart,
+    static List<String> problems(String databasePassword, boolean firstStart,
             String firstAdminPassword, String publicUrl) {
         List<String> problems = new ArrayList<>();
         if (databasePassword == null || databasePassword.isEmpty()) problems.add("VERA_DB_PASSWORD must be present");
-        if (watchlistKey == null || watchlistKey.length() < 32) {
-            problems.add("VERA_WATCHLIST_LINK_KEY must be present and at least 32 characters");
-        }
         if (firstStart && (firstAdminPassword == null || firstAdminPassword.length() < 12)) {
             problems.add("VERA_FIRST_ADMIN_PASSWORD must be present and at least 12 characters");
         }

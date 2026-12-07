@@ -31,7 +31,7 @@ Skip this the first time. To start again from an empty database:
 
 ```sh
 make obs-cluster-delete      # deletes the k3d cluster `vera` and every volume in it
-rm -f .deploy-local.env      # optional: forget the first administrator's password and the link key
+rm -f .deploy-local.env      # optional: forget the first administrator's password
 ```
 
 `make deploy-local-down` alone is **not** a scratch install: it uninstalls the release but keeps
@@ -48,7 +48,7 @@ In order, it:
 2. builds the `vera-backend` and `vera-frontend` images (the jar, the plugin packages,
    `installation.json`, `installation-mzk.json`) and imports them into the cluster;
 3. writes `.deploy-local.env` the first time: the first administrator's email
-   (`admin@vera.localhost`), a random password and the watchlist link key;
+   (`admin@vera.localhost`) and a random password;
 4. installs the CloudNativePG operator (namespace `cnpg-system`);
 5. installs the chart `deploy/helm/vera` with `values-local.yaml` into the namespace `vera`, and
    waits for it (up to 15 minutes);

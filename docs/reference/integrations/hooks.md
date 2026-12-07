@@ -120,6 +120,8 @@ saved.
 Every delivery carries one JSON document: the envelope, and the events it delivers (one, or
 several when batched). A webhook or a file receives the document itself; an email or chat
 channel renders the hook's message template from the same fields.
+User-addressed Hook email envelopes also include the absolute `manageUrl` for changing that
+recipient's notification choices. Webhook-style hooks do not include it.
 
 ```json
 {

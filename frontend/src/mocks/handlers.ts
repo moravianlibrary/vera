@@ -258,6 +258,7 @@ import type { Outcome } from "@/mocks/mutations";
 import {
   changePublicNotificationChoices,
   publicNotificationChoices,
+  stopPublicWatchlistNotifications,
 } from "@/mocks/notification-tokens";
 import { instanceSummaries } from "@/mocks/plugin-instances";
 import {
@@ -693,6 +694,17 @@ export function createHandlers(profile: MockUserProfile) {
           : HttpResponse.json(choices);
       },
     ),
+
+    http.post(route(`${apiRoutes.notificationPreferences}/:token/stop-watchlist`), ({ params }) => {
+      const choices = stopPublicWatchlistNotifications(String(params.token));
+      return choices === null
+        ? problemResponse({
+            status: 404,
+            code: "notification.link_expired",
+            message: "This notification link has expired",
+          })
+        : HttpResponse.json(choices);
+    }),
 
     http.patch(route(apiRoutes.userSettings), async ({ request }) => {
       const change = userSettingsChangeSchema.safeParse(await request.json());

@@ -3,6 +3,8 @@ package cz.mzk.vera.hooks;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.testing.fakes.FakeRecords;
+import cz.mzk.vera.testing.seeds.SeedReader;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.events.EventInput;
@@ -35,6 +37,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 // HOOK-model; HOOK-retry; HOOK-delivery-states; ACT-hook-save; ACT-hook-pause.
 @SpringBootTest(classes = VeraTestingApplication.class,
@@ -61,6 +64,10 @@ class HookTests {
     private Clock clock;
     @Autowired
     private JsonMapper json;
+    @Autowired
+    private FakeRecords fakeRecords;
+    @Autowired
+    private SeedReader seedReader;
 
     private final ObjectMapper mapper = new ObjectMapper();
 
@@ -141,6 +148,8 @@ class HookTests {
                 .isEqualTo("sent");
         assertThat(jdbc.queryForObject("SELECT payload->>'schema' FROM outbox WHERE recipient='#hook-tests'",
                 String.class)).isEqualTo("vera.hook/1");
+        assertThat(jdbc.queryForObject("SELECT payload ? 'manageUrl' FROM outbox WHERE recipient='#hook-tests'",
+                Boolean.class)).isFalse();
     }
 
     @Test
@@ -338,6 +347,67 @@ class HookTests {
         runJobs();
         assertThat(jdbc.queryForObject("SELECT state FROM hook_deliveries WHERE hook_id=?", String.class, hookId))
                 .isEqualTo("suppressed");
+    }
+
+    @Test
+    void userAddressedHookEnvelopeCarriesItsStoredAbsoluteManageLink() throws Exception {
+        Map<String, Object> request = jdbc.queryForMap("SELECT id FROM requests ORDER BY id LIMIT 1");
+        String requestId = request.get("id").toString();
+        Map<String, Object> draft = new LinkedHashMap<>();
+        draft.put("name", "User-addressed hook link");
+        draft.put("events", List.of("request.declined"));
+        draft.put("conditions", Map.of());
+        draft.put("channelId", "00000010-0000-7000-8000-000000000017");
+        draft.put("recipient", "ignored@example.test");
+        draft.put("message", "");
+        draft.put("batch", null);
+        draft.put("retry", Map.of("attempts", 1, "backoff", "fixed"));
+        draft.put("recipientPreference", Map.of("label", "Requests", "defaultEnabled", true));
+        String hookId = client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
+                .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
+        events.record(new EventInput(EventCode.REQUEST_DECLINED, "request", requestId, null,
+                new EventInput.System(), "hook-manage-link-test", clock.instant(),
+                json.readTree("{\"batchSize\":null}"), null));
+        runJobs();
+        String url = jdbc.queryForObject("SELECT payload->>'manageUrl' FROM outbox WHERE recipient=(SELECT recipient FROM hook_deliveries WHERE hook_id=?)",
+                String.class, hookId);
+        assertThat(url).startsWith("http://localhost").contains("/email-notifications/");
+        assertThat(jdbc.queryForObject("SELECT manage_notifications_url FROM hook_deliveries WHERE hook_id=?",
+                String.class, hookId)).isEqualTo(url);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE hook_id=?", Integer.class,
+                hookId)).isEqualTo(1);
+    }
+
+    @Test
+    void failedUserAddressedHookSendDoesNotStoreItsToken() throws Exception {
+        JsonNode seed = seedReader.read("base");
+        ObjectNode changed = (ObjectNode) seed.deepCopy();
+        changed.withObject("faults").withObject("deliveryChannel").putArray("unavailableInstances")
+                .add("00000010-0000-7000-8000-000000000017");
+        fakeRecords.reset(changed);
+        String requestId = jdbc.queryForObject("SELECT id FROM requests ORDER BY id LIMIT 1", String.class);
+        Map<String, Object> draft = new LinkedHashMap<>();
+        draft.put("name", "Failed user-addressed hook");
+        draft.put("events", List.of("request.declined"));
+        draft.put("conditions", Map.of());
+        draft.put("channelId", "00000010-0000-7000-8000-000000000017");
+        draft.put("recipient", "ignored@example.test");
+        draft.put("message", "");
+        draft.put("batch", null);
+        draft.put("retry", Map.of("attempts", 1, "backoff", "fixed"));
+        draft.put("recipientPreference", Map.of("label", "Requests", "defaultEnabled", true));
+        String hookId = client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
+                .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
+        events.record(new EventInput(EventCode.REQUEST_DECLINED, "request", requestId, null,
+                new EventInput.System(), "hook-manage-link-failed-send", clock.instant(),
+                json.readTree("{\"batchSize\":null}"), null));
+
+        runJobs();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE hook_id=?",
+                Integer.class, hookId)).isZero();
     }
 
     private void runScenario(String name) throws Exception {

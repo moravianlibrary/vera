@@ -200,5 +200,7 @@
   "push.denied": "Tento prohlížeč oznámení VERA blokuje; povolte je v nastavení webu, chcete-li je tu dostávat.",
   "push.unsupported": "Tento prohlížeč neumí zobrazovat oznámení.",
   "push.default": "Oznámení v prohlížeči začnou, jakmile je tady povolíte.",
-  "push.allow": "Povolit oznámení v tomto prohlížeči"
+  "push.allow": "Povolit oznámení v tomto prohlížeči",
+  "emailLink.stopWatchlist": "Zastavit oznámení pro „{{name}}“",
+  "emailLink.watchlistStopped": "Pro „{{name}}“ už žádná oznámení nedostanete."
 }

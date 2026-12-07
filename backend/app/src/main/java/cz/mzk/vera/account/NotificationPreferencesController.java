@@ -19,6 +19,7 @@ import org.jooq.JSONB;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -35,15 +36,20 @@ final class NotificationPreferencesController {
     private final AccountQueries queries;
     private final AccountCommands commands;
     private final JsonMapper json;
+    private final WatchlistChannels watchlistChannels;
+    private final NotificationWatchlists watchlists;
 
     NotificationPreferencesController(DSLContext dsl, Clock clock, AccessGuard guard,
-            AccountQueries queries, AccountCommands commands, JsonMapper json) {
+            AccountQueries queries, AccountCommands commands, JsonMapper json,
+            WatchlistChannels watchlistChannels, NotificationWatchlists watchlists) {
         this.dsl = dsl;
         this.clock = clock;
         this.guard = guard;
         this.queries = queries;
         this.commands = commands;
         this.json = json;
+        this.watchlistChannels = watchlistChannels;
+        this.watchlists = watchlists;
     }
 
     @GetMapping("/api/session/notification-hooks")
@@ -57,7 +63,7 @@ final class NotificationPreferencesController {
     @GetMapping("/api/notification-preferences/{token}")
     ResponseEntity<?> get(@PathVariable String token) {
         var grant = grant(token);
-        return grant == null ? expired() : ResponseEntity.ok(preferences(grant.userId(), grant.hookId()));
+        return grant == null ? expired() : ResponseEntity.ok(preferences(grant));
     }
 
     @PatchMapping("/api/notification-preferences/{token}")
@@ -73,8 +79,24 @@ final class NotificationPreferencesController {
             if (dsl.fetchExists(dsl.selectOne().from(HOOKS).where(HOOKS.ID.eq(entry.getKey())
                     .and(HOOKS.RECIPIENT_PREFERENCE.isNotNull())))) enabled.set(entry.getKey(), entry.getValue());
         });
+        var channelIds = watchlistChannels.forPerson(grant.userId()).stream()
+                .map(channel -> (String) channel.get("id")).collect(java.util.stream.Collectors.toSet());
+        var channelsOff = choices.putArray("channelsOff");
+        notifications.path("channelsOff").forEach(channel -> {
+            if (channelIds.contains(channel.asString())) channelsOff.add(channel.asString());
+        });
+        choices.put("noHookEmail", notifications.path("noHookEmail").asBoolean(false));
         commands.patch(grant.userId(), change);
-        return ResponseEntity.ok(preferences(grant.userId(), grant.hookId()));
+        return ResponseEntity.ok(preferences(grant));
+    }
+
+    @PostMapping("/api/notification-preferences/{token}/stop-watchlist")
+    ResponseEntity<?> stopWatchlist(@PathVariable String token) {
+        var grant = grant(token);
+        if (grant == null || grant.watchlistId() == null) return expired();
+        if (watchlists.visibleName(grant.userId(), grant.watchlistId()) == null) return expired();
+        watchlists.stopDelivery(grant.userId(), grant.watchlistId());
+        return ResponseEntity.ok(preferences(grant));
     }
 
     private List<Map<String, Object>> hookChoices() {
@@ -82,17 +104,24 @@ final class NotificationPreferencesController {
                 .fetch(row -> choice(row.getId(), row.getRecipientPreference(), row.getEvents(), row.getState()));
     }
 
-    private Map<String, Object> preferences(String userId, String hookId) {
+    private Map<String, Object> preferences(Grant grant) {
+        String userId = grant.userId();
         var user = dsl.select(USERS.EMAIL).from(USERS).where(USERS.ID.eq(userId)).fetchOne();
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("userId", userId);
         result.put("email", user == null || user.get(USERS.EMAIL) == null ? "" : user.get(USERS.EMAIL));
-        result.put("focusedHookId", hookId);
+        result.put("focusedHookId", grant.hookId());
+        result.put("focusedWatchlistId", grant.watchlistId());
+        result.put("focusedWatchlistName", grant.watchlistId() == null ? null
+                : watchlists.visibleName(userId, grant.watchlistId()));
         result.put("hooks", hookChoices());
+        result.put("channels", watchlistChannels.forPerson(userId).stream().map(channel ->
+                Map.of("id", channel.get("id"), "name", channel.get("name"))).toList());
         ObjectNode settings = queries.settings(userId);
         JsonNode notifications = settings.path("notifications");
         result.put("notifications", notifications.isMissingNode()
-                ? Map.of("doNotSend", false, "hooks", Map.of()) : notifications);
+                ? Map.of("doNotSend", false, "hooks", Map.of(), "channelsOff", List.of(), "noHookEmail", false)
+                : notifications);
         return result;
     }
 
@@ -109,16 +138,18 @@ final class NotificationPreferencesController {
 
     private Grant grant(String token) {
         String hash = SessionFilter.hashOf(token);
-        var row = dsl.select(NOTIFICATION_TOKENS.USER_ID, NOTIFICATION_TOKENS.HOOK_ID)
+        var row = dsl.select(NOTIFICATION_TOKENS.USER_ID, NOTIFICATION_TOKENS.HOOK_ID,
+                        NOTIFICATION_TOKENS.WATCHLIST_ID)
                 .from(NOTIFICATION_TOKENS).where(NOTIFICATION_TOKENS.TOKEN_HASH.eq(hash)
                         .and(NOTIFICATION_TOKENS.EXPIRES_AT.gt(clock.instant().atOffset(ZoneOffset.UTC))))
                 .fetchOne();
-        return row == null ? null : new Grant(row.get(NOTIFICATION_TOKENS.USER_ID), row.get(NOTIFICATION_TOKENS.HOOK_ID));
+        return row == null ? null : new Grant(row.get(NOTIFICATION_TOKENS.USER_ID),
+                row.get(NOTIFICATION_TOKENS.HOOK_ID), row.get(NOTIFICATION_TOKENS.WATCHLIST_ID));
     }
 
     private ResponseEntity<?> expired() {
         return Problems.response(404, "This notification link has expired", "notification.link_expired", null);
     }
 
-    private record Grant(String userId, String hookId) {}
+    private record Grant(String userId, String hookId, String watchlistId) {}
 }

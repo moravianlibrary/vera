@@ -19,18 +19,6 @@ None.
 
 ## Not built yet
 
-### L122: Manage links
-
-Rules: [WATCH-manage-link](reference/integrations/watchlists.md#watch-manage-link),
-[WATCH-channel-off](reference/integrations/watchlists.md#watch-channel-off).
-
-No notification carries a working link. Hook email: the token is issued after sending and only
-stored on the delivery, never put in the mail. Watchlist mail, chat and notices: they carry a
-relative `/api/watchlists/manage?token=…` that nothing serves, signed with
-`VERA_WATCHLIST_LINK_KEY`; the digest signs it for its first watchlist only. Decided on
-2026-12-07: one limited page for every link, on the stored tokens hooks already use; the link key
-goes. **Backend**, **frontend**, **deployment**.
-
 ## After 1.0.0
 
 What remains is outside the code.
@@ -51,6 +39,11 @@ portal's button linking to `/ask`.
 ## Done
 
 ### Built, 2026-12-07
+
+- **L122:** every notification link now opens the same limited preferences page. Hook delivery
+  stores its token only after a successful send; watchlist mail, chat and notices use hashed tokens
+  with the same expiry. The SMTP mailer prints the absolute link, and deployment no longer needs
+  a separate signing key.
 
 - **L121:** the first signed release build (`make release-signed`) stopped at its own check: the
   plugin build never emptied its output, so six older packages, still signed with the test key,

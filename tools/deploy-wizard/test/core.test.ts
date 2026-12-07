@@ -12,9 +12,8 @@ test("deployment files leave every generated secret empty", () => {
     const file = generated[name as keyof typeof generated];
     if (name === "values.yaml") {
       expect(file).toContain('firstAdminPassword: ""');
-      expect(file).toContain('watchlistLinkKey: ""');
     } else {
-      for (const key of ["VERA_FIRST_ADMIN_PASSWORD", "VERA_WATCHLIST_LINK_KEY"]) {
+      for (const key of ["VERA_FIRST_ADMIN_PASSWORD"]) {
         const line = file.split("\n").find((entry) => entry.includes(key));
         expect(line?.replace(/\\+$/, "").trim()).toEndWith("=");
       }

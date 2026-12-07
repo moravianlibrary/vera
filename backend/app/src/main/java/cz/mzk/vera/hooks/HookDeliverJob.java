@@ -8,10 +8,10 @@ import static cz.mzk.vera.db.tables.Tables.HOOK_DELIVERIES;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.USERS;
-import static cz.mzk.vera.db.tables.Tables.NOTIFICATION_TOKENS;
 import static org.jooq.impl.DSL.lower;
 
 import cz.mzk.vera.account.AccountQueries;
+import cz.mzk.vera.account.NotificationLinks;
 import cz.mzk.vera.events.HookPayloads;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
@@ -30,16 +30,11 @@ import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneOffset;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.nio.charset.StandardCharsets;
 import java.time.OffsetDateTime;
-import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import static org.jooq.impl.DSL.field;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Component;
@@ -59,9 +54,11 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
     private final Jobs jobs;
     private final PublicUrl publicUrl;
     private final AccountQueries account;
+    private final NotificationLinks notificationLinks;
 
     public HookDeliverJob(DSLContext dsl, JsonMapper json, Clock clock, PluginCalls calls,
-            HookPayloads payloads, Jobs jobs, PublicUrl publicUrl, AccountQueries account) {
+            HookPayloads payloads, Jobs jobs, PublicUrl publicUrl, AccountQueries account,
+            NotificationLinks notificationLinks) {
         this.dsl = dsl;
         this.json = json;
         this.clock = clock;
@@ -70,6 +67,7 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
         this.jobs = jobs;
         this.publicUrl = publicUrl;
         this.account = account;
+        this.notificationLinks = notificationLinks;
     }
 
     @Override
@@ -93,24 +91,24 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 || !"active".equals(row.get(HOOKS.STATE))
                 || !Boolean.TRUE.equals(row.get(PLUGIN_INSTANCES.IS_ENABLED))) {
             return new Attempt(deliveryId, null, false, "Delivery is waiting for its hook or channel.",
-                    clock.instant(), 0, 0, null, null, null);
+                    clock.instant(), 0, 0, null, null, null, null);
         }
         if (row.get(HOOK_DELIVERIES.SEND_AT) != null
                 && row.get(HOOK_DELIVERIES.SEND_AT).toInstant().isAfter(clock.instant())) {
             return new Attempt(deliveryId, null, false, "Delivery is not due yet.", clock.instant(),
-                    0, 0, null, null, null);
+                    0, 0, null, null, null, null);
         }
         String recipientUserId = recipientUser(row.get(HOOKS.RECIPIENT_PREFERENCE),
                 row.get(HOOK_DELIVERIES.RECIPIENT), row.get(HOOKS.ID));
         if ("unaddressable".equals(recipientUserId)) {
             return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false,
                     "User-addressed Hook recipient is not a VERA user.", clock.instant(), 0, 0, null,
-                    "gave_up", null);
+                    "gave_up", null, null);
         }
         if (recipientUserId != null && recipientOff(recipientUserId, row.get(HOOKS.ID),
                 row.get(HOOKS.RECIPIENT_PREFERENCE))) {
             return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false, "Suppressed",
-                    clock.instant(), 0, 0, null, "suppressed", recipientUserId);
+                    clock.instant(), 0, 0, null, "suppressed", recipientUserId, null);
         }
         JsonNode eventIdsNode = json.readTree(row.get(HOOK_DELIVERIES.EVENT_IDS).data());
         JsonNode retry = json.readTree(row.get(HOOKS.RETRY).data());
@@ -123,6 +121,8 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 ? seededPayload(row, deliveryId, number)
                 : payloads.build(row.get(HOOKS.ID), row.get(HOOKS.NAME), deliveryId,
                         number, eventIds, row.get(HOOKS.INCLUDE_PRIVATE));
+        String manageToken = recipientUserId == null ? null : notificationLinks.newToken();
+        if (manageToken != null) envelope.put("manageUrl", notificationLinks.url(manageToken));
         payloads.validate(envelope);
         Instant started = clock.instant();
         List<DeliveryFile> files = List.of();
@@ -135,12 +135,12 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 files = List.of(new DeliveryFile(file.name(), file.type(), file.content()));
             } else if (exported instanceof PluginOutcome.Refused<ExportAnswer> refused) {
                 return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false, refused.message(), started,
-                        0, number, retry, null, recipientUserId);
+                        0, number, retry, null, recipientUserId, manageToken);
             } else {
                 String detail = ((PluginOutcome.Unavailable<ExportAnswer>) exported).detail();
                 return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false,
                         detail == null ? "Export profile unavailable." : detail, started, 0, number, retry, null,
-                        recipientUserId);
+                        recipientUserId, manageToken);
             }
         }
         List<DeliveryFile> attachments = files;
@@ -150,16 +150,16 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
         long duration = Math.max(0, Duration.between(started, clock.instant()).toMillis());
         if (outcome instanceof PluginOutcome.Answered<?>) {
             return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), true, "Delivered", started, duration,
-                    number, retry, null, recipientUserId);
+                    number, retry, null, recipientUserId, manageToken);
         }
         if (outcome instanceof PluginOutcome.Refused<?> refused) {
             return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false, refused.message(), started,
-                    duration, number, retry, null, recipientUserId);
+                    duration, number, retry, null, recipientUserId, manageToken);
         }
         String detail = ((PluginOutcome.Unavailable<?>) outcome).detail();
         return new Attempt(deliveryId, row.get(HOOK_DELIVERIES.HOOK_ID), false,
                 detail == null ? "Delivery channel unavailable." : detail, started, duration,
-                number, retry, null, recipientUserId);
+                number, retry, null, recipientUserId, manageToken);
     }
 
     private ExportInput hookExportInput(String profileId, ObjectNode envelope) {
@@ -257,9 +257,12 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 .set(HOOK_DELIVERIES.SEND_AT, next == null ? null : next.atOffset(ZoneOffset.UTC))
                 .set(HOOK_DELIVERIES.LAST_ERROR, attempt.sent() ? null : attempt.detail())
                 .set(HOOK_DELIVERIES.MANAGE_NOTIFICATIONS_URL,
-                        attempt.sent() && attempt.userId() != null ? issueToken(tx, attempt.userId(), attempt.hookId())
+                        attempt.sent() && attempt.userId() != null ? notificationLinks.url(attempt.manageToken())
                                 : delivery.getManageNotificationsUrl())
                 .where(HOOK_DELIVERIES.ID.eq(attempt.deliveryId())).execute();
+        if (attempt.sent() && attempt.userId() != null) {
+            notificationLinks.store(tx, attempt.manageToken(), attempt.userId(), attempt.hookId(), null);
+        }
         if (next != null) {
             jobs.enqueue(tx, name(), next, Map.of("deliveryId", attempt.deliveryId()));
         }
@@ -281,26 +284,6 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
         return settings.path("doNotSend").asBoolean() || settings.path("noHookEmail").asBoolean()
                 || (settings.path("hooks").has(hookId) && !settings.path("hooks").path(hookId).asBoolean())
                 || (!settings.path("hooks").has(hookId) && !defaultEnabled);
-    }
-
-    private String issueToken(DSLContext tx, String userId, String hookId) {
-        String token = UUID.randomUUID().toString();
-        Instant now = clock.instant();
-        tx.insertInto(NOTIFICATION_TOKENS).set(NOTIFICATION_TOKENS.TOKEN_HASH, hash(token))
-                .set(NOTIFICATION_TOKENS.USER_ID, userId).set(NOTIFICATION_TOKENS.HOOK_ID, hookId)
-                .set(NOTIFICATION_TOKENS.CREATED_AT, now.atOffset(ZoneOffset.UTC))
-                .set(NOTIFICATION_TOKENS.EXPIRES_AT, now.plus(Duration.ofDays(30)).atOffset(ZoneOffset.UTC))
-                .execute();
-        return "/email-notifications/" + token;
-    }
-
-    private String hash(String token) {
-        try {
-            byte[] digest = MessageDigest.getInstance("SHA-256").digest(token.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(digest);
-        } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException("SHA-256 is not available", exception);
-        }
     }
 
     private Object asJava(JsonNode node) {
@@ -354,5 +337,5 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
     }
 
     public record Attempt(String deliveryId, String hookId, boolean sent, String detail, Instant at,
-            long durationMs, int number, JsonNode retry, String terminalState, String userId) { }
+            long durationMs, int number, JsonNode retry, String terminalState, String userId, String manageToken) { }
 }

@@ -132,13 +132,19 @@ public final class SmtpMailer implements DeliveryChannel {
     }
 
     private String body(Map<?, ?> payload) {
+        String text = bodyWithoutManageLink(payload);
+        Object manageUrl = payload.get("manageUrl");
+        return manageUrl == null ? text : text + "\n\nManage notifications: " + string(manageUrl);
+    }
+
+    private String bodyWithoutManageLink(Map<?, ?> payload) {
         for (String key : new String[] { "text", "body", "textBody", "message" }) {
             if (payload.get(key) != null) return string(payload.get(key));
         }
         Object link = payload.get("link");
         if (link != null) return string(link);
-        if (payload.containsKey("records")) return "New records have been added to your watchlists.\n" + string(payload.get("manageUrl"));
-        if (payload.containsKey("watchlistName")) return string(payload.get("reason")) + "\n" + string(payload.get("manageUrl"));
+        if (payload.containsKey("records")) return "New records have been added to your watchlists.";
+        if (payload.containsKey("watchlistName")) return string(payload.get("reason"));
         return payload.toString();
     }
 

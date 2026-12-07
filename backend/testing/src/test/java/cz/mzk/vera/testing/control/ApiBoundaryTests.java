@@ -221,7 +221,7 @@ class ApiBoundaryTests {
                 + "\"messageChannels\",\"messageHandOff\",\"messageSend\","
                 + "\"mixArchive\",\"mixCreate\",\"mixDelete\",\"mixDetail\",\"mixPrimary\","
                 + "\"mixSetSave\",\"mixSnapshot\",\"mixes\","
-                + "\"notificationHooks\",\"notificationPreferenceGet\",\"notificationPreferencePatch\","
+                + "\"notificationHooks\",\"notificationPreferenceGet\",\"notificationPreferencePatch\",\"notificationPreferenceStopWatchlist\","
                 + "\"pluginInstanceCreate\",\"pluginInstanceDelete\",\"pluginInstanceDisable\","
                 + "\"pluginInstanceEnable\",\"pluginInstanceImpact\",\"pluginInstanceReset\",\"pluginInstanceRun\","
                 + "\"pluginInstanceSave\",\"pluginInstanceUpgrade\",\"pluginInstanceUpgradeRead\","

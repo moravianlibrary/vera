@@ -54,11 +54,6 @@ spec:
                   name: {{ include "vera.secretName" . }}
                   key: VERA_OTEL_KEY
                   optional: true
-            - name: VERA_WATCHLIST_LINK_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: {{ include "vera.secretName" . }}
-                  key: VERA_WATCHLIST_LINK_KEY
             - name: VERA_PUSH_VAPID_PUBLIC_KEY
               valueFrom:
                 secretKeyRef:

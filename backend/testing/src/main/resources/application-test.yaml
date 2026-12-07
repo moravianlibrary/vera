@@ -8,8 +8,6 @@ vera:
   public-url: http://localhost
   installation:
     enabled: false
-  watchlists:
-    link-key: test-watchlist-link-signing-key-32-bytes-long
   push:
     vapid-public-key: BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs
     vapid-private-key: test-only-private-key

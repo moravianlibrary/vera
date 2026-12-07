@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- Notification emails and chat messages link to a page that works without logging in.
+
+### Removed
+
+- `VERA_WATCHLIST_LINK_KEY` / `vera.secret.watchlistLinkKey`; leaving it set does no harm.
+
 ## [1.0.0-rc3] - 2026-12-07
 
 ### Added

@@ -185,3 +185,6 @@ databaseChangeLog:
   - include:
       file: 0590-documents-unique.sql
       relativeToChangelogFile: true
+  - include:
+      file: 0600-notification-watchlists.sql
+      relativeToChangelogFile: true

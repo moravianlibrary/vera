@@ -9,6 +9,7 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.account.IdentityClaims;
+import cz.mzk.vera.account.NotificationLinks;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
@@ -38,10 +39,10 @@ public final class WatchlistChatJob implements JobKind<WatchlistChatJob.ChatAtte
     private final AccountQueries account;
     private final IdentityClaims claims;
     private final PluginCalls calls;
-    private final WatchlistManageLinks links;
+    private final NotificationLinks links;
 
     public WatchlistChatJob(DSLContext dsl, Clock clock, JsonMapper json, AccountQueries account,
-            IdentityClaims claims, PluginCalls calls, WatchlistManageLinks links) {
+            IdentityClaims claims, PluginCalls calls, NotificationLinks links) {
         this.dsl = dsl;
         this.clock = clock;
         this.json = json;
@@ -102,7 +103,7 @@ public final class WatchlistChatJob implements JobKind<WatchlistChatJob.ChatAtte
             payload.put("view", watchlist.get(WATCHLISTS.VIEW));
             payload.put("recordId", recordId);
             payload.put("sentAt", now.toString());
-            payload.put("manageUrl", "/api/watchlists/manage?token=" + links.issue(userId, watchlistId));
+            payload.put("manageUrl", links.issue(dsl, userId, null, watchlistId));
             PluginOutcome<?> outcome = calls.call(channelId, DeliveryChannel.class, "send",
                     (delivery, context) -> delivery.send(context, new SendInput(recipient, payload)));
             if (outcome instanceof PluginOutcome.Answered<?>) {

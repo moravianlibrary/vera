@@ -139,5 +139,4 @@ a limited page that can only:
 
 It never changes another logged-in account.
 
-> **Not built yet** ([L122](../../ledger.md#l122-manage-links)): no notification carries a
-> working link.
+> **Built** ([L122](../../ledger.md#built-2026-12-07)).

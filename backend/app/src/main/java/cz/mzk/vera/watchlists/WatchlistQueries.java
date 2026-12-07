@@ -411,6 +411,25 @@ public class WatchlistQueries {
         }
     }
 
+    public void stopDelivery(String userId, String watchlistId) {
+        Map<String, Object> viewer = viewer(userId, watchlistId);
+        viewer.put("push", false);
+        Object value = viewer.get("channels");
+        if (value instanceof Map<?, ?> channels) {
+            Map<String, Object> stopped = new LinkedHashMap<>();
+            channels.forEach((id, stateValue) -> {
+                Map<String, Object> state = new LinkedHashMap<>();
+                if (stateValue instanceof Map<?, ?> prior) {
+                    prior.forEach((key, priorValue) -> state.put(String.valueOf(key), priorValue));
+                }
+                state.put("isOn", false);
+                stopped.put(String.valueOf(id), state);
+            });
+            viewer.put("channels", stopped);
+        }
+        saveViewer(userId, watchlistId, viewer);
+    }
+
     private Map<String, Object> summary(String userId, WatchlistsRecord row, JsonNode audience,
             boolean manager, SummaryDetails details, Map<String, Integer> documentCounts, PageReads reads) {
         Map<String, Object> result = stored(row);

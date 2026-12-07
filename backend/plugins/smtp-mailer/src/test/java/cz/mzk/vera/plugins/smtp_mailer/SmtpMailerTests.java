@@ -28,13 +28,16 @@ class SmtpMailerTests {
         PluginContext context = context(Map.of("host", "127.0.0.1", "port", Integer.toString(ServerSetupTest.SMTP.getPort()),
                 "from", "vera@example.org", "tls", "none"), Map.of());
         var input = new SendInput("reader@example.org", Map.of("subject", "Příliš žluťoučký kůň",
-                "text", "Žluťoučký kůň", "html", "<b>Žluťoučký kůň</b>"));
+                "text", "Žluťoučký kůň", "html", "<b>Žluťoučký kůň</b>",
+                "manageUrl", "https://vera.example/email-notifications/token"));
         assertThat(new SmtpMailer().send(context, input).sent()).isTrue();
         var received = greenMail.getReceivedMessages()[0];
         assertThat(received.getSubject()).isEqualTo("Příliš žluťoučký kůň");
         assertThat(received.getContent()).isInstanceOf(MimeMultipart.class);
         MimeMultipart parts = (MimeMultipart) received.getContent();
-        assertThat(parts.getBodyPart(0).getContent()).isEqualTo("Žluťoučký kůň");
+        assertThat(parts.getBodyPart(0).getContent().toString())
+                .contains("Manage notifications: https://vera.example/email-notifications/token")
+                .endsWith("https://vera.example/email-notifications/token");
         assertThat(parts.getBodyPart(1).getContent()).isEqualTo("<b>Žluťoučký kůň</b>");
         assertThat(received.getHeader("Message-ID")).isNotEmpty();
         assertThat(received.getSentDate()).isNotNull();

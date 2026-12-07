@@ -96,7 +96,6 @@ the web server.
 | Secret | What it is |
 |---|---|
 | first administrator | an email and a password of 12 characters or more; the local account made on an empty database |
-| watchlist link key | signs the links in watchlist mail; changing it breaks the links already sent |
 | database password | Compose only; CloudNativePG makes its own |
 | VAPID key pair | optional, for web push (`npx web-push generate-vapid-keys`) |
 
@@ -174,7 +173,7 @@ clickstack:
 The chart validates secret values with `values.schema.json`. To supply a seed as a file, use `--set-file vera.installationSeedFile=my-library.json`; the chart mounts it into the API pod.
 
 The secret `vera-config` holds the keys `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD`,
-`VERA_WATCHLIST_LINK_KEY`, `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
+`VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and
 `VERA_PUSH_SUBJECT` (the last three may be empty), and optionally `VERA_OTEL_KEY`:
 
 When installation is enabled, VERA refuses to start if a required secret is missing or too weak and names its environment variable.
@@ -184,7 +183,6 @@ kubectl create namespace vera
 kubectl -n vera create secret generic vera-config \
   --from-literal=VERA_FIRST_ADMIN_EMAIL=admin@library.example \
   --from-literal=VERA_FIRST_ADMIN_PASSWORD="$(openssl rand -base64 18)" \
-  --from-literal=VERA_WATCHLIST_LINK_KEY="$(openssl rand -base64 32)" \
   --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \
   --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \
   --from-literal=VERA_PUSH_SUBJECT=
@@ -224,7 +222,7 @@ Fill in `.env`:
 | `VERA_BIND`, `VERA_PORT` | where the web server listens for your proxy (default `127.0.0.1:8500`) |
 | `VERA_INSTALLATION_SEED` | the seed (section 2) |
 | `VERA_FIRST_ADMIN_EMAIL`, `VERA_FIRST_ADMIN_PASSWORD` | the first administrator |
-| `VERA_DB_PASSWORD`, `VERA_WATCHLIST_LINK_KEY` | secrets |
+| `VERA_DB_PASSWORD` | secrets |
 | `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` | optional, for web push |
 | `VERA_PLUGIN_TRUSTED_CERTIFICATES` | optional extra signers; put a PEM bundle in `certificates/plugins.pem` |
 | `VERA_PLUGIN_ALLOW_TEST_KEY` | `true` only when trying VERA out with packages signed by the public test key |
@@ -526,5 +524,4 @@ The rest of HyperDX's data can be lost without harm.
   docker compose up -d --wait
   ```
 
-Keep the secrets and the trusted certificates with the backups: without the watchlist link key,
-the links already sent stop working.
+Keep the secrets and the trusted certificates with the backups.

@@ -200,5 +200,7 @@
   "push.denied": "This browser blocks VERA’s notifications; allow them in its site settings to be notified here.",
   "push.unsupported": "This browser cannot show notifications.",
   "push.default": "Browser notifications start once you allow them here.",
-  "push.allow": "Allow notifications in this browser"
+  "push.allow": "Allow notifications in this browser",
+  "emailLink.stopWatchlist": "Stop notifications for “{{name}}”",
+  "emailLink.watchlistStopped": "You will get no more notifications for “{{name}}”."
 }

@@ -33,8 +33,6 @@ vera:
     lock-timeout: ${VERA_DB_LOCK_TIMEOUT:3s}
     statement-timeout: ${VERA_DB_STATEMENT_TIMEOUT:30s}
   public-url: ${VERA_PUBLIC_URL:}
-  watchlists:
-    link-key: ${VERA_WATCHLIST_LINK_KEY:}
   push:
     vapid-public-key: ${VERA_PUSH_VAPID_PUBLIC_KEY:}
     vapid-private-key: ${VERA_PUSH_VAPID_PRIVATE_KEY:}

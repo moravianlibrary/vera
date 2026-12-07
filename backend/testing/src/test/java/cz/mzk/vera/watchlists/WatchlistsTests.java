@@ -7,6 +7,7 @@ import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.events.EventInput;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.jobs.Jobs;
+import cz.mzk.vera.session.SessionFilter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -50,8 +51,6 @@ class WatchlistsTests {
     private JdbcTemplate jdbc;
     @Autowired
     private DSLContext dsl;
-    @Autowired
-    private WatchlistManageLinks manageLinks;
     @Autowired
     private WatchlistQueries watchlists;
     @Autowired
@@ -119,24 +118,6 @@ class WatchlistsTests {
                 .expectBody().jsonPath("$.deviceCount").isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='00000001-0000-7000-8000-000000000003'", Integer.class))
                 .isEqualTo(1);
-    }
-
-    @Test
-    void manageLinkIsSignedForItsPersonAndWatchlist() {
-        String token = manageLinks.issue("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33");
-        WatchlistManageLinks.Link verified = manageLinks.verify(token);
-
-        assertThat(verified).isNotNull();
-        assertThat(verified.userId()).isEqualTo("00000001-0000-7000-8000-000000000003");
-        assertThat(verified.watchlistId()).isEqualTo("ff000026-0000-7000-8000-10322b9e2b33");
-    }
-
-    @Test
-    void tamperedManageLinkIsRefused() {
-        String token = manageLinks.issue("00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33");
-        String tampered = token.substring(0, token.length() - 1) + (token.endsWith("A") ? "B" : "A");
-
-        assertThat(manageLinks.verify(tampered)).isNull();
     }
 
     @Test
@@ -230,6 +211,12 @@ class WatchlistsTests {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox", Integer.class)).isEqualTo(1);
         JsonNode payload = jdbc.queryForObject("SELECT payload FROM outbox LIMIT 1", (rs, row) ->
                 json.readTree(rs.getString(1)));
+        String manageUrl = payload.path("manageUrl").asString();
+        assertThat(manageUrl).startsWith("http://localhost/email-notifications/");
+        String token = manageUrl.substring(manageUrl.lastIndexOf('/') + 1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE token_hash=? AND user_id=? "
+                + "AND hook_id IS NULL AND watchlist_id IS NULL", Integer.class,
+                SessionFilter.hashOf(token), "00000001-0000-7000-8000-000000000003")).isEqualTo(1);
         assertThat(payload.path("records").size()).isEqualTo(2);
         int groupedWatchlists = 0;
         for (JsonNode record : payload.path("records")) {
@@ -277,6 +264,7 @@ class WatchlistsTests {
         assertThat(outboxCount()).isGreaterThan(0);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM jobs WHERE kind='watchlist.notice' "
                 + "AND state='done'", Integer.class)).isEqualTo(1);
+        assertNoticeLink("ff000026-0000-7000-8000-97239db3d73b");
     }
 
     @Test
@@ -295,6 +283,7 @@ class WatchlistsTests {
         assertThat(outboxCount()).isGreaterThan(0);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM jobs WHERE kind='watchlist.notice' "
                 + "AND state='done'", Integer.class)).isEqualTo(1);
+        assertNoticeLink("ff000026-0000-7000-8000-97239db3d73b");
     }
 
     @Test
@@ -318,6 +307,42 @@ class WatchlistsTests {
         runJobs();
 
         assertThat(outboxCount()).isEqualTo(before + 1);
+        JsonNode payload = jdbc.queryForObject("SELECT payload FROM outbox ORDER BY id DESC LIMIT 1", (rs, row) ->
+                json.readTree(rs.getString(1)));
+        String manageUrl = payload.path("manageUrl").asString();
+        assertThat(manageUrl).startsWith("http://localhost/email-notifications/");
+        String token = manageUrl.substring(manageUrl.lastIndexOf('/') + 1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE token_hash=? AND user_id=? "
+                + "AND hook_id IS NULL AND watchlist_id=?", Integer.class, SessionFilter.hashOf(token),
+                "00000001-0000-7000-8000-000000000003", "ff000026-0000-7000-8000-10322b9e2b33")).isEqualTo(1);
+    }
+
+    @Test
+    void deletingWatchlistCascadesItsNotificationTokens() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String cookie = session(userId);
+        String watchlistId = createDocumentWatchlist(cookie, "Token cascade", "Token cascade");
+        String token = "watchlist-token-to-delete";
+        jdbc.update("INSERT INTO notification_tokens(token_hash,user_id,hook_id,watchlist_id,created_at,expires_at) "
+                + "VALUES (?,?,NULL,?,?,?)", SessionFilter.hashOf(token), userId, watchlistId,
+                currentTime(), currentTime().plusDays(30));
+
+        client.delete().uri("/api/watchlists/{id}", watchlistId).header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isNoContent();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE token_hash=?",
+                Integer.class, SessionFilter.hashOf(token))).isZero();
+    }
+
+    private void assertNoticeLink(String watchlistId) {
+        JsonNode payload = jdbc.queryForObject("SELECT payload FROM outbox ORDER BY id DESC LIMIT 1", (rs, row) ->
+                json.readTree(rs.getString(1)));
+        String manageUrl = payload.path("manageUrl").asString();
+        assertThat(manageUrl).startsWith("http://localhost/email-notifications/");
+        String token = manageUrl.substring(manageUrl.lastIndexOf('/') + 1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE token_hash=? "
+                + "AND hook_id IS NULL AND watchlist_id=?", Integer.class, SessionFilter.hashOf(token),
+                watchlistId)).isEqualTo(1);
     }
 
     @Test

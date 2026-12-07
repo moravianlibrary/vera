@@ -101,6 +101,7 @@ const hookPayloadEventSchema = z
 
 export const hookPayloadSchema = z.object({
   schema: z.literal("vera.hook/1"),
+  manageUrl: z.url().optional(),
   hook: z.object({ id, name: z.string() }),
   delivery: z.object({ id, attempt: z.int32().positive() }),
   events: z.array(hookPayloadEventSchema).min(1),
