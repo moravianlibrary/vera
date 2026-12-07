@@ -451,8 +451,26 @@ click and the work behind it are one trace in HyperDX. Records are kept 30 days;
 (who changed what, the *Audit* source) for ever, and the client's page views and actions (*Client
 usage*) 13 months.
 
-- **Helm**: `observability.enabled: true` (the default). Reach HyperDX through an ingress of your
-  own, or `kubectl -n vera port-forward svc/vera-clickstack-app 3000`.
+- **Helm**: `observability.enabled: true` (the default). Reach HyperDX through ClickStack's own
+  ingress, or `kubectl -n vera port-forward svc/vera-clickstack-app 3000`:
+
+  ```yaml
+  clickstack:
+    hyperdx:
+      frontendUrl: https://hyperdx.library.example   # the same host, or HyperDX links to localhost
+      ingress:
+        enabled: true
+        ingressClassName: nginx
+        host: hyperdx.library.example
+        annotations:
+          cert-manager.io/cluster-issuer: letsencrypt  # if cert-manager issues the certificate
+        tls:
+          enabled: true
+          secretName: hyperdx-tls
+  ```
+
+  Create HyperDX's first user (below) as soon as it is reachable: until then, anyone who opens it
+  can.
 - **Compose**: in `.env`, `COMPOSE_PROFILES=observability`,
   `VERA_OTEL_ENDPOINT=http://otel-collector:4318`, `VERA_OTEL_UPSTREAM=http://otel-collector:4318`,
   `VERA_OTEL_ACCESS=web-otel:4317` and a `CLICKHOUSE_PASSWORD`. HyperDX listens on `HYPERDX_BIND:HYPERDX_PORT`
