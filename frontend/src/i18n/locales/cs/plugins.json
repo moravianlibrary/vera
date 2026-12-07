@@ -308,6 +308,7 @@
   "instanceEditor.validationTier": "Úroveň je celé číslo od 0 do {{max}}; jen ruční má 100.",
   "instanceEditor.validationCustody": "Vyberte správu, do které patří návrh, kterému odpovídá.",
   "instanceEditor.validationAgent": "Pojmenujte jeho agenta.",
+  "instanceEditor.validationLabel": "Zadejte text tlačítka pro přihlášení.",
   "instanceEditor.validationMapping": "Každé pište jako „nárok -> role“; {{role}} není role.",
   "instanceEditor.aRole": "role",
   "instanceEditor.newInstanceTitle": "Nová instance {{name}}",

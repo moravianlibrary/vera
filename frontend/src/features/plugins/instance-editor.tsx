@@ -182,6 +182,8 @@ function formSchemaOf(
   roles: readonly NamedRole[],
   // A custody rule's choices; null for any other kind.
   custodyIds: ReadonlySet<string> | null,
+  // A login's button needs its text.
+  isIdentity: boolean,
 ) {
   return z
     .object({
@@ -266,6 +268,14 @@ function formSchemaOf(
           code: "custom",
           path: ["limitRequests"],
           message: t("instanceEditor.validationRequestLimit"),
+        });
+      }
+
+      if (isIdentity && !values.labels.cs?.trim() && !values.labels.en?.trim()) {
+        context.addIssue({
+          code: "custom",
+          path: ["labels"],
+          message: t("instanceEditor.validationLabel"),
         });
       }
 
@@ -427,6 +437,7 @@ export function InstanceEditorDialog({
         isNew,
         roles,
         isCustody ? new Set(pickable.map((custody) => custody.id)) : null,
+        isIdentity,
       )}
       defaultValues={{
         names: instance?.names ?? {},
@@ -785,6 +796,7 @@ export function InstanceEditorDialog({
                   form.setValue("labels", labels, { shouldDirty: true, shouldValidate: true })
                 }
               />
+              <FieldError message={form.formState.errors.labels?.message} />
               <Field
                 id={`${id}-claim`}
                 label={t("instanceEditor.userIdClaim")}

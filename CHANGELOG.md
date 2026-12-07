@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Notification emails and chat messages link to a page that works without logging in.
+- A login's editor asks for its button's text by name, instead of the server refusing it with a
+  message about the instance's name.
 
 ### Removed
 
