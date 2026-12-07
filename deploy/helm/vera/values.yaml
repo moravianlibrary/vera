@@ -1,4 +1,8 @@
 # VERA's chart installs the application and optional observability stack.
+global:
+  # ClickStack's volumes. Empty: the cluster's default storage class (ClickStack's own default,
+  # local-path, exists on few clusters).
+  storageClassName: ""
 observability:
   enabled: true
   # HyperDX's ingestion key (Team Settings), once HyperDX's first user exists: the collector

@@ -156,6 +156,9 @@ observability:
   enabled: true           # false leaves out ClickStack
   ingestionKey: ""        # chapter 10
 
+global:
+  storageClassName: ""    # ClickStack's volumes; empty = the cluster's default storage class
+
 clickstack:
   hyperdx:
     frontendUrl: https://hyperdx.library.example

@@ -23,6 +23,8 @@ All notable changes to this project are documented here.
   the images and the release tarball beside the current ones.
 - The Helm chart installs with `vera.existingSecret`: it checked the empty `vera.secret.*`
   defaults as if it were to make the secret itself.
+- The Helm chart's ClickStack volumes use the cluster's default storage class
+  (`global.storageClassName`), not ClickStack's `local-path`, which few clusters have.
 
 ## [1.0.0-rc1] - 2026-12-02
 
