@@ -508,6 +508,7 @@ release-assets: ## Assemble verified release artifacts under dist/assets
 	@tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
 	rm -rf dist/assets && mkdir -p dist/assets
 	cp backend/plugins/build/packages/*.jar deploy/certificates/vera-plugins.pem dist/vera-$(IMAGE_TAG).tar.gz dist/assets/
+	tools/helm/check.sh
 	helm package deploy/helm/vera -d dist/assets
 	cd dist/assets && sha256sum *.jar *.pem *.tar.gz *.tgz > SHA256SUMS
 

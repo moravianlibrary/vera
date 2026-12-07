@@ -2,6 +2,12 @@
 set -euo pipefail
 
 chart=deploy/helm/vera
+# The chart has no dependencies: Helm would install any chart left in charts/ (such as an old
+# ClickStack from `helm dependency build`) whatever Chart.yaml says.
+if [ -e "$chart/charts" ]; then
+  echo "$chart/charts must not exist: remove it (a leftover from helm dependency build)" >&2
+  exit 1
+fi
 common=(--set vera.publicUrl=https://v.example --set vera.existingSecret=x)
 helm lint "$chart" "${common[@]}"
 helm lint "$chart" "${common[@]}" --set observability.enabled=false
