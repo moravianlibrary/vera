@@ -8,6 +8,11 @@ All notable changes to this project are documented here.
 
 - The Helm chart sets Postgres's resources with `vera.database.resources`.
 
+### Changed
+
+- The Helm chart gives ClickHouse, HyperDX and the collector resource requests and memory limits
+  by default; ClickHouse fits its caches to its limit.
+
 ## [1.0.0-rc2] - 2026-12-07
 
 ### Changed
