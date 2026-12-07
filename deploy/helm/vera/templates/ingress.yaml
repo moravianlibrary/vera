@@ -5,6 +5,10 @@ metadata:
   name: {{ .Release.Name }}-frontend
   labels:
     {{- include "vera.labels" . | nindent 4 }}
+  {{- with .Values.vera.ingress.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   {{- with .Values.vera.ingress.className }}
   ingressClassName: {{ . | quote }}

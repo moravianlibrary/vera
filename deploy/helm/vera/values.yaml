@@ -207,6 +207,10 @@ vera:
     className: ""
     host: ""
     tlsSecret: ""
+    # For example cert-manager.io/cluster-issuer: letsencrypt to have cert-manager fill tlsSecret.
+    annotations:
+      # ingress-nginx refuses bodies over 1 MB; VERA takes uploads up to 32 MB.
+      nginx.ingress.kubernetes.io/proxy-body-size: "32m"
   localAccess:
     port: 8400
   localServices:

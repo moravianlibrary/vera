@@ -15,6 +15,8 @@ All notable changes to this project are documented here.
 
 - Release targets and a maintainer release guide.
 - The Helm chart pulls VERA's images from a private registry with `vera.image.pullSecrets`.
+- The Helm chart's Ingress takes annotations (`vera.ingress.annotations`), for example for
+  cert-manager; by default it lets ingress-nginx pass uploads up to VERA's 32 MB.
 
 ### Fixed
 

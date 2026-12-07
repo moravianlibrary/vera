@@ -142,6 +142,8 @@ vera:
     className: nginx
     host: vera.library.example
     tlsSecret: vera-tls
+    annotations:          # added to the chart's default, proxy-body-size 32m for ingress-nginx
+      cert-manager.io/cluster-issuer: letsencrypt   # if cert-manager issues the certificate
   database:
     instances: 3          # one primary, two replicas
     storage:
