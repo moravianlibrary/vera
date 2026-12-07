@@ -199,6 +199,9 @@ vera:
     frontend: {}
   database:
     instances: 3
+    # Postgres's container, as in resources above. A node short of disk evicts first the pods
+    # using more than they request, so an ephemeral-storage request keeps it from going first.
+    resources: {}
     storage:
       size: 10Gi
       class: ""

@@ -8,6 +8,10 @@ metadata:
 spec:
   instances: {{ .Values.vera.database.instances }}
   imageName: ghcr.io/cloudnative-pg/postgresql:18
+  {{- with .Values.vera.database.resources }}
+  resources:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   storage:
     size: {{ .Values.vera.database.storage.size }}
     {{- with .Values.vera.database.storage.class }}
