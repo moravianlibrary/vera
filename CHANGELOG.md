@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc3] - 2026-12-07
+
 ### Added
 
 - The Helm chart sets Postgres's resources with `vera.database.resources`.
