@@ -44,4 +44,6 @@ initContainers:
       # The migrate role starts the whole context, which reads these too.
       - name: VERA_PUBLIC_URL
         value: {{ .Values.vera.publicUrl | quote }}
+      - name: VERA_PLUGIN_ALLOW_TEST_KEY
+        value: {{ .Values.vera.allowTestPluginKey | quote }}
 {{- end }}

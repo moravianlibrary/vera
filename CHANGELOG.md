@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Notification emails and chat messages link to a page that works without logging in.
+- With `vera.allowTestPluginKey`, the Helm chart's migration step starts too: it refused the test
+  key, so new API and worker pods never came up.
 - A login's editor asks for its button's text by name, instead of the server refusing it with a
   message about the instance's name.
 
