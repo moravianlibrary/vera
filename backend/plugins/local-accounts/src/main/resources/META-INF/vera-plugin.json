@@ -1,6 +1,6 @@
 {
   "implementation": "cz.mzk.vera.local-accounts",
-  "version": "1.1.0",
+  "version": "1.0.0",
   "contractVersion": "1.7",
   "instances": {
     "max": 1

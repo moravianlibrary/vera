@@ -40,6 +40,15 @@ portal's button linking to `/ask`.
 
 ## Done
 
+### Built, 2026-12-07
+
+- **L121:** the first signed release build (`make release-signed`) stopped at its own check: the
+  plugin build never emptied its output, so six older packages, still signed with the test key,
+  sat beside the current ones and went into every image and tarball. It now keeps only this
+  build's versions. Every shipped plugin is 1.0.0, the first released version; a jq-custody
+  1.9.0 test package (built from the real plugin) keeps the test that moves an instance onto a
+  newer version.
+
 ### Built, 2026-12-06
 
 - **L120:** plugin packages could keep stale signatures after the signing key changed, production

@@ -66,9 +66,9 @@ class RealPluginIntegrationTests {
         Path cache = Files.createTempDirectory("vera-plugin-integration-");
         PluginLoader loader = new PluginLoader(declarations, cache.toString());
 
-        verifySigned(packages.resolve("mailto-message-1.1.0.jar"));
+        verifySigned(packages.resolve("mailto-message-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("mailto-message-1.1.0.jar")))) {
+                Files.readAllBytes(packages.resolve("mailto-message-1.0.0.jar")))) {
             Message plugin = (Message) loaded.implementation();
             TestContext context = new TestContext("00000010-0000-7000-8000-000000000026", strings(configurations.get("00000010-0000-7000-8000-000000000026")),
                     (username, password) -> PasswordCheck.NONE);
@@ -79,9 +79,9 @@ class RealPluginIntegrationTests {
             assertThat(answer.sent()).isFalse();
         }
 
-        verifySigned(packages.resolve("local-accounts-1.1.0.jar"));
+        verifySigned(packages.resolve("local-accounts-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("local-accounts-1.1.0.jar")))) {
+                Files.readAllBytes(packages.resolve("local-accounts-1.0.0.jar")))) {
             Identity plugin = (Identity) loaded.implementation();
             TestContext context = new TestContext("00000010-0000-7000-8000-000000000024", strings(configurations.get("00000010-0000-7000-8000-000000000024")),
                     (username, password) -> "reader".equals(username) && "secret".equals(password)
@@ -94,9 +94,9 @@ class RealPluginIntegrationTests {
                     .containsEntry("password_min", "12").containsEntry("mail_channel", "00000010-0000-7000-8000-000000000016");
         }
 
-        verifySigned(packages.resolve("entry-link-1.1.0.jar"));
+        verifySigned(packages.resolve("entry-link-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("entry-link-1.1.0.jar")))) {
+                Files.readAllBytes(packages.resolve("entry-link-1.0.0.jar")))) {
             EntryLinkInput plugin = (EntryLinkInput) loaded.implementation();
             // The seed still installs the fake; the real plugin is configured for the portal's sysno.
             Map<String, String> entryLink = new LinkedHashMap<>(strings(configurations.get("00000010-0000-7000-8000-000000000043")));
@@ -112,9 +112,9 @@ class RealPluginIntegrationTests {
             assertThat(answer.origin()).isEqualTo("https://www.mzk.cz");
         }
 
-        verifySigned(packages.resolve("material-type-1.2.0.jar"));
+        verifySigned(packages.resolve("material-type-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("material-type-1.2.0.jar")))) {
+                Files.readAllBytes(packages.resolve("material-type-1.0.0.jar")))) {
             Classifier plugin = (Classifier) loaded.implementation();
             TestContext context = new TestContext("00000010-0000-7000-8000-000000000031", strings(configurations.get("00000010-0000-7000-8000-000000000031")),
                     (username, password) -> PasswordCheck.NONE);
@@ -125,9 +125,9 @@ class RealPluginIntegrationTests {
             assertThat(answer.why()).isEqualTo(Map.of("en", "Document type: Periodical", "cs", "Typ dokumentu: Periodical"));
         }
 
-        verifySigned(packages.resolve("shelf-mark-to-size-1.2.0.jar"));
+        verifySigned(packages.resolve("shelf-mark-to-size-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("shelf-mark-to-size-1.2.0.jar")))) {
+                Files.readAllBytes(packages.resolve("shelf-mark-to-size-1.0.0.jar")))) {
             PropertySource plugin = (PropertySource) loaded.implementation();
             ValuesAnswer answer = plugin.values(new TestContext("00000010-0000-7000-8000-000000000048", Map.of(),
                             (username, password) -> PasswordCheck.NONE),
@@ -139,9 +139,9 @@ class RealPluginIntegrationTests {
                     .extracting(ConfigurationError::key).containsExactly("table", "tier");
         }
 
-        verifySigned(packages.resolve("jq-custody-1.2.0.jar"));
+        verifySigned(packages.resolve("jq-custody-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("jq-custody-1.2.0.jar")))) {
+                Files.readAllBytes(packages.resolve("jq-custody-1.0.0.jar")))) {
             Custody plugin = (Custody) loaded.implementation();
             Request request = new Request("r1", "00000009-0000-7000-8000-000000000001", null, null, null, null,
                     "00000006-0000-7000-8000-000000000003", "Moravica", null, "Pending");
@@ -166,9 +166,9 @@ class RealPluginIntegrationTests {
                     });
         }
 
-        verifySigned(packages.resolve("priority-then-mix-2.0.0.jar"));
+        verifySigned(packages.resolve("priority-then-mix-1.0.0.jar"));
         try (PluginLoader.LoadedPlugin loaded = loader.load(
-                Files.readAllBytes(packages.resolve("priority-then-mix-2.0.0.jar")))) {
+                Files.readAllBytes(packages.resolve("priority-then-mix-1.0.0.jar")))) {
             ListGenerator plugin = (ListGenerator) loaded.implementation();
             GenerateInput input = new GenerateInput(new GenerateInput.ShapingIntention("00000007-0000-7000-8000-000000000004", "Overall output"),
                     false, List.of(

@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Every shipped plugin is version 1.0.0, the first released; their earlier numbers counted
+  development before any release.
 - Images trust the certificate of the key that signed their plugins; using the test key requires
   `VERA_PLUGIN_ALLOW_TEST_KEY`.
 
@@ -17,6 +19,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Rebuilding with another key now re-signs the plugin packages.
+- The plugin build keeps only the current versions: older packages left in its output went into
+  the images and the release tarball beside the current ones.
 - The Helm chart installs with `vera.existingSecret`: it checked the empty `vera.secret.*`
   defaults as if it were to make the secret itself.
 

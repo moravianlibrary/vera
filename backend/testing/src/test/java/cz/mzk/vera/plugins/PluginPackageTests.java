@@ -92,11 +92,11 @@ class PluginPackageTests {
     // PLG-config-check: an implementation that checks its configuration refuses a value it cannot read.
     @Test
     void savingAnInstanceRefusesWhatItsPluginsCheckRefuses() throws Exception {
-        byte[] jar = Files.readAllBytes(Path.of(System.getProperty("vera.plugin.packages"), "jq-custody-1.2.0.jar"));
+        byte[] jar = packageBytes("jq-custody-1.9.0.jar");
         JsonNode uploaded = json(client.post().uri("/api/plugin-implementations/uploads")
                 .header("Cookie", adminCookie).contentType(MediaType.parseMediaType(
                         "multipart/form-data; boundary=vera-upload-boundary"))
-                .body(multipart("jq-custody-1.2.0.jar", jar, "cz.mzk.vera.jq-custody"))
+                .body(multipart("jq-custody-1.9.0.jar", jar, "cz.mzk.vera.jq-custody"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         client.post().uri("/api/plugin-implementations/uploads/" + uploaded.path("id").asString() + "/install")
                 .header("Cookie", adminCookie).contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange()

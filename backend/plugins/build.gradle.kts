@@ -40,6 +40,8 @@ val packages = tasks.register("packages") {
     outputs.file(signerOutput)
     doLast {
         val output = packageOutput.get().asFile
+        // Only this build's versions: older ones would ship in the images beside the current ones.
+        output.deleteRecursively()
         output.mkdirs()
         val configuredKey = providers.environmentVariable("VERA_PLUGIN_KEYSTORE").orNull
         val keystore = configuredKey?.let(::file)

@@ -73,7 +73,10 @@ val fakeNames = listOf(
 val pluginPackages = layout.buildDirectory.dir("plugin-packages")
 val packageKey = rootProject.file("testing/src/main/resources/test-plugin-key.p12")
 tasks.register("pluginPackages") {
-    dependsOn(":testing:fakes:catalog-validity:jar", ":testing:fakes:kramerius-registry:jar")
+    val sources = listOf(":testing:fakes:catalog-validity", ":testing:fakes:kramerius-registry", ":plugins:jq-custody")
+        .map { project(it).tasks.named("jar") }
+    dependsOn(sources)
+    inputs.files(sources)
     outputs.dir(pluginPackages)
     doLast {
         val outputDir = pluginPackages.get().asFile
@@ -129,6 +132,9 @@ tasks.register("pluginPackages") {
         packageJar(catalog, outputDir.resolve("catalog-validity-3.2.0.jar"), "3.2.0",
             """[{"code":"R03","label":{"en":"title well-formed","cs":"název má správný tvar"}},{"code":"R07","label":{"en":"publication year resolvable","cs":"rok vydání lze určit"}},{"code":"R12","label":{"en":"shelf mark present","cs":"signatura je uvedena"}}]""")
         packageJar(registry, outputDir.resolve("kramerius-registry-1.9.0.jar"), "1.9.0")
+        // The real jq-custody as a newer version than the base seed's, to move an instance onto it.
+        val custody = project(":plugins:jq-custody").tasks.named<Jar>("jar").get().archiveFile.get().asFile
+        packageJar(custody, outputDir.resolve("jq-custody-1.9.0.jar"), "1.9.0")
         packageJar(null, outputDir.resolve("unknown-plugin.jar"), null)
     }
 }

@@ -1,6 +1,6 @@
 {
   "implementation": "cz.mzk.vera.priority-then-mix",
-  "version": "2.0.0",
+  "version": "1.0.0",
   "contractVersion": "1.8",
   "triggers": [
     "OnDemand"

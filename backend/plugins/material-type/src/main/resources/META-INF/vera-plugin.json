@@ -1,6 +1,6 @@
 {
   "implementation": "cz.mzk.vera.material-type",
-  "version": "1.2.0",
+  "version": "1.0.0",
   "contractVersion": "1.7",
   "triggers": ["OnProposal"],
   "declares": {
