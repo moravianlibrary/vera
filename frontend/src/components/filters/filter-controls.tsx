@@ -63,7 +63,7 @@ export function QuickFilter({ field }: QuickFilterProps) {
         </span>
         <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="max-h-80 overflow-y-auto">
+      <DropdownMenuContent align="start" className="max-h-80 max-w-96 overflow-y-auto">
         <FilterOptionItems field={field} />
         {isActive && (
           <>
@@ -93,7 +93,7 @@ export function FilterChip({ field }: FilterChipProps) {
           </span>
           <ChevronDown className="size-3 shrink-0 text-muted-foreground" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="max-h-80 overflow-y-auto">
+        <DropdownMenuContent align="start" className="max-h-80 max-w-96 overflow-y-auto">
           <FilterOptionItems field={field} />
         </DropdownMenuContent>
       </DropdownMenu>

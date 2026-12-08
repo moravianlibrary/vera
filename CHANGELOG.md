@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- A menu opened from a button, such as a filter's values, is as wide as its items need, not only
+  as wide as the button.
 - Export sits in the list toolbar on every page; adding documents to a list picks the list by
   searching and asks the server about that list only.
 - Several people proposing the same new document at the same moment no longer end one of the
