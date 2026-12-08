@@ -100,8 +100,8 @@ describe("listIntentionIndex", () => {
       9277, 3285, 8975,
     ]);
     expect(house.lists.map((list) => list.id)).toEqual([
-      "00000015-0000-7000-8000-000002026014",
       "00000015-0000-7000-8000-000002026015",
+      "00000015-0000-7000-8000-000002026014",
       "00000015-0000-7000-8000-000002026012",
     ]);
     // The June run's pages count towards June's catch-up and House mix at once.

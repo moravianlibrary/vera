@@ -64,9 +64,16 @@ export const lists: readonly DigitizationList[] = [
       at: "2026-06-20T09:00:00Z",
     },
   },
-].map((list) => {
-  const value = Number(list.id.slice(-12));
-  const year = Math.floor(value / 1000);
-  const sequence = String(value % 1000).padStart(3, "0");
-  return { ...list, number: `L-${year}-${sequence}` };
-});
+]
+  .toSorted(byDisplayOrder)
+  .map((list) => {
+    const value = Number(list.id.slice(-12));
+    const year = Math.floor(value / 1000);
+    const sequence = String(value % 1000).padStart(3, "0");
+    return { ...list, number: `L-${year}-${sequence}` };
+  });
+
+export function byDisplayOrder(first: DigitizationList, second: DigitizationList): number {
+  if ((first.done === null) !== (second.done === null)) return first.done === null ? -1 : 1;
+  return second.createdAt.localeCompare(first.createdAt) || second.id.localeCompare(first.id);
+}

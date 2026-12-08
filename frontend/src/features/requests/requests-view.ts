@@ -9,7 +9,9 @@ import {
   isSameRequestQuery,
   parseRequestSearchParams,
   requestGroupingParam,
+  requestSortParam,
   toRequestSearchParams,
+  writeRequestSort,
 } from "@vera/contract/requests";
 import { existingCopyStates } from "@vera/domain/documents";
 import type { DocumentType } from "@vera/domain/entities";
@@ -99,4 +101,14 @@ export const requestsView: ViewDefinition<RequestQuery, RequestGrouping> = {
     { value: "requester", label: "requests:group.requester" },
   ],
   groupingParam: requestGroupingParam,
+  sorts: [
+    { value: "oldest", label: "requests:sort.oldest" },
+    { value: "newest", label: "requests:sort.newest" },
+  ],
+  defaultSort: "oldest",
+  sortParam: requestSortParam,
+  writeSort: (params, sort) =>
+    sort === null
+      ? params.delete(requestSortParam)
+      : writeRequestSort(params, sort as import("@vera/contract/requests").RequestSort),
 };

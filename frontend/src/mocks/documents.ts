@@ -27,8 +27,9 @@ export function queryDocuments(
   slice?: Required<DocumentSlice>,
   grouping: DocumentGrouping | null = null,
   requestedAudience?: Audience,
+  sort = requestedAudience === "public" ? "latest" : "urgent",
 ): DocumentPage {
-  return queryQueryDocuments(mockStore(), session, query, slice, grouping, requestedAudience);
+  return queryQueryDocuments(mockStore(), session, query, slice, grouping, requestedAudience, sort);
 }
 
 export function findDocumentDetail(

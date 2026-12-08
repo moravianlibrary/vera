@@ -55,6 +55,7 @@ import {
   documentQueryParams,
   documentRelinkSchema,
   documentSliceParams,
+  documentSortParam,
 } from "./documents";
 import { exportFieldCatalogSchemaV1, exportRequestSchema } from "./exports";
 import {
@@ -202,6 +203,7 @@ import {
   requestPageSchema,
   requestQueryParams,
   requestSliceParams,
+  requestSortParam,
   withdrawalResultSchema,
 } from "./requests";
 import { accessRecordActionRoute, apiRoutes } from "./routes";
@@ -315,6 +317,7 @@ export const endpoints = {
         ...Object.values(documentQueryParams),
         ...Object.values(documentSliceParams),
         documentGroupingParam,
+        documentSortParam,
         "perspective",
       ].filter((key) => key !== "p."),
     ),
@@ -354,6 +357,7 @@ export const endpoints = {
         ...Object.values(requestQueryParams),
         ...Object.values(requestSliceParams),
         requestGroupingParam,
+        requestSortParam,
       ].filter((key) => key !== "p."),
     ),
     propertyFilters: true,

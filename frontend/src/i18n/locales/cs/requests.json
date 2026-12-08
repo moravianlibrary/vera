@@ -16,6 +16,8 @@
   "filter.source": "Zdroj",
   "group.batch": "Seskupit podle dávky",
   "group.requester": "Seskupit podle žadatele",
+  "sort.oldest": "Od nejstarší",
+  "sort.newest": "Od nejnovější",
   "column.document": "Dokument",
   "column.status": "Stav",
   "column.askers": "Žadatelé",

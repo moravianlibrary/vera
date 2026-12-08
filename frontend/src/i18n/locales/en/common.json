@@ -47,6 +47,7 @@
   "filter.endsIncluded": "Both ends included; one may be empty.",
   "filter.orNoValue": "Or no value",
   "filter.groupList": "Group the list",
+  "filter.sortList": "Sort the list",
   "filter.noGrouping": "No grouping",
   "drawer.close": "Close",
   "list.selectGroup": "Group the list",

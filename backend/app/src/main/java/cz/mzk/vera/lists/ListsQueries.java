@@ -1,5 +1,6 @@
 package cz.mzk.vera.lists;
 
+import cz.mzk.vera.listing.ListOrder;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
@@ -59,7 +60,6 @@ import org.jooq.Field;
 import org.jooq.JSONB;
 import org.jooq.Record3;
 import org.jooq.Select;
-import org.jooq.SortField;
 import org.jooq.Table;
 import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
@@ -97,7 +97,7 @@ public class ListsQueries {
 
     List<Map<String, Object>> lists() {
         List<Map<String, Object>> result = new ArrayList<>();
-        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(DIGITIZATION_LISTS.POSITION).fetch().forEach(row -> {
+        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(ListOrder.digitizationLists()).fetch().forEach(row -> {
             Map<String, Object> done = row.getDoneAt() == null ? null : ListQuerySupport.map(
                     "actorId", row.getDoneActorId(), "at", Instants.format(row.getDoneAt().toInstant()));
             result.add(ListQuerySupport.map("id", row.getId(), "number", row.getNumber(), "name", row.getName(),

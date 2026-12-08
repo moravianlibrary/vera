@@ -234,6 +234,35 @@ export function parseDocumentGrouping(params: URLSearchParams): DocumentGrouping
   return grouping.success ? grouping.data : null;
 }
 
+export const documentSorts = ["urgent", "newest", "oldest", "title", "shelfMark"] as const;
+export const publicDocumentSorts = ["latest", "oldest", "title"] as const;
+export const documentSortSchema = z.enum([...documentSorts, ...publicDocumentSorts]);
+export type DocumentSort = z.infer<typeof documentSortSchema>;
+export const documentSortParam = "sort";
+export function parseDocumentSort(params: URLSearchParams, isPublic = false): DocumentSort {
+  const parsed = documentSortSchema.safeParse(params.get(documentSortParam));
+  if (!parsed.success) return isPublic ? "latest" : "urgent";
+  if (isPublic)
+    return publicDocumentSorts.includes(parsed.data as (typeof publicDocumentSorts)[number])
+      ? parsed.data
+      : "latest";
+  return documentSorts.includes(parsed.data as (typeof documentSorts)[number])
+    ? parsed.data
+    : "urgent";
+}
+
+export function writeDocumentSort(
+  params: URLSearchParams,
+  sort: DocumentSort,
+  isPublic = false,
+): void {
+  const defaultSort = isPublic ? "latest" : "urgent";
+  const allowed = isPublic ? publicDocumentSorts : documentSorts;
+  if (!allowed.some((value) => value === sort) || sort === defaultSort)
+    params.delete(documentSortParam);
+  else params.set(documentSortParam, sort);
+}
+
 // ---------------------------------------------------------------- slices
 
 // The list arrives a slice at a time. A cursor is opaque: null asks for the first slice, and

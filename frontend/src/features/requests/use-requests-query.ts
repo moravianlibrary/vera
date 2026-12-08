@@ -13,9 +13,13 @@ import { recordAct } from "@/lib/telemetry/telemetry";
 
 export const requestsQueryKey = ["requests"] as const;
 
-export function useRequestsQuery(query: RequestQuery, grouping: RequestGrouping | null) {
-  return usePagedList([...requestsQueryKey, "list", query, grouping], (cursor) =>
-    listRequests(query, { grouping, cursor }),
+export function useRequestsQuery(
+  query: RequestQuery,
+  grouping: RequestGrouping | null,
+  sort = "oldest",
+) {
+  return usePagedList([...requestsQueryKey, "list", query, grouping, sort], (cursor) =>
+    listRequests(query, { grouping, sort, cursor }),
   );
 }
 

@@ -120,15 +120,15 @@ describe("listLists", () => {
     expect(await statusOf(listLists({}))).toBe(403);
   });
 
-  it("orders running, then coming, then done, with the state worked out from the dates", async () => {
+  it("orders open lists by creation date before done lists", async () => {
     signInAs("digitization");
 
     const page = await listLists({});
 
     expect(page.items.map((row) => [row.list.id, row.state])).toEqual([
-      ["00000015-0000-7000-8000-000002026014", "InProgress"],
-      ["00000015-0000-7000-8000-000002026015", "Planned"],
       ["00000015-0000-7000-8000-000002026016", "Planned"],
+      ["00000015-0000-7000-8000-000002026015", "Planned"],
+      ["00000015-0000-7000-8000-000002026014", "InProgress"],
       ["00000015-0000-7000-8000-000002026012", "Done"],
     ]);
     expect(page.facets.states).toEqual([
@@ -168,8 +168,8 @@ describe("listLists", () => {
 
     const page = await listLists({ runs: { from: "2026-10-20", to: "2026-11-03" } });
     expect(page.items.map((row) => row.list.id)).toEqual([
-      "00000015-0000-7000-8000-000002026015",
       "00000015-0000-7000-8000-000002026016",
+      "00000015-0000-7000-8000-000002026015",
     ]);
     expect(page.facets.states).toEqual([{ value: "Planned", count: 2 }]);
     expect((await listLists({ runs: { from: "2026-12-01" } })).total).toBe(0);

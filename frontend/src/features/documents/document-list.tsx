@@ -52,6 +52,9 @@ interface DocumentListProps {
   groupings: readonly ViewGroupingOption<DocumentGrouping>[];
   grouping: DocumentGrouping | null;
   onGroupingChange: (grouping: DocumentGrouping | null) => void;
+  sorts: readonly ViewGroupingOption<string>[];
+  sort: string;
+  onSortChange: (sort: string) => void;
   canRetryAdditions: boolean;
   canOpenProjects: boolean;
   userId: string;
@@ -76,6 +79,9 @@ export function DocumentList({
   groupings,
   grouping,
   onGroupingChange,
+  sorts,
+  sort,
+  onSortChange,
   canRetryAdditions,
   canOpenProjects,
   userId,
@@ -126,6 +132,7 @@ export function DocumentList({
             ? i18n.t("list.title", { ns: "documents" })
             : i18n.t("list.count", { ns: "documents", count: total }),
         groupings: { options: groupings, value: grouping, onChange: onGroupingChange },
+        sorts: { options: sorts, value: sort, onChange: onSortChange },
         actions: toolbarActions,
       }}
       groups={{

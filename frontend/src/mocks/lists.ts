@@ -31,7 +31,6 @@ import type { DigitizationList, Iteration, Session } from "@vera/domain/entities
 import { priorities } from "@vera/domain/entities";
 import type { HistoryCode } from "@vera/domain/events";
 import { progressAfterGates, scopeOfIteration } from "@vera/domain/iterations";
-import type { ListState } from "@vera/domain/lists";
 import {
   isInPool,
   isOverdue,
@@ -49,6 +48,7 @@ import { isRestricted, statusFootnoteOf, validationOf } from "@vera/domain/statu
 import { dayOf, isReversedRange, resolveDayRange } from "@vera/domain/value-range";
 import { database } from "@/mocks/database";
 import { queryDocuments } from "@/mocks/documents";
+import { byDisplayOrder } from "@/mocks/fixtures/lists";
 import { recordHookEvent } from "@/mocks/hooks";
 import {
   countingMembersOf,
@@ -258,19 +258,6 @@ export function byPriorityThenAge(first: ListItem, second: ListItem): number {
   return rankOf(second) - rankOf(first) || first.askedAt.localeCompare(second.askedAt);
 }
 
-// Running first, then what is coming by start, then what is done, latest first.
-function byState(first: ListRow, second: ListRow): number {
-  const order: readonly ListState[] = ["InProgress", "Planned", "Done"];
-  const rank = order.indexOf(first.state) - order.indexOf(second.state);
-  if (rank !== 0) {
-    return rank;
-  }
-
-  return first.state === "Done"
-    ? second.list.endsOn.localeCompare(first.list.endsOn)
-    : first.list.startsOn.localeCompare(second.list.startsOn);
-}
-
 // ---------------------------------------------------------------- list and detail
 
 export function queryLists(
@@ -318,7 +305,7 @@ export function queryLists(
     wantedAttention.size === 0 || [...wantedAttention].some((reason) => hasAttention(row, reason));
   const matching = searched
     .filter((row) => matchesState(row) && matchesAttention(row))
-    .toSorted(byState);
+    .toSorted((first, second) => byDisplayOrder(first.list, second.list));
   const { items, nextCursor } = sliceOf(matching, (row) => row.list.id, slice);
   const states = countValues(searched.filter(matchesAttention).map((row) => row.state));
   const attentionRows = searched.filter(matchesState);

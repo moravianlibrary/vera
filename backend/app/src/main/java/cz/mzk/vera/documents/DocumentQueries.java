@@ -73,7 +73,7 @@ public class DocumentQueries {
         Condition filters = filters(search, audience, callerId, categories, null, held, today);
         DocumentSearch.Grouping effective = grouping.effective(search, audience, held);
         DocumentGrouping.Arrangement arrangement = grouping.arrange(effective, documentReach);
-        List<String> orderedIds = orderedIds(audience, arrangement.rank(), callerId, held,
+        List<String> orderedIds = orderedIds(audience, search.sort(), arrangement.rank(), callerId, held,
             documentReach, filters);
         Listing.Slice slice = Listing.sliceOf(orderedIds, search.cursor(), search.limit());
         List<Map<String, Object>> items = items(slice, held, callerId, audience);
@@ -123,15 +123,15 @@ public class DocumentQueries {
         Condition filters = filters(search, audience, callerId, categories, null, held, LocalDate.now(clock));
         DocumentSearch.Grouping effective = grouping.effective(search, audience, held);
         DocumentGrouping.Arrangement arrangement = grouping.arrange(effective, documentReach);
-        return orderedIds(audience, arrangement.rank(), callerId, held, documentReach, filters);
+        return orderedIds(audience, search.sort(), arrangement.rank(), callerId, held, documentReach, filters);
     }
 
     // Documents exports use the same reachable set for both an explicit selection and a filter.
     public List<String> resolveExportIds(List<String> ids, Map<String, String> parameters, String callerId) {
-        List<String> candidates = ids == null || ids.isEmpty()
-                ? matchingIds(parameters, callerId, false) : ids.stream().distinct().toList();
-        Set<String> reachable = matchingIds(Map.of(), callerId, false, candidates);
-        return candidates.stream().filter(reachable::contains).toList();
+        List<String> ordered = matchingIds(parameters, callerId, false);
+        if (ids == null || ids.isEmpty()) return ordered;
+        Set<String> requested = new LinkedHashSet<>(ids);
+        return ordered.stream().filter(requested::contains).toList();
     }
 
     public List<Map<String, Object>> exportRecords(List<String> ids, String callerId) {
@@ -176,14 +176,14 @@ public class DocumentQueries {
             Condition filters = filters(search, audience, callerId, categories, null, held, today);
             DocumentSearch.Grouping effective = grouping.effective(search, audience, held);
             DocumentGrouping.Arrangement arrangement = grouping.arrange(effective, documentReach);
-            counts.add(orderedIds(audience, arrangement.rank(), callerId, held, documentReach, filters).size());
+            counts.add(orderedIds(audience, search.sort(), arrangement.rank(), callerId, held, documentReach, filters).size());
         }
         return counts;
     }
 
-    private List<String> orderedIds(Audience audience, Field<Integer> rank, String callerId,
+    private List<String> orderedIds(Audience audience, String sort, Field<Integer> rank, String callerId,
             HeldScopes held, Condition documentReach, Condition filters) {
-        List<SortField<?>> order = orderedBy(audience, rank, callerId, held);
+        List<SortField<?>> order = orderedBy(audience, sort, rank, callerId, held);
         var query = dsl.select(DOCUMENTS.ID).from(DOCUMENTS
                 .leftJoin(DOCUMENT_STATES).on(DOCUMENT_STATES.DOCUMENT_ID.eq(DOCUMENTS.ID))
                 .leftJoin(ITERATIONS).on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
@@ -335,17 +335,24 @@ public class DocumentQueries {
         return result;
     }
 
-    private List<SortField<?>> orderedBy(Audience audience, Field<Integer> rank,
+    private List<SortField<?>> orderedBy(Audience audience, String sort, Field<Integer> rank,
             String callerId, HeldScopes held) {
         List<SortField<?>> order = new ArrayList<>();
         if (rank != null) {
             order.add(rank.asc());
         }
         if (audience == Audience.STAFF) {
-            order.add(DocumentOrder.priority());
-            order.add(DocumentOrder.activity());
+            switch (sort) {
+                case "newest" -> order.add(DocumentOrder.activity());
+                case "oldest" -> order.add(DocumentOrder.earliestActivity());
+                case "title" -> order.add(DSL.field("{0} collate \"und-x-icu\"", String.class, DOCUMENTS.TITLE).asc());
+                case "shelfMark" -> order.add(DSL.field("{0} collate \"und-x-icu\"", String.class, DOCUMENTS.SHELF_MARK).asc().nullsLast());
+                default -> { order.add(DocumentOrder.priority()); order.add(DocumentOrder.activity()); }
+            }
         } else {
-            order.add(DocumentOrder.ownLatestAsk(callerId, held));
+            if ("oldest".equals(sort)) order.add(DocumentOrder.ownEarliestAsk(callerId, held));
+            else if ("title".equals(sort)) order.add(DSL.field("{0} collate \"und-x-icu\"", String.class, DOCUMENTS.TITLE).asc());
+            else order.add(DocumentOrder.ownLatestAsk(callerId, held));
         }
         order.add(DOCUMENTS.POSITION.asc());
         return order;

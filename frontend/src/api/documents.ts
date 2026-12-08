@@ -6,6 +6,7 @@ import type {
   DocumentPage,
   DocumentQuery,
   DocumentSlice,
+  DocumentSort,
 } from "@vera/contract/documents";
 import {
   documentDetailSchema,
@@ -15,6 +16,7 @@ import {
   documentSliceParams,
   documentSliceSize,
   toDocumentSearchParams,
+  writeDocumentSort,
 } from "@vera/contract/documents";
 import type { RecheckResult } from "@vera/contract/iterations";
 import { recheckResultSchema } from "@vera/contract/iterations";
@@ -23,6 +25,7 @@ import { findJson, getJson, postJson } from "@/api/http";
 
 interface DocumentListOptions extends Partial<DocumentSlice> {
   readonly grouping?: DocumentGrouping | null;
+  readonly sort?: string;
   readonly perspective?: "my";
 }
 
@@ -30,6 +33,7 @@ export async function listDocuments(
   query: DocumentQuery,
   {
     grouping = null,
+    sort,
     cursor = null,
     limit = documentSliceSize,
     perspective,
@@ -40,6 +44,7 @@ export async function listDocuments(
   if (grouping !== null) {
     params.set(documentGroupingParam, grouping);
   }
+  if (sort !== undefined) writeDocumentSort(params, sort as DocumentSort, perspective === "my");
 
   if (cursor !== null) {
     params.set(documentSliceParams.cursor, cursor);

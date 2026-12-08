@@ -11,7 +11,7 @@ import java.util.Map;
 import java.util.Set;
 
 // FILTER-documents; FILTER-range; DOC-property-filter: parse only known query values once.
-public record DocumentSearch(String cursor, int limit, Grouping grouping, String search,
+public record DocumentSearch(String cursor, int limit, Grouping grouping, String sort, String search,
         List<String> statuses, boolean isMine, List<String> decisions, List<String> progress,
         List<String> validations, List<String> forbidden, List<String> cancelled,
         List<String> categoryIds, List<String> projectIds, List<String> priorities,
@@ -51,7 +51,9 @@ public record DocumentSearch(String cursor, int limit, Grouping grouping, String
             case "project" -> Grouping.PROJECT;
             default -> null;
         };
-        return new DocumentSearch(trimmed(params.get(CURSOR)), limit, grouping,
+        String sort = params.getOrDefault("sort", "");
+        if (!Set.of("urgent", "newest", "oldest", "title", "shelfMark", "latest").contains(sort)) sort = "";
+        return new DocumentSearch(trimmed(params.get(CURSOR)), limit, grouping, sort,
                 trimmed(params.get(DocumentField.SEARCH.queryName())),
                 list(params.get(DocumentField.STATUSES.queryName()), Set.of("WaitingForReview",
                     "NotAccepted", "Withdrawn", "BeingAdded", "BeingChecked",

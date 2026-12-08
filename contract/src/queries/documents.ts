@@ -75,6 +75,7 @@ export function queryDocuments(
   slice: Required<DocumentSlice> = { cursor: null, limit: documentSliceSize },
   grouping: DocumentGrouping | null = null,
   requestedAudience?: Audience,
+  sort = requestedAudience === "public" ? "latest" : "urgent",
 ): DocumentPage {
   const audience = requestedAudience ?? audienceOf(store, session);
   const userId = session.user.id;
@@ -111,9 +112,15 @@ export function queryDocuments(
       predicates.every((predicate) => predicate.field === field || predicate.matches(record)),
     );
 
-  const matching = matchingAllBut(null).toSorted(
-    audience === "staff" ? byPriorityThenActivity : byOwnLatestAsk(userId),
-  );
+  const sortOf =
+    audience === "staff"
+      ? sort
+      : sort === "oldest"
+        ? "oldest"
+        : sort === "title"
+          ? "title"
+          : "latest";
+  const matching = matchingAllBut(null).toSorted(documentComparator(sortOf, userId));
   const arrangement = arrangementOf(store, groupingFor(session, audience, grouping), reachable);
   const arranged = arrangement === null ? matching : arrangement.sorted(matching);
   const { items, nextCursor } = sliceOf(arranged, (record) => record.document.id, slice);
@@ -625,10 +632,35 @@ function latestActivityOf(record: DocumentRecord): string {
   );
 }
 
+function earliestActivityOf(record: DocumentRecord): string {
+  return record.requests.map((request) => request.at).toSorted()[0] ?? "";
+}
+
 function byOwnLatestAsk(userId: string) {
   const latestAt = (record: DocumentRecord) => latestPublicAskOf(record, userId)?.at ?? "";
   return (first: DocumentRecord, second: DocumentRecord): number =>
     latestAt(second).localeCompare(latestAt(first));
+}
+
+const titleCollator = new Intl.Collator("und");
+function documentComparator(sort: string, userId: string) {
+  if (sort === "newest")
+    return (a: DocumentRecord, b: DocumentRecord) =>
+      latestActivityOf(b).localeCompare(latestActivityOf(a));
+  if (sort === "oldest")
+    return (a: DocumentRecord, b: DocumentRecord) =>
+      earliestActivityOf(a).localeCompare(earliestActivityOf(b));
+  if (sort === "title")
+    return (a: DocumentRecord, b: DocumentRecord) =>
+      titleCollator.compare(a.document.title, b.document.title);
+  if (sort === "shelfMark")
+    return (a: DocumentRecord, b: DocumentRecord) => {
+      if (a.document.shelfMark === null) return b.document.shelfMark === null ? 0 : 1;
+      if (b.document.shelfMark === null) return -1;
+      return titleCollator.compare(a.document.shelfMark, b.document.shelfMark);
+    };
+  if (sort === "latest") return byOwnLatestAsk(userId);
+  return byPriorityThenActivity;
 }
 
 // ---------------------------------------------------------------- history

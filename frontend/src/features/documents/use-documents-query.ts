@@ -12,9 +12,11 @@ export function useDocumentsQuery(
   query: DocumentQuery,
   grouping: DocumentGrouping | null,
   perspective?: "my",
+  sort = perspective === "my" ? "latest" : "urgent",
 ) {
-  return usePagedList([...documentsQueryKey, "list", perspective, query, grouping], (cursor) =>
-    listDocuments(query, { grouping, cursor, perspective }),
+  return usePagedList(
+    [...documentsQueryKey, "list", perspective, query, grouping, sort],
+    (cursor) => listDocuments(query, { grouping, sort, cursor, perspective }),
   );
 }
 

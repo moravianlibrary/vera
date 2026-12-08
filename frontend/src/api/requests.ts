@@ -10,6 +10,7 @@ import type {
   RequestGrouping,
   RequestPage,
   RequestQuery,
+  RequestSort,
   WithdrawalResult,
 } from "@vera/contract/requests";
 import {
@@ -22,6 +23,7 @@ import {
   requestSliceSize,
   toRequestSearchParams,
   withdrawalResultSchema,
+  writeRequestSort,
 } from "@vera/contract/requests";
 import {
   apiRoutes,
@@ -39,18 +41,25 @@ import { findJson, getJson, postJson } from "@/api/http";
 
 interface RequestListOptions {
   readonly grouping?: RequestGrouping | null;
+  readonly sort?: string;
   readonly cursor?: string | null;
   readonly limit?: number;
 }
 
 export async function listRequests(
   query: RequestQuery,
-  { grouping = null, cursor = null, limit = requestSliceSize }: RequestListOptions = {},
+  {
+    grouping = null,
+    sort = "oldest",
+    cursor = null,
+    limit = requestSliceSize,
+  }: RequestListOptions = {},
 ): Promise<RequestPage> {
   const params = toRequestSearchParams(query);
   if (grouping !== null) {
     params.set(requestGroupingParam, grouping);
   }
+  writeRequestSort(params, sort as RequestSort);
 
   if (cursor !== null) {
     params.set(requestSliceParams.cursor, cursor);

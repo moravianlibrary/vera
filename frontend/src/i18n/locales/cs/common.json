@@ -57,6 +57,7 @@
   "filter.endsIncluded": "Včetně obou mezí; jedna může zůstat prázdná.",
   "filter.orNoValue": "Nebo bez hodnoty",
   "filter.groupList": "Seskupit seznam",
+  "filter.sortList": "Seřadit seznam",
   "filter.noGrouping": "Neseskupovat",
   "drawer.close": "Zavřít",
   "list.selectGroup": "Seskupit seznam",

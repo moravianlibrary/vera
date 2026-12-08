@@ -11,6 +11,15 @@ const running = lists.find(
 ) as DigitizationList;
 
 describe("listStateOf", () => {
+  it("orders open lists first and each state newest first", () => {
+    expect(lists.map(({ id }) => id)).toEqual([
+      "00000015-0000-7000-8000-000002026016",
+      "00000015-0000-7000-8000-000002026015",
+      "00000015-0000-7000-8000-000002026014",
+      "00000015-0000-7000-8000-000002026012",
+    ]);
+  });
+
   it("is Planned before the start, In progress from that day, Done only once marked", () => {
     expect(listStateOf(running, "2026-06-21")).toBe("Planned");
     expect(listStateOf(running, "2026-06-22")).toBe("InProgress");

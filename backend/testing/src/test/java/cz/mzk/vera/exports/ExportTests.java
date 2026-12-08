@@ -195,8 +195,18 @@ class ExportTests {
                 .path("itemCount").asInt()).isEqualTo(1);
 
         JsonNode listPage = get("/api/lists", adminCookie);
-        String listId = listPage.get(0).path("id").asString();
-        JsonNode listDetail = get("/api/digitization-lists/" + listId, adminCookie);
+        String listId = null;
+        JsonNode listDetail = null;
+        for (JsonNode list : listPage) {
+            JsonNode detail = get("/api/digitization-lists/" + list.path("id").asString(), adminCookie);
+            if (detail.path("members").size() > 0) {
+                listId = list.path("id").asString();
+                listDetail = detail;
+                break;
+            }
+        }
+        assertThat(listId).isNotNull();
+        assertThat(listDetail).isNotNull();
         int memberCount = listDetail.path("members").size();
         assertThat(memberCount).isPositive();
         assertThat(start(adminCookie, Map.of("kind", "list", "listId", listId))

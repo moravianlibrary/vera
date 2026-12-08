@@ -46,10 +46,22 @@ public final class DocumentOrder {
             .where(REQUESTS.DOCUMENT_ID.eq(DOCUMENTS.ID)).asField().desc();
     }
 
+    public static SortField<?> earliestActivity() {
+        return DSL.select(DSL.min(REQUESTS.AT)).from(REQUESTS)
+            .where(REQUESTS.DOCUMENT_ID.eq(DOCUMENTS.ID)).asField().asc();
+    }
+
     public static SortField<?> ownLatestAsk(String callerId, HeldScopes held) {
         return DSL.select(REQUESTS.AT).from(REQUESTS)
             .where(REQUESTS.ID.eq(publicRequestId(callerId, held, DOCUMENTS.ID)))
             .asField().desc().nullsLast();
+    }
+
+    public static SortField<?> ownEarliestAsk(String callerId, HeldScopes held) {
+        return DSL.select(DSL.min(REQUESTS.AT)).from(REQUESTS)
+            .where(REQUESTS.DOCUMENT_ID.eq(DOCUMENTS.ID)
+                .and(DocumentReach.requestCondition(held, callerId)))
+            .asField().asc().nullsLast();
     }
 
     public static Select<Record1<String>> publicRequestId(String callerId, HeldScopes held,

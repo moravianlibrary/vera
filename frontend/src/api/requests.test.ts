@@ -8,7 +8,9 @@ import {
   isSameRequestQuery,
   maximumRequestSliceSize,
   parseRequestSearchParams,
+  parseRequestSort,
   toRequestSearchParams,
+  writeRequestSort,
 } from "@vera/contract/requests";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -512,5 +514,38 @@ describe("ACT-withdraw", () => {
     signInAs("no-access");
 
     expect(await statusOf(withdrawAsk("00000016-0000-7000-8000-000000000030"))).toBe(403);
+  });
+});
+
+describe("request sort choices", () => {
+  it("round-trips a choice, drops unknown values and omits the default", () => {
+    const params = new URLSearchParams();
+    writeRequestSort(params, "oldest");
+    expect(params.has("sort")).toBe(false);
+    writeRequestSort(params, "newest");
+    expect(parseRequestSort(params)).toBe("newest");
+    expect(parseRequestSort(new URLSearchParams("sort=unknown"))).toBe("oldest");
+  });
+
+  it("orders the newest ask first and keeps pending rows first", async () => {
+    signInAs("admin");
+    const page = await listRequests({}, { sort: "newest" });
+    const latestAt = (row: (typeof page.items)[number]) =>
+      row.record.requests
+        .map(({ at }) => at)
+        .toSorted()
+        .at(-1) ?? "";
+    const pending = page.items.filter((row) => row.decision === "Pending");
+    const decided = page.items.filter((row) => row.decision !== "Pending");
+    const isNewestFirst = (rows: typeof page.items) => {
+      const timestamps = rows.map(latestAt);
+      return timestamps.every((timestamp, index) => {
+        const previous = timestamps[index - 1];
+        return index === 0 || (previous !== undefined && previous >= timestamp);
+      });
+    };
+    expect(page.items.slice(0, pending.length)).toEqual(pending);
+    expect(isNewestFirst(pending)).toBe(true);
+    expect(isNewestFirst(decided)).toBe(true);
   });
 });

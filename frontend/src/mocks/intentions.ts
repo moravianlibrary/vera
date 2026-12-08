@@ -54,6 +54,7 @@ import { can } from "@vera/domain/permissions";
 import { daysUntil } from "@vera/domain/projects";
 import { dayOf } from "@vera/domain/value-range";
 import { database } from "@/mocks/database";
+import { byDisplayOrder } from "@/mocks/fixtures/lists";
 import { mixTreeOf } from "@/mocks/mixes";
 import type { Outcome, Refusal } from "@/mocks/mutations";
 import { allPropertyDefinitions, meetsScopeConditions } from "@/mocks/properties";
@@ -150,7 +151,7 @@ function pathWithin(scopeCategoryId: string | null, categoryId: string): string[
 }
 
 function listsOf(planned: readonly Iteration[]): IntentionList[] {
-  return database.lists.flatMap((list) => {
+  return database.lists.toSorted(byDisplayOrder).flatMap((list) => {
     const items = planned.filter((iteration) => iteration.listId === list.id);
     return items.length === 0
       ? []
@@ -699,6 +700,7 @@ export function previewIntentionDeletion(
     value: {
       generatedLists: database.lists
         .filter((list) => list.generated?.intentionId === intentionId)
+        .toSorted(byDisplayOrder)
         .map((list) => ({ id: list.id, name: list.name })),
     },
   };

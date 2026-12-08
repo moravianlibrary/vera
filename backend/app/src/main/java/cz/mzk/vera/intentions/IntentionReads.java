@@ -1,5 +1,6 @@
 package cz.mzk.vera.intentions;
 
+import cz.mzk.vera.listing.ListOrder;
 import static cz.mzk.vera.db.tables.Tables.ARCHIVED_INTENTION_SNAPSHOTS;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
@@ -197,7 +198,7 @@ public class IntentionReads {
                 null);
         }
         List<Map<String, Object>> lists = new ArrayList<>();
-        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(DIGITIZATION_LISTS.POSITION).fetch().forEach(row -> {
+        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(ListOrder.digitizationLists()).fetch().forEach(row -> {
             if (row.getGenerated() != null
                 && intentionId.equals(
                     mapper.readTree(row.getGenerated().data()).path("intentionId").asString())) {

@@ -72,9 +72,9 @@ public class RequestQueries {
         Field<String> rowDecision = rows.field("decision", String.class);
         Condition matching = reachCondition.and(filters);
         RequestGrouping.Arrangement arrangement = grouping.arrange(search.grouping(),
-                search.grouping() == null ? List.of() : listQuery.ids(orderedQuery(rowId, rowDecision, matching)),
+                search.grouping() == null ? List.of() : listQuery.ids(orderedQuery(rowId, rowDecision, matching, null, search.sort())),
                 rows, matching, reach.condition(held, callerId, DocumentCodes.REQUEST_DECIDE, DOCUMENTS.ID));
-        List<String> ids = listQuery.ids(orderedQuery(rowId, rowDecision, matching, arrangement.rank()));
+        List<String> ids = listQuery.ids(orderedQuery(rowId, rowDecision, matching, arrangement.rank(), search.sort()));
         Listing.Slice slice = Listing.sliceOf(ids, search.cursor(), search.limit());
         Map<String, Map<String, Object>> rowsForSlice = reader.rowsOf(slice.items(), held);
         List<Map<String, Object>> items = slice.items().stream().map(rowsForSlice::get).toList();
@@ -101,11 +101,9 @@ public class RequestQueries {
         Table<?> rows = readerRows();
         Field<String> rowId = rows.field("document_id", String.class);
         Field<String> rowDecision = rows.field("decision", String.class);
-        List<String> candidates = requested == null || requested.isEmpty()
-                ? listQuery.ids(orderedQuery(rowId, rowDecision, matching)) : requested.stream().distinct().toList();
-        return candidates.stream().filter(id -> dsl.fetchExists(dsl.selectOne()
-                .from(rows.join(DOCUMENTS).on(DOCUMENTS.ID.eq(rowId)))
-                .where(rowId.eq(id).and(matching)))).toList();
+        Condition selected = requested == null || requested.isEmpty() ? matching
+                : matching.and(rowId.in(requested.stream().distinct().toList()));
+        return listQuery.ids(orderedQuery(rowId, rowDecision, selected, null, search.sort()));
     }
 
     public boolean matches(Map<String, String> parameters, String callerId, String requestId) {
@@ -132,19 +130,24 @@ public class RequestQueries {
 
     private org.jooq.Select<Record1<String>> orderedQuery(Field<String> rowId, Field<String> rowDecision,
             Condition matching) {
-        return orderedQuery(rowId, rowDecision, matching, null);
+        return orderedQuery(rowId, rowDecision, matching, null, "oldest");
     }
 
     private org.jooq.Select<Record1<String>> orderedQuery(Field<String> rowId, Field<String> rowDecision,
             Condition matching, Field<Integer> rank) {
+        return orderedQuery(rowId, rowDecision, matching, rank, "oldest");
+    }
+
+    private org.jooq.Select<Record1<String>> orderedQuery(Field<String> rowId, Field<String> rowDecision,
+            Condition matching, Field<Integer> rank, String sort) {
         var query = dsl.select(rowId).from(readerRows().join(DOCUMENTS).on(DOCUMENTS.ID.eq(rowId)))
                 .where(matching);
         if (rank == null) {
-            return query.orderBy(order(rowId, rowDecision));
+            return query.orderBy(order(rowId, rowDecision, sort));
         }
         List<org.jooq.SortField<?>> order = new java.util.ArrayList<>();
         order.add(rank.asc());
-        order.addAll(order(rowId, rowDecision));
+        order.addAll(order(rowId, rowDecision, sort));
         return query.orderBy(order);
     }
 
@@ -279,8 +282,8 @@ public class RequestQueries {
                 .where(rowDocument.eq(DOCUMENTS.ID).and(wanted)));
     }
 
-    private List<org.jooq.SortField<?>> order(Field<String> rowId, Field<String> rowDecision) {
-        Field<?> firstAsk = DSL.select(DSL.min(REQUESTS.AT)).from(REQUESTS)
+    private List<org.jooq.SortField<?>> order(Field<String> rowId, Field<String> rowDecision, String sort) {
+        Field<?> firstAsk = DSL.select("newest".equals(sort) ? DSL.max(REQUESTS.AT) : DSL.min(REQUESTS.AT)).from(REQUESTS)
                 .where(REQUESTS.DOCUMENT_ID.eq(rowId).and(REQUESTS.DECISION.eq(rowDecision))).asField();
         Field<String> title = DSL.field("{0} collate \"und-x-icu\"", String.class, DOCUMENTS.TITLE);
         return List.of(DSL.when(rowDecision.eq("Pending"), 0).otherwise(1).asc(), firstAsk.asc(),

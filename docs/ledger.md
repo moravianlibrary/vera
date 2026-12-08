@@ -57,6 +57,8 @@ portal's button linking to `/ask`.
   profiler samples to `system.trace_log`.
 - **L130:** exports sit in each list's toolbar, and adding picked documents searches for a list
   and assesses only that chosen list.
+- **L131:** digitization lists show open lists first, newest first; Documents and Requests have
+  addressable sort choices that exports follow and watchlists do not save.
 
 - **L125c:** people loaded by the 0.x migration could keep their old username and no email after
   their first login. Identity provider logins now update a person's nonblank name and update

@@ -177,6 +177,20 @@ export function parseRequestGrouping(params: URLSearchParams): RequestGrouping |
   return grouping.success ? grouping.data : null;
 }
 
+export const requestSorts = ["oldest", "newest"] as const;
+export const requestSortSchema = z.enum(requestSorts);
+export type RequestSort = z.infer<typeof requestSortSchema>;
+export const requestSortParam = "sort";
+export function parseRequestSort(params: URLSearchParams): RequestSort {
+  const parsed = requestSortSchema.safeParse(params.get(requestSortParam));
+  return parsed.success ? parsed.data : "oldest";
+}
+
+export function writeRequestSort(params: URLSearchParams, sort: RequestSort): void {
+  if (sort === "oldest") params.delete(requestSortParam);
+  else params.set(requestSortParam, sort);
+}
+
 // ---------------------------------------------------------------- slices
 
 export const requestSliceParams = { cursor: "cursor", limit: "limit" } as const;

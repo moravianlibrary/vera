@@ -127,4 +127,20 @@ describe("useViewUrlState", () => {
     expect(grouped.result.current.state.isBare).toBe(true);
     expect(filtered.result.current.state.isBare).toBe(false);
   });
+
+  it("writes a non-default sort to the address, keeps filters and excludes sort from a saved filter", () => {
+    const { result } = renderAt("/documents?q=listy");
+    act(() => result.current.state.setSort("newest"));
+    expect(result.current.location.search).toBe("?q=listy&sort=newest");
+    expect(result.current.state.filter).toEqual({ q: "listy" });
+    act(() => result.current.state.setSort("urgent"));
+    expect(result.current.location.search).toBe("?q=listy");
+  });
+
+  it("preserves sort when a filter changes", () => {
+    const { result } = renderAt("/documents?q=listy&sort=title");
+    act(() => result.current.state.setQuery({ decisions: ["Pending"] }));
+    expect(new URLSearchParams(result.current.location.search).get("sort")).toBe("title");
+    expect(result.current.state.filter).not.toHaveProperty("sort");
+  });
 });

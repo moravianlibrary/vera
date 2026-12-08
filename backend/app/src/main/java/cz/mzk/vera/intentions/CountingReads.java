@@ -1,5 +1,6 @@
 package cz.mzk.vera.intentions;
 
+import cz.mzk.vera.listing.ListOrder;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
@@ -78,7 +79,7 @@ public class CountingReads {
         List<Category> categories = database.selectFrom(CATEGORIES).orderBy(CATEGORIES.POSITION)
                 .fetch(row -> new Category(row.getId(), nameIn(row.getNames()), row.getParentId()));
         List<DigitizationList> lists = database.selectFrom(DIGITIZATION_LISTS)
-                .orderBy(DIGITIZATION_LISTS.POSITION)
+                .orderBy(ListOrder.digitizationLists())
                 .fetch(row -> new DigitizationList(row.getId(), row.getName(),
                         row.getStartsOn().toString(), row.getEndsOn().toString(), row.getTargetPages(),
                         row.getDoneAt() == null ? null : row.getDoneAt().toInstant().toString()));

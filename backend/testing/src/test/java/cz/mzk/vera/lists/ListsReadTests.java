@@ -84,6 +84,16 @@ class ListsReadTests {
     }
 
     @Test
+    void listsAreOpenFirstAndNewestFirstWithinEachState() throws Exception {
+        var expected = jdbc.queryForList("select id from digitization_lists "
+                + "order by done_at asc nulls first, created_at desc, id desc", String.class);
+        JsonNode response = mapper.readTree(client.get().uri("/api/lists").exchange().expectStatus().isOk()
+                .expectBody(String.class).returnResult().getResponseBody());
+        assertThat(java.util.stream.StreamSupport.stream(response.spliterator(), false)
+                .map(row -> row.path("id").asString()).toList()).containsExactlyElementsOf(expected);
+    }
+
+    @Test
     void readsAllowedDetailAndRefusesUnknownOrUnreachableLists() throws Exception {
         JsonNode recording = mapper.readTree(Path.of("../../replay/recordings/base-lists.json").toFile());
         JsonNode detail = scenario(recording, "detail-allowed-refused-and-unknown");

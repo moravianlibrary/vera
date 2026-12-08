@@ -3,8 +3,8 @@
 // *Actions* menu with the rest — a new list, adding to a list, entering a property and exporting.
 // Reasons something cannot be done sit in the menu, beside what they disable.
 
-import type { DocumentQuery } from "@vera/contract/documents";
-import { toDocumentSearchParams } from "@vera/contract/documents";
+import type { DocumentQuery, DocumentSort } from "@vera/contract/documents";
+import { toDocumentSearchParams, writeDocumentSort } from "@vera/contract/documents";
 import type { Session } from "@vera/domain/entities";
 import { ChevronDown, X } from "lucide-react";
 import { useState } from "react";
@@ -30,12 +30,14 @@ export function SelectionBar({
   session,
   bulk,
   query,
+  sort,
   total,
   canCreateList,
 }: {
   session: Session;
   bulk: BulkPropertyEntryState;
   query: DocumentQuery;
+  sort: string;
   total: number;
   canCreateList: boolean;
 }) {
@@ -43,13 +45,16 @@ export function SelectionBar({
   const [allMatching, setAllMatching] = useState(false);
   const { pickedIds } = bulk;
   const filter = toDocumentSearchParams(query).toString();
+  const exportParams = toDocumentSearchParams(query);
+  writeDocumentSort(exportParams, sort as DocumentSort);
+  const exportQuery = exportParams.toString();
 
   if (pickedIds === null) {
     return (
       <div className="flex items-center gap-1.5">
         <ExportActions
           session={session}
-          source={{ kind: "documents", query: filter }}
+          source={{ kind: "documents", query: exportQuery }}
           count={total}
         />
         {bulk.canPick && (

@@ -1,5 +1,6 @@
 package cz.mzk.vera.projects;
 
+import cz.mzk.vera.listing.ListOrder;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
@@ -550,7 +551,7 @@ public class ProjectReads {
             }
         });
         List<Map<String, Object>> result = new ArrayList<>();
-        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(DIGITIZATION_LISTS.POSITION).fetch().forEach(list -> {
+        dsl.selectFrom(DIGITIZATION_LISTS).orderBy(ListOrder.digitizationLists()).fetch().forEach(list -> {
                     List<Map<String, Object>> members = byList.get(list.getId());
                     if (members == null || members.isEmpty()) {
                         return;

@@ -53,6 +53,9 @@ interface RequestListProps {
   paging: PagedList;
   grouping: RequestGrouping | null;
   onGroupingChange: (grouping: RequestGrouping | null) => void;
+  sort: string;
+  sorts: readonly { value: string; label: string }[];
+  onSortChange: (sort: string) => void;
   references: RequestReferences;
   toolbarActions?: ReactNode;
   // Absent where nothing may be approved in bulk.
@@ -71,6 +74,9 @@ export function RequestList({
   paging,
   grouping,
   onGroupingChange,
+  sort,
+  sorts,
+  onSortChange,
   references,
   toolbarActions,
   onBulkApprove,
@@ -122,6 +128,7 @@ export function RequestList({
           value: grouping,
           onChange: onGroupingChange,
         },
+        sorts: { options: sorts, value: sort, onChange: onSortChange },
       }}
       groups={{
         items: groups,

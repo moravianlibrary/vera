@@ -8,7 +8,7 @@ import java.util.Map;
 import java.util.Set;
 
 // FILTER-requests; FILTER-range; DOC-property-filter: parse known request query values once.
-record RequestSearch(String cursor, int limit, String grouping, String search,
+record RequestSearch(String cursor, int limit, String grouping, String sort, String search,
         Map<String, List<String>> lists, DayRange asked, Map<String, String> properties) {
     private static final Set<String> DECISIONS = Set.of("Pending", "Denied", "Withdrawn");
     private static final Set<String> TYPES = Set.of("Periodical", "Monograph", "Manuscript", "Map");
@@ -50,9 +50,10 @@ record RequestSearch(String cursor, int limit, String grouping, String search,
         }
         String query = params.get("q");
         String group = params.get("group");
+        String sort = "newest".equals(params.get("sort")) ? "newest" : "oldest";
         return new RequestSearch(trim(params.get("cursor")), limit,
                 "batch".equals(group) || "requester".equals(group) ? group : null,
-                trim(query), values, ValueRange.parseDayRange(params.get("asked")), Map.copyOf(properties));
+                sort, trim(query), values, ValueRange.parseDayRange(params.get("asked")), Map.copyOf(properties));
     }
 
     private static List<String> list(String raw, Set<String> allowed) {

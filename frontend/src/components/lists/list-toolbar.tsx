@@ -25,6 +25,11 @@ export interface ListToolbarProps<Grouping extends string> {
   // "34 documents · 41 asks".
   count: string;
   groupings?: ListGroupings<Grouping>;
+  sorts?: {
+    options: readonly { value: string; label: string }[];
+    value: string;
+    onChange: (sort: string) => void;
+  };
   // Picking rows and what is done to the picked ones: Documents' *Select*.
   actions?: ReactNode;
 }
@@ -32,6 +37,7 @@ export interface ListToolbarProps<Grouping extends string> {
 export function ListToolbar<Grouping extends string>({
   count,
   groupings,
+  sorts,
   actions,
 }: ListToolbarProps<Grouping>) {
   // Group labels may be keys or plain text; missing keys stay unchanged.
@@ -65,6 +71,24 @@ export function ListToolbar<Grouping extends string>({
           <SelectContent>
             <SelectItem value="none">{t("filter.noGrouping")}</SelectItem>
             {groupings.options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {t(option.label)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+      {sorts !== undefined && sorts.options.length > 0 && (
+        <Select value={sorts.value} onValueChange={sorts.onChange}>
+          <SelectTrigger
+            aria-label={t("filter.sortList")}
+            className="text-muted-foreground"
+            size="sm"
+          >
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {sorts.options.map((option) => (
               <SelectItem key={option.value} value={option.value}>
                 {t(option.label)}
               </SelectItem>

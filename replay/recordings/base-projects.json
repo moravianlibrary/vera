@@ -2364,25 +2364,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -2402,6 +2385,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {
@@ -5475,25 +5475,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -5513,6 +5496,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {
@@ -7249,25 +7249,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -7287,6 +7270,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {
@@ -9540,25 +9540,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -9578,6 +9561,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {
@@ -11377,25 +11377,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -11415,6 +11398,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {
@@ -13655,25 +13655,8 @@
             "lists": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "itemCount": 4,
-                "pages": 3452
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L1>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -13693,6 +13676,23 @@
                 "state": "Planned",
                 "itemCount": 1,
                 "pages": 456
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "itemCount": 4,
+                "pages": 3452
               },
               {
                 "list": {

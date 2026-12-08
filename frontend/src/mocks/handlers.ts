@@ -1691,6 +1691,7 @@ export function createHandlers(profile: MockUserProfile) {
         parseDocumentSliceParams(params),
         parseDocumentGrouping(params),
         isMy ? "public" : undefined,
+        params.get("sort") ?? (isMy ? "latest" : "urgent"),
       );
       return HttpResponse.json(page);
     }),
@@ -1939,6 +1940,7 @@ export function createHandlers(profile: MockUserProfile) {
           parseRequestSearchParams(params),
           parseRequestSliceParams(params),
           parseRequestGrouping(params),
+          params.get("sort") ?? "oldest",
         ),
       );
     }),

@@ -5,8 +5,8 @@
 // `?group=` the grouping and `?watchlist=` the watchlist the filter was opened from.
 
 import { useQuery } from "@tanstack/react-query";
-import type { RequestDetail, RequestGroup } from "@vera/contract/requests";
-import { toRequestSearchParams } from "@vera/contract/requests";
+import type { RequestDetail, RequestGroup, RequestSort } from "@vera/contract/requests";
+import { toRequestSearchParams, writeRequestSort } from "@vera/contract/requests";
 import { hasPermission } from "@vera/domain/permissions";
 import { Inbox } from "lucide-react";
 import { useState } from "react";
@@ -47,10 +47,11 @@ export function RequestsPage() {
   const view = useViewUrlState(requestsView);
   const { data: propertyIndex } = usePropertiesQuery();
   const { query, selectedId, grouping, select } = view;
+  const sort = view.sort ?? "oldest";
   const [decided, setDecided] = useState<DecisionOutcome | null>(null);
   const [bulkGroup, setBulkGroup] = useState<BatchGroup | null>(null);
   const { data: session } = useSessionQuery();
-  const proposals = useRequestsQuery(query, grouping);
+  const proposals = useRequestsQuery(query, grouping, sort);
   const requestQuery = useRequestQuery(selectedId);
   const { data: detail } = requestQuery;
   const { data: users = [] } = useUsersQuery();
@@ -62,6 +63,8 @@ export function RequestsPage() {
     staleTime: 60_000,
   });
   const { summary } = proposals;
+  const exportParams = toRequestSearchParams(query);
+  writeRequestSort(exportParams, sort as RequestSort);
 
   if (session === undefined) {
     return null;
@@ -163,11 +166,14 @@ export function RequestsPage() {
             paging={proposals.paging}
             grouping={grouping}
             onGroupingChange={view.setGrouping}
+            sort={sort}
+            sorts={requestsView.sorts ?? []}
+            onSortChange={view.setSort}
             references={{ users, projects, custodies }}
             toolbarActions={
               <ExportActions
                 session={session}
-                source={{ kind: "requests", query: toRequestSearchParams(query).toString() }}
+                source={{ kind: "requests", query: exportParams.toString() }}
                 count={summary?.total ?? 0}
               />
             }

@@ -11,12 +11,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -42,12 +42,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -79,21 +79,21 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -101,33 +101,7 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -190,21 +164,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
+                  "id": "00000015-0000-7000-8000-000002026014",
                   "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -212,7 +186,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -1973,12 +1973,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -2004,12 +2004,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -2091,12 +2091,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -2122,12 +2122,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -2159,21 +2159,21 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -2181,33 +2181,7 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -2270,21 +2244,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
+                  "id": "00000015-0000-7000-8000-000002026014",
                   "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -2292,7 +2266,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -4053,12 +4053,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4084,12 +4084,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4171,12 +4171,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4202,12 +4202,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4289,12 +4289,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4320,12 +4320,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4407,12 +4407,12 @@
           "status": 200,
           "body": [
             {
-              "id": "00000015-0000-7000-8000-000002026014",
+              "id": "00000015-0000-7000-8000-000002026016",
               "number": "<L1>",
-              "name": "Periodika — summer run",
-              "startsOn": "2026-06-22",
-              "endsOn": "2026-07-10",
-              "targetPages": 3500,
+              "name": "Manuscripts — November",
+              "startsOn": "2026-11-02",
+              "endsOn": "2026-11-20",
+              "targetPages": null,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -4438,12 +4438,12 @@
               "done": null
             },
             {
-              "id": "00000015-0000-7000-8000-000002026016",
+              "id": "00000015-0000-7000-8000-000002026014",
               "number": "<L3>",
-              "name": "Manuscripts — November",
-              "startsOn": "2026-11-02",
-              "endsOn": "2026-11-20",
-              "targetPages": null,
+              "name": "Periodika — summer run",
+              "startsOn": "2026-06-22",
+              "endsOn": "2026-07-10",
+              "targetPages": 3500,
               "generated": null,
               "createdBy": "00000001-0000-7000-8000-000000000002",
               "createdAt": "<time>",
@@ -5460,59 +5460,6 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L2>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
-                "scannedItemCount": 0,
-                "scannedPages": 0,
-                "blockedCount": 0,
-                "lateCopyCount": 0,
-                "reviewNeededCount": 0,
-                "notDigitizableCount": 0,
-                "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
-                "generatedWith": null
-              },
-              {
-                "list": {
                   "id": "<U1>",
                   "number": "<L1>",
                   "name": "Monographs — September",
@@ -5547,6 +5494,33 @@
                     "isOverall": true
                   }
                 ],
+                "generatedWith": null
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026016",
+                  "number": "<L2>",
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "Planned",
+                "isOverdue": false,
+                "itemCount": 0,
+                "pages": 0,
+                "scannedItemCount": 0,
+                "scannedPages": 0,
+                "blockedCount": 0,
+                "lateCopyCount": 0,
+                "reviewNeededCount": 0,
+                "notDigitizableCount": 0,
+                "cancelledCount": 0,
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -5609,21 +5583,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
+                  "id": "00000015-0000-7000-8000-000002026014",
                   "number": "<L4>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -5631,7 +5605,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -6028,21 +6028,21 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -6050,33 +6050,7 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -6139,21 +6113,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
+                  "id": "00000015-0000-7000-8000-000002026014",
                   "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -6161,7 +6135,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -7340,21 +7340,21 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -7362,33 +7362,7 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -7451,21 +7425,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
+                  "id": "00000015-0000-7000-8000-000002026014",
                   "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -7473,7 +7447,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -8404,21 +8404,21 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "id": "00000015-0000-7000-8000-000002026016",
+                  "number": "<L2>",
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 1,
-                "pages": 780,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -8426,39 +8426,13 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
                 "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L3>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -8515,21 +8489,21 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
-                  "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L1>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 1,
+                "pages": 780,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
@@ -8537,7 +8511,33 @@
                 "reviewNeededCount": 0,
                 "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {
@@ -8962,59 +8962,6 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L2>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "InProgress",
-                "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
-                "scannedItemCount": 0,
-                "scannedPages": 0,
-                "blockedCount": 0,
-                "lateCopyCount": 0,
-                "reviewNeededCount": 0,
-                "notDigitizableCount": 0,
-                "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
-                "generatedWith": null
-              },
-              {
-                "list": {
                   "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
                   "name": "Manuscripts — November",
@@ -9043,7 +8990,7 @@
               {
                 "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L3>",
+                  "number": "<L2>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -9097,6 +9044,59 @@
                   "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up"
                 }
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L3>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "InProgress",
+                "isOverdue": false,
+                "itemCount": 4,
+                "pages": 3452,
+                "scannedItemCount": 0,
+                "scannedPages": 0,
+                "blockedCount": 0,
+                "lateCopyCount": 0,
+                "reviewNeededCount": 0,
+                "notDigitizableCount": 0,
+                "cancelledCount": 0,
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
+                "generatedWith": null
               },
               {
                 "list": {
@@ -10683,8 +10683,35 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026015",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L2>",
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "Planned",
+                "isOverdue": false,
+                "itemCount": 0,
+                "pages": 0,
+                "scannedItemCount": 0,
+                "scannedPages": 0,
+                "blockedCount": 0,
+                "lateCopyCount": 0,
+                "reviewNeededCount": 0,
+                "notDigitizableCount": 0,
+                "cancelledCount": 0,
+                "countsTowards": [],
+                "generatedWith": null
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026015",
+                  "number": "<L3>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -10738,33 +10765,6 @@
                   "id": "00000007-0000-7000-8000-000000000003",
                   "name": "Regional catch-up"
                 }
-              },
-              {
-                "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
-                  "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "Planned",
-                "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
-                "scannedItemCount": 0,
-                "scannedPages": 0,
-                "blockedCount": 0,
-                "lateCopyCount": 0,
-                "reviewNeededCount": 0,
-                "notDigitizableCount": 0,
-                "cancelledCount": 0,
-                "countsTowards": [],
-                "generatedWith": null
               },
               {
                 "list": {
@@ -10977,8 +10977,35 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
+                  "id": "00000015-0000-7000-8000-000002026016",
                   "number": "<L1>",
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
+                  "generated": null,
+                  "createdBy": "00000001-0000-7000-8000-000000000002",
+                  "createdAt": "<time>",
+                  "done": null
+                },
+                "state": "Planned",
+                "isOverdue": false,
+                "itemCount": 0,
+                "pages": 0,
+                "scannedItemCount": 0,
+                "scannedPages": 0,
+                "blockedCount": 0,
+                "lateCopyCount": 0,
+                "reviewNeededCount": 0,
+                "notDigitizableCount": 0,
+                "cancelledCount": 0,
+                "countsTowards": [],
+                "generatedWith": null
+              },
+              {
+                "list": {
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L2>",
                   "name": "Periodika — summer run",
                   "startsOn": "2026-06-22",
                   "endsOn": "2026-07-10",
@@ -11026,33 +11053,6 @@
                     "isOverall": true
                   }
                 ],
-                "generatedWith": null
-              },
-              {
-                "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
-                  "number": "<L2>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
-                  "generated": null,
-                  "createdBy": "00000001-0000-7000-8000-000000000002",
-                  "createdAt": "<time>",
-                  "done": null
-                },
-                "state": "Planned",
-                "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
-                "scannedItemCount": 0,
-                "scannedPages": 0,
-                "blockedCount": 0,
-                "lateCopyCount": 0,
-                "reviewNeededCount": 0,
-                "notDigitizableCount": 0,
-                "cancelledCount": 0,
-                "countsTowards": [],
                 "generatedWith": null
               },
               {
@@ -12598,61 +12598,35 @@
             "items": [
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026014",
-                  "number": "<L1>",
-                  "name": "Periodika — summer run",
-                  "startsOn": "2026-06-22",
-                  "endsOn": "2026-07-10",
-                  "targetPages": 3500,
+                  "id": "00000015-0000-7000-8000-000002026016",
+                  "number": "<L2>",
+                  "name": "Manuscripts — November",
+                  "startsOn": "2026-11-02",
+                  "endsOn": "2026-11-20",
+                  "targetPages": null,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "InProgress",
+                "state": "Planned",
                 "isOverdue": false,
-                "itemCount": 4,
-                "pages": 3452,
+                "itemCount": 0,
+                "pages": 0,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
                 "lateCopyCount": 0,
                 "reviewNeededCount": 0,
-                "notDigitizableCount": 1,
+                "notDigitizableCount": 0,
                 "cancelledCount": 0,
-                "countsTowards": [
-                  {
-                    "id": "00000007-0000-7000-8000-000000000003",
-                    "name": "Regional catch-up",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000006",
-                    "name": "Monthly output — June 2026",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000008",
-                    "name": "Periodicals push — watch",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000012",
-                    "name": "NDK Periodika",
-                    "isOverall": false
-                  },
-                  {
-                    "id": "00000007-0000-7000-8000-000000000004",
-                    "name": "Overall output",
-                    "isOverall": true
-                  }
-                ],
+                "countsTowards": [],
                 "generatedWith": null
               },
               {
                 "list": {
                   "id": "00000015-0000-7000-8000-000002026015",
-                  "number": "<L2>",
+                  "number": "<L3>",
                   "name": "Regional weeklies",
                   "startsOn": "2026-10-05",
                   "endsOn": "2026-10-23",
@@ -12709,29 +12683,55 @@
               },
               {
                 "list": {
-                  "id": "00000015-0000-7000-8000-000002026016",
-                  "number": "<L3>",
-                  "name": "Manuscripts — November",
-                  "startsOn": "2026-11-02",
-                  "endsOn": "2026-11-20",
-                  "targetPages": null,
+                  "id": "00000015-0000-7000-8000-000002026014",
+                  "number": "<L1>",
+                  "name": "Periodika — summer run",
+                  "startsOn": "2026-06-22",
+                  "endsOn": "2026-07-10",
+                  "targetPages": 3500,
                   "generated": null,
                   "createdBy": "00000001-0000-7000-8000-000000000002",
                   "createdAt": "<time>",
                   "done": null
                 },
-                "state": "Planned",
+                "state": "InProgress",
                 "isOverdue": false,
-                "itemCount": 0,
-                "pages": 0,
+                "itemCount": 4,
+                "pages": 3452,
                 "scannedItemCount": 0,
                 "scannedPages": 0,
                 "blockedCount": 0,
                 "lateCopyCount": 0,
                 "reviewNeededCount": 0,
-                "notDigitizableCount": 0,
+                "notDigitizableCount": 1,
                 "cancelledCount": 0,
-                "countsTowards": [],
+                "countsTowards": [
+                  {
+                    "id": "00000007-0000-7000-8000-000000000003",
+                    "name": "Regional catch-up",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000006",
+                    "name": "Monthly output — June 2026",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000008",
+                    "name": "Periodicals push — watch",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000012",
+                    "name": "NDK Periodika",
+                    "isOverall": false
+                  },
+                  {
+                    "id": "00000007-0000-7000-8000-000000000004",
+                    "name": "Overall output",
+                    "isOverall": true
+                  }
+                ],
                 "generatedWith": null
               },
               {

@@ -28,6 +28,7 @@ describe("Documents list intake actions", () => {
     server.use(...createHandlers("digitization"));
     const firstDocumentId = queryPool({}, undefined, resolveSession("digitization")).items[0]
       ?.document.id;
+    const periodika = listFixtures.find((list) => list.name === "Periodika — summer run");
     if (!firstDocumentId) throw new Error("Expected a takeable fixture document");
     const view = (allMatching: boolean) => (
       <QueryClientProvider client={client}>
@@ -60,7 +61,7 @@ describe("Documents list intake actions", () => {
       expect(assessments).toHaveLength(2);
       expect(
         assessments.some((queryEntry) =>
-          JSON.stringify(queryEntry.queryKey).includes(listFixtures[0]?.id ?? "missing"),
+          JSON.stringify(queryEntry.queryKey).includes(periodika?.id ?? "missing"),
         ),
       ).toBe(true);
     });

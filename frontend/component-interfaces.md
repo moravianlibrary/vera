@@ -513,6 +513,8 @@ export interface ListToolbarProps {
   count: string | undefined;            // "34 documents · 41 asks"
   groupings?: { options: readonly { value: string; label: string }[]; value: string | null;
     onChange: (value: string | null) => void };
+  sorts?: { options: readonly { value: string; label: string }[]; value: string;
+    onChange: (value: string) => void };
   // While a selection exists (view-rules §1.2: conditional chrome).
   selectionActions?: readonly ViewAction[];
 }
@@ -526,15 +528,16 @@ export interface PagedList {
 
 **Configurations**
 
-| View | columns (wide → narrow) | why line | groupings | selection |
-|---|---|---|---|---|
-| Documents | Document · Status · Priority · Pages · Asked · Registries | the status note | batch, project | one |
-| Proposals | Document · Status · Askers · Pages · Asked · Existing copy | copy, checking, project, reasons | batch, requester | one |
-| Validations | Item · Defects · Category · Waiting · Priority | the outstanding defects | category, defect | one |
-| Lists (browse) | List · State · Runs · Items · Pages · Delivered | — | — | one |
-| Hooks | Hook · Channel → recipient · Event · 7 days · State | deliveries that gave up | subject (fixed) | one |
-| List editor panes | ☐ · Document · Category · Priority · Pages | generated, taken off, copy | — | many |
-| Bulk approve dialog | ☐ · Document · Pages | rescan, being checked | — | many |
+| View | columns (wide → narrow) | why line | groupings | sort choices | selection |
+|---|---|---|---|---|---|
+| Documents | Document · Status · Priority · Pages · Asked · Registries | the status note | batch, project | urgent, newest, oldest, title, shelf mark | one |
+| My Documents | Document · Status · Project · Copy · Asked | — | — | latest, oldest, title | one |
+| Requests | Document · Status · Askers · Pages · Asked · Existing copy | copy, checking, project, reasons | batch, requester | oldest, newest | one |
+| Validations | Item · Defects · Category · Waiting · Priority | the outstanding defects | category, defect | — | one |
+| Lists (browse) | List · State · Runs · Items · Pages · Delivered | — | — | — | one |
+| Hooks | Hook · Channel → recipient · Event · 7 days · State | deliveries that gave up | subject (fixed) | — | one |
+| List editor panes | ☐ · Document · Category · Priority · Pages | generated, taken off, copy | — | — | many |
+| Bulk approve dialog | ☐ · Document · Pages | rescan, being checked | — | — | many |
 
 **Per tier** follows from §0.2. At `cards` every row is a card: the title,
 then one meta line with the badges and the folded columns, then the why line

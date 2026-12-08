@@ -1,5 +1,6 @@
 package cz.mzk.vera.lists;
 
+import cz.mzk.vera.listing.ListOrder;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
@@ -107,7 +108,7 @@ class ListIndexQueries {
         Condition stateFilter = stateCondition(states, today);
         Condition attentionFilter = attentionCondition(attentions, today);
         Condition matching = base.and(stateFilter).and(attentionFilter);
-        List<String> matchingIds = listIds(matching, today);
+        List<String> matchingIds = listIds(matching);
         Slice slice = slice(parameters, matchingIds);
         List<Map<String, Object>> loaded = detail.rowsFor(slice.ids(), today);
         Map<String, Map<String, Object>> byId = new LinkedHashMap<>();
@@ -217,14 +218,9 @@ class ListIndexQueries {
                 .otherwise("InProgress");
     }
 
-    private List<String> listIds(Condition condition, LocalDate today) {
-        Field<String> state = stateField(today);
-        Field<Integer> rank = DSL.when(state.eq("InProgress"), 0)
-                .when(state.eq("Planned"), 1).otherwise(2);
+    private List<String> listIds(Condition condition) {
         return dsl.select(DIGITIZATION_LISTS.ID).from(DIGITIZATION_LISTS).where(condition)
-                .orderBy(rank.asc(), DSL.when(state.eq("Done"), DIGITIZATION_LISTS.ENDS_ON).desc(),
-                        DSL.when(state.ne("Done"), DIGITIZATION_LISTS.STARTS_ON).asc(),
-                        DIGITIZATION_LISTS.POSITION.asc())
+                .orderBy(ListOrder.digitizationLists())
                 .fetch(DIGITIZATION_LISTS.ID);
     }
 

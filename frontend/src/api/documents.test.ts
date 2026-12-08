@@ -7,7 +7,9 @@ import {
   isSameDocumentQuery,
   maximumDocumentSliceSize,
   parseDocumentSearchParams,
+  parseDocumentSort,
   toDocumentSearchParams,
+  writeDocumentSort,
 } from "@vera/contract/documents";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
@@ -106,6 +108,26 @@ describe("listDocuments as a reader", () => {
       ...record.iterations.map((iteration) => iteration.cancellation?.internalText ?? null),
     ]);
     expect(internalTexts.every((text) => text === null)).toBe(true);
+  });
+});
+
+describe("document sort choices", () => {
+  it("round-trips choices, drops unknown values and omits the audience default", () => {
+    const params = new URLSearchParams();
+    writeDocumentSort(params, "urgent");
+    expect(params.has("sort")).toBe(false);
+    writeDocumentSort(params, "newest");
+    expect(parseDocumentSort(params)).toBe("newest");
+    expect(parseDocumentSort(new URLSearchParams("sort=unknown"))).toBe("urgent");
+    expect(parseDocumentSort(new URLSearchParams(), true)).toBe("latest");
+  });
+
+  it("orders titles with the und collation", async () => {
+    signInAs("staff");
+    const page = await listDocuments({}, { sort: "title" });
+    const titles = page.items.map((row) => row.document.title);
+    const collator = new Intl.Collator("und");
+    expect(titles).toEqual(titles.toSorted(collator.compare));
   });
 });
 

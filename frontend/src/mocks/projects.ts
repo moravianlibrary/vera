@@ -48,6 +48,7 @@ import {
 import { isProgressAtLeast } from "@vera/domain/status";
 import { dayOf, isReversedRange, isWithinRange, resolveDayRange } from "@vera/domain/value-range";
 import { database } from "@/mocks/database";
+import { byDisplayOrder } from "@/mocks/fixtures/lists";
 import {
   countingData,
   nextId,
@@ -331,7 +332,7 @@ function requestRowsOf(projectId: string): ProjectProposal[] {
 }
 
 function listsOf(funded: readonly Iteration[]): ProjectList[] {
-  return database.lists.flatMap((list) => {
+  return database.lists.toSorted(byDisplayOrder).flatMap((list) => {
     const members = funded.filter((iteration) => iteration.listId === list.id);
     return members.length === 0
       ? []

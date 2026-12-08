@@ -40,6 +40,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
   const isMy = perspective === "my";
   const view = useViewUrlState(isMy ? myDocumentsView : documentsView);
   const { query, selectedId, grouping, select } = view;
+  const sort = view.sort ?? (isMy ? "latest" : "urgent");
   const [isProposing, setIsProposing] = useState(false);
   const [searchParams, setSearchParams] = useSearchParams();
   const rawAsk = searchParams.get("ask");
@@ -48,7 +49,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
     if (rawAsk !== null) setIsProposing(true);
   }, [rawAsk]);
   const { data: session } = useSessionQuery();
-  const documents = useDocumentsQuery(query, grouping, isMy ? "my" : undefined);
+  const documents = useDocumentsQuery(query, grouping, isMy ? "my" : undefined, sort);
   const documentQuery = useDocumentQuery(selectedId, isMy ? "my" : undefined);
   const { data: detail } = documentQuery;
   const { summary } = documents;
@@ -91,6 +92,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
     : documentsView.groupings.filter(
         (option) => option.value !== "batch" || hasPermission(session, "request.read_ingest"),
       );
+  const sorts = isPublic ? (myDocumentsView.sorts ?? []) : (documentsView.sorts ?? []);
   const title = t(isMy ? "page.myTitle" : "page.title");
   const isFiltered = Object.keys(view.filter).length > 0;
   const emptyText = documentEmptyTextOf(isMy, isFiltered);
@@ -116,6 +118,7 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
       session={session}
       bulk={bulk}
       query={query}
+      sort={sort}
       total={summary?.total ?? 0}
       canCreateList={canCreateList}
     />
@@ -196,6 +199,9 @@ export function DocumentsPage({ perspective }: { perspective: "staff" | "my" }) 
             groupings={groupings}
             grouping={grouping}
             onGroupingChange={view.setGrouping}
+            sorts={sorts}
+            sort={sort}
+            onSortChange={view.setSort}
             canRetryAdditions={hasPermission(session, "request.retry")}
             canOpenProjects={hasPermission(session, "project.read")}
             userId={userId}

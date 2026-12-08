@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
+import org.jooq.impl.DSL;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -77,6 +78,36 @@ class DocumentReadTests {
                 assertThat(documents.matchingIds(filter, userId, false, ids)).isEqualTo(expected);
             }
         }
+    }
+
+    @Test
+    void documentSortChoicesAndUnknownSortKeepStableListingOrder() {
+        String admin = "00000001-0000-7000-8000-000000000003";
+        List<String> defaults = documents.matchingIds(Map.of(), admin, false);
+        assertThat(documents.matchingIds(Map.of("sort", "unknown"), admin, false)).containsExactlyElementsOf(defaults);
+        for (String sort : List.of("urgent", "newest", "oldest", "title", "shelfMark")) {
+            assertThat(documents.matchingIds(Map.of("sort", sort), admin, false)).hasSameSizeAs(defaults);
+            assertThat(documents.matchingIds(Map.of("sort", sort, "group", "project"), admin, false))
+                    .hasSameSizeAs(defaults);
+        }
+        var title = DSL.field("{0} collate \"und-x-icu\"", String.class, DOCUMENTS.TITLE);
+        List<String> expectedTitles = dsl.select(DOCUMENTS.ID).from(DOCUMENTS).where(DOCUMENTS.ID.in(defaults))
+                .orderBy(title.asc(), DOCUMENTS.POSITION.asc()).fetch(DOCUMENTS.ID);
+        assertThat(documents.matchingIds(Map.of("sort", "title"), admin, false))
+                .containsExactlyElementsOf(expectedTitles);
+
+        String reader = "00000001-0000-7000-8000-000000000005";
+        List<String> publicDefault = documents.matchingIds(Map.of(), reader, true);
+        assertThat(documents.matchingIds(Map.of("sort", "unknown"), reader, true))
+                .containsExactlyElementsOf(publicDefault);
+        for (String sort : List.of("latest", "oldest", "title")) {
+            assertThat(documents.matchingIds(Map.of("sort", sort), reader, true)).hasSameSizeAs(publicDefault);
+        }
+        List<String> publicTitles = dsl.select(DOCUMENTS.ID).from(DOCUMENTS)
+                .where(DOCUMENTS.ID.in(publicDefault))
+                .orderBy(title.asc(), DOCUMENTS.POSITION.asc()).fetch(DOCUMENTS.ID);
+        assertThat(documents.matchingIds(Map.of("sort", "title"), reader, true))
+                .containsExactlyElementsOf(publicTitles);
     }
 
     @Test

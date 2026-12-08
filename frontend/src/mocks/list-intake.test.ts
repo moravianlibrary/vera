@@ -43,10 +43,11 @@ describe("Documents list intake mock", () => {
         !isInPool(iteration)
       );
     })!;
-    const firstList = database.lists.find((list) => list.done === null)!;
-    const otherList = database.lists.find(
-      (list) => list.done === null && list.id !== firstList.id,
-    )!;
+    // Two open lists with documents on them, whatever order the lists come in.
+    const [firstList, otherList] = database.lists.filter(
+      (list) =>
+        list.done === null && all.some((record) => currentIterationOf(record)?.listId === list.id),
+    );
     const onThisRecord = all.find((record) => currentIterationOf(record)?.listId === firstList.id)!;
     const onAnotherRecord = all.find(
       (record) => currentIterationOf(record)?.listId === otherList.id,

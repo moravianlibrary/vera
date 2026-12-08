@@ -25,6 +25,8 @@ export interface ViewUrlState<Query, Grouping extends string> {
   select: (id: string | null) => void;
   grouping: Grouping | null;
   setGrouping: (grouping: Grouping | null) => void;
+  sort: string | null;
+  setSort: (sort: string | null) => void;
   watchlistId: string | null;
   // Opens a tab: its filter replaces the current one; null opens "All".
   openWatchlist: (watchlist: Watchlist | null) => void;
@@ -47,7 +49,10 @@ export function useViewUrlState<Query, Grouping extends string>(
   const [filterReplacements, setFilterReplacements] = useState(0);
   const query = definition.parseSearchParams(params);
   // What the view keeps of its URL when the filter changes.
-  const keptParams = [selectedParam, definition.groupingParam, watchlistParam];
+  const sortParam = definition.sortParam ?? "sort";
+  const keptParams = [selectedParam, definition.groupingParam, sortParam, watchlistParam];
+  const sort =
+    definition.sorts?.find(({ value }) => value === params.get(sortParam))?.value ?? null;
 
   const replaceParams = (change: (next: URLSearchParams) => void) => {
     const next = new URLSearchParams(params);
@@ -112,10 +117,19 @@ export function useViewUrlState<Query, Grouping extends string>(
     select,
     grouping: parseGrouping(definition, params),
     setGrouping: (grouping) => setParam(definition.groupingParam, grouping),
+    sort,
+    setSort: (value) =>
+      replaceParams((next) => {
+        if (definition.writeSort !== undefined) definition.writeSort(next, value);
+        else if (value === null || value === definition.defaultSort) next.delete(sortParam);
+        else next.set(sortParam, value);
+      }),
     watchlistId: params.get(watchlistParam),
     openWatchlist,
     detachWatchlist: () => setQuery(query, null),
-    isBare: [...params.keys()].every((name) => name === definition.groupingParam),
+    isBare: [...params.keys()].every(
+      (name) => name === definition.groupingParam || name === sortParam,
+    ),
     filterReplacements,
   };
 }

@@ -8,9 +8,11 @@ import type { DocumentGrouping, DocumentQuery } from "@vera/contract/documents";
 import {
   answers,
   documentGroupingParam,
+  documentSortParam,
   isSameDocumentQuery,
   parseDocumentSearchParams,
   toDocumentSearchParams,
+  writeDocumentSort,
 } from "@vera/contract/documents";
 import type { AskDecision } from "@vera/domain/documents";
 import { askDecisions, existingCopyStates } from "@vera/domain/documents";
@@ -164,6 +166,19 @@ export const documentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = {
     { value: "project", label: "documents:grouping.project" },
   ],
   groupingParam: documentGroupingParam,
+  sorts: [
+    { value: "urgent", label: "documents:sort.urgent" },
+    { value: "newest", label: "documents:sort.newest" },
+    { value: "oldest", label: "documents:sort.oldest" },
+    { value: "title", label: "documents:sort.title" },
+    { value: "shelfMark", label: "documents:sort.shelfMark" },
+  ],
+  defaultSort: "urgent",
+  sortParam: documentSortParam,
+  writeSort: (params, sort) =>
+    sort === null
+      ? params.delete(documentSortParam)
+      : writeDocumentSort(params, sort as import("@vera/contract/documents").DocumentSort),
 };
 
 // A requester's public properties are filtered on too; the server reads only those.
@@ -196,4 +211,15 @@ export const myDocumentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = 
   ],
   groupings: [],
   groupingParam: documentGroupingParam,
+  sorts: [
+    { value: "latest", label: "documents:sort.latest" },
+    { value: "oldest", label: "documents:sort.oldest" },
+    { value: "title", label: "documents:sort.title" },
+  ],
+  defaultSort: "latest",
+  sortParam: documentSortParam,
+  writeSort: (params, sort) =>
+    sort === null
+      ? params.delete(documentSortParam)
+      : writeDocumentSort(params, sort as import("@vera/contract/documents").DocumentSort, true),
 };

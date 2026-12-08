@@ -310,6 +310,7 @@ export function queryRequests(
   query: RequestQuery,
   slice: { cursor: string | null; limit: number } = { cursor: null, limit: requestSliceSize },
   grouping: RequestGrouping | null = null,
+  sort = "oldest",
 ): RequestPage {
   const reachable = reachableRows(store, plugins, session);
   // DOC-property-filter: the properties the page shows that the caller may read.
@@ -335,7 +336,7 @@ export function queryRequests(
       predicates.every((predicate) => predicate.field === field || predicate.matches(row)),
     );
 
-  const matching = matchingAllBut(null).toSorted(byDecisionThenAge);
+  const matching = matchingAllBut(null).toSorted(byDecisionThenAge(sort));
   // A batch counts what the caller may approve of it: what their `request.decide` reaches.
   const decidable = reachable.filter((row) => isDecidableBy(store, session, row));
   const arrangement = arrangementOf(store, grouping, matching, decidable);
@@ -449,12 +450,23 @@ function matchesSearch(store: RecordStore, row: RequestRow, search: string): boo
 }
 
 // Open rows first, then the longest waiting, then by title.
-function byDecisionThenAge(first: RequestRow, second: RequestRow): number {
-  return (
-    Number(first.decision !== "Pending") - Number(second.decision !== "Pending") ||
-    (firstAskOf(first)?.at ?? "").localeCompare(firstAskOf(second)?.at ?? "") ||
-    first.record.document.title.localeCompare(second.record.document.title)
-  );
+function byDecisionThenAge(sort: string) {
+  const titleCollator = new Intl.Collator("und");
+  return (first: RequestRow, second: RequestRow): number => {
+    const firstAt = sort === "newest" ? latestAskOf(first)?.at : firstAskOf(first)?.at;
+    const secondAt = sort === "newest" ? latestAskOf(second)?.at : firstAskOf(second)?.at;
+    return (
+      Number(first.decision !== "Pending") - Number(second.decision !== "Pending") ||
+      (sort === "newest"
+        ? (secondAt ?? "").localeCompare(firstAt ?? "")
+        : (firstAt ?? "").localeCompare(secondAt ?? "")) ||
+      titleCollator.compare(first.record.document.title, second.record.document.title)
+    );
+  };
+}
+
+function latestAskOf(row: RequestRow) {
+  return asksOf(row).toSorted((a, b) => b.at.localeCompare(a.at))[0];
 }
 
 // ---------------------------------------------------------------- grouping

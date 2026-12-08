@@ -52,10 +52,17 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
   let records: Array<Record<string, unknown>> = [];
   let count = 0;
   if (request.source.kind === "documents") {
-    const page = queryDocuments(session, parseDocumentSearchParams(params), {
-      cursor: null,
-      limit: 100_000,
-    });
+    const page = queryDocuments(
+      session,
+      parseDocumentSearchParams(params),
+      {
+        cursor: null,
+        limit: 100_000,
+      },
+      null,
+      undefined,
+      params.get("sort") ?? (params.get("perspective") === "my" ? "latest" : "urgent"),
+    );
     const visible = new Set(page.items.map((row) => row.document.id));
     count =
       ids === undefined || ids.length === 0
@@ -71,6 +78,8 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
       session,
       parseRequestSearchParams(params),
       { cursor: null, limit: 100_000 },
+      null,
+      params.get("sort") ?? "oldest",
     );
     const visible = new Set(page.items.map((row) => row.record.document.id));
     count =

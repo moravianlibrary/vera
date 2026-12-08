@@ -40,6 +40,16 @@ so picking a value never hides its siblings.
 
 Grouping is presentation. It is never part of a filter or a watchlist.
 
+#### UI-sort
+
+Documents and Requests have a Sort choice in the list toolbar. Documents staff default to Most
+urgent (priority, then latest activity), with Newest request, Oldest request, Title and Shelf
+mark available. My Documents defaults to My latest, with Oldest and Title available. Requests
+defaults to Oldest first, with Newest first available. Sorting is presentation state in the page
+address, not a saved watchlist filter.
+
+Digitization Lists show open lists first, newest first; Done lists follow newest first.
+
 #### UI-watchlist-tabs
 
 A page with watchlists shows them as tabs above its list. Saving the current filter makes one.

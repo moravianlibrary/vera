@@ -930,18 +930,18 @@
                 "fill": [],
                 "lists": [
                   {
-                    "id": "00000015-0000-7000-8000-000002026014",
-                    "number": "<L1>",
-                    "name": "Periodika — summer run",
-                    "itemCount": 4,
-                    "pages": 3452
-                  },
-                  {
                     "id": "00000015-0000-7000-8000-000002026015",
-                    "number": "<L2>",
+                    "number": "<L1>",
                     "name": "Regional weeklies",
                     "itemCount": 3,
                     "pages": 2540
+                  },
+                  {
+                    "id": "00000015-0000-7000-8000-000002026014",
+                    "number": "<L2>",
+                    "name": "Periodika — summer run",
+                    "itemCount": 4,
+                    "pages": 3452
                   },
                   {
                     "id": "00000015-0000-7000-8000-000002026012",
@@ -1325,18 +1325,18 @@
                 ],
                 "lists": [
                   {
-                    "id": "00000015-0000-7000-8000-000002026014",
-                    "number": "<L1>",
-                    "name": "Periodika — summer run",
-                    "itemCount": 2,
-                    "pages": 1740
-                  },
-                  {
                     "id": "00000015-0000-7000-8000-000002026015",
-                    "number": "<L2>",
+                    "number": "<L1>",
                     "name": "Regional weeklies",
                     "itemCount": 3,
                     "pages": 2540
+                  },
+                  {
+                    "id": "00000015-0000-7000-8000-000002026014",
+                    "number": "<L2>",
+                    "name": "Periodika — summer run",
+                    "itemCount": 2,
+                    "pages": 1740
                   }
                 ]
               },
@@ -1522,7 +1522,7 @@
                 "lists": [
                   {
                     "id": "00000015-0000-7000-8000-000002026014",
-                    "number": "<L1>",
+                    "number": "<L2>",
                     "name": "Periodika — summer run",
                     "itemCount": 4,
                     "pages": 3452
@@ -1991,18 +1991,18 @@
                 "fill": [],
                 "lists": [
                   {
-                    "id": "00000015-0000-7000-8000-000002026014",
-                    "number": "<L1>",
-                    "name": "Periodika — summer run",
-                    "itemCount": 4,
-                    "pages": 3452
-                  },
-                  {
                     "id": "00000015-0000-7000-8000-000002026015",
-                    "number": "<L2>",
+                    "number": "<L1>",
                     "name": "Regional weeklies",
                     "itemCount": 3,
                     "pages": 2540
+                  },
+                  {
+                    "id": "00000015-0000-7000-8000-000002026014",
+                    "number": "<L2>",
+                    "name": "Periodika — summer run",
+                    "itemCount": 4,
+                    "pages": 3452
                   },
                   {
                     "id": "00000015-0000-7000-8000-000002026012",
@@ -2515,18 +2515,18 @@
                 ],
                 "lists": [
                   {
-                    "id": "00000015-0000-7000-8000-000002026014",
-                    "number": "<L1>",
-                    "name": "Periodika — summer run",
-                    "itemCount": 4,
-                    "pages": 3452
-                  },
-                  {
                     "id": "00000015-0000-7000-8000-000002026015",
-                    "number": "<L2>",
+                    "number": "<L1>",
                     "name": "Regional weeklies",
                     "itemCount": 1,
                     "pages": 456
+                  },
+                  {
+                    "id": "00000015-0000-7000-8000-000002026014",
+                    "number": "<L2>",
+                    "name": "Periodika — summer run",
+                    "itemCount": 4,
+                    "pages": 3452
                   },
                   {
                     "id": "00000015-0000-7000-8000-000002026012",

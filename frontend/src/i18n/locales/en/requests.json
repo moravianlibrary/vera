@@ -16,6 +16,8 @@
   "filter.source": "Source",
   "group.batch": "Group by batch",
   "group.requester": "Group by requester",
+  "sort.oldest": "Oldest first",
+  "sort.newest": "Newest first",
   "column.document": "Document",
   "column.status": "Status",
   "column.askers": "Askers",

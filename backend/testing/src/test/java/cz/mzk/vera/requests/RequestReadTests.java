@@ -422,6 +422,26 @@ class RequestReadTests {
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
     }
 
+    @Test
+    void requestSortDefaultsAndBothChoicesApplyWithGrouping() {
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        JsonNode oldest = get("/api/requests?limit=200", cookie);
+        JsonNode unknown = get("/api/requests?limit=200&sort=unknown", cookie);
+        assertThat(ids(unknown)).containsExactlyElementsOf(ids(oldest));
+        for (String sort : List.of("oldest", "newest")) {
+            JsonNode grouped = get("/api/requests?limit=200&group=batch&sort=" + sort, cookie);
+            assertThat(grouped.path("items").size()).isEqualTo(oldest.path("items").size());
+        }
+        JsonNode newest = get("/api/requests?limit=200&sort=newest", cookie);
+        assertThat(ids(newest)).isNotEqualTo(ids(oldest));
+    }
+
+    private List<String> ids(JsonNode page) {
+        List<String> ids = new ArrayList<>();
+        page.path("items").forEach(row -> ids.add(row.path("record").path("document").path("id").asString()));
+        return ids;
+    }
+
     private JsonNode batchHeader(JsonNode page, String batchId) {
         for (JsonNode group : page.path("groups")) {
             if (batchId.equals(group.path("batch").path("id").asString())) {

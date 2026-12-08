@@ -112,6 +112,10 @@ export interface ViewDefinition<Query, Grouping extends string = never> {
   // presentation, never part of the filter or of a watchlist (filtering.md §3.4).
   readonly groupings: readonly ViewGroupingOption<Grouping>[];
   readonly groupingParam: string;
+  readonly sorts?: readonly ViewGroupingOption<string>[];
+  readonly defaultSort?: string;
+  readonly sortParam?: string;
+  readonly writeSort?: (params: URLSearchParams, sort: string | null) => void;
 }
 
 // The grouping the URL names, or null when it names none the view knows.
