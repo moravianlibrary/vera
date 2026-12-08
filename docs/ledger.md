@@ -51,6 +51,8 @@ portal's button linking to `/ask`.
   records, and catalog rechecks and detected links use real actors. Hook previews, test outcomes,
   and package signature refusals now describe what happened.
 
+- **L125b:** the administrator guide found plugin settings whose help, seed values or behavior disagreed, plus two names for the access page and outdated installation instructions. Sign-up and Copy sender are switches, SMTP TLS is checked on save, JqCustody describes its condition, PriorityThenMix always orders by priority then oldest ask, and the page is called User management.
+
 ### Built, 2026-12-07
 
 - **L124:** Roles and request custodies had single-language descriptions, so VERA's own English
@@ -114,7 +116,7 @@ Rules: [ACCESS-provenance](reference/access/people.md#access-provenance),
 [OBS-audit](reference/integrations/observability.md#obs-audit),
 [OBS-audit-delivery](reference/integrations/observability.md#obs-audit-delivery).
 
-Users & Groups, first login, the mappings at login and sign-up record their configuration codes
+User management, first login, the mappings at login and sign-up record their configuration codes
 in the engine (built 2026-11-03), and the engine sends them to the collector. Categories, intentions, repeats and mixes record theirs in the backend (built
 2026-11-09); the mock records none. The backend sends its ordered `audit_outbox` to the collector
 and deletes rows only after acceptance (built 2026-11-13).
@@ -623,7 +625,7 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
   photo with no code says so. The browser's continuous reader stays where it exists
   ([ACT-ways-in](reference/access/acts.md#act-ways-in)).
 - **L31:** each Custody instance is one rule, its condition the configuration and one request
-  custody picked in its editor from those on Users & Groups, bound by id: a rename keeps it
+  custody picked in its editor from those on User management, bound by id: a rename keeps it
   placing, and a deleted custody's rule places nothing until another is picked, which Plugins
   shows on the instance's row and drawer. The mock's *House rules* became one rule per custody
   ([ACCESS-custody-by-plugins](reference/access/custody.md#access-custody-by-plugins),
@@ -661,15 +663,15 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
   card for a listed item. Neither the manager nor the list's author is offered a message to
   themselves ([MSG-recipients](reference/integrations/messaging.md#msg-recipients),
   [ACT-message](reference/access/acts.md#act-message)).
-- **L6:** *Unlink* on each of a person's identities but the last, on Users & Groups; the person,
+- **L6:** *Unlink* on each of a person's identities but the last, on User management; the person,
   their roles and history stay
   ([ACCESS-link-identity](reference/access/people.md#access-link-identity),
-  [ACT-identity-unlink](reference/access/acts.md#users--groups)).
-- **L5:** *Suspend…* and *Restore* on a person on Users & Groups: login refused and roles kept
+  [ACT-identity-unlink](reference/access/acts.md#user-management)).
+- **L5:** *Suspend…* and *Restore* on a person on User management: login refused and roles kept
   but giving nothing while suspended; groups, history and open asks stay. Refused for an agent
   and when nobody could manage access after
   ([ACCESS-suspend](reference/access/people.md#access-suspend),
-  [ACT-user-suspend](reference/access/acts.md#users--groups)).
+  [ACT-user-suspend](reference/access/acts.md#user-management)).
 - **L14:** *Withdraw…* on the caller's own waiting ask, on Documents and My Documents; *Resume…*,
   *Cancel…* and *Overrule restriction…* in Documents' More ▾. Resume takes a held item off its
   list and back to the pool; an overrule keeps the rule's finding beside it

@@ -49,8 +49,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -1568,8 +1568,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -1723,6 +1723,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -1733,20 +1734,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -1947,13 +1936,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -2480,8 +2470,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -3674,8 +3664,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -3980,7 +3969,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -4874,8 +4863,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -6393,8 +6382,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -6548,6 +6537,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -6558,20 +6548,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -6772,13 +6750,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -7305,8 +7284,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -8499,8 +8478,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -8805,7 +8783,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -13364,8 +13342,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -14883,8 +14861,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -15038,6 +15016,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -15048,20 +15027,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -15262,13 +15229,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -15795,8 +15763,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -16989,8 +16957,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -17295,7 +17262,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -18347,8 +18314,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -19866,8 +19833,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -20021,6 +19988,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -20031,20 +19999,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -20245,13 +20201,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -20778,8 +20735,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -21972,8 +21929,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -22278,7 +22234,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -23997,8 +23953,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -25516,8 +25472,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -25671,6 +25627,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -25681,20 +25638,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -25895,13 +25840,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -26428,8 +26374,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -27622,8 +27568,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -27928,7 +27873,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -29126,8 +29071,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -30645,8 +30590,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -30800,6 +30745,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -30810,20 +30756,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -31024,13 +30958,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -31557,8 +31492,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -32751,8 +32686,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -33057,7 +32991,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -34116,8 +34050,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -35635,8 +35569,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -35790,6 +35724,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -35800,20 +35735,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -36014,13 +35937,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -36547,8 +36471,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -37741,8 +37665,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -38047,7 +37970,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -39063,8 +38986,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -40582,8 +40505,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -40737,6 +40660,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -40747,20 +40671,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -40961,13 +40873,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -41494,8 +41407,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -42688,8 +42601,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -42994,7 +42906,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -48289,8 +48201,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -49808,8 +49720,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -49963,6 +49875,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -49973,20 +49886,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -50187,13 +50088,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -50720,8 +50622,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -51909,8 +51811,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -52215,7 +52116,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -53907,8 +53808,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -55501,8 +55402,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -55656,6 +55557,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -55666,20 +55568,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -55880,13 +55770,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -56413,8 +56304,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -57607,8 +57498,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -57913,7 +57803,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -58966,8 +58856,8 @@
                           "cs": "Povolit registraci"
                         },
                         "help": {
-                          "en": "Configure allow signup for this plugin.",
-                          "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                          "en": "Switch on to let anyone create an account; each is verified by email.",
+                          "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                         },
                         "type": "boolean",
                         "isSecret": false,
@@ -60560,8 +60450,8 @@
                           "cs": "Výraz"
                         },
                         "help": {
-                          "en": "Configure expression for this plugin.",
-                          "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                          "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                          "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -60715,6 +60605,7 @@
                     "configFields": [
                       {
                         "key": "overfill",
+                        "type": "number",
                         "label": {
                           "en": "Overfill",
                           "cs": "Přeplnění"
@@ -60725,20 +60616,8 @@
                         },
                         "isSecret": false,
                         "isRequired": false
-                      },
-                      {
-                        "key": "order",
-                        "label": {
-                          "en": "Order",
-                          "cs": "Pořadí"
-                        },
-                        "help": {
-                          "en": "Configure order for this plugin.",
-                          "cs": "Nastavte položku pořadí pro tento zásuvný modul."
-                        },
-                        "isSecret": false,
-                        "isRequired": true
                       }
+
                     ]
                   }
                 ]
@@ -60939,13 +60818,14 @@
                     "configFields": [
                       {
                         "key": "cc_sender",
+                        "type": "boolean",
                         "label": {
                           "en": "Copy sender",
                           "cs": "Kopie odesílateli"
                         },
                         "help": {
-                          "en": "Configure copy sender for this plugin.",
-                          "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                          "en": "Switch on to send the sender a copy.",
+                          "cs": "Zapněte, pokud má odesílatel dostat kopii."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -61472,8 +61352,8 @@
                           "cs": "Použít TLS"
                         },
                         "help": {
-                          "en": "Configure use tls for this plugin.",
-                          "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                          "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                          "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -62666,8 +62546,7 @@
                 "version": "1.2.0",
                 "isEnabled": true,
                 "configuration": {
-                  "overfill": "1",
-                  "order": "priority,asked"
+                  "overfill": "1"
                 },
                 "secretsSet": [],
                 "catalogBases": [],
@@ -62972,7 +62851,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "cc_sender": "off"
+                  "cc_sender": "false"
                 },
                 "secretsSet": [],
                 "catalogBases": [],

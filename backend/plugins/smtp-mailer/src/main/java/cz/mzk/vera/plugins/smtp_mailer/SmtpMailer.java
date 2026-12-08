@@ -1,5 +1,7 @@
 package cz.mzk.vera.plugins.smtp_mailer;
 
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.plugin.PluginContext;
 import cz.mzk.vera.plugin.PluginUnavailable;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
@@ -28,10 +30,22 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Date;
 import java.util.Map;
+import java.util.List;
 import java.util.Properties;
 
 // PLG-api-kinds: Delivery channel; PLG-api-outcome.
-public final class SmtpMailer implements DeliveryChannel {
+public final class SmtpMailer implements DeliveryChannel, ConfigurationCheck {
+    private static final String TLS_HELP_EN = "starttls (port 587), tls (port 465) or none; for example starttls.";
+    private static final String TLS_HELP_CS = "starttls (port 587), tls (port 465) nebo none; například starttls.";
+
+    @Override
+    public List<ConfigurationError> check(Map<String, String> configuration) {
+        String value = configuration.get("tls");
+        if (value == null || value.isBlank() || List.of("starttls", "tls", "none").contains(value.trim())) {
+            return List.of();
+        }
+        return List.of(new ConfigurationError("tls", Map.of("en", TLS_HELP_EN, "cs", TLS_HELP_CS)));
+    }
     @Override
     public SendAnswer send(PluginContext context, SendInput input) {
         Session session = Session.getInstance(properties(context));

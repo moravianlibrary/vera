@@ -67,8 +67,8 @@
         "cs": "Použít TLS"
       },
       "help": {
-        "en": "Set true or false, for example true.",
-        "cs": "Zadejte true nebo false, například true."
+        "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+        "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
       }
     },
     {

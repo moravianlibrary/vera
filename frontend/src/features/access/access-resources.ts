@@ -1,4 +1,4 @@
-// Resource-oriented answers for Users management. An assignment keeps its source even when
+// Resource-oriented answers for User management. An assignment keeps its source even when
 // several assignments reach the same person. The tables count people once, details show every
 // route into the proposal, category, or project.
 

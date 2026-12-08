@@ -1,4 +1,4 @@
-// Users management's URL filter vocabulary. The page uses four entity views and keeps
+// User management's URL filter vocabulary. The page uses four entity views and keeps
 // search and filters in the URL. The older selection and linked-column helpers remain below
 // for compatibility while other access editors migrate; the page itself opens without a
 // selected record and does not display shared watchlists.

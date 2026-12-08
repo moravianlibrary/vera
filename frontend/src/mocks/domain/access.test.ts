@@ -1,4 +1,4 @@
-// The derivations Users & Groups shows and the mock resolves sessions with: roles and how they
+// The derivations User management shows and the mock resolves sessions with: roles and how they
 // are held, permissions at their widest with the roles they come from, which roles include
 // which, and who a role's change reaches, against the shipped fixtures.
 

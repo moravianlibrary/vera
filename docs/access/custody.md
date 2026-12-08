@@ -66,7 +66,7 @@ flowchart LR
 |---|---|
 | **Proposals** | Custody chips on rows, Custody filter, header's "N in my custody" |
 | **Documents** | Before approval, only visible in my custodies |
-| **Users & Groups** | Custody detail: name, description, members, open count |
+| **User management** | Custody detail: name, description, members, open count |
 | **Plugins** | Custody instances: jq rule, warning for unknown names |
 | **User record** | Custodies they are in, direct or via group |
 | **Home / Proposals card** | "N waiting for your review" |

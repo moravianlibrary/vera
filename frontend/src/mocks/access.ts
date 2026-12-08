@@ -1,4 +1,4 @@
-// What the server does for Users & Groups (view-catalog.md; permissions.md §1, §4; identity.md;
+// What the server does for User management (view-catalog.md; permissions.md §1, §4; identity.md;
 // proposal-custody.md §2, §7): with `access.read`, every user, role, group and request custody
 // and what links them; with `access.manage`, changing them. It refuses whatever would leave
 // nobody able to manage access, a grant at a scope its permission does not take, and a name or
@@ -887,7 +887,7 @@ export function deleteCustody(session: Session, custodyId: string): Outcome<null
     (custody) => custody.id !== custodyId,
   );
   startPlacingRun(session, {
-    label: "Users & Groups",
+    label: "User management",
     path: `/access?c=${custodyId}&view=custodies&type=proposals`,
   });
   return { value: null };

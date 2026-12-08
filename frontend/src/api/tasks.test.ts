@@ -389,7 +389,7 @@ describe("runs that start as real ones (PLG-run-items, L8)", () => {
     expect(running[0]).toMatchObject({
       what: "Placing open proposals again",
       source: { kind: "core", name: "VERA" },
-      trigger: { kind: "manual", from: { label: "Users & Groups" } },
+      trigger: { kind: "manual", from: { label: "User management" } },
       doneCount: 0,
     });
   });

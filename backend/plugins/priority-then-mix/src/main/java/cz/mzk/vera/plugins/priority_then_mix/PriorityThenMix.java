@@ -29,7 +29,7 @@ public final class PriorityThenMix implements ListGenerator, ConfigurationCheck 
     @Override
     public GenerateAnswer generate(PluginContext context, GenerateInput input) {
         double overfill = overfill(context.configuration().get("overfill"));
-        List<GenerateInput.PoolItem> pool = orderedPool(input.pool(), context.configuration().get("order"));
+        List<GenerateInput.PoolItem> pool = input.pool();
         List<GenerateAnswer.Pick> picks = new ArrayList<>();
         Map<String, Integer> got = new HashMap<>();
         Map<String, Double> goals = new HashMap<>();
@@ -130,13 +130,6 @@ public final class PriorityThenMix implements ListGenerator, ConfigurationCheck 
         double missing = goal - filled;
         double over = filled + pages - goal;
         return missing > 0 && (over <= 0 || over < overfill * missing);
-    }
-
-    private List<GenerateInput.PoolItem> orderedPool(List<GenerateInput.PoolItem> pool, String order) {
-        if (!"priority,asked".equals(order)) {
-            throw new IllegalArgumentException("Unsupported list generator order.");
-        }
-        return pool;
     }
 
     private double overfill(String value) {

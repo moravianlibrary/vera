@@ -47,9 +47,9 @@ const records = withCopies(
 );
 
 export const database = {
-  // People and agents; Users & Groups adds local accounts.
+  // People and agents; User management adds local accounts.
   users: [...users],
-  // Roles, how each person holds them, and the groups: written by Users & Groups.
+  // Roles, how each person holds them, and the groups: written by User management.
   roles: roles.map((role) => ({
     ...role,
     grants: [...role.grants, ...(propertyGrants[role.id] ?? [])],

@@ -216,7 +216,7 @@
   "projectDialogs.person_other": "{{count}} lidí",
   "projectDialogs.addGroup": "Přidat skupinu…",
   "projectDialogs.membersFootnote": "Členové do něj navrhují dokumenty. Když někoho odeberete, co navrhl, v projektu zůstane.",
-  "projectDialogs.memberReadNote": "Bez role Uživatel projektu může člen do projektu navrhovat dokumenty a vidět je v části Moje dokumenty, projekt však nemůže otevřít. Role Uživatel projektu mu to umožní.",
+  "projectDialogs.memberReadNote": "Bez role {{role}} může člen do projektu navrhovat dokumenty a vidět je v části Moje dokumenty, projekt však nemůže otevřít. Role {{role}} mu to umožní.",
   "projectDialogs.approveTitle": "Schválit {{name}}",
   "projectDialogs.approveDescription": "Schválit projekt s prioritou, spolu s tím, co v něm čeká.",
   "projectDialogs.approve": "Schválit",

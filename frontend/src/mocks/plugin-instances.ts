@@ -74,7 +74,7 @@ export function enabledInstancesOf(kind: PluginKind): StoredPluginInstance[] {
 }
 
 // Every identity instance not deleted, enabled or not: a role it mapped stays until the person's
-// next login elsewhere, so Users & Groups still names where it came from.
+// next login elsewhere, so User management still names where it came from.
 export function identityInstances(): IdentityInstance[] {
   return liveInstances().flatMap((instance) => {
     const settings = instance.settings;

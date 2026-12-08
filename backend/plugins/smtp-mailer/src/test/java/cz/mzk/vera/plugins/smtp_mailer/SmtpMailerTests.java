@@ -24,6 +24,19 @@ class SmtpMailerTests {
     final GreenMailExtension greenMail = new GreenMailExtension(ServerSetupTest.SMTP);
 
     @Test
+    void checksTlsModesOnSaveAndKeepsTheDefault() {
+        SmtpMailer mailer = new SmtpMailer();
+        assertThat(mailer.check(Map.of())).isEmpty();
+        assertThat(mailer.check(Map.of("tls", ""))).isEmpty();
+        assertThat(mailer.check(Map.of("tls", "starttls"))).isEmpty();
+        assertThat(mailer.check(Map.of("tls", "tls"))).isEmpty();
+        assertThat(mailer.check(Map.of("tls", "none"))).isEmpty();
+        assertThat(mailer.check(Map.of("tls", "true"))).singleElement()
+                .satisfies(error -> assertThat(error.message().get("en"))
+                        .isEqualTo("starttls (port 587), tls (port 465) or none; for example starttls."));
+    }
+
+    @Test
     void sendsUtf8TextAndHtmlAndReturnsAReachableTestAnswer() throws Exception {
         PluginContext context = context(Map.of("host", "127.0.0.1", "port", Integer.toString(ServerSetupTest.SMTP.getPort()),
                 "from", "vera@example.org", "tls", "none"), Map.of());

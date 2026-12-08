@@ -1,4 +1,4 @@
-// What Users & Groups changes, besides a role (view-catalog.md *Users & Groups*; docs/demos/
+// What User management changes, besides a role (view-catalog.md *User management*; docs/demos/
 // shared/page-access.js `userRoles`, `userGroups`, `linkIdentity`, `newLocal`, `editGroup`,
 // `groupMembers`, `editCust`, `custMembersModal`, `delCust`; component-interfaces.md §6.6). A
 // person's roles by hand, mapped ones said beside and left to the provider; their groups, each

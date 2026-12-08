@@ -44,13 +44,13 @@ each language the library uses.
 
 Being a member reaches nothing on its own. A member decides its proposals only with
 `request.decide` at `custody`, and only sees them with `request.read` at `custody`. A member
-with neither reaches nothing, and Users & Groups says so.
+with neither reaches nothing, and User management says so.
 
 #### ACCESS-custody-by-plugins
 
 Which custodies a proposal is in is always the Custody plugins' answer and is never set by hand.
 Each enabled Custody instance is one rule: a condition over the proposal, and one request custody
-picked from those on Users & Groups. The proposal is in every custody whose rule matches it.
+picked from those on User management. The proposal is in every custody whose rule matches it.
 
 *Why:* *why is this proposal here* is then always a rule that can be read. To move a proposal,
 change the rule.

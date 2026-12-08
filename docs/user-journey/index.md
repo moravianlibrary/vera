@@ -26,7 +26,7 @@ Every entry is visible only if the user holds its required permission:
 | Intentions | `intention.read` | | | | ✓ | ✓ |
 | Tasks | `task.read_own` or `task.read` | | | ✓ | ✓ | ✓ |
 | Schedules | `task.read` | | | | | ✓ |
-| Users & Groups | `access.read` | | | | | ✓ |
+| User management | `access.read` | | | | | ✓ |
 | Plugins | `plugin.read` | | | | | ✓ |
 | Hooks | `hook.read` | | | | | ✓ |
 

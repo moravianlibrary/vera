@@ -20,7 +20,7 @@
    → It is in the fallback only, and Petr sees it marked *fallback*
    ([ACCESS-fallback](../../reference/access/custody.md#access-fallback)).
 3. **Petr** adds a member to *19th-century prints* who holds no deciding role.
-   → Users management says the member reaches nothing
+   → User management says the member reaches nothing
    ([ACCESS-membership-not-capability](../../reference/access/custody.md#access-membership-not-capability)).
 4. **Petr** renames *19th-century prints*.
    → Its rule still places proposals there, under the new name

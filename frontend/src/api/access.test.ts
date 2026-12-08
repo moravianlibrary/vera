@@ -1,4 +1,4 @@
-// Users & Groups end to end against the mock server over HTTP: who reads it, the roles each
+// User management end to end against the mock server over HTTP: who reads it, the roles each
 // person holds and how, and changing roles, holdings, groups, custodies, local accounts and
 // identities under `access.manage`, never leaving nobody able to manage access. The acts change
 // the mock's state, so they come last, and each test reads what it needs afresh.

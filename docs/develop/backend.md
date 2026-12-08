@@ -326,7 +326,7 @@ acts of its own goes with the acts it shows.
 |---|---|---|
 | `login` | logging in, sign-up, reset, logging out | `login` |
 | `account` | the person's own settings | `user-settings`, `notification-preferences`, `push` |
-| `access` | Users & Groups | `access` |
+| `access` | User management | `access` |
 | `proposals` | Proposing, the entry link, the library day | `proposals` |
 | `requests` | Request review, custody placement, retrying a batch | `requests`, `additions` |
 | `ingest` | none: the ingest job ([LC-ITER-ingest](../reference/lifecycles/iteration.md#lc-iter-ingest)) | |
@@ -510,7 +510,7 @@ Following the engine's steps, so each lands with its recordings already made:
    clock, sessions and endpoints, plus the session and login entries. The replay judges it
    through `GET /_engine/endpoints`.
 2. **Access:** (built 2026-11-05) sessions, the Identity plugins with their fakes, sign-up,
-   Users & Groups, judged by the recorded sign-in, access and access-act scenarios. Its index,
+   User management, judged by the recorded sign-in, access and access-act scenarios. Its index,
    role and custody impacts, and custody acts are built in machinery. The 7-day removal of
    unverified sign-ups is a job (B5, B7). The real `OidcIdentity` and `LocalAccounts` plugins wait
    for step 5. The real `EntryLink` plugin against the portal also waits for step 5.
@@ -535,7 +535,7 @@ Following the engine's steps, so each lands with its recordings already made:
    Repeats make their occurrences through an `intention.repeat` job; the List generator draws the
    whole draft through the plugin API, with fakes for the seed's two generators. Planning leaves
    volume testing to production data (E6). **Machinery** (built 2026-11-12), judged by the recorded
-   plugin, task, schedule, hook, watchlist, message and Users & Groups scenarios. Beyond the
+   plugin, task, schedule, hook, watchlist, message and User management scenarios. Beyond the
    recordings, plugin versions upload as signed JARs checked against the deployment's trusted
    certificates; registry checks have schedules and runs for Tasks; start-day moves queue
    `list.start` jobs; `plugin.run` jobs do real work in chunks, each kind's items as PLG-run-items

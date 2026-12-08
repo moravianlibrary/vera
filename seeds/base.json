@@ -246,7 +246,10 @@
           "en": "dig-curator"
         },
         "isShipped": true,
-        "descriptions": {"cs": "Plánuje práci: seznamy, záměry a projekty.", "en": "Plans the work: lists, intentions, projects."}
+        "descriptions": {
+          "cs": "Plánuje práci: seznamy, záměry a projekty.",
+          "en": "Plans the work: lists, intentions, projects."
+        }
       },
       {
         "id": "admin",
@@ -478,7 +481,10 @@
           "en": "admin"
         },
         "isShipped": true,
-        "descriptions": {"cs": "Všechna oprávnění v každém rozsahu.", "en": "Everything, at any scope."}
+        "descriptions": {
+          "cs": "Všechna oprávnění v každém rozsahu.",
+          "en": "Everything, at any scope."
+        }
       }
     ],
     "userAccess": {
@@ -1837,7 +1843,10 @@
         "isFallback": true,
         "memberIds": ["00000001-0000-7000-8000-000000000003"],
         "groupIds": [],
-        "descriptions": {"cs": "Žádosti, které nezařadilo žádné pravidlo správy.", "en": "What no Custody rule placed."}
+        "descriptions": {
+          "cs": "Žádosti, které nezařadilo žádné pravidlo správy.",
+          "en": "What no Custody rule placed."
+        }
       },
       {
         "id": "00000004-0000-7000-8000-000000000001",
@@ -13017,8 +13026,8 @@
                   "cs": "Výraz"
                 },
                 "help": {
-                  "en": "Configure expression for this plugin.",
-                  "cs": "Nastavte položku výraz pro tento zásuvný modul."
+                  "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+                  "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
                 }
               }
             ]
@@ -13178,6 +13187,7 @@
             "configFields": [
               {
                 "key": "overfill",
+                "type": "number",
                 "isSecret": false,
                 "isRequired": false,
                 "label": {
@@ -13187,19 +13197,6 @@
                 "help": {
                   "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
                   "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
-                }
-              },
-              {
-                "key": "order",
-                "isSecret": false,
-                "isRequired": true,
-                "label": {
-                  "en": "Order",
-                  "cs": "Pořadí"
-                },
-                "help": {
-                  "en": "Configure order for this plugin.",
-                  "cs": "Nastavte položku pořadí pro tento zásuvný modul."
                 }
               }
             ]
@@ -13368,8 +13365,8 @@
                   "cs": "Povolit registraci"
                 },
                 "help": {
-                  "en": "Configure allow signup for this plugin.",
-                  "cs": "Nastavte položku povolit registraci pro tento zásuvný modul."
+                  "en": "Switch on to let anyone create an account; each is verified by email.",
+                  "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
                 }
               },
               {
@@ -13643,6 +13640,7 @@
             "configFields": [
               {
                 "key": "cc_sender",
+                "type": "boolean",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -13650,8 +13648,8 @@
                   "cs": "Kopie odesílateli"
                 },
                 "help": {
-                  "en": "Configure copy sender for this plugin.",
-                  "cs": "Nastavte položku kopie odesílateli pro tento zásuvný modul."
+                  "en": "Switch on to send the sender a copy.",
+                  "cs": "Zapněte, pokud má odesílatel dostat kopii."
                 }
               }
             ]
@@ -13792,8 +13790,8 @@
                   "cs": "Použít TLS"
                 },
                 "help": {
-                  "en": "Configure use tls for this plugin.",
-                  "cs": "Nastavte položku použít tls pro tento zásuvný modul."
+                  "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
+                  "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
                 }
               }
             ]
@@ -15047,8 +15045,7 @@
         },
         "implementationId": "cz.mzk.vera.priority-then-mix",
         "configuration": {
-          "overfill": "1",
-          "order": "priority,asked"
+          "overfill": "1"
         },
         "triggers": ["OnDemand"],
         "createdAt": "2026-01-15",
@@ -15230,7 +15227,7 @@
         },
         "implementationId": "cz.mzk.vera.mailto-message",
         "configuration": {
-          "cc_sender": "off"
+          "cc_sender": "false"
         },
         "triggers": ["OnDemand"],
         "settings": {

@@ -24,9 +24,10 @@
         "cs": "Kopírovat odesílatele"
       },
       "help": {
-        "en": "Set true to copy the sender, for example true.",
-        "cs": "Nastavte true pro kopii odesílatele, například true."
-      }
+        "en": "Switch on to send the sender a copy.",
+        "cs": "Zapněte, pokud má odesílatel dostat kopii."
+      },
+      "type": "boolean"
     }
   ]
 }

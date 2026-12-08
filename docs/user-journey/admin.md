@@ -6,7 +6,7 @@ assignments, plugins, hooks, schedules, and tasks.
 **Holds**: all 60 permissions at `any`.
 
 **Sidebar**: All entries — My Documents, Documents, Proposals, Documents Validations,
-Digitization Lists, Projects, Categories, Intentions, Tasks, Schedules, Users & Groups,
+Digitization Lists, Projects, Categories, Intentions, Tasks, Schedules, User management,
 Plugins, Hooks.
 
 ## Managing Users
@@ -17,7 +17,7 @@ flowchart TD
     classDef sys fill:#f1f5f9,stroke:#94a3b8
     classDef user fill:#dcfce7,stroke:#16a34a
 
-    A(["Users & Groups"]) --> B["Show: People / Agents / No role yet"]:::st
+    A(["User management"]) --> B["Show: People / Agents / No role yet"]:::st
     B --> C["Open user detail"]:::st
 
     C --> D["Set roles by hand"]:::user
@@ -49,7 +49,7 @@ flowchart TD
     classDef sys fill:#f1f5f9,stroke:#94a3b8
     classDef user fill:#dcfce7,stroke:#16a34a
 
-    A(["Users & Groups → Roles"]) --> B["Open role"]:::st
+    A(["User management → Roles"]) --> B["Open role"]:::st
     B --> C["Edit grants"]:::user
     C --> D["Select permission + scope"]:::user
     D --> E["Save → see who is reached"]:::sys
@@ -73,7 +73,7 @@ flowchart TD
     classDef sys fill:#f1f5f9,stroke:#94a3b8
     classDef user fill:#dcfce7,stroke:#16a34a
 
-    A(["Users & Groups → Groups"]) --> B["Open group"]:::st
+    A(["User management → Groups"]) --> B["Open group"]:::st
     B --> C["Add/remove members"]:::user
     C --> D["Consequence shown:<br/>- Custody: categories gained<br/>- Proposal custody: custodies gained<br/>- Project membership: projects gained"]:::sys
 
@@ -95,7 +95,7 @@ flowchart TD
     classDef sys fill:#f1f5f9,stroke:#94a3b8
     classDef user fill:#dcfce7,stroke:#16a34a
 
-    A(["Users & Groups → Custody"]) --> B["Open custody"]:::st
+    A(["User management → Custody"]) --> B["Open custody"]:::st
     B --> C["Add/remove users & groups"]:::user
     C --> D["See: open count,<br/>placed by (plugins)"]:::st
 
@@ -203,7 +203,7 @@ flowchart TD
     classDef sys fill:#f1f5f9,stroke:#94a3b8
     classDef user fill:#dcfce7,stroke:#16a34a
 
-    A(["Admin actions"]) --> B["Users & Groups"]:::st
+    A(["Admin actions"]) --> B["User management"]:::st
     A --> C["Plugins"]:::st
     A --> D["Hooks"]:::st
     A --> E["Tasks & Schedules"]:::st
@@ -216,5 +216,5 @@ flowchart TD
     class A,F,G,H,I user
 ```
 
-The admin's day-to-day is primarily **Users & Groups** and **Plugins** — configuring the
+The admin's day-to-day is primarily **User management** and **Plugins** — configuring the
 identity system, managing role assignments, and maintaining custody plugin rules.

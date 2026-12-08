@@ -4,7 +4,7 @@
 // and lists what it approves and the copies it skips; rejecting asks a reason every member reads
 // and says what stays with other askers. Deleting is offered only while nothing was proposed.
 // TODO(rrandiak): the Members dialog moves onto PickerDialog (component-interfaces.md §6.6) once
-// Users & Groups builds it (plan.md step 9).
+// User management builds it (plan.md step 9).
 
 import { useQuery } from "@tanstack/react-query";
 import type {
@@ -15,6 +15,7 @@ import type {
 } from "@vera/contract/projects";
 import type { Priority } from "@vera/domain/entities";
 import { prioritySchema } from "@vera/domain/entities";
+import { textIn } from "@vera/domain/names";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
@@ -48,7 +49,7 @@ import { intentionsQueryKey } from "@/features/intentions/use-intentions-query";
 import { projectInvalidations, projectsQueryKey } from "@/features/projects/use-projects-query";
 import type { Refusal } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
-import { useGroupsQuery, useUsersQuery } from "@/hooks/use-reference-query";
+import { useGroupsQuery, useRolesQuery, useUsersQuery } from "@/hooks/use-reference-query";
 import { formatCount } from "@/lib/format-number";
 
 const decidedTextsOf = (t: (key: string) => string) => ({
@@ -268,7 +269,7 @@ interface MembersState {
 // The whole set at once. The manager is always a member; handing over keeps the old one a member
 // until removed, and a removed member's proposals stay in the project (flows.md PJ2, PJ4).
 export function MembersDialog({ isOpen, onClose, row }: MembersDialogProps) {
-  const { t } = useTranslation("projects");
+  const { t, i18n } = useTranslation("projects");
   const id = useId();
   const { project } = row;
   const initial: MembersState = {
@@ -280,6 +281,12 @@ export function MembersDialog({ isOpen, onClose, row }: MembersDialogProps) {
   const [isPending, setIsPending] = useState(false);
   const [refusal, setRefusal] = useState<Refusal | null>(null);
   const { data: users = [] } = useUsersQuery();
+  const { data: roles } = useRolesQuery();
+  // The note names the shipped role as the installation names it.
+  const projectUserRole = roles?.find((candidate) => candidate.id === "project-user");
+  const projectUserRoleName = projectUserRole
+    ? textIn(projectUserRole.names, i18n.language.startsWith("cs") ? "cs" : "en")
+    : "project-user";
   const { data: groups = [] } = useGroupsQuery({ isEnabled: isOpen });
   const save = useActionMutation({
     call: (members: MembersState) =>
@@ -391,7 +398,9 @@ export function MembersDialog({ isOpen, onClose, row }: MembersDialogProps) {
               onAdd={(userId) => setState({ ...state, memberIds: [...state.memberIds, userId] })}
             />
           )}
-          <p className="text-xs text-muted-foreground">{t("projectDialogs.memberReadNote")}</p>
+          <p className="text-xs text-muted-foreground">
+            {t("projectDialogs.memberReadNote", { role: projectUserRoleName })}
+          </p>
         </div>
 
         <div className="grid gap-1.5">

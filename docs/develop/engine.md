@@ -138,7 +138,7 @@ Readers' and curators' acts come first, so the core journey works as early as po
    `GET /api/session`.
 2. **Access** (built 2026-10-29): sessions with a sliding cookie, login through the Identity
    plugins against fake providers, local sign-up with email verification and password reset,
-   Users & Groups, the account and the settings.
+   User management, the account and the settings.
 3. **Asking and deciding** (built 2026-11-03): propose, check, custody placement, Requests,
    approve and decline, withdraw, My Documents, and the events and audit stream of every act.
 Steps 4 to 8 are not built in the engine

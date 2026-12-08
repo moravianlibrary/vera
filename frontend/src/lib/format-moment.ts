@@ -1,6 +1,6 @@
 // A moment worded against the server's own (`asOf`), since the server's clock, not the
 // browser's, says how long ago something happened or how soon it is due: "12 min ago", "today
-// 06:00", "tomorrow 02:00". Tasks and Schedules word runs with it, Users & Groups a last login.
+// 06:00", "tomorrow 02:00". Tasks and Schedules word runs with it, User management a last login.
 import { i18n } from "@/i18n";
 import { localeOf } from "@/lib/locale";
 

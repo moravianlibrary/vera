@@ -12,7 +12,7 @@ class MailtoMessageTests {
     @Test
     void createsMailtoAddressAndCopiesSenderWhenConfigured() {
         MailtoMessage plugin = new MailtoMessage();
-        TestContext context = new TestContext(Map.of("cc_sender", "on"));
+        TestContext context = new TestContext(Map.of("cc_sender", "true"));
         HandOffAnswer answer = plugin.handOff(context,
                 new HandOffInput(List.of("reader@example.test"), "A subject", "A body", "staff@example.test"));
 
@@ -24,7 +24,7 @@ class MailtoMessageTests {
     @Test
     void doesNotCopySenderWhenDisabled() {
         MailtoMessage plugin = new MailtoMessage();
-        HandOffAnswer answer = plugin.handOff(new TestContext(Map.of("cc_sender", "off")),
+        HandOffAnswer answer = plugin.handOff(new TestContext(Map.of("cc_sender", "false")),
                 new HandOffInput(List.of("reader@example.test"), "Subject", "Body", "staff@example.test"));
 
         assertEquals("mailto:reader@example.test?subject=Subject&body=Body", answer.address());

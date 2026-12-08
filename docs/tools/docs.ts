@@ -222,7 +222,7 @@ const pageViews = [
   ["Category mixes", mixesView],
   ["Intentions", intentionsView],
   ["Tasks", tasksView],
-  ["Users management", accessView],
+  ["User management", accessView],
   ["Plugins", pluginsView],
   ["Hooks", hooksView],
 ] as const;

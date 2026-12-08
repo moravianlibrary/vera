@@ -684,7 +684,7 @@
             "en": "Local accounts"
           },
           "configuration": {
-            "signup": "off",
+            "signup": "false",
             "password_min": "12",
             "mail_channel": "ff000010-0000-7000-8000-de3bf745b4bf"
           },
@@ -715,7 +715,7 @@
             "en": "Mail"
           },
           "configuration": {
-            "cc_sender": ""
+            "cc_sender": "false"
           },
           "settings": {
             "kind": "Message",

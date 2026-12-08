@@ -1,6 +1,6 @@
 // What was just done, said where it was done, until it is dismissed (docs/demos/shared/vera-ui.js
 // `saved`): a status note with *Dismiss* beside it, and room for a link onwards, such as the run
-// an act started. Users & Groups, Tasks and Plugins say their acts this way.
+// an act started. User management, Tasks and Plugins say their acts this way.
 
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";

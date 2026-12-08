@@ -11,7 +11,7 @@ we are reorganising who decides proposals."
 
 ## Steps
 
-1. On *Users management* he finds Adam listed as having no access yet
+1. On *User management* he finds Adam listed as having no access yet
    ([ACCESS-no-access-yet](../../reference/access/people.md#access-no-access-yet)).
 2. He gives Adam the `staff` role by hand and adds him to *Periodicals Curators*.
    → Adam's record shows the role *by hand*, and the custody of *Periodicals* *via Periodicals
@@ -39,5 +39,5 @@ we are reorganising who decides proposals."
 
 [ROLE-held-by-people](../../reference/access/roles.md#role-held-by-people) ·
 [ACCESS-group](../../reference/access/people.md#access-group) ·
-[ACT-role-save](../../reference/access/acts.md#users--groups) ·
-[ACT-custody-delete](../../reference/access/acts.md#users--groups)
+[ACT-role-save](../../reference/access/acts.md#user-management) ·
+[ACT-custody-delete](../../reference/access/acts.md#user-management)

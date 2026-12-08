@@ -1,4 +1,4 @@
-// Users & Groups' one index. What is changed there reaches further: a role or a hand-set one
+// User management' one index. What is changed there reaches further: a role or a hand-set one
 // changes what the people holding it may do, the caller included, so the session is asked again;
 // a group or a custody changes the names and counts other views show, and which proposals each
 // decider sees.

@@ -48,8 +48,8 @@ Each instance has these settings:
 
 #### ACCESS-default-role
 
-An Identity instance has one default role, or none. It is set in Users & Groups, on the instance
-under *Ways in* ([ACT-identity-default-role](acts.md#users--groups)), or with the instance's
+An Identity instance has one default role, or none. It is set in User management, on the instance
+under *Ways in* ([ACT-identity-default-role](acts.md#user-management)), or with the instance's
 settings in Plugins; both change the same setting. A change applies to first logins from then on
 ([ACCESS-first-login](#access-first-login)): people already in keep the role they were given, as
 a default role is never removed at login
@@ -75,7 +75,7 @@ existing user is linked to that user instead.
 
 #### ACCESS-no-access-yet
 
-A user who holds no role sees only *You have no access yet*, and Users & Groups lists them for
+A user who holds no role sees only *You have no access yet*, and User management lists them for
 an admin to give a role ([PERM-self-scoped](permissions.md#perm-self-scoped)).
 
 #### ACCESS-login-page
@@ -166,7 +166,7 @@ form, since a person must choose another.
 #### ACCESS-role-ways
 
 A person holds a role in one of two ways:
-- **by hand**, set on Users & Groups;
+- **by hand**, set on User management;
 - **mapped**, given by an Identity instance from a claim, or as its default role.
 
 The same role may be held both ways; that is not a conflict. Removing the hand-set role leaves
@@ -186,7 +186,7 @@ asks stay. Restoring gives back what they held. An agent is not suspended: it ne
 
 #### ACCESS-hand-untouched
 
-A mapping never adds, removes or changes a role held by hand, and Users & Groups never writes a
+A mapping never adds, removes or changes a role held by hand, and User management never writes a
 mapped role. Mapped roles belong to the provider.
 
 #### ACCESS-provenance
@@ -222,7 +222,7 @@ Group, role and request custody names are each unique among their own kind.
 
 #### ACCESS-read
 
-`access.read` shows Users & Groups: every user, role, group and request custody, and what links
+`access.read` shows User management: every user, role, group and request custody, and what links
 them. `access.manage` changes them, roles included.
 
 #### ACCESS-last-manager

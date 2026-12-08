@@ -17,7 +17,7 @@ public final class MailtoMessage implements Message {
         address.append(recipients);
         address.append("?subject=").append(encode(input.subject()));
         address.append("&body=").append(encode(input.text()));
-        if ("on".equals(context.configuration().get("cc_sender")) && input.sender() != null
+        if ("true".equals(context.configuration().get("cc_sender")) && input.sender() != null
                 && !input.sender().isBlank()) {
             address.append("&cc=").append(encode(input.sender()));
         }

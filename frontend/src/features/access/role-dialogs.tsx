@@ -1,4 +1,4 @@
-// A role's editor and its delete (view-catalog.md *Users & Groups*; docs/demos/shared/
+// A role's editor and its delete (view-catalog.md *User management*; docs/demos/shared/
 // page-access.js `editRole`, `delRole`; component-interfaces.md §6.5). The editor sets a scope
 // per permission, only from those the permission takes, *own* for a self-scoped one, and ticks
 // what a permission needs with it (PERM-requires); New role

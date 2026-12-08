@@ -62,7 +62,7 @@ empty cell means the entry is absent.
 | Intentions | `/intentions` | `intention.read` |  |  | Intentions |  | Intentions | Intentions |
 | Tasks | `/tasks` | `task.read_own` · `task.read` |  |  |  | My Tasks | My Tasks | Tasks |
 | Schedules | `/schedules` | `task.read` |  |  |  |  |  | Schedules |
-| Users management | `/access` | `access.read` |  |  |  |  |  | Users management |
+| User management | `/access` | `access.read` |  |  |  |  |  | User management |
 | Plugins | `/plugins` | `plugin.read` |  |  |  |  |  | Plugins |
 | Properties | `/properties` | `property.define` |  |  |  |  |  | Properties |
 | Hooks | `/hooks` | `hook.read` |  |  |  |  |  | Hooks |

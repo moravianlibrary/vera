@@ -7,7 +7,7 @@ and the effective permission set. Extracted from `frontend/src/domain/access.ts`
 
 | Way | Set by | Can be removed by | Survives mapping change? |
 |---|---|---|---|
-| **hand** | An admin, via Users & Groups | Admin revoking it | Yes |
+| **hand** | An admin, via User management | Admin revoking it | Yes |
 | **mapped** | An Identity plugin at login | Claim no longer matches | No (removed at next login) |
 
 A user may hold the same role **both ways**. Removing the hand-set grant leaves the mapped

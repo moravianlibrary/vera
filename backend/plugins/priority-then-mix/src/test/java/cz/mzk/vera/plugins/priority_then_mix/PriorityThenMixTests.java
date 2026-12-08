@@ -28,7 +28,7 @@ class PriorityThenMixTests {
                 item("a", NORTH, "Normal", firstPages, "2026-05-01T00:00:00Z"),
                 item("b", NORTH, "Normal", secondPages, "2026-05-02T00:00:00Z"),
                 item("c", SOUTH, "Normal", thirdPages, "2026-05-03T00:00:00Z")));
-        GenerateAnswer answer = new PriorityThenMix().generate(context("0", "priority,asked"), input);
+        GenerateAnswer answer = new PriorityThenMix().generate(context("0"), input);
         List<String> ids = answer.picks().stream().map(GenerateAnswer.Pick::iterationId).toList();
         assertEquals(ids.size(), ids.stream().distinct().count());
         int pages = ids.stream().mapToInt(id -> switch (id) {
@@ -48,7 +48,7 @@ class PriorityThenMixTests {
             pool.add(item("i" + index, NORTH, "Normal", pages.get(index), "2026-05-01T00:00:00Z"));
         }
         GenerateAnswer answer = new PriorityThenMix().generate(
-                context(String.valueOf(overfill), "priority,asked"), input(false, requested, pool));
+                context(String.valueOf(overfill)), input(false, requested, pool));
         java.util.Set<String> picked = new java.util.HashSet<>();
         answer.picks().forEach(pick -> picked.add(pick.iterationId()));
         int total = pool.stream().filter(item -> picked.contains(item.iteration().id()))
@@ -67,16 +67,16 @@ class PriorityThenMixTests {
         List<GenerateInput.PoolItem> pool = List.of(
                 item("first", NORTH, "High", 250, "2026-05-01T00:00:00Z"),
                 item("second", NORTH, "Normal", 90, "2026-05-02T00:00:00Z"));
-        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("0", "priority,asked"),
+        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("0"),
                 input(false, 300, pool))));
-        assertEquals(List.of("first", "second"), ids(new PriorityThenMix().generate(context("1", "priority,asked"),
+        assertEquals(List.of("first", "second"), ids(new PriorityThenMix().generate(context("1"),
                 input(false, 300, pool))));
         // 400 more is 350 over: only a large overfill fills up that far.
         List<GenerateInput.PoolItem> large = List.of(pool.getFirst(),
                 item("large", NORTH, "Normal", 400, "2026-05-02T00:00:00Z"));
-        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("1", "priority,asked"),
+        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("1"),
                 input(false, 300, large))));
-        assertEquals(List.of("first", "large"), ids(new PriorityThenMix().generate(context("100", "priority,asked"),
+        assertEquals(List.of("first", "large"), ids(new PriorityThenMix().generate(context("100"),
                 input(false, 300, large))));
     }
 
@@ -85,7 +85,7 @@ class PriorityThenMixTests {
         // 400 of 500, then 200 more: as far over as it was under.
         List<GenerateInput.PoolItem> pool = List.of(item("first", NORTH, "High", 400, "2026-05-01T00:00:00Z"),
                 item("second", NORTH, "Normal", 200, "2026-05-02T00:00:00Z"));
-        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("1", "priority,asked"),
+        assertEquals(List.of("first"), ids(new PriorityThenMix().generate(context("1"),
                 input(false, 500, pool))));
     }
 
@@ -117,7 +117,7 @@ class PriorityThenMixTests {
                 item("new-high", "00000005-0000-7000-8000-000000000001", "High", 200, "2026-05-20T00:00:00Z"),
                 item("old-low", "00000005-0000-7000-8000-000000000001", "Low", 200, "2026-05-01T00:00:00Z")));
 
-        GenerateAnswer answer = new PriorityThenMix().generate(context("1", "priority,asked"), input);
+        GenerateAnswer answer = new PriorityThenMix().generate(context("1"), input);
 
         assertEquals(List.of("old-high", "new-high"), answer.picks().stream()
                 .map(GenerateAnswer.Pick::iterationId).toList());
@@ -130,7 +130,7 @@ class PriorityThenMixTests {
         GenerateInput input = new GenerateInput(base.intention(), base.hasMix(), base.leaves(),
                 base.nodes(), base.pool(), base.members(), base.pages(), base.topCategoryIds(), Map.of("top", 1000));
 
-        GenerateAnswer answer = new PriorityThenMix().generate(context("1", "priority,asked"), input);
+        GenerateAnswer answer = new PriorityThenMix().generate(context("1"), input);
 
         assertEquals(List.of("c1-fit"), answer.picks().stream()
                 .map(GenerateAnswer.Pick::iterationId).toList());
@@ -160,12 +160,12 @@ class PriorityThenMixTests {
         return new GenerateInput.PoolItem(iteration, pages, askedAt);
     }
 
-    private PluginContext context(String overfill, String order) {
+    private PluginContext context(String overfill) {
         return new PluginContext() {
             @Override
             public String instanceId() { return "00000010-0000-7000-8000-000000000014"; }
             @Override
-            public Map<String, String> configuration() { return Map.of("overfill", overfill, "order", order); }
+            public Map<String, String> configuration() { return Map.of("overfill", overfill); }
             @Override
             public Map<String, String> secrets() { return Map.of(); }
             @Override

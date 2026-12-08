@@ -27,8 +27,8 @@
         "cs": "Povolit registraci"
       },
       "help": {
-        "en": "Set true or false, for example true.",
-        "cs": "Zadejte true nebo false, například true."
+        "en": "Switch on to let anyone create an account; each is verified by email.",
+        "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
       },
       "type": "boolean"
     },

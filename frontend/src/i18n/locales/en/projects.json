@@ -192,7 +192,7 @@
   "projectDialogs.person_other": "{{count}} people",
   "projectDialogs.addGroup": "Add a group…",
   "projectDialogs.membersFootnote": "Members propose documents into it. Removing someone leaves what they proposed in the project.",
-  "projectDialogs.memberReadNote": "Without the Project user role, a member can propose into this project and see it on My Documents, but cannot open it. Assign Project user to let them open it.",
+  "projectDialogs.memberReadNote": "Without the {{role}} role, a member can propose into this project and see it on My Documents, but cannot open it. Assign {{role}} to let them open it.",
   "projectDialogs.approveTitle": "Approve {{name}}",
   "projectDialogs.approveDescription": "Approve the project at a priority, with what is pending in it.",
   "projectDialogs.approve": "Approve",

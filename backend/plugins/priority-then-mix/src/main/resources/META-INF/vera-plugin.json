@@ -2,9 +2,7 @@
   "implementation": "cz.mzk.vera.priority-then-mix",
   "version": "1.0.0",
   "contractVersion": "1.8",
-  "triggers": [
-    "OnDemand"
-  ],
+  "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
     "identifierTypes": [],
@@ -29,19 +27,6 @@
       "help": {
         "en": "How many pages over a share's goal weigh as much as one page short. 1 takes whatever comes closest, 0 never goes over, 100 fills up rather than stop short; for example 1.",
         "cs": "Kolik stran nad cílem podílu váží jako jedna chybějící strana. 1 vezme to, co je nejblíž, 0 cíl nikdy nepřekročí, 100 raději přeplní, než aby chybělo; například 1."
-      }
-    },
-    {
-      "key": "order",
-      "isSecret": false,
-      "isRequired": true,
-      "label": {
-        "en": "Pick order",
-        "cs": "Pořadí výběru"
-      },
-      "help": {
-        "en": "Ordering expression or mode, for example priority then mix.",
-        "cs": "Výraz nebo režim řazení, například nejprve priorita a potom mix."
       }
     }
   ]

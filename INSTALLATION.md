@@ -191,8 +191,15 @@ kubectl -n vera create secret generic vera-config \
   --from-literal=VERA_CLICKHOUSE_PASSWORD="$(openssl rand -base64 24)"
 ```
 
-Without `existingSecret`, the chart makes the secret from `vera.secret.*` in your values; keep that
-file private then.
+The pods read the secret at start. The chart restarts them when it renders the secret itself
+(`checksum/secret`). With `existingSecret` (SOPS, sealed secrets, or a secret created by hand), a
+secret change does not restart pods; restart them explicitly. Under Argo CD, the secret changes
+only once the application has synced. Without `existingSecret`, the chart makes the secret from
+`vera.secret.*` in your values; keep that file private then.
+
+```sh
+kubectl -n <namespace> rollout restart deploy/<release>-frontend deploy/<release>-api deploy/<release>-worker
+```
 
 Install:
 
@@ -280,9 +287,10 @@ Log in with the first administrator's email and password, through *Log in with a
 You are *Administrator*, with the role `admin`.
 
 A new VERA has:
-- **Plugins**: the shipped implementations, with three instances: *Local accounts* (enabled,
-  sign-up off), *Mail server* and *Mail* (both disabled);
-- **Users management**: you, the six roles, and the *Fallback* request custody;
+- **Plugins**: five instances: *Local accounts* (enabled, sign-up off; new accounts get the
+  *reader* role), *Mail server* and *Mail* (both disabled), and the enabled export profiles *For
+  scanning* and *Overview*;
+- **User management**: you, the six roles, and the *Fallback* request custody;
 - no categories, projects, documents or schedules (MZK's seed adds the two Aleph catalogs and
   their paused schedules).
 
@@ -308,8 +316,8 @@ watchlists.
 ### 7.2 Logins
 
 **Local accounts** is for people without a library account. Its configuration:
-- `signup`: `on` lets anyone create an account, verified by mail (7.1 first); `off` leaves
-  accounts to administrators;
+- `signup`: a switch, on or off in the editor. Switch it on to let anyone create an account;
+  each is verified by email (7.1 first). Off leaves accounts to administrators;
 - `password_min`: the shortest password, 12 by default.
 
 **Your library's login** is an `OidcIdentity` instance, for any OpenID Connect provider (Keycloak,
@@ -379,11 +387,11 @@ mixes divide.
    *refined* rather than given a child.
 2. On each category, grant **category custody** to the people or groups who look after it.
    Custody of a category covers everything below it.
-3. On *Users management*, make **groups** for teams (*Periodicals Curators*), and **request
+3. On *User management*, make **groups** for teams (*Periodicals Curators*), and **request
    custodies** for who decides which proposals.
 4. On *Plugins*, add **Custody** rules (`JqCustody`): each instance is a jq condition over the
-   proposal (`expr`) and one request custody it places matching proposals in. For example
-   `.request.project == "Kramerius for schools"`.
+   request and document (`expr`) and one request custody it places matching proposals in. For
+   example `.request.projectName == "Kramářské písně"`.
 5. Give the **Fallback** custody members. It holds every proposal no rule placed; with no members,
    only administrators see those.
 
@@ -400,16 +408,17 @@ mixes divide.
 
 ### 7.7 Planning
 
-- **List generator** (`PriorityThenMix`): fills digitization lists by priority, then by the
-  intention's category mix. `tolerance` (default `5%`) is how far a category may go over its
-  share; `order` is `priority,asked`. One instance is enough.
+- **List generator** (`PriorityThenMix`): **Overfill** says how many pages over a share's goal
+  weigh as much as one page short: 1 takes whatever comes closest, 0 never goes over, and 100
+  fills up rather than stop short. Lists come out by priority, then by the oldest ask. One
+  instance is enough.
 - On *Category mixes*, give categories their shares; on *Intentions*, plan the output; lists are
   generated from them on *Digitization Lists*.
 
 ### 7.8 Messages, hooks and entry links
 
 - **Mail** (`MailtoMessage`): lets curators write to askers from their own mail program;
-  `cc_sender` copies them. Enable it.
+  **Copy sender** is a switch to send the sender a copy. Enable it.
 - **Hooks**: on *Hooks*, send events to a Delivery channel, such as mailing the askers when their
   document is published. Each hook can offer people a preference to switch it off.
 - **Entry links** (`EntryLink`): one instance per outside portal that links into VERA to propose
@@ -422,7 +431,7 @@ resumes the regular ones, each pause with a reason.
 
 ## 9. People and roles
 
-Six roles ship; edit them on *Users management*, or make your own:
+Six roles ship; edit them on *User management*, or make your own:
 
 | Role | For |
 |---|---|
@@ -434,7 +443,7 @@ Six roles ship; edit them on *Users management*, or make your own:
 | `admin` | everything |
 
 People appear at their first login. A role comes from the login's default role or mappings
-(*mapped*), or from an administrator (*by hand*); *Users management* shows which. There you also:
+(*mapped*), or from an administrator (*by hand*); *User management* shows which. There you also:
 - give roles and groups to people listed as having no access yet;
 - make local accounts for people without a library account;
 - link a second login to an existing person;
@@ -480,7 +489,12 @@ HyperDX accepts nothing until it has its first user, and then asks for its inges
 2. copy the ingestion API key from HyperDX's *Team Settings*;
 3. give it to VERA: Helm `observability.ingestionKey` (or `VERA_OTEL_KEY` in the existing
    secret), Compose `VERA_OTEL_KEY` in `.env`;
-4. upgrade the release, or `docker compose up -d --wait`.
+4. upgrade the release, or `docker compose up -d --wait`. If the observability key is in an
+   existing secret, restart the pods after it changes (and after Argo CD has synced it):
+
+```sh
+kubectl -n <namespace> rollout restart deploy/<release>-frontend deploy/<release>-api deploy/<release>-worker
+```
 
 The key is added by the web server and never reaches the browser.
 

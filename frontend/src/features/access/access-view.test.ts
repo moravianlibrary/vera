@@ -1,4 +1,4 @@
-// Users & Groups' state and links: which record the URL selects, what the search and Show leave
+// User management' state and links: which record the URL selects, what the search and Show leave
 // in the columns, and what a selected record lights up and draws, over the mock's index.
 
 import { describe, expect, it } from "vitest";

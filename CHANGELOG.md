@@ -6,6 +6,13 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Local accounts seed sign-up as `false`; SMTP TLS help and save-time checks accept only `starttls`, `tls` or `none`; Mail's Copy sender is a switch; JqCustody explains its condition; PriorityThenMix has no configurable order to get wrong.
+
+### Changed
+
+- The access page is called **User management**.
+
+
 - The page behind a notification's manage link no longer says it changes only hook emails: it
   also turns off watchlist channels and a watchlist's notifications.
 - A login through an identity provider updates the person's name and email, so people loaded by

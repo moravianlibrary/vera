@@ -4,7 +4,7 @@
 // settings on it sit beside the configuration: an identity's login button, its order, the role a
 // new user gets, *match by email* and the claims it maps to roles (one per line, "claim → role");
 // a message's or a classifier's order. The user id claim is set when the instance is made and
-// shown after. A custody rule's custody, picked from those on Users & Groups and bound to it by
+// shown after. A custody rule's custody, picked from those on User management and bound to it by
 // id (ACCESS-custody-by-plugins); its condition is its configuration. Its policy, from its version's declarations as defaults (PLG-upgrade): the tier of
 // each property it supplies, which registry states count as an existing copy
 // (REG-copy-not-gate), and a harvester's agent. When it runs by itself is set on Schedules, once

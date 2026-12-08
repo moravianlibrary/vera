@@ -1,4 +1,4 @@
-// What may be done on Users & Groups, and the dialog each act opens (view-catalog.md *Users &
+// What may be done on User management, and the dialog each act opens (view-catalog.md *Users &
 // Groups*; docs/demos/shared/page-access.js). Everything is `access.manage`'s but a shared
 // watchlist, which is `watchlist.manage_system`'s (*Share…*, *Rename…*, *Edit filter* in its own
 // view, *Delete…*); without either the page has no acts at all. The header makes new records: a

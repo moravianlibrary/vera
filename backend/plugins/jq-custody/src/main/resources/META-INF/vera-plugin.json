@@ -24,8 +24,8 @@
         "cs": "Výraz umístění"
       },
       "help": {
-        "en": "A jq expression returning custody ids, for example .custody.",
-        "cs": "Výraz jq vracející identifikátory pracovišť, například .custody."
+        "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
+        "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
       }
     }
   ]

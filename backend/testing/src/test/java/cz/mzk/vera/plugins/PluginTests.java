@@ -7,7 +7,14 @@ import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 
 import cz.mzk.vera.testing.Recorded;
 import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.testing.seeds.SeedReader;
+import cz.mzk.vera.testing.seeds.TemplateResetService;
+import cz.mzk.vera.plugin.ConfigurationCheck;
+import cz.mzk.vera.plugin.ConfigurationError;
+import cz.mzk.vera.pluginhost.InstalledPlugins;
+import cz.mzk.vera.pluginhost.PluginLoader;
 import java.nio.file.Path;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -17,6 +24,7 @@ import org.jooq.JSONB;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.MediaType;
@@ -45,6 +53,20 @@ class PluginTests {
 
     @Autowired
     private DSLContext dsl;
+    @Autowired
+    private SeedReader seedReader;
+
+    @Autowired
+    private TemplateResetService reset;
+
+    @Autowired
+    private InstalledPlugins installed;
+
+    @Autowired
+    private PluginCommands commands;
+
+    @Value("${VERA_SEEDS_DIR}")
+    private String seedsDirectory;
 
     private final ObjectMapper mapper = new ObjectMapper();
     private String adminCookie;
@@ -56,6 +78,63 @@ class PluginTests {
                 .body(Map.of("seed", "base", "frozen", true)).exchange().expectStatus().isOk();
         adminCookie = session("00000001-0000-7000-8000-000000000003");
         readerCookie = session("00000001-0000-7000-8000-000000000008");
+    }
+
+    @Test
+    void everySeedPluginConfigurationPassesEditorValidation() throws Exception {
+        List<String> seeds;
+        try (var files = Files.list(Path.of(seedsDirectory))) {
+            seeds = files.filter(path -> path.toString().endsWith(".json"))
+                    .map(path -> path.getFileName().toString().replaceFirst("\\.json$", ""))
+                    .sorted().toList();
+        }
+        for (String seedName : seeds) {
+            JsonNode seed = seedReader.read(seedName);
+            if (seed.path("collections").path("pluginInstances").isEmpty()) continue;
+            reset.reset(seedName, true);
+            for (JsonNode instance : seed.path("collections").path("pluginInstances")) {
+                String implementationId = instance.path("implementationId").asString();
+                String version = instance.path("version").asString();
+                PluginLoader.LoadedPlugin plugin = installed.find(implementationId, version);
+                JsonNode declaration = null;
+                for (JsonNode candidate : seed.path("collections").path("pluginImplementations")) {
+                    if (!candidate.path("id").asString().equals(implementationId)) continue;
+                    for (JsonNode candidateVersion : candidate.path("versions")) {
+                        if (candidateVersion.path("version").asString().equals(version)) {
+                            declaration = candidateVersion;
+                            break;
+                        }
+                    }
+                }
+                assertThat(declaration).as("descriptor for %s %s in %s", implementationId, version, seedName)
+                        .isNotNull();
+                JsonNode fields = declaration.path("configFields");
+                Map<String, String> values = new LinkedHashMap<>();
+                for (JsonNode field : fields) {
+                    String key = field.path("key").asString();
+                    JsonNode value = instance.path("configuration").path(key);
+                    if (!value.isMissingNode() && !value.isNull() && !value.asString().isBlank()) {
+                        String configurationValue = value.asString().trim();
+                        assertThat(commands.configurationError(field, configurationValue))
+                                .as("%s %s.%s in %s", implementationId, instance.path("id").asString(), key, seedName)
+                                .isNull();
+                        if (!field.path("isSecret").asBoolean()) values.put(key, configurationValue);
+                    }
+                }
+                if (plugin != null && plugin.implementation() instanceof ConfigurationCheck check) {
+                    Thread thread = Thread.currentThread();
+                    ClassLoader previous = thread.getContextClassLoader();
+                    List<ConfigurationError> errors;
+                    try {
+                        thread.setContextClassLoader(plugin.classLoader());
+                        errors = check.check(Map.copyOf(values));
+                    } finally {
+                        thread.setContextClassLoader(previous);
+                    }
+                    assertThat(errors).as("%s in %s", implementationId, seedName).isEmpty();
+                }
+            }
+        }
     }
 
     @Test

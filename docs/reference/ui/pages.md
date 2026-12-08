@@ -17,7 +17,7 @@ What each page is for, its shape, and what can narrow it. Who sees each page is 
 | Category mixes | mixes and their revisions | a list with a mix detail pane |
 | Tasks | runs, running and past | a table; a run opens in a drawer |
 | Schedules | what runs when | a timeline above a table |
-| Users management | users, roles, groups and custodies, and what links them | four tabs, each a list with a record pane |
+| User management | users, roles, groups and custodies, and what links them | four tabs, each a list with a record pane |
 | Plugins | kinds, implementations and instances | a grouped table with drawers |
 | Properties | the property definitions ([DOC-property](../model/documents.md#doc-property)) | a list with a record pane |
 | Hooks | hooks and their deliveries | a list with a record pane |
@@ -59,7 +59,7 @@ The filter fields and groupings of each page, as the code declares them:
 | Category mixes | `mixes` | State (on the bar) · Primary · Proportions · Used by intentions (range) | — |
 | Intentions | `intentions` | Type (on the bar) · State (on the bar) · Pace / attention (on the bar) · Repeat every · Mix · Project · Counting start (range) · Counting end (range) · Planned (range) · Delivered (range) · Time elapsed (range) | — |
 | Tasks | `tasks` | State (on the bar) · Trigger (on the bar) · Plugin · Started by · Started (range) | — |
-| Users management | no | Show (on the bar) | — |
+| User management | no | Show (on the bar) | — |
 | Plugins | no | Type (on the bar) · State (on the bar) | — |
 | Hooks | no | Channel (on the bar) · State (on the bar) | — |
 <!-- /generated:page-filters -->
@@ -93,7 +93,7 @@ of its own accord ([DOC-property-filter](../model/documents.md#doc-property-filt
 <!-- /generated:page-columns -->
 
 Projects shows its proposed and active projects as cards, and a table for the ended and the
-rejected. Intentions is a board of cards, Categories a tree, and each of Users management's tabs a list.
+rejected. Intentions is a board of cards, Categories a tree, and each of User management's tabs a list.
 
 ## Record panes
 
@@ -116,7 +116,7 @@ person may not read is absent, a card included
 | Plugins | an implementation, in a drawer: what it declares and supplies, its versions and instances; an instance: its configuration, what it supplies, when it runs, the hooks sending through it |
 | Properties | a definition: Definition · its values, for an enum |
 | Hooks | a hook: Subscription · What it sends · Deliveries |
-| Users management | a user, role, group or custody, each with where it comes from ([ACCESS-provenance](../access/people.md#access-provenance)) |
+| User management | a user, role, group or custody, each with where it comes from ([ACCESS-provenance](../access/people.md#access-provenance)) |
 | Projects | its own page: Against the target · About · Members · Proposals · Lists · What it funded |
 | Intentions | the card itself, opened in place |
 | Category mixes | a mix: Definition · Where used · Revisions and snapshots |
@@ -141,8 +141,8 @@ Each page leaves out what another page owns, so two pages never disagree about i
 | Requests | an approved request | Documents ([VIEW-requests](../access/views.md#view-requests)) |
 | Digitization Lists | what a list counts towards, as a stored link | worked out from its members and its start ([REL-list-provenance](../model/relationships.md#rel-list-provenance)) |
 | Projects | a target or a mix of the project's own | its intention ([LC-PROJ-own-intention](../lifecycles/project.md#lc-proj-own-intention)) |
-| Users management | granting category custody | Categories ([ACCESS-grant-custody](../access/custody.md#access-grant-custody)) |
-| Users management | project membership | the project ([ACCESS-project-members](../access/custody.md#access-project-members)) |
-| Users management | system watchlists | Watchlists ([VIEW-watchlists](../access/views.md#view-watchlists)) |
+| User management | granting category custody | Categories ([ACCESS-grant-custody](../access/custody.md#access-grant-custody)) |
+| User management | project membership | the project ([ACCESS-project-members](../access/custody.md#access-project-members)) |
+| User management | system watchlists | Watchlists ([VIEW-watchlists](../access/views.md#view-watchlists)) |
 | Plugins | editing a schedule | Schedules ([ACT-schedule-save](../access/acts.md#tasks-and-schedules)) |
 | Hooks | a person's watchlist notifications | Preferences → Watchlists ([WATCH-delivery](../integrations/watchlists.md#watch-delivery)) |

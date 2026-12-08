@@ -1,7 +1,7 @@
 // Resolves the emulated user into a session the way the server would: roles held by hand or
 // mapped by an Identity plugin, grants as the union of those roles, and category custody from
 // groups plus direct membership (permissions.md §1, §4). Read afresh on every request, so a role
-// changed on Users & Groups reaches the next one.
+// changed on User management reaches the next one.
 
 import type { AccessUser } from "@vera/domain/access";
 import { grantsOf, heldRoleIdsOf, isSuspended } from "@vera/domain/access";
@@ -81,7 +81,7 @@ export function holdersOfPermission(permission: Permission): string[] {
     .map(({ id }) => id);
 }
 
-// A user as Users & Groups shows them: who they are, how they hold their roles and sign in.
+// A user as User management shows them: who they are, how they hold their roles and sign in.
 export function accessUserOf(user: Session["user"]): AccessUser {
   const access = database.userAccess[user.id];
   return {

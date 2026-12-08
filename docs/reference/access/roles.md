@@ -53,7 +53,7 @@ The daily limit counts by the library's calendar day, in the library's time zone
 
 #### ROLE-includes
 
-A role includes another when it holds every grant of the other at least as wide. Users & Groups
+A role includes another when it holds every grant of the other at least as wide. User management
 names only the nearest included roles: *admin includes dig-curator*, not every role below it.
 
 #### ROLE-delete

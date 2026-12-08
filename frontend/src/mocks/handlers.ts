@@ -481,7 +481,7 @@ export function createHandlers(profile: MockUserProfile) {
     act: (session: Session, iterationId: string, body: Body) => Outcome<Value>,
   ) => recordAction(`${apiRoutes.validations}/:id/${action}`, schema, act, canReview);
 
-  // A write on Users & Groups: its body parsed by its own schema, the outcome as a status.
+  // A write on User management: its body parsed by its own schema, the outcome as a status.
   const accessWrite = <Body, Value extends JsonBodyType>(
     method: "post" | "put",
     path: string,

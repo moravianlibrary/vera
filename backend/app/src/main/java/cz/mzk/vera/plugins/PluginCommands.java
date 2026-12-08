@@ -519,7 +519,7 @@ public class PluginCommands {
         return text.values().iterator().next();
     }
 
-    private String configurationError(JsonNode field, String value) {
+    String configurationError(JsonNode field, String value) {
         String type = field.path("type").asString("text");
         if ("number".equals(type)) {
             try {

@@ -291,7 +291,7 @@ On the *Properties* page ([DOC-property](../model/documents.md#doc-property)).
 | `ACT-delivery-retry` | *Retry*, *Retry all* | `hook.configure` | the delivery gave up (409); channel enabled (409) | a new attempt |
 | `ACT-delivery-discard` | *Discard* | `hook.configure` | the delivery gave up (409) | — |
 
-## Users & Groups
+## User management
 
 Every act needs `access.manage` and is refused when it would leave nobody able to manage access
 ([ACCESS-last-manager](people.md#access-last-manager)). None is logged yet.
