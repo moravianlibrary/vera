@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Several people proposing the same new document at the same moment no longer end one of the
+  proposals in a server error: the document's derived values are rewritten one at a time.
 - ClickHouse no longer profiles its own queries into `system.trace_log`.
 - Local accounts seed sign-up as `false`; SMTP TLS help and save-time checks accept only `starttls`, `tls` or `none`; Mail's Copy sender is a switch; JqCustody explains its condition; PriorityThenMix has no configurable order to get wrong.
 

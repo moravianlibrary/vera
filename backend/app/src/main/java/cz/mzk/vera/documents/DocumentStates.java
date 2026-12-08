@@ -72,8 +72,11 @@ public class DocumentStates {
     }
 
     public void recompute(DSLContext dsl, String documentId) {
+        // Recomputing rewrites the document's derived rows; two at once for one document (several
+        // people proposing it together) would both insert them, so they take turns on its row.
         DocumentsRecord documentRow = dsl.selectFrom(DOCUMENTS)
                 .where(DOCUMENTS.ID.eq(documentId))
+                .forUpdate()
                 .fetchOne();
         if (documentRow == null) {
             throw new IllegalArgumentException("Unknown document " + documentId);
