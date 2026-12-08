@@ -456,10 +456,11 @@ At least one person always keeps the right to manage access.
 With observability on, the API and the worker send traces, logs and metrics to the collector, and
 the browser sends its page views, actions, errors (with the reference the user sees), slow answers
 and web vitals to `/otel` on VERA's own address, which the web server passes on. The web server
-records each request too, by its route, without the filled path, query or the caller's address. A
-click and the work behind it are one trace in HyperDX. Records are kept 30 days; the audit trail
-(who changed what, the *Audit* source) for ever, and the client's page views and actions (*Client
-usage*) 13 months.
+samples requests and background work by `observability.traceSampleRatio` in Helm or
+`VERA_OTEL_SAMPLE_RATIO` in Compose and bare metal (default `0.1`; set `1` to keep every trace).
+Errors in an unsampled request are found in the logs, not the traces. The browser's page views and
+actions used for *Client usage* stay complete, as does the audit trail (*Audit*). Records are kept
+30 days; the audit trail for ever, and the client's page views and actions 13 months.
 
 - **Helm**: `observability.enabled: true` (the default). Reach HyperDX at its configured ingress,
   or use `kubectl -n vera port-forward svc/vera-hyperdx 8080`:

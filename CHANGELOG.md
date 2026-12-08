@@ -6,10 +6,12 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- ClickHouse no longer profiles its own queries into `system.trace_log`.
 - Local accounts seed sign-up as `false`; SMTP TLS help and save-time checks accept only `starttls`, `tls` or `none`; Mail's Copy sender is a switch; JqCustody explains its condition; PriorityThenMix has no configurable order to get wrong.
 
 ### Changed
 
+- Traces are sampled, 10% by default (`observability.traceSampleRatio`).
 - The access page is called **User management**.
 
 

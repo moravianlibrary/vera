@@ -40,6 +40,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-08
 
+- **L129:** requests and background work are sampled at a configurable ratio (10% by default),
+  while client usage traces and the audit trail remain complete. ClickHouse no longer writes
+  profiler samples to `system.trace_log`.
+
 - **L125c:** people loaded by the 0.x migration could keep their old username and no email after
   their first login. Identity provider logins now update a person's nonblank name and update
   email when verified or still empty, with an audit event for actual changes.

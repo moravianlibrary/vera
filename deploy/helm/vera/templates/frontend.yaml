@@ -44,6 +44,8 @@ spec:
             # OBS-streams (Access): a span per request, through the sidecar below.
             - name: VERA_OTEL_ACCESS
               value: {{ if .Values.observability.enabled }}127.0.0.1:4317{{ else }}""{{ end }}
+            - name: VERA_OTEL_SAMPLE_RATIO
+              value: {{ .Values.observability.traceSampleRatio | quote }}
           {{- with .Values.vera.resources.frontend }}
           resources:
             {{- toYaml . | nindent 12 }}

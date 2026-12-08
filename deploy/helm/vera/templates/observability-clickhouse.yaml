@@ -25,6 +25,8 @@ data:
 {{ .Files.Get "files/clickhouse-logger.xml" | indent 4 }}
   clickhouse-system-logs.xml: |
 {{ .Files.Get "files/clickhouse-system-logs.xml" | indent 4 }}
+  clickhouse-profile.xml: |
+{{ .Files.Get "files/clickhouse-profile.xml" | indent 4 }}
 ---
 apiVersion: v1
 kind: Service
@@ -63,7 +65,7 @@ spec:
         app.kubernetes.io/name: vera-clickhouse
         app.kubernetes.io/instance: {{ .Release.Name }}
       annotations:
-        checksum/config: {{ printf "%s%s%s" (.Files.Get "files/clickhouse.xml") (.Files.Get "files/clickhouse-logger.xml") (.Files.Get "files/clickhouse-system-logs.xml") | sha256sum }}
+        checksum/config: {{ printf "%s%s%s%s" (.Files.Get "files/clickhouse.xml") (.Files.Get "files/clickhouse-logger.xml") (.Files.Get "files/clickhouse-system-logs.xml") (.Files.Get "files/clickhouse-profile.xml") | sha256sum }}
     spec:
       terminationGracePeriodSeconds: 90
       containers:
@@ -98,6 +100,7 @@ spec:
             - { name: config, mountPath: /etc/clickhouse-server/config.d/clickhouse.xml, subPath: clickhouse.xml, readOnly: true }
             - { name: config, mountPath: /etc/clickhouse-server/config.d/clickhouse-logger.xml, subPath: clickhouse-logger.xml, readOnly: true }
             - { name: config, mountPath: /etc/clickhouse-server/config.d/clickhouse-system-logs.xml, subPath: clickhouse-system-logs.xml, readOnly: true }
+            - { name: config, mountPath: /etc/clickhouse-server/users.d/clickhouse-profile.xml, subPath: clickhouse-profile.xml, readOnly: true }
       volumes:
         - name: config
           configMap: { name: {{ $name }}-config }

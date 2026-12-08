@@ -51,6 +51,8 @@ spec:
               value: {{ .Values.vera.publicUrl | quote }}
             - name: VERA_OTEL_ENDPOINT
               value: {{ if .Values.observability.enabled }}http://{{ .Release.Name }}-otel-collector:4318{{ else }}""{{ end }}
+            - name: VERA_OTEL_SAMPLE_RATIO
+              value: {{ .Values.observability.traceSampleRatio | quote }}
             - name: VERA_OTEL_KEY
               valueFrom:
                 secretKeyRef:

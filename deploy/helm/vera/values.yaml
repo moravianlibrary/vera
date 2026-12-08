@@ -2,6 +2,7 @@
 observability:
   enabled: true
   ingestionKey: ""
+  traceSampleRatio: 0.1
   accessCollectorImage: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
   clickhouse:
     image: clickhouse/clickhouse-server:25.7-alpine

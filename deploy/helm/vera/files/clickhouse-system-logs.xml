@@ -1,6 +1,6 @@
 <clickhouse>
   <text_log remove="1"/>
-  <trace_log><ttl>event_date + INTERVAL 3 DAY DELETE</ttl></trace_log>
+  <trace_log remove="1"/>
   <processors_profile_log><ttl>event_date + INTERVAL 3 DAY DELETE</ttl></processors_profile_log>
   <metric_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></metric_log>
   <asynchronous_metric_log><ttl>event_date + INTERVAL 7 DAY DELETE</ttl></asynchronous_metric_log>

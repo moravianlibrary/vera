@@ -54,12 +54,34 @@ if [ -n "$access" ]; then
     case "$access" in
         *[!A-Za-z0-9.:_-]*) echo "VERA_OTEL_ACCESS is host:port" >&2; exit 1 ;;
     esac
+    sample_ratio="${VERA_OTEL_SAMPLE_RATIO:-0.1}"
+    if ! awk -v ratio="$sample_ratio" 'BEGIN { exit !(ratio ~ /^[0-9]+([.][0-9]+)?$/ && ratio >= 0 && ratio <= 1) }'; then
+        echo "VERA_OTEL_SAMPLE_RATIO must be a number from 0 to 1" >&2
+        exit 1
+    fi
+    sample_percent=$(awk -v ratio="$sample_ratio" 'BEGIN { printf "%g", ratio * 100 }')
+    if awk -v ratio="$sample_ratio" 'BEGIN { exit !(ratio == 1) }'; then
+        sample_rule='* on;'
+    elif awk -v ratio="$sample_ratio" 'BEGIN { exit !(ratio == 0) }'; then
+        sample_rule='* off;'
+    else
+        sample_rule="${sample_percent}% on; * off;"
+    fi
     cat > "$access_out" <<EOF
 otel_exporter {
     endpoint $access;
 }
 otel_service_name vera-web;
-otel_trace on;
+map \$http_traceparent \$vera_otel_parent_sampled {
+    ~-01$ on;
+    default off;
+}
+map \$vera_otel_parent_sampled\$vera_otel_sample \$vera_otel_trace {
+    ~^on on;
+    default \$vera_otel_sample;
+}
+split_clients "\$request_id" \$vera_otel_sample { $sample_rule }
+otel_trace \$vera_otel_trace;
 otel_trace_context propagate;
 EOF
 else
