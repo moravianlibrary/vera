@@ -72,6 +72,9 @@ export const apiRoutes = {
   pluginInstances: "/plugin-instances",
   // Plugins, the page: every implementation and instance with what it declares and runs.
   plugins: "/plugins",
+  pluginCustodyInputs: "/plugins/inputs/custody",
+  pluginDocumentTypeSuggestions: "/plugins/suggestions/documentType",
+  pluginInstanceTry: "/plugins/instances/try",
   pluginInstanceReset: "/plugin-instances/:id/reset",
   pluginImplementations: "/plugin-implementations",
   // A package read before it is installed.

@@ -2,6 +2,7 @@ package cz.mzk.vera.plugins;
 
 import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
+import static cz.mzk.vera.db.tables.Tables.PROPERTY_DEFINITIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
@@ -521,6 +522,12 @@ public class PluginCommands {
 
     String configurationError(JsonNode field, String value) {
         String type = field.path("type").asString("text");
+        if ("choice".equals(type)) {
+            for (JsonNode option : field.path("options")) {
+                if (option.path("value").asString().equals(value)) return null;
+            }
+            return "Choose one of the listed options";
+        }
         if ("number".equals(type)) {
             try {
                 if (!Double.isFinite(Double.parseDouble(value))) return "Enter a number";
@@ -541,7 +548,17 @@ public class PluginCommands {
                 String[] cells = row.split("->", -1);
                 if (cells.length != columns.size()) return "Each row must have " + columns.size() + " columns";
                 for (int index = 0; index < cells.length; index++) {
-                    JsonNode reference = columns.get(index).path("reference");
+                    JsonNode column = columns.get(index);
+                    String cell = cells[index].trim();
+                    String columnType = column.path("type").asString("text");
+                    if ("number".equals(columnType)) {
+                        try {
+                            if (!Double.isFinite(Double.parseDouble(cell))) return "Enter a number for " + column.path("key").asString();
+                        } catch (NumberFormatException exception) {
+                            return "Enter a number for " + column.path("key").asString();
+                        }
+                    }
+                    JsonNode reference = column.path("reference");
                     if (!reference.isMissingNode() && !referenceExists(reference, cells[index].trim())) {
                         return "Choose an existing record for " + columns.get(index).path("key").asString();
                     }
@@ -553,6 +570,7 @@ public class PluginCommands {
 
     private boolean referenceExists(JsonNode reference, String id) {
         return switch (reference.path("kind").asString()) {
+            case "exportField" -> exportFieldExists(id);
             case "category" -> dsl.fetchExists(dsl.selectOne().from(CATEGORIES).where(CATEGORIES.ID.eq(id)));
             case "custody" -> dsl.fetchExists(dsl.selectOne().from(REQUEST_CUSTODIES)
                     .where(REQUEST_CUSTODIES.ID.eq(id)));
@@ -565,6 +583,13 @@ public class PluginCommands {
                                     : PLUGIN_IMPLEMENTATIONS.KIND.eq(reference.path("pluginKind").asString()))));
             default -> false;
         };
+    }
+
+    private boolean exportFieldExists(String name) {
+        if (ExportFieldCatalog.hasBuiltIn(name)) return true;
+        if (!name.startsWith("property.")) return false;
+        String key = name.substring("property.".length());
+        return dsl.fetchExists(dsl.selectOne().from(PROPERTY_DEFINITIONS).where(PROPERTY_DEFINITIONS.KEY.eq(key)));
     }
 
     private ActResult policyRefusal(JsonNode policy, JsonNode version) {

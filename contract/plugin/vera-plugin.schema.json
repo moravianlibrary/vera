@@ -338,8 +338,45 @@
               "number",
               "boolean",
               "reference",
-              "table"
+              "table",
+              "choice",
+              "jq"
             ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "en"
+                  ],
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "required": [
+                "value",
+                "label"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "input": {
+            "type": "string"
           },
           "reference": {
             "type": "object",
@@ -350,7 +387,8 @@
                   "category",
                   "pluginInstance",
                   "custody",
-                  "role"
+                  "role",
+                  "exportField"
                 ]
               },
               "pluginKind": {
@@ -392,7 +430,14 @@
                     "text",
                     "number",
                     "boolean",
-                    "reference"
+                    "reference",
+                    "exportField"
+                  ]
+                },
+                "suggest": {
+                  "type": "string",
+                  "enum": [
+                    "documentType"
                   ]
                 },
                 "reference": {
@@ -404,7 +449,8 @@
                         "category",
                         "pluginInstance",
                         "custody",
-                        "role"
+                        "role",
+                        "exportField"
                       ]
                     },
                     "pluginKind": {

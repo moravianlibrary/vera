@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Added
 
 - A new VERA comes with system watchlists for each role.
+- Plugin settings now offer fixed choices, export field pickers, a jq input field list and *Try on
+  a document*, plus suggested document types from the catalog.
 
 ### Fixed
 
@@ -24,6 +26,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- CSV and XLSX export profiles use a columns table and optional sort field; the plugin contract is
+  now 1.9.
 - Traces are sampled, 10% by default (`observability.traceSampleRatio`).
 - The access page is called **User management**.
 

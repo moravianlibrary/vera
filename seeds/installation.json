@@ -897,9 +897,8 @@
             "en": "For scanning"
           },
           "configuration": {
-            "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
-            "headings": "Shelf mark,Barcode,Title,Pages",
-            "options": "sort=iteration.shelfMark"
+            "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+            "sortBy": "iteration.shelfMark"
           },
           "settings": {
             "kind": "ExportProfile",
@@ -920,9 +919,8 @@
             "en": "Overview"
           },
           "configuration": {
-            "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
-            "headings": "Title,Category,Priority,Project,Status,Pages,List",
-            "options": ""
+            "columns": "document.title->Title\niteration.category->Category\niteration.priority->Priority\niteration.project->Project\niteration.status->Status\niteration.pages->Pages\nlist.number->List",
+            "sortBy": ""
           },
           "settings": null,
           "triggers": ["OnDemand"],

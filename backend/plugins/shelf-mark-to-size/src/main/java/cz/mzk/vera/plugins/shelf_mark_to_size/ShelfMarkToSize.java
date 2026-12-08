@@ -40,11 +40,11 @@ public final class ShelfMarkToSize implements PropertySource, ConfigurationCheck
         List<ConfigurationError> errors = new ArrayList<>();
         String table = configuration.get("table");
         if (table != null) {
-            for (String entry : table.split(",")) {
+            for (String entry : table.split("\\R")) {
                 if (!entry.isBlank() && tableOf(entry).isEmpty()) {
                     errors.add(new ConfigurationError("table", Map.of(
-                            "en", "Write each entry as prefix -> size, separated by commas: " + entry.trim(),
-                            "cs", "Každou položku zapište jako prefix -> velikost, oddělené čárkami: " + entry.trim())));
+                            "en", "Write this row as prefix -> size: " + entry.trim(),
+                            "cs", "Tento řádek zapište jako předpona -> velikost: " + entry.trim())));
                     break;
                 }
             }
@@ -62,7 +62,7 @@ public final class ShelfMarkToSize implements PropertySource, ConfigurationCheck
         if (table == null) {
             return result;
         }
-        for (String entry : table.split(",")) {
+        for (String entry : table.split("\\R")) {
             int arrow = entry.indexOf('→');
             int arrowWidth = 1;
             if (arrow < 0) {

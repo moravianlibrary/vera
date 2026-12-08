@@ -1,6 +1,7 @@
 package cz.mzk.vera.plugins;
 
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_SYNC;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
@@ -61,6 +62,14 @@ public class PluginQueries {
 
     public boolean canRead(String userId) {
         return Permissions.hasPermission(access.heldBy(userId).grants(), "plugin.read");
+    }
+
+    public List<String> documentTypeSuggestions() {
+        return dsl.select(DOCUMENTS.TYPE).from(DOCUMENTS)
+                .where(DOCUMENTS.TYPE.isNotNull().and(DOCUMENTS.TYPE.ne("")))
+                .groupBy(DOCUMENTS.TYPE)
+                .orderBy(org.jooq.impl.DSL.count().desc(), DOCUMENTS.TYPE.asc())
+                .limit(200).fetch(DOCUMENTS.TYPE);
     }
 
     public Map<String, Object> index(String userId) {

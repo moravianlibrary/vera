@@ -32,6 +32,19 @@ class XlsxExportTests {
     }
 
     @Test
+    void preservesTheRowOrderPreparedByTheExportJob() throws Exception {
+        var answer = new XlsxExport().export(null, new ExportInput(
+                List.of(new ExportInput.Column("catalogId", "Catalog ID")),
+                List.of(Map.of("catalogId", "A"), Map.of("catalogId", "B")), Map.of()));
+        try (var workbook = new XSSFWorkbook(new ByteArrayInputStream(answer.content()))) {
+            var sheet = workbook.getSheetAt(0);
+            assertEquals("Catalog ID", sheet.getRow(0).getCell(0).getStringCellValue());
+            assertEquals("A", sheet.getRow(1).getCell(0).getStringCellValue());
+            assertEquals("B", sheet.getRow(2).getCell(0).getStringCellValue());
+        }
+    }
+
+    @Test
     void namesColumnsPastZ() {
         assertEquals("A", XlsxExport.columnName(0));
         assertEquals("Z", XlsxExport.columnName(25));

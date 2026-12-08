@@ -5,8 +5,14 @@ import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.web.Problems;
+import cz.mzk.vera.pluginhost.PluginCalls;
+import cz.mzk.vera.plugin.custody.PlaceAnswer;
+import cz.mzk.vera.plugin.custody.PlaceInput;
+import cz.mzk.vera.pluginhost.RequestPluginInput;
+import org.jooq.DSLContext;
 import jakarta.servlet.http.HttpServletRequest;
 import java.util.Map;
+import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -30,13 +36,17 @@ class PluginsController {
     private final PluginCommands commands;
     private final HeldAccessQueries access;
     private final PluginPackageCommands packages;
+    private final PluginCalls pluginCalls;
+    private final DSLContext dsl;
 
     PluginsController(PluginQueries queries, PluginCommands commands, HeldAccessQueries access,
-            PluginPackageCommands packages) {
+            PluginPackageCommands packages, PluginCalls pluginCalls, DSLContext dsl) {
         this.queries = queries;
         this.commands = commands;
         this.access = access;
         this.packages = packages;
+        this.pluginCalls = pluginCalls;
+        this.dsl = dsl;
     }
 
     @GetMapping("/plugins")
@@ -49,6 +59,75 @@ class PluginsController {
             return Problems.response(403, "You may not read plugins");
         }
         return ResponseEntity.ok(queries.index(caller.userId()));
+    }
+
+    @GetMapping("/plugins/inputs/custody")
+    ResponseEntity<?> custodyInputs(HttpServletRequest request) {
+        Caller caller = caller(request);
+        if (caller == null) return Problems.response(401, "Nobody is signed in.");
+        if (!Permissions.hasPermission(access.heldBy(caller.userId()).grants(), "plugin.configure")) {
+            return Problems.response(403, "You may not configure plugins");
+        }
+        return ResponseEntity.ok(Map.of("fields", List.of(
+                inputField(".request.id", "text", "Request id", "ID žádosti"),
+                inputField(".request.documentId", "text", "Document id", "ID dokumentu"),
+                inputField(".request.requesterId", "text", "Requester id", "ID žadatele"),
+                inputField(".request.at", "date-time", "Request date", "Datum žádosti"),
+                inputField(".request.reason", "text", "Reason", "Důvod"),
+                inputField(".request.batchId", "text", "Batch id", "ID dávky"),
+                inputField(".request.projectId", "text", "Project id", "ID projektu"),
+                inputField(".request.projectName", "text", "Project name", "Název projektu"),
+                inputField(".request.checkedAt", "date-time", "Checked at", "Zkontrolováno"),
+                inputField(".request.decision", "text", "Decision", "Rozhodnutí"),
+                inputField(".request.project", "text", "Project name", "Název projektu"),
+                inputField(".document.id", "text", "Document id", "ID dokumentu"),
+                inputField(".document.catalogId", "text", "Catalog id", "ID katalogu"),
+                inputField(".document.unit.type", "text", "Unit type", "Typ jednotky"),
+                inputField(".document.unit.value", "text", "Unit value", "Hodnota jednotky"),
+                inputField(".document.title", "text", "Title", "Název"),
+                inputField(".document.type", "text", "Document type", "Typ dokumentu"),
+                inputField(".document.shelfMark", "text", "Shelf mark", "Signatura"),
+                inputField(".document.pageSources[]", "text", "Page source", "Zdroj stran"),
+                inputField(".document.registryRecords[]", "object", "Registry record", "Záznam registru"),
+                inputField(".document.properties[]", "object", "Property", "Vlastnost"))));
+    }
+
+    private Map<String, Object> inputField(String path, String type, String en, String cs) {
+        return Map.of("path", path, "type", type, "label", Map.of("en", en, "cs", cs));
+    }
+
+    @PostMapping("/plugins/instances/try")
+    ResponseEntity<?> tryInstance(HttpServletRequest request, @RequestBody JsonNode body) {
+        Caller caller = caller(request);
+        if (caller == null) return Problems.response(401, "Nobody is signed in.");
+        if (!Permissions.hasPermission(access.heldBy(caller.userId()).grants(), "plugin.configure")) {
+            return Problems.response(403, "You may not configure plugins");
+        }
+        String documentId = body.path("documentId").asString();
+        RequestPluginInput source = RequestPluginInput.readNewestForDocument(dsl, documentId);
+        if (source == null) return ResponseEntity.ok(Map.of("result", "error", "detail", "No such document."));
+        Map<String, String> configuration = new java.util.LinkedHashMap<>();
+        body.path("configuration").properties().forEach(entry -> configuration.put(entry.getKey(), entry.getValue().asString()));
+        try {
+            PlaceAnswer answer = pluginCalls.tryCustody(body.path("implementationId").asString(),
+                    body.path("version").asString(), configuration,
+                    new PlaceInput(source.request(), source.document(), "preview"));
+            boolean matches = answer.custodies().contains("preview");
+            return ResponseEntity.ok(Map.of("result", matches ? "match" : "no_match", "detail", "preview"));
+        } catch (Exception exception) {
+            String message = exception.getMessage() == null ? "The plugin could not try this document." : exception.getMessage();
+            return ResponseEntity.ok(Map.of("result", "error", "detail", message));
+        }
+    }
+
+    @GetMapping("/plugins/suggestions/documentType")
+    ResponseEntity<?> documentTypeSuggestions(HttpServletRequest request) {
+        Caller caller = caller(request);
+        if (caller == null) return Problems.response(401, "Nobody is signed in.");
+        if (!Permissions.hasPermission(access.heldBy(caller.userId()).grants(), "plugin.configure")) {
+            return Problems.response(403, "You may not configure plugins");
+        }
+        return ResponseEntity.ok(queries.documentTypeSuggestions());
     }
 
     @GetMapping("/plugin-instances")

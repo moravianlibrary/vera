@@ -40,6 +40,9 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-08
 
+- **L126:** plugin fields now describe their choices, references, jq inputs and typed tables; saves
+  validate those values. Export profiles use a field catalog and sorting, custody expressions can be
+  tried against a document, and material types are suggested from observed documents.
 - **L132:** new installations now include role-specific system watchlists for available documents,
   requests, validations, digitization work, projects, tasks and categories. Each watchlist's
   audience and page filters are checked by the installation tests; people control notifications

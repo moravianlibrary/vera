@@ -30,6 +30,25 @@ const day = z.iso.date();
 
 const count = z.int32().nonnegative();
 
+export const pluginInputFieldSchema = z.object({
+  path: z.string(),
+  type: z.string(),
+  label: languageTextSchema,
+});
+export const pluginInputFieldsSchema = z.object({ fields: z.array(pluginInputFieldSchema) });
+export const pluginTryRequestSchema = z.object({
+  implementationId: id,
+  version: z.string(),
+  configuration: z.record(z.string(), z.string()),
+  documentId: id,
+});
+export const pluginTryAnswerSchema = z.object({
+  result: z.enum(["match", "no_match", "error"]),
+  detail: z.string(),
+});
+export type PluginTryRequest = z.infer<typeof pluginTryRequestSchema>;
+export type PluginTryAnswer = z.infer<typeof pluginTryAnswerSchema>;
+
 // ---------------------------------------------------------------- the page
 
 // One installed version: what it was built against and what it declares.

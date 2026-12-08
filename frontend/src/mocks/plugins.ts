@@ -330,24 +330,28 @@ function storedConfigurationOf(
     const invalid =
       field.type === "number"
         ? !Number.isFinite(Number(value))
-        : field.type === "boolean"
-          ? value !== "true" && value !== "false"
-          : field.type === "reference"
-            ? !referenceExists(field.reference, value)
-            : field.type === "table"
-              ? value.split("\n").some((row) => {
-                  if (row.trim() === "") return false;
-                  const cells = row.split("->");
-                  return (
-                    cells.length !== field.columns?.length ||
-                    field.columns.some(
-                      (column, index) =>
-                        column.reference !== undefined &&
-                        !referenceExists(column.reference, cells[index]?.trim() ?? ""),
-                    )
-                  );
-                })
-              : false;
+        : field.type === "choice"
+          ? !(field.options ?? []).some((option) => option.value === value)
+          : field.type === "boolean"
+            ? value !== "true" && value !== "false"
+            : field.type === "reference"
+              ? !referenceExists(field.reference, value)
+              : field.type === "table"
+                ? value.split("\n").some((row) => {
+                    if (row.trim() === "") return false;
+                    const cells = row.split("->");
+                    return (
+                      cells.length !== field.columns?.length ||
+                      field.columns.some((column, index) => {
+                        const cell = cells[index]?.trim() ?? "";
+                        if (column.type === "number" && !Number.isFinite(Number(cell))) return true;
+                        return (
+                          column.reference !== undefined && !referenceExists(column.reference, cell)
+                        );
+                      })
+                    );
+                  })
+                : false;
     if (invalid) {
       return {
         refusal: { status: 422, message: `${field.key} is invalid`, code: "plugin.config_invalid" },
@@ -365,6 +369,23 @@ function referenceExists(
   id: string,
 ): boolean {
   if (reference === undefined) return false;
+  if (reference.kind === "exportField") {
+    return (
+      new Set([
+        "document.title",
+        "document.catalogId",
+        "iteration.shelfMark",
+        "iteration.pages",
+        "iteration.category",
+        "iteration.priority",
+        "iteration.project",
+        "iteration.status",
+        "list.number",
+        "request.number",
+        "request.askerCount",
+      ]).has(id) || id.startsWith("property.")
+    );
+  }
   if (reference.kind === "category") return database.categories.some((item) => item.id === id);
   if (reference.kind === "custody") return database.requestCustodies.some((item) => item.id === id);
   if (reference.kind === "role") return database.roles.some((item) => item.id === id);

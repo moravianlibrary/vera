@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.jq-custody",
   "version": "1.0.0",
-  "contractVersion": "1.8",
+  "contractVersion": "1.9",
   "triggers": ["OnProposal", "OnRecordChange"],
   "declares": {
     "properties": [],
@@ -26,7 +26,9 @@
       "help": {
         "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
         "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
-      }
+      },
+      "type": "jq",
+      "input": "custody"
     }
   ]
 }

@@ -33,17 +33,7 @@ final class ExportFieldsController {
         Caller caller = (Caller) request.getAttribute(Caller.class.getName());
         if (caller == null) return Problems.response(401, "Nobody is signed in.");
         List<Map<String, Object>> fields = new ArrayList<>();
-        add(fields, "document.title", "Document title", "Název dokumentu", "public");
-        add(fields, "document.catalogId", "Catalog ID", "ID katalogu", "public");
-        add(fields, "iteration.shelfMark", "Shelf mark", "Signatura", "staff");
-        add(fields, "iteration.pages", "Pages", "Počet stran", "staff");
-        add(fields, "iteration.category", "Category", "Kategorie", "staff");
-        add(fields, "iteration.priority", "Priority", "Priorita", "staff");
-        add(fields, "iteration.project", "Project", "Projekt", "staff");
-        add(fields, "iteration.status", "Status", "Stav", "staff");
-        add(fields, "list.number", "List number", "Číslo seznamu", "staff");
-        add(fields, "request.number", "Request number", "Číslo žádosti", "public");
-        add(fields, "request.askerCount", "People asking", "Počet žadatelů", "staff");
+        ExportFieldCatalog.builtIns().forEach(field -> add(fields, field.name(), field.en(), field.cs(), field.audience()));
         dsl.selectFrom(PROPERTY_DEFINITIONS).orderBy(PROPERTY_DEFINITIONS.POSITION).fetch().forEach(row -> {
             Map<String, Object> field = new LinkedHashMap<>();
             field.put("name", "property." + row.get(PROPERTY_DEFINITIONS.KEY));

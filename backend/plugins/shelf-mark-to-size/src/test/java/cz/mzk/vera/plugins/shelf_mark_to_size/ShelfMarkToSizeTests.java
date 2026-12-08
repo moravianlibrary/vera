@@ -27,7 +27,7 @@ class ShelfMarkToSizeTests {
 
     @Test
     void longestMatchingPrefixAnswersSizeAtTheConfiguredTier() {
-        PluginContext context = new TestContext(Map.of("table", "S→A5, ST -> A4", "tier", "73"));
+        PluginContext context = new TestContext(Map.of("table", "S->A5\nST->A4", "tier", "73"));
         ValuesAnswer answer = new ShelfMarkToSize().values(context,
                 new ValuesInput(new Document("00000009-0000-7000-8000-000000000001", null, null, "Title", "Book", "ST1-0032"), null));
 

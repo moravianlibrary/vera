@@ -83,6 +83,12 @@ class ApiBoundaryTests {
                 .jsonPath("$.detail").exists().jsonPath("$.errors[0].pointer").isEqualTo("/username");
         client.get().uri("/api/login?unexpected=yes").exchange().expectStatus().isEqualTo(422)
                 .expectBody().jsonPath("$.errors[0].pointer").isEqualTo("");
+        client.get().uri("/api/plugins/inputs/custody").exchange().expectStatus().isUnauthorized();
+        client.get().uri("/api/plugins/suggestions/documentType").exchange().expectStatus().isUnauthorized();
+        client.post().uri("/api/plugins/instances/try").contentType(MediaType.APPLICATION_JSON)
+                .body("{\"implementationId\":\"cz.mzk.vera.jq-custody\",\"version\":\"1.0.0\","
+                        + "\"configuration\":{\"expr\":\"true\"},\"documentId\":\"missing\"}")
+                .exchange().expectStatus().isUnauthorized();
     }
 
     @Test
@@ -222,9 +228,10 @@ class ApiBoundaryTests {
                 + "\"mixArchive\",\"mixCreate\",\"mixDelete\",\"mixDetail\",\"mixPrimary\","
                 + "\"mixSetSave\",\"mixSnapshot\",\"mixes\","
                 + "\"notificationHooks\",\"notificationPreferenceGet\",\"notificationPreferencePatch\",\"notificationPreferenceStopWatchlist\","
+                + "\"pluginCustodyInputs\",\"pluginDocumentTypeSuggestions\","
                 + "\"pluginInstanceCreate\",\"pluginInstanceDelete\",\"pluginInstanceDisable\","
                 + "\"pluginInstanceEnable\",\"pluginInstanceImpact\",\"pluginInstanceReset\",\"pluginInstanceRun\","
-                + "\"pluginInstanceSave\",\"pluginInstanceUpgrade\",\"pluginInstanceUpgradeRead\","
+                + "\"pluginInstanceSave\",\"pluginInstanceTry\",\"pluginInstanceUpgrade\",\"pluginInstanceUpgradeRead\","
                 + "\"pluginInstances\",\"pluginUpload\",\"pluginUploadInstall\",\"plugins\","
                 + "\"projectApprove\",\"projectCreate\",\"projectDecision\",\"projectDelete\","
                 + "\"projectDetail\",\"projectIndex\",\"projectMembers\",\"projectPreview\","

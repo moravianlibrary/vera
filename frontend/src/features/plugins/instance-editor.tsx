@@ -10,6 +10,7 @@
 // (REG-copy-not-gate), and a harvester's agent. When it runs by itself is set on Schedules, once
 // it exists.
 
+import { useQuery } from "@tanstack/react-query";
 import type {
   InstanceDraft,
   InstanceSettings,
@@ -35,12 +36,19 @@ import {
   maxPluginTier,
 } from "@vera/domain/plugins";
 import { schedulableKinds } from "@vera/domain/schedules";
-import { useId } from "react";
+import { useId, useRef, useState } from "react";
 import type { Path } from "react-hook-form";
 import { Controller } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
-import { createPluginInstance, savePluginInstance } from "@/api/plugins";
+import { getExportFields } from "@/api/exports";
+import {
+  createPluginInstance,
+  getCustodyInputFields,
+  getDocumentTypeSuggestions,
+  savePluginInstance,
+  tryPluginOnDocument,
+} from "@/api/plugins";
 import { Field } from "@/components/classification-fields";
 import { FormDialog } from "@/components/dialogs/form-dialog";
 import { NamesField } from "@/components/fields/names-field";
@@ -242,6 +250,17 @@ function formSchemaOf(
             message: t("instanceEditor.validationBoolean"),
           });
         }
+        if (
+          !isEmpty &&
+          field.type === "choice" &&
+          !(field.options ?? []).some((option) => option.value === value)
+        ) {
+          context.addIssue({
+            code: "custom",
+            path: ["configuration", field.key],
+            message: t("instanceEditor.validationChoice"),
+          });
+        }
       }
 
       for (const { key } of version.declares.properties) {
@@ -380,6 +399,19 @@ export function InstanceEditorDialog({
   onSaved,
 }: InstanceEditorDialogProps) {
   const { t } = useTranslation("plugins");
+  const exportFields = useQuery({ queryKey: ["exportFields"], queryFn: getExportFields });
+  const documentTypes = useQuery({
+    queryKey: ["plugins", "suggestions", "documentType"],
+    queryFn: getDocumentTypeSuggestions,
+  });
+  const custodyInputs = useQuery({
+    queryKey: ["plugins", "inputs", "custody"],
+    queryFn: getCustodyInputFields,
+  });
+  const jqInputs = useRef<Record<string, HTMLTextAreaElement | null>>({});
+  const [tryDocumentId, setTryDocumentId] = useState("");
+  const [tryAnswer, setTryAnswer] = useState<{ result: string; detail: string } | null>(null);
+  const [trying, setTrying] = useState(false);
   const id = useId();
   const { data: roles = [] } = useRolesQuery();
   const { data: categories = [] } = useCategoriesQuery();
@@ -556,7 +588,12 @@ export function InstanceEditorDialog({
                         ? roles.map((role) => ({ id: role.id, name: role.name }))
                         : reference?.kind === "custody"
                           ? custodies.map((custody) => ({ id: custody.id, name: custody.name }))
-                          : [];
+                          : reference?.kind === "exportField"
+                            ? (exportFields.data?.fields ?? []).map((item) => ({
+                                id: item.name,
+                                name: textIn(item.label, interfaceLanguage()),
+                              }))
+                            : [];
                 return (
                   <div key={field.key} className="grid gap-1">
                     <Field
@@ -564,14 +601,38 @@ export function InstanceEditorDialog({
                       label={textIn(field.label, interfaceLanguage())}
                       hint={`${textIn(field.help, interfaceLanguage())}${field.isRequired ? "" : ` · ${t("instanceEditor.optional")}`}`}
                     >
-                      {field.type === "reference" ? (
+                      {field.type === "choice" ? (
                         <Select
                           value={form.watch(path) || undefined}
                           onValueChange={(value) =>
                             form.setValue(path, value, { shouldDirty: true })
                           }
                         >
-                          <SelectTrigger id={`${id}-config-${field.key}`}>
+                          <SelectTrigger
+                            id={`${id}-config-${field.key}`}
+                            aria-label={textIn(field.label, interfaceLanguage())}
+                          >
+                            <SelectValue placeholder={t("instanceEditor.chooseReference")} />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {(field.options ?? []).map((option) => (
+                              <SelectItem key={option.value} value={option.value}>
+                                {textIn(option.label, interfaceLanguage())}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      ) : field.type === "reference" ? (
+                        <Select
+                          value={form.watch(path) || undefined}
+                          onValueChange={(value) =>
+                            form.setValue(path, value, { shouldDirty: true })
+                          }
+                        >
+                          <SelectTrigger
+                            id={`${id}-config-${field.key}`}
+                            aria-label={textIn(field.label, interfaceLanguage())}
+                          >
                             <SelectValue placeholder={t("instanceEditor.chooseReference")} />
                           </SelectTrigger>
                           <SelectContent>
@@ -590,6 +651,107 @@ export function InstanceEditorDialog({
                             form.setValue(path, String(checked), { shouldDirty: true })
                           }
                         />
+                      ) : field.type === "jq" ? (
+                        <div className="grid gap-2">
+                          <div className="flex flex-wrap gap-1">
+                            {(custodyInputs.data?.fields ?? []).map((input) => (
+                              <Button
+                                key={input.path}
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                onClick={() => {
+                                  const target = jqInputs.current[field.key];
+                                  const current = form.getValues(path);
+                                  const start = target?.selectionStart ?? current.length;
+                                  const end = target?.selectionEnd ?? start;
+                                  const next = `${current.slice(0, start)}${input.path}${current.slice(end)}`;
+                                  form.setValue(path, next, { shouldDirty: true });
+                                  requestAnimationFrame(() =>
+                                    target?.setSelectionRange(
+                                      start + input.path.length,
+                                      start + input.path.length,
+                                    ),
+                                  );
+                                }}
+                              >
+                                {input.path}
+                              </Button>
+                            ))}
+                          </div>
+                          <Textarea
+                            ref={(element) => {
+                              jqInputs.current[field.key] = element;
+                            }}
+                            id={`${id}-config-${field.key}`}
+                            className="font-mono text-xs"
+                            value={form.watch(path)}
+                            onChange={(event) =>
+                              form.setValue(path, event.target.value, { shouldDirty: true })
+                            }
+                          />
+                          {field.input === "custody" && (
+                            <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
+                              <Input
+                                aria-label={t("instanceEditor.tryDocumentId")}
+                                value={tryDocumentId}
+                                onChange={(event) => setTryDocumentId(event.target.value)}
+                              />
+                              <Button
+                                type="button"
+                                disabled={trying || tryDocumentId.trim() === ""}
+                                onClick={async () => {
+                                  setTrying(true);
+                                  setTryAnswer(null);
+                                  try {
+                                    const answer = await tryPluginOnDocument({
+                                      implementationId: implementation.id,
+                                      version: version.version,
+                                      configuration: form.getValues("configuration"),
+                                      documentId: tryDocumentId.trim(),
+                                    });
+                                    setTryAnswer(
+                                      answer.result === "match"
+                                        ? {
+                                            ...answer,
+                                            detail:
+                                              pickable.find(
+                                                (custody) =>
+                                                  custody.id === form.getValues("custodyId"),
+                                              )?.name ?? answer.detail,
+                                          }
+                                        : answer,
+                                    );
+                                  } catch (error) {
+                                    setTryAnswer({
+                                      result: "error",
+                                      detail:
+                                        error instanceof Error ? error.message : String(error),
+                                    });
+                                  } finally {
+                                    setTrying(false);
+                                  }
+                                }}
+                              >
+                                {t("instanceEditor.try")}
+                              </Button>
+                              {tryAnswer && (
+                                <p role="status" className="text-sm sm:col-span-2">
+                                  {tryAnswer.result === "match"
+                                    ? t("instanceEditor.tryMatch", {
+                                        custody:
+                                          pickable.find(
+                                            (custody) => custody.id === form.watch("custodyId"),
+                                          )?.name ?? t("instanceEditor.pickCustody"),
+                                      })
+                                    : tryAnswer.result === "no_match"
+                                      ? t("instanceEditor.tryNoMatch")
+                                      : tryAnswer.detail}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                        </div>
                       ) : field.type === "table" ? (
                         (() => {
                           const columns = field.columns ?? [];
@@ -642,18 +804,44 @@ export function InstanceEditorDialog({
                                                   id: custody.id,
                                                   name: custody.name,
                                                 }))
-                                              : [];
+                                              : ref?.kind === "exportField"
+                                                ? (exportFields.data?.fields ?? []).map((item) => ({
+                                                    id: item.name,
+                                                    name: textIn(item.label, interfaceLanguage()),
+                                                  }))
+                                                : [];
                                     return ref === undefined ? (
-                                      <Input
-                                        key={column.key}
-                                        aria-label={textIn(column.label, interfaceLanguage())}
-                                        value={row[columnIndex] ?? ""}
-                                        onChange={(event) => {
-                                          const next = rows.map((item) => [...item]);
-                                          next[rowIndex][columnIndex] = event.target.value;
-                                          saveRows(next);
-                                        }}
-                                      />
+                                      <div key={column.key} className="grid gap-1">
+                                        <Input
+                                          aria-label={textIn(column.label, interfaceLanguage())}
+                                          type={column.type === "number" ? "number" : "text"}
+                                          list={
+                                            column.suggest === "documentType"
+                                              ? `${id}-document-types`
+                                              : undefined
+                                          }
+                                          value={row[columnIndex] ?? ""}
+                                          onChange={(event) => {
+                                            const next = rows.map((item) => [...item]);
+                                            next[rowIndex][columnIndex] = event.target.value;
+                                            saveRows(next);
+                                          }}
+                                        />
+                                        {column.suggest === "documentType" && (
+                                          <datalist id={`${id}-document-types`}>
+                                            {(documentTypes.data ?? []).map((value) => (
+                                              <option key={value} value={value} />
+                                            ))}
+                                          </datalist>
+                                        )}
+                                        {column.suggest === "documentType" &&
+                                          row[columnIndex] &&
+                                          !documentTypes.data?.includes(row[columnIndex]) && (
+                                            <span className="text-xs text-muted-foreground">
+                                              {t("instanceEditor.documentTypeUnseen")}
+                                            </span>
+                                          )}
+                                      </div>
                                     ) : (
                                       <Select
                                         key={column.key}

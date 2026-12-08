@@ -35,8 +35,8 @@
         "cs": "URL API"
       },
       "help": {
-        "en": "Service endpoint, for example https://api.example.org.",
-        "cs": "Adresa služby, například https://api.example.cz."
+        "en": "Kramerius API base used to look up digital copies, for example https://digital.example.org/api.",
+        "cs": "Základ API Krameria pro hledání digitalizátů, například https://digital.example.cz/api."
       }
     },
     {
@@ -61,8 +61,8 @@
         "cs": "Časový limit požadavku"
       },
       "help": {
-        "en": "Maximum wait, for example 30s.",
-        "cs": "Nejdelší čekání, například 30s."
+        "en": "Maximum time to wait for a Kramerius request, for example 30s.",
+        "cs": "Nejdelší čekání na odpověď Krameria, například 30s."
       }
     }
   ]

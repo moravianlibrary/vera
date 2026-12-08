@@ -18,6 +18,7 @@ import seedBase from "../../../../seeds/base.json";
 export type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
 
 import pluginAlephOaiCatalogAdapter from "../../../../backend/plugins/aleph-oai-catalog-adapter/src/main/resources/META-INF/vera-plugin.json";
+import pluginCsvExport from "../../../../backend/plugins/csv-export/src/main/resources/META-INF/vera-plugin.json";
 import pluginEntryLink from "../../../../backend/plugins/entry-link/src/main/resources/META-INF/vera-plugin.json";
 import pluginJqCustody from "../../../../backend/plugins/jq-custody/src/main/resources/META-INF/vera-plugin.json";
 import pluginKrameriusRegistry from "../../../../backend/plugins/kramerius-registry/src/main/resources/META-INF/vera-plugin.json";
@@ -29,6 +30,7 @@ import pluginOidcIdentity from "../../../../backend/plugins/oidc-identity/src/ma
 import pluginPriorityThenMix from "../../../../backend/plugins/priority-then-mix/src/main/resources/META-INF/vera-plugin.json";
 import pluginShelfMarkToSize from "../../../../backend/plugins/shelf-mark-to-size/src/main/resources/META-INF/vera-plugin.json";
 import pluginSmtpMailer from "../../../../backend/plugins/smtp-mailer/src/main/resources/META-INF/vera-plugin.json";
+import pluginXlsxExport from "../../../../backend/plugins/xlsx-export/src/main/resources/META-INF/vera-plugin.json";
 import fakeAlephCatalogAdapter from "../../../../backend/testing/fakes/aleph-catalog-adapter/src/main/resources/META-INF/vera-plugin.json";
 import fakeBarcodeReader from "../../../../backend/testing/fakes/barcode-reader/src/main/resources/META-INF/vera-plugin.json";
 import fakeCatalogValidity from "../../../../backend/testing/fakes/catalog-validity/src/main/resources/META-INF/vera-plugin.json";
@@ -77,6 +79,7 @@ const noDeclarations: Declarations = {
 
 const installedDescriptorFiles = [
   pluginAlephOaiCatalogAdapter,
+  pluginCsvExport,
   pluginEntryLink,
   pluginJqCustody,
   pluginKrameriusRegistry,
@@ -88,6 +91,7 @@ const installedDescriptorFiles = [
   pluginPriorityThenMix,
   pluginShelfMarkToSize,
   pluginSmtpMailer,
+  pluginXlsxExport,
 ];
 const fakeDescriptorFiles = [
   fakeAlephCatalogAdapter,
@@ -128,7 +132,9 @@ for (const descriptor of installedDescriptorFiles) {
 }
 for (const descriptor of fakeDescriptorFiles) {
   const fields = fieldsByImplementation.get(descriptor.implementation) ?? new Map();
-  for (const field of descriptor.configFields ?? []) fields.set(field.key, field);
+  for (const field of descriptor.configFields ?? []) {
+    if (!fields.has(field.key)) fields.set(field.key, field);
+  }
   fieldsByImplementation.set(descriptor.implementation, fields);
 }
 
@@ -145,10 +151,16 @@ const seededFieldsByImplementation = new Map<string, Map<string, ConfigField>>(
 );
 
 function fields(implementationId: string, ...keys: readonly string[]): ConfigField[] {
+  const descriptor = installedDescriptorFiles.find(
+    (candidate) => candidate.implementation === implementationId,
+  );
+  if (descriptor !== undefined) {
+    return (descriptor.configFields ?? []).map((field) => configFieldSchema.parse(field));
+  }
   const descriptorFields = fieldsByImplementation.get(implementationId);
   const seededFields = seededFieldsByImplementation.get(implementationId);
   return keys.flatMap((source) => {
-    const key = source.replace(/[*?]/g, "");
+    const key = source.replace(/[ *?]/g, "");
     const descriptorField = descriptorFields?.get(key) ?? seededFields?.get(key);
     if (!descriptorField) return [];
     return {
@@ -158,6 +170,8 @@ function fields(implementationId: string, ...keys: readonly string[]): ConfigFie
       ...(descriptorField.type === undefined ? {} : { type: descriptorField.type }),
       ...(descriptorField.reference === undefined ? {} : { reference: descriptorField.reference }),
       ...(descriptorField.columns === undefined ? {} : { columns: descriptorField.columns }),
+      ...(descriptorField.options === undefined ? {} : { options: descriptorField.options }),
+      ...(descriptorField.input === undefined ? {} : { input: descriptorField.input }),
       isSecret: source.endsWith("*"),
       isRequired: !source.endsWith("?"),
     };
@@ -177,15 +191,21 @@ interface VersionSource {
 }
 
 function versionOf(source: VersionSource, implementationId: string): PluginVersion {
+  const descriptor = installedDescriptorFiles.find(
+    (candidate) => candidate.implementation === implementationId,
+  );
   return {
     version: source.version,
-    contractVersion: source.contractVersion ?? "1.6",
+    contractVersion: descriptor?.contractVersion ?? source.contractVersion ?? "1.6",
     maxInstances: source.maxInstances ?? null,
     signer: "Moravská zemská knihovna v Brně",
     installedAt: source.installedAt,
     installedBy: "00000001-0000-7000-8000-000000000003",
-    triggers: [...source.triggers],
-    declares: { ...noDeclarations, ...source.declares },
+    triggers: [...(descriptor?.triggers ?? source.triggers)] as PluginVersion["triggers"],
+    declares: (descriptor?.declares ?? {
+      ...noDeclarations,
+      ...source.declares,
+    }) as PluginVersion["declares"],
     configFields: fields(implementationId, ...source.fields),
   };
 }
@@ -799,7 +819,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       installedAt: "2026-11-27",
       triggers: ["OnDemand"],
       declares: { exportRecords: ["documents", "requests", "validations", "tasks", "listMembers"] },
-      fields: ["fields", "headings", "options?"],
+      fields: ["columns", "sortBy?"],
     },
   ),
   implementation(
@@ -812,7 +832,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       installedAt: "2026-11-27",
       triggers: ["OnDemand"],
       declares: { exportRecords: ["documents", "requests", "validations", "tasks", "listMembers"] },
-      fields: ["fields", "headings", "options?"],
+      fields: ["columns", "sortBy?"],
     },
   ),
 ];
@@ -1105,7 +1125,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     id: "00000010-0000-7000-8000-000000000014",
     name: "Priority, then age",
     implementationId: "cz.mzk.vera.priority-then-mix",
-    configuration: { overfill: "1", order: "priority,asked" },
+    configuration: { overfill: "1" },
     triggers: ["OnDemand"],
     createdAt: "2026-01-15",
     lastRunAt: null,
@@ -1207,7 +1227,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     id: "00000010-0000-7000-8000-000000000026",
     name: "Email",
     implementationId: "cz.mzk.vera.mailto-message",
-    configuration: { cc_sender: "off" },
+    configuration: { cc_sender: "false" },
     triggers: ["OnDemand"],
     settings: { kind: "Message", order: 1 },
     createdAt: "2026-06-24",
@@ -1353,9 +1373,9 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "For scanning",
     implementationId: "cz.mzk.vera.csv-export",
     configuration: {
-      fields: "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
-      headings: "Shelf mark,Barcode,Title,Pages",
-      options: "sort=iteration.shelfMark",
+      columns:
+        "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+      sortBy: "iteration.shelfMark",
     },
     settings: { kind: "ExportProfile", records: ["listMembers"] },
     triggers: ["OnDemand"],
@@ -1367,10 +1387,8 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     name: "Overview",
     implementationId: "cz.mzk.vera.xlsx-export",
     configuration: {
-      fields:
-        "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
-      headings: "Title,Category,Priority,Project,Status,Pages,List",
-      options: "",
+      columns:
+        "document.title->Title\niteration.category->Category\niteration.priority->Priority\niteration.project->Project\niteration.status->Status\niteration.pages->Pages\nlist.number->List",
     },
     triggers: ["OnDemand"],
     createdAt: "2026-11-27",

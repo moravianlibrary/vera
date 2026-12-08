@@ -1,5 +1,7 @@
 package cz.mzk.vera.requests;
 
+import cz.mzk.vera.pluginhost.RequestPluginInput;
+
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_SUGGESTIONS;

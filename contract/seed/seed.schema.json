@@ -11755,14 +11755,57 @@
                           },
                           "type": {
                             "type": "string",
-                            "enum": ["text", "number", "boolean", "reference", "table"]
+                            "enum": [
+                              "text",
+                              "number",
+                              "boolean",
+                              "reference",
+                              "table",
+                              "choice",
+                              "jq"
+                            ]
+                          },
+                          "options": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "string"
+                                },
+                                "label": {
+                                  "type": "object",
+                                  "properties": {
+                                    "en": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    }
+                                  },
+                                  "required": ["en"],
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                }
+                              },
+                              "required": ["value", "label"]
+                            }
+                          },
+                          "input": {
+                            "type": "string"
                           },
                           "reference": {
                             "type": "object",
                             "properties": {
                               "kind": {
                                 "type": "string",
-                                "enum": ["category", "pluginInstance", "custody", "role"]
+                                "enum": [
+                                  "category",
+                                  "pluginInstance",
+                                  "custody",
+                                  "role",
+                                  "exportField"
+                                ]
                               },
                               "pluginKind": {
                                 "type": "string"
@@ -11794,14 +11837,24 @@
                                 },
                                 "type": {
                                   "type": "string",
-                                  "enum": ["text", "number", "boolean", "reference"]
+                                  "enum": ["text", "number", "boolean", "reference", "exportField"]
+                                },
+                                "suggest": {
+                                  "type": "string",
+                                  "enum": ["documentType"]
                                 },
                                 "reference": {
                                   "type": "object",
                                   "properties": {
                                     "kind": {
                                       "type": "string",
-                                      "enum": ["category", "pluginInstance", "custody", "role"]
+                                      "enum": [
+                                        "category",
+                                        "pluginInstance",
+                                        "custody",
+                                        "role",
+                                        "exportField"
+                                      ]
                                     },
                                     "pluginKind": {
                                       "type": "string"
@@ -12746,14 +12799,57 @@
                         },
                         "type": {
                           "type": "string",
-                          "enum": ["text", "number", "boolean", "reference", "table"]
+                          "enum": [
+                            "text",
+                            "number",
+                            "boolean",
+                            "reference",
+                            "table",
+                            "choice",
+                            "jq"
+                          ]
+                        },
+                        "options": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "value": {
+                                "type": "string"
+                              },
+                              "label": {
+                                "type": "object",
+                                "properties": {
+                                  "en": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                },
+                                "required": ["en"],
+                                "additionalProperties": {
+                                  "type": "string",
+                                  "minLength": 1
+                                }
+                              }
+                            },
+                            "required": ["value", "label"]
+                          }
+                        },
+                        "input": {
+                          "type": "string"
                         },
                         "reference": {
                           "type": "object",
                           "properties": {
                             "kind": {
                               "type": "string",
-                              "enum": ["category", "pluginInstance", "custody", "role"]
+                              "enum": [
+                                "category",
+                                "pluginInstance",
+                                "custody",
+                                "role",
+                                "exportField"
+                              ]
                             },
                             "pluginKind": {
                               "type": "string"
@@ -12785,14 +12881,24 @@
                               },
                               "type": {
                                 "type": "string",
-                                "enum": ["text", "number", "boolean", "reference"]
+                                "enum": ["text", "number", "boolean", "reference", "exportField"]
+                              },
+                              "suggest": {
+                                "type": "string",
+                                "enum": ["documentType"]
                               },
                               "reference": {
                                 "type": "object",
                                 "properties": {
                                   "kind": {
                                     "type": "string",
-                                    "enum": ["category", "pluginInstance", "custody", "role"]
+                                    "enum": [
+                                      "category",
+                                      "pluginInstance",
+                                      "custody",
+                                      "role",
+                                      "exportField"
+                                    ]
                                   },
                                   "pluginKind": {
                                     "type": "string"

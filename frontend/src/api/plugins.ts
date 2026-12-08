@@ -8,6 +8,7 @@ import type {
   PluginImplementation,
   PluginIndex,
   PluginInstanceDetail,
+  PluginTryRequest,
   UploadReading,
 } from "@vera/contract/plugins";
 import {
@@ -15,7 +16,9 @@ import {
   pluginImpactSchema,
   pluginImplementationSchema,
   pluginIndexSchema,
+  pluginInputFieldsSchema,
   pluginInstanceDetailSchema,
+  pluginTryAnswerSchema,
   uploadReadingSchema,
 } from "@vera/contract/plugins";
 import {
@@ -26,10 +29,23 @@ import {
 } from "@vera/contract/routes";
 import type { Run } from "@vera/contract/tasks";
 import { runSchema } from "@vera/contract/tasks";
+import { z } from "zod";
 import { deleteResource, getJson, postForm, postJson, putJson } from "@/api/http";
 
 export async function getPluginIndex(): Promise<PluginIndex> {
   return getJson(apiRoutes.plugins, pluginIndexSchema);
+}
+
+export async function getCustodyInputFields() {
+  return getJson(apiRoutes.pluginCustodyInputs, pluginInputFieldsSchema);
+}
+
+export async function getDocumentTypeSuggestions(): Promise<string[]> {
+  return getJson(apiRoutes.pluginDocumentTypeSuggestions, z.array(z.string()));
+}
+
+export async function tryPluginOnDocument(draft: PluginTryRequest) {
+  return postJson(apiRoutes.pluginInstanceTry, draft, pluginTryAnswerSchema);
 }
 
 export async function createPluginInstance(draft: NewInstance): Promise<PluginInstanceDetail> {

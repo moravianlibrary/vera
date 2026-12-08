@@ -20,6 +20,8 @@ import cz.mzk.vera.plugin.export.ExportInput;
 import cz.mzk.vera.plugin.export.ExportProfile;
 import cz.mzk.vera.pluginhost.PluginCalls;
 import cz.mzk.vera.pluginhost.PluginOutcome;
+import cz.mzk.vera.plugins.ExportFieldCatalog;
+import cz.mzk.vera.web.RequestLanguage;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -75,12 +77,14 @@ final class ExportRunJob implements JobKind<ExportRunJob.Found> {
         List<String> leftOut = new ArrayList<>();
         PluginOutcome<ExportAnswer> outcome = plugins.call(profileId, ExportProfile.class, "export",
                 (profile, context) -> {
-                    List<String> fields = split(context.configuration().get("fields"));
-                    List<String> headings = split(context.configuration().get("headings"));
-                    for (int index = 0; index < fields.size(); index++) {
-                        String field = fields.get(index);
-                        columns.add(new ExportInput.Column(field,
-                                index < headings.size() && !headings.get(index).isBlank() ? headings.get(index) : field));
+                    List<String> fields = new ArrayList<>();
+                    for (String line : context.configuration().getOrDefault("columns", "").split("\\R")) {
+                        if (line.isBlank()) continue;
+                        String[] cells = line.split("->", -1);
+                        String field = cells[0].trim();
+                        String heading = cells.length > 1 ? cells[1].trim() : "";
+                        fields.add(field);
+                        columns.add(new ExportInput.Column(field, heading.isBlank() ? fieldLabel(field) : heading));
                     }
                     boolean staff = documents.audienceOf(userId) == Audience.STAFF;
                     for (String field : fields) {
@@ -98,8 +102,11 @@ final class ExportRunJob implements JobKind<ExportRunJob.Found> {
                         fields.forEach(field -> row.put(field, null));
                         rows.add(row);
                     }
-                    return profile.export(context, new ExportInput(columns, rows,
-                            Map.of("options", context.configuration().getOrDefault("options", ""))));
+                    String sortBy = context.configuration().getOrDefault("sortBy", "");
+                    if (!sortBy.isBlank()) {
+                        rows.sort(java.util.Comparator.comparing(row -> String.valueOf(row.getOrDefault(sortBy, ""))));
+                    }
+                    return profile.export(context, new ExportInput(columns, rows, Map.of("sortField", sortBy)));
                 });
         if (outcome instanceof PluginOutcome.Answered<ExportAnswer> answer) {
             return Found.done(answer.answer(), leftOut.isEmpty() ? null
@@ -152,6 +159,18 @@ final class ExportRunJob implements JobKind<ExportRunJob.Found> {
             return "staff".equals(visibility);
         }
         return field.startsWith("iteration.") || field.equals("list.number") || field.equals("request.askerCount");
+    }
+
+    private String fieldLabel(String field) {
+        if (field.startsWith("property.")) {
+            var names = dsl.select(PROPERTY_DEFINITIONS.NAMES).from(PROPERTY_DEFINITIONS)
+                    .where(PROPERTY_DEFINITIONS.KEY.eq(field.substring("property.".length())))
+                    .fetchOne(PROPERTY_DEFINITIONS.NAMES);
+            return names == null ? field : json.readTree(names.data()).path(RequestLanguage.current()).asString(field);
+        }
+        return ExportFieldCatalog.builtIns().stream().filter(candidate -> candidate.name().equals(field))
+                .findFirst().map(candidate -> "cs".equals(RequestLanguage.current()) ? candidate.cs() : candidate.en())
+                .orElse(field);
     }
 
     @SuppressWarnings("unchecked")

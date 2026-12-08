@@ -188,7 +188,14 @@ photo readings. VERA shows the viewer's language, else English, else the first a
 #### PLG-config-check
 
 VERA checks an instance's configuration against its descriptor: required fields present, typed
-fields of their type. What a value means is the implementation's: an implementation that reads
+fields of their type. Contract 1.9 adds localized choices, export field references, jq inputs and
+suggested table values. A `choice` carries localized `{value, label}` options; an `exportField`
+reference names a built-in or property export field. A `jq` field names its input (currently
+`custody`), whose available paths are returned by `GET /api/plugins/inputs/custody`. The editor
+lists those paths and inserts one at the cursor. *Try* sends a document id and draft configuration
+to `POST /api/plugins/instances/try`; it evaluates the expression without saving or placing the
+request and returns `match`, `no_match` or `error`. Table columns can suggest `documentType` values;
+these are hints and do not restrict saved values. What a value means is the implementation's: an implementation that reads
 something out of its configuration (an expression, a table, an address) may check it when an
 instance is created or saved. It gets the values as saved, secrets left out, and answers the
 fields it cannot work with, each with a text in the language map. Saving is then refused 422
@@ -206,7 +213,8 @@ a Restriction finding; 1.5 adds the optional descriptor instance maximum; 1.6 ad
 for plugin texts and configuration field labels and help; 1.7 adds typed configuration fields
 (number, boolean, a reference to a record, a table); 1.8 adds the optional configuration check
 ([PLG-config-check](#plg-config-check)). A plugin built for 1.2 runs on 1.8;
-one built for 1.4 declares an operation 1.2 does not know and is refused on a VERA running 1.2
+1.9 adds choice fields, export field references, jq expressions and suggested table values. A
+plugin built for 1.4 declares an operation 1.2 does not know and is refused on a VERA running 1.2
 ([PLG-contract](plugins.md#plg-contract)).
 
 The entry answer shape changed while no plugin implements `entry`; no contract version moved.

@@ -39,8 +39,8 @@
         "cs": "URL API"
       },
       "help": {
-        "en": "Service endpoint, for example https://api.example.org.",
-        "cs": "Adresa služby, například https://api.example.cz."
+        "en": "Comparator service endpoint used to submit records, for example https://compare.example.org/api.",
+        "cs": "Adresa porovnávací služby, které se posílají záznamy, například https://porovnani.example.cz/api."
       }
     },
     {
@@ -65,8 +65,8 @@
         "cs": "Heslo účtu"
       },
       "help": {
-        "en": "Service account password, for example a secret stored outside source control.",
-        "cs": "Heslo servisního účtu, například tajemství uložené mimo správu verzí."
+        "en": "Password for the comparator service account vera@example.org.",
+        "cs": "Heslo k účtu vera@example.org v porovnávací službě."
       }
     },
     {
@@ -93,7 +93,8 @@
       "help": {
         "en": "Scores below this value are poor matches, for example 0.7.",
         "cs": "Skóre pod touto hodnotou jsou slabé shody, například 0.7."
-      }
+      },
+      "type": "number"
     },
     {
       "key": "wait",

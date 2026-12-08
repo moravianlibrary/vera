@@ -322,6 +322,9 @@ watchlists.
 3. *Local accounts* sends its mail through the channel named in its `mail_channel`; it names *Mail
    server* already.
 
+The editor lists available delivery channels for references, and offers only the three supported
+TLS modes. The port is numeric.
+
 ### 7.2 Logins
 
 **Local accounts** is for people without a library account. Its configuration:
@@ -399,21 +402,22 @@ mixes divide.
 3. On *User management*, make **groups** for teams (*Periodicals Curators*), and **request
    custodies** for who decides which proposals.
 4. On *Plugins*, add **Custody** rules (`JqCustody`): each instance is a jq condition over the
-   request and document (`expr`) and one request custody it places matching proposals in. For
-   example `.request.projectName == "Kramářské písně"`.
+   request and document (`expr`) and one request custody it places matching proposals in. Pick a
+   listed field to insert its path, then use *Try* with a document id to check the expression.
+   For example `.request.projectName == "Kramářské písně"`.
 5. Give the **Fallback** custody members. It holds every proposal no rule placed; with no members,
    only administrators see those.
 
 ### 7.6 Classification and properties
 
-- **Material type** (`MaterialType`): suggests a category from the document type: `table` is a
-  list like `periodical -> c22, map -> c4`, with category ids from *Categories*.
+- **Material type** (`MaterialType`): suggests a category from the document type: `table` maps
+  document types (suggested from types VERA has seen) to categories from *Categories*.
 - **Properties**: page count, material type, shelf mark and title are built in. Define more on
   *Properties* (a number, text, date, yes/no, or one of a set), about the document or about one
   attempt, public or staff-only.
 - **Size from the shelf mark** (`ShelfMarkToSize`): define a `size` property first, one of a set
-  such as `A5, A4, A3, A2, folio`. Then `table` maps shelf mark prefixes to its values, such as
-  `II -> A3, III -> A4`; the longest prefix wins.
+  such as `A5, A4, A3, A2, folio`. Then `table` maps shelf mark prefixes to allowed size values;
+  the longest matching prefix wins. `tier` is numeric.
 
 ### 7.7 Planning
 
@@ -423,6 +427,12 @@ mixes divide.
   instance is enough.
 - On *Category mixes*, give categories their shares; on *Intentions*, plan the output; lists are
   generated from them on *Digitization Lists*.
+
+### Export profiles
+
+The shipped CSV and XLSX profiles use a **Columns** table. Choose each field from VERA's export
+catalog and enter an optional heading; an empty heading uses the field label. **Sort by** is an
+optional export field. Unknown fields are refused when the profile is saved.
 
 ### 7.8 Messages, hooks and entry links
 

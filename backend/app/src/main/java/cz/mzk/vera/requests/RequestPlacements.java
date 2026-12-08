@@ -1,5 +1,7 @@
 package cz.mzk.vera.requests;
 
+import cz.mzk.vera.pluginhost.RequestPluginInput;
+
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODIES;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_PLACEMENTS;

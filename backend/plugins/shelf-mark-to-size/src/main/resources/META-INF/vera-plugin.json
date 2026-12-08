@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.shelf-mark-to-size",
   "version": "1.0.0",
-  "contractVersion": "1.8",
+  "contractVersion": "1.9",
   "triggers": ["OnIngest", "OnRecordChange", "OnSchedule"],
   "declares": {
     "properties": [
@@ -29,9 +29,28 @@
         "cs": "Mapovací tabulka"
       },
       "help": {
-        "en": "Rows mapping source values to targets, for example BK→book.",
-        "cs": "Řádky mapující zdrojové hodnoty na cíle, například BK→kniha."
-      }
+        "en": "Map shelf mark prefixes to allowed size values; the longest matching prefix wins.",
+        "cs": "Přiřaďte předponám signatur velikost z povolených hodnot; použije se nejdelší odpovídající předpona."
+      },
+      "type": "table",
+      "columns": [
+        {
+          "key": "prefix",
+          "label": {
+            "en": "Shelf mark prefix",
+            "cs": "Předpona signatury"
+          },
+          "type": "text"
+        },
+        {
+          "key": "size",
+          "label": {
+            "en": "Size",
+            "cs": "Velikost"
+          },
+          "type": "text"
+        }
+      ]
     },
     {
       "key": "tier",
@@ -44,7 +63,8 @@
       "help": {
         "en": "Priority tier for this source, for example 50.",
         "cs": "Priorita tohoto zdroje, například 50."
-      }
+      },
+      "type": "number"
     }
   ]
 }

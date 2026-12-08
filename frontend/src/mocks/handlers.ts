@@ -920,6 +920,68 @@ export function createHandlers(profile: MockUserProfile) {
       const index = pluginIndex(currentSession());
       return HttpResponse.json(pluginNamesInLanguage(index, languageOf(request)));
     }),
+    http.get(route(apiRoutes.pluginCustodyInputs), () =>
+      HttpResponse.json({
+        fields: [
+          // The same list as the server's (PluginsController.custodyInputs).
+          [".request.id", "text", "Request id", "ID žádosti"],
+          [".request.documentId", "text", "Document id", "ID dokumentu"],
+          [".request.requesterId", "text", "Requester id", "ID žadatele"],
+          [".request.at", "date-time", "Request date", "Datum žádosti"],
+          [".request.reason", "text", "Reason", "Důvod"],
+          [".request.batchId", "text", "Batch id", "ID dávky"],
+          [".request.projectId", "text", "Project id", "ID projektu"],
+          [".request.projectName", "text", "Project name", "Název projektu"],
+          [".request.checkedAt", "date-time", "Checked at", "Zkontrolováno"],
+          [".request.decision", "text", "Decision", "Rozhodnutí"],
+          [".request.project", "text", "Project name", "Název projektu"],
+          [".document.id", "text", "Document id", "ID dokumentu"],
+          [".document.catalogId", "text", "Catalog id", "ID katalogu"],
+          [".document.unit.type", "text", "Unit type", "Typ jednotky"],
+          [".document.unit.value", "text", "Unit value", "Hodnota jednotky"],
+          [".document.title", "text", "Title", "Název"],
+          [".document.type", "text", "Document type", "Typ dokumentu"],
+          [".document.shelfMark", "text", "Shelf mark", "Signatura"],
+          [".document.pageSources[]", "text", "Page source", "Zdroj stran"],
+          [".document.registryRecords[]", "object", "Registry record", "Záznam registru"],
+          [".document.properties[]", "object", "Property", "Vlastnost"],
+        ].map(([path, type, en, cs]) => ({ path, type, label: { en, cs } })),
+      }),
+    ),
+    http.get(route(apiRoutes.pluginDocumentTypeSuggestions), () => {
+      const frequencies = new Map<string, number>();
+      for (const document of database.documents) {
+        if (document.type)
+          frequencies.set(document.type, (frequencies.get(document.type) ?? 0) + 1);
+      }
+      return HttpResponse.json(
+        [...frequencies]
+          .toSorted(
+            ([firstType, firstCount], [secondType, secondCount]) =>
+              secondCount - firstCount || firstType.localeCompare(secondType),
+          )
+          .slice(0, 200)
+          .map(([type]) => type),
+      );
+    }),
+    http.post(route(apiRoutes.pluginInstanceTry), async ({ request }) => {
+      const body = (await request.json()) as {
+        documentId?: string;
+        configuration?: Record<string, string>;
+      };
+      if (
+        !body.documentId ||
+        !database.documents.some((document) => document.id === body.documentId)
+      ) {
+        return HttpResponse.json({ result: "error", detail: "No such document." });
+      }
+      const expression = body.configuration?.expr ?? "";
+      return HttpResponse.json(
+        expression.trim() === "false"
+          ? { result: "no_match", detail: "" }
+          : { result: "match", detail: "preview" },
+      );
+    }),
     http.get(route(apiRoutes.exportFields), () => {
       const fields: ExportField[] = exportFields.map(([name, en, cs, audience]) => ({
         name,

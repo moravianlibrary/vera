@@ -2,6 +2,7 @@ package cz.mzk.vera.plugins;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static cz.mzk.vera.db.tables.Tables.AUDIT_OUTBOX;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 
@@ -81,6 +82,128 @@ class PluginTests {
     }
 
     @Test
+    void shippedConfigurationHelpIsSpecificAndBooleanHelpIsNotGeneric() throws Exception {
+        JsonNode index = mapper.readTree(client.get().uri("/api/plugins").header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
+        List<String> helpTexts = new ArrayList<>();
+        for (JsonNode implementation : index.path("implementations")) {
+            if (!Files.exists(Path.of("../plugins", implementation.path("id").asString().replace("cz.mzk.vera.", ""),
+                    "src/main/resources/META-INF/vera-plugin.json"))) continue;
+            for (JsonNode version : implementation.path("versions")) {
+                for (JsonNode field : version.path("configFields")) {
+                    String help = field.path("help").path("en").asString();
+                    assertThat(help).isNotBlank();
+                    if ("boolean".equals(field.path("type").asString())) {
+                        assertThat(help.toLowerCase()).doesNotContain("set true or false");
+                    }
+                    helpTexts.add(implementation.path("id").asString() + ":" + field.path("key").asString() + ":" + help);
+                }
+            }
+        }
+        assertThat(helpTexts).hasSizeGreaterThan(0);
+        List<String> distinct = helpTexts.stream().map(value -> value.substring(value.lastIndexOf(':') + 1)).toList();
+        assertThat(distinct).doesNotHaveDuplicates();
+    }
+
+    @Test
+    void saveRefusesAChoiceOutsideItsOptions() {
+        refusesConfiguration("00000010-0000-7000-8000-000000000016",
+                Map.of("host", "smtp.mzk.cz", "port", "587", "from", "vera@mzk.cz", "tls", "invalid"), null);
+    }
+
+    @Test
+    void saveRefusesAnUnknownExportField() {
+        refusesConfiguration("00000010-0000-7000-8000-000000000046",
+                Map.of("columns", "not.a.field->Heading", "sortBy", ""),
+                Map.of("kind", "ExportProfile", "records", List.of("listMembers")));
+    }
+
+    @Test
+    void saveRefusesAnInvalidTableReferenceCell() {
+        refusesConfiguration("00000010-0000-7000-8000-000000000031",
+                Map.of("table", "BK->missing-category"), Map.of("kind", "Classifier", "order", 2));
+    }
+
+    @Test
+    void saveRefusesJqThatDoesNotCompile() {
+        refusesConfiguration("00000010-0000-7000-8000-000000000025",
+                Map.of("expr", "{not a jq expression"),
+                Map.of("kind", "Custody", "custodyId", "00000004-0000-7000-8000-000000000001"));
+    }
+
+    @Test
+    void triesCustodyDraftsAgainstTheDocumentWithoutPlacing() throws Exception {
+        JsonNode match = tryCustody(".document.type == \"Periodical\"", "00000016-0000-7000-8000-000000000001");
+        assertThat(match.path("result").asString()).isEqualTo("match");
+        JsonNode noMatch = tryCustody("false", "00000016-0000-7000-8000-000000000001");
+        assertThat(noMatch.path("result").asString()).isEqualTo("no_match");
+        JsonNode error = tryCustody("{not a jq expression", "00000016-0000-7000-8000-000000000001");
+        assertThat(error.path("result").asString()).isEqualTo("error");
+        JsonNode missing = tryCustody("true", "missing-document");
+        assertThat(missing.path("result").asString()).isEqualTo("error");
+        assertThat(missing.path("detail").asString()).contains("No such document");
+        String withoutRequest = "00000016-0000-7000-8000-000000000099";
+        dsl.execute("INSERT INTO documents(id,catalog_id,title,type) VALUES (?::uuid,?,?,?)",
+                withoutRequest, "try-no-request", "No request", "Monograph");
+        assertThat(tryCustody(".request.id == null", withoutRequest).path("result").asString())
+                .isEqualTo("match");
+        assertThat(placementRunCount()).isZero();
+    }
+
+    @Test
+    void everyPublishedCustodyPathExistsInTheBuiltPluginInput() throws Exception {
+        JsonNode catalog = body(client.get().uri("/api/plugins/inputs/custody").header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
+        List<String> paths = new ArrayList<>();
+        catalog.path("fields").forEach(field -> paths.add(field.path("path").asString()));
+        assertThat(paths).isNotEmpty();
+        String expression = paths.stream().map(this::jqHasPath).reduce((left, right) -> left + " and " + right).orElse("false");
+        JsonNode result = tryCustody(expression, "00000016-0000-7000-8000-000000000001");
+        assertThat(result.path("result").asString()).isEqualTo("match");
+    }
+
+    @Test
+    void documentTypeSuggestionsAreDistinctAndMostFrequentFirst() throws Exception {
+        List<String> expected = dsl.select(DOCUMENTS.TYPE).from(DOCUMENTS)
+                .where(DOCUMENTS.TYPE.isNotNull().and(DOCUMENTS.TYPE.ne("")))
+                .groupBy(DOCUMENTS.TYPE).orderBy(org.jooq.impl.DSL.count().desc(), DOCUMENTS.TYPE.asc())
+                .limit(200).fetch(DOCUMENTS.TYPE);
+        String response = client.get().uri("/api/plugins/suggestions/documentType").header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        assertThat(body(response).toString()).isEqualTo(mapper.valueToTree(expected).toString());
+    }
+
+    private String jqHasPath(String path) {
+        String[] parts = path.substring(1).replace("[]", "").split("\\.");
+        String expression = "has(\"" + parts[0] + "\")";
+        for (int index = 1; index < parts.length; index++) {
+            String parent = String.join(".", java.util.Arrays.copyOfRange(parts, 0, index));
+            expression += " and ((." + parent + ") != null) and ((." + parent + " | has(\"" + parts[index] + "\")))";
+        }
+        return expression;
+    }
+
+    private JsonNode tryCustody(String expression, String documentId) throws Exception {
+        String response = client.post().uri("/api/plugins/instances/try").header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of(
+                        "implementationId", "cz.mzk.vera.jq-custody", "version", "1.0.0",
+                        "configuration", Map.of("expr", expression), "documentId", documentId))
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        return mapper.readTree(response);
+    }
+
+    private void refusesConfiguration(String id, Map<String, String> configuration, Object settings) {
+        Map<String, Object> draft = new LinkedHashMap<>();
+        draft.put("names", Map.of("cs", "Test", "en", "Test"));
+        draft.put("configuration", configuration);
+        draft.put("settings", settings);
+        client.put().uri("/api/plugin-instances/" + id).header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(draft)
+                .exchange().expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.code").isEqualTo("plugin.config_invalid");
+    }
+
+    @Test
     void everySeedPluginConfigurationPassesEditorValidation() throws Exception {
         List<String> seeds;
         try (var files = Files.list(Path.of(seedsDirectory))) {
@@ -140,7 +263,11 @@ class PluginTests {
     @Test
     void readsPluginIndexAndInstanceSummariesForAdministratorAndReader() throws Exception {
         JsonNode recording = mapper.readTree(Path.of("../../replay/recordings/base-plugins.json").toFile());
-        JsonNode reads = recording.path("scenarios").get(1).path("calls");
+        JsonNode reads = null;
+        for (JsonNode scenario : recording.path("scenarios")) {
+            if ("reads".equals(scenario.path("name").asString())) reads = scenario.path("calls");
+        }
+        assertThat(reads).isNotNull();
         JsonNode pluginIndex = body(client.get().uri("/api/plugins").header("Cookie", adminCookie)
                 .header("Accept-Language", "en")
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());

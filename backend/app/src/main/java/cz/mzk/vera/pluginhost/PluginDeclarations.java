@@ -81,7 +81,7 @@ public class PluginDeclarations {
 
     private boolean hasReference(JsonNode reference) {
         String kind = reference.path("kind").asString();
-        return List.of("category", "pluginInstance", "custody", "role").contains(kind);
+        return List.of("category", "pluginInstance", "custody", "role", "exportField").contains(kind);
     }
 
     private void requireEnglish(JsonNode texts) {

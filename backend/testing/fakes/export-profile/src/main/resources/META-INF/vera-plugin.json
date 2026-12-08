@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.test-export-profile",
   "version": "1.0.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.9",
   "triggers": [],
   "declares": {
     "properties": [],
@@ -21,31 +21,39 @@
       "isSecret": false,
       "isRequired": true,
       "label": { "en": "Records", "cs": "Záznamy" },
-      "help": { "en": "Comma-separated record kinds.", "cs": "Druhy záznamů oddělené čárkou." }
-    },
-    {
-      "key": "fields",
-      "isSecret": false,
-      "isRequired": true,
-      "label": { "en": "Fields", "cs": "Pole" },
       "help": {
-        "en": "Comma-separated stable field names.",
-        "cs": "Stabilní názvy polí oddělené čárkou."
+        "en": "Record kinds offered by this profile.",
+        "cs": "Druhy záznamů nabízené tímto profilem."
       }
     },
     {
-      "key": "headings",
+      "key": "columns",
+      "type": "table",
       "isSecret": false,
-      "isRequired": false,
-      "label": { "en": "Headings", "cs": "Nadpisy" },
-      "help": { "en": "Comma-separated column headings.", "cs": "Nadpisy sloupců oddělené čárkou." }
+      "isRequired": true,
+      "label": { "en": "Columns", "cs": "Sloupce" },
+      "help": {
+        "en": "Exported fields and optional headings.",
+        "cs": "Exportovaná pole a případné nadpisy."
+      },
+      "columns": [
+        {
+          "key": "field",
+          "type": "reference",
+          "reference": { "kind": "exportField" },
+          "label": { "en": "Field", "cs": "Pole" }
+        },
+        { "key": "heading", "type": "text", "label": { "en": "Heading", "cs": "Nadpis" } }
+      ]
     },
     {
-      "key": "options",
+      "key": "sortBy",
+      "type": "reference",
+      "reference": { "kind": "exportField" },
       "isSecret": false,
       "isRequired": false,
-      "label": { "en": "Format options", "cs": "Volby formátu" },
-      "help": { "en": "Format-specific options.", "cs": "Volby konkrétního formátu." }
+      "label": { "en": "Sort by", "cs": "Řadit podle" },
+      "help": { "en": "Field used to order the rows.", "cs": "Pole použité k seřazení řádků." }
     }
   ]
 }

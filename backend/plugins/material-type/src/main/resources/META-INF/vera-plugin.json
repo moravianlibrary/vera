@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.material-type",
   "version": "1.0.0",
-  "contractVersion": "1.7",
+  "contractVersion": "1.9",
   "triggers": ["OnProposal"],
   "declares": {
     "properties": [],
@@ -24,8 +24,8 @@
         "cs": "Mapovací tabulka"
       },
       "help": {
-        "en": "Rows mapping source values to targets, for example BK→book.",
-        "cs": "Řádky mapující zdrojové hodnoty na cíle, například BK→kniha."
+        "en": "Map a document type such as BK to a category. VERA suggests types already seen in documents.",
+        "cs": "Přiřaďte typu dokumentu, například BK, kategorii. VERA nabídne typy už použité u dokumentů."
       },
       "type": "table",
       "columns": [
@@ -35,7 +35,8 @@
             "en": "Material type",
             "cs": "Typ dokumentu"
           },
-          "type": "text"
+          "type": "text",
+          "suggest": "documentType"
         },
         {
           "key": "category",

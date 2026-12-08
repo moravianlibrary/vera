@@ -12437,7 +12437,7 @@
         "versions": [
           {
             "version": "1.8.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.8",
             "signer": "VERA test plugin",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12466,29 +12466,42 @@
             },
             "configFields": [
               {
-                "key": "base_url",
+                "key": "api_url",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Base URL",
-                  "cs": "Základní URL"
+                  "en": "API URL",
+                  "cs": "URL API"
                 },
                 "help": {
-                  "en": "Configure base url for this plugin.",
-                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                  "en": "Kramerius API base used to look up digital copies, for example https://digital.example.org/api.",
+                  "cs": "Základ API Krameria pro hledání digitalizátů, například https://digital.example.cz/api."
                 }
               },
               {
-                "key": "link",
+                "key": "client_url",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Link",
-                  "cs": "Odkaz"
+                  "en": "Viewer URL",
+                  "cs": "URL prohlížeče"
                 },
                 "help": {
-                  "en": "Configure link for this plugin.",
-                  "cs": "Nastavte položku odkaz pro tento zásuvný modul."
+                  "en": "Public viewer base, for example https://digital.example.org.",
+                  "cs": "Základ veřejného prohlížeče, například https://digital.example.cz."
+                }
+              },
+              {
+                "key": "timeout",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Request timeout",
+                  "cs": "Časový limit požadavku"
+                },
+                "help": {
+                  "en": "Maximum time to wait for a Kramerius request, for example 30s.",
+                  "cs": "Nejdelší čekání na odpověď Krameria, například 30s."
                 }
               }
             ]
@@ -13000,7 +13013,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-23",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13022,13 +13035,15 @@
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Expression",
-                  "cs": "Výraz"
+                  "en": "Placement expression",
+                  "cs": "Výraz umístění"
                 },
                 "help": {
                   "en": "A jq condition on the request and the document; when it is true, the request goes into the custody in Places into. For example: .request.projectName == \"Kramářské písně\"",
                   "cs": "Podmínka jq nad žádostí a dokumentem; když platí, žádost připadne správě zvolené v poli Zařazuje do. Například: .request.projectName == \"Kramářské písně\""
-                }
+                },
+                "type": "jq",
+                "input": "custody"
               }
             ]
           }
@@ -13168,7 +13183,7 @@
         "versions": [
           {
             "version": "1.2.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.8",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13290,12 +13305,12 @@
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Identity provider",
-                  "cs": "Poskytovatel identity"
+                  "en": "Identity provider issuer",
+                  "cs": "Vydavatel identity"
                 },
                 "help": {
-                  "en": "Configure identity provider for this plugin.",
-                  "cs": "Nastavte položku poskytovatel identity pro tento zásuvný modul."
+                  "en": "OpenID Connect issuer URL, for example https://login.example.org.",
+                  "cs": "URL vydavatele OpenID Connect, například https://login.example.cz."
                 }
               },
               {
@@ -13303,12 +13318,12 @@
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Client ID",
+                  "en": "Client id",
                   "cs": "ID klienta"
                 },
                 "help": {
-                  "en": "Configure client id for this plugin.",
-                  "cs": "Nastavte položku id klienta pro tento zásuvný modul."
+                  "en": "Identity provider client id, for example vera.",
+                  "cs": "ID klienta poskytovatele identity, například vera."
                 }
               },
               {
@@ -13320,8 +13335,34 @@
                   "cs": "Tajný klíč klienta"
                 },
                 "help": {
-                  "en": "Configure client secret for this plugin.",
-                  "cs": "Nastavte položku tajný klíč klienta pro tento zásuvný modul."
+                  "en": "Identity provider client secret, for example a secret from the provider.",
+                  "cs": "Tajný klíč klienta od poskytovatele, například hodnota z jeho správy."
+                }
+              },
+              {
+                "key": "scopes",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Requested scopes",
+                  "cs": "Požadované rozsahy"
+                },
+                "help": {
+                  "en": "Space-separated OpenID scopes, for example openid profile email.",
+                  "cs": "Rozsahy OpenID oddělené mezerou, například openid profile email."
+                }
+              },
+              {
+                "key": "groups_claim",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Groups claim",
+                  "cs": "Claim skupin"
+                },
+                "help": {
+                  "en": "Claim containing group names, for example groups.",
+                  "cs": "Claim obsahující názvy skupin, například groups."
                 }
               }
             ]
@@ -13357,21 +13398,20 @@
             "configFields": [
               {
                 "key": "signup",
-                "type": "boolean",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Allow signup",
+                  "en": "Allow sign-up",
                   "cs": "Povolit registraci"
                 },
                 "help": {
                   "en": "Switch on to let anyone create an account; each is verified by email.",
                   "cs": "Zapněte, pokud si účet může založit kdokoli; každý se ověří e-mailem."
-                }
+                },
+                "type": "boolean"
               },
               {
                 "key": "password_min",
-                "type": "number",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
@@ -13379,26 +13419,27 @@
                   "cs": "Minimální délka hesla"
                 },
                 "help": {
-                  "en": "Configure minimum password length for this plugin.",
-                  "cs": "Nastavte položku minimální délka hesla pro tento zásuvný modul."
-                }
+                  "en": "Minimum number of characters, for example 12.",
+                  "cs": "Minimální počet znaků, například 12."
+                },
+                "type": "number"
               },
               {
                 "key": "mail_channel",
+                "isSecret": false,
+                "isRequired": true,
+                "label": {
+                  "en": "Mail channel",
+                  "cs": "Poštovní kanál"
+                },
+                "help": {
+                  "en": "Delivery channel instance id, for example the configured mailer id.",
+                  "cs": "Identifikátor instance poštovního kanálu, například nastavený mailer."
+                },
                 "type": "reference",
                 "reference": {
                   "kind": "pluginInstance",
                   "pluginKind": "DeliveryChannel"
-                },
-                "isSecret": false,
-                "isRequired": true,
-                "label": {
-                  "en": "Mail Channel",
-                  "cs": "Poštovní kanál"
-                },
-                "help": {
-                  "en": "Configure mail channel for this plugin.",
-                  "cs": "Nastavte položku mail channel pro tento zásuvný modul."
                 }
               }
             ]
@@ -13640,17 +13681,17 @@
             "configFields": [
               {
                 "key": "cc_sender",
-                "type": "boolean",
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
                   "en": "Copy sender",
-                  "cs": "Kopie odesílateli"
+                  "cs": "Kopírovat odesílatele"
                 },
                 "help": {
                   "en": "Switch on to send the sender a copy.",
                   "cs": "Zapněte, pokud má odesílatel dostat kopii."
-                }
+                },
+                "type": "boolean"
               }
             ]
           }
@@ -13721,7 +13762,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13747,26 +13788,27 @@
                 "isSecret": false,
                 "isRequired": true,
                 "label": {
-                  "en": "Host",
-                  "cs": "Hostitel"
+                  "en": "SMTP host",
+                  "cs": "SMTP server"
                 },
                 "help": {
-                  "en": "Configure host for this plugin.",
-                  "cs": "Nastavte položku hostitel pro tento zásuvný modul."
+                  "en": "Mail server hostname, for example mail.example.org.",
+                  "cs": "Název poštovního serveru, například mail.example.cz."
                 }
               },
               {
                 "key": "port",
                 "isSecret": false,
-                "isRequired": true,
+                "isRequired": false,
                 "label": {
-                  "en": "Port",
-                  "cs": "Port"
+                  "en": "SMTP port",
+                  "cs": "Port SMTP"
                 },
                 "help": {
-                  "en": "Configure port for this plugin.",
-                  "cs": "Nastavte položku port pro tento zásuvný modul."
-                }
+                  "en": "Mail server port, for example 587.",
+                  "cs": "Port poštovního serveru, například 587."
+                },
+                "type": "number"
               },
               {
                 "key": "from",
@@ -13777,14 +13819,14 @@
                   "cs": "Adresa odesílatele"
                 },
                 "help": {
-                  "en": "Configure sender address for this plugin.",
-                  "cs": "Nastavte položku adresa odesílatele pro tento zásuvný modul."
+                  "en": "Address shown as the sender, for example vera@example.org.",
+                  "cs": "Adresa zobrazená jako odesílatel, například vera@example.cz."
                 }
               },
               {
                 "key": "tls",
                 "isSecret": false,
-                "isRequired": true,
+                "isRequired": false,
                 "label": {
                   "en": "Use TLS",
                   "cs": "Použít TLS"
@@ -13792,6 +13834,82 @@
                 "help": {
                   "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
                   "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
+                },
+                "type": "choice",
+                "options": [
+                  {
+                    "value": "starttls",
+                    "label": {
+                      "en": "STARTTLS",
+                      "cs": "STARTTLS"
+                    }
+                  },
+                  {
+                    "value": "tls",
+                    "label": {
+                      "en": "TLS",
+                      "cs": "TLS"
+                    }
+                  },
+                  {
+                    "value": "none",
+                    "label": {
+                      "en": "None",
+                      "cs": "Žádné"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "username",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "SMTP username",
+                  "cs": "Uživatelské jméno SMTP"
+                },
+                "help": {
+                  "en": "Mail server account, for example vera.",
+                  "cs": "Účet poštovního serveru, například vera."
+                }
+              },
+              {
+                "key": "password",
+                "isSecret": true,
+                "isRequired": false,
+                "label": {
+                  "en": "Account password",
+                  "cs": "Heslo účtu"
+                },
+                "help": {
+                  "en": "Password for the SMTP account named in username.",
+                  "cs": "Heslo k účtu SMTP zadanému v username."
+                }
+              },
+              {
+                "key": "timeout",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Request timeout",
+                  "cs": "Časový limit požadavku"
+                },
+                "help": {
+                  "en": "Maximum time to wait while connecting to the configured SMTP server, for example 30s.",
+                  "cs": "Nejdelší čekání na připojení ke konfigurovanému SMTP serveru, například 30s."
+                }
+              },
+              {
+                "key": "reply_to",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Reply-to address",
+                  "cs": "Adresa pro odpověď"
+                },
+                "help": {
+                  "en": "Optional reply address, for example help@example.org.",
+                  "cs": "Volitelná adresa pro odpověď, například podpora@example.cz."
                 }
               }
             ]
@@ -14159,7 +14277,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.7",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14178,6 +14296,16 @@
             "configFields": [
               {
                 "key": "table",
+                "isSecret": false,
+                "isRequired": true,
+                "label": {
+                  "en": "Mapping table",
+                  "cs": "Mapovací tabulka"
+                },
+                "help": {
+                  "en": "Map a document type such as BK to a category. VERA suggests types already seen in documents.",
+                  "cs": "Přiřaďte typu dokumentu, například BK, kategorii. VERA nabídne typy už použité u dokumentů."
+                },
                 "type": "table",
                 "columns": [
                   {
@@ -14186,7 +14314,8 @@
                       "en": "Material type",
                       "cs": "Typ dokumentu"
                     },
-                    "type": "text"
+                    "type": "text",
+                    "suggest": "documentType"
                   },
                   {
                     "key": "category",
@@ -14199,17 +14328,7 @@
                       "kind": "category"
                     }
                   }
-                ],
-                "isSecret": false,
-                "isRequired": true,
-                "label": {
-                  "en": "Type mapping",
-                  "cs": "Mapování typů"
-                },
-                "help": {
-                  "en": "Configure type mapping for this plugin.",
-                  "cs": "Nastavte položku mapování typů pro tento zásuvný modul."
-                }
+                ]
               }
             ]
           }
@@ -14250,8 +14369,21 @@
                   "cs": "Povolené zdroje"
                 },
                 "help": {
-                  "en": "Configure allowed origins for this plugin.",
-                  "cs": "Nastavte položku povolené zdroje pro tento zásuvný modul."
+                  "en": "One origin per line, for example https://portal.example.org.",
+                  "cs": "Jeden zdroj na řádek, například https://portal.example.cz."
+                }
+              },
+              {
+                "key": "record_parameter",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Record parameter",
+                  "cs": "Parametr záznamu"
+                },
+                "help": {
+                  "en": "Portal query parameter, for example recordId.",
+                  "cs": "Parametr portálu, například recordId."
                 }
               }
             ]
@@ -14555,13 +14687,18 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
             "triggers": ["OnIngest", "OnRecordChange", "OnSchedule"],
             "declares": {
-              "properties": [],
+              "properties": [
+                {
+                  "key": "size",
+                  "tier": 50
+                }
+              ],
               "identifierTypes": [],
               "rawStates": [],
               "rules": [],
@@ -14571,7 +14708,54 @@
               "operations": [],
               "loginEntry": null
             },
-            "configFields": []
+            "configFields": [
+              {
+                "key": "table",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Mapping table",
+                  "cs": "Mapovací tabulka"
+                },
+                "help": {
+                  "en": "Map shelf mark prefixes to allowed size values; the longest matching prefix wins.",
+                  "cs": "Přiřaďte předponám signatur velikost z povolených hodnot; použije se nejdelší odpovídající předpona."
+                },
+                "type": "table",
+                "columns": [
+                  {
+                    "key": "prefix",
+                    "label": {
+                      "en": "Shelf mark prefix",
+                      "cs": "Předpona signatury"
+                    },
+                    "type": "text"
+                  },
+                  {
+                    "key": "size",
+                    "label": {
+                      "en": "Size",
+                      "cs": "Velikost"
+                    },
+                    "type": "text"
+                  }
+                ]
+              },
+              {
+                "key": "tier",
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Property tier",
+                  "cs": "Úroveň vlastnosti"
+                },
+                "help": {
+                  "en": "Priority tier for this source, for example 50.",
+                  "cs": "Priorita tohoto zdroje, například 50."
+                },
+                "type": "number"
+              }
+            ]
           }
         ]
       },
@@ -14613,7 +14797,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-11-27",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14630,7 +14814,60 @@
               "loginEntry": null,
               "exportRecords": ["documents", "requests", "validations", "tasks", "listMembers"]
             },
-            "configFields": []
+            "configFields": [
+              {
+                "key": "columns",
+                "type": "table",
+                "isSecret": false,
+                "isRequired": true,
+                "label": {
+                  "en": "Columns",
+                  "cs": "Sloupce"
+                },
+                "help": {
+                  "en": "For each CSV column, choose a field such as document.title and an optional heading.",
+                  "cs": "Pro každý sloupec CSV vyberte pole, například document.title, a případný nadpis."
+                },
+                "columns": [
+                  {
+                    "key": "field",
+                    "type": "reference",
+                    "reference": {
+                      "kind": "exportField"
+                    },
+                    "label": {
+                      "en": "Field",
+                      "cs": "Pole"
+                    }
+                  },
+                  {
+                    "key": "heading",
+                    "type": "text",
+                    "label": {
+                      "en": "Heading",
+                      "cs": "Nadpis"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "sortBy",
+                "type": "reference",
+                "reference": {
+                  "kind": "exportField"
+                },
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Sort by",
+                  "cs": "Řadit podle"
+                },
+                "help": {
+                  "en": "Choose a field such as iteration.shelfMark to order CSV rows.",
+                  "cs": "Vyberte pole, například iteration.shelfMark, podle kterého seřadí řádky CSV."
+                }
+              }
+            ]
           }
         ]
       },
@@ -14643,7 +14880,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.9",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-11-27",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14660,7 +14897,60 @@
               "loginEntry": null,
               "exportRecords": ["documents", "requests", "validations", "tasks", "listMembers"]
             },
-            "configFields": []
+            "configFields": [
+              {
+                "key": "columns",
+                "type": "table",
+                "isSecret": false,
+                "isRequired": true,
+                "label": {
+                  "en": "Columns",
+                  "cs": "Sloupce"
+                },
+                "help": {
+                  "en": "For each XLSX column, choose a field such as document.title and an optional heading.",
+                  "cs": "Pro každý sloupec XLSX vyberte pole, například document.title, a případný nadpis."
+                },
+                "columns": [
+                  {
+                    "key": "field",
+                    "type": "reference",
+                    "reference": {
+                      "kind": "exportField"
+                    },
+                    "label": {
+                      "en": "Field",
+                      "cs": "Pole"
+                    }
+                  },
+                  {
+                    "key": "heading",
+                    "type": "text",
+                    "label": {
+                      "en": "Heading",
+                      "cs": "Nadpis"
+                    }
+                  }
+                ]
+              },
+              {
+                "key": "sortBy",
+                "type": "reference",
+                "reference": {
+                  "kind": "exportField"
+                },
+                "isSecret": false,
+                "isRequired": false,
+                "label": {
+                  "en": "Sort by",
+                  "cs": "Řadit podle"
+                },
+                "help": {
+                  "en": "Choose a field such as iteration.shelfMark to order XLSX rows.",
+                  "cs": "Vyberte pole, například iteration.shelfMark, podle kterého seřadí řádky XLSX."
+                }
+              }
+            ]
           }
         ]
       }
@@ -15659,9 +15949,8 @@
         },
         "implementationId": "cz.mzk.vera.csv-export",
         "configuration": {
-          "fields": "iteration.shelfMark,document.catalogId,document.title,iteration.pages",
-          "headings": "Shelf mark,Barcode,Title,Pages",
-          "options": "sort=iteration.shelfMark"
+          "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+          "sortBy": "iteration.shelfMark"
         },
         "triggers": ["OnDemand"],
         "createdAt": "2026-11-27",
@@ -15684,9 +15973,7 @@
         },
         "implementationId": "cz.mzk.vera.xlsx-export",
         "configuration": {
-          "fields": "document.title,iteration.category,iteration.priority,iteration.project,iteration.status,iteration.pages,list.number",
-          "headings": "Title,Category,Priority,Project,Status,Pages,List",
-          "options": ""
+          "columns": "document.title->Title\niteration.category->Category\niteration.priority->Priority\niteration.project->Project\niteration.status->Status\niteration.pages->Pages\nlist.number->List"
         },
         "triggers": ["OnDemand"],
         "createdAt": "2026-11-27",

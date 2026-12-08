@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.smtp-mailer",
   "version": "1.0.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.9",
   "triggers": ["OnEvent"],
   "declares": {
     "properties": [],
@@ -43,7 +43,8 @@
       "help": {
         "en": "Mail server port, for example 587.",
         "cs": "Port poštovního serveru, například 587."
-      }
+      },
+      "type": "number"
     },
     {
       "key": "from",
@@ -69,7 +70,31 @@
       "help": {
         "en": "starttls (port 587), tls (port 465) or none; for example starttls.",
         "cs": "starttls (port 587), tls (port 465) nebo none; například starttls."
-      }
+      },
+      "type": "choice",
+      "options": [
+        {
+          "value": "starttls",
+          "label": {
+            "en": "STARTTLS",
+            "cs": "STARTTLS"
+          }
+        },
+        {
+          "value": "tls",
+          "label": {
+            "en": "TLS",
+            "cs": "TLS"
+          }
+        },
+        {
+          "value": "none",
+          "label": {
+            "en": "None",
+            "cs": "Žádné"
+          }
+        }
+      ]
     },
     {
       "key": "username",
@@ -93,8 +118,8 @@
         "cs": "Heslo účtu"
       },
       "help": {
-        "en": "Service account password, for example a secret stored outside source control.",
-        "cs": "Heslo servisního účtu, například tajemství uložené mimo správu verzí."
+        "en": "Password for the SMTP account named in username.",
+        "cs": "Heslo k účtu SMTP zadanému v username."
       }
     },
     {
@@ -106,8 +131,8 @@
         "cs": "Časový limit požadavku"
       },
       "help": {
-        "en": "Maximum wait, for example 30s.",
-        "cs": "Nejdelší čekání, například 30s."
+        "en": "Maximum time to wait while connecting to the configured SMTP server, for example 30s.",
+        "cs": "Nejdelší čekání na připojení ke konfigurovanému SMTP serveru, například 30s."
       }
     },
     {

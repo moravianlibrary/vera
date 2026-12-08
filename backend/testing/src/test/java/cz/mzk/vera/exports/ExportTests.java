@@ -71,8 +71,8 @@ class ExportTests {
                 .set(PLUGIN_INSTANCES.NAMES, JSONB.valueOf("{\"en\":\"Test document export\",\"cs\":\"Testovací export\"}"))
                 .set(PLUGIN_INSTANCES.IMPLEMENTATION_ID, IMPLEMENTATION)
                 .set(PLUGIN_INSTANCES.CONFIGURATION, JSONB.valueOf(
-                        "{\"records\":\"documents\",\"fields\":\"document.title,iteration.priority\","
-                                + "\"headings\":\"Title,Priority\",\"options\":\"\"}"))
+                        "{\"records\":\"documents\",\"columns\":\"document.title->Title\\niteration.priority->Priority\","
+                                + "\"sortBy\":\"\"}"))
                 .set(PLUGIN_INSTANCES.SETTINGS, (JSONB) null)
                 .set(PLUGIN_INSTANCES.TRIGGERS, JSONB.valueOf("[]"))
                 .set(PLUGIN_INSTANCES.IS_ENABLED, true)
@@ -102,6 +102,24 @@ class ExportTests {
                         + file.path("id").asString()).header("Cookie", adminCookie)
                 .exchange().expectStatus().isOk().expectBody(byte[].class).returnResult().getResponseBody();
         assertThat(new String(bytes, StandardCharsets.UTF_8)).contains("\"Title\",\"Priority\"");
+    }
+
+    @Test
+    void appliesColumnHeadingsAndSortsByTheSelectedField() throws Exception {
+        jdbc.update("UPDATE plugin_instances SET configuration=?::jsonb WHERE id=?",
+                "{\"records\":\"documents\",\"columns\":\"document.catalogId->\\ndocument.title->Title\","
+                        + "\"sortBy\":\"document.catalogId\"}", PROFILE);
+        List<String> ids = documentIds(adminCookie, 2);
+        JsonNode run = start(adminCookie, Map.of("kind", "documents", "ids", ids));
+        runner.runDue();
+        JsonNode detail = get("/api/tasks/" + run.path("id").asString(), adminCookie);
+        JsonNode file = detail.path("files").get(0);
+        byte[] bytes = client.get().uri("/api/tasks/" + run.path("id").asString() + "/files/"
+                        + file.path("id").asString()).header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(byte[].class).returnResult().getResponseBody();
+        String[] rows = new String(bytes, StandardCharsets.UTF_8).replace("\uFEFF", "").strip().split("\\R");
+        assertThat(rows[0]).isEqualTo("\"ID katalogu\",\"Title\"");
+        assertThat(List.of(rows).subList(1, rows.length)).isSorted();
     }
 
     @Test

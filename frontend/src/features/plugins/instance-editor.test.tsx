@@ -16,7 +16,8 @@ import { pluginIndex } from "@/mocks/plugins";
 
 const server = setupServer();
 beforeAll(() => {
-  // The role picker measures itself.
+  // Radix measures the role picker and scrolls the active option into view.
+  Element.prototype.scrollIntoView = vi.fn();
   vi.stubGlobal(
     "ResizeObserver",
     class {
@@ -112,4 +113,112 @@ it("asks for the login button's text before creating a login", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Create instance" }));
   expect(await screen.findByText("Give the login button its text.")).toBeInTheDocument();
   expect(database.pluginInstances).toHaveLength(before);
+});
+
+it("shows the custody jq field list and document Try control", async () => {
+  await i18n.changeLanguage("en");
+  server.use(...createHandlers("admin"));
+  const source = pluginImplementations.find(({ id }) => id === "cz.mzk.vera.jq-custody");
+  if (source === undefined) throw new Error("Missing jq custody implementation fixture");
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <I18nextProvider i18n={i18n}>
+        <InstanceEditorDialog
+          onClose={() => {}}
+          implementation={pluginImplementationSchema.parse(source)}
+          instance={null}
+          kindCount={1}
+          onSaved={() => {}}
+        />
+      </I18nextProvider>
+    </QueryClientProvider>,
+  );
+  expect(await screen.findByRole("button", { name: ".request.projectName" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Try" })).toBeDisabled();
+  expect(screen.getByLabelText("Document id to try")).toBeInTheDocument();
+  const expression = screen.getByLabelText(/Placement expression/);
+  fireEvent.click(screen.getByRole("button", { name: ".request.projectName" }));
+  expect(expression).toHaveValue(".request.projectName");
+  fireEvent.change(expression, { target: { value: "true" } });
+  fireEvent.change(screen.getByLabelText("Document id to try"), {
+    target: { value: "00000016-0000-7000-8000-000000000001" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Try" }));
+  expect(await screen.findByRole("status")).toHaveTextContent("Matches:");
+});
+
+it("offers document type suggestions and marks values not seen in documents", async () => {
+  await i18n.changeLanguage("en");
+  server.use(...createHandlers("admin"));
+  const source = pluginImplementations.find(({ id }) => id === "cz.mzk.vera.material-type");
+  if (source === undefined) throw new Error("Missing material type implementation fixture");
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <I18nextProvider i18n={i18n}>
+        <InstanceEditorDialog
+          onClose={() => {}}
+          implementation={pluginImplementationSchema.parse(source)}
+          instance={null}
+          kindCount={1}
+          onSaved={() => {}}
+        />
+      </I18nextProvider>
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Add row" }));
+  fireEvent.change(screen.getByLabelText("Material type"), { target: { value: "UnknownType" } });
+  expect(screen.getByText("Not seen in any document yet.")).toBeInTheDocument();
+});
+
+it("offers export fields from the catalog", async () => {
+  await i18n.changeLanguage("en");
+  server.use(...createHandlers("admin"));
+  const source = pluginImplementations.find(({ id }) => id === "cz.mzk.vera.csv-export");
+  if (source === undefined) throw new Error("Missing CSV export implementation fixture");
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <I18nextProvider i18n={i18n}>
+        <InstanceEditorDialog
+          onClose={() => {}}
+          implementation={pluginImplementationSchema.parse(source)}
+          instance={null}
+          kindCount={1}
+          onSaved={() => {}}
+        />
+      </I18nextProvider>
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("button", { name: "Add row" }));
+  fireEvent.click(screen.getByRole("combobox", { name: "Field" }));
+  expect(await screen.findByRole("option", { name: "Title" })).toBeInTheDocument();
+});
+
+it("renders descriptor choices as selects", async () => {
+  await i18n.changeLanguage("en");
+  server.use(...createHandlers("admin"));
+  const source = pluginImplementations.find(({ id }) => id === "cz.mzk.vera.smtp-mailer");
+  if (source === undefined) throw new Error("Missing SMTP implementation fixture");
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <I18nextProvider i18n={i18n}>
+        <InstanceEditorDialog
+          onClose={() => {}}
+          implementation={pluginImplementationSchema.parse(source)}
+          instance={null}
+          kindCount={1}
+          onSaved={() => {}}
+        />
+      </I18nextProvider>
+    </QueryClientProvider>,
+  );
+  fireEvent.click(await screen.findByRole("combobox", { name: "Use TLS" }));
+  expect(await screen.findByRole("option", { name: "STARTTLS" })).toBeInTheDocument();
 });

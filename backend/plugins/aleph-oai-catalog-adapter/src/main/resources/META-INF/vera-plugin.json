@@ -84,8 +84,8 @@
         "cs": "Časový limit požadavku"
       },
       "help": {
-        "en": "Maximum wait, for example 30s.",
-        "cs": "Nejdelší čekání, například 30s."
+        "en": "Maximum time to wait for an OAI-PMH response, for example 30s.",
+        "cs": "Nejdelší čekání na odpověď OAI-PMH, například 30s."
       }
     },
     {

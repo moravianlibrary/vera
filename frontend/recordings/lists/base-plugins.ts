@@ -20,6 +20,38 @@ export default {
       ],
     },
     {
+      name: "jq-custody-editor-input-catalog",
+      calls: [{ as: "admin", method: "GET", path: "/api/plugins/inputs/custody", compare: "body" }],
+    },
+    {
+      name: "material-type-editor-document-suggestions",
+      calls: [
+        {
+          as: "admin",
+          method: "GET",
+          path: "/api/plugins/suggestions/documentType",
+          compare: "body",
+        },
+      ],
+    },
+    {
+      name: "jq-custody-editor-try-document",
+      calls: [
+        {
+          as: "admin",
+          method: "POST",
+          path: "/api/plugins/instances/try",
+          requestBody: {
+            implementationId: "cz.mzk.vera.jq-custody",
+            version: "1.0.0",
+            configuration: { expr: '.document.type == "Periodical"' },
+            documentId: "00000016-0000-7000-8000-000000000001",
+          },
+          compare: "body",
+        },
+      ],
+    },
+    {
       name: "reads",
       calls: profiles.flatMap((as) => [
         { as, method: "GET", path: "/api/plugins", compare: as === "admin" ? "body" : "code" },

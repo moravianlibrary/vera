@@ -104,6 +104,10 @@ A Custody rule places into one of the request custodies on User management, pick
 editor; it never names one by free text
 ([ACCESS-custody-by-plugins](../access/custody.md#access-custody-by-plugins)).
 
+Configuration fields may be text, number, boolean, reference, table, choice or jq. A reference
+can name a category, plugin instance, custody, role or export field. Table columns use the same
+types, and may suggest document types already seen in VERA.
+
 #### PLG-disable
 
 Switching an instance off first says what stops, counted by the server, by kind. A generator, a

@@ -211,10 +211,11 @@ export function policyMismatchOf(policy: InstancePolicy, declares: Declarations)
 const configColumnSchema = z.object({
   key: z.string(),
   label: languageTextSchema,
-  type: z.enum(["text", "number", "boolean", "reference"]),
+  type: z.enum(["text", "number", "boolean", "reference", "exportField"]),
+  suggest: z.enum(["documentType"]).optional(),
   reference: z
     .object({
-      kind: z.enum(["category", "pluginInstance", "custody", "role"]),
+      kind: z.enum(["category", "pluginInstance", "custody", "role", "exportField"]),
       pluginKind: z.string().optional(),
     })
     .optional(),
@@ -224,10 +225,12 @@ export const configFieldSchema = z.object({
   key: z.string(),
   label: languageTextSchema,
   help: languageTextSchema,
-  type: z.enum(["text", "number", "boolean", "reference", "table"]).optional(),
+  type: z.enum(["text", "number", "boolean", "reference", "table", "choice", "jq"]).optional(),
+  options: z.array(z.object({ value: z.string(), label: languageTextSchema })).optional(),
+  input: z.string().optional(),
   reference: z
     .object({
-      kind: z.enum(["category", "pluginInstance", "custody", "role"]),
+      kind: z.enum(["category", "pluginInstance", "custody", "role", "exportField"]),
       pluginKind: z.string().optional(),
     })
     .optional(),
