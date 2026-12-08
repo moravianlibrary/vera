@@ -56,6 +56,13 @@ const userAccess = z.strictObject({
 });
 const objectMap = <T extends z.ZodType>(value: T) => z.record(id, value);
 const project = projectSchema;
+const seedWatchlist = watchlistSchema
+  .extend({
+    ownerId: id.optional(),
+    filterVersion: z.number().optional(),
+    copiedFrom: id.optional(),
+  })
+  .strict();
 const storedPluginVersion = z.strictObject({
   version: z.string(),
   contractVersion: z.string(),
@@ -205,13 +212,7 @@ const seedCollections = z.strictObject({
     )
     .optional(),
   statusLog: z.array(eventEntrySchema).optional(),
-  watchlists: z
-    .array(
-      watchlistSchema
-        .extend({ ownerId: id, filterVersion: z.number().optional(), copiedFrom: id.optional() })
-        .strict(),
-    )
-    .optional(),
+  watchlists: z.array(seedWatchlist).optional(),
   watchlistViewers: z
     .array(z.strictObject({ userId: id, watchlistId: id, ...watchlistViewerSchema.shape }))
     .optional(),
@@ -512,6 +513,7 @@ const seedShape = {
   extends: z.string().optional(),
   now: z.iso.datetime(),
   shippedPlugins: z.array(shippedPlugin).optional(),
+  installationWatchlists: z.array(seedWatchlist).optional(),
   collections: seedCollections,
   fakes: fakesSchema.optional(),
   faults: z
@@ -532,6 +534,7 @@ export const seedPatchSchema = z.strictObject({
   extends: z.string().optional(),
   now: z.iso.datetime().optional(),
   shippedPlugins: z.array(shippedPlugin).optional(),
+  installationWatchlists: z.array(seedWatchlist).optional(),
   collections: seedCollections.partial().optional(),
   fakes: fakesSchema.partial().optional(),
   faults: seedShape.faults,

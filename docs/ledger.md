@@ -40,6 +40,11 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-08
 
+- **L132:** new installations now include role-specific system watchlists for available documents,
+  requests, validations, digitization work, projects, tasks and categories. Each watchlist's
+  audience and page filters are checked by the installation tests; people control notifications
+  in Preferences, and the installation guide documents the VAPID keys needed for browser push.
+
 - **L128:** intake, the list pool, exports and document watchlist matching checked access and
   filters once per document. They now batch document matching, intake state and takeability
   queries; the watchlist jobs process one record per event, so no multi-record loop needed

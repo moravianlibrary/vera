@@ -20,7 +20,6 @@ import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_IDENTITIES;
-import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_BASELINES;
@@ -250,22 +249,7 @@ public class SeedLoader {
     }
 
     private void watchlists(DSLContext target, JsonNode collections) {
-        int position = 0;
-        for (JsonNode row : collections.path("watchlists")) {
-            target.insertInto(WATCHLISTS)
-                    .set(WATCHLISTS.ID, string(row, "id"))
-                    .set(WATCHLISTS.OWNER_ID, string(row, "ownerId"))
-                    .set(WATCHLISTS.NAME, string(row, "name"))
-                    .set(WATCHLISTS.NAMES, JSONB.valueOf(namesJson(row)))
-                    .set(WATCHLISTS.VIEW, string(row, "view"))
-                    .set(WATCHLISTS.FILTER, JSONB.valueOf(row.path("filter").toString()))
-                    .set(WATCHLISTS.AUDIENCE, JSONB.valueOf(row.path("audience").toString()))
-                    .set(WATCHLISTS.CREATED_AT, instant(row, "createdAt"))
-                    .set(WATCHLISTS.COPIED_FROM, nullableString(row, "copiedFrom"))
-                    .set(WATCHLISTS.FILTER_VERSION, row.path("filterVersion").asInt(1))
-                    .set(WATCHLISTS.POSITION, position++)
-                    .execute();
-        }
+        collectionsWriter.writeWatchlists(target, collections.path("watchlists"), firstAdministratorId(collections));
         Map<String, Integer> viewerPositions = new LinkedHashMap<>();
         for (JsonNode row : collections.path("watchlistViewers")) {
             String userId = string(row, "userId");
@@ -304,6 +288,15 @@ public class SeedLoader {
                     .set(WATCHLIST_BASELINES.WATCHLIST_ID, key[1])
                     .set(WATCHLIST_BASELINES.FILTER_VERSION, Integer.parseInt(key[2])).execute();
         }
+    }
+
+    private String firstAdministratorId(JsonNode collections) {
+        for (var entry : collections.path("userAccess").properties()) {
+            for (JsonNode role : entry.getValue().path("handRoleIds")) {
+                if ("admin".equals(role.asString())) return entry.getKey();
+            }
+        }
+        return null;
     }
 
     // ENT-run; PLG-run-items.

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- A new VERA comes with system watchlists for each role.
+
 ### Fixed
 
 - Validations filtered by review state no longer fail on an installation with no categories yet.

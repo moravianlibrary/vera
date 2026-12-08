@@ -97,7 +97,7 @@ the web server.
 |---|---|
 | first administrator | an email and a password of 12 characters or more; the local account made on an empty database |
 | database password | Compose only; CloudNativePG makes its own |
-| VAPID key pair | optional, for web push (`npx web-push generate-vapid-keys`) |
+| VAPID key pair | optional, for web push (`bunx web-push generate-vapid-keys --json`) |
 
 `openssl rand -base64 32` makes a good secret.
 
@@ -291,6 +291,15 @@ A new VERA has:
   *reader* role), *Mail server* and *Mail* (both disabled), and the enabled export profiles *For
   scanning* and *Overview*;
 - **User management**: you, the six roles, and the *Fallback* request custody;
+- **System watchlists**: *Available to read* is visible to everyone; *Awaiting a decision*,
+  *Several askers* and *Review needed* to curators and digitization curators; *Urgent, no copy*,
+  *Could not be added* and *Current* to digitization curators; *Active* to project users and
+  digitization curators; and the two task watchlists and *Without custody* to administrators.
+  Administrators who manage system watchlists see all of them. Each person can turn notifications
+  for a watchlist on or off in *Preferences → Notifications*. Browser notifications also require
+  `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and `VERA_PUSH_SUBJECT`: generate
+  the key pair with `bunx web-push generate-vapid-keys --json`, set the subject to a `mailto:`
+  address, and never change the keys after people subscribe;
 - no categories, projects, documents or schedules (MZK's seed adds the two Aleph catalogs and
   their paused schedules).
 

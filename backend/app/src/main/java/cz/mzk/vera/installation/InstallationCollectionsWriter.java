@@ -15,6 +15,7 @@ import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODIES;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_GROUPS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
+import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -188,6 +189,29 @@ public class InstallationCollectionsWriter {
             for (JsonNode group : custody.path("groupIds")) transaction.insertInto(REQUEST_CUSTODY_GROUPS)
                     .set(REQUEST_CUSTODY_GROUPS.CUSTODY_ID, id).set(REQUEST_CUSTODY_GROUPS.GROUP_ID, group.asString())
                     .set(REQUEST_CUSTODY_GROUPS.POSITION, groupPosition++).execute();
+        }
+    }
+
+    public void writeWatchlists(DSLContext transaction, JsonNode watchlists, String defaultOwnerId) {
+        int position = 0;
+        for (JsonNode row : watchlists) {
+            String ownerId = nullableString(row, "ownerId");
+            if (ownerId == null && defaultOwnerId == null) {
+                throw new IllegalArgumentException("A seeded watchlist must name its owner");
+            }
+            transaction.insertInto(WATCHLISTS)
+                    .set(WATCHLISTS.ID, string(row, "id"))
+                    .set(WATCHLISTS.OWNER_ID, ownerId == null ? defaultOwnerId : ownerId)
+                    .set(WATCHLISTS.NAME, string(row, "name"))
+                    .set(WATCHLISTS.NAMES, JSONB.valueOf(namesJson(row)))
+                    .set(WATCHLISTS.VIEW, string(row, "view"))
+                    .set(WATCHLISTS.FILTER, JSONB.valueOf(row.path("filter").toString()))
+                    .set(WATCHLISTS.AUDIENCE, JSONB.valueOf(row.path("audience").toString()))
+                    .set(WATCHLISTS.CREATED_AT, instant(row, "createdAt"))
+                    .set(WATCHLISTS.COPIED_FROM, nullableString(row, "copiedFrom"))
+                    .set(WATCHLISTS.FILTER_VERSION, row.path("filterVersion").asInt(1))
+                    .set(WATCHLISTS.POSITION, position++)
+                    .execute();
         }
     }
     private String string(JsonNode object, String field) {

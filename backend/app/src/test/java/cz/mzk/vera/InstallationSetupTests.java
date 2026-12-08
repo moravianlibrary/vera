@@ -2,6 +2,8 @@ package cz.mzk.vera;
 
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
+import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
+import static cz.mzk.vera.db.tables.Tables.WATCHLIST_BASELINES;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.doThrow;
@@ -14,9 +16,11 @@ import cz.mzk.vera.login.LocalPasswordStore;
 import cz.mzk.vera.login.Passwords;
 import cz.mzk.vera.plugins.PluginPackageCommands;
 import cz.mzk.vera.tasks.ScheduleQueue;
+import cz.mzk.vera.watchlists.WatchlistQueries;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.util.List;
+import java.util.Map;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,6 +37,7 @@ import org.springframework.transaction.support.TransactionTemplate;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
@@ -57,6 +62,7 @@ class InstallationSetupTests {
     @Autowired InstallationCollectionsWriter writer;
     @Autowired PluginPackageCommands packages;
     @Autowired AccessUserCommands users;
+    @Autowired WatchlistQueries watchlists;
     @Autowired LocalPasswordStore localPasswords;
     @Autowired Passwords passwords;
     @Autowired ScheduleQueue queue;
@@ -89,6 +95,11 @@ class InstallationSetupTests {
                 "admin@example.org", "long-installation-password");
         setup.run(null);
         assertThat(dsl.selectCount().from(ROLES).fetchOne(0, int.class)).isEqualTo(6);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
+        assertThat(dsl.selectCount().from(WATCHLIST_BASELINES).fetchOne(0, int.class)).isZero();
+        String adminId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE external_id = ?",
+                String.class, "admin@example.org");
+        assertThat(dsl.select(WATCHLISTS.OWNER_ID).from(WATCHLISTS).fetch(WATCHLISTS.OWNER_ID)).containsOnly(adminId);
         assertThat(dsl.selectCount().from(PLUGIN_INSTANCES).fetchOne(0, int.class)).isEqualTo(5);
         assertThat(dsl.selectCount().from(PLUGIN_INSTANCES).where(PLUGIN_INSTANCES.CREATED_BY.isNull())
                 .fetchOne(0, int.class)).isZero();
@@ -97,6 +108,8 @@ class InstallationSetupTests {
         int usersBefore = jdbc.queryForObject("SELECT count(*) FROM users", Integer.class);
         setup.run(null);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(usersBefore);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_packages", Integer.class)).isEqualTo(14);
         var login = http.post().uri("/api/login/ff000010-0000-7000-8000-95c374429e5c")
                 .body(java.util.Map.of("username", "admin@example.org", "password", "long-installation-password"))
@@ -105,5 +118,62 @@ class InstallationSetupTests {
         for (String path : List.of("/api/documents", "/api/requests", "/api/lists", "/api/tasks", "/api/projects")) {
             http.get().uri(path).header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
         }
+        JsonNode seededWatchlists = json.readTree(Path.of(seed).toFile()).path("installationWatchlists");
+        Map<String, String> pagePaths = Map.of(
+                "my-documents", "/api/documents?perspective=my",
+                "requests", "/api/requests",
+                "validations", "/api/validations",
+                "documents", "/api/documents",
+                "lists", "/api/digitization-lists",
+                "projects", "/api/projects/overview",
+                "tasks", "/api/tasks",
+                "categories", "/api/categories/overview");
+        Map<String, List<String>> pageFields = Map.of(
+                "my-documents", List.of("status"),
+                "requests", List.of("decision", "askers"),
+                "validations", List.of("review"),
+                "documents", List.of("priority", "copy", "progress"),
+                "lists", List.of("state"),
+                "projects", List.of("state", "period"),
+                "tasks", List.of("state", "started"),
+                "categories", List.of("custody"));
+        List<String> seededRoleIds = dsl.select(ROLES.ID).from(ROLES).fetch(ROLES.ID);
+        for (JsonNode watchlist : seededWatchlists) {
+            String view = watchlist.path("view").asString();
+            assertThat(pagePaths).containsKey(view);
+            for (var field : watchlist.path("filter").properties()) {
+                assertThat(pageFields.get(view)).contains(field.getKey());
+            }
+            JsonNode audience = watchlist.path("audience");
+            if ("some".equals(audience.path("kind").asString())) {
+                for (JsonNode role : audience.path("roleIds")) {
+                    assertThat(seededRoleIds).contains(role.asString());
+                }
+            }
+            StringBuilder path = new StringBuilder(pagePaths.get(view));
+            if (!"categories".equals(view)) {
+                watchlist.path("filter").properties().forEach(field -> path.append(path.indexOf("?") >= 0 ? "&" : "?")
+                        .append(field.getKey()).append("=").append(field.getValue().asString()));
+            }
+            http.get().uri(path.toString()).header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
+        }
+
+        assertThat(watchlists.list(adminId, null, false, false)).hasSize(11);
+        var reader = users.localAccount(null,
+                new AccessUserCommands.LocalAccount("Reader", "reader-test", "reader-test@example.org", List.of("reader")));
+        assertThat(reader.status()).isEqualTo(200);
+        String readerId = (String) ((java.util.Map<?, ?>) reader.body()).get("id");
+        var readerWatchlists = watchlists.list(readerId, null, false, false);
+        assertThat(readerWatchlists).extracting(row -> row.get("names"))
+                .anySatisfy(names -> assertThat(names.toString()).contains("Dostupné ke čtení"));
+        assertThat(readerWatchlists).noneMatch(row -> List.of("Čeká na rozhodnutí", "Více žadatelů", "Vyžaduje kontrolu")
+                .stream().anyMatch(name -> row.get("names").toString().contains(name)));
+
+        var curator = users.localAccount(null,
+                new AccessUserCommands.LocalAccount("Curator", "curator-test", "curator-test@example.org", List.of("curator")));
+        assertThat(curator.status()).isEqualTo(200);
+        String curatorId = (String) ((java.util.Map<?, ?>) curator.body()).get("id");
+        assertThat(watchlists.list(curatorId, null, false, false)).extracting(row -> row.get("names"))
+                .anySatisfy(names -> assertThat(names.toString()).contains("Čeká na rozhodnutí"));
     }
 }

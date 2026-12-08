@@ -1,6 +1,107 @@
 {
   "name": "installation",
   "now": "2026-06-25T08:40:00.000Z",
+  "installationWatchlists": [
+    {
+      "id": "ff000026-0000-7000-8000-000000000101",
+      "name": "Available to read",
+      "names": { "cs": "Dostupné ke čtení", "en": "Available to read" },
+      "filter": { "status": "Available" },
+      "view": "my-documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "everyone" }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000102",
+      "name": "Awaiting a decision",
+      "names": { "cs": "Čeká na rozhodnutí", "en": "Awaiting a decision" },
+      "filter": { "decision": "Pending" },
+      "view": "requests",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000103",
+      "name": "Several askers",
+      "names": { "cs": "Více žadatelů", "en": "Several askers" },
+      "filter": { "decision": "Pending", "askers": "Several" },
+      "view": "requests",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000104",
+      "name": "Review needed",
+      "names": { "cs": "Vyžaduje kontrolu", "en": "Review needed" },
+      "filter": { "review": "Needed" },
+      "view": "validations",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000105",
+      "name": "Urgent, no copy",
+      "names": { "cs": "Urgentní, bez kopie", "en": "Urgent, no copy" },
+      "filter": { "priority": "Urgent,High", "copy": "None" },
+      "view": "documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000106",
+      "name": "Could not be added",
+      "names": { "cs": "Nelze přidat", "en": "Could not be added" },
+      "filter": { "progress": "IngestFailed" },
+      "view": "documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000107",
+      "name": "Current",
+      "names": { "cs": "Aktuální", "en": "Current" },
+      "filter": { "state": "Planned,InProgress" },
+      "view": "lists",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000108",
+      "name": "Active",
+      "names": { "cs": "Aktivní", "en": "Active" },
+      "filter": { "state": "Approved", "period": "Active" },
+      "view": "projects",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["project-user", "dig-curator"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000109",
+      "name": "Failed in the last 7 days",
+      "names": { "cs": "Selhalo za 7 dní", "en": "Failed in the last 7 days" },
+      "filter": { "state": "Failed", "started": "last-7-days" },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000110",
+      "name": "Running",
+      "names": { "cs": "Běžící", "en": "Running" },
+      "filter": { "state": "Running" },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000111",
+      "name": "Without custody",
+      "names": { "cs": "Bez správce", "en": "Without custody" },
+      "filter": { "custody": "Unheld" },
+      "view": "categories",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+    }
+  ],
   "collections": {
     "users": [],
     "roles": [
