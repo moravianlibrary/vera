@@ -77,6 +77,9 @@ kind; a kind with no condition takes every event of the kinds the hook chose.
 The recipient must suit the channel: a webhook needs an HTTPS URL. A hook may address users
 (an email channel only). It then carries a **preference**, a label and a default on or off,
 which each recipient may change ([WATCH-hook-preferences](watchlists.md#watch-hook-preferences)).
+For a request event it reaches that request's requester; for an iteration event it reaches the
+askers of requests following that iteration, including duplicates. Other subjects have no users
+to address. Each person gets a separate delivery and preference check.
 
 #### HOOK-batch
 
@@ -200,6 +203,8 @@ Next to `subject`, the event carries what a receiver needs without calling back:
   public, in place of `documents`.
 
 #### HOOK-private
+
+**Not in 1.0.0.** Payloads stay public.
 
 A payload holds public wording only, unless the hook says otherwise. The internal reason, the
 ingest error and who asked are left out by default; with the setting they appear as

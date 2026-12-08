@@ -12,6 +12,8 @@ import cz.mzk.vera.events.EventInput;
 import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.events.Outbox;
 import cz.mzk.vera.login.IdentityInstances.Instance;
+import static cz.mzk.vera.db.tables.Tables.USER_SETTINGS;
+import cz.mzk.vera.web.RequestLanguage;
 import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.plugin.identity.CompleteAnswer;
 import cz.mzk.vera.session.SessionFilter;
@@ -42,6 +44,7 @@ public class SignUpCommands {
     static final String VERIFY_SUBJECT = "Verify your email";
     static final String EXISTING_SUBJECT = "You already have an account";
     static final String RESET_SUBJECT = "Set a new password";
+    static final String SET_PASSWORD_SUBJECT = "Set your VERA password";
 
     private final DSLContext dsl;
     private final Clock clock;
@@ -93,7 +96,7 @@ public class SignUpCommands {
         if (queries.personHasEmail(body.email())) {
             String link = "/forgot-password?instance="
                     + URLEncoder.encode(instanceId, StandardCharsets.UTF_8);
-            mail(instanceId, body.email(), EXISTING_SUBJECT, link);
+            mail(instanceId, body.email(), EXISTING_SUBJECT, link, RequestLanguage.current());
             return SignUpResult.ACCEPTED;
         }
         createPending(instanceId, body);
@@ -123,7 +126,7 @@ public class SignUpCommands {
                 .set(PENDING_SIGN_UPS.RETURN_TO, row.returnTo())
                 .set(PENDING_SIGN_UPS.CREATED_AT, clock.instant().atOffset(ZoneOffset.UTC))
                 .execute();
-        mail(row.instanceId(), row.email(), VERIFY_SUBJECT, "/verify-email/" + token);
+        mail(row.instanceId(), row.email(), VERIFY_SUBJECT, "/verify-email/" + token, RequestLanguage.current());
     }
 
     @Transactional
@@ -173,7 +176,22 @@ public class SignUpCommands {
                 .set(PASSWORD_RESETS.USER_ID, userId)
                 .set(PASSWORD_RESETS.CREATED_AT, clock.instant().atOffset(ZoneOffset.UTC))
                 .execute();
-        mail(instanceId, email, RESET_SUBJECT, "/reset-password/" + token);
+        mail(instanceId, email, RESET_SUBJECT, "/reset-password/" + token, languageFor(userId));
+    }
+
+    public boolean sendSetPassword(String instanceId, String userId, String email) {
+        if (!instances.hasMailChannel(instanceId)) {
+            return false;
+        }
+        String token = token();
+        dsl.insertInto(PASSWORD_RESETS)
+                .set(PASSWORD_RESETS.TOKEN_HASH, SessionFilter.hashOf(token))
+                .set(PASSWORD_RESETS.INSTANCE_ID, instanceId)
+                .set(PASSWORD_RESETS.USER_ID, userId)
+                .set(PASSWORD_RESETS.CREATED_AT, clock.instant().atOffset(ZoneOffset.UTC))
+                .execute();
+        mail(instanceId, email, SET_PASSWORD_SUBJECT, "/reset-password/" + token, languageFor(userId));
+        return true;
     }
 
     @Transactional
@@ -222,13 +240,36 @@ public class SignUpCommands {
                 .execute();
         jobs.enqueue(dsl, "sign-up.expire", clock.instant().plus(SIGN_UP_LIFETIME),
                 Map.of("tokenHash", SessionFilter.hashOf(token)));
-        mail(instanceId, body.email(), VERIFY_SUBJECT, "/verify-email/" + token);
+        mail(instanceId, body.email(), VERIFY_SUBJECT, "/verify-email/" + token, RequestLanguage.current());
     }
 
-    private void mail(String instanceId, String email, String subject, String link) {
-        var payload = json.createObjectNode().put("subject", subject).put("link", link);
+    private void mail(String instanceId, String email, String subject, String link, String language) {
+        boolean english = "en".equals(language);
+        String localizedSubject = switch (subject) {
+            case VERIFY_SUBJECT -> english ? "Verify your email" : "Ověřte svůj e-mail";
+            case RESET_SUBJECT -> english ? "Set a new password" : "Nastavte si nové heslo";
+            case SET_PASSWORD_SUBJECT -> english ? "Set your VERA password" : "Nastavte si heslo do VERA";
+            default -> english ? "You already have an account" : "Účet už máte";
+        };
+        String sentence = switch (subject) {
+            case VERIFY_SUBJECT -> english ? "Verify your email using this link: " : "Ověřte svůj e-mail tímto odkazem: ";
+            case RESET_SUBJECT -> english ? "Set a new password using this link: " : "Nastavte si nové heslo pomocí tohoto odkazu: ";
+            case SET_PASSWORD_SUBJECT -> english ? "Set your VERA password using this link: " : "Nastavte si heslo do VERA pomocí tohoto odkazu: ";
+            default -> english ? "Continue to your account using this link: " : "Pokračujte ke svému účtu tímto odkazem: ";
+        };
+        var payload = json.createObjectNode().put("subject", localizedSubject).put("link", link)
+                .put("text", sentence).put("language", language);
         long outboxId = outbox.send("account", email, payload);
         jobs.enqueue(dsl, "account.mail", clock.instant(), Map.of("outboxId", outboxId, "instanceId", instanceId));
+    }
+
+    private String languageFor(String userId) {
+        var row = dsl.select(USER_SETTINGS.SETTINGS).from(USER_SETTINGS)
+                .where(USER_SETTINGS.USER_ID.eq(userId)).fetchOne();
+        String fallback = RequestLanguage.current();
+        if (row == null) return fallback;
+        String language = json.readTree(row.get(USER_SETTINGS.SETTINGS).data()).path("language").asString(fallback);
+        return "en".equals(language) || "cs".equals(language) ? language : fallback;
     }
 
     private String token() {

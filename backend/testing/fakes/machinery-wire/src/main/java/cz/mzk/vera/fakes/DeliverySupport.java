@@ -46,9 +46,12 @@ public class DeliverySupport implements DeliveryChannel {
         Wire.put(fields, "channel", channel);
         Wire.put(fields, "recipient", input.recipient());
         Map<String, List<String>> result = Wire.send(context, "deliveryTest", fields);
-        if ("unavailable".equals(Wire.first(result, "fault"))
-                || "recipient_rejected".equals(Wire.first(result, "fault"))) {
-            return new TestAnswer(false, 0);
+        if ("unavailable".equals(Wire.first(result, "fault"))) {
+            throw new cz.mzk.vera.plugin.PluginUnavailable(Wire.first(result, "detail"));
+        }
+        if ("recipient_rejected".equals(Wire.first(result, "fault"))) {
+            throw new DeliveryChannelRefused(DeliveryChannelRefusal.RECIPIENT_REJECTED,
+                    "Recipient rejected.");
         }
         return new TestAnswer(true, 0);
     }

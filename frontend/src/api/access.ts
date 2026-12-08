@@ -18,6 +18,7 @@ import type {
 import {
   accessIndexSchema,
   custodyImpactSchema,
+  localAccountAnswerSchema,
   requestCustodyDraftSchema,
   roleDraftSchema,
   roleImpactSchema,
@@ -71,8 +72,10 @@ export async function deleteRole(roleId: string): Promise<void> {
 
 // ---------------------------------------------------------------- users
 
-export async function createLocalAccount(account: LocalAccount): Promise<AccessUser> {
-  return postJson(apiRoutes.accessUsers, account, accessUserSchema);
+export async function createLocalAccount(
+  account: LocalAccount,
+): Promise<AccessUser & { passwordLink: "sent" | "no_mail" }> {
+  return postJson(apiRoutes.accessUsers, account, localAccountAnswerSchema);
 }
 
 const putOn =

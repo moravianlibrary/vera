@@ -299,7 +299,7 @@ public class IterationCommands {
         }
     }
 
-    // LC-ITER-links; a detector adds an address with the same link and History writes as a person.
+    // LC-ITER-links; detectors add links with their instance as provenance, not a user.
     public boolean addDetectedLink(DSLContext tx, String iterationId, String instanceId, String url) {
         Record row = tx.select(ITERATIONS.DOCUMENT_ID).from(ITERATIONS)
                 .where(ITERATIONS.ID.eq(iterationId)).fetchOne();
@@ -312,13 +312,16 @@ public class IterationCommands {
         int position = maxPosition == null ? 0 : maxPosition + 1;
         String linkId = Ids.next();
         OffsetDateTime at = now();
-        insertLink(iterationId, position, linkId, new Link(url, instanceId), "00000002-0000-7000-8000-000000000003", at, position == 0);
+        insertLink(iterationId, position, linkId, new Link(url, instanceId), null, at, position == 0);
         if (position == 0) {
             tx.update(ITERATIONS).set(ITERATIONS.PROGRESS, PUBLISHED)
                     .where(ITERATIONS.ID.eq(iterationId)).execute();
         }
         EventCode code = position == 0 ? EventCode.ITERATION_PUBLISHED : EventCode.ITERATION_LINK_ADDED;
-        record(code, iterationId, "00000002-0000-7000-8000-000000000003", Map.of("link", Map.of("id", linkId, "url", url)), emptyReason());
+        events.record(new EventInput(code, "iteration", iterationId, null, new EventInput.System(),
+                Correlation.newId(), at.toInstant(), json.valueToTree(Map.of("link",
+                        Map.of("id", linkId, "url", url, "instanceId", instanceId))),
+                new EventInput.Reason(null, null)));
         states.recompute(tx, row.get(ITERATIONS.DOCUMENT_ID));
         return true;
     }

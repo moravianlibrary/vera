@@ -672,7 +672,7 @@ const change = <T extends z.ZodType>(value: T) => z.object({ from: value.nullabl
 const empty = z.object({});
 const count = z.number().int().nonnegative();
 const nullableCount = count.nullable();
-const link = z.object({ id, url: z.string() });
+const link = z.object({ id, url: z.string(), instanceId: id.nullable().optional() });
 const defects = z.array(z.object({ instance: ref, rule: z.string() }));
 const projectChanges = z.array(z.object({ field: z.string(), from: z.unknown(), to: z.unknown() }));
 

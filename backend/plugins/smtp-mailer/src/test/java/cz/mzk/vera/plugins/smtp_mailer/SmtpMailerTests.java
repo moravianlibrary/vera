@@ -29,6 +29,7 @@ class SmtpMailerTests {
                 "from", "vera@example.org", "tls", "none"), Map.of());
         var input = new SendInput("reader@example.org", Map.of("subject", "Příliš žluťoučký kůň",
                 "text", "Žluťoučký kůň", "html", "<b>Žluťoučký kůň</b>",
+                "manageLabel", "Spravovat oznámení",
                 "manageUrl", "https://vera.example/email-notifications/token"));
         assertThat(new SmtpMailer().send(context, input).sent()).isTrue();
         var received = greenMail.getReceivedMessages()[0];
@@ -36,12 +37,21 @@ class SmtpMailerTests {
         assertThat(received.getContent()).isInstanceOf(MimeMultipart.class);
         MimeMultipart parts = (MimeMultipart) received.getContent();
         assertThat(parts.getBodyPart(0).getContent().toString())
-                .contains("Manage notifications: https://vera.example/email-notifications/token")
+                .contains("Spravovat oznámení: https://vera.example/email-notifications/token")
                 .endsWith("https://vera.example/email-notifications/token");
         assertThat(parts.getBodyPart(1).getContent()).isEqualTo("<b>Žluťoučký kůň</b>");
         assertThat(received.getHeader("Message-ID")).isNotEmpty();
         assertThat(received.getSentDate()).isNotNull();
         assertThat(new SmtpMailer().test(context, new TestInput("reader@example.org")).sent()).isTrue();
+    }
+
+    @Test
+    void fallsBackToEnglishManageLabelWhenPayloadOmitsIt() throws Exception {
+        PluginContext context = context(Map.of("host", "127.0.0.1", "port", Integer.toString(ServerSetupTest.SMTP.getPort()),
+                "from", "vera@example.org", "tls", "none"), Map.of());
+        new SmtpMailer().send(context, new SendInput("reader@example.org", Map.of("subject", "Hello", "text", "Body",
+                "manageUrl", "https://vera.example/email-notifications/token")));
+        assertThat(greenMail.getReceivedMessages()[0].getContent().toString()).contains("Manage notifications:");
     }
 
     @Test

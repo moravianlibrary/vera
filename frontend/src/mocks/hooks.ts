@@ -567,13 +567,17 @@ export function previewHook(session: Session, draft: HookDraft): Outcome<HookPre
   // A sample payload has public wording only. It never interpolates status-log
   // internal notes, plugin configuration or channel secrets.
   const event = draft.events[0];
-  const sampleSubject = event.startsWith("run.")
-    ? "00000013-0000-7000-8000-000000009897"
-    : event.startsWith("list.")
-      ? "00000015-0000-7000-8000-000002026015"
-      : event.startsWith("request.")
-        ? "00000017-0000-7000-8000-000000000021"
-        : "00000018-0000-7000-8000-000000000007";
+  // The newest subject of the event's kind, as the server picks it: ids are time ordered.
+  const sampleSubject = newestId(
+    (event.startsWith("run.")
+      ? database.runs
+      : event.startsWith("list.")
+        ? database.lists
+        : event.startsWith("request.")
+          ? database.requests
+          : database.iterations
+    ).map((row) => row.id),
+  );
   const sampleIteration = database.iterations.find(
     (iteration) => iteration.id === "00000018-0000-7000-8000-000000000007",
   );
@@ -581,7 +585,9 @@ export function previewHook(session: Session, draft: HookDraft): Outcome<HookPre
     sampleIteration === undefined ? null : (primaryLinkOf(sampleIteration)?.url ?? null);
   const publicText =
     draft.message === ""
-      ? `${event}: ${sampleSubject}`
+      ? sampleSubject === null
+        ? "Sample"
+        : `${event}: ${sampleSubject}`
       : draft.message.replace(
           /\{(title|decision|public_text|link|task|error|list|pages|starts)\}/g,
           (_match, field: string) =>
@@ -613,12 +619,14 @@ export function sendTest(session: Session, draft: HookDraft): Outcome<HookTestRe
     return preview;
   }
 
+  // The mock channels answer at once, as the seed's recorded channels do on the server: the time
+  // is what the channel measured. The unreachable endpoint stands for a channel that refuses.
   const isUnreachable = draft.recipient.includes("ops.internal");
   return {
     value: {
       sent: !isUnreachable,
       detail: isUnreachable ? "connect ETIMEDOUT ops.internal:443" : "Test delivered",
-      durationMs: isUnreachable ? 0 : 212,
+      durationMs: 0,
     },
   };
 }
@@ -711,4 +719,11 @@ export function recordHookEvent(
 
 export function hooksUsingChannel(instanceId: string): Hook[] {
   return database.hooks.filter((hook) => hook.channelId === instanceId);
+}
+
+function newestId(ids: readonly string[]): string | null {
+  return ids.reduce<string | null>(
+    (newest, id) => (newest === null || id > newest ? id : newest),
+    null,
+  );
 }

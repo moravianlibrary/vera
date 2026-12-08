@@ -81,6 +81,7 @@
   "hookEditor.saveHook": "Uložit hook",
   "hookEditor.loadingPublicPreview": "Načítám veřejný náhled…",
   "hookEditor.publicPreview": "Veřejný náhled",
+  "hookEditor.noSample": "Ukázka",
   "hookEditor.testNotSaved": "Zkušební odeslání hook neuloží ani nepřidá do historie doručování.",
   "hookEditor.name": "Název",
   "hookEditor.when": "Kdy",

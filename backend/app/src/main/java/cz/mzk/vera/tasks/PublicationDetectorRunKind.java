@@ -25,7 +25,6 @@ public class PublicationDetectorRunKind implements RunKind {
     private final DSLContext dsl;
     private final PluginCalls calls;
     private final IterationCommands iterationCommands;
-
     public PublicationDetectorRunKind(DSLContext dsl, PluginCalls calls, IterationCommands iterationCommands) {
         this.dsl = dsl;
         this.calls = calls;

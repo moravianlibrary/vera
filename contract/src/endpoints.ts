@@ -32,6 +32,7 @@ import {
   identityDefaultRoleSchema,
   identityLinkSchema,
   localAccountSchema,
+  localAccountAnswerSchema,
   recordDraftSchema,
   requestCustodyDraftSchema,
   roleDraftSchema,
@@ -569,8 +570,8 @@ export const endpoints = {
     path: apiRoutes.accessUsers,
     summary: "Creates a local account.",
     body: localAccountSchema,
-    response: accessUserSchema,
-    codes: ["access.identity_taken"],
+    response: localAccountAnswerSchema,
+    codes: ["access.identity_taken", "access.email_required"],
   }),
   userRoles: spec({
     method: "PUT",

@@ -175,7 +175,7 @@ class PluginPackageTests {
     @Test
     void refusesAnUnsignedJar() throws Exception {
         JsonNode answer = json(upload("unsigned.jar", new byte[] {0, 0}, "cz.mzk.vera.catalog-validity"));
-        assertThat(answer.path("code").asString()).isEqualTo("plugin.package_missing");
+        assertThat(answer.path("code").asString()).isEqualTo("plugin.package_unsigned");
     }
 
     @Test

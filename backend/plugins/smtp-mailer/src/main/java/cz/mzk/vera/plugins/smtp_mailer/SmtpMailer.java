@@ -134,7 +134,8 @@ public final class SmtpMailer implements DeliveryChannel {
     private String body(Map<?, ?> payload) {
         String text = bodyWithoutManageLink(payload);
         Object manageUrl = payload.get("manageUrl");
-        return manageUrl == null ? text : text + "\n\nManage notifications: " + string(manageUrl);
+        String label = payload.get("manageLabel") == null ? "Manage notifications" : string(payload.get("manageLabel"));
+        return manageUrl == null ? text : text + "\n\n" + label + ": " + string(manageUrl);
     }
 
     private String bodyWithoutManageLink(Map<?, ?> payload) {

@@ -73,7 +73,8 @@ public final class AccountMailJob implements JobKind<AccountMailJob.Attempt> {
         String subject = content.path("subject").asString();
         mail.put("subject", subject);
         mail.put("link", link);
-        mail.put("text", text(subject, link));
+        String sentence = content.path("text").asString(null);
+        mail.put("text", sentence == null ? text(subject, link) : sentence + link);
         PluginOutcome<?> outcome = calls.call(channelId, DeliveryChannel.class, "send",
                 (delivery, context) -> delivery.send(context,
                         new SendInput(row.get(OUTBOX.RECIPIENT), mail)));
@@ -101,6 +102,7 @@ public final class AccountMailJob implements JobKind<AccountMailJob.Attempt> {
         String sentence = switch (subject) {
             case SignUpCommands.VERIFY_SUBJECT -> "Verify your email using this link: ";
             case SignUpCommands.RESET_SUBJECT -> "Set a new password using this link: ";
+            case SignUpCommands.SET_PASSWORD_SUBJECT -> "Set your VERA password using this link: ";
             default -> "Continue to your account using this link: ";
         };
         return sentence + link;

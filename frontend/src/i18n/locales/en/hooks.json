@@ -73,6 +73,7 @@
   "hookEditor.saveHook": "Save hook",
   "hookEditor.loadingPublicPreview": "Loading public preview…",
   "hookEditor.publicPreview": "Public preview",
+  "hookEditor.noSample": "Sample",
   "hookEditor.testNotSaved": "Sending a test does not save this hook or add delivery history.",
   "hookEditor.name": "Name",
   "hookEditor.when": "When",

@@ -121,6 +121,11 @@ class IterationRecheckTests {
                 .body(Map.of("advance", Map.of("minutes", 1))).exchange().expectStatus().isOk();
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
         assertThat(rechecked().path("by").asString()).isEqualTo("catalog_change");
+        var actor = dsl.select(EVENTS.ACTOR).from(EVENTS)
+                .where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000001"))
+                .and(EVENTS.CODE.eq("iteration.rechecked")).orderBy(EVENTS.AT.desc()).limit(1)
+                .fetchOne(EVENTS.ACTOR);
+        assertThat(json.readTree(actor.data()).path("kind").asString()).isEqualTo("system");
     }
 
     private void recheck() {

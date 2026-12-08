@@ -251,7 +251,7 @@ export function HookEditor({
           )}
           <div className="rounded-lg border bg-muted/40 p-4">
             <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-              {t("hookEditor.publicPreview")} · {preview?.sampleSubject}
+              {t("hookEditor.publicPreview")} · {preview?.sampleSubject ?? t("hookEditor.noSample")}
             </p>
             <p className="mt-2 whitespace-pre-wrap break-words">{preview?.publicText}</p>
           </div>

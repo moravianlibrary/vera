@@ -120,8 +120,8 @@ export type IdentityDefaultRole = z.infer<typeof identityDefaultRoleSchema>;
 
 export type IdentityLink = z.infer<typeof identityLinkSchema>;
 
-// Somebody with no institutional account: a username on Local accounts, and the roles they
-// start with by hand. They set a password at first login.
+// Somebody with no institutional account: a username on Local accounts, an email, and the roles they
+// start with by hand.
 export const localAccountSchema = z.object({
   name: nameField,
   username: z.string().trim().min(1, "Give them a username"),
@@ -130,6 +130,10 @@ export const localAccountSchema = z.object({
 });
 
 export type LocalAccount = z.infer<typeof localAccountSchema>;
+
+export const localAccountAnswerSchema = accessUserSchema.extend({
+  passwordLink: z.enum(["sent", "no_mail"]),
+});
 
 // What deleting a role does, as the server counts it.
 export const roleImpactSchema = z.object({

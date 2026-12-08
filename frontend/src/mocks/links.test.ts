@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import { database } from "@/mocks/database";
-import { canonicalLinkOf, detectPublications, publicationDetectorAgentId } from "@/mocks/links";
+import { canonicalLinkOf, detectPublications } from "@/mocks/links";
 
 const pid = "uuid:2a8c4f10-1b3e-11e4-8b9a-005056827e51";
 const canonical = `https://www.digitalniknihovna.cz/mzk/uuid/${pid}`;
@@ -44,7 +44,7 @@ describe("canonicalLinkOf", () => {
 });
 
 describe("detectPublications", () => {
-  it("sets the links of digitized items as its agent, logged as Published (ACT-publish)", () => {
+  it("sets the links of digitized items as the detector instance, logged as Published (ACT-publish)", () => {
     const index = database.iterations.findIndex(
       (iteration) => iteration.id === "00000018-0000-7000-8000-000000000012",
     );
@@ -67,7 +67,11 @@ describe("detectPublications", () => {
     expect(after?.links[0]?.url).toMatch(/^https:\/\/www\.digitalniknihovna\.cz\/mzk\/uuid\/uuid:/);
     expect(entry).toMatchObject({
       code: "iteration.published",
-      actor: { kind: "user", userId: publicationDetectorAgentId },
+      actor: { kind: "system" },
+    });
+    expect(after?.links[0]).toMatchObject({
+      setBy: null,
+      instanceId: "00000010-0000-7000-8000-000000000033",
     });
   });
 
@@ -88,6 +92,7 @@ describe("detectPublications", () => {
       expect(afterFirst?.links).toHaveLength(personLinks.length + 1);
       expect(afterFirst?.links.at(-1)).toMatchObject({
         instanceId: "00000010-0000-7000-8000-000000000033",
+        setBy: null,
         isPrimary: false,
       });
       expect(detectPublications("00000010-0000-7000-8000-000000000033")).toEqual([]);

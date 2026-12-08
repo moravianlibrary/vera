@@ -217,9 +217,9 @@ public class IterationReviewCommands {
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
-            applyRecheck(new Caller("00000002-0000-7000-8000-000000000003", null, null), current, result, EventCode.ITERATION_RECHECKED,
+            applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
-                            "changed", catalogChanges(before, new Caller("00000002-0000-7000-8000-000000000003", null, null))),
+                            "changed", catalogChanges(before, null)),
                     "The record was read from the catalog again.");
             states.recompute(dsl, documentId);
         }
@@ -301,9 +301,9 @@ public class IterationReviewCommands {
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
-            applyRecheck(new Caller("00000002-0000-7000-8000-000000000003", null, null), current, result, EventCode.ITERATION_RECHECKED,
+            applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
-                            "changed", catalogChanges(before, new Caller("00000002-0000-7000-8000-000000000003", null, null))),
+                            "changed", catalogChanges(before, null)),
                     "The record was read from the catalog again.");
             states.recompute(dsl, documentId);
         }
@@ -602,7 +602,7 @@ public class IterationReviewCommands {
             value.put("from", prior);
             value.put("to", entry.getValue());
             events.record(new EventInput(EventCode.of("document.property_changed"), "document", before.getId(),
-                    null, new EventInput.User(caller.userId()), Correlation.newId(), clock.instant(),
+                    null, caller == null ? new EventInput.System() : new EventInput.User(caller.userId()), Correlation.newId(), clock.instant(),
                     json.valueToTree(Map.of("key", key, "value", value)), null));
         }
         return changed;
@@ -661,7 +661,8 @@ public class IterationReviewCommands {
 
     private void record(EventCode code, String id, Caller caller, OffsetDateTime at,
             Map<String, Object> data, String publicReason, String internalReason) {
-        events.record(new EventInput(code, "iteration", id, null, new EventInput.User(caller.userId()),
+        events.record(new EventInput(code, "iteration", id, null,
+                caller == null ? new EventInput.System() : new EventInput.User(caller.userId()),
                 Correlation.newId(), at.toInstant(), json.valueToTree(data),
                 new EventInput.Reason(publicReason, internalReason)));
     }

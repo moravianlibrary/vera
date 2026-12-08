@@ -12,6 +12,7 @@ import static org.jooq.impl.DSL.lower;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.account.NotificationLinks;
+import cz.mzk.vera.account.NotificationLabels;
 import cz.mzk.vera.events.HookPayloads;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
@@ -122,7 +123,11 @@ public class HookDeliverJob implements JobKind<HookDeliverJob.Attempt> {
                 : payloads.build(row.get(HOOKS.ID), row.get(HOOKS.NAME), deliveryId,
                         number, eventIds, row.get(HOOKS.INCLUDE_PRIVATE));
         String manageToken = recipientUserId == null ? null : notificationLinks.newToken();
-        if (manageToken != null) envelope.put("manageUrl", notificationLinks.url(manageToken));
+        if (manageToken != null) {
+            envelope.put("manageUrl", notificationLinks.url(manageToken));
+            String language = account.settings(recipientUserId).path("language").asString("cs");
+            envelope.put("manageLabel", NotificationLabels.manage(language));
+        }
         payloads.validate(envelope);
         Instant started = clock.instant();
         List<DeliveryFile> files = List.of();

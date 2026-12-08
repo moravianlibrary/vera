@@ -81,8 +81,10 @@ public class PluginPackageCommands {
         String signer;
         try {
             signer = signatures.verify(jar);
+        } catch (PluginSignatures.UnsignedPluginPackageException exception) {
+            return ActResult.refused(422, exception.getMessage(), "plugin.package_unsigned");
         } catch (SecurityException exception) {
-            return ActResult.refused(422, exception.getMessage(), "plugin.package_missing");
+            return ActResult.refused(422, exception.getMessage(), "plugin.package_untrusted");
         }
         JsonNode descriptor;
         try {

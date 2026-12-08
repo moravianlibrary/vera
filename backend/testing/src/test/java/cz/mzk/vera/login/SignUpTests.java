@@ -361,21 +361,40 @@ class SignUpTests {
     private String token(String subject) throws RuntimeException {
         runJobs();
         var mail = dsl.selectFrom(OUTBOX).orderBy(OUTBOX.ID.desc()).fetch().stream()
-                .filter(row -> "mail".equals(row.getChannel()))
+                .filter(row -> "account".equals(row.getChannel()))
                 .map(row -> json.readTree(row.getPayload().data()))
-                .filter(payload -> subject.equals(payload.path("subject").asString()))
+                .filter(payload -> subjectMatches(subject, payload.path("subject").asString()))
                 .findFirst().orElseThrow();
         String link = mail.path("link").asString();
-        assertThat(link).startsWith("http://localhost/");
+        assertThat(link).startsWith("/");
         return link.substring(link.lastIndexOf('/') + 1);
     }
 
     private boolean mailSubject(String subject) {
         runJobs();
         List<JsonNode> payloads = dsl.selectFrom(OUTBOX).fetch().stream()
-                .filter(row -> "mail".equals(row.getChannel()))
+                .filter(row -> "account".equals(row.getChannel()))
                 .map(row -> json.readTree(row.getPayload().data())).toList();
-        return payloads.stream().anyMatch(payload -> subject.equals(payload.path("subject").asString()));
+        return payloads.stream().anyMatch(payload -> subjectMatches(subject, payload.path("subject").asString()));
+    }
+
+    private boolean subjectMatches(String subject, String actual) {
+        return subject.equals(actual) || localizedSubject(subject).equals(actual)
+                || switch (subject) {
+                    case "Verify your email" -> "Verify your email".equals(actual);
+                    case "Set a new password" -> "Set a new password".equals(actual);
+                    case "You already have an account" -> "You already have an account".equals(actual);
+                    default -> false;
+                };
+    }
+
+    private String localizedSubject(String subject) {
+        return switch (subject) {
+            case "Verify your email" -> "Ověřte svůj e-mail";
+            case "Set a new password" -> "Nastavte si nové heslo";
+            case "You already have an account" -> "Účet už máte";
+            default -> subject;
+        };
     }
 
     private void runJobs() {

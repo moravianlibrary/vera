@@ -79,76 +79,84 @@ public class HookMatchJob implements JobKind<JsonNode> {
                         return;
                     }
                     Instant at = event.getOccurredAt().toInstant();
-                    String recipient = hook.getRecipient();
+                    List<String> recipients = List.of(hook.getRecipient());
                     if (hook.getRecipientPreference() != null) {
-                        if (!"request".equals(event.getSubjectKind())) {
+                        if (!"request".equals(event.getSubjectKind())
+                                && !"iteration".equals(event.getSubjectKind())) {
                             return;
                         }
-                        Record requester = tx.select(USERS.EMAIL).from(REQUESTS)
-                                .join(USERS).on(USERS.ID.eq(REQUESTS.REQUESTER_ID))
-                                .where(REQUESTS.ID.eq(event.getSubjectId())).fetchOne();
-                        if (requester == null || requester.get(USERS.EMAIL) == null) {
-                            return;
+                        if ("request".equals(event.getSubjectKind())) {
+                            recipients = tx.selectDistinct(USERS.EMAIL).from(REQUESTS)
+                                    .join(USERS).on(USERS.ID.eq(REQUESTS.REQUESTER_ID))
+                                    .where(REQUESTS.ID.eq(event.getSubjectId()))
+                                    .and(USERS.EMAIL.isNotNull()).fetch(USERS.EMAIL);
+                        } else {
+                            recipients = tx.selectDistinct(USERS.EMAIL).from(REQUESTS)
+                                    .join(USERS).on(USERS.ID.eq(REQUESTS.REQUESTER_ID))
+                                    .where(REQUESTS.ITERATION_ID.eq(event.getSubjectId())
+                                            .or(REQUESTS.TRACKS_ITERATION_ID.eq(event.getSubjectId())))
+                                    .and(USERS.EMAIL.isNotNull()).fetch(USERS.EMAIL);
                         }
-                        recipient = requester.get(USERS.EMAIL);
                     }
-                    JsonNode eventCodes = json.valueToTree(List.of(event.getCode()));
-                    JsonNode eventIds = json.valueToTree(List.of(eventId));
-                    JsonNode subjects = json.valueToTree(List.of(event.getSubjectId()));
-                    String publicText = event.getCode() + ": " + event.getSubjectId();
-                    JsonNode batch = hook.getBatch() == null ? null : json.readTree(hook.getBatch().data());
-                    Record pending = batch == null ? null : pendingDelivery(tx, hook.getId(), recipient, batch, at);
-                    String id;
-                    Instant sendAt;
-                    Instant firstAt;
-                    if (pending != null) {
-                        id = pending.get(HOOK_DELIVERIES.ID);
-                        firstAt = pending.get(HOOK_DELIVERIES.FIRST_AT).toInstant();
-                        JsonNode priorEvents = json.readTree(pending.get(HOOK_DELIVERIES.EVENTS).data());
-                        JsonNode priorEventIds = json.readTree(pending.get(HOOK_DELIVERIES.EVENT_IDS).data());
-                        JsonNode priorSubjects = json.readTree(pending.get(HOOK_DELIVERIES.SUBJECTS).data());
-                        List<JsonNode> eventsInBatch = concatenate(priorEvents, eventCodes);
-                        List<JsonNode> idsInBatch = concatenate(priorEventIds, eventIds);
-                        List<JsonNode> subjectsInBatch = concatenate(priorSubjects, subjects);
-                        Instant quietGap = at.plusSeconds(batch.path("waitMinutes").asLong() * 60);
-                        Instant maximum = firstAt.plusSeconds(batch.path("maxMinutes").asLong() * 60);
-                        sendAt = quietGap.isBefore(maximum) ? quietGap : maximum;
-                        tx.update(HOOK_DELIVERIES).set(HOOK_DELIVERIES.EVENTS,
-                                        JSONB.valueOf(json.writeValueAsString(eventsInBatch)))
-                                .set(HOOK_DELIVERIES.EVENT_IDS,
-                                        JSONB.valueOf(json.writeValueAsString(idsInBatch)))
-                                .set(HOOK_DELIVERIES.SUBJECTS,
-                                        JSONB.valueOf(json.writeValueAsString(subjectsInBatch)))
-                                .set(HOOK_DELIVERIES.PUBLIC_TEXT, pending.get(HOOK_DELIVERIES.PUBLIC_TEXT)
-                                        + "\n" + publicText)
+                    for (String recipient : recipients) {
+                        JsonNode eventCodes = json.valueToTree(List.of(event.getCode()));
+                        JsonNode eventIds = json.valueToTree(List.of(eventId));
+                        JsonNode subjects = json.valueToTree(List.of(event.getSubjectId()));
+                        String publicText = event.getCode() + ": " + event.getSubjectId();
+                        JsonNode batch = hook.getBatch() == null ? null : json.readTree(hook.getBatch().data());
+                        Record pending = batch == null ? null : pendingDelivery(tx, hook.getId(), recipient, batch, at);
+                        String id;
+                        Instant sendAt;
+                        Instant firstAt;
+                        if (pending != null) {
+                            id = pending.get(HOOK_DELIVERIES.ID);
+                            firstAt = pending.get(HOOK_DELIVERIES.FIRST_AT).toInstant();
+                            JsonNode priorEvents = json.readTree(pending.get(HOOK_DELIVERIES.EVENTS).data());
+                            JsonNode priorEventIds = json.readTree(pending.get(HOOK_DELIVERIES.EVENT_IDS).data());
+                            JsonNode priorSubjects = json.readTree(pending.get(HOOK_DELIVERIES.SUBJECTS).data());
+                            List<JsonNode> eventsInBatch = concatenate(priorEvents, eventCodes);
+                            List<JsonNode> idsInBatch = concatenate(priorEventIds, eventIds);
+                            List<JsonNode> subjectsInBatch = concatenate(priorSubjects, subjects);
+                            Instant quietGap = at.plusSeconds(batch.path("waitMinutes").asLong() * 60);
+                            Instant maximum = firstAt.plusSeconds(batch.path("maxMinutes").asLong() * 60);
+                            sendAt = quietGap.isBefore(maximum) ? quietGap : maximum;
+                            tx.update(HOOK_DELIVERIES).set(HOOK_DELIVERIES.EVENTS,
+                                            JSONB.valueOf(json.writeValueAsString(eventsInBatch)))
+                                    .set(HOOK_DELIVERIES.EVENT_IDS,
+                                            JSONB.valueOf(json.writeValueAsString(idsInBatch)))
+                                    .set(HOOK_DELIVERIES.SUBJECTS,
+                                            JSONB.valueOf(json.writeValueAsString(subjectsInBatch)))
+                                    .set(HOOK_DELIVERIES.PUBLIC_TEXT, pending.get(HOOK_DELIVERIES.PUBLIC_TEXT)
+                                            + "\n" + publicText)
+                                    .set(HOOK_DELIVERIES.LAST_AT, at.atOffset(ZoneOffset.UTC))
+                                    .set(HOOK_DELIVERIES.SEND_AT, sendAt.atOffset(ZoneOffset.UTC))
+                                    .where(HOOK_DELIVERIES.ID.eq(id)).execute();
+                        } else {
+                            id = Ids.next();
+                            firstAt = at;
+                            sendAt = batch == null ? at
+                                    : at.plusSeconds(Math.min(batch.path("waitMinutes").asLong(),
+                                            batch.path("maxMinutes").asLong()) * 60);
+                        tx.insertInto(HOOK_DELIVERIES)
+                                .set(HOOK_DELIVERIES.ID, id)
+                                .set(HOOK_DELIVERIES.HOOK_ID, hook.getId())
+                                .set(HOOK_DELIVERIES.RECIPIENT, recipient)
+                                .set(HOOK_DELIVERIES.SUBJECTS, JSONB.valueOf(json.writeValueAsString(subjects)))
+                                .set(HOOK_DELIVERIES.EVENTS, JSONB.valueOf(json.writeValueAsString(eventCodes)))
+                                .set(HOOK_DELIVERIES.EVENT_IDS, JSONB.valueOf(json.writeValueAsString(eventIds)))
+                                .set(HOOK_DELIVERIES.PUBLIC_TEXT, publicText)
+                                .set(HOOK_DELIVERIES.STATE, "waiting")
+                                .set(HOOK_DELIVERIES.FIRST_AT, firstAt.atOffset(ZoneOffset.UTC))
                                 .set(HOOK_DELIVERIES.LAST_AT, at.atOffset(ZoneOffset.UTC))
                                 .set(HOOK_DELIVERIES.SEND_AT, sendAt.atOffset(ZoneOffset.UTC))
-                                .where(HOOK_DELIVERIES.ID.eq(id)).execute();
-                    } else {
-                        id = Ids.next();
-                        firstAt = at;
-                        sendAt = batch == null ? at
-                                : at.plusSeconds(Math.min(batch.path("waitMinutes").asLong(),
-                                        batch.path("maxMinutes").asLong()) * 60);
-                    tx.insertInto(HOOK_DELIVERIES)
-                            .set(HOOK_DELIVERIES.ID, id)
-                            .set(HOOK_DELIVERIES.HOOK_ID, hook.getId())
-                            .set(HOOK_DELIVERIES.RECIPIENT, recipient)
-                            .set(HOOK_DELIVERIES.SUBJECTS, JSONB.valueOf(json.writeValueAsString(subjects)))
-                            .set(HOOK_DELIVERIES.EVENTS, JSONB.valueOf(json.writeValueAsString(eventCodes)))
-                            .set(HOOK_DELIVERIES.EVENT_IDS, JSONB.valueOf(json.writeValueAsString(eventIds)))
-                            .set(HOOK_DELIVERIES.PUBLIC_TEXT, publicText)
-                            .set(HOOK_DELIVERIES.STATE, "waiting")
-                            .set(HOOK_DELIVERIES.FIRST_AT, firstAt.atOffset(ZoneOffset.UTC))
-                            .set(HOOK_DELIVERIES.LAST_AT, at.atOffset(ZoneOffset.UTC))
-                            .set(HOOK_DELIVERIES.SEND_AT, sendAt.atOffset(ZoneOffset.UTC))
-                            .set(HOOK_DELIVERIES.ATTEMPTS, 0)
-                            .set(HOOK_DELIVERIES.LAST_ERROR, (String) null)
-                            .set(HOOK_DELIVERIES.POSITION, tx.select(coalesce(max(HOOK_DELIVERIES.POSITION), -1).add(1))
-                                    .from(HOOK_DELIVERIES).fetchOne(0, Integer.class))
-                            .execute();
+                                .set(HOOK_DELIVERIES.ATTEMPTS, 0)
+                                .set(HOOK_DELIVERIES.LAST_ERROR, (String) null)
+                                .set(HOOK_DELIVERIES.POSITION, tx.select(coalesce(max(HOOK_DELIVERIES.POSITION), -1).add(1))
+                                        .from(HOOK_DELIVERIES).fetchOne(0, Integer.class))
+                                .execute();
+                        }
+                        deliveries.add(new DeliveryDue(id, sendAt));
                     }
-                    deliveries.add(new DeliveryDue(id, sendAt));
                 });
         tx.update(HOOK_EVENTS).set(HOOK_EVENTS.MATCHED_AT, clock.instant().atOffset(ZoneOffset.UTC))
                 .where(HOOK_EVENTS.ID.eq(eventId)).execute();

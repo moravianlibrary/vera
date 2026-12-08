@@ -38,6 +38,15 @@ portal's button linking to `/ask`.
 
 ## Done
 
+### Built, 2026-12-08
+
+- **L125a:** the 1.0.0 guide review found that administrator-created local accounts had no
+  password link, document-event hooks could not reach askers, VERA's mails omitted records or
+  used English, and production jobs named a seeded user. Local accounts now get reset links,
+  hooks address requesters and iteration askers, account and watchlist mail is localized with
+  records, and catalog rechecks and detected links use real actors. Hook previews, test outcomes,
+  and package signature refusals now describe what happened.
+
 ### Built, 2026-12-07
 
 - **L124:** Roles and request custodies had single-language descriptions, so VERA's own English
@@ -155,6 +164,9 @@ passed on to the API) through an access collector (`files/web-otel.yaml`: a Helm
 before the collector (OBS-who); bare metal has the same, commented, in its nginx.conf.
 
 ### Built, 2026-12-01
+
+- VERA never creates a harvester's agent user; only seeds do, so a real harvester's run fails with
+  "The harvester's agent is not configured." No harvester ships in 1.0.0.
 
 - **L112:** a plugin may check its own configuration when an instance is saved (contract 1.8,
   [PLG-config-check](reference/integrations/plugin-api.md#plg-config-check)): saving refuses 422

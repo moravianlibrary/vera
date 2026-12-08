@@ -82,6 +82,31 @@ class HookTests {
     }
 
     @Test
+    void channelTestReportsAnswerRefusalAndUnavailability() throws Exception {
+        String recipient = "hook-test-result@example.test";
+        var answered = testChannel(recipient);
+        assertThat(answered.path("sent").asBoolean()).isTrue();
+        assertThat(answered.path("detail").asString()).isEqualTo("Test delivered");
+        assertThat(answered.path("durationMs").asLong()).isGreaterThanOrEqualTo(0);
+
+        JsonNode seed = seedReader.read("base");
+        ObjectNode rejected = (ObjectNode) seed.deepCopy();
+        rejected.withObject("faults").withObject("deliveryChannel").putArray("rejectedRecipients").add(recipient);
+        fakeRecords.reset(rejected);
+        var refused = testChannel(recipient);
+        assertThat(refused.path("sent").asBoolean()).isFalse();
+        assertThat(refused.path("detail").asString()).isEqualTo("Recipient rejected.");
+
+        ObjectNode unavailable = (ObjectNode) seed.deepCopy();
+        unavailable.withObject("faults").withObject("deliveryChannel").putArray("unavailableInstances")
+                .add("00000010-0000-7000-8000-000000000016");
+        fakeRecords.reset(unavailable);
+        var unavailableResult = testChannel(recipient);
+        assertThat(unavailableResult.path("sent").asBoolean()).isFalse();
+        assertThat(unavailableResult.path("detail").asString()).isEqualTo("Delivery channel unavailable.");
+    }
+
+    @Test
     void lifecycleAndDeliveryActsMatchTheRecordingAndWriteConfigurationAudit() throws Exception {
         runScenario("admin-hook-lifecycle-and-delivery-actions");
         assertThat(auditCodes()).contains("hook.created", "hook.changed", "hook.paused", "hook.resumed",
@@ -332,7 +357,7 @@ class HookTests {
         draft.put("name", "User-addressed hook");
         draft.put("events", List.of("request.declined"));
         draft.put("conditions", Map.of());
-        draft.put("channelId", "00000010-0000-7000-8000-000000000017");
+        draft.put("channelId", "00000010-0000-7000-8000-000000000016");
         draft.put("recipient", "ignored@example.test");
         draft.put("message", "");
         draft.put("batch", null);
@@ -350,9 +375,59 @@ class HookTests {
     }
 
     @Test
+    void publishedIterationAddressesDistinctAskersByTheirEmailAndRespectsEachPreference() {
+        String iterationId = dsl.select(cz.mzk.vera.db.tables.Tables.ITERATIONS.ID)
+                .from(cz.mzk.vera.db.tables.Tables.ITERATIONS).orderBy(cz.mzk.vera.db.tables.Tables.ITERATIONS.ID)
+                .limit(1).fetchOne(cz.mzk.vera.db.tables.Tables.ITERATIONS.ID);
+        List<Map<String, Object>> recipients = jdbc.queryForList("SELECT id,email FROM users WHERE email IS NOT NULL ORDER BY id LIMIT 2");
+        assertThat(recipients).hasSize(2);
+        String firstUser = recipients.get(0).get("id").toString();
+        String secondUser = recipients.get(1).get("id").toString();
+        String approvedRequest = jdbc.queryForObject("SELECT id FROM requests ORDER BY id LIMIT 1", String.class);
+        String duplicateRequest = jdbc.queryForObject("SELECT id FROM requests WHERE id<>? ORDER BY id LIMIT 1",
+                String.class, approvedRequest);
+        jdbc.update("UPDATE requests SET requester_id=?,iteration_id=?,tracks_iteration_id=NULL WHERE id=?",
+                firstUser, iterationId, approvedRequest);
+        jdbc.update("UPDATE requests SET requester_id=?,decision='Duplicate',iteration_relation='Tracks',iteration_id=NULL,tracks_iteration_id=? WHERE id=?",
+                secondUser, iterationId, duplicateRequest);
+        String noEmailUser = jdbc.queryForObject("SELECT id FROM users WHERE email IS NULL ORDER BY id LIMIT 1", String.class);
+        String noEmailRequest = jdbc.queryForObject("SELECT id FROM requests WHERE id NOT IN (?,?) ORDER BY id LIMIT 1",
+                String.class, approvedRequest, duplicateRequest);
+        jdbc.update("UPDATE requests SET requester_id=? WHERE id=?", noEmailUser, noEmailRequest);
+        client.patch().uri("/api/session/settings").header("Cookie", session(secondUser))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("notifications",
+                        Map.of("doNotSend", true, "hooks", Map.of())))
+                .exchange().expectStatus().isOk();
+        Map<String, Object> draft = draft(Map.of());
+        draft.put("name", "Iteration askers");
+        draft.put("events", List.of("iteration.published"));
+        draft.put("channelId", "00000010-0000-7000-8000-000000000016");
+        draft.put("recipient", "ignored@example.test");
+        draft.put("recipientPreference", Map.of("label", "Requests", "defaultEnabled", true));
+        String hookId = client.post().uri("/api/hooks").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
+                .expectBody(JsonNode.class).returnResult().getResponseBody().path("id").asString();
+        events.record(new EventInput(EventCode.ITERATION_PUBLISHED, "iteration", iterationId, null,
+                new EventInput.System(), "hook-iteration-askers-test", clock.instant(),
+                json.readTree("{\"link\":{\"id\":\"" + iterationId + "\",\"url\":\"https://example.test/item\"}}"), null));
+        runJobs();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM hook_deliveries WHERE hook_id=?", Integer.class, hookId))
+                .isEqualTo(2);
+        assertThat(jdbc.queryForList("SELECT state FROM hook_deliveries WHERE hook_id=? ORDER BY recipient", String.class, hookId))
+                .containsExactlyInAnyOrder("sent", "suppressed");
+    }
+
+    @Test
     void userAddressedHookEnvelopeCarriesItsStoredAbsoluteManageLink() throws Exception {
-        Map<String, Object> request = jdbc.queryForMap("SELECT id FROM requests ORDER BY id LIMIT 1");
+        Map<String, Object> request = jdbc.queryForMap("SELECT r.id, r.requester_id FROM requests r JOIN users u ON u.id=r.requester_id "
+                + "WHERE u.email IS NOT NULL ORDER BY r.id LIMIT 1");
         String requestId = request.get("id").toString();
+        client.patch().uri("/api/session/settings").header("Cookie", session(request.get("requester_id").toString()))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("notifications",
+                        Map.of("doNotSend", false, "noHookEmail", false, "hooks", Map.of())))
+                .exchange().expectStatus().isOk();
+        jdbc.update("UPDATE user_settings SET settings=settings || '{\"language\":\"en\"}'::jsonb WHERE user_id=?",
+                request.get("requester_id").toString());
         Map<String, Object> draft = new LinkedHashMap<>();
         draft.put("name", "User-addressed hook link");
         draft.put("events", List.of("request.declined"));
@@ -373,6 +448,8 @@ class HookTests {
         String url = jdbc.queryForObject("SELECT payload->>'manageUrl' FROM outbox WHERE recipient=(SELECT recipient FROM hook_deliveries WHERE hook_id=?)",
                 String.class, hookId);
         assertThat(url).startsWith("http://localhost").contains("/email-notifications/");
+        assertThat(jdbc.queryForObject("SELECT payload->>'manageLabel' FROM outbox WHERE recipient=(SELECT recipient FROM hook_deliveries WHERE hook_id=?)",
+                String.class, hookId)).isEqualTo("Manage notifications");
         assertThat(jdbc.queryForObject("SELECT manage_notifications_url FROM hook_deliveries WHERE hook_id=?",
                 String.class, hookId)).isEqualTo(url);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM notification_tokens WHERE hook_id=?", Integer.class,
@@ -434,6 +511,12 @@ class HookTests {
             assertThat(response.getStatus().value()).as(name + " " + path).isEqualTo(call.path("status").asInt());
             if (call.has("body")) {
                 JsonNode actual = mapper.readTree(response.getResponseBody());
+                if ("/api/hooks/test".equals(path)) {
+                    assertThat(actual.path("durationMs").isNumber()).isTrue();
+                    assertThat(actual.path("durationMs").asLong()).isGreaterThanOrEqualTo(0);
+                    ((ObjectNode) actual).remove("durationMs");
+                    ((ObjectNode) call.path("body")).remove("durationMs");
+                }
                 assertRecording(call.path("body"), actual, name + " " + path);
             }
             if (call.has("code")) {
@@ -484,6 +567,15 @@ class HookTests {
     private java.util.List<String> auditCodes() {
         return jdbc.query("SELECT record->>'code' FROM audit_outbox ORDER BY id",
                 (row, index) -> row.getString(1));
+    }
+
+    private JsonNode testChannel(String recipient) {
+        Map<String, Object> draft = draft(Map.of());
+        draft.put("channelId", "00000010-0000-7000-8000-000000000016");
+        draft.put("recipient", recipient);
+        return client.post().uri("/api/hooks/test").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft).exchange().expectStatus().isOk()
+                .expectBody(JsonNode.class).returnResult().getResponseBody();
     }
 
     private void runJobs() {

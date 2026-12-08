@@ -4,6 +4,10 @@ import cz.mzk.vera.ids.Ids;
 import static cz.mzk.vera.db.tables.Tables.HOOK_ATTEMPTS;
 import static cz.mzk.vera.db.tables.Tables.HOOK_DELIVERIES;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
+import static cz.mzk.vera.db.tables.Tables.REQUESTS;
+import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
+import static cz.mzk.vera.db.tables.Tables.RUNS;
+import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static org.jooq.impl.DSL.coalesce;
@@ -295,8 +299,10 @@ class HooksController {
                 .filter(entry -> text(body, "channelId").equals(entry.get("id")))
                 .findFirst().orElseThrow();
         String event = body.path("events").get(0).asString();
-        String subject = event.startsWith("run.") ? "00000013-0000-7000-8000-000000009897" : event.startsWith("list.") ? "00000015-0000-7000-8000-000002026015"
-                : event.startsWith("request.") ? "00000017-0000-7000-8000-000000000021" : "00000018-0000-7000-8000-000000000007";
+        String subject = event.startsWith("run.") ? dsl.select(RUNS.ID).from(RUNS).orderBy(RUNS.ID.desc()).limit(1).fetchOne(RUNS.ID)
+                : event.startsWith("list.") ? dsl.select(DIGITIZATION_LISTS.ID).from(DIGITIZATION_LISTS).orderBy(DIGITIZATION_LISTS.ID.desc()).limit(1).fetchOne(DIGITIZATION_LISTS.ID)
+                : event.startsWith("request.") ? dsl.select(REQUESTS.ID).from(REQUESTS).orderBy(REQUESTS.ID.desc()).limit(1).fetchOne(REQUESTS.ID)
+                : dsl.select(ITERATIONS.ID).from(ITERATIONS).orderBy(ITERATIONS.ID.desc()).limit(1).fetchOne(ITERATIONS.ID);
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("channel", channel);
         response.put("recipient", text(body, "recipient"));
@@ -318,17 +324,19 @@ class HooksController {
         String recipient = text(body, "recipient");
         PluginOutcome<TestAnswer> outcome = pluginCalls.call(channelId, DeliveryChannel.class, "test",
                 (channel, context) -> channel.test(context, new TestInput(recipient)));
-        boolean sent = outcome instanceof PluginOutcome.Answered<TestAnswer> answered
-                && answered.answer().sent() && !recipient.contains("ops.internal");
+        boolean sent = outcome instanceof PluginOutcome.Answered<TestAnswer> answered && answered.answer().sent();
         response.put("sent", sent);
-        response.put("detail", sent ? "Test delivered" : "connect ETIMEDOUT ops.internal:443");
-        response.put("durationMs", sent ? 212 : 0);
+        response.put("detail", outcome instanceof PluginOutcome.Answered<?> ? (sent ? "Test delivered" : "The channel did not send the test.")
+                : outcome instanceof PluginOutcome.Refused<?> refused ? refused.message()
+                : ((PluginOutcome.Unavailable<?>) outcome).detail());
+        response.put("durationMs", outcome instanceof PluginOutcome.Answered<TestAnswer> answered
+                ? answered.answer().elapsedMs() : 0);
         return ResponseEntity.ok(response);
     }
 
     private String previewText(String template, String event, String subject) {
         if (template.isEmpty()) {
-            return event + ": " + subject;
+            return subject == null ? "Sample" : event + ": " + subject;
         }
         Map<String, String> values = Map.of("title", "Sample title", "decision", "approved",
                 "public_text", "The request was approved", "link", "https://vera.example/record",

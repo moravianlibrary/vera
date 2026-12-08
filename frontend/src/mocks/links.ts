@@ -1,5 +1,5 @@
 // Where a reader opens the scan. Link instances read what was typed; people add, replace, remove
-// and choose a primary from the set; a Publication detector only adds as its agent, never twice
+// and choose a primary from the set; a Publication detector only adds as its instance, never twice
 // the same address.
 
 import { newId } from "@vera/contract/ids";
@@ -10,8 +10,6 @@ import { recordHookEvent } from "@/mocks/hooks";
 import { replaceIteration, writeLog } from "@/mocks/mutations";
 import { enabledInstancesOf, implementationOf } from "@/mocks/plugin-instances";
 
-export const publicationDetectorAgentId = "00000002-0000-7000-8000-000000000003";
-// The Publication detector acts as its agent, not as the curator who digitized the item.
 const pidPattern = /uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
 function isWebAddress(typed: string): boolean {
@@ -91,7 +89,7 @@ function storedLink(
   return {
     id,
     ...link,
-    setBy: actor.kind === "user" ? actor.userId : publicationDetectorAgentId,
+    setBy: actor.kind === "user" ? actor.userId : null,
     setAt: new Date().toISOString(),
     isPrimary,
   };
@@ -134,7 +132,7 @@ export function replaceLink(
         ? {
             ...candidate,
             ...link,
-            setBy: actor.kind === "user" ? actor.userId : publicationDetectorAgentId,
+            setBy: actor.kind === "user" ? actor.userId : null,
             setAt: new Date().toISOString(),
           }
         : candidate,
@@ -230,7 +228,7 @@ export function detectPublications(instanceId: string): Iteration[] {
     const canonical = canonicalLinkOf(pidOf(iteration));
     if (canonical === null || iteration.links.some((link) => link.url === canonical.url)) continue;
     const link = { ...canonical, instanceId };
-    found.push(addLink(iteration, link, { kind: "user", userId: publicationDetectorAgentId }));
+    found.push(addLink(iteration, link, { kind: "system" }));
   }
   return found;
 }

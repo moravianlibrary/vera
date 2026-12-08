@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - The page behind a notification's manage link no longer says it changes only hook emails: it
   also turns off watchlist channels and a watchlist's notifications.
+- Hooks reach askers on document events, local accounts get a set-password link, and VERA's mails
+  use the recipient's language; watchlist mail includes a subject and its records. Hook tests show
+  the channel's result, untrusted package refusals say so, and catalog rechecks and detected links
+  no longer name a user that does not exist.
 - The ClickHouse retention Job is named after what it runs: under Argo CD every version rendered
   the same name, and a changed Job could not be applied.
 

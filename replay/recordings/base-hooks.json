@@ -452,7 +452,7 @@
             },
             "recipient": "#digitalizace",
             "event": "run.failed",
-            "sampleSubject": "00000013-0000-7000-8000-000000009897",
+            "sampleSubject": "00000013-0000-7000-8000-000000009916",
             "publicText": "Sample task failed: A public error summary"
           },
           "requestBody": {
@@ -479,7 +479,7 @@
           "body": {
             "sent": true,
             "detail": "Test delivered",
-            "durationMs": 212
+            "durationMs": 0
           },
           "requestBody": {
             "name": "Recording hook",

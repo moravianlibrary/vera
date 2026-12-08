@@ -116,14 +116,54 @@ class AccessUsersTests {
     @Test
     void ACT_local_account_creates_a_local_account_with_deduplicated_roles() throws Exception {
         var result = post("/api/access/users", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Hana Malá", "username", "hmala",
-                "email", "", "roleIds", List.of("reader", "reader")));
+                "email", "hana@example.org", "roleIds", List.of("reader", "reader")));
         assertThat(result.getStatus().value()).isEqualTo(200);
         JsonNode user = body(result);
         assertThat(user.path("identities").get(0).path("lastLoginAt").isNull()).isTrue();
         assertThat(user.path("handRoleIds").toString()).isEqualTo("[\"reader\"]");
+        assertThat(user.path("passwordLink").asString()).isEqualTo("sent");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox WHERE channel='account'", Integer.class)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT payload::text FROM outbox WHERE channel='account'", String.class))
+                .contains("reset-password/");
         assertAudit("user.created");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM local_passwords WHERE username='hmala'", Integer.class))
                 .isZero();
+    }
+
+    @Test
+    void ACT_local_account_mailUsesTheCreatingRequestLanguage() throws Exception {
+        for (String language : List.of("cs", "en")) {
+            String username = "lang-" + language;
+            var result = client.post().uri("/api/access/users")
+                    .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                    .header("Accept-Language", language).contentType(MediaType.APPLICATION_JSON)
+                    .body(Map.of("name", "Hana", "username", username,
+                            "email", username + "@example.org", "roleIds", List.of("reader")))
+                    .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+            assertThat(result.path("passwordLink").asString()).isEqualTo("sent");
+            JsonNode payload = json.readTree(jdbc.queryForObject("SELECT payload::text FROM outbox WHERE channel='account' "
+                    + "ORDER BY id DESC LIMIT 1", String.class));
+            assertThat(payload.path("subject").asString()).isEqualTo(language.equals("cs")
+                    ? "Nastavte si heslo do VERA" : "Set your VERA password");
+        }
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox WHERE channel='account'", Integer.class)).isEqualTo(2);
+    }
+
+    @Test
+    void ACT_local_account_is_created_without_mail_channel() throws Exception {
+        jdbc.update("UPDATE plugin_instances SET is_enabled=false WHERE id='00000010-0000-7000-8000-000000000016'");
+        var result = post("/api/access/users", session("00000001-0000-7000-8000-000000000003"),
+                Map.of("name", "Hana", "username", "no-mail", "email", "hana@example.org", "roleIds", List.of()));
+        assertThat(result.getStatus().value()).isEqualTo(200);
+        assertThat(body(result).path("passwordLink").asString()).isEqualTo("no_mail");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM outbox WHERE channel='account'", Integer.class)).isZero();
+    }
+
+    @Test
+    void ACT_local_account_requires_email() {
+        assertProblem(post("/api/access/users", session("00000001-0000-7000-8000-000000000003"),
+                Map.of("name", "Hana", "username", "no-email", "email", "", "roleIds", List.of())),
+                422, "access.email_required");
     }
 
     @Test
@@ -143,7 +183,7 @@ class AccessUsersTests {
     @Test
     void ACT_local_account_refuses_an_unknown_role() {
         assertProblem(post("/api/access/users", session("00000001-0000-7000-8000-000000000003"), Map.of("name", "Hana", "username", "unknown-role",
-                "email", "", "roleIds", List.of("missing"))), 404, "not_found");
+                "email", "hana@example.org", "roleIds", List.of("missing"))), 404, "not_found");
     }
 
     @Test
@@ -315,7 +355,7 @@ class AccessUsersTests {
     }
 
     private Map<String, Object> localAccount(String username) {
-        return Map.of("name", "Hana", "username", username, "email", "", "roleIds", List.of());
+        return Map.of("name", "Hana", "username", username, "email", "hana@example.org", "roleIds", List.of());
     }
 
     private Map<String, Object> nullBody(String key) {

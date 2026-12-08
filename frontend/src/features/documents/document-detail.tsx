@@ -599,7 +599,10 @@ function DigitizationCard({
                       : (pluginInstances.find((instance) => instance.id === link.instanceId)
                           ?.name ?? i18n.t("detail.plugin", { ns: "documents" }))}
                     {" · "}
-                    {nameOf(link.setBy)}
+                    {link.setBy === null
+                      ? (pluginInstances.find((instance) => instance.id === link.instanceId)
+                          ?.name ?? link.instanceId)
+                      : nameOf(link.setBy)}
                     {" · "}
                     {formatLongDay(link.setAt)}
                   </Muted>

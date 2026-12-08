@@ -116,10 +116,10 @@ history stay.
 #### ACCESS-local-account
 
 An admin creates a local account for somebody with no institutional account: a name, a
-username unique among local accounts, an optional email, and roles set by hand. This works only
-while a local-accounts Identity instance is enabled. While its sign-up is on, a person may also
-create their own ([ACCESS-sign-up](#access-sign-up)). Everyone else appears at their first
-login.
+username unique among local accounts, a required email, and roles set by hand. VERA sends that
+email a link to set a password. This works only while a local-accounts Identity instance is
+enabled. While its sign-up is on, a person may also create their own ([ACCESS-sign-up](#access-sign-up)).
+Everyone else appears at their first login.
 
 #### ACCESS-sign-up
 

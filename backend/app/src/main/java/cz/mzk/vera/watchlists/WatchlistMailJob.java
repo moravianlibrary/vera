@@ -5,10 +5,17 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_MAIL_WINDOWS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.REQUESTS;
+import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
+import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
+import static cz.mzk.vera.db.tables.Tables.RUNS;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.account.NotificationLinks;
+import cz.mzk.vera.account.NotificationLabels;
 import cz.mzk.vera.account.IdentityClaims;
+import cz.mzk.vera.web.PublicUrl;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
@@ -22,6 +29,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Record;
@@ -41,10 +50,11 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
     private final IdentityClaims claims;
     private final PluginCalls calls;
     private final NotificationLinks links;
+    private final PublicUrl publicUrl;
 
     public WatchlistMailJob(DSLContext dsl, Clock clock, JsonMapper json, WatchlistQueries queries,
             AccountQueries account, IdentityClaims claims, PluginCalls calls,
-            NotificationLinks links) {
+            NotificationLinks links, PublicUrl publicUrl) {
         this.dsl = dsl;
         this.clock = clock;
         this.json = json;
@@ -53,6 +63,7 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
         this.claims = claims;
         this.calls = calls;
         this.links = links;
+        this.publicUrl = publicUrl;
     }
 
     @Override
@@ -129,6 +140,11 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
             payload.put("sentAt", now.toString());
             payload.put("records", new ArrayList<>(grouped.values()));
             payload.put("manageUrl", links.issue(dsl, userId, null, null));
+            String language = account.settings(userId).path("language").asString("cs");
+            boolean english = "en".equals(language);
+            payload.put("subject", english ? "New in your watchlists" : "Novinky ve vašich pohledech");
+            payload.put("manageLabel", NotificationLabels.manage(language));
+            payload.put("text", watchlistText(grouped, byId, english));
             PluginOutcome<?> outcome = calls.call(channelId, DeliveryChannel.class, "send",
                     (delivery, context) -> delivery.send(context, new SendInput(recipient, payload)));
             if (outcome instanceof PluginOutcome.Answered<?>) {
@@ -241,5 +257,57 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
             }
         }
         return false;
+    }
+
+    private String watchlistText(Map<String, Map<String, Object>> records,
+            Map<String, Map<String, Object>> watchlists, boolean english) {
+        Map<String, List<String>> byWatchlist = new LinkedHashMap<>();
+        String origin = publicUrl.value().replaceAll("/$", "");
+        for (Map<String, Object> record : records.values()) {
+            String view = (String) record.get("view");
+            String id = (String) record.get("recordId");
+            String title = recordTitle(view, id);
+            @SuppressWarnings("unchecked")
+            List<String> ids = (List<String>) record.get("watchlistIds");
+            String route = view + "?id=" + URLEncoder.encode(id, StandardCharsets.UTF_8);
+            for (String watchlistId : ids) {
+                String name = String.valueOf(watchlists.get(watchlistId).get("name"));
+                byWatchlist.computeIfAbsent(name, ignored -> new ArrayList<>())
+                        .add(title + " — " + origin + "/" + route);
+            }
+        }
+        StringBuilder text = new StringBuilder();
+        byWatchlist.forEach((name, titles) -> {
+            if (!text.isEmpty()) text.append("\n\n");
+            text.append(name).append(':');
+            titles.forEach(title -> text.append("\n• ").append(title));
+        });
+        return text.toString();
+    }
+
+    private String recordTitle(String view, String id) {
+        String documentId = switch (view) {
+            case "documents", "my-documents" -> id;
+            case "requests" -> dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS).where(REQUESTS.ID.eq(id))
+                    .fetchOne(REQUESTS.DOCUMENT_ID);
+            case "validations" -> dsl.select(ITERATIONS.DOCUMENT_ID).from(ITERATIONS).where(ITERATIONS.ID.eq(id))
+                    .fetchOne(ITERATIONS.DOCUMENT_ID);
+            default -> null;
+        };
+        if (documentId != null) {
+            String title = dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId))
+                    .fetchOne(DOCUMENTS.TITLE);
+            if (title != null) return title;
+        }
+        if ("lists".equals(view)) {
+            String name = dsl.select(DIGITIZATION_LISTS.NAME).from(DIGITIZATION_LISTS)
+                    .where(DIGITIZATION_LISTS.ID.eq(id)).fetchOne(DIGITIZATION_LISTS.NAME);
+            if (name != null) return name;
+        }
+        if ("tasks".equals(view)) {
+            String name = dsl.select(RUNS.CORE_NAME).from(RUNS).where(RUNS.ID.eq(id)).fetchOne(RUNS.CORE_NAME);
+            if (name != null) return name;
+        }
+        return id;
     }
 }

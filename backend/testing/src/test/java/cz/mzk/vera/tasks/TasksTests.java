@@ -491,10 +491,12 @@ class TasksTests {
         assertThat(first.path("run").path("state").asString()).isEqualTo("Done");
         List<String> linksAfterFirst = jdbc.queryForList("SELECT id FROM iteration_links", String.class);
         assertThat(linksAfterFirst).containsAll(linksBefore).hasSizeGreaterThan(linksBefore.size());
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_links WHERE set_by='00000002-0000-7000-8000-000000000003'", Integer.class))
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_links WHERE set_by IS NULL "
+                + "AND instance_id='00000010-0000-7000-8000-000000000033'", Integer.class))
                 .isGreaterThan(0);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE code IN "
-                + "('iteration.published','iteration.link_added') AND actor->>'userId'='00000002-0000-7000-8000-000000000003'", Integer.class))
+                + "('iteration.published','iteration.link_added') AND actor->>'kind'='system' "
+                + "AND data->'link'->>'instanceId'='00000010-0000-7000-8000-000000000033'", Integer.class))
                 .isGreaterThan(0);
         int linksAfter = linksAfterFirst.size();
 

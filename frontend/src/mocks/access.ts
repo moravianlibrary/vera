@@ -627,7 +627,10 @@ export function restoreUser(session: Session, userId: string): Outcome<AccessUse
 }
 
 // Somebody with no institutional account; everyone else appears at their first login.
-export function createLocalAccount(session: Session, account: LocalAccount): Outcome<AccessUser> {
+export function createLocalAccount(
+  session: Session,
+  account: LocalAccount,
+): Outcome<AccessUser & { passwordLink: "sent" | "no_mail" }> {
   const refusal = guard(session);
   if (refusal !== null) {
     return { refusal };
@@ -654,18 +657,27 @@ export function createLocalAccount(session: Session, account: LocalAccount): Out
     };
   }
 
+  if (!account.email.trim()) {
+    return {
+      refusal: { status: 422, code: "access.email_required", message: "An email is required" },
+    };
+  }
+
   if (account.roleIds.some((roleId) => !database.roles.some((role) => role.id === roleId))) {
     return { refusal: unknownRecord("role") };
   }
 
   return {
-    value: addLocalAccountUser(
-      account.name,
-      account.email,
-      local.id,
-      account.username,
-      account.roleIds,
-    ),
+    value: {
+      ...addLocalAccountUser(
+        account.name,
+        account.email,
+        local.id,
+        account.username,
+        account.roleIds,
+      ),
+      passwordLink: "sent",
+    },
   };
 }
 

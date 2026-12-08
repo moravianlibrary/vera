@@ -118,7 +118,7 @@ public class PluginSignatures {
             throw new SecurityException("Could not verify plugin package signature.", exception);
         }
         if (signer == null) {
-            throw new SecurityException("Plugin package has no signed entries.");
+            throw new UnsignedPluginPackageException();
         }
         String subject = signer.getSubjectX500Principal().getName();
         try {
@@ -131,6 +131,14 @@ public class PluginSignatures {
             throw new SecurityException("Could not read plugin signer subject.", exception);
         }
         return subject;
+    }
+
+    public static final class UnsignedPluginPackageException extends SecurityException {
+        private static final long serialVersionUID = 1L;
+
+        public UnsignedPluginPackageException() {
+            super("Plugin package has no signed entries.");
+        }
     }
 
     private boolean signatureMetadata(String name) {

@@ -386,7 +386,7 @@ export const publicationLinkSchema = z.object({
   id: z.uuid(),
   url: z.url(),
   instanceId: z.uuid().nullable(),
-  setBy: z.uuid(),
+  setBy: z.uuid().nullable(),
   setAt: timestamp,
   isPrimary: z.boolean(),
 });

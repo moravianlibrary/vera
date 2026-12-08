@@ -10,6 +10,9 @@
       "type": "string",
       "format": "uri"
     },
+    "manageLabel": {
+      "type": "string"
+    },
     "hook": {
       "type": "object",
       "properties": {

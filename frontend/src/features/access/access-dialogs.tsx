@@ -465,7 +465,10 @@ export function NewLocalAccountDialog({
       onClose={onClose}
       title={t("dialog.newLocalAccount")}
       description={t("dialog.newLocalAccountDescription")}
-      schema={localAccountSchema}
+      schema={localAccountSchema.refine((account) => account.email.length > 0, {
+        path: ["email"],
+        message: t("refusals:access.email_required"),
+      })}
       defaultValues={{ name: "", username: "", email: "", roleIds: defaultRoleIds }}
       submitLabel={t("dialog.createAccount")}
       fieldOf={(refusal) => (refusal.code === "access.identity_taken" ? "username" : null)}
@@ -479,7 +482,9 @@ export function NewLocalAccountDialog({
               text:
                 held.length === 0
                   ? t("dialog.noRoleUntilGiven")
-                  : t("dialog.holdsRolesSetPassword", { roles: held.map(names.role).join(", ") }),
+                  : result.value.passwordLink === "sent"
+                    ? t("dialog.localAccountLinkSent", { email: result.value.email })
+                    : t("dialog.localAccountNoMail"),
             },
             result.value.id,
           );
@@ -511,9 +516,11 @@ export function NewLocalAccountDialog({
               <Input
                 id={`${id}-email`}
                 placeholder={t("dialog.emailExample")}
+                required
                 {...form.register("email")}
               />
             </Field>
+            <FieldError message={errors.email?.message} />
             <fieldset className="grid">
               <legend className="mb-1 text-sm font-medium">
                 {t("dialog.roles")}{" "}

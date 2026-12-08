@@ -77,7 +77,7 @@ describe("access names editors", () => {
         isOpen
         onClose={vi.fn()}
         index={accessIndex()}
-        source={{ kind: "edit", role }}
+        source={{ kind: "edit", role: { ...role, descriptions: { en: role.descriptions.en } } }}
         onSaved={onSaved}
       />,
     );

@@ -477,11 +477,16 @@ describe("users", () => {
     const user = await createLocalAccount({
       name: "Hana Malá",
       username: "hmala",
-      email: "",
+      email: "hana@example.org",
       roleIds: ["reader"],
     });
 
-    expect(user).toMatchObject({ kind: "person", email: null, handRoleIds: ["reader"] });
+    expect(user).toMatchObject({
+      kind: "person",
+      email: "hana@example.org",
+      handRoleIds: ["reader"],
+      passwordLink: "sent",
+    });
     expect(user.identities).toEqual([
       {
         instanceId: "00000010-0000-7000-8000-000000000024",
@@ -491,7 +496,12 @@ describe("users", () => {
     ]);
     expect(
       await refusalOf(
-        createLocalAccount({ name: "Hana", username: "hmala", email: "", roleIds: [] }),
+        createLocalAccount({
+          name: "Hana",
+          username: "hmala",
+          email: "hana@example.org",
+          roleIds: [],
+        }),
       ),
     ).toMatchObject({ status: 409 });
   });

@@ -218,6 +218,10 @@ class WatchlistsTests {
                 + "AND hook_id IS NULL AND watchlist_id IS NULL", Integer.class,
                 SessionFilter.hashOf(token), "00000001-0000-7000-8000-000000000003")).isEqualTo(1);
         assertThat(payload.path("records").size()).isEqualTo(2);
+        assertThat(payload.path("subject").asString()).isEqualTo("Novinky ve vašich pohledech");
+        assertThat(payload.path("manageLabel").asString()).isEqualTo("Spravovat oznámení");
+        assertThat(payload.path("text").asString()).contains("Lidové noviny")
+                .contains("/documents?id=00000016-0000-7000-8000-000000000001");
         int groupedWatchlists = 0;
         for (JsonNode record : payload.path("records")) {
             if ("00000016-0000-7000-8000-000000000001".equals(record.path("recordId").asString())) {
@@ -225,6 +229,31 @@ class WatchlistsTests {
             }
         }
         assertThat(groupedWatchlists).isEqualTo(2);
+    }
+
+    @Test
+    void mailWindowUsesEnglishSubjectAndManageLabelForAnEnglishUser() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        jdbc.update("INSERT INTO user_settings(user_id,settings) VALUES (?, '{\"language\":\"en\"}'::jsonb) "
+                + "ON CONFLICT (user_id) DO UPDATE SET settings=user_settings.settings || EXCLUDED.settings", userId);
+        String cookie = session(userId);
+        String watchlistId = createDocumentWatchlist(cookie, "English mail", "Lidové");
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isOk();
+        jdbc.update("UPDATE watchlist_viewers SET channels=jsonb_build_object('00000010-0000-7000-8000-000000000016',"
+                + "jsonb_build_object('isOn',true)) WHERE user_id=? AND watchlist_id=?", userId, watchlistId);
+        OffsetDateTime now = currentTime();
+        insertEntry(userId, watchlistId, "00000016-0000-7000-8000-000000000001", now.minusMinutes(1));
+        jdbc.update("INSERT INTO watchlist_mail_windows (id,user_id,send_at,state) VALUES (?,?,?,'waiting')",
+                "00000026-0000-7000-8000-000000000006", userId, now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.mail", now.minusSeconds(1).toInstant(),
+                Map.of("windowId", "00000026-0000-7000-8000-000000000006"));
+        runJobs();
+        JsonNode payload = jdbc.queryForObject("SELECT payload FROM outbox LIMIT 1", (rs, row) -> json.readTree(rs.getString(1)));
+        assertThat(payload.path("subject").asString()).isEqualTo("New in your watchlists");
+        assertThat(payload.path("manageLabel").asString()).isEqualTo("Manage notifications");
+        assertThat(payload.path("text").asString()).contains("Lidové noviny")
+                .contains("/documents?id=00000016-0000-7000-8000-000000000001");
     }
 
     @Test

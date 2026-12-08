@@ -22,6 +22,7 @@ import tools.jackson.databind.json.JsonMapper;
 import java.util.UUID;
 import cz.mzk.vera.login.IdentityInstances;
 import cz.mzk.vera.login.LoginCommands;
+import cz.mzk.vera.login.SignUpCommands;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.ids.Ids;
@@ -51,11 +52,12 @@ public class AccessUserCommands {
     private final HeldAccessQueries heldAccess;
     private final IdentityInstances instances;
     private final LoginCommands loginCommands;
+    private final SignUpCommands signUpCommands;
     private final JsonMapper json;
 
     public AccessUserCommands(DSLContext dsl, Clock clock, EventRecorder events,
             AccessQueries users, AccessManagerQueries managers, HeldAccessQueries heldAccess,
-            IdentityInstances instances, LoginCommands loginCommands, JsonMapper json) {
+            IdentityInstances instances, LoginCommands loginCommands, SignUpCommands signUpCommands, JsonMapper json) {
         this.dsl = dsl;
         this.clock = clock;
         this.events = events;
@@ -64,6 +66,7 @@ public class AccessUserCommands {
         this.heldAccess = heldAccess;
         this.instances = instances;
         this.loginCommands = loginCommands;
+        this.signUpCommands = signUpCommands;
         this.json = json;
     }
 
@@ -72,6 +75,9 @@ public class AccessUserCommands {
         String instanceId = instances.firstLocalAccounts();
         if (instanceId == null) {
             return ActResult.refused(422, "Local accounts are switched off", "access.local_accounts_off");
+        }
+        if (caller != null && (body.email() == null || body.email().isBlank())) {
+            return ActResult.refused(422, "An email is required", "access.email_required");
         }
         if (dsl.fetchExists(dsl.selectOne().from(USER_IDENTITIES)
                 .where(USER_IDENTITIES.INSTANCE_ID.eq(instanceId))
@@ -113,7 +119,10 @@ public class AccessUserCommands {
         } else {
             events.recordAct(EventCode.USER_CREATED, "user", userId, caller, changes, clock.instant());
         }
-        return ActResult.ok(users.user(userId));
+        Map<String, Object> result = new LinkedHashMap<>(users.user(userId));
+        result.put("passwordLink", caller == null ? "no_mail"
+                : signUpCommands.sendSetPassword(instanceId, userId, body.email()) ? "sent" : "no_mail");
+        return ActResult.ok(result);
     }
 
     @Transactional
