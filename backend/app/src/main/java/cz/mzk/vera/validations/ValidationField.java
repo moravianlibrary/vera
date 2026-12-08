@@ -145,8 +145,11 @@ enum ValidationField {
                 pairs.add(DSL.row(inline(category.id()), inline(ancestor), inline(ordinal++)));
             }
         }
+        // With no categories the lineage is empty; its placeholder ids must still cast to uuid, as
+        // PostgreSQL folds the join's cast before it sees that no row exists.
+        String emptyUuid = "00000000-0000-7000-8000-000000000000";
         Table<?> lineage = pairs.isEmpty()
-                ? dsl.select(inline("", String.class), inline("", String.class), inline(0))
+                ? dsl.select(inline(emptyUuid, String.class), inline(emptyUuid, String.class), inline(0))
                         .where(DSL.falseCondition())
                         .asTable("validation_category_lineage", "category_id", "ancestor_id", "ordinal")
                 : DSL.values(pairs.toArray(Row3[]::new))
