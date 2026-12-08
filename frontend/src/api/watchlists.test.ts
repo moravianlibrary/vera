@@ -158,7 +158,7 @@ describe("listWatchlists", () => {
           .flatMap((mail) => mail.records)
           .some((record) => record.watchlistIds.includes(watchlist.id)),
       ).toBe(false);
-      expect(watchlistMailOutbox.at(-1)?.manageUrl).toBe("/preferences/watchlists");
+      expect(watchlistMailOutbox.at(-1)?.manageUrl).toMatch(/^\/email-notifications\/[0-9a-f-]+$/);
       database.documents[1] = { ...second, title: `${second.title} mail-entry-unique` };
       await listWatchlists("documents");
       await markWatchlistSeen(watchlist.id);

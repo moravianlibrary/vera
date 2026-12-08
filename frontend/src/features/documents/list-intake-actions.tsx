@@ -162,12 +162,12 @@ export function ListIntakeItems({
               {lists.isError ? (
                 <QueryError
                   failure={{
-                    text: t("listsPage.loadFailure", { ns: "lists" }),
+                    text: t("lists:listsPage.loadFailure"),
                     onRetry: lists.refetch,
                   }}
                 />
               ) : lists.isLoading ? (
-                t("listRows.loading", { ns: "lists" })
+                t("lists:listRows.loading")
               ) : (
                 t("selection.noListsMatch")
               )}
