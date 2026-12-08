@@ -10,7 +10,7 @@
   "emailLink.signedIn": "You are signed in as {{email}}. Manage these choices in your preferences.",
   "emailLink.openPreferences": "Open preferences",
   "emailLink.wrongAccount": "This link belongs to another account. Sign in as {{email}} to manage its notifications.",
-  "emailLink.choicesFor": "Choices for {{email}}. This link changes only automatic Hook emails.",
+  "emailLink.choicesFor": "Notification choices for {{email}}. This link changes nothing else in the account.",
   "emailLink.saveError": "Could not save your choices.",
   "emailLink.doNotSendDescription": "Also suppresses enabled watchlist delivery. Individual choices stay saved.",
   "emailLink.turnOffAll": "Turn off all current Hook emails",

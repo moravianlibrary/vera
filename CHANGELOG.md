@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- The page behind a notification's manage link no longer says it changes only hook emails: it
+  also turns off watchlist channels and a watchlist's notifications.
 - The ClickHouse retention Job is named after what it runs: under Argo CD every version rendered
   the same name, and a changed Job could not be applied.
 

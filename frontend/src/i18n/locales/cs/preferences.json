@@ -10,7 +10,7 @@
   "emailLink.signedIn": "Jste přihlášeni jako {{email}}. Tyto volby spravujte v předvolbách.",
   "emailLink.openPreferences": "Otevřít předvolby",
   "emailLink.wrongAccount": "Tento odkaz patří jinému účtu. Přihlaste se jako {{email}}, chcete-li spravovat jeho oznámení.",
-  "emailLink.choicesFor": "Volby pro {{email}}. Tento odkaz mění jen automatické e-maily z hooků.",
+  "emailLink.choicesFor": "Volby oznámení pro {{email}}. Tento odkaz nic jiného v účtu nemění.",
   "emailLink.saveError": "Volby se nepodařilo uložit.",
   "emailLink.doNotSendDescription": "Potlačí i zapnuté doručování pohledů. Jednotlivé volby zůstanou uložené.",
   "emailLink.turnOffAll": "Vypnout všechny současné e-maily z hooků",
