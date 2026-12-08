@@ -40,6 +40,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-08
 
+- **L125c:** people loaded by the 0.x migration could keep their old username and no email after
+  their first login. Identity provider logins now update a person's nonblank name and update
+  email when verified or still empty, with an audit event for actual changes.
+
 - **L125a:** the 1.0.0 guide review found that administrator-created local accounts had no
   password link, document-event hooks could not reach askers, VERA's mails omitted records or
   used English, and production jobs named a seeded user. Local accounts now get reset links,

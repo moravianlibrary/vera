@@ -8,6 +8,8 @@ All notable changes to this project are documented here.
 
 - The page behind a notification's manage link no longer says it changes only hook emails: it
   also turns off watchlist channels and a watchlist's notifications.
+- A login through an identity provider updates the person's name and email, so people loaded by
+  the 0.x migration get theirs at their first login.
 - Hooks reach askers on document events, local accounts get a set-password link, and VERA's mails
   use the recipient's language; watchlist mail includes a subject and its records. Hook tests show
   the channel's result, untrusted package refusals say so, and catalog rechecks and detected links

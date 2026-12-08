@@ -3,6 +3,9 @@ package cz.mzk.vera.testing.control;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.login.IdentityInstances;
+import cz.mzk.vera.login.LoginCommands;
+import cz.mzk.vera.plugin.identity.CompleteAnswer;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
@@ -39,6 +42,12 @@ class AccessUsersTests {
 
     @Autowired
     private JdbcTemplate jdbc;
+
+    @Autowired
+    private LoginCommands logins;
+
+    @Autowired
+    private IdentityInstances identities;
 
     private final JsonMapper json = JsonMapper.builder().build();
 
@@ -111,6 +120,68 @@ class AccessUsersTests {
         JsonNode created = lastAudit();
         assertThat(created.path("code").asString()).isEqualTo("user.created");
         assertThat(created.path("changes").toString()).contains("first_login");
+    }
+
+    @Test
+    void ACT_identity_login_updates_existing_person_and_records_only_real_changes() {
+        String instanceId = "00000010-0000-7000-8000-000000000022";
+        String userId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE instance_id=? AND external_id=?",
+                String.class, instanceId, "jnovakova");
+        jdbc.update("UPDATE users SET name=?, email=NULL WHERE id=?", "novak", userId);
+        var instance = identities.find(instanceId);
+
+        logins.logIn(instance, new CompleteAnswer("jnovakova", "jan.novak@mzk.cz", false,
+                "Jan Novák", List.of()));
+        assertThat(jdbc.queryForObject("SELECT name FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("Jan Novák");
+        assertThat(jdbc.queryForObject("SELECT email FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("jan.novak@mzk.cz");
+        assertThat(userUpdatedCount(userId)).isEqualTo(1);
+        String firstChanges = latestUserUpdated(userId).path("changes").toString();
+        assertThat(firstChanges).contains("name", "novak", "Jan Novák", "email", "jan.novak@mzk.cz");
+
+        logins.logIn(instance, new CompleteAnswer("jnovakova", "jan.novak@mzk.cz", false,
+                "Jan Novák", List.of()));
+        assertThat(userUpdatedCount(userId)).isEqualTo(1);
+
+        logins.logIn(instance, new CompleteAnswer("jnovakova", "jan.novakova@mzk.cz", true,
+                "Jan Novák", List.of()));
+        assertThat(jdbc.queryForObject("SELECT email FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("jan.novakova@mzk.cz");
+        assertThat(userUpdatedCount(userId)).isEqualTo(2);
+
+        logins.logIn(instance, new CompleteAnswer("jnovakova", "unverified@mzk.cz", false,
+                "Jan Novák", List.of()));
+        assertThat(jdbc.queryForObject("SELECT email FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("jan.novakova@mzk.cz");
+        assertThat(userUpdatedCount(userId)).isEqualTo(2);
+    }
+
+    @Test
+    void ACT_form_login_does_not_replace_an_administrators_name_or_email() {
+        var instance = identities.all().stream().filter(item -> "form".equals(item.entry())).findFirst().orElseThrow();
+        String userId = logins.createLinkedPerson(instance,
+                new CompleteAnswer("admin-entered", "admin@example.org", false, "Administrator's name", List.of()),
+                java.time.Instant.now(), false);
+
+        logins.logIn(instance, new CompleteAnswer("admin-entered", null, false, "admin-entered", List.of()));
+
+        assertThat(jdbc.queryForObject("SELECT name FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("Administrator's name");
+        assertThat(jdbc.queryForObject("SELECT email FROM users WHERE id=?", String.class, userId))
+                .isEqualTo("admin@example.org");
+        assertThat(userUpdatedCount(userId)).isZero();
+    }
+
+    private int userUpdatedCount(String userId) {
+        return jdbc.queryForObject("SELECT count(*) FROM audit_outbox WHERE record->>'code'='user.updated' "
+                + "AND record->'subject'->>'id'=?", Integer.class, userId);
+    }
+
+    private JsonNode latestUserUpdated(String userId) {
+        return jdbc.queryForObject("SELECT record::text FROM audit_outbox WHERE record->>'code'='user.updated' "
+                + "AND record->'subject'->>'id'=? ORDER BY at DESC LIMIT 1",
+                (rs, row) -> json.readTree(rs.getString(1)), userId);
     }
 
     @Test

@@ -418,6 +418,14 @@
       "isPublic": false
     },
     {
+      "code": "user.updated",
+      "subject": "user",
+      "history": false,
+      "hook": false,
+      "audit": true,
+      "isPublic": false
+    },
+    {
       "code": "user.roles_changed",
       "subject": "user",
       "history": false,

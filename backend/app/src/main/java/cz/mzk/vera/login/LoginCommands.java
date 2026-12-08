@@ -78,6 +78,9 @@ public class LoginCommands {
             if (!hasIdentity) {
                 insertIdentity(userId, instance.id(), answer.externalId(), now, answer.claims());
             }
+            if (!"form".equals(instance.entry())) {
+                updatePersonFromIdentity(userId, answer, now);
+            }
         } else {
             userId = createLinkedPerson(instance, answer, now, true);
         }
@@ -114,6 +117,33 @@ public class LoginCommands {
                 .and(USER_IDENTITIES.EXTERNAL_ID.eq(answer.externalId()))
                 .execute();
         return new Result(userId, null);
+    }
+
+    private void updatePersonFromIdentity(String userId, CompleteAnswer answer, Instant now) {
+        var person = dsl.select(USERS.NAME, USERS.EMAIL).from(USERS).where(USERS.ID.eq(userId)).fetchOne();
+        String oldName = person.get(USERS.NAME);
+        String oldEmail = person.get(USERS.EMAIL);
+        String newName = answer.name() != null && !answer.name().isBlank() && !answer.name().equals(oldName)
+                ? answer.name() : oldName;
+        String newEmail = answer.email() != null && !answer.email().isBlank()
+                && !answer.email().equals(oldEmail)
+                && (answer.emailVerified() || oldEmail == null || oldEmail.isBlank())
+                        ? answer.email() : oldEmail;
+        List<Map<String, Object>> changes = new ArrayList<>();
+        if (!Objects.equals(oldName, newName)) {
+            changes.add(EventChanges.change("name", oldName, newName));
+        }
+        if (!Objects.equals(oldEmail, newEmail)) {
+            changes.add(EventChanges.change("email", oldEmail, newEmail));
+        }
+        if (changes.isEmpty()) {
+            return;
+        }
+        dsl.update(USERS).set(USERS.NAME, newName).set(USERS.EMAIL, newEmail)
+                .where(USERS.ID.eq(userId)).execute();
+        events.record(new EventInput(EventCode.USER_UPDATED, "user", userId, null,
+                new EventInput.System(), Correlation.newId(), now,
+                EventChanges.configurationOf(json, changes), null));
     }
 
     @Transactional

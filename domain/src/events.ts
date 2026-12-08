@@ -319,6 +319,7 @@ export const eventCatalogue = {
   "run.finished": { subject: "run", history: false, hook: true, audit: false, isPublic: false },
   "run.failed": { subject: "run", history: false, hook: true, audit: false, isPublic: false },
   "user.created": { subject: "user", history: false, hook: false, audit: true, isPublic: false },
+  "user.updated": { subject: "user", history: false, hook: false, audit: true, isPublic: false },
   "user.roles_changed": {
     subject: "user",
     history: false,

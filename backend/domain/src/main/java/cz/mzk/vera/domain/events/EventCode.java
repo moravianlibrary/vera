@@ -418,6 +418,14 @@ public enum EventCode {
             true,
             false,
             false),
+    USER_UPDATED(
+            "user.updated",
+            "user",
+            false,
+            false,
+            true,
+            false,
+            false),
     USER_ROLES_CHANGED(
             "user.roles_changed",
             "user",

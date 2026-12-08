@@ -24,8 +24,11 @@ proposals enter where it says (*Requests*, through review, or *Additions*, appro
 
 #### ACCESS-user-name
 
-A user's name and email come from their identity provider. A local account's are typed in when
-it is created.
+A person's name follows their identity provider at every login through it, when the provider
+supplies a nonblank name. Their email follows too when it is nonblank and either verified by the
+provider or VERA has no email yet. An unverified address does not replace an email VERA already
+has. This lets people loaded by the 0.x migration get their name and email when they first log in.
+A local account's name and email are typed in by an administrator and stay as entered.
 
 ## Logging in
 
