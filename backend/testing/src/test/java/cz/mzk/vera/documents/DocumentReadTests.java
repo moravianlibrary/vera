@@ -2,7 +2,6 @@ package cz.mzk.vera.documents;
 
 import static cz.mzk.vera.db.tables.Tables.BATCHES;
 import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
-import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.PROJECT_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
@@ -10,6 +9,7 @@ import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
 import static org.assertj.core.api.Assertions.assertThat;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.junit.jupiter.api.BeforeEach;
@@ -55,11 +56,27 @@ class DocumentReadTests {
     @Autowired
     private DSLContext dsl;
     @Autowired
+    private DocumentQueries documents;
+    @Autowired
     private ObjectMapper mapper;
 
     @BeforeEach
     void loadBase() {
         reset.reset("base", true);
+    }
+
+    @Test
+    void batchedMatchingAgreesWithSingleDocumentMatchingForSeedAudiences() {
+        List<String> ids = dsl.select(DOCUMENTS.ID).from(DOCUMENTS).orderBy(DOCUMENTS.ID)
+                .fetch(DOCUMENTS.ID);
+        for (String userId : List.of("00000001-0000-7000-8000-000000000003",
+                "00000001-0000-7000-8000-000000000002", "00000001-0000-7000-8000-000000000008")) {
+            for (Map<String, String> filter : List.of(Map.<String, String>of(), Map.of("progress", "Ready"))) {
+                Set<String> expected = ids.stream().filter(id -> documents.matches(filter, userId, false, id))
+                        .collect(java.util.stream.Collectors.toSet());
+                assertThat(documents.matchingIds(filter, userId, false, ids)).isEqualTo(expected);
+            }
+        }
     }
 
     @Test

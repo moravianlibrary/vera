@@ -47,6 +47,7 @@ import java.time.Clock;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -102,9 +103,10 @@ class PoolQueries {
         Condition search = DSL.noCondition();
         Condition category = DSL.noCondition();
         Condition matching = base;
-        List<String> documentIds = dsl.select(DOCUMENTS.ID).from(poolFrom()).where(matching)
-                .fetch(DOCUMENTS.ID).stream()
-                .filter(id -> documents.matches(parameters, userId, false, id)).toList();
+        List<String> candidates = dsl.select(DOCUMENTS.ID).from(poolFrom()).where(matching)
+                .fetch(DOCUMENTS.ID);
+        Set<String> eligible = documents.matchingIds(parameters, userId, false, candidates);
+        List<String> documentIds = candidates.stream().filter(eligible::contains).toList();
         matching = matching.and(DOCUMENTS.ID.in(documentIds));
         Field<Integer> rank = poolPriorityRank();
         Field<OffsetDateTime> askedAt = REQUESTS.AT;
@@ -155,8 +157,18 @@ class PoolQueries {
     }
 
     boolean isTakeable(String iterationId) {
-        return dsl.fetchExists(dsl.selectOne().from(poolFrom())
-                .where(ITERATIONS.ID.eq(iterationId).and(poolCondition())));
+        return takeableIds(List.of(iterationId)).contains(iterationId);
+    }
+
+    Set<String> takeableIds(Collection<String> iterationIds) {
+        Set<String> takeable = new LinkedHashSet<>();
+        List<String> ids = iterationIds.stream().distinct().toList();
+        for (int start = 0; start < ids.size(); start += 5000) {
+            List<String> chunk = ids.subList(start, Math.min(start + 5000, ids.size()));
+            takeable.addAll(dsl.select(ITERATIONS.ID).from(poolFrom())
+                    .where(ITERATIONS.ID.in(chunk).and(poolCondition())).fetch(ITERATIONS.ID));
+        }
+        return takeable;
     }
 
     private Condition poolSearch(String raw) {

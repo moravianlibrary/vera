@@ -40,6 +40,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-08
 
+- **L128:** intake, the list pool, exports and document watchlist matching checked access and
+  filters once per document. They now batch document matching, intake state and takeability
+  queries; the watchlist jobs process one record per event, so no multi-record loop needed
+  conversion.
 - **L129:** requests and background work are sampled at a configurable ratio (10% by default),
   while client usage traces and the audit trail remain complete. ClickHouse no longer writes
   profiler samples to `system.trace_log`.

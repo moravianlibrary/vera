@@ -2,11 +2,19 @@ package cz.mzk.vera.lists;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.documents.DocumentQueries;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.jooq.DSLContext;
+import org.jooq.ExecuteContext;
+import org.jooq.ExecuteListener;
+import org.jooq.ExecuteListenerProvider;
+import org.jooq.impl.DefaultExecuteListenerProvider;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,6 +45,9 @@ class ListIntakeTests {
     @Autowired private RestTestClient client;
     @Autowired private TemplateResetService reset;
     @Autowired private JdbcTemplate jdbc;
+    @Autowired private DSLContext dsl;
+    @Autowired private DocumentQueries documents;
+    @Autowired private ListIntakeQueries intakeQueries;
     private final ObjectMapper mapper = new ObjectMapper();
 
     @BeforeEach
@@ -97,6 +108,74 @@ class ListIntakeTests {
                         "selection", Map.of("kind", "filter", "query", ""))).exchange();
         response.expectStatus().isEqualTo(409);
         assertThat(response.expectBody(String.class).returnResult().getResponseBody()).contains("list.done");
+    }
+
+    @Test
+    void largeIntakesAndExportsUseFewerThanFiftyQueries() throws Exception {
+        List<String> ids = insertReadyDocuments(2000);
+        String userId = "00000001-0000-7000-8000-000000000002";
+        AtomicInteger queries = new AtomicInteger();
+        ExecuteListener listener = new ExecuteListener() {
+            @Override
+            public void executeStart(ExecuteContext context) {
+                queries.incrementAndGet();
+            }
+        };
+        ExecuteListenerProvider[] original = dsl.configuration().executeListenerProviders();
+        ExecuteListenerProvider[] instrumented = Arrays.copyOf(original, original.length + 1);
+        instrumented[original.length] = new DefaultExecuteListenerProvider(listener);
+        try {
+            dsl.configuration().set(instrumented);
+            ListIntakeQueries.IntakeResult byFilter = intakeQueries.intake(userId,
+                    new ListIntakeQueries.IntakeRequest(null,
+                            new ListIntakeQueries.IntakeSelection("filter", List.of()),
+                            Map.of("progress", "Ready")));
+            assertThat(queries.get()).isLessThan(50);
+            assertThat((Integer) byFilter.body().get("total")).isGreaterThanOrEqualTo(2000);
+
+            queries.set(0);
+            ListIntakeQueries.IntakeResult byIds = intakeQueries.intake(userId,
+                    new ListIntakeQueries.IntakeRequest(null,
+                            new ListIntakeQueries.IntakeSelection("ids", ids), Map.of()));
+            assertThat(queries.get()).isLessThan(50);
+            assertThat(byIds.body().get("total")).isEqualTo(2000);
+
+            queries.set(0);
+            List<String> exportIds = documents.resolveExportIds(ids, Map.of(),
+                    userId);
+            List<Map<String, Object>> records = documents.exportRecords(exportIds,
+                    userId);
+            assertThat(queries.get()).isLessThan(50);
+            assertThat(records).hasSize(2000);
+        } finally {
+            dsl.configuration().set(original);
+        }
+    }
+
+    private List<String> insertReadyDocuments(int count) {
+        jdbc.update("INSERT INTO documents (id, catalog_id, title, type) "
+                + "SELECT ('10000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "'L128-' || n, 'L128 volume ' || n, 'Monograph' FROM generate_series(1, ?) n", count);
+        jdbc.update("INSERT INTO requests (id, document_id, requester_id, at, batch_id, decision) "
+                + "SELECT ('20000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('10000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "'00000001-0000-7000-8000-000000000002', now(), "
+                + "(SELECT id FROM batches ORDER BY id LIMIT 1), 'Approved' FROM generate_series(1, ?) n", count);
+        jdbc.update("INSERT INTO iterations (id, document_id, attempt, request_id, category_id, priority, progress) "
+                + "SELECT ('30000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('10000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, 1, "
+                + "('20000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "(SELECT id FROM categories ORDER BY id LIMIT 1), 'Normal', 'Ready' "
+                + "FROM generate_series(1, ?) n", count);
+        jdbc.update("INSERT INTO document_states (document_id, current_iteration_id, existing_copy_state) "
+                + "SELECT ('10000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('30000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, 'None' "
+                + "FROM generate_series(1, ?) n", count);
+        jdbc.update("INSERT INTO iteration_states (iteration_id, document_id, status, validation, is_restricted) "
+                + "SELECT ('30000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('10000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "'Ready', 'NotRequired', false FROM generate_series(1, ?) n", count);
+        return jdbc.queryForList("SELECT id FROM documents WHERE catalog_id LIKE 'L128-%' ORDER BY catalog_id", String.class);
     }
 
     private JsonNode intake(String cookie, String listId, Map<String, Object> selection) throws Exception {

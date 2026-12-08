@@ -9,8 +9,10 @@ import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.web.Problems;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.jooq.DSLContext;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Repository;
@@ -58,31 +60,46 @@ class ListIntakeQueries {
         List<String> candidateIds = documents.resolveExportIds(
                 request.selection().kind().equals("ids") ? request.selection().documentIds() : null,
                 request.queryParameters(), userId);
+        Map<String, IterationState> states = new LinkedHashMap<>();
+        for (int start = 0; start < candidateIds.size(); start += 5000) {
+            List<String> chunk = candidateIds.subList(start, Math.min(start + 5000, candidateIds.size()));
+            dsl.select(DOCUMENT_STATES.DOCUMENT_ID, DOCUMENT_STATES.CURRENT_ITERATION_ID,
+                            ITERATIONS.PROGRESS, ITERATIONS.LIST_ID)
+                    .from(DOCUMENT_STATES.leftJoin(ITERATIONS)
+                            .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
+                    .where(DOCUMENT_STATES.DOCUMENT_ID.in(chunk))
+                    .fetch().forEach(row -> states.put(row.get(DOCUMENT_STATES.DOCUMENT_ID),
+                            new IterationState(row.get(DOCUMENT_STATES.CURRENT_ITERATION_ID),
+                                    row.get(ITERATIONS.PROGRESS), row.get(ITERATIONS.LIST_ID))));
+        }
+        Set<String> readyIterationIds = new LinkedHashSet<>();
+        for (IterationState state : states.values()) {
+            if (state.iterationId() != null && "Ready".equals(state.progress()) && state.listId() == null) {
+                readyIterationIds.add(state.iterationId());
+            }
+        }
+        Set<String> takeableIterationIds = pool.takeableIds(readyIterationIds);
 
         Map<String, List<String>> refused = new LinkedHashMap<>();
         List<String> takeableIds = new ArrayList<>();
         int total = 0;
         for (String documentId : candidateIds) {
-            if (!documents.matches(Map.of(), userId, false, documentId)) continue;
             total++;
-            String iterationId = dsl.select(DOCUMENT_STATES.CURRENT_ITERATION_ID)
-                    .from(DOCUMENT_STATES).where(DOCUMENT_STATES.DOCUMENT_ID.eq(documentId))
-                    .fetchOne(DOCUMENT_STATES.CURRENT_ITERATION_ID);
+            IterationState state = states.get(documentId);
+            String iterationId = state == null ? null : state.iterationId();
             String reason;
             if (iterationId == null) {
                 reason = "not_ready";
             } else {
-                var iteration = dsl.select(ITERATIONS.PROGRESS, ITERATIONS.LIST_ID)
-                        .from(ITERATIONS).where(ITERATIONS.ID.eq(iterationId)).fetchOne();
-                if (iteration == null) {
+                if (state == null || state.progress() == null) {
                     reason = "not_ready";
-                } else if (request.listId() != null && request.listId().equals(iteration.get(ITERATIONS.LIST_ID))) {
+                } else if (request.listId() != null && request.listId().equals(state.listId())) {
                     reason = "on_this_list";
-                } else if (iteration.get(ITERATIONS.LIST_ID) != null) {
+                } else if (state.listId() != null) {
                     reason = "on_another_list";
-                } else if (!"Ready".equals(iteration.get(ITERATIONS.PROGRESS))) {
+                } else if (!"Ready".equals(state.progress())) {
                     reason = "not_ready";
-                } else if (pool.isTakeable(iterationId)) {
+                } else if (takeableIterationIds.contains(iterationId)) {
                     takeableIds.add(iterationId);
                     continue;
                 } else {
@@ -107,6 +124,8 @@ class ListIntakeQueries {
         answer.put("overLimit", overLimit);
         return new IntakeResult(answer, 200, null, null);
     }
+
+    private record IterationState(String iterationId, String progress, String listId) {}
 
     record IntakeSelection(String kind, List<String> documentIds) {}
     record IntakeRequest(String listId, IntakeSelection selection, Map<String, String> queryParameters) {}

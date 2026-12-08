@@ -16,6 +16,7 @@ import cz.mzk.vera.session.HeldAccessQueries.HeldScopes;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -84,6 +85,12 @@ public class DocumentQueries {
     }
 
     public boolean matches(Map<String, String> parameters, String callerId, boolean mine, String documentId) {
+        return matchingIds(parameters, callerId, mine, List.of(documentId)).contains(documentId);
+    }
+
+    public Set<String> matchingIds(Map<String, String> parameters, String callerId, boolean mine,
+            Collection<String> documentIds) {
+        if (documentIds.isEmpty()) return Set.of();
         HeldScopes held = heldAccess.scopesHeldBy(callerId);
         Audience audience = mine ? Audience.PUBLIC : audienceOf(held);
         List<PropertyDefinitions.Definition> definitions = propertyDefinitions.filterable(dsl, audience);
@@ -93,10 +100,16 @@ public class DocumentQueries {
         Condition documentReach = reach.condition(held, callerId, audience);
         LocalDate today = LocalDate.now(clock);
         Condition filters = filters(search, audience, callerId, categories, null, held, today);
-        return dsl.fetchExists(dsl.selectOne().from(DOCUMENTS
-                .leftJoin(DOCUMENT_STATES).on(DOCUMENT_STATES.DOCUMENT_ID.eq(DOCUMENTS.ID))
-                .leftJoin(ITERATIONS).on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
-                .where(DOCUMENTS.ID.eq(documentId).and(documentReach).and(filters)));
+        Set<String> matching = new LinkedHashSet<>();
+        List<String> ids = documentIds.stream().distinct().toList();
+        for (int start = 0; start < ids.size(); start += 5000) {
+            List<String> chunk = ids.subList(start, Math.min(start + 5000, ids.size()));
+            matching.addAll(dsl.select(DOCUMENTS.ID).from(DOCUMENTS
+                    .leftJoin(DOCUMENT_STATES).on(DOCUMENT_STATES.DOCUMENT_ID.eq(DOCUMENTS.ID))
+                    .leftJoin(ITERATIONS).on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)))
+                    .where(DOCUMENTS.ID.in(chunk).and(documentReach).and(filters)).fetch(DOCUMENTS.ID));
+        }
+        return matching;
     }
 
     public List<String> matchingIds(Map<String, String> parameters, String callerId, boolean mine) {
@@ -117,14 +130,16 @@ public class DocumentQueries {
     public List<String> resolveExportIds(List<String> ids, Map<String, String> parameters, String callerId) {
         List<String> candidates = ids == null || ids.isEmpty()
                 ? matchingIds(parameters, callerId, false) : ids.stream().distinct().toList();
-        return candidates.stream().filter(id -> matches(Map.of(), callerId, false, id)).toList();
+        Set<String> reachable = matchingIds(Map.of(), callerId, false, candidates);
+        return candidates.stream().filter(reachable::contains).toList();
     }
 
     public List<Map<String, Object>> exportRecords(List<String> ids, String callerId) {
         HeldScopes held = heldAccess.scopesHeldBy(callerId);
         Audience audience = audienceOf(held);
-        List<String> reachable = ids.stream().distinct()
-                .filter(id -> matches(Map.of(), callerId, false, id)).toList();
+        List<String> candidates = ids.stream().distinct().toList();
+        Set<String> reachableIds = matchingIds(Map.of(), callerId, false, candidates);
+        List<String> reachable = candidates.stream().filter(reachableIds::contains).toList();
         Map<String, Map<String, Object>> found = records.recordsOf(reachable);
         return reachable.stream().map(id -> redaction.redact(found.get(id), held, callerId, id, audience)).toList();
     }
