@@ -461,6 +461,10 @@
   "selection.actions": "Actions",
   "selection.newList": "New list from these",
   "selection.addToList": "Add to list",
+  "selection.addToListDescription": "Choose an active list for these documents.",
+  "selection.searchLists": "Search lists",
+  "selection.noListsMatch": "No active lists match.",
+  "selection.add": "Add",
   "selection.takeable": "{{count}} of {{total}}",
   "selection.enterProperty": "Enter a property",
   "selection.propertyNeedsPicks": "A property is entered on picked documents, not on all matching."

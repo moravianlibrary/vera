@@ -108,13 +108,6 @@ export function TasksPage() {
   return (
     <>
       <PageHeader title={t(title)} />
-      <div className="flex justify-end px-4">
-        <ExportActions
-          session={session}
-          source={{ kind: "tasks", query: toRunSearchParams(query).toString() }}
-          count={(index?.running.length ?? 0) + (index?.finished.length ?? 0)}
-        />
-      </div>
       {hasPermission(session, "watch") && (
         <WatchlistTabs
           view="tasks"
@@ -252,6 +245,13 @@ export function TasksPage() {
                       {t("tasksPage.scrollRunning")}
                     </button>
                   )}
+                  <div className="col-start-3 justify-self-end pr-4">
+                    <ExportActions
+                      session={session}
+                      source={{ kind: "tasks", query: toRunSearchParams(query).toString() }}
+                      count={index.running.length + index.finished.length}
+                    />
+                  </div>
                 </div>
               ),
               className: index.running.length > 0 ? "pt-4" : "",

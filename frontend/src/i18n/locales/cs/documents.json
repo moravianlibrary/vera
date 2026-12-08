@@ -541,6 +541,10 @@
   "selection.actions": "Akce",
   "selection.newList": "Nový seznam z vybraných",
   "selection.addToList": "Přidat do seznamu",
+  "selection.addToListDescription": "Vyberte aktivní seznam pro tyto dokumenty.",
+  "selection.searchLists": "Hledat seznamy",
+  "selection.noListsMatch": "Žádné aktivní seznamy neodpovídají hledání.",
+  "selection.add": "Přidat",
   "selection.takeable": "{{count}} z {{total}}",
   "selection.enterProperty": "Zadat vlastnost",
   "selection.propertyNeedsPicks": "Vlastnost se zadává vybraným dokumentům, ne všem odpovídajícím."

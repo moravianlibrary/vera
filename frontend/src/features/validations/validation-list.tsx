@@ -16,7 +16,7 @@ import {
   deniedDefectsOf,
   isFoundAfterScan,
 } from "@vera/domain/validations";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { categoryLabelOf } from "@/components/classification-fields";
@@ -48,6 +48,7 @@ interface ValidationListProps {
   categories: readonly Category[];
   // The review states the filter keeps, which the empty line speaks of.
   reviews: readonly ReviewedState[] | undefined;
+  toolbarActions?: ReactNode;
   selectedId: string | null;
   onSelect: (iterationId: string) => void;
 }
@@ -64,6 +65,7 @@ export function ValidationList({
   paging,
   categories,
   reviews,
+  toolbarActions,
   selectedId,
   onSelect,
 }: ValidationListProps) {
@@ -113,6 +115,7 @@ export function ValidationList({
       whyOf={(row) => <WhyLine row={row} instanceNameOf={references.pluginInstances} />}
       toolbar={{
         count,
+        actions: toolbarActions,
         groupings: {
           options: validationsView.groupings,
           value: grouping,

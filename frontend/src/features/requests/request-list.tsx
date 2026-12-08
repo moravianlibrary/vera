@@ -19,7 +19,7 @@ import {
   projectIdsOf,
   reasonsOf,
 } from "@vera/domain/requests";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Muted } from "@/components/detail-card";
@@ -54,6 +54,7 @@ interface RequestListProps {
   grouping: RequestGrouping | null;
   onGroupingChange: (grouping: RequestGrouping | null) => void;
   references: RequestReferences;
+  toolbarActions?: ReactNode;
   // Absent where nothing may be approved in bulk.
   onBulkApprove?: (group: Extract<RequestGroup, { kind: "batch" }>) => void;
   selectedId: string | null;
@@ -71,6 +72,7 @@ export function RequestList({
   grouping,
   onGroupingChange,
   references,
+  toolbarActions,
   onBulkApprove,
   selectedId,
   onSelect,
@@ -114,6 +116,7 @@ export function RequestList({
       )}
       toolbar={{
         count,
+        actions: toolbarActions,
         groupings: {
           options: requestsView.groupings,
           value: grouping,

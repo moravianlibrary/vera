@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Export sits in the list toolbar on every page; adding documents to a list picks the list by
+  searching and asks the server about that list only.
 - Several people proposing the same new document at the same moment no longer end one of the
   proposals in a server error: the document's derived values are rewritten one at a time.
 - ClickHouse no longer profiles its own queries into `system.trace_log`.

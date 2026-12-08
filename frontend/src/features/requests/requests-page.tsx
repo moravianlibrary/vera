@@ -121,13 +121,6 @@ export function RequestsPage() {
   return (
     <>
       <PageHeader title={t(title)} />
-      <div className="flex justify-end px-4">
-        <ExportActions
-          session={session}
-          source={{ kind: "requests", query: toRequestSearchParams(query).toString() }}
-          count={summary?.total ?? 0}
-        />
-      </div>
 
       {hasPermission(session, "watch") && (
         <WatchlistTabs
@@ -171,6 +164,13 @@ export function RequestsPage() {
             grouping={grouping}
             onGroupingChange={view.setGrouping}
             references={{ users, projects, custodies }}
+            toolbarActions={
+              <ExportActions
+                session={session}
+                source={{ kind: "requests", query: toRequestSearchParams(query).toString() }}
+                count={summary?.total ?? 0}
+              />
+            }
             onBulkApprove={hasPermission(session, "request.decide") ? setBulkGroup : undefined}
             selectedId={selectedId}
             onSelect={select}

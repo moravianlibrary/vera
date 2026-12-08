@@ -84,13 +84,6 @@ export function ValidationsPage() {
   return (
     <>
       <PageHeader title={t(title)} />
-      <div className="flex justify-end px-4">
-        <ExportActions
-          session={session}
-          source={{ kind: "validations", query: toValidationSearchParams(query).toString() }}
-          count={summary?.total ?? 0}
-        />
-      </div>
 
       {hasPermission(session, "watch") && (
         <WatchlistTabs
@@ -135,6 +128,13 @@ export function ValidationsPage() {
             paging={validations.paging}
             categories={categories}
             reviews={query.reviews}
+            toolbarActions={
+              <ExportActions
+                session={session}
+                source={{ kind: "validations", query: toValidationSearchParams(query).toString() }}
+                count={summary?.total ?? 0}
+              />
+            }
             selectedId={selectedId}
             onSelect={select}
           />

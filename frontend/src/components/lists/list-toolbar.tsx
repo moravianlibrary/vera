@@ -38,11 +38,11 @@ export function ListToolbar<Grouping extends string>({
   const { t } = useTranslation("common");
   return (
     <div className="sticky top-0 z-20 flex h-10 items-center gap-2 border-b bg-background px-4">
-      <span className="text-caption font-bold tracking-wider text-muted-foreground uppercase">
+      <span className="min-w-0 truncate text-caption font-bold tracking-wider text-muted-foreground uppercase">
         {count}
       </span>
 
-      {actions}
+      <span className="shrink-0">{actions}</span>
 
       {groupings !== undefined && groupings.options.length > 0 && (
         <Select
