@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L139:** catalog search requires three characters and returns at most 50 results, with an exact
+  catalog ID first.
 - **L138:** administrators can publish a Czech or English system announcement above signed-in
   pages and on login; it expires on its optional end date and is recorded in the audit trail.
 - **L137:** fresh installations have the four predefined document properties; the Aleph adapter

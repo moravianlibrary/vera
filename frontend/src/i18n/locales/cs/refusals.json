@@ -27,6 +27,7 @@
   "plugin.package_untrusted": "Tento balíček není podepsaný klíčem, kterému VERA důvěřuje. Použijte balíček z vydání VERA, nebo požádejte správce této instalace, aby certifikátu důvěřoval.",
   "list.page_count_required": "Uveďte, na kolik stran seznam je.",
   "proposal.photo_missing": "Pořiďte fotografii ke čtení.",
+  "proposal.search_too_short": "Zadejte alespoň 3 znaky pro hledání v katalozích.",
   "proposal.too_many_items": "Tento návrh obsahuje příliš mnoho položek.",
   "proposal.daily_limit": "Dnešní limit návrhů je vyčerpán.",
   "project.not_proposable": "Do tohoto projektu nemůžete navrhovat.",

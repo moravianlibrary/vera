@@ -64,7 +64,7 @@ export function CatalogSearchWay({
   const { data: hits, isFetching } = useQuery({
     queryKey: ["proposals", "catalog-search", query, picked],
     queryFn: () => searchCatalogs(query, picked),
-    enabled: query !== "",
+    enabled: text.trim().length >= 3 && query.trim().length >= 3,
     staleTime: 60_000,
   });
 
@@ -76,7 +76,7 @@ export function CatalogSearchWay({
             className="flex flex-wrap items-center gap-2"
             onSubmit={(event) => {
               event.preventDefault();
-              setQuery(text.trim());
+              setQuery(text.trim().length >= 3 ? text.trim() : "");
             }}
           >
             <Input
@@ -111,14 +111,19 @@ export function CatalogSearchWay({
               {i18n.t("proposeWays.search", { ns: "documents" })}
             </Button>
           </form>
-          {query !== "" && hits !== undefined && hits.length === 0 && !isFetching && (
+          {text.trim().length > 0 && text.trim().length < 3 && (
+            <p className="text-xs text-muted-foreground">
+              {i18n.t("proposeWays.minimumSearch", { ns: "documents" })}
+            </p>
+          )}
+          {query !== "" && hits !== undefined && hits.hits.length === 0 && !isFetching && (
             <p className="text-xs text-muted-foreground">
               {i18n.t("proposeWays.nothingFound", { ns: "documents", query })}
             </p>
           )}
-          {hits !== undefined && hits.length > 0 && (
+          {hits !== undefined && hits.hits.length > 0 && (
             <ul>
-              {hits.map((hit) => (
+              {hits.hits.map((hit) => (
                 <li
                   key={`${hit.catalog.id}:${hit.catalogId}`}
                   className="flex flex-wrap items-center gap-x-2 gap-y-1 border-b py-1.5 text-sm last:border-b-0"
@@ -160,6 +165,11 @@ export function CatalogSearchWay({
                 </li>
               ))}
             </ul>
+          )}
+          {hits?.more && (
+            <p className="text-xs text-muted-foreground">
+              {i18n.t("proposeWays.moreResults", { ns: "documents" })}
+            </p>
           )}
         </div>
       )}

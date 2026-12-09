@@ -18,7 +18,7 @@ import type { PluginKind } from "@vera/domain/plugins";
 import type { PropertyValues } from "@vera/domain/properties";
 import type {
   BarcodeReading,
-  CatalogHit,
+  CatalogSearchAnswer,
   PhotoReading,
   ProposalSettings,
   RecordLink,
@@ -47,7 +47,7 @@ export type WayInRefusal =
       message: string;
     }
   | { status: 404; message: string }
-  | { status: 422; code: "proposal.link_unread"; message: string };
+  | { status: 422; code: "proposal.link_unread" | "proposal.search_too_short"; message: string };
 export type WayInOutcome<Value> = QueryOutcome<Value, WayInRefusal>;
 export type ProposalPluginInstance = Pick<
   StoredPluginInstance,
@@ -201,18 +201,18 @@ export function searchCatalogs(
   implementations: readonly Implementation[],
   catalogs: Readonly<Record<string, CatalogBase>>,
   records: readonly CatalogRecord[],
-): CatalogHit[] {
+): CatalogSearchAnswer {
   const needle = query.trim().toLowerCase();
   const searched = enabledInstancesOf(implementations, instances, "CatalogAdapter")
     .filter((instance) => isSearchable(instance, implementations))
     .filter((instance) => catalogId === null || instance.id === catalogId);
-  if (needle === "") return [];
+  if (needle.length < 3) return { hits: [], more: false };
   // A record VERA holds is known twice, from the catalog and from its documents; once is enough.
   const unique = records.filter(
     (record, index, all) =>
       all.findIndex((candidate) => candidate.catalogId === record.catalogId) === index,
   );
-  return searched.flatMap((instance) => {
+  const found = searched.flatMap((instance) => {
     const base = catalogOf(instance, catalogs)?.base;
     return unique
       .filter(
@@ -229,6 +229,11 @@ export function searchCatalogs(
         catalog: { id: instance.id, name: instance.name },
       }));
   });
+  found.sort(
+    (a, b) =>
+      Number(b.catalogId.toLowerCase() === needle) - Number(a.catalogId.toLowerCase() === needle),
+  );
+  return { hits: found.slice(0, 50), more: found.length > 50 };
 }
 
 // A record's own ID, or its page's address: `…?doc_number=002345678&base=NKC01`, or

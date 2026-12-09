@@ -5,7 +5,6 @@
 
 import type {
   BarcodeReading,
-  CatalogHit,
   PhotoReading,
   ProposalSettings,
   RecordLink,
@@ -32,7 +31,7 @@ export function waysInOf(): WaysIn {
 }
 
 // Records whose title or ID holds the query, in the searchable catalogs or the one asked for.
-export function searchCatalogs(query: string, catalogId: string | null): CatalogHit[] {
+export function searchCatalogs(query: string, catalogId: string | null) {
   return searchCatalogsShared(
     query,
     catalogId,

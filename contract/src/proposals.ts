@@ -133,6 +133,11 @@ export const catalogHitSchema = z.object({
 });
 
 export type CatalogHit = z.infer<typeof catalogHitSchema>;
+export const catalogSearchAnswerSchema = z.object({
+  hits: z.array(catalogHitSchema),
+  more: z.boolean(),
+});
+export type CatalogSearchAnswer = z.infer<typeof catalogSearchAnswerSchema>;
 
 export const recordLinkSchema = z
   .object({

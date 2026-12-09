@@ -8,7 +8,7 @@ import { apiRoutes } from "@vera/contract/routes";
 import { HttpResponse, http } from "msw";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-import { BarcodeWay, PhotoWay } from "@/features/documents/propose-ways";
+import { BarcodeWay, CatalogSearchWay, PhotoWay } from "@/features/documents/propose-ways";
 import { createHandlers } from "@/mocks/handlers";
 
 const server = setupServer();
@@ -39,6 +39,68 @@ describe("the camera way without the browser's reader", () => {
     fireEvent.change(photo, { target: { files: [new File([], "blank.jpg")] } });
     expect(await screen.findByText(/No barcode was read on that photo/)).toBeInTheDocument();
     expect(onAdd).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("catalog search", () => {
+  it("does not search fewer than three characters and explains the minimum", async () => {
+    let requests = 0;
+    server.use(
+      http.get(`*/api${apiRoutes.proposalCatalogSearch}`, () => {
+        requests += 1;
+        return HttpResponse.json({ hits: [], more: false });
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CatalogSearchWay
+          searchCatalogs={[{ id: "catalog", name: "Catalog" }]}
+          linkCatalogs={[]}
+          onAdd={vi.fn()}
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Search the catalog" }), {
+      target: { value: "ab" },
+    });
+    expect(screen.getByText("Type at least 3 characters.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(requests).toBe(0);
+  });
+
+  it("shows when more than the first 50 results matched", async () => {
+    server.use(
+      http.get(`*/api${apiRoutes.proposalCatalogSearch}`, () =>
+        HttpResponse.json({
+          hits: [
+            {
+              catalogId: "MZK01-000000001",
+              title: "A title",
+              units: [],
+              catalog: { id: "00000010-0000-7000-8000-000000000001", name: "Catalog" },
+            },
+          ],
+          more: true,
+        }),
+      ),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CatalogSearchWay
+          searchCatalogs={[{ id: "catalog", name: "Catalog" }]}
+          linkCatalogs={[]}
+          onAdd={vi.fn()}
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Search the catalog" }), {
+      target: { value: "abc" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+    expect(
+      await screen.findByText("Showing the first 50 results — narrow the search."),
+    ).toBeInTheDocument();
   });
 });
 

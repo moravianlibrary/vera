@@ -112,7 +112,7 @@ class ProposalReadTests {
     }
 
     @Test
-    void catalogSearchUsesMirrorOrderAndHonorsEmptyQuery() {
+    void catalogSearchUsesMirrorOrderAndHonorsMinimumLength() {
         assertThat(dsl.fetchCount(CATALOG_MIRROR)).isGreaterThan(0);
         assertThat(dsl.select(CATALOG_MIRROR.TITLE).from(CATALOG_MIRROR)
                 .fetch(CATALOG_MIRROR.TITLE)).contains("Moravské kostely");
@@ -121,13 +121,77 @@ class ProposalReadTests {
                 .isGreaterThan(0);
         client.get().uri(URI.create("/api/proposals/catalog-search?q=Moravsk%C3%A9"))
                 .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].catalogId").isEqualTo("MZK03-000778120")
-                .jsonPath("$[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001");
+                .jsonPath("$.hits[0].catalogId").isEqualTo("MZK03-000778120")
+                .jsonPath("$.hits[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001")
+                .jsonPath("$.more").isEqualTo(false);
+        client.get().uri(URI.create("/api/proposals/catalog-search?q=MZK03-000778120"))
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.hits[0].catalogId").isEqualTo("MZK03-000778120");
         client.get().uri("/api/proposals/catalog-search").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
-                .exchange().expectStatus().isOk().expectBody().json("[]");
+                .exchange().expectStatus().isEqualTo(422);
+        client.get().uri("/api/proposals/catalog-search?q=Mo").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isEqualTo(422);
         client.get().uri(URI.create("/api/proposals/catalog-search?q=Brn%C4%9Bnsk%C3%BD&catalog=00000010-0000-7000-8000-000000000001"))
                 .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk().expectBody()
-                .jsonPath("$[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001");
+                .jsonPath("$.hits[0].catalog.id").isEqualTo("00000010-0000-7000-8000-000000000001");
+    }
+
+    @Test
+    void catalogSearchCapsResultsAndReportsMore() {
+        insertSearchRows(60);
+        client.get().uri("/api/proposals/catalog-search?q=needle")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.hits.length()").isEqualTo(50).jsonPath("$.more").isEqualTo(true);
+    }
+
+    @Test
+    void catalogSearchKeepsExactMatchFromLaterCatalogAheadOfEarlierTitleMatches() {
+        String exactCatalogId = "NEEDLE-EXACT-001";
+        String firstCatalog = "00000010-0000-7000-8000-000000000001";
+        String secondCatalog = "00000010-0000-7000-8000-000000000003";
+        insertSearchRows(60, firstCatalog, exactCatalogId);
+        insertSearchRow(secondCatalog, exactCatalogId, "Exact record", 2_000_000);
+
+        client.get().uri("/api/proposals/catalog-search?q=" + exactCatalogId)
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
+                .expectStatus().isOk().expectBody()
+                .jsonPath("$.hits[0].catalogId").isEqualTo(exactCatalogId)
+                .jsonPath("$.hits[0].catalog.id").isEqualTo(secondCatalog)
+                .jsonPath("$.hits.length()").isEqualTo(50)
+                .jsonPath("$.more").isEqualTo(true);
+    }
+
+    @Test
+    void catalogSearchReportsNoMoreAtExactlyFifty() {
+        insertSearchRows(50);
+        client.get().uri("/api/proposals/catalog-search?q=needle")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.hits.length()").isEqualTo(50).jsonPath("$.more").isEqualTo(false);
+    }
+
+    private void insertSearchRows(int count) {
+        String instanceId = "00000010-0000-7000-8000-000000000001";
+        insertSearchRows(count, instanceId, "needle");
+    }
+
+    private void insertSearchRows(int count, String instanceId, String titleTerm) {
+        for (int i = 0; i < count; i++) {
+            insertSearchRow(instanceId, "TEST-NEEDLE-%03d".formatted(i),
+                    "%s match %03d".formatted(titleTerm, i), 2_000_000 + i);
+        }
+    }
+
+    private void insertSearchRow(String instanceId, String catalogId, String title, int position) {
+        var row = dsl.newRecord(CATALOG_MIRROR);
+        row.setInstanceId(instanceId);
+        row.setCatalogId(catalogId);
+        row.setTitle(title);
+        row.setType("book");
+        row.setUnits(JSONB.valueOf("[]"));
+        row.setRecord(JSONB.valueOf("{}"));
+        row.setFetchedAt(OffsetDateTime.now());
+        row.setPosition(position);
+        row.store();
     }
 
     @Test

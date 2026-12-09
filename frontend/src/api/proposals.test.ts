@@ -466,16 +466,16 @@ describe("the ways in (ACT-ways-in)", () => {
     signInAs("reader");
     const everywhere = await searchCatalogs("slovácké", null);
 
-    expect(everywhere.map(({ catalogId, catalog }) => [catalogId, catalog.name])).toEqual([
+    expect(everywhere.hits.map(({ catalogId, catalog }) => [catalogId, catalog.name])).toEqual([
       ["MZK01-001277001", "MZK Aleph"],
       ["VKOL01-000456123", "VKOL Aleph"],
     ]);
     expect(
-      (await searchCatalogs("slovácké", "00000010-0000-7000-8000-000000000003")).map(
+      (await searchCatalogs("slovácké", "00000010-0000-7000-8000-000000000003")).hits.map(
         ({ catalogId }) => catalogId,
       ),
     ).toEqual(["VKOL01-000456123"]);
-    expect(await searchCatalogs("zlatá praha", null)).toEqual([]);
+    expect(await searchCatalogs("zlatá praha", null)).toEqual({ hits: [], more: false });
   });
 
   it("reads a record link or ID in any catalog, searchable or not", async () => {

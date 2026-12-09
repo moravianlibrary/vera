@@ -16,6 +16,8 @@ import tools.jackson.databind.json.JsonMapper;
 // ACT-ways-in; PLG-api-capabilities: search the mirror and select declared plugin operations.
 @Repository
 public class ProposalWaysIn {
+    public static final int MIN_SEARCH_LENGTH = 3;
+    public static final int MAX_SEARCH_RESULTS = 50;
     private final DSLContext dsl;
     private final JsonMapper mapper;
     private final ProposalPluginQueries plugins;
@@ -25,11 +27,9 @@ public class ProposalWaysIn {
         this.plugins = plugins;
     }
 
-    public List<Map<String, Object>> search(String query, String selectedCatalog) {
+    public Map<String, Object> search(String query, String selectedCatalog) {
         String needle = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
-        if (needle.isEmpty()) {
-            return List.of();
-        }
+        if (needle.length() < MIN_SEARCH_LENGTH) return Map.of("hits", List.of(), "more", false);
         List<Map<String, Object>> instances = plugins.instances();
         List<Map<String, Object>> implementations = plugins.implementations();
         Map<String, Map<String, Object>> implementationById = new LinkedHashMap<>();
@@ -51,7 +51,8 @@ public class ProposalWaysIn {
                     // PLG-api-mirror: ILIKE, which the trigram indexes serve over a whole catalog.
                     .and(CATALOG_MIRROR.TITLE.containsIgnoreCase(needle)
                             .or(CATALOG_MIRROR.CATALOG_ID.containsIgnoreCase(needle)))
-                    .orderBy(CATALOG_MIRROR.POSITION)
+                    .orderBy(CATALOG_MIRROR.CATALOG_ID.equalIgnoreCase(needle).desc(), CATALOG_MIRROR.POSITION)
+                    .limit(MAX_SEARCH_RESULTS + 1)
                     .fetch();
             Set<String> seen = new LinkedHashSet<>();
             for (var row : rows) {
@@ -67,7 +68,11 @@ public class ProposalWaysIn {
                 result.add(hit);
             }
         }
-        return result;
+        result.sort((left, right) -> Boolean.compare(
+                needle.equalsIgnoreCase((String) right.get("catalogId")),
+                needle.equalsIgnoreCase((String) left.get("catalogId"))));
+        boolean more = result.size() > MAX_SEARCH_RESULTS;
+        return Map.of("hits", result.subList(0, Math.min(result.size(), MAX_SEARCH_RESULTS)), "more", more);
     }
 
     public boolean hasEnabledInput(String operation) {

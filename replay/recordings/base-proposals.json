@@ -276,17 +276,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ],
+            ],
+            "more": false
+          },
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
@@ -685,17 +688,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ]
+            ],
+            "more": false
+          }
         },
         {
           "as": "00000001-0000-7000-8000-000000000008",
@@ -1018,17 +1024,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ]
+            ],
+            "more": false
+          }
         },
         {
           "as": "00000001-0000-7000-8000-000000000002",
@@ -1348,17 +1357,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ]
+            ],
+            "more": false
+          }
         },
         {
           "as": "00000001-0000-7000-8000-000000000004",
@@ -1674,17 +1686,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ]
+            ],
+            "more": false
+          }
         },
         {
           "as": "00000001-0000-7000-8000-000000000005",
@@ -2268,17 +2283,20 @@
           "method": "GET",
           "path": "/api/proposals/catalog-search?q=Moravsk%C3%A9",
           "status": 200,
-          "body": [
-            {
-              "catalogId": "MZK03-000778120",
-              "title": "Moravské kostely",
-              "units": [],
-              "catalog": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph"
+          "body": {
+            "hits": [
+              {
+                "catalogId": "MZK03-000778120",
+                "title": "Moravské kostely",
+                "units": [],
+                "catalog": {
+                  "id": "00000010-0000-7000-8000-000000000001",
+                  "name": "MZK Aleph"
+                }
               }
-            }
-          ]
+            ],
+            "more": false
+          }
         },
         {
           "as": "00000001-0000-7000-8000-000000000009",

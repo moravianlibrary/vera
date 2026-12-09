@@ -160,7 +160,12 @@ final class ProposalController {
             @RequestParam(name = "catalog", required = false) String catalog) {
         Caller caller = guard.callerOf(request);
         ResponseEntity<ProblemDetail> refusal = proposingRefusal(caller);
-        return refusal == null ? ResponseEntity.ok(waysIn.search(query, catalog)) : refusal;
+        if (refusal != null) return refusal;
+        if (query == null || query.trim().length() < ProposalWaysIn.MIN_SEARCH_LENGTH) {
+            return Problems.response(422, "Type at least 3 characters to search catalogs",
+                    ProposalCodes.SEARCH_TOO_SHORT, null);
+        }
+        return ResponseEntity.ok(waysIn.search(query, catalog));
     }
 
     @PostMapping("/record-link")

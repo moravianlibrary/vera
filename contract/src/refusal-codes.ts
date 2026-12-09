@@ -159,6 +159,7 @@ export const refusalCodes = [
   "proposal.no_photo_reader",
   "proposal.outside_request_custody",
   "proposal.photo_missing",
+  "proposal.search_too_short",
   "proposal.rescan_reason_missing",
   "proposal.too_many_items",
   "rate_limited",

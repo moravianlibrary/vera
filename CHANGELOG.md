@@ -12,6 +12,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Catalog search asks for at least three characters and shows the first 50 results, with an exact catalog number first.
 - ClickHouse corrects its memory tracker from the memory it really uses, so it no longer refuses
   writes as over its limit while well under it; HyperDX's traces sort by their own timestamp.
 - A new VERA has the predefined document properties; the Aleph adapter reads page counts written as

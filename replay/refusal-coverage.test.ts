@@ -16,6 +16,8 @@ const unreachable = {
     "frontend/src/mocks/plugins.ts:449 — createInstance selects only runnable versions and upgrades select newestRunnable, so no API action makes an instance select an unsupported contract.",
   "plugin.export_records":
     "seeds/base.json — both shipped export packages declare every kind of record, and the request schema already refuses an empty pick.",
+  "proposal.search_too_short":
+    "frontend/src/features/documents/propose-ways.tsx — searches stay disabled below three characters, so the backend refusal cannot be recorded through the mock UI.",
 } satisfies Record<string, string>;
 
 function collectCodes(value: unknown, found: Set<string>) {

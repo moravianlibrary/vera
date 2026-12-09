@@ -13,6 +13,7 @@ final class ProposalCodes {
     static final String READ_BARCODE = "readBarcode";
     static final String READ_PHOTO = "readPhoto";
     static final String LINK_UNREAD = "proposal.link_unread";
+    static final String SEARCH_TOO_SHORT = "proposal.search_too_short";
     static final String NO_BARCODE_READER = "proposal.no_barcode_reader";
     static final String NO_PHOTO_READER = "proposal.no_photo_reader";
     static final String PHOTO_MISSING = "proposal.photo_missing";

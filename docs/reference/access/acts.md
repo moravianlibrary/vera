@@ -82,7 +82,7 @@ copy and restriction checks ([LC-REQ-preview](../lifecycles/request.md#lc-req-pr
 | Way in | What it does | Needs |
 |---|---|---|
 | Type it | one identifier of a chosen type, a volume or issue, a reason | — |
-| Catalog search | searches the catalogs that can be searched, and adds a result | a Catalog adapter that searches |
+| Catalog search | searches the catalogs that can be searched after at least three trimmed characters, and adds one of the first 50 results; an exact catalog ID comes first | a Catalog adapter that searches |
 | Record link | the link to, or the ID of, a record in any catalog, searchable or not, found there | a Catalog adapter; a link, not only an ID, where it reads links |
 | Paste list | one item per line: identifier, volume or issue, reason; each line read as the chosen type, or detected | detecting: an enabled Identifier instance ([PLG-api-kinds](../integrations/plugin-api.md#plg-api-kinds)) |
 | File upload | a CSV or TXT file with the same columns | — |

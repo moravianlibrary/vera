@@ -250,6 +250,8 @@
   "proposeWays.searchPlaceholder": "název, autor nebo ID záznamu",
   "proposeWays.catalog": "Katalog",
   "proposeWays.search": "Hledat",
+  "proposeWays.minimumSearch": "Zadejte alespoň 3 znaky.",
+  "proposeWays.moreResults": "Zobrazeno prvních 50 výsledků — upřesněte hledání.",
   "proposeWays.nothingFound": "Pro „{{query}}“ nic nenalezeno.",
   "proposeWays.volumeOrIssue_one": "{{count}} svazek nebo číslo",
   "proposeWays.volumeOrIssue_few": "{{count}} svazky nebo čísla",

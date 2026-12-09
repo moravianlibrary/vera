@@ -159,7 +159,7 @@ first fetch resumes where it stopped.
 
 A mirrored record holds its catalog id, title, units, identifiers, the text to search and the
 record itself as the plugin gave it, with the moment it was fetched.
-- **Search:** VERA searches the mirror itself, by text and by identifier, so an instance with a
+- **Search:** VERA searches the mirror itself, by text and by identifier, after at least three trimmed characters. It returns at most 50 results across searched catalogs, with an exact catalog ID first, so an instance with a
   mirror offers Catalog search ([ACT-ways-in](../access/acts.md#act-ways-in)) even when its
   version does not declare `search` and its catalog cannot be searched.
 - **Read:** the plugin reads its own mirror through the context, so `read` may answer from it

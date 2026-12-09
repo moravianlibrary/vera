@@ -2,7 +2,7 @@
 
 import type {
   BarcodeReading,
-  CatalogHit,
+  CatalogSearchAnswer,
   PhotoReading,
   ProposalCheck,
   ProposalDraft,
@@ -14,7 +14,7 @@ import type {
 } from "@vera/contract/proposals";
 import {
   barcodeReadingSchema,
-  catalogHitSchema,
+  catalogSearchAnswerSchema,
   entryAnswerSchema,
   entryAskOf,
   photoReadingSchema,
@@ -31,13 +31,13 @@ import { getJson, postForm, postJson } from "@/api/http";
 export async function searchCatalogs(
   query: string,
   catalogId: string | null,
-): Promise<CatalogHit[]> {
+): Promise<CatalogSearchAnswer> {
   const params = new URLSearchParams({ q: query });
   if (catalogId !== null) {
     params.set("catalog", catalogId);
   }
 
-  return getJson(apiRoutes.proposalCatalogSearch, z.array(catalogHitSchema), params);
+  return getJson(apiRoutes.proposalCatalogSearch, catalogSearchAnswerSchema, params);
 }
 
 export async function readRecordLink(link: RecordLink): Promise<{ catalogId: string }> {

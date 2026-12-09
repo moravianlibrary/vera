@@ -2677,11 +2677,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$schema": "https://json-schema.org/draft/2020-12/schema",
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/CatalogHit"
-                  }
+                  "$ref": "#/components/schemas/CatalogSearchAnswer"
                 }
               }
             }
@@ -2698,7 +2694,8 @@
           }
         },
         "x-vera-codes": [
-          "forbidden"
+          "forbidden",
+          "proposal.search_too_short"
         ]
       }
     },
@@ -10282,6 +10279,7 @@
       "PropertyIndex": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PropertyIndex","type":"object","properties":{"definitions":{"type":"array","items":{"$ref":"#/components/schemas/PropertyDefinition"}},"deletedKeys":{"type":"array","items":{"type":"string"}},"valueCounts":{"type":"object","propertyNames":{"type":"string"},"additionalProperties":{"type":"integer","minimum":0,"maximum":2147483647}}},"required":["definitions","deletedKeys","valueCounts"],"additionalProperties":false},
       "BarcodeReading": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/BarcodeReading","type":"object","properties":{"code":{"type":["string","null"]}},"required":["code"],"additionalProperties":false},
       "CatalogHit": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/CatalogHit","type":"object","properties":{"catalogId":{"type":"string"},"title":{"type":"string"},"units":{"type":"array","items":{"type":"string"}},"catalog":{"type":"object","properties":{"id":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"name":{"type":"string"}},"required":["id","name"],"additionalProperties":false}},"required":["catalogId","title","units","catalog"],"additionalProperties":false},
+      "CatalogSearchAnswer": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/CatalogSearchAnswer","type":"object","properties":{"hits":{"type":"array","items":{"$ref":"#/components/schemas/CatalogHit"}},"more":{"type":"boolean"}},"required":["hits","more"],"additionalProperties":false},
       "EntryAnswer": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryAnswer","type":"object","properties":{"ask":{"$ref":"#/components/schemas/EntryAsk"},"returnTo":{"anyOf":[{"type":"string","format":"uri"},{"type":"null"}]}},"required":["ask","returnTo"],"additionalProperties":false},
       "EntryAsk": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryAsk","type":"object","properties":{"record":{"type":["string","null"]},"identifier":{"anyOf":[{"type":"object","properties":{"value":{"type":"string"},"type":{"type":"string"}},"required":["value","type"],"additionalProperties":false},{"type":"null"}]},"unit":{"type":["string","null"]},"reason":{"type":["string","null"]},"sourceId":{"anyOf":[{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},{"type":"null"}]},"returnTo":{"type":["string","null"]}},"required":["record","identifier","unit","reason","sourceId","returnTo"],"additionalProperties":false},
       "EntryRequest": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryRequest","type":"object","properties":{"sourceId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"parameters":{"type":"object","propertyNames":{"type":"string"},"additionalProperties":{"type":"string"}},"page":{"anyOf":[{"type":"string","format":"uri"},{"type":"null"}]}},"required":["sourceId","parameters","page"],"additionalProperties":false},
@@ -10608,6 +10606,7 @@
       "PropertyIndexInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PropertyIndexInput","type":"object","properties":{"definitions":{"type":"array","items":{"$ref":"#/components/schemas/PropertyDefinitionInput"}},"deletedKeys":{"type":"array","items":{"type":"string"}},"valueCounts":{"type":"object","propertyNames":{"type":"string"},"additionalProperties":{"type":"integer","minimum":0,"maximum":2147483647}}},"required":["definitions","deletedKeys","valueCounts"]},
       "BarcodeReadingInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/BarcodeReadingInput","type":"object","properties":{"code":{"type":["string","null"]}},"required":["code"]},
       "CatalogHitInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/CatalogHitInput","type":"object","properties":{"catalogId":{"type":"string"},"title":{"type":"string"},"units":{"type":"array","items":{"type":"string"}},"catalog":{"type":"object","properties":{"id":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"name":{"type":"string"}},"required":["id","name"]}},"required":["catalogId","title","units","catalog"]},
+      "CatalogSearchAnswerInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/CatalogSearchAnswerInput","type":"object","properties":{"hits":{"type":"array","items":{"$ref":"#/components/schemas/CatalogHitInput"}},"more":{"type":"boolean"}},"required":["hits","more"]},
       "EntryAnswerInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryAnswerInput","type":"object","properties":{"ask":{"$ref":"#/components/schemas/EntryAskInput"},"returnTo":{"anyOf":[{"type":"string","format":"uri"},{"type":"null"}]}},"required":["ask","returnTo"]},
       "EntryAskInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryAskInput","type":"object","properties":{"record":{"type":["string","null"]},"identifier":{"anyOf":[{"type":"object","properties":{"value":{"type":"string"},"type":{"type":"string"}},"required":["value","type"]},{"type":"null"}]},"unit":{"type":["string","null"]},"reason":{"type":["string","null"]},"sourceId":{"anyOf":[{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},{"type":"null"}]},"returnTo":{"type":["string","null"]}},"required":["record","identifier","unit","reason","sourceId","returnTo"]},
       "EntryRequestInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/EntryRequestInput","type":"object","properties":{"sourceId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"parameters":{"type":"object","propertyNames":{"type":"string"},"additionalProperties":{"type":"string"}},"page":{"anyOf":[{"type":"string","format":"uri"},{"type":"null"}]}},"required":["sourceId","parameters","page"]},

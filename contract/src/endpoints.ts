@@ -178,7 +178,7 @@ import {
 } from "./properties";
 import {
   barcodeReadingSchema,
-  catalogHitSchema,
+  catalogSearchAnswerSchema,
   entryAnswerSchema,
   entryRequestSchema,
   photoReadingSchema,
@@ -787,8 +787,8 @@ export const endpoints = {
     path: apiRoutes.proposalCatalogSearch,
     summary: "Search proposal catalogs.",
     query: z.object({ q: z.string().optional(), catalog: z.string().optional() }),
-    response: z.array(catalogHitSchema),
-    codes: ["forbidden"],
+    response: catalogSearchAnswerSchema,
+    codes: ["forbidden", "proposal.search_too_short"],
   }),
   proposalRecordLink: spec({
     method: "POST",

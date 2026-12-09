@@ -236,6 +236,8 @@
   "proposeWays.searchPlaceholder": "title, author or record ID",
   "proposeWays.catalog": "Catalog",
   "proposeWays.search": "Search",
+  "proposeWays.minimumSearch": "Type at least 3 characters.",
+  "proposeWays.moreResults": "Showing the first 50 results — narrow the search.",
   "proposeWays.nothingFound": "Nothing found for “{{query}}”.",
   "proposeWays.volumeOrIssue_one": "{{count}} volume or issue",
   "proposeWays.volumeOrIssue_other": "{{count}} volumes or issues",

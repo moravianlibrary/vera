@@ -27,6 +27,7 @@
   "plugin.package_untrusted": "This package is not signed by a key VERA trusts. Use a package from the VERA release, or ask whoever runs this VERA to trust its certificate.",
   "list.page_count_required": "Say how many pages the list is for.",
   "proposal.photo_missing": "Take a photo to read.",
+  "proposal.search_too_short": "Type at least 3 characters to search catalogs.",
   "proposal.too_many_items": "This submission has too many items.",
   "proposal.daily_limit": "Today’s proposal limit has been reached.",
   "project.not_proposable": "You cannot propose into this project.",
