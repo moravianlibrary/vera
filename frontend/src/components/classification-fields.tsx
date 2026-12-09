@@ -31,8 +31,10 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-1.5">
-      <Label htmlFor={id}>
+    // min-w-0: in a grid a field keeps to its column, however long a select's value is; the label
+    // flows as text, so a long hint wraps with room instead of over the input.
+    <div className="grid min-w-0 gap-1.5">
+      <Label htmlFor={id} className="block leading-snug">
         {label}
         {hint !== undefined && <span className="font-normal text-muted-foreground"> — {hint}</span>}
       </Label>

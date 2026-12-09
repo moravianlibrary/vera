@@ -680,8 +680,7 @@ function LandingNote({ values, edited }: { values: IntentionForm; edited: Intent
   return (
     <div className="grid gap-2 rounded-md border border-dashed px-3 py-2 text-xs">
       <p>
-        {message("intentionDialog.landsIn", { column: where })}
-        {pace}.
+        {message("intentionDialog.landsIn", { column: where, pace })}
         {edited !== null && changes.length === 0 && preview !== undefined && (
           <span className="text-muted-foreground">
             {" "}
