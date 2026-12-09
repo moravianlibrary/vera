@@ -297,7 +297,7 @@ function shareStats(categories: readonly Category[], mix: MixTree, category: Cat
   return [
     {
       label: message("categoryPane.shareOfParent"),
-      value: share === null ? "—" : `${share}%`,
+      value: share === null ? "—" : formatPercent(share),
       foot:
         share === null
           ? message("categoryPane.noShareIn", { mix: mixNameOf(mix) })
