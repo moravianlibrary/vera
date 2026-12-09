@@ -68,13 +68,13 @@ export function ListDetailPane({ detail, session, onDeleted }: ListDetailPanePro
               : t("listDetail.generatedBy", { name: list.generated.generator }),
           ]}
         />
-        <div className="flex items-center gap-2">
+        <div className="mb-4 flex items-center gap-2">
           <ExportActions
             session={session}
             source={{ kind: "list", listId: list.id }}
             count={row.itemCount}
           />
-          <ActionBar actions={actions} menuLabel={t("listDetail.more")} className="mb-4" />
+          <ActionBar actions={actions} menuLabel={t("listDetail.more")} />
         </div>
       </div>
       {dialogs}
