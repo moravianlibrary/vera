@@ -2,41 +2,52 @@ apiVersion: v1
 entries:
   vera:
   - apiVersion: v2
+    appVersion: 1.0.0-rc7
+    created: "2026-12-09T19:56:36.403805893+01:00"
+    description: VERA, the Moravian Library's digitization planner, with its database
+      and optional observability stack.
+    digest: 7211dbcfbf099561f68d1520a632d4a5c80891b0f0c62ed2908fa229f5d59ad6
+    name: vera
+    type: application
+    urls:
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc7.tgz
+    version: 1.0.0-rc7
+  - apiVersion: v2
     appVersion: 1.0.0-rc6
-    created: "2026-12-09T11:44:58.115215243+01:00"
+    created: "2026-12-09T19:56:36.402866098+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a58c08b424ca8b6f266e78e6a815732b0d27104471f971816af1726feaa714c7
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc6.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc6.tgz
     version: 1.0.0-rc6
   - apiVersion: v2
     appVersion: 1.0.0-rc5
-    created: "2026-12-09T11:44:58.113901592+01:00"
+    created: "2026-12-09T19:56:36.401877693+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a6037740c38401ee96aaa6b7c1a16070ecc09d2d37316932bef9a452d0bad2dc
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc5.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc5.tgz
     version: 1.0.0-rc5
   - apiVersion: v2
     appVersion: 1.0.0-rc4
-    created: "2026-12-09T11:44:58.111867314+01:00"
+    created: "2026-12-09T19:56:36.400804709+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a9e8db7de61d4ac3232dd067b89ebec0f90a8b842b66e32409a2d9a12ec35abf
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc4.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc4.tgz
     version: 1.0.0-rc4
   - apiVersion: v2
     appVersion: 1.0.0-rc3
-    created: "2026-12-09T11:44:58.109885068+01:00"
+    created: "2026-12-09T19:56:36.398492866+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -48,11 +59,11 @@ entries:
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc3.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc3.tgz
     version: 1.0.0-rc3
   - apiVersion: v2
     appVersion: 1.0.0-rc2
-    created: "2026-12-09T11:44:58.102647169+01:00"
+    created: "2026-12-09T19:56:36.395318054+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -64,11 +75,11 @@ entries:
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc2.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc2.tgz
     version: 1.0.0-rc2
   - apiVersion: v2
     appVersion: 1.0.0-rc1
-    created: "2026-12-09T11:44:58.096712165+01:00"
+    created: "2026-12-09T19:56:36.392411576+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -80,6 +91,6 @@ entries:
     name: vera
     type: application
     urls:
-    - https://moravianlibrary.github.io/vera/vera-1.0.0-rc1.tgz
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc1.tgz
     version: 1.0.0-rc1
-generated: "2026-12-09T11:44:58.091874653+01:00"
+generated: "2026-12-09T19:56:36.389190459+01:00"
