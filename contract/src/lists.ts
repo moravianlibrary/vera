@@ -1,7 +1,7 @@
-// The Digitization Lists resource ([ENT-list] §2.4): the lists within the caller's reach with
+// The Digitization Lists resource (ENT-list): the lists within the caller's reach with
 // what is on them, one list with its members and history, the pool a list draws from, and saving
 // what the editor built. A list's state and its members' progress are the server's to work out
-// from the dates ([ENT-list] L1, L2); the client only shows them. The bare `/lists` stays the
+// from the dates (LC-LIST-state); the client only shows them. The bare `/lists` stays the
 // reference data other views name a list by.
 
 import {
@@ -150,7 +150,7 @@ export function parseListSliceParams(params: URLSearchParams): {
 const count = z.int32().nonnegative();
 
 // One list as the browse rows and the pane's head read it. Pages are each member's page count
-// in use ([ENT-list] §4); a member without one counts nothing.
+// in use (PLAN-counting); a member without one counts nothing.
 export const listRowSchema = z.object({
   list: digitizationListSchema,
   state: listStateSchema,
@@ -161,11 +161,11 @@ export const listRowSchema = z.object({
   // Digitized or published: what was delivered.
   scannedItemCount: count,
   scannedPages: count,
-  // Members a gate stopped after listing ([ENT-list] L11).
+  // Members a gate stopped after listing (LC-LIST-blocked).
   blockedCount: count,
-  // Members with a copy elsewhere that appeared after approval ([ENT-list] L17).
+  // Members with a copy elsewhere that appeared after approval (DOC-existing-copy).
   lateCopyCount: count,
-  // Scanned members a new defect holds in review ([ENT-list] P2).
+  // Scanned members a new defect holds in review (STAT-checks-after-scan).
   reviewNeededCount: count,
   notDigitizableCount: count,
   cancelledCount: count,
@@ -206,7 +206,7 @@ export type ListPage = z.infer<typeof listPageSchema>;
 
 // ---------------------------------------------------------------- intentions
 
-// Where a list stands against intentions ([ENT-list] §5): worked out, never attached.
+// Where a list stands against intentions (PLAN-counting): worked out, never attached.
 export const countsTowardsRowSchema = z.object({
   intentionId: z.uuid(),
   name: z.string(),
@@ -259,7 +259,7 @@ export type ListShape = z.infer<typeof listShapeSchema>;
 const allocationSchema = z.record(z.string(), count);
 
 // What the editor asks while it builds a list: what the draft counts towards from its start,
-// what it would stop counting towards against the saved one ([ENT-list] L10), and its fill read
+// what it would stop counting towards against the saved one (PLAN-counting), and its fill read
 // against the intention picked. No start means it starts now.
 export const listReadingRequestSchema = z.object({
   listId: z.uuid().nullable(),
@@ -298,7 +298,7 @@ export type ListDetail = z.infer<typeof listDetailSchema>;
 
 // ---------------------------------------------------------------- the pool
 
-// Every gate passed, Ready and on no list ([ENT-list] §3). A category matches its subtree.
+// Every gate passed, Ready and on no list (LC-LIST-pool). A category matches its subtree.
 export type PoolQuery = DocumentQuery;
 
 export const poolQueryParams = { ...documentQueryParams };
@@ -363,7 +363,7 @@ export type ListIntakeAnswer = z.infer<typeof listIntakeAnswerSchema>;
 
 // ---------------------------------------------------------------- generating
 
-// A configured list generator plugin instance ([ENT-list] §4.9). None configured, no Generate.
+// A configured list generator plugin instance (PLAN-generator-classes). None configured, no Generate.
 export const listGeneratorSchema = z.object({
   id: z.uuid(),
   // The instance: "Priority, then age".
@@ -377,7 +377,7 @@ export const listGeneratorSchema = z.object({
 
 export type ListGenerator = z.infer<typeof listGeneratorSchema>;
 
-// What a generator is given ([ENT-list] §4.1). The current members stay fixed: it tops up
+// What a generator is given (PLAN-generate). The current members stay fixed: it tops up
 // towards the pages. No categories means all of them. One intention shapes it, supplying the
 // scope and the mix; a correcting run's allocation fixes the pages per category instead.
 export const generationRequestSchema = z.object({
@@ -394,13 +394,13 @@ export const generationRequestSchema = z.object({
 
 export type GenerationRequest = z.infer<typeof generationRequestSchema>;
 
-// Why a category ends short ([ENT-list] §4.2 rule 2): left out of the categories asked for,
+// Why a category ends short (PLAN-generate-fit): left out of the categories asked for,
 // what is ready would overshoot it, nothing more is ready, or the mix gives it no share.
 export { shortfallCauseSchema, shortfallCauses };
 
 export type ShortfallCause = z.infer<typeof shortfallCauseSchema>;
 
-// A draft, never a list ([ENT-list] §4.3): the picks, each with its reason, and the report.
+// A draft, never a list (PLAN-generate): the picks, each with its reason, and the report.
 export const generationDraftSchema = z.object({
   generator: listGeneratorSchema,
   shapedBy: z.object({ intentionId: z.uuid(), name: z.string() }),
@@ -446,7 +446,7 @@ export type ListDraft = z.infer<typeof listDraftSchema>;
 
 // ---------------------------------------------------------------- acting on a list
 
-// What marking it Done would do, counted by the server before it is done ([ENT-list] L14): every
+// What marking it Done would do, counted by the server before it is done (LC-LIST-done): every
 // member not yet scanned and not stopped moves to Digitized, the blocked ones among them too.
 export const markDoneDryRunSchema = z.object({
   toDigitized: z.object({ itemCount: count, pages: count }),
@@ -458,7 +458,7 @@ export const markDoneDryRunSchema = z.object({
 
 export type MarkDoneDryRun = z.infer<typeof markDoneDryRunSchema>;
 
-// What deleting it would do to its members ([ENT-list] L15, V14): back to the pool as Ready, back
+// What deleting it would do to its members (LC-LIST-delete): back to the pool as Ready, back
 // to Enqueued where a gate now fails, scanned ones keep their status, stopped ones stay held.
 export const deletionDryRunSchema = z.object({
   toReady: z.object({ itemCount: count, pages: count }),
@@ -469,7 +469,7 @@ export const deletionDryRunSchema = z.object({
 
 export type DeletionDryRun = z.infer<typeof deletionDryRunSchema>;
 
-// Could not be digitized ([ENT-list] L13): a fact about the item, with a message every asker reads.
+// Could not be digitized (LC-ITER-not-digitizable): a fact about the item, with a message every asker reads.
 export const notDigitizableRequestSchema = z.object({
   message: z.string().trim().min(1, "Say what happened"),
 });

@@ -246,7 +246,7 @@ public final class Intentions {
     return LocalDate.of(today.getYear(), start, 1).plusMonths(months);
   }
 
-  // scopeOfIntention: [ENT-intention] §3; only project-funded intentions have project scope.
+  // scopeOfIntention: PLAN-scope; only project-funded intentions have project scope.
   public static Object scopeOfIntention(IntentionFunding funding, List<ProjectScope> projects) {
     if (!funding.kind().equals("project")) {
       return Map.of("kind", "unscoped");

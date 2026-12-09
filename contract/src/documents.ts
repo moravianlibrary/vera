@@ -1,7 +1,7 @@
-// The Documents resource: one row per document within the caller's reach, and one document's
+// The Documents resource (ENT-document): one row per document within the caller's reach, and one document's
 // full record with its history. The server decides the reach and the audience: with
 // `iteration.read` the caller sees every document in the staff vocabulary; with only
-// `request.read_mine` they see their own asks in the public vocabulary ([ENT-document] §1.1).
+// `request.read_mine` they see their own asks in the public vocabulary (VIEW-documents-audience).
 
 import type { AskDecision, ExistingCopyState } from "@vera/domain/documents";
 import {
@@ -57,14 +57,14 @@ export const publicStatusSchema = z.enum(publicStatuses);
 
 export const validationSchema = z.enum(validations);
 
-// Each list matches any of its values; the fields together match all of them ([ENT-document] §2).
+// Each list matches any of its values; the fields together match all of them (UI-filters).
 export interface DocumentQuery {
   readonly search?: string;
   // A requester's one field: their own ask's status, in the public vocabulary.
   readonly statuses?: readonly PublicStatus[];
   // Narrows a staff reach to documents the caller asked for.
   readonly isMine?: boolean;
-  // The stored dimensions a staff status is derived from ([ENT-document] §1). A document holds
+  // The stored dimensions a staff status is derived from (STAT-axes). A document holds
   // the decisions of its current askers; the rest belong to its current iteration, so a
   // document with none yet holds no progress, validation, restriction or cancellation.
   readonly decisions?: readonly AskDecision[];
@@ -78,7 +78,7 @@ export interface DocumentQuery {
   readonly priorities?: readonly Priority[];
   readonly existingCopies?: readonly ExistingCopyState[];
   readonly askerIds?: readonly string[];
-  // Advanced, ranges rather than values ([ENT-document] §6): the page count in use, and the day
+  // Advanced, ranges rather than values (UI-filters): the page count in use, and the day
   // any current asker asked.
   readonly pages?: ValueRange<number>;
   readonly asked?: DayRange;
@@ -219,7 +219,7 @@ export function isSameDocumentQuery(first: DocumentQuery, second: DocumentQuery)
 // ---------------------------------------------------------------- grouping
 
 // How the rows are arranged. Not a filter: it keeps every row and is not saved in a watchlist
-// ([ENT-document] §3.4). Batches need `request.read_ingest`; without it the server does not group by
+// (VIEW-ingest-detail). Batches need `request.read_ingest`; without it the server does not group by
 // batch, and a requester's list is never grouped.
 export const documentGroupings = ["batch", "project"] as const;
 

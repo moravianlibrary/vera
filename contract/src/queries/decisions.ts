@@ -105,7 +105,7 @@ function baseWrites(): DecisionWrites {
 
 // One item decided on its own, or a batch approved under one category.
 // One iteration for the document: the oldest ask originates it and its project funds it; every
-// other ask follows it ([UI-pages] §2.7).
+// other ask follows it (LC-REQ-join).
 function plannedApproval(
   categories: RecordStore["categories"],
   session: Session,

@@ -1,5 +1,5 @@
 // A filter field's values with how many rows match each, counted over every other active filter
-// ([UI-pages] §2): the shape every filtered resource answers its facets in.
+// (UI-facets): the shape every filtered resource answers its facets in.
 
 import { z } from "zod";
 

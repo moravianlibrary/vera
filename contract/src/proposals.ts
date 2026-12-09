@@ -1,5 +1,5 @@
 // Proposing: the deployment's limits, the check each item runs as it lands, and the submit that
-// turns the items into requests ([UI-pages] §1, propose). The check asks the catalog for the
+// turns the items into requests (LC-REQ-check). The check asks the catalog for the
 // identifier, then VERA for the document, so each item says what submitting will do. One item
 // is a request; several are one batch.
 

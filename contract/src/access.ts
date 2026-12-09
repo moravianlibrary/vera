@@ -1,5 +1,4 @@
-// Users & Groups over HTTP ([ENT-access] *Users & Groups*; [ENT-access] §1, §4, §6;
-// [ENT-access]; [ENT-access]). The page reads one index, `access.read`, holding every
+// Users & Groups over HTTP (ENT-access). The page reads one index, `access.read`, holding every
 // user, role, group and request custody with the relations between them, and works out the
 // provenance from it (domain/access.ts). Everything written here is `access.manage`'s: roles and
 // their grants, the roles a person holds by hand, groups and their members, request custodies

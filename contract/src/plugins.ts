@@ -1,11 +1,11 @@
-// The Plugins resource ([PLG-model] §1–§2, §4; [PLG-model] "Plugins"; [PLG-model] §3, `plugin.*`):
+// The Plugins resource (PLG-model):
 // every implementation with the versions installed and what each declares, and every instance
 // with its configuration, VERA's settings on it, when it runs (its triggers, and its schedules,
 // which only Schedules edits), its recent runs and its last. Making and editing an instance,
 // enabling and disabling it and deleting it are `plugin.configure`'s, and Disable and Delete first
 // ask the server what stops; *Run now* is `plugin.run`'s. Uploading code is `plugin.upload_code`'s:
 // the server reads the package's descriptor before anything is installed, and an instance moves to
-// a newer version only when asked, after the difference is shown (§2.6).
+// a newer version only when asked, after the difference is shown (PLG-upgrade).
 
 import { languageTextSchema } from "@vera/domain/language-text";
 import {
@@ -104,13 +104,13 @@ export type RequestLimit = z.infer<typeof requestLimitSchema>;
 
 export const defaultRequestLimit: RequestLimit = { requests: 300, minutes: 5 };
 
-// VERA's settings on an instance, owned by VERA and edited beside the configuration (§2.2).
+// VERA's settings on an instance, owned by VERA and edited beside the configuration (PLG-model).
 export const identitySettingsSchema = z.object({
   kind: z.literal("Identity"),
   // The login page's button, in this order.
   labels: namesSchema,
   order: z.int32().positive(),
-  // Fixed once users exist ([PLG-model] §1).
+  // Fixed once users exist (ACCESS-user-claim-fixed).
   userIdClaim: z.string(),
   // Null gives a user first seen here nothing: they see "no access yet".
   defaultRoleId: id.nullable(),
@@ -129,7 +129,7 @@ export const instanceSettingsSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("Custody"), custodyId: id }),
   // Which the Message… dialog offers first.
   z.object({ kind: z.literal("Message"), order: z.int32().positive() }),
-  // The first suggestion wins (§4.13).
+  // The first suggestion wins (PLG-order).
   z.object({ kind: z.literal("Classifier"), order: z.int32().positive() }),
   // DOC-lines: the first that recognises a value gives its type.
   z.object({ kind: z.literal("Identifier"), order: z.int32().positive() }),
@@ -272,7 +272,7 @@ export const instanceUpgradeSchema = z.object({
 
 export type InstanceUpgrade = z.infer<typeof instanceUpgradeSchema>;
 
-// What the server read from an uploaded package, before anything is installed (§2.1, §2.6).
+// What the server read from an uploaded package, before anything is installed (PLG-upload).
 export const uploadReadingSchema = z.object({
   id: z.uuid(),
   fileName: z.string(),

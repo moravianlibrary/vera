@@ -1,6 +1,6 @@
 // The signed-in person's settings, kept by the server so they follow the person between devices
-// ([UI-pages] §7, Preferences). So far only what the client remembers for them: the tab each
-// view was last left on ([UI-pages] §4.2), and what the Categories tree shows on each row.
+// (UI-preferences). So far only what the client remembers for them: the tab each
+// view was last left on (UI-preferences), and what the Categories tree shows on each row.
 
 import { categoryTreeValues } from "@vera/domain/categories";
 import { watchlistViewSchema } from "@vera/domain/entities";

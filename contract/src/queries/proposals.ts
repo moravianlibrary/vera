@@ -1,6 +1,6 @@
 // What the server does when someone proposes: check each item against the catalog, then against
 // the documents VERA holds, and on submit turn what checked out into requests, one batch when
-// there are several ([UI-pages] §1, propose; [UI-pages] §2.7–2.8). An item is resolved
+// there are several (LC-REQ-join). An item is resolved
 // again on submit; what the dialog was told is never trusted.
 
 import type { RecordStatus } from "@vera/contract/documents";
@@ -130,7 +130,7 @@ export function canSubmitRateLimited(
   const limit = dailyLimitOf(store, session);
   return limit === null || submissionCountToday(store, session, now) + count <= limit;
 }
-// The projects the caller may propose into: a member's, and not Rejected ([UI-pages] §4).
+// The projects the caller may propose into: a member's, and not Rejected (LC-PROJ-propose-into).
 export function proposableProjectsOf(store: RecordStore, session: Session): Project[] {
   return store.projects.filter(
     (project) =>
@@ -353,7 +353,7 @@ function knownCatalogRecords(store: RecordStore, plugins: ProposalPlugins): Cata
   return [...plugins.catalogRecords(), ...heldCatalogRecords(store)];
 }
 // The document VERA holds for a catalog ID and unit, which together are unique
-// ([UI-pages]).
+// (DOC-identity).
 function findDocumentByIdentity(
   store: RecordStore,
   catalogId: string,
@@ -362,7 +362,7 @@ function findDocumentByIdentity(
   return documentByIdentityOf(store, catalogId, unit);
 }
 // What kind of unit a value is, by its shape: a barcode and a volume number are recognisable, a
-// volume name is anything else ([UI-pages], Unit ID forms).
+// volume name is anything else (DOC-units).
 function unitTypeOf(unit: string): NonNullable<Document["unit"]>["type"] {
   if (/^MZK-\d{4}-\d{6}$/.test(unit)) return "barcode";
   return /^(roč\.|sv\.|vol\.)\s*\d+/.test(unit) ? "volume-number" : "volume-name";

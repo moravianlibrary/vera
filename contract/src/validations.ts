@@ -1,7 +1,7 @@
-// The Validations resource ([STAT-validation] §2.3): one row per iteration in the caller's
+// The Validations resource (STAT-validation): one row per iteration in the caller's
 // category custody, or everywhere with `validation.*@any`, whose metadata a defect holds or that
 // a rule forbade; one iteration with its history; and the verdicts on it. A verdict names exactly
-// the defect keys it covers ([STAT-validation] §2): Accept takes the outstanding set as it stands,
+// the defect keys it covers (STAT-defect-key): Accept takes the outstanding set as it stands,
 // Deny the ones ruled substantial with what every asker reads, Revoke the acceptances back.
 // There are no bulk verdicts: each is a judgement on one record's evidence.
 
@@ -29,7 +29,7 @@ import {
 
 // ---------------------------------------------------------------- query
 
-// Each list matches any of its values; the fields together match all of them ([STAT-validation] §2).
+// Each list matches any of its values; the fields together match all of them (STAT-defect-key).
 export interface ValidationQuery {
   readonly search?: string;
   readonly reviews?: readonly ReviewedState[];
@@ -40,7 +40,7 @@ export interface ValidationQuery {
   readonly instances?: readonly string[];
   readonly priorities?: readonly Priority[];
   readonly projectIds?: readonly string[];
-  // Advanced, a range rather than values ([STAT-validation] §6): the day it started waiting.
+  // Advanced, a range rather than values (UI-filters): the day it started waiting.
   readonly waiting?: DayRange;
   // DOC-property-filter: a condition per property, as `p.<key>` writes it.
   readonly properties?: PropertyParams;
@@ -139,7 +139,7 @@ export function isSameValidationQuery(first: ValidationQuery, second: Validation
 // ---------------------------------------------------------------- grouping
 
 // How the rows may be grouped; presentation, never part of the filter or a watchlist
-// ([STAT-validation] §3.4). By the item's category, or by the instance of the defects still to rule on.
+// (UI-grouping). By the item's category, or by the instance of the defects still to rule on.
 export const validationGroupings = ["category", "defect"] as const;
 
 export const validationGroupingSchema = z.enum(validationGroupings);

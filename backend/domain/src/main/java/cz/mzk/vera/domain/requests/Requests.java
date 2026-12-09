@@ -8,7 +8,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-// VIEW-requests, status-model §2.7, [ENT-request] §4.13, [ENT-request] Category.
+// VIEW-requests; ENT-request; STAT-axes: decisions by request row.
 public final class Requests {
   private Requests() {
   }

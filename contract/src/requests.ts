@@ -1,7 +1,7 @@
 // The Requests resource (VIEW-requests): one row per document asked for, within the reach of
 // the caller's `request.read`; one document's asks with their history; and the decisions on a
 // proposal, within the reach of `request.decide`. A decision covers every open ask of the
-// document ([ENT-request] §2.7). Approving sets the category and the priority; over an
+// document (LC-REQ-approve-now). Approving sets the category and the priority; over an
 // existing copy it is a rescan and needs a note. A decline carries what every asker is told. An
 // asker withdraws their own ask while it waits, with nothing to say (ACT-withdraw).
 
@@ -39,7 +39,7 @@ export const askerCountSchema = z.enum(askerCounts);
 
 export type AskerCount = z.infer<typeof askerCountSchema>;
 
-// Each list matches any of its values; the fields together match all of them ([ENT-request] §2).
+// Each list matches any of its values; the fields together match all of them (UI-filters).
 export interface RequestQuery {
   readonly search?: string;
   readonly decisions?: readonly ProposalDecision[];
@@ -52,7 +52,7 @@ export interface RequestQuery {
   readonly sources?: readonly string[];
   readonly askerCounts?: readonly AskerCount[];
   readonly afterProjectApproval?: readonly Answer[];
-  // Advanced, a range rather than values ([ENT-request] §6): the day any of the row's asks was
+  // Advanced, a range rather than values (UI-filters): the day any of the row's asks was
   // made.
   readonly asked?: DayRange;
   // DOC-property-filter: a condition per property, as `p.<key>` writes it.
@@ -237,7 +237,7 @@ export const requestGroupSchema = z.discriminatedUnion("kind", [
     // takes, and what it leaves to be decided one at a time.
     approvableCount: z.int32(),
     // Of those, how many a classifier suggested each leaf for; a bulk approve under one category
-    // overrides the others ([ENT-request] §4.13).
+    // overrides the others.
     suggestedCounts: z.array(z.object({ value: z.string(), count: z.int32() })),
     rescanCount: z.int32(),
     checkingCount: z.int32(),

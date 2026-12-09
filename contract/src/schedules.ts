@@ -1,4 +1,4 @@
-// The Schedules resource ([UI-pages] §5 *Tasks*; [UI-pages] "Tasks"): what runs by itself and
+// The Schedules resource (ENT-schedule): what runs by itself and
 // when, for `task.read`. A plugin schedule is made, edited, paused and deleted only here
 // (`task.schedule`); an intention repeat is listed beside them so everything that happens by
 // itself is in one place, and is edited on Intentions. Each row carries its last run, its next,

@@ -1,4 +1,4 @@
-// The Intentions resource ([ENT-intention] §2, §3, §6; [ENT-intention] M1–M7): every intention the caller
+// The Intentions resource (ENT-intention): every intention the caller
 // may see with what the server counts for it, planned, delivered and output in its window, its
 // pace against a target, and its mix read against the output; which mix it chose (PLAN-mix);
 // and the repeats that make new ones. Figures of different intentions overlap and are never
@@ -153,7 +153,7 @@ export const mixChoiceSchema = z.discriminatedUnion("kind", [
 
 export type MixChoice = z.infer<typeof mixChoiceSchema>;
 
-// What decides which items it counts; the counting start is fixed once it exists (§3).
+// What decides which items it counts; the counting start is fixed once it exists (LC-INT-counts-from).
 export const intentionScopeSchema = z.object({
   funding: intentionFundingSchema,
   scopeCategoryId: z.uuid().nullable(),
@@ -189,7 +189,7 @@ export const intentionPreviewRequestSchema = intentionScopeSchema.extend({
 export type IntentionPreviewRequest = z.infer<typeof intentionPreviewRequestSchema>;
 
 // What the draft would count over its whole window, and its mix within the draft's scope beside
-// the one it reads now (§2.2: the new percentages beside the old, first).
+// the one it reads now (PLAN-mix-revision).
 export const intentionPreviewSchema = z.object({
   plannedPages: pages,
   deliveredPages: pages,
@@ -216,7 +216,7 @@ export const intentionDeletionSchema = z.object({
 export type IntentionDeletion = z.infer<typeof intentionDeletionSchema>;
 
 // What a correcting list of so many pages would take, per category of the scope, shown and
-// accepted before anything is generated ([ENT-intention] "Intentions").
+// accepted before anything is generated (PLAN-generate-correcting).
 export const correctionPreviewSchema = z.object({
   outputPages: pages,
   pages,
