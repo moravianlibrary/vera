@@ -25,10 +25,11 @@ subprojects {
 
 val packageOutput = layout.buildDirectory.dir("packages")
 val signerOutput = layout.buildDirectory.file("signer/plugin-signer.pem")
+val shippedPlugins = subprojects.filterNot { it.path.startsWith(":plugins:examples") }
 val packages = tasks.register("packages") {
-    dependsOn(subprojects.map { it.tasks.named("jar") })
+    dependsOn(shippedPlugins.map { it.tasks.named("jar") })
     // The signed copies follow the JARs: without inputs Gradle kept stale packages up to date.
-    inputs.files(subprojects.map { it.tasks.named("jar") })
+    inputs.files(shippedPlugins.map { it.tasks.named("jar") })
     val configuredKey = providers.environmentVariable("VERA_PLUGIN_KEYSTORE")
     val keystore = configuredKey.orNull?.let(::file)
         ?: rootProject.file("testing/src/main/resources/test-plugin-key.p12")
@@ -50,7 +51,7 @@ val packages = tasks.register("packages") {
         val keyPassword = providers.environmentVariable("VERA_PLUGIN_KEY_PASSWORD").orNull ?: storePassword
         val alias = providers.environmentVariable("VERA_PLUGIN_KEY_ALIAS").orNull ?: "vera-test-plugin"
 
-        subprojects.forEach { plugin ->
+        shippedPlugins.forEach { plugin ->
             val jar = plugin.tasks.named<Jar>("jar").get().archiveFile.get().asFile
             val descriptor = JarFile(jar).use { archive ->
                 archive.getInputStream(archive.getJarEntry("META-INF/vera-plugin.json"))

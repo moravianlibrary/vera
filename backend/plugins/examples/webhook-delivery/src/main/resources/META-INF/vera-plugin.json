@@ -1,0 +1,31 @@
+{
+  "implementation": "cz.mzk.vera.webhook-delivery",
+  "version": "1.0.0",
+  "contractVersion": "1.0",
+  "triggers": ["OnEvent"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": "Webhook",
+    "takesFiles": false,
+    "operations": [],
+    "loginEntry": null,
+    "personReach": null
+  },
+  "configFields": [
+    {
+      "key": "url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Webhook URL", "cs": "URL webhooku" },
+      "help": {
+        "en": "HTTPS endpoint that receives each hook payload, for example https://hooks.example.org/vera.",
+        "cs": "HTTPS adresa, která přijímá data webhooku, například https://hooks.example.cz/vera."
+      }
+    }
+  ]
+}

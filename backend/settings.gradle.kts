@@ -22,6 +22,7 @@ include("plugin-api", "domain", "app", "testing", "otel-extension", "plugins", "
     "plugins:jq-custody", "plugins:oidc-identity", "plugins:priority-then-mix", "plugins:aleph-oai-catalog-adapter",
     "plugins:kramerius-registry", "plugins:marc-comparator", "plugins:smtp-mailer",
     "plugins:csv-export", "plugins:xlsx-export",
+    "plugins:examples:webhook-delivery",
     "testing:fakes:oidc-identity", "testing:fakes:local-accounts",
     "testing:fakes:aleph-catalog-adapter", "testing:fakes:barcode-reader",
     "testing:fakes:cover-recognition", "testing:fakes:jq-custody",

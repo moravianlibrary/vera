@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L143:** developers can follow a Java guide from the plugin contract through a working webhook
+  delivery channel, tests, and a signed package.
 - **L141:** the deployment wizard writes sign-up, bilingual OpenID Connect labels and Observability
   chart values in the forms VERA 1.0.0 reads.
 - **L139:** catalog search requires three characters and returns at most 50 results, with an exact

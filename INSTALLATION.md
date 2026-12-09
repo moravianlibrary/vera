@@ -85,6 +85,9 @@ make images
 
 The resulting image trusts your certificate by itself.
 
+Plugin developers: see [Writing a plugin](docs/develop/writing-a-plugin.md) for building and
+signing an outside plugin package and giving its certificate to a deployment.
+
 ### The address and TLS
 
 Decide the address people will open, such as `https://vera.library.example`. VERA's session

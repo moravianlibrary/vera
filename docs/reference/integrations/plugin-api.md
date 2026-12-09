@@ -8,6 +8,7 @@ which of it it can do. This is the plugin contract 1.0
 ([PLG-contract](plugins.md#plg-contract)): the mock's fakes implement it in TypeScript, and the
 backend's `plugin-api` module in Java ([B6](../../develop/backend.md#b6-plugins-a-plugin-api-and-one-class-loader-per-version)).
 Both are written from this page and from the types in `domain/src/plugin-api/`.
+For a step-by-step Java walkthrough, see [Writing a plugin](../../develop/writing-a-plugin.md).
 
 #### PLG-api-call
 

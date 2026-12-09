@@ -12,6 +12,7 @@ does, for whom, and why it was built that way. The shape of the documentation is
 | Deciding how VERA should behave | the [reference](reference/README.md), the [ledger](ledger.md) of open questions, the [decisions](decisions/README.md) |
 | Testing or demonstrating it | the [user journeys](user-journeys/README.md) |
 | Building the engine | the [engine plan](develop/engine.md), then the reference |
+| Writing a plugin | [Writing a plugin](develop/writing-a-plugin.md), then the [plugin API](reference/integrations/plugin-api.md) |
 | Building the frontend | the reference, the user journeys, and the ledger's *Not built yet* |
 | An AI agent | [AGENTS.md](AGENTS.md) |
 
