@@ -1,7 +1,6 @@
 # Component inventory
 
-What the whole client is built from: the twelve pages of the notebook demos
-(`docs/demos/STATUS.md`, `docs/demos/shared/page-*.js`) taken apart into shapes,
+What the whole client is built from: the frontend's page shapes and shared parts,
 parts, dialogs and the behaviour they share. Each item says whether it exists,
 needs generalizing out of Documents or Proposals, or is new.
 

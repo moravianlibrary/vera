@@ -28,10 +28,10 @@ filters, watchlist tabs, counts, and Watchlists directory section. My Documents
 system watchlists use each recipient's own requests and public statuses, so a
 manager needs both view permissions plus `watchlist.manage_shared` to work in
 both views. See the Documents section of
-`docs/design/shared/entities/watchlists-and-notifications.md`.
+`docs/reference/integrations/watchlists.md`.
 
 **Watchlists and notifications handoff (2026-10-12):** Follow
-`docs/design/shared/entities/watchlists-and-notifications.md`. The frontend
+`docs/reference/integrations/watchlists.md`. The frontend
 has a `/watchlists` management page, per-person entry badges and delivery
 choices, Preferences → Notifications, and a limited email-link preference
 page. Watchlists appear in one table per source view; system watchlists
@@ -46,7 +46,7 @@ outboxes or timer as production delivery. The older Watchlists/Preferences
 directions lower in this file are superseded.
 
 **Intentions/mixes handoff (2026-10-08):**
-`docs/design/shared/entities/intentions-mixes-redesign.md` now records the
+`docs/reference/planning/mixes.md` now records the
 implemented core and remaining proposals. Independent `/mixes` records have
 names, Primary, immutable revisions, snapshots, editable copies, and archive.
 Intentions have optional mix selection; project intentions start with no mix,
@@ -187,7 +187,6 @@ The foundation is in place:
   the next slice as the list nears its end (`useInfiniteQuery`). `reference.ts` serves users, categories and projects
   (`src/hooks/use-reference-query.ts`).
 - `src/mocks/` is the fake backend. `fixtures/` was generated once from
-  `docs/demos/shared/vera-data.js` (demo "today" is 2026-06-25) and is edited by hand from now
   on. `session.ts` resolves the mock profile into grants and custody; `documents.ts` applies
   reach (`iteration.read` → staff, else own requests in the public vocabulary), redaction,
   search, filters and facet counts (each counted over the other filters), order and grouping.
@@ -612,21 +611,16 @@ Use the root Makefile as the task entry point. Useful commands are `make fronten
 
 ## Design sources
 
-Follow the newest user decisions first. For the current product model, read:
+Follow the newest user decisions first. For the current product model, read
+`docs/reference/model/entities.md`, `docs/reference/model/relationships.md`,
+`docs/reference/ui/navigation.md`, and `docs/reference/ui/pages.md`.
 
-1. Newest user decisions and `docs/demos/STATUS.md` → **Decisions to trust**
-2. `docs/design/shared/document-use-cases.md` and `view-map.md`
-3. `docs/design/shared/navigation.md` for the shell, except where newer user direction below supersedes it
-4. The current notebook demos in `docs/demos/notebook/` and their source in `docs/demos/shared/`, for visual and interaction reference
-5. `docs/design/shared/filtering.md` as a **draft proposal**, not a fully agreed filter specification
 
-`docs/demos/REVIEW-BRIEF.md` identifies which design docs and demo pages are current. `docs/demos/rework.md` contains useful rationale, but parts of its initial view list have since been superseded. In particular, Additions is now a status in Documents, and list generation is part of Digitization Lists.
-
-The current Watchlists and notification design is `docs/design/shared/entities/watchlists-and-notifications.md`. It supersedes the older navigation badge and Preferences Watchlists directions below: `/watchlists` is a navbar page without a badge; source views show how many of their watchlists have new entries, and their tabs show per-watchlist entry counts. The user has also said the demo filters need rethinking; do not copy them as-is or assume every detail in the filtering draft is approved. A watchlist is a saved filter for one view. Grouping is presentation, not a filter, and must not be saved with it.
+The current Watchlists and notification behavior is in `docs/reference/integrations/watchlists.md`. It supersedes the older navigation badge and Preferences Watchlists directions below: `/watchlists` is a navbar page without a badge; source views show how many of their watchlists have new entries, and their tabs show per-watchlist entry counts. A watchlist is a saved filter for one view. Grouping is presentation, not a filter, and must not be saved with it.
 
 ## Product shape
 
-Build one coherent application over a shared dataset. A document remains the same entity as it moves from request through iteration, list, digitization, and publication. Keep request, document, and iteration types distinct; do not flatten lifecycle axes into one overloaded status enum. Read `docs/design/shared/entities/status-model.md` and `entities/concepts.md` before shaping those types.
+Build one coherent application over a shared dataset. A document remains the same entity as it moves from request through iteration, list, digitization, and publication. Keep request, document, and iteration types distinct; do not flatten lifecycle axes into one overloaded status enum. Read `docs/reference/model/status.md` and `docs/reference/model/entities.md` before shaping those types.
 
 The view routes are:
 
@@ -652,7 +646,7 @@ commits; step 0, the foundation, is done. `brief.md` is how each step is
 carried out and what it reads. Its parts are in `component-inventory.md`, with their draft props in
 `component-interfaces.md`. The sequence below is the original outline.
 
-**Built before the definitions of 2026-10-07** (`docs/design/shared/entities/concepts.md`,
+**Built before the definitions of 2026-10-07** (`docs/reference/model/entities.md`,
 *Category, mix, intention, project*): Projects gives a project its own target and pace, and
 Categories reads and links to editing a mix with *Mix of* (`?i=`). Under the definitions only an
 intention has a target or pace (a project's comes from its own intention), a mix is edited on its
@@ -669,7 +663,6 @@ Classifier.
 ## UI and code conventions
 
 - Use the shadcn components already in `src/components/ui/`; add more with `bunx shadcn add <component>`. Keep generated components vendored and adapt app-specific compositions outside the UI primitive directory.
-- Use the palette and dark sidebar in `src/globals.css`, matching `docs/demos/rework.md`: neutral white/black base, mono-blue chart ramp, and 0.625rem radius. Use CSS variables and Tailwind utilities instead of one-off hard-coded colors.
 - Build shared feature components from shadcn primitives. Examples: master–detail, filter bar, filter chip, status badge, document row, and watchlist editor.
 - Keep server data in TanStack Query. Keep filter state addressable in the URL. Use React Hook Form + Zod for user input and validation; use i18next for user-facing strings.
 - Use MSW at the HTTP boundary for fake data. Do not introduce MirageJS or page-local arrays that bypass the API/query path.

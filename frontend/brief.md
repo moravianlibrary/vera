@@ -29,7 +29,6 @@ reference: look a part up there by its section, never read them whole.
 
 **Never:**
 - read `app/`, `client/` or `webclient/` for design, or import from them;
-- edit `docs/demos/*.html` or the design docs, unless the step says so;
 - add navigation groups, dividers or any other taxonomy nobody asked for, or
   change the sidebar entries;
 - push, or touch the user's dev server (`.frontend.pid`, port 5173);
@@ -39,11 +38,9 @@ reference: look a part up there by its section, never read them whole.
 invent one. Build what is certain, leave a `TODO(rrandiak): …` naming the
 question, and put the question in the report.
 
-**Which source wins:** what the user said (dated *Decided* notes in the code
-and docs, and `docs/demos/STATUS.md` *Decisions to trust*) → `rework.md` →
-the design docs marked current → the notebook demo → the docs marked behind
-(`view-catalog.md`, `page-composition.md`, `docs/README.md`; background only).
-`filtering.md` is a draft; the demos' filters are not to be copied.
+**Which source wins:** the user's latest direction, then the current rules in
+`docs/reference/`, then the implementation plan in this directory. Use the
+reference pages for product behavior and the code for current implementation.
 
 ---
 
@@ -92,7 +89,7 @@ zod v4.
 | Categories filters | `categoriesView` declares Kind, Custody, Needs attention, Documents and Ready pages on the shared `FilterBar`; `WatchlistTabs` has Without custody and Mix gaps seeds. `domain/category-filters.ts` counts matching categories and derives facets; the shared `CategoryTree` keeps ancestors as dimmed context. The Mix picker selects an independent active mix and is saved with the filter; it displays shares without assigning actual output to the mix. Its Show picker stays a display preference, outside watchlists. |
 | Intentions filters | `intentionsView` searches names/descriptions and repeat names; Type selects disjoint Targets, Output, and Repeats. Type, State, and Pace/attention are visible quick filters. Repeat frequency, mix, project, counting start/end dates, and planned/delivered/time percentages use the shared filter bar. Project includes named projects, Any project, and No project; these select the intention's project scope without implying financial funding. Percentages against target exclude records without a page target; repeats support their own applicable fields. Relative dates use the index's server day. Shared watchlists seed each type. One board shows Repeats first, then Running, Upcoming, Ended, and Archived; `CardSections` uses two notebook columns and per-person section preferences. |
 | Mixes navigation | Categories shows Edit mix (or View mix) beside its mix picker, opening the selected mix's page. Mix detail has a Category level picker for Top level and every category with children; names with subcategories also drill down. Each level has its own proportions and Edit proportions action. Mixes keeps `/mixes` and `/mixes/:mixId` for its catalog, revisions, snapshots, and archive. The sidebar omits Mixes when Categories is available; someone with mix access but no Categories access retains the Mixes sidebar entry. |
-| Independent mixes | `api/mix-catalog.ts`, `mocks/mix-catalog.ts`, and `features/intentions/mixes-page.tsx` cover named mixes, Primary, revisions, snapshots, copying, and archive. `/mixes/:id` is the direct editor; `/intentions/:id/mix` remains a contextual comparison link. Project intentions start without a mix. Archives preserve the displayed intention result and selected revision in mock state. See `docs/design/shared/entities/intentions-mixes-redesign.md` for current decisions and open proposals. |
+| Independent mixes | `api/mix-catalog.ts`, `mocks/mix-catalog.ts`, and `features/intentions/mixes-page.tsx` cover named mixes, Primary, revisions, snapshots, copying, and archive. `/mixes/:id` is the direct editor; `/intentions/:id/mix` remains a contextual comparison link. Project intentions start without a mix. Archives preserve the displayed intention result and selected revision in mock state. See `docs/reference/planning/mixes.md` for current decisions and open proposals. |
 | Remembered card sections | `CardSections` accepts `isOpen`, `onOpenChange` and `isHeadingHidden`; Projects uses `useProjectSectionPreferences` to remember each of its four sections per person in browser storage. A sole populated section has no heading and always shows its content. |
 | List beside a pane | `MasterDetail` (`masterWidth="tree"` for a tree) + `RecordList` (columns, card under 42rem, why line, `GroupHeader`) + `usePagedList`; grouping and sort choices via the shared list toolbar |
 | The pane | `Pane` / `paneStateOf` / `Outcome` (`components/pane-state.tsx`); `DetailCard`, `FactGrid`, `StatTiles` with an optional `meter` (`detail-card.tsx`), `StatusNote`, `record-cards.tsx` (askers, copies, catalog, heading; `HistoryCard` takes a log alone, without a document) |
@@ -198,13 +195,8 @@ sidebar entries in `components/layout/navigation.ts`.
 
 ## 5. Per step: what to read
 
-The demo of a page is `docs/demos/notebook/<page>.html` →
-`docs/demos/shared/page-<page>.js` (with `vera-ui.js`, `vera-data.js`); the
-other tiers are `docs/demos/{large,small,phone}/<page>.html`. *STATUS
-"Heading"* is a bold heading in `docs/demos/STATUS.md` (its line, as of
-2026-10-06, in brackets: search for the heading, lines drift); read from it
-to the next bold heading or bullet of the same level. Doc paths are under `docs/design/shared/`. Every step also
-reads its row in `entities/permissions.md` §3.
+Read the matching page and lifecycle rules in `docs/reference/` and the
+permission row in `entities/permissions.md` §3 for each step.
 
 ### 4. Digitization Lists — page `lists`
 - STATUS "Digitization Lists" (~443), and its bullet under *Carried into the

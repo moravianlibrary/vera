@@ -107,7 +107,7 @@ by `bun run check:ui` once session U1 of `closure-plan.md` lands; until then the
   acceptable.
 - **G-STATE-3** An unknown path shows **Not found** with a link home, instead of a silent
   redirect. A known path the person may not open shows **Forbidden**, naming who can grant it
-  (`docs/design/shared/navigation.md`: an unavailable entry is an invitation to ask).
+  (`docs/reference/ui/navigation.md`: an unavailable entry is an invitation to ask).
 - **G-STATE-4** System pages share `SystemPage`: logo, title, one sentence, at most two
   actions, the language pick on the login page. Same component in and outside the shell.
 

@@ -77,7 +77,6 @@ report these dependencies when wiring end-to-end examples.
 
 Read `brief.md` §5 Hooks, STATUS's **Hooks** section (search by heading),
 `entities/plugins.md` §4.12, `entities/messaging.md`, the Hooks permission row,
-and `docs/demos/shared/page-hooks.js`. Demo state is reference, never app storage.
 
 1. Define typed hook, subscription, channel reference, delivery, history and
    editor/test-preview contracts in `src/api/`; pure rules in `src/domain/`.

@@ -7,8 +7,7 @@ redesign is deferred until this implementation is complete.
 
 The rest of the client, one step per view, each step split into its commits.
 The parts are those in `component-inventory.md` and their draft props in
-`component-interfaces.md`. The design is `docs/demos/` and
-`docs/design/shared/`.
+`component-interfaces.md`. Product behavior comes from `docs/reference/`.
 
 How a step is carried out, and what to read for it, is `brief.md`: the one
 file a session reads before it starts.
@@ -108,7 +107,7 @@ green after every extraction.
 
 *Session break.*
 
-3. The definitions of 2026-10-07 (`docs/design/shared/entities/concepts.md`,
+3. The definitions of 2026-10-07 (`docs/reference/model/entities.md`,
    *Category, mix, intention, project*), which steps 5–7 were built before:
    - a project's intention, made with the project; the target moves onto it,
      and Projects reads planned, delivered and pace from it;

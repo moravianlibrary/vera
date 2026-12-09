@@ -6,9 +6,8 @@ changes per tier. Nothing here is built. The names follow the conventions
 (no abbreviations, `is`/`has` booleans, `as const` vocabularies). The types
 are sketches, not checked by tsc.
 
-Sources: `docs/design/shared/view-rules.md` (tiers, budgets, action caps),
-`navigation.md` §3 and §8.4, `filtering.md` §3, `docs/demos/shared/vera.css`
-and `page-*.js` (per-tier columns and layouts).
+Sources: `docs/reference/ui/tiers.md` (tiers, budgets, action caps) and
+`docs/reference/ui/pages.md` (page shapes and layouts).
 
 ---
 

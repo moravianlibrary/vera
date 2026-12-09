@@ -40,14 +40,14 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
-- **L140:** Access is every web request as logs, kept 90 days with its own HyperDX source; sampled
-  traces retain work, continue browser requests into the backend, and drop idle polls and probes.
 - **L142:** the reference now keeps the built model's relationships and values; drafting materials
   have been removed.
 - **L143:** developers can follow a Java guide from the plugin contract through a working webhook
   delivery channel, tests, and a signed package.
 - **L141:** the deployment wizard writes sign-up, bilingual OpenID Connect labels and Observability
   chart values in the forms VERA 1.0.0 reads.
+- **L140:** Access is every web request as logs, kept 90 days with its own HyperDX source; sampled
+  traces retain work, continue browser requests into the backend, and drop idle polls and probes.
 - **L139:** catalog search requires three characters and returns at most 50 results, with an exact
   catalog ID first.
 - **L138:** administrators can publish a Czech or English system announcement above signed-in

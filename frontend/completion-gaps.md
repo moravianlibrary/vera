@@ -1,6 +1,6 @@
 # Completion gaps
 
-Audit of 2026-10-30 at base `9896a989`. Measured against docs/reference and the ledger; docs/design and docs/demos are not requirements. Built rules checked: 171.
+Audit of 2026-10-30 at base `9896a989`. Measured against docs/reference and the ledger; historical design material is not a requirement. Built rules checked: 171.
 
 ## Summary
 
