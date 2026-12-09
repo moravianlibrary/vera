@@ -10,21 +10,42 @@ export type Profile = {
     client: string;
     groupsClaim: string;
     defaultRole: string;
+    labelCs: string;
+    labelEn: string;
     mappings: { group: string; role: string }[];
   };
   signup: boolean;
   observability: boolean;
 };
 const uid = () => crypto.randomUUID();
-export function seedFor(profile: Profile, installation: any) {
+export const tlsOptions = ["starttls", "tls", "none"] as const;
+export function profileErrors(profile: Profile) {
+  const errors: string[] = [];
+  profile.aleph.forEach((row, i) => {
+    if ([row.url, row.base, row.set].some(Boolean))
+      for (const key of ["url", "base", "set"] as const)
+        if (!row[key]) errors.push(`Aleph ${i + 1}: ${key} is required`);
+  });
+  profile.kramerius.forEach((row, i) => {
+    if ([row.apiUrl, row.clientUrl].some(Boolean))
+      for (const key of ["apiUrl", "clientUrl"] as const)
+        if (!row[key]) errors.push(`Kramerius ${i + 1}: ${key} is required`);
+  });
+  if (profile.oidc.issuer && !profile.oidc.client)
+    errors.push("OpenID Connect: client is required");
+  if (!profile.oidc.issuer && profile.oidc.client)
+    errors.push("OpenID Connect: issuer is required");
+  return errors;
+}
+export function seedFor(profile: Profile, installation: any, makeId: () => string = uid) {
   const seed = structuredClone(installation);
   seed.name = profile.library || "my-library";
   seed.extends = "installation";
   const plugins = new Map(seed.shippedPlugins.map((p: any) => [p.package, p]));
   const add = (name: string, instance: any) => (plugins.get(name) as any).instances.push(instance);
-  for (const [i, a] of profile.aleph.entries())
+  for (const a of profile.aleph.filter((x) => x.url || x.base || x.set))
     add("aleph-oai-catalog-adapter", {
-      id: uid(),
+      id: makeId(),
       names: { en: `Aleph ${a.base}`, cs: `Aleph ${a.base}` },
       configuration: { oai_url: a.url, base: a.base, set: a.set },
       settings: null,
@@ -32,7 +53,7 @@ export function seedFor(profile: Profile, installation: any) {
       isEnabled: true,
       schedules: [
         {
-          id: uid(),
+          id: makeId(),
           names: { en: `${a.base} catalog mirror`, cs: `${a.base} — zrcadlo katalogu` },
           cadence: { every: "hours", interval: 1 },
           overlap: "skip",
@@ -40,9 +61,9 @@ export function seedFor(profile: Profile, installation: any) {
         },
       ],
     });
-  for (const k of profile.kramerius)
+  for (const k of profile.kramerius.filter((x) => x.apiUrl || x.clientUrl))
     add("kramerius-registry", {
-      id: uid(),
+      id: makeId(),
       names: { en: "Kramerius", cs: "Kramerius" },
       configuration: { api_url: k.apiUrl, client_url: k.clientUrl },
       settings: null,
@@ -51,8 +72,8 @@ export function seedFor(profile: Profile, installation: any) {
     });
   if (profile.oidc.issuer)
     add("oidc-identity", {
-      id: uid(),
-      names: { en: "OpenID Connect", cs: "OpenID Connect" },
+      id: makeId(),
+      names: { en: profile.oidc.labelEn, cs: profile.oidc.labelCs },
       configuration: {
         issuer: profile.oidc.issuer,
         client: profile.oidc.client,
@@ -61,10 +82,10 @@ export function seedFor(profile: Profile, installation: any) {
       },
       settings: {
         kind: "Identity",
-        label: "Log in with your library",
+        labels: { cs: profile.oidc.labelCs, en: profile.oidc.labelEn },
         order: 2,
         userIdClaim: "sub",
-        defaultRoleId: profile.oidc.defaultRole || "reader",
+        defaultRoleId: profile.oidc.defaultRole || null,
         matchByEmail: true,
         mappings: profile.oidc.mappings
           .filter((x) => x.group)
@@ -84,7 +105,8 @@ export function seedFor(profile: Profile, installation: any) {
   });
   smtp.isEnabled = !!profile.smtp.host;
   const local = plugins.get("local-accounts") as any;
-  if (local?.instances[0]) local.instances[0].configuration.signup = profile.signup ? "on" : "off";
+  if (local?.instances[0])
+    local.instances[0].configuration.signup = profile.signup ? "true" : "false";
   return seed;
 }
 export function validate(value: any, schema: any, path = "$", out: string[] = []): string[] {
@@ -135,7 +157,15 @@ export const blankProfile: Profile = {
   aleph: [],
   kramerius: [],
   smtp: { host: "", port: "587", from: "", tls: "starttls" },
-  oidc: { issuer: "", client: "", groupsClaim: "groups", defaultRole: "reader", mappings: [] },
+  oidc: {
+    issuer: "",
+    client: "",
+    groupsClaim: "groups",
+    defaultRole: "reader",
+    labelCs: "Přihlásit se knihovním účtem",
+    labelEn: "Log in with your library account",
+    mappings: [],
+  },
   signup: false,
   observability: false,
 };
@@ -144,9 +174,9 @@ export function deploymentFiles(profile: Profile, seed: any) {
     "my-library.json": JSON.stringify(seed, null, 2),
     "vera.env": `VERA_DB_URL=jdbc:postgresql://127.0.0.1:5432/vera\nVERA_DB_USER=vera\nVERA_DB_PASSWORD=\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/opt/vera/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\n`,
     ".env": `VERA_TAG=1.0.0\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/app/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\nVERA_DB_PASSWORD=\n`,
-    "values.yaml": `vera:\n  publicUrl: ${profile.publicUrl}\n  installationSeed: /app/installation.json\n  installationSeedFile: ""\n  existingSecret: vera-config\n  secret:\n    firstAdminEmail: ""\n    firstAdminPassword: ""\n`,
+    "values.yaml": `vera:\n  publicUrl: ${profile.publicUrl}\n  installationSeed: /app/installation.json\n  installationSeedFile: ""\n  existingSecret: vera-config\n  secret:\n    firstAdminEmail: ""\n    firstAdminPassword: ""\nobservability:\n  enabled: ${profile.observability}\n  traceSampleRatio: 0.1\n`,
     "kubectl-secret.sh": `kubectl create secret generic vera-config -n vera \\
   --from-literal=VERA_FIRST_ADMIN_EMAIL=${profile.adminEmail} \\
-  --from-literal=VERA_FIRST_ADMIN_PASSWORD=`,
+  --from-literal=VERA_FIRST_ADMIN_PASSWORD= \\\n+  --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \\\n+  --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \\\n+  --from-literal=VERA_PUSH_SUBJECT= \\\n+  --from-literal=VERA_OTEL_KEY=`,
   };
 }

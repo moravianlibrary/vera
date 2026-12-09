@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L141:** the deployment wizard writes sign-up, bilingual OpenID Connect labels and Observability
+  chart values in the forms VERA 1.0.0 reads.
 - **L139:** catalog search requires three characters and returns at most 50 results, with an exact
   catalog ID first.
 - **L138:** administrators can publish a Czech or English system announcement above signed-in

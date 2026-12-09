@@ -1,0 +1,1321 @@
+{
+  "name": "Test Library",
+  "now": "2026-06-25T08:40:00.000Z",
+  "installationIntentions": [
+    {
+      "id": "00000007-0000-7000-8000-000000000004",
+      "name": "Celkový výstup",
+      "description": "Vše, co se digitalizuje od instalace.",
+      "funding": {
+        "kind": "any"
+      },
+      "projectId": null,
+      "scopeCategoryId": null,
+      "distributionId": null,
+      "targetPages": null,
+      "countsFrom": "installation",
+      "endsOn": null,
+      "isOverall": true,
+      "templateId": null,
+      "archived": null
+    }
+  ],
+  "installationWatchlists": [
+    {
+      "id": "ff000026-0000-7000-8000-000000000101",
+      "name": "Available to read",
+      "names": {
+        "cs": "Dostupné ke čtení",
+        "en": "Available to read"
+      },
+      "filter": {
+        "status": "Available"
+      },
+      "view": "my-documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "everyone"
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000102",
+      "name": "Awaiting a decision",
+      "names": {
+        "cs": "Čeká na rozhodnutí",
+        "en": "Awaiting a decision"
+      },
+      "filter": {
+        "decision": "Pending"
+      },
+      "view": "requests",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "curator",
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000103",
+      "name": "Several askers",
+      "names": {
+        "cs": "Více žadatelů",
+        "en": "Several askers"
+      },
+      "filter": {
+        "decision": "Pending",
+        "askers": "Several"
+      },
+      "view": "requests",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "curator",
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000104",
+      "name": "Review needed",
+      "names": {
+        "cs": "Vyžaduje kontrolu",
+        "en": "Review needed"
+      },
+      "filter": {
+        "review": "Needed"
+      },
+      "view": "validations",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "curator",
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000105",
+      "name": "Urgent, no copy",
+      "names": {
+        "cs": "Urgentní, bez kopie",
+        "en": "Urgent, no copy"
+      },
+      "filter": {
+        "priority": "Urgent,High",
+        "copy": "None"
+      },
+      "view": "documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000106",
+      "name": "Could not be added",
+      "names": {
+        "cs": "Nelze přidat",
+        "en": "Could not be added"
+      },
+      "filter": {
+        "progress": "IngestFailed"
+      },
+      "view": "documents",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000107",
+      "name": "Current",
+      "names": {
+        "cs": "Aktuální",
+        "en": "Current"
+      },
+      "filter": {
+        "state": "Planned,InProgress"
+      },
+      "view": "lists",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000108",
+      "name": "Active",
+      "names": {
+        "cs": "Aktivní",
+        "en": "Active"
+      },
+      "filter": {
+        "state": "Approved",
+        "period": "Active"
+      },
+      "view": "projects",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "project-user",
+          "dig-curator"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000109",
+      "name": "Failed in the last 7 days",
+      "names": {
+        "cs": "Selhalo za 7 dní",
+        "en": "Failed in the last 7 days"
+      },
+      "filter": {
+        "state": "Failed",
+        "started": "last-7-days"
+      },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000110",
+      "name": "Running",
+      "names": {
+        "cs": "Běžící",
+        "en": "Running"
+      },
+      "filter": {
+        "state": "Running"
+      },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000112",
+      "name": "My finished tasks",
+      "names": {
+        "cs": "Moje dokončené úlohy",
+        "en": "My finished tasks"
+      },
+      "filter": {
+        "state": "Done,DoneWithErrors,Failed",
+        "by": "me"
+      },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "curator",
+          "dig-curator",
+          "admin"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000113",
+      "name": "Finished, started by hand",
+      "names": {
+        "cs": "Dokončené ručně spuštěné",
+        "en": "Finished, started by hand"
+      },
+      "filter": {
+        "state": "Done,DoneWithErrors",
+        "trigger": "manual"
+      },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "admin"
+        ]
+      }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000111",
+      "name": "Without custody",
+      "names": {
+        "cs": "Bez správce",
+        "en": "Without custody"
+      },
+      "filter": {
+        "custody": "Unheld"
+      },
+      "view": "categories",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": [
+          "admin"
+        ]
+      }
+    }
+  ],
+  "collections": {
+    "users": [],
+    "roles": [
+      {
+        "id": "reader",
+        "proposalBatchLimit": 10,
+        "proposalDailyLimit": 100,
+        "listItemLimit": null,
+        "exportRowLimit": 1000,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          }
+        ],
+        "name": "reader",
+        "names": {
+          "cs": "Čtenář",
+          "en": "reader"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Proposes and follows their own requests. Holds only self-scoped grants.",
+          "cs": "Podává návrhy a sleduje své žádosti. Má jen oprávnění omezená na sebe."
+        }
+      },
+      {
+        "id": "staff",
+        "proposalBatchLimit": 10,
+        "proposalDailyLimit": 300,
+        "listItemLimit": null,
+        "exportRowLimit": 1000,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          }
+        ],
+        "name": "staff",
+        "names": {
+          "cs": "Zaměstnanec",
+          "en": "staff"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Library staff: the reader grants with a higher daily proposal limit.",
+          "cs": "Oprávnění čtenáře s vyšším denním limitem návrhů."
+        }
+      },
+      {
+        "id": "project-user",
+        "proposalBatchLimit": 10,
+        "proposalDailyLimit": 300,
+        "listItemLimit": null,
+        "exportRowLimit": 1000,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": "project"
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          },
+          {
+            "permission": "project.read",
+            "scope": "project"
+          },
+          {
+            "permission": "project.create",
+            "scope": "any"
+          },
+          {
+            "permission": "project.edit",
+            "scope": "managed"
+          },
+          {
+            "permission": "project.manage_members",
+            "scope": "managed"
+          },
+          {
+            "permission": "project.delete",
+            "scope": "managed"
+          },
+          {
+            "permission": "intention.read",
+            "scope": "project"
+          }
+        ],
+        "name": "project-user",
+        "names": {
+          "cs": "Projektový pracovník",
+          "en": "project-user"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Starts projects and runs those they manage; follows the documents and intentions of the projects they are on.",
+          "cs": "Zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry projektů, jichž je členem."
+        }
+      },
+      {
+        "id": "curator",
+        "proposalBatchLimit": null,
+        "proposalDailyLimit": null,
+        "listItemLimit": null,
+        "exportRowLimit": 1000,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          },
+          {
+            "permission": "task.read_own",
+            "scope": null
+          },
+          {
+            "permission": "project.create",
+            "scope": "any"
+          },
+          {
+            "permission": "project.read",
+            "scope": "any"
+          },
+          {
+            "permission": "project.edit",
+            "scope": "managed"
+          },
+          {
+            "permission": "project.manage_members",
+            "scope": "managed"
+          },
+          {
+            "permission": "project.delete",
+            "scope": "managed"
+          },
+          {
+            "permission": "iteration.read",
+            "scope": "any"
+          },
+          {
+            "permission": "request.read",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.recheck",
+            "scope": "custody"
+          },
+          {
+            "permission": "category.read",
+            "scope": "any"
+          },
+          {
+            "permission": "request.decide",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.approve",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.deny",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.revoke",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.classify",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.cancel",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.resume",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.publish",
+            "scope": "custody"
+          },
+          {
+            "permission": "request.read_ingest",
+            "scope": "custody"
+          },
+          {
+            "permission": "request.retry",
+            "scope": "custody"
+          },
+          {
+            "permission": "category.edit",
+            "scope": "custody"
+          },
+          {
+            "permission": "category.grant_custody",
+            "scope": "custody"
+          },
+          {
+            "permission": "project.decide",
+            "scope": "any"
+          }
+        ],
+        "name": "curator",
+        "names": {
+          "cs": "Kurátor",
+          "en": "curator"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Decides proposals in their request custody; validates, classifies and publishes inside their category custody; decides projects.",
+          "cs": "Rozhoduje o návrzích ve své správě žádostí; validuje, třídí a zveřejňuje v rámci správy kategorií; rozhoduje o projektech."
+        }
+      },
+      {
+        "id": "dig-curator",
+        "proposalBatchLimit": null,
+        "proposalDailyLimit": null,
+        "listItemLimit": 500,
+        "exportRowLimit": 5000,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          },
+          {
+            "permission": "task.read_own",
+            "scope": null
+          },
+          {
+            "permission": "iteration.read",
+            "scope": "any"
+          },
+          {
+            "permission": "request.read",
+            "scope": "any"
+          },
+          {
+            "permission": "category.read",
+            "scope": "any"
+          },
+          {
+            "permission": "list.read",
+            "scope": "any"
+          },
+          {
+            "permission": "list.create",
+            "scope": "any"
+          },
+          {
+            "permission": "list.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "list.delete",
+            "scope": "any"
+          },
+          {
+            "permission": "intention.read",
+            "scope": "any"
+          },
+          {
+            "permission": "intention.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "mix.read",
+            "scope": "any"
+          },
+          {
+            "permission": "mix.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "request.decide",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.approve",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.deny",
+            "scope": "custody"
+          },
+          {
+            "permission": "validation.revoke",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.recheck",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.classify",
+            "scope": "custody"
+          },
+          {
+            "permission": "iteration.publish",
+            "scope": "custody"
+          },
+          {
+            "permission": "request.read_ingest",
+            "scope": "custody"
+          },
+          {
+            "permission": "request.retry",
+            "scope": "custody"
+          },
+          {
+            "permission": "category.edit",
+            "scope": "custody"
+          },
+          {
+            "permission": "category.grant_custody",
+            "scope": "custody"
+          },
+          {
+            "permission": "project.decide",
+            "scope": "any"
+          },
+          {
+            "permission": "project.read",
+            "scope": "any"
+          },
+          {
+            "permission": "project.create",
+            "scope": "any"
+          },
+          {
+            "permission": "project.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "project.manage_members",
+            "scope": "any"
+          },
+          {
+            "permission": "project.delete",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.cancel",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.resume",
+            "scope": "any"
+          }
+        ],
+        "name": "dig-curator",
+        "names": {
+          "cs": "Digitalizační kurátor",
+          "en": "dig-curator"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Plans the work: lists, intentions, projects.",
+          "cs": "Plánuje práci: seznamy, záměry a projekty."
+        }
+      },
+      {
+        "id": "admin",
+        "proposalBatchLimit": null,
+        "proposalDailyLimit": null,
+        "listItemLimit": null,
+        "exportRowLimit": null,
+        "grants": [
+          {
+            "permission": "request.create",
+            "scope": null
+          },
+          {
+            "permission": "request.read_mine",
+            "scope": null
+          },
+          {
+            "permission": "request.withdraw_own",
+            "scope": null
+          },
+          {
+            "permission": "request.read",
+            "scope": "any"
+          },
+          {
+            "permission": "request.decide",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.read",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.recheck",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.classify",
+            "scope": "any"
+          },
+          {
+            "permission": "validation.approve",
+            "scope": "any"
+          },
+          {
+            "permission": "validation.deny",
+            "scope": "any"
+          },
+          {
+            "permission": "validation.revoke",
+            "scope": "any"
+          },
+          {
+            "permission": "restriction.overrule",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.cancel",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.resume",
+            "scope": "any"
+          },
+          {
+            "permission": "iteration.publish",
+            "scope": "any"
+          },
+          {
+            "permission": "watch",
+            "scope": null
+          },
+          {
+            "permission": "watchlist.manage_system",
+            "scope": "any"
+          },
+          {
+            "permission": "announcement.manage",
+            "scope": "any"
+          },
+          {
+            "permission": "request.read_ingest",
+            "scope": "any"
+          },
+          {
+            "permission": "request.retry",
+            "scope": "any"
+          },
+          {
+            "permission": "request.read_payload",
+            "scope": "any"
+          },
+          {
+            "permission": "list.read",
+            "scope": "any"
+          },
+          {
+            "permission": "list.create",
+            "scope": "any"
+          },
+          {
+            "permission": "list.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "list.delete",
+            "scope": "any"
+          },
+          {
+            "permission": "intention.read",
+            "scope": "any"
+          },
+          {
+            "permission": "intention.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "mix.read",
+            "scope": "any"
+          },
+          {
+            "permission": "mix.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "mix.manage",
+            "scope": "any"
+          },
+          {
+            "permission": "intention.repeat",
+            "scope": "any"
+          },
+          {
+            "permission": "project.read",
+            "scope": "any"
+          },
+          {
+            "permission": "project.create",
+            "scope": "any"
+          },
+          {
+            "permission": "project.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "project.manage_members",
+            "scope": "any"
+          },
+          {
+            "permission": "project.delete",
+            "scope": "any"
+          },
+          {
+            "permission": "project.decide",
+            "scope": "any"
+          },
+          {
+            "permission": "category.read",
+            "scope": "any"
+          },
+          {
+            "permission": "category.edit",
+            "scope": "any"
+          },
+          {
+            "permission": "category.grant_custody",
+            "scope": "any"
+          },
+          {
+            "permission": "task.read_own",
+            "scope": null
+          },
+          {
+            "permission": "task.read",
+            "scope": "any"
+          },
+          {
+            "permission": "task.cancel",
+            "scope": "any"
+          },
+          {
+            "permission": "task.schedule",
+            "scope": "any"
+          },
+          {
+            "permission": "plugin.read",
+            "scope": "any"
+          },
+          {
+            "permission": "plugin.configure",
+            "scope": "any"
+          },
+          {
+            "permission": "plugin.upload_code",
+            "scope": "any"
+          },
+          {
+            "permission": "plugin.run",
+            "scope": "any"
+          },
+          {
+            "permission": "hook.read",
+            "scope": "any"
+          },
+          {
+            "permission": "hook.configure",
+            "scope": "any"
+          },
+          {
+            "permission": "property.define",
+            "scope": "any"
+          },
+          {
+            "permission": "access.read",
+            "scope": "any"
+          },
+          {
+            "permission": "access.manage",
+            "scope": "any"
+          }
+        ],
+        "name": "admin",
+        "names": {
+          "cs": "Správce",
+          "en": "admin"
+        },
+        "isShipped": true,
+        "descriptions": {
+          "en": "Everything, at any scope.",
+          "cs": "Všechna oprávnění v každém rozsahu."
+        }
+      }
+    ],
+    "userAccess": {},
+    "categories": [],
+    "groups": [],
+    "categoryMembers": {},
+    "requestCustodies": [
+      {
+        "id": "00000004-0000-7000-8000-000000000000",
+        "name": "Fallback",
+        "names": {
+          "cs": "Výchozí",
+          "en": "Fallback"
+        },
+        "isFallback": true,
+        "memberIds": [],
+        "groupIds": [],
+        "descriptions": {
+          "en": "What no Custody rule placed.",
+          "cs": "Žádosti, které nezařadilo žádné pravidlo správy."
+        }
+      }
+    ],
+    "taskRetention": {
+      "days": 90,
+      "failedDays": 365
+    }
+  },
+  "shippedPlugins": [
+    {
+      "package": "local-accounts",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-95c374429e5c",
+          "names": {
+            "cs": "Místní účty",
+            "en": "Local accounts"
+          },
+          "configuration": {
+            "signup": "true",
+            "password_min": "12",
+            "mail_channel": "ff000010-0000-7000-8000-de3bf745b4bf"
+          },
+          "settings": {
+            "kind": "Identity",
+            "labels": {
+              "cs": "Přihlásit se účtem VERA",
+              "en": "Log in with a VERA account"
+            },
+            "order": 1,
+            "userIdClaim": "username",
+            "defaultRoleId": "reader",
+            "matchByEmail": false,
+            "mappings": []
+          },
+          "triggers": [
+            "OnLogin"
+          ],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "mailto-message",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-216a9e80eb31",
+          "names": {
+            "cs": "Pošta",
+            "en": "Mail"
+          },
+          "configuration": {
+            "cc_sender": "false"
+          },
+          "settings": {
+            "kind": "Message",
+            "order": 1
+          },
+          "triggers": [
+            "OnDemand"
+          ],
+          "isEnabled": false
+        }
+      ]
+    },
+    {
+      "package": "jq-custody",
+      "instances": []
+    },
+    {
+      "package": "priority-then-mix",
+      "instances": []
+    },
+    {
+      "package": "material-type",
+      "instances": []
+    },
+    {
+      "package": "shelf-mark-to-size",
+      "instances": []
+    },
+    {
+      "package": "entry-link",
+      "instances": []
+    },
+    {
+      "package": "smtp-mailer",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-de3bf745b4bf",
+          "names": {
+            "cs": "Poštovní server",
+            "en": "Mail server"
+          },
+          "configuration": {
+            "host": "smtp.example.org",
+            "port": "587",
+            "from": "library@example.org",
+            "tls": "starttls",
+            "username": "",
+            "timeout": "30s",
+            "reply_to": "",
+            "password": ""
+          },
+          "settings": null,
+          "triggers": [
+            "OnEvent"
+          ],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "aleph-oai-catalog-adapter",
+      "instances": [
+        {
+          "id": "00000000-0000-4000-8000-000000000001",
+          "names": {
+            "en": "Aleph MZK01",
+            "cs": "Aleph MZK01"
+          },
+          "configuration": {
+            "oai_url": "https://aleph.example.org/oai",
+            "base": "MZK01",
+            "set": "books"
+          },
+          "settings": null,
+          "triggers": [
+            "OnProposal",
+            "OnIngest",
+            "OnSchedule",
+            "OnDemand"
+          ],
+          "isEnabled": true,
+          "schedules": [
+            {
+              "id": "00000000-0000-4000-8000-000000000002",
+              "names": {
+                "en": "MZK01 catalog mirror",
+                "cs": "MZK01 — zrcadlo katalogu"
+              },
+              "cadence": {
+                "every": "hours",
+                "interval": 1
+              },
+              "overlap": "skip",
+              "pauseReason": "Shipped off until the first full catalog fetch is complete."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "package": "kramerius-registry",
+      "instances": [
+        {
+          "id": "00000000-0000-4000-8000-000000000003",
+          "names": {
+            "en": "Kramerius",
+            "cs": "Kramerius"
+          },
+          "configuration": {
+            "api_url": "https://digital.example.org/api",
+            "client_url": "https://digital.example.org"
+          },
+          "settings": null,
+          "triggers": [
+            "OnProposal",
+            "OnIngest",
+            "OnSchedule"
+          ],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "marc-comparator",
+      "instances": []
+    },
+    {
+      "package": "oidc-identity",
+      "instances": [
+        {
+          "id": "00000000-0000-4000-8000-000000000004",
+          "names": {
+            "en": "Log in with your library account",
+            "cs": "Přihlásit se knihovním účtem"
+          },
+          "configuration": {
+            "issuer": "https://identity.example.org",
+            "client": "vera-library",
+            "client_secret": "",
+            "groups_claim": "groups"
+          },
+          "settings": {
+            "kind": "Identity",
+            "labels": {
+              "cs": "Přihlásit se knihovním účtem",
+              "en": "Log in with your library account"
+            },
+            "order": 2,
+            "userIdClaim": "sub",
+            "defaultRoleId": "reader",
+            "matchByEmail": true,
+            "mappings": [
+              {
+                "claim": "library-staff",
+                "roleId": "staff"
+              }
+            ]
+          },
+          "triggers": [
+            "OnLogin"
+          ],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "csv-export",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000046",
+          "names": {
+            "cs": "Pro skenování",
+            "en": "For scanning"
+          },
+          "configuration": {
+            "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+            "sortBy": "iteration.shelfMark"
+          },
+          "settings": {
+            "kind": "ExportProfile",
+            "records": [
+              "listMembers"
+            ]
+          },
+          "triggers": [
+            "OnDemand"
+          ],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "xlsx-export",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000047",
+          "names": {
+            "cs": "Přehled",
+            "en": "Overview"
+          },
+          "configuration": {
+            "columns": "document.title->Title\niteration.category->Category\niteration.priority->Priority\niteration.project->Project\niteration.status->Status\niteration.pages->Pages\nlist.number->List",
+            "sortBy": ""
+          },
+          "settings": null,
+          "triggers": [
+            "OnDemand"
+          ],
+          "isEnabled": true
+        }
+      ]
+    }
+  ],
+  "installationPropertyDefinitions": [
+    {
+      "key": "page_count",
+      "names": {
+        "en": "Page count",
+        "cs": "Počet stran"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "number",
+        "unit": "pages"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": 100,
+      "isPredefined": true
+    },
+    {
+      "key": "material_type",
+      "names": {
+        "en": "Material type",
+        "cs": "Typ dokumentu"
+      },
+      "visibility": "public",
+      "type": {
+        "kind": "enum",
+        "values": [
+          {
+            "value": "Periodical",
+            "names": {
+              "en": "Periodical",
+              "cs": "Periodikum"
+            }
+          },
+          {
+            "value": "Monograph",
+            "names": {
+              "en": "Monograph",
+              "cs": "Monografie"
+            }
+          },
+          {
+            "value": "Manuscript",
+            "names": {
+              "en": "Manuscript",
+              "cs": "Rukopis"
+            }
+          },
+          {
+            "value": "Map",
+            "names": {
+              "en": "Map",
+              "cs": "Mapa"
+            }
+          }
+        ]
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "shelf_mark",
+      "names": {
+        "en": "Shelf mark",
+        "cs": "Signatura"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "text"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "title",
+      "names": {
+        "en": "Title",
+        "cs": "Název"
+      },
+      "visibility": "public",
+      "type": {
+        "kind": "text"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    }
+  ],
+  "extends": "installation"
+}

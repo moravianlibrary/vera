@@ -7,6 +7,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - The Access stream keeps every request again and has its own HyperDX source; traces no longer hold idle polls and probes, and a browser trace continues into the backend.
+- The deployment wizard turns sign-up on when asked, gives the OpenID Connect button its text in
+  both languages, and carries its Observability choice into the chart values.
 
 ## [1.0.0-rc7] - 2026-12-09
 

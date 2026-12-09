@@ -1,1 +1,12 @@
-{"name":"vera-deploy-wizard","private":true,"type":"module","scripts":{"test":"bun test"}}
+{
+  "name": "vera-deploy-wizard",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1"
+  }
+}
