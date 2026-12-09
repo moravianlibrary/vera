@@ -25,8 +25,10 @@ class TelemetryTests {
         act.end();
 
         var job = Telemetry.startJob(tracer, W3CTraceContextPropagator.getInstance(), "ingest", traceParent);
-        job.end();
+        Telemetry.finish(job, null);
 
+        assertEquals("done", exporter.getFinishedSpanItems().get(1).getAttributes()
+                .get(AttributeKey.stringKey("vera.job.outcome")));
         assertEquals(traceId, exporter.getFinishedSpanItems().get(1).getTraceId());
         provider.close();
     }

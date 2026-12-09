@@ -182,15 +182,16 @@ services:
       HYPERDX_LOG_LEVEL: info
       OPAMP_SERVER_URL: http://hyperdx:4320
 
-  # The web server's Access spans, without the filled path, query or caller's address, on to the
-  # collector (OBS-streams, OBS-who; files/web-otel.yaml). The collector image carries the binary.
+  # The web server's every-request Access logs and sampled spans, without user agent or address, to
+  # the collector (OBS-streams, OBS-who; files/web-otel.yaml). The collector image carries the binary.
   web-otel:
     image: docker.clickhouse.com/clickhouse/clickstack-otel-collector:2.8.0
     profiles: [observability]
     restart: unless-stopped
     entrypoint: ["/otelcontribcol", "--config", "/etc/vera/web-otel.yaml"]
     environment:
-      WEB_OTEL_LISTEN: 0.0.0.0:4317
+      WEB_OTEL_LISTEN: 0.0.0.0:4318
+      WEB_OTEL_GRPC_LISTEN: 0.0.0.0:4317
       VERA_OTEL_UPSTREAM: http://otel-collector:4318
       VERA_OTEL_KEY: ${VERA_OTEL_KEY:-}
     volumes:

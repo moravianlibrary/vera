@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Access stream keeps every request again and has its own HyperDX source; traces no longer hold idle polls and probes, and a browser trace continues into the backend.
+
 ## [1.0.0-rc7] - 2026-12-09
 
 ### Added

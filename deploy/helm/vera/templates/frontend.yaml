@@ -57,6 +57,8 @@ spec:
           command: ["/otelcontribcol", "--config", "/etc/vera/web-otel.yaml"]
           env:
             - name: WEB_OTEL_LISTEN
+              value: 127.0.0.1:4318
+            - name: WEB_OTEL_GRPC_LISTEN
               value: 127.0.0.1:4317
             - name: VERA_OTEL_UPSTREAM
               value: http://{{ .Release.Name }}-otel-collector:4318

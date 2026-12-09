@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import io.opentelemetry.api.trace.Span;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 import org.jooq.Result;
@@ -86,13 +87,21 @@ public final class AuditSender {
             builder.header("Authorization", key);
         }
         HttpRequest request = builder.build();
-        HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
-        if (response.statusCode() < 200 || response.statusCode() >= 300 || !accepted(response.body())) {
-            LOGGER.warn("Audit records refused by the collector status={}", response.statusCode());
-            return;
+        Span span = Telemetry.startAuditBatch();
+        try {
+            HttpResponse<String> response = http.send(request, HttpResponse.BodyHandlers.ofString());
+            if (response.statusCode() < 200 || response.statusCode() >= 300 || !accepted(response.body())) {
+                LOGGER.warn("Audit records refused by the collector status={}", response.statusCode());
+                Telemetry.finishAuditBatch(span, new IOException("Audit batch refused"));
+                return;
+            }
+            List<Long> ids = rows.stream().map(row -> row.get(AUDIT_OUTBOX.ID)).toList();
+            tx.deleteFrom(AUDIT_OUTBOX).where(AUDIT_OUTBOX.ID.in(ids)).execute();
+            Telemetry.finishAuditBatch(span, null);
+        } catch (IOException | InterruptedException | RuntimeException exception) {
+            Telemetry.finishAuditBatch(span, exception);
+            throw exception;
         }
-        List<Long> ids = rows.stream().map(row -> row.get(AUDIT_OUTBOX.ID)).toList();
-        tx.deleteFrom(AUDIT_OUTBOX).where(AUDIT_OUTBOX.ID.in(ids)).execute();
     }
 
     private String logsEndpoint() {

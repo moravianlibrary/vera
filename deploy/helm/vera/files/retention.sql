@@ -14,6 +14,19 @@ INSERT INTO default.vera_audit SELECT * FROM default.otel_logs
 WHERE LogAttributes['vera.stream'] = 'audit'
   AND Timestamp < (SELECT if(count() = 0, now64(9), min(Timestamp)) FROM default.vera_audit);
 
+-- Access requests, kept 90 days.
+CREATE TABLE IF NOT EXISTS default.vera_access AS default.otel_logs
+ENGINE = MergeTree PARTITION BY toYYYYMM(TimestampTime)
+PRIMARY KEY (ServiceName, TimestampTime) ORDER BY (ServiceName, TimestampTime, Timestamp)
+TTL toDateTime(TimestampTime) + INTERVAL 90 DAY;
+
+CREATE MATERIALIZED VIEW IF NOT EXISTS default.vera_access_mv TO default.vera_access AS
+SELECT * FROM default.otel_logs WHERE ServiceName = 'vera-web';
+
+INSERT INTO default.vera_access SELECT * FROM default.otel_logs
+WHERE ServiceName = 'vera-web'
+  AND Timestamp < (SELECT if(count() = 0, now64(9), min(Timestamp)) FROM default.vera_access);
+
 -- Client usage (page views and acts) kept 13 months.
 CREATE TABLE IF NOT EXISTS default.vera_client_usage AS default.otel_traces
 ENGINE = MergeTree PARTITION BY toYYYYMM(Timestamp)

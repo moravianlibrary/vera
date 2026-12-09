@@ -485,12 +485,12 @@ At least one person always keeps the right to manage access.
 
 With observability on, the API and the worker send traces, logs and metrics to the collector, and
 the browser sends its page views, actions, errors (with the reference the user sees), slow answers
-and web vitals to `/otel` on VERA's own address, which the web server passes on. The web server
-samples requests and background work by `observability.traceSampleRatio` in Helm or
-`VERA_OTEL_SAMPLE_RATIO` in Compose and bare metal (default `0.1`; set `1` to keep every trace).
-Errors in an unsampled request are found in the logs, not the traces. The browser's page views and
-actions used for *Client usage* stay complete, as does the audit trail (*Audit*). Records are kept
-30 days; the audit trail for ever, and the client's page views and actions 13 months.
+and web vitals to `/otel` on VERA's own address, which the web server passes on. The web server sends every request to *Access* as a log; traces are sampled by
+`observability.traceSampleRatio` in Helm or `VERA_OTEL_SAMPLE_RATIO` in Compose and bare metal
+(default `0.1`; set `1` to keep every trace). Idle polling and health probes make no traces. The
+browser's page views and actions used for *Client usage*, errors and web vitals are always kept, as
+is the audit trail (*Audit*). Access records are kept 90 days; application and trace records 30
+days; the audit trail for ever, and the client's page views and actions 13 months.
 
 - **Helm**: `observability.enabled: true` (the default). Reach HyperDX at its configured ingress,
   or use `kubectl -n vera port-forward svc/vera-hyperdx 8080`:
@@ -528,6 +528,8 @@ kubectl -n <namespace> rollout restart deploy/<release>-frontend deploy/<release
 ```
 
 The key is added by the web server and never reaches the browser.
+
+HyperDX lists the *Access* log source for every web request and the *Audit* source for the audit trail.
 
 VERA ships three dashboards for the audit trail in `deploy/observability/dashboards/`: access
 changes, plugin instances, and projects with their requests. In HyperDX open *Dashboards*, then

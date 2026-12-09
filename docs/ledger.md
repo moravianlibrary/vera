@@ -209,6 +209,10 @@ passed on to the API) through an access collector (`files/web-otel.yaml`: a Helm
 `web-otel` Compose service) that drops the filled path, query, user agent and caller's address
 before the collector (OBS-who); bare metal has the same, commented, in its nginx.conf.
 
+### Built, 2026-12-09
+
+- **L140:** Access is every web request as logs, kept 90 days with its own HyperDX source; sampled traces retain work, continue browser requests into the backend, and drop idle polls and probes.
+
 ### Built, 2026-12-01
 
 - VERA never creates a harvester's agent user; only seeds do, so a real harvester's run fails with

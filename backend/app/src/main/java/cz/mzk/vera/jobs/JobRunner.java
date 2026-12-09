@@ -83,10 +83,14 @@ public class JobRunner {
                         .where(JOBS.ID.eq(job.id()))
                         .execute();
             });
+            span.setAttribute("vera.job.outcome", "done");
+            Telemetry.finish(span, null);
         } catch (Exception exception) {
+            span.setAttribute("vera.job.outcome", "failed");
             Telemetry.finish(span, exception);
             throw exception;
         } catch (Error error) {
+            span.setAttribute("vera.job.outcome", "failed");
             Telemetry.finish(span, error);
             throw error;
         } finally {

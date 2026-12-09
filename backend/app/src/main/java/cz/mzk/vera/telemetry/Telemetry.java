@@ -70,10 +70,20 @@ public final class Telemetry {
                 .setAttribute("vera.job.kind", kind);
     }
 
+    public static Span startAuditBatch() {
+        return GlobalOpenTelemetry.getTracer("vera-backend").spanBuilder("audit batch").startSpan();
+    }
+
     public static void finish(Span span, Throwable failure) {
+        span.setAttribute("vera.job.outcome", failure == null ? "done" : "failed");
         if (failure != null) {
             span.setStatus(StatusCode.ERROR);
         }
+        span.end();
+    }
+
+    public static void finishAuditBatch(Span span, Throwable failure) {
+        if (failure != null) span.setStatus(StatusCode.ERROR);
         span.end();
     }
 }

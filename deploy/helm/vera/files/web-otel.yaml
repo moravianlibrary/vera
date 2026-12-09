@@ -1,13 +1,36 @@
-# OBS-streams (Access); OBS-who: the web server's spans, from nginx's OpenTelemetry module, pass
-# through here on their way to the collector. The module always records the filled path, the
-# query, the user agent and the caller's address; only the method, the route (nginx's location),
-# status, size and duration go on.
 receivers:
+  syslog:
+    protocol: rfc3164
+    udp:
+      listen_address: ${env:WEB_OTEL_LISTEN}
+    operators:
+      - type: json_parser
+        parse_from: attributes.message
+        parse_to: attributes
   otlp:
     protocols:
       grpc:
-        endpoint: ${env:WEB_OTEL_LISTEN}
+        endpoint: ${env:WEB_OTEL_GRPC_LISTEN}
 processors:
+  transform/access:
+    log_statements:
+      - context: log
+        statements:
+          - set(attributes["http.request.method"], attributes["method"])
+          - set(attributes["http.route"], attributes["route"])
+          - set(attributes["http.response.status_code"], attributes["status"])
+          - set(attributes["http.server.duration"], attributes["duration"])
+          - set(attributes["http.response.body.size"], attributes["size"])
+          - set(body, Concat([attributes["method"], attributes["route"], String(attributes["status"])], " "))
+          - set(resource.attributes["service.name"], "vera-web")
+          - set(trace_id.string, attributes["trace_id"]) where attributes["trace_id"] != ""
+          - delete_key(attributes, "method")
+          - delete_key(attributes, "route")
+          - delete_key(attributes, "status")
+          - delete_key(attributes, "duration")
+          - delete_key(attributes, "size")
+          - delete_key(attributes, "trace_id")
+          - delete_key(attributes, "message")
   attributes/access:
     actions:
       - {key: http.target, action: delete}
@@ -25,6 +48,10 @@ service:
     metrics:
       level: none
   pipelines:
+    logs:
+      receivers: [syslog]
+      processors: [transform/access, batch]
+      exporters: [otlphttp]
     traces:
       receivers: [otlp]
       processors: [attributes/access, batch]

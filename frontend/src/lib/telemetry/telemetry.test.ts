@@ -1,4 +1,8 @@
+import { context, propagation, SpanKind, trace } from "@opentelemetry/api";
+import { SamplingDecision } from "@opentelemetry/sdk-trace";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { registerTraceContextPropagation } from "./otel";
+import { telemetrySampler } from "./sampler";
 import {
   recordAct,
   recordError,
@@ -23,7 +27,7 @@ describe("runtime telemetry endpoint", () => {
   }
 
   it("resolves the served endpoint against the page's origin", async () => {
-    serve(Response.json({ endpoint: "/otel" }));
+    serve(Response.json({ endpoint: "/otel", sampleRatio: 0.25 }));
     expect(await runtimeEndpoint("/telemetry.json")).toBe(`${window.location.origin}/otel`);
   });
 
@@ -62,5 +66,59 @@ describe("telemetry facade", () => {
 
   it("does nothing for an act before start", () => {
     expect(() => recordAct("ACT-approve", "refused", 409)).not.toThrow();
+  });
+});
+
+describe("telemetry sampler", () => {
+  it.each(["page view", "act", "error", "web vital"])("always samples %s", (name) => {
+    const result = telemetrySampler(0).shouldSample(
+      context.active(),
+      "11111111111111111111111111111111",
+      name,
+      SpanKind.INTERNAL,
+      {},
+      [],
+    );
+    expect(result.decision).toBe(SamplingDecision.RECORD_AND_SAMPLED);
+  });
+
+  it("samples fetch spans by the configured trace ratio", () => {
+    const sampler = telemetrySampler(1);
+    expect(
+      sampler.shouldSample(
+        context.active(),
+        "11111111111111111111111111111111",
+        "HTTP GET",
+        SpanKind.CLIENT,
+        {},
+        [],
+      ).decision,
+    ).toBe(SamplingDecision.RECORD_AND_SAMPLED);
+    const never = telemetrySampler(0);
+    expect(
+      never.shouldSample(
+        context.active(),
+        "11111111111111111111111111111111",
+        "HTTP GET",
+        SpanKind.CLIENT,
+        {},
+        [],
+      ).decision,
+    ).toBe(SamplingDecision.NOT_RECORD);
+  });
+});
+
+describe("trace propagation", () => {
+  it("injects a sampled W3C traceparent", () => {
+    registerTraceContextPropagation();
+    const carrier: Record<string, string> = {};
+    const spanContext = {
+      traceId: "11111111111111111111111111111111",
+      spanId: "2222222222222222",
+      traceFlags: 1,
+      isRemote: false,
+    };
+    propagation.inject(trace.setSpanContext(context.active(), spanContext), carrier);
+    expect(carrier.traceparent).toBe("00-11111111111111111111111111111111-2222222222222222-01");
   });
 });

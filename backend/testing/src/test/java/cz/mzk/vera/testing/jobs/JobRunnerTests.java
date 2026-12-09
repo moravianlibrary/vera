@@ -10,6 +10,14 @@ import cz.mzk.vera.jobs.JobRunner;
 import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.control.StoredClock;
+import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
+import io.opentelemetry.context.propagation.ContextPropagators;
+import io.opentelemetry.sdk.OpenTelemetrySdk;
+import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
+import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
 import java.time.Duration;
 import java.time.ZoneOffset;
 import java.util.Set;
@@ -19,6 +27,8 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.jooq.DSLContext;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -58,12 +68,48 @@ class JobRunnerTests {
     private JobRunner runner;
     @Autowired
     private ProbeKind probe;
+    private static InMemorySpanExporter spans;
+    private static SdkTracerProvider tracerProvider;
+
+    @BeforeAll
+    static void installTelemetry() {
+        spans = InMemorySpanExporter.create();
+        tracerProvider = SdkTracerProvider.builder().addSpanProcessor(SimpleSpanProcessor.create(spans)).build();
+        GlobalOpenTelemetry.resetForTest();
+        OpenTelemetry telemetry = OpenTelemetrySdk.builder().setTracerProvider(tracerProvider)
+                .setPropagators(ContextPropagators.create(W3CTraceContextPropagator.getInstance())).build();
+        GlobalOpenTelemetry.set(telemetry);
+    }
+
+    @AfterAll
+    static void removeTelemetry() {
+        tracerProvider.close();
+        GlobalOpenTelemetry.resetForTest();
+    }
 
     @BeforeEach
     void reset() {
         client.post().uri("/_engine/reset").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"seed\":\"base\",\"frozen\":true}").exchange().expectStatus().isOk();
         probe.reset();
+        spans.reset();
+    }
+
+    @Test
+    void anEmptyPollCreatesNoSpans() {
+        assertThat(runner.runDue().ran()).isZero();
+        assertThat(runner.runDue().failed()).isZero();
+        assertThat(probe.applied.get()).isZero();
+        assertThat(spans.getFinishedSpanItems()).isEmpty();
+    }
+
+    @Test
+    void aJobRunCreatesASpanWithItsOutcome() {
+        jobs.enqueue(dsl, "probe", clock.instant(), null);
+        assertThat(runner.runDue().ran()).isEqualTo(1);
+        assertThat(spans.getFinishedSpanItems()).extracting("name").contains("job probe");
+        assertThat(spans.getFinishedSpanItems().getFirst().getAttributes()
+                .get(io.opentelemetry.api.common.AttributeKey.stringKey("vera.job.outcome"))).isEqualTo("done");
     }
 
     @Test

@@ -1,6 +1,7 @@
 // Optional browser OpenTelemetry setup, loaded only when an endpoint is configured.
 
-import { context, trace } from "@opentelemetry/api";
+import { context, propagation, trace } from "@opentelemetry/api";
+import { W3CTraceContextPropagator } from "@opentelemetry/core";
 import { OTLPTraceExporter } from "@opentelemetry/exporter-trace-otlp-http";
 import { registerInstrumentations } from "@opentelemetry/instrumentation";
 import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
@@ -9,10 +10,16 @@ import { BatchSpanProcessor, StackContextManager, TracerProvider } from "@opente
 import { onCLS, onINP, onLCP, onTTFB } from "web-vitals";
 import { env } from "@/config/env";
 import { redactedUrl } from "./rules";
+import { telemetrySampler } from "./sampler";
 
-export function setUp(endpoint: string, key: string | undefined) {
+export function registerTraceContextPropagation(): void {
+  propagation.setGlobalPropagator(new W3CTraceContextPropagator());
+}
+
+export function setUp(endpoint: string, key: string | undefined, sampleRatio: number) {
   const collector = `${endpoint.replace(/\/$/, "")}/v1/traces`;
   const provider = new TracerProvider({
+    sampler: telemetrySampler(sampleRatio),
     resource: resourceFromAttributes({
       "service.name": "vera-client",
       "service.version": import.meta.env.VITE_APP_VERSION ?? "dev",
@@ -28,6 +35,7 @@ export function setUp(endpoint: string, key: string | undefined) {
     ],
   });
   context.setGlobalContextManager(new StackContextManager().enable());
+  registerTraceContextPropagation();
   trace.setGlobalTracerProvider(provider);
 
   const apiBase = new URL(env.VITE_API_BASE_URL, window.location.origin);

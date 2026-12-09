@@ -23,6 +23,7 @@ if [ -n "${VERA_OTEL_ENDPOINT:-}" ]; then
         "-Dotel.resource.attributes=vera.role=${VERA_ROLE}" \
         "-Dotel.instrumentation.http.server.capture-request-headers=" \
         "-Dotel.instrumentation.http.server.capture-response-headers=" \
+        "-Dotel.instrumentation.spring-scheduling.enabled=false" \
         "-Dotel.instrumentation.jdbc.statement-sanitizer.enabled=true" \
         "-Dotel.instrumentation.common.db-statement-sanitizer.enabled=true" \
         "-Dotel.instrumentation.logback-appender.enabled=true"

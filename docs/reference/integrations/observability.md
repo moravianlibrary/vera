@@ -15,7 +15,7 @@ the collector. Without a configured endpoint, a part records nothing and runs as
 
 | Stream | From | What it holds |
 |---|---|---|
-| Access | the proxy and the application's HTTP server | method, route template (`/iterations/:id`, never the filled path), status, duration, size, the caller's user id, the trace id |
+| Access | the proxy | every request: method, route, status, duration, size and sampled trace id |
 | Application | the application and each worker | structured logs, level, the trace id, and the act (`ACT-approve`), job or plugin run they belong to |
 | Traces | the application and workers | a request through its acts, the jobs it queues and each plugin call, with the instance and its outcome (*answered*, *unavailable*, *refused*) |
 | Client | the browser client | page views by route template, the act chosen, errors with the crash page's reference, slow answers, web vitals, the display tier |
@@ -43,8 +43,10 @@ the route and the act, not from the screen.
 
 #### OBS-retention
 
-Access, application and trace records are kept 30 days. Client usage is kept 13 months, then only
+Access records are kept 90 days. Application and trace records are kept 30 days. Client usage is kept 13 months, then only
 its daily counts per route and act. Audit records are kept for ever.
+
+Access is an unsampled log stream; traces are sampled by `observability.traceSampleRatio`. Client usage (page views and acts), errors and web vitals are always kept. Idle polls and health probes never make traces. HyperDX exposes the request stream as *Access*.
 
 #### OBS-audit
 

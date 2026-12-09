@@ -118,6 +118,27 @@
   {
     "from": {
       "databaseName": "default",
+      "tableName": "vera_access"
+    },
+    "kind": "log",
+    "timestampValueExpression": "TimestampTime",
+    "name": "Access",
+    "displayedTimestampValueExpression": "Timestamp",
+    "implicitColumnExpression": "Body",
+    "serviceNameExpression": "ServiceName",
+    "bodyExpression": "Body",
+    "eventAttributesExpression": "LogAttributes",
+    "resourceAttributesExpression": "ResourceAttributes",
+    "defaultTableSelectExpression": "Timestamp,LogAttributes['http.request.method'],LogAttributes['http.route'],LogAttributes['http.response.status_code'],Body",
+    "severityTextExpression": "SeverityText",
+    "traceIdExpression": "TraceId",
+    "spanIdExpression": "SpanId",
+    "connection": "Local ClickHouse",
+    "traceSourceId": "Traces"
+  },
+  {
+    "from": {
+      "databaseName": "default",
       "tableName": "vera_client_usage"
     },
     "kind": "trace",

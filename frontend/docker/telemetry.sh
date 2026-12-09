@@ -5,9 +5,9 @@
 # learns there is none and records nothing. VERA_OTEL_KEY, the collector's ingestion key, is added
 # here, so it never reaches the browser.
 #
-# OBS-streams (Access): with VERA_OTEL_ACCESS (host:port of the access collector's OTLP/gRPC,
-# files/web-otel.yaml in the chart) the server records a span per request through nginx's
-# OpenTelemetry module, the route being its location, and passes the trace on to the API.
+# OBS-streams (Access): VERA_OTEL_ACCESS is the collector's gRPC span receiver. Its syslog/UDP
+# receiver listens on port 4318 beside it; every request goes there as a log, while nginx spans
+# remain sampled and pass sampled trace context on to the API.
 set -eu
 
 out=/etc/nginx/vera/telemetry.conf
@@ -26,7 +26,7 @@ if [ -n "$upstream" ]; then
 location = /telemetry.json {
     default_type application/json;
     add_header Cache-Control "no-cache";
-    return 200 '{"endpoint":"/otel"}';
+    return 200 '{"endpoint":"/otel","sampleRatio":${VERA_OTEL_SAMPLE_RATIO:-0.1}}';
 }
 
 location = /otel/v1/traces {
@@ -54,6 +54,7 @@ if [ -n "$access" ]; then
     case "$access" in
         *[!A-Za-z0-9.:_-]*) echo "VERA_OTEL_ACCESS is host:port" >&2; exit 1 ;;
     esac
+    access_udp="${access%:*}:4318"
     sample_ratio="${VERA_OTEL_SAMPLE_RATIO:-0.1}"
     if ! awk -v ratio="$sample_ratio" 'BEGIN { exit !(ratio ~ /^[0-9]+([.][0-9]+)?$/ && ratio >= 0 && ratio <= 1) }'; then
         echo "VERA_OTEL_SAMPLE_RATIO must be a number from 0 to 1" >&2
@@ -72,6 +73,15 @@ otel_exporter {
     endpoint $access;
 }
 otel_service_name vera-web;
+map \$uri \$vera_access_route {
+    ~^/api/ /api/;
+    ~^/_engine/ /_engine/;
+    ~^/assets/ /assets/;
+    =/index.html /index.html;
+    =/telemetry.json /telemetry.json;
+    =/otel/v1/traces /otel/v1/traces;
+    default /;
+}
 map \$http_traceparent \$vera_otel_parent_sampled {
     ~-01$ on;
     default off;
@@ -83,6 +93,9 @@ map \$vera_otel_parent_sampled\$vera_otel_sample \$vera_otel_trace {
 split_clients "\$request_id" \$vera_otel_sample { $sample_rule }
 otel_trace \$vera_otel_trace;
 otel_trace_context propagate;
+map \$vera_otel_trace \$vera_access_trace_id { on \$otel_trace_id; default ""; }
+log_format vera_access escape=json '{"method":"\$request_method","route":"\$vera_access_route","status":\$status,"duration":\$request_time,"size":\$bytes_sent,"trace_id":"\$vera_access_trace_id"}';
+access_log syslog:server=$access_udp,tag=vera_access vera_access;
 EOF
 else
     rm -f "$access_out"

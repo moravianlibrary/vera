@@ -7,14 +7,18 @@ import { env } from "@/config/env";
 let tracer: Tracer | null = null;
 let userId: string | null = null;
 
-const runtimeConfigSchema = z.object({ endpoint: z.string().nullable() });
+const runtimeConfigSchema = z.object({
+  endpoint: z.string().nullable(),
+  sampleRatio: z.number().min(0).max(1).default(0.1),
+});
+let sampleRatio = 0.1;
 
 export async function startTelemetry(): Promise<void> {
   if (tracer !== null) return;
   const endpoint = env.VITE_OTEL_ENDPOINT ?? (await runtimeEndpoint(env.VITE_OTEL_CONFIG));
   if (endpoint === undefined) return;
   const otel = await import("./otel");
-  tracer = otel.setUp(endpoint, env.VITE_OTEL_KEY);
+  tracer = otel.setUp(endpoint, env.VITE_OTEL_KEY, sampleRatio);
 }
 
 // The served config names the endpoint, or null; a missing or unreadable config means none.
@@ -23,7 +27,8 @@ export async function runtimeEndpoint(configUrl: string | undefined): Promise<st
   try {
     const response = await fetch(configUrl, { headers: { accept: "application/json" } });
     if (!response.ok) return undefined;
-    const { endpoint } = runtimeConfigSchema.parse(await response.json());
+    const { endpoint, sampleRatio: ratio } = runtimeConfigSchema.parse(await response.json());
+    sampleRatio = ratio;
     return endpoint === null ? undefined : new URL(endpoint, window.location.origin).href;
   } catch {
     return undefined;
