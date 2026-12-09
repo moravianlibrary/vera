@@ -123,7 +123,7 @@ class AccessIndexTests {
                 .header("Accept-Language", "cs").exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
         assertThat(access.path("roles").get(0).path("name").asString()).isEqualTo("Čtenář");
-        assertThat(access.path("roles").get(0).path("names").path("en").asString()).isEqualTo("reader");
+        assertThat(access.path("roles").get(0).path("names").path("en").asString()).isEqualTo("Reader");
         assertThat(access.path("custodies").get(0).path("names").path("cs").asString()).isEqualTo("Výchozí");
     }
 
