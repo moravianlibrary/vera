@@ -2,5 +2,5 @@ apiVersion: v2
 name: vera
 description: VERA, the Moravian Library's digitization planner, with its database and optional observability stack.
 type: application
-version: 1.0.0-rc6
-appVersion: "1.0.0-rc6"
+version: 1.0.0-rc7
+appVersion: "1.0.0-rc7"
