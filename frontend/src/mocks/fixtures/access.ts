@@ -402,6 +402,10 @@ const shippedRoles: readonly Omit<Role, "name" | "names" | "isShipped">[] = [
         scope: "any",
       },
       {
+        permission: "announcement.manage",
+        scope: "any",
+      },
+      {
         permission: "request.read_ingest",
         scope: "any",
       },

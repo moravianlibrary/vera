@@ -1,0 +1,90 @@
+{
+  "seed": "base",
+  "moment": "2026-12-09T08:00:00.000Z",
+  "scenarios": [
+    {
+      "name": "reads-public-announcement-and-management",
+      "calls": [
+        {
+          "method": "GET",
+          "path": "/api/announcement",
+          "status": 200,
+          "body": null,
+          "as": "00000001-0000-7000-8000-000000000005"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/announcement",
+          "status": 422,
+          "code": "announcement.text_required",
+          "requestBody": {
+            "texts": {
+              "cs": " ",
+              "en": " "
+            },
+            "severity": "warning",
+            "showUntil": null
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/announcement",
+          "status": 422,
+          "code": "announcement.show_until_past",
+          "requestBody": {
+            "texts": {
+              "cs": "Oznámení."
+            },
+            "severity": "warning",
+            "showUntil": "2026-12-08T17:00:00.000Z"
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "PUT",
+          "path": "/api/announcement",
+          "status": 200,
+          "body": {
+            "texts": {
+              "cs": "Katalog se kopíruje.",
+              "en": "The catalog is being copied."
+            },
+            "severity": "warning",
+            "showUntil": "2026-12-12T17:00:00.000Z"
+          },
+          "requestBody": {
+            "texts": {
+              "cs": "Katalog se kopíruje.",
+              "en": "The catalog is being copied."
+            },
+            "severity": "warning",
+            "showUntil": "2026-12-12T17:00:00.000Z"
+          },
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "GET",
+          "path": "/api/announcement",
+          "status": 200,
+          "body": {
+            "texts": {
+              "cs": "Katalog se kopíruje.",
+              "en": "The catalog is being copied."
+            },
+            "severity": "warning",
+            "showUntil": "2026-12-12T17:00:00.000Z"
+          },
+          "as": "00000001-0000-7000-8000-000000000005"
+        },
+        {
+          "method": "DELETE",
+          "path": "/api/announcement",
+          "status": 204,
+          "as": "00000001-0000-7000-8000-000000000003"
+        }
+      ]
+    }
+  ],
+  "mask": "none"
+}

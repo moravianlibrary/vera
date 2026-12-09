@@ -67,6 +67,7 @@ empty cell means the entry is absent.
 | Properties | `/properties` | `property.define` |  |  |  |  |  | Properties |
 | Hooks | `/hooks` | `hook.read` |  |  |  |  |  | Hooks |
 | System watchlists | `/watchlists` | `watchlist.manage_system` |  |  |  |  |  | System watchlists |
+| System announcement | `/announcement` | `announcement.manage` |  |  |  |  |  | System announcement |
 <!-- /generated:sidebar -->
 
 ## What a page shows, by what you hold

@@ -13,6 +13,7 @@ import {
   roleDraftSchema,
   userGroupsSchema,
 } from "@vera/contract/access";
+import { announcementDraftSchema, announcementSchema } from "@vera/contract/announcement";
 import {
   categoryDraftSchema,
   custodyDraftSchema,
@@ -518,6 +519,47 @@ export function createHandlers(profile: MockUserProfile) {
     );
 
   return [
+    http.get(route(apiRoutes.announcement), () => HttpResponse.json(database.announcement)),
+    http.put(route(apiRoutes.announcement), async ({ request }) => {
+      if (!hasPermission(currentSession(), "announcement.manage")) {
+        return problemResponse({
+          status: 403,
+          code: "forbidden",
+          message: "You may not manage the system announcement.",
+        });
+      }
+      const draft = announcementDraftSchema.parse(await request.json());
+      const texts = Object.fromEntries(
+        Object.entries(draft.texts).filter(([, text]) => text !== undefined && text.length > 0),
+      );
+      if (Object.keys(texts).length === 0) {
+        return problemResponse({
+          status: 422,
+          code: "announcement.text_required",
+          message: "Enter announcement text in Czech or English.",
+        });
+      }
+      if (draft.showUntil !== null && Date.parse(draft.showUntil) <= Date.now()) {
+        return problemResponse({
+          status: 422,
+          code: "announcement.show_until_past",
+          message: "The announcement end must be in the future.",
+        });
+      }
+      database.announcement = announcementSchema.parse({ ...draft, texts });
+      return HttpResponse.json(database.announcement);
+    }),
+    http.delete(route(apiRoutes.announcement), () => {
+      if (!hasPermission(currentSession(), "announcement.manage")) {
+        return problemResponse({
+          status: 403,
+          code: "forbidden",
+          message: "You may not manage the system announcement.",
+        });
+      }
+      database.announcement = null;
+      return new HttpResponse(null, { status: 204 });
+    }),
     // A suspended person's login is refused (ACCESS-suspend).
     http.get(route(apiRoutes.session), () =>
       window.sessionStorage.getItem(signedOutKey) === "1" ||

@@ -180,5 +180,7 @@
   "export.too_large": "This export exceeds your role's row limit.",
   "hook.channel_files": "This delivery channel cannot carry files.",
   "hook.export_profile": "Choose an enabled export profile.",
-  "hook.export_profile_kind": "This export profile does not take what the event is about."
+  "hook.export_profile_kind": "This export profile does not take what the event is about.",
+  "announcement.text_required": "Enter the announcement in Czech, English, or both.",
+  "announcement.show_until_past": "The announcement end must be in the future."
 }

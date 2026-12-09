@@ -120,6 +120,7 @@
   "permissionLabel.special.readPayload": "Zobrazit data příjmu",
   "permissionLabel.special.uploadPluginCode": "Nahrávat kód pluginů",
   "permissionLabel.special.manageSystemWatchlists": "Spravovat systémové pohledy",
+  "permissionLabel.special.manageAnnouncement": "Spravovat systémové oznámení",
   "permissionLabel.special.defineProperties": "Definovat vlastnosti",
   "permissionLabel.verb.read": "Zobrazit",
   "permissionLabel.verb.create": "Vytvářet",

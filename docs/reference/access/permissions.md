@@ -175,6 +175,7 @@ are the groups the role editor shows. Each property adds its own `property.<key>
 
 | Permission | Scopes | What it lets you do |
 |---|---|---|
+| `announcement.manage` | `any` | set or remove the announcement shown to everyone |
 | `task.read_own` | own | the tasks I started, and cancelling them |
 | `task.read` | `any` | everybody's tasks, and Schedules |
 | `task.cancel` | `any` | cancel somebody else's run |

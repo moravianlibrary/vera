@@ -134,6 +134,7 @@ Grants, by scope; an empty cell is not granted.
 | **Properties** | | | | | | |
 | `property.<key>.edit` |  |  |  |  |  |  |
 | **Administration** | | | | | | |
+| `announcement.manage` |  |  |  |  |  | any |
 | `task.read_own` |  |  |  | own | own | own |
 | `task.read` |  |  |  |  |  | any |
 | `task.cancel` |  |  |  |  |  | any |

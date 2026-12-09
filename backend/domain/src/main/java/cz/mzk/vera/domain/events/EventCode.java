@@ -2,6 +2,8 @@ package cz.mzk.vera.domain.events;
 
 // EVENT-catalogue; EVENT-destinations.
 public enum EventCode {
+    ANNOUNCEMENT_SET("announcement.set", "system", true, false, true, false, false),
+    ANNOUNCEMENT_REMOVED("announcement.removed", "system", true, false, true, false, false),
     REQUEST_CREATED(
             "request.created",
             "request",

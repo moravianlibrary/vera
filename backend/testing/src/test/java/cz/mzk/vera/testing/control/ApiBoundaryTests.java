@@ -92,6 +92,56 @@ class ApiBoundaryTests {
     }
 
     @Test
+    void announcementIsPublicToReadAndRequiresSignInToChange() {
+        client.get().uri("/api/announcement").exchange().expectStatus().isOk()
+                .expectBody(String.class).isEqualTo("null");
+        client.put().uri("/api/announcement").contentType(MediaType.APPLICATION_JSON)
+                .body("{\"texts\":{\"en\":\"Notice\"},\"severity\":\"info\",\"showUntil\":null}")
+                .exchange().expectStatus().isUnauthorized();
+        client.delete().uri("/api/announcement").exchange().expectStatus().isUnauthorized();
+    }
+
+    @Test
+    void announcementCanBeReplacedExpiredRemovedAndIsAudited() {
+        String admin = sessionCookie("00000001-0000-7000-8000-000000000003");
+        String reader = sessionCookie("00000001-0000-7000-8000-000000000005");
+        String first = "{\"texts\":{\"en\":\"Catalog copying\"},\"severity\":\"warning\","
+                + "\"showUntil\":\"2030-12-12T17:00:00Z\"}";
+        client.put().uri("/api/announcement").header("Cookie", reader).contentType(MediaType.APPLICATION_JSON)
+                .body(first).exchange().expectStatus().isForbidden();
+        client.put().uri("/api/announcement").header("Cookie", admin).contentType(MediaType.APPLICATION_JSON)
+                .body(first).exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.texts.en").isEqualTo("Catalog copying")
+                .jsonPath("$.showUntil").isEqualTo("2030-12-12T17:00:00Z");
+        client.get().uri("/api/announcement").exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.texts.en").isEqualTo("Catalog copying").jsonPath("$.setBy").doesNotExist();
+        jdbc.update("UPDATE system_announcement SET show_until='2020-01-01T00:00:00Z'");
+        client.get().uri("/api/announcement").exchange().expectStatus().isOk().expectBody(String.class).isEqualTo("null");
+        client.put().uri("/api/announcement").header("Cookie", admin).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"texts\":{\"cs\":\"Katalog se kopíruje\"},\"severity\":\"info\",\"showUntil\":null}")
+                .exchange().expectStatus().isOk();
+        client.get().uri("/api/announcement").exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.texts.cs").isEqualTo("Katalog se kopíruje").jsonPath("$.showUntil").isEmpty();
+        client.put().uri("/api/announcement").header("Cookie", admin).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"texts\":{\"en\":\"Past\"},\"severity\":\"info\","
+                        + "\"showUntil\":\"2020-01-01T00:00:00Z\"}")
+                .exchange().expectStatus().isEqualTo(422).expectBody().jsonPath("$.code")
+                .isEqualTo("announcement.show_until_past");
+        client.delete().uri("/api/announcement").header("Cookie", reader).exchange().expectStatus().isForbidden();
+        client.delete().uri("/api/announcement").header("Cookie", admin).exchange().expectStatus().isNoContent();
+        client.get().uri("/api/announcement").exchange().expectStatus().isOk().expectBody(String.class).isEqualTo("null");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE code='announcement.set'", Integer.class)).isEqualTo(2);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE code='announcement.removed'", Integer.class)).isEqualTo(1);
+    }
+
+    private String sessionCookie(String userId) {
+        String setCookie = client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
+                .body("{\"userId\":\"" + userId + "\"}").exchange().expectStatus().isOk()
+                .expectBody().returnResult().getResponseHeaders().getFirst("Set-Cookie");
+        return setCookie.substring(0, setCookie.indexOf(';'));
+    }
+
+    @Test
     void rejectsNulCharactersInQueryBeforeController() {
         client.get().uri(URI.create("/api/login?x=%00"))
                 .exchange().expectStatus().isEqualTo(422).expectHeader().contentType("application/problem+json")
@@ -202,7 +252,7 @@ class ApiBoundaryTests {
         assertThat(session).isEqualTo(expectedSession);
         JsonNode endpoints = mapper.readTree(client.get().uri("/_engine/endpoints").exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody());
-        String expectedEndpoints = "[\"accessIndex\",\"account\",\"batchApprove\",\"batchRetry\",\"batches\","
+        String expectedEndpoints = "[\"accessIndex\",\"account\",\"announcement\",\"announcementRemove\",\"announcementSet\",\"batchApprove\",\"batchRetry\",\"batches\","
                 + "\"categories\",\"categoryCreate\",\"categoryCustody\",\"categoryDelete\","
                 + "\"categoryImpact\",\"categoryIndex\",\"categoryRefine\",\"categorySave\",\"confirmEmail\","
                 + "\"custodyCreate\",\"custodyDelete\",\"custodyImpact\",\"custodyMembers\",\"custodySave\","

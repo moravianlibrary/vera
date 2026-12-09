@@ -832,6 +832,10 @@
                     "scope": "any"
                   },
                   {
+                    "permission": "announcement.manage",
+                    "scope": "any"
+                  },
+                  {
                     "permission": "request.read_ingest",
                     "scope": "any"
                   },
@@ -4483,6 +4487,10 @@
                     "scope": "any"
                   },
                   {
+                    "permission": "announcement.manage",
+                    "scope": "any"
+                  },
+                  {
                     "permission": "request.read_ingest",
                     "scope": "any"
                   },
@@ -6637,6 +6645,10 @@
                   },
                   {
                     "permission": "watchlist.manage_system",
+                    "scope": "any"
+                  },
+                  {
+                    "permission": "announcement.manage",
                     "scope": "any"
                   },
                   {
@@ -9231,6 +9243,10 @@
                   },
                   {
                     "permission": "watchlist.manage_system",
+                    "scope": "any"
+                  },
+                  {
+                    "permission": "announcement.manage",
                     "scope": "any"
                   },
                   {

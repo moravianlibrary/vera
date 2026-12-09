@@ -180,5 +180,7 @@
   "export.too_large": "Export překračuje limit počtu řádků podle vaší role.",
   "hook.channel_files": "Tento doručovací kanál neumí přenášet soubory.",
   "hook.export_profile": "Vyberte zapnutý exportní profil.",
-  "hook.export_profile_kind": "Tento exportní profil nebere to, čeho se událost týká."
+  "hook.export_profile_kind": "Tento exportní profil nebere to, čeho se událost týká.",
+  "announcement.text_required": "Zadejte oznámení česky, anglicky nebo v obou jazycích.",
+  "announcement.show_until_past": "Konec oznámení musí být v budoucnosti."
 }

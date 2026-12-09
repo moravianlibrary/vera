@@ -120,6 +120,7 @@
   "permissionLabel.special.readPayload": "View ingest payloads",
   "permissionLabel.special.uploadPluginCode": "Upload plugin code",
   "permissionLabel.special.manageSystemWatchlists": "Manage system watchlists",
+  "permissionLabel.special.manageAnnouncement": "Manage system announcement",
   "permissionLabel.special.defineProperties": "Define properties",
   "permissionLabel.verb.read": "View",
   "permissionLabel.verb.create": "Create",

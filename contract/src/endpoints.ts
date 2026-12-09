@@ -40,6 +40,7 @@ import {
   userGroupsSchema,
 } from "./access";
 import { batchRetryResultSchema } from "./additions";
+import { announcementDraftSchema, announcementSchema } from "./announcement";
 import {
   categoryDraftSchema,
   categoryImpactSchema,
@@ -308,6 +309,27 @@ function queryParamSchema(key: string, enumParams: Record<string, z.ZodType>) {
 }
 
 export const endpoints = {
+  announcement: spec({
+    method: "GET",
+    path: apiRoutes.announcement,
+    summary: "Reads the current system announcement.",
+    response: announcementSchema.nullable(),
+    codes: [],
+  }),
+  announcementSet: spec({
+    method: "PUT",
+    path: apiRoutes.announcement,
+    summary: "Sets the system announcement.",
+    body: announcementDraftSchema,
+    response: announcementSchema,
+    codes: ["announcement.text_required", "announcement.show_until_past"],
+  }),
+  announcementRemove: spec({
+    method: "DELETE",
+    path: apiRoutes.announcement,
+    summary: "Removes the system announcement.",
+    codes: [],
+  }),
   documents: spec({
     method: "GET",
     path: apiRoutes.documents,

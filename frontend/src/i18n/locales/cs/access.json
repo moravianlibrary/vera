@@ -38,6 +38,7 @@
   "permission.category.grant_custody.line": "přizvat někoho ke správě větve",
   "permission.watch.line": "ukládat pohledy nad tím, co smím číst",
   "permission.watchlist.manage_system.line": "vytvářet, měnit a odebírat systémové pohledy a určovat, kdo je vidí",
+  "permission.announcement.manage.line": "nastavit nebo odebrat oznámení pro všechny",
   "permission.task.read_own.line": "úlohy, které jsem spustil(a), a jejich zrušení",
   "permission.task.read.line": "úlohy všech a plány spouštění",
   "permission.task.cancel.line": "zrušit běh někoho jiného",

@@ -19,6 +19,13 @@ const longDayTimeFormat = () =>
     hour: "2-digit",
     minute: "2-digit",
   });
+const shortDayTimeFormat = () =>
+  new Intl.DateTimeFormat(localeOf(), {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 
 function isoDay(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -59,4 +66,11 @@ export function formatLongDayAndTime(timestamp: string): string {
   return isIso()
     ? `${isoDay(date)} ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`
     : longDayTimeFormat().format(date);
+}
+
+export function formatShortDayAndTime(timestamp: string): string {
+  const date = new Date(timestamp);
+  return isIso()
+    ? `${isoDay(date)} ${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`
+    : shortDayTimeFormat().format(date);
 }

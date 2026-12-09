@@ -16,6 +16,7 @@ import { OpenNavigationContext } from "@/components/layout/navigation-button";
 import { Sidebar } from "@/components/layout/sidebar";
 import { SwipePeekPill } from "@/components/swipe-peek-pill";
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { AnnouncementStrip } from "@/features/system/announcement-strip";
 import { ServiceUnavailablePage } from "@/features/system/service-unavailable-page";
 import { GlobalRunDrawer } from "@/features/tasks/global-run-drawer";
 import { useAppliedAppearance } from "@/hooks/use-appearance";
@@ -153,6 +154,7 @@ export function AppShell() {
           {...swipe.bind}
           className="relative flex min-h-0 flex-1 flex-col"
         >
+          <AnnouncementStrip />
           <SwipePeekPill peek={swipe.peek} />
           <OpenNavigationContext value={isDocked ? null : () => setIsSheetOpen(true)}>
             <Outlet key={displayVersion} />

@@ -1184,6 +1184,8 @@ Used by *Message askers…* (Proposals), *Message members…* (Projects),
 
 ## 7. Fields
 
+`NamesField` accepts `multiline?: boolean` to use text areas for longer localized descriptions.
+
 | Field | Interface sketch | Notes per tier |
 |---|---|---|
 | `Field` ✅ | `{label, hint?, error?, children}` | — |

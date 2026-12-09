@@ -204,6 +204,7 @@
   "navigation.entry.properties": "Vlastnosti",
   "navigation.entry.hooks": "Hooky",
   "navigation.entry.watchlists": "Systémové pohledy",
+  "navigation.entry.announcement": "Systémové oznámení",
   "query.loading": "Načítám…",
   "notice.dismiss": "Zavřít",
   "dialog.discardTitle": "Zahodit změny?",
@@ -471,6 +472,7 @@
   "navigation.rail.properties": "Vl",
   "navigation.rail.hooks": "Ho",
   "navigation.rail.watchlists": "SP",
+  "navigation.rail.announcement": "OZ",
   "recordList.name": "Název",
   "existingCopy.NotFound": "Nenalezeno"
 }

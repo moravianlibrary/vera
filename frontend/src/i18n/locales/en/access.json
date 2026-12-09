@@ -38,6 +38,7 @@
   "permission.category.grant_custody.line": "bring somebody onto a branch",
   "permission.watch.line": "save watchlists over what I can read",
   "permission.watchlist.manage_system.line": "create, change and remove system watchlists, and set who sees them",
+  "permission.announcement.manage.line": "set or remove the announcement shown to everyone",
   "permission.task.read_own.line": "the tasks I started, and cancelling them",
   "permission.task.read.line": "everybody's tasks, and Schedules",
   "permission.task.cancel.line": "cancel somebody else's run",

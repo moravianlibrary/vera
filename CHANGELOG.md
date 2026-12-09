@@ -6,6 +6,7 @@ All notable changes to this project are documented here.
 
 ### Added
 
+- A system announcement above every page and on the login page.
 - *Started by* can filter by *Me*, and new installations notify people when tasks they started
   finish.
 

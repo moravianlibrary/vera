@@ -2,6 +2,7 @@
 // plus whatever the session writes. Reloading the page resets it.
 
 import type { IntentionRow } from "@vera/contract/intentions";
+import type { Announcement } from "@vera/contract/announcement";
 import type { MixTree } from "@vera/contract/mixes";
 import type { Category, StatusLogEntry, Watchlist } from "@vera/domain/entities";
 import type { RecordStore } from "@vera/domain/store";
@@ -47,6 +48,7 @@ const records = withCopies(
 );
 
 export const database = {
+  announcement: null as Announcement | null,
   // People and agents; User management adds local accounts.
   users: [...users],
   // Roles, how each person holds them, and the groups: written by User management.

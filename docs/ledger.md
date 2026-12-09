@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L138:** administrators can publish a Czech or English system announcement above signed-in
+  pages and on login; it expires on its optional end date and is recorded in the audit trail.
 - **L137:** fresh installations have the four predefined document properties; the Aleph adapter
   reads page counts in the catalogued extent forms.
 - **L135:** *Started by* can match *Me*, including in shared watchlists; new installations notify

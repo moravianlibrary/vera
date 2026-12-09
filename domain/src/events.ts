@@ -14,6 +14,20 @@ interface EventFlags {
 
 // This catalogue is the shared authority for History, hooks and Audit (EVENT-catalogue).
 export const eventCatalogue = {
+  "announcement.set": {
+    subject: "system",
+    history: true,
+    hook: false,
+    audit: true,
+    isPublic: false,
+  },
+  "announcement.removed": {
+    subject: "system",
+    history: true,
+    hook: false,
+    audit: true,
+    isPublic: false,
+  },
   "request.created": { subject: "request", history: true, hook: true, audit: true, isPublic: true },
   "request.approved": {
     subject: "request",
@@ -616,6 +630,8 @@ export const hookEventCodes = Object.keys(eventCatalogue).filter(
   (code) => eventCatalogue[code as EventCode].hook,
 ) as [HookEventCode, ...HookEventCode[]];
 export const historyCodes = [
+  "announcement.set",
+  "announcement.removed",
   "request.created",
   "request.approved",
   "request.declined",
@@ -679,6 +695,12 @@ const projectChanges = z.array(z.object({ field: z.string(), from: z.unknown(), 
 
 // Typed payloads for the record History codes (EVENT-shape).
 export const historyDataSchemas = {
+  "announcement.set": z.object({
+    texts: z.record(z.string(), z.string()),
+    severity: z.enum(["info", "warning", "outage"]),
+    showUntil: z.iso.datetime().nullable(),
+  }),
+  "announcement.removed": z.object({}),
   "request.created": z.object({
     batch: z.object({ id, name: z.string(), number: z.string() }).nullable(),
     source: ref.nullable(),
@@ -759,7 +781,7 @@ export const historyDataSchemas = {
 
 const baseEntry = z.object({
   id,
-  subjectKind: z.enum(["document", "iteration", "request", "list", "project"]),
+  subjectKind: z.enum(["document", "iteration", "request", "list", "project", "system"]),
   subjectId: id,
   at: z.iso.datetime(),
   actor: z.lazy(() => actorSchema),
@@ -776,6 +798,8 @@ function variant<C extends keyof typeof historyDataSchemas>(
 
 // Keep every variant explicit so the inferred union preserves each code and payload pairing.
 const eventEntryVariants = [
+  variant("announcement.set", historyDataSchemas["announcement.set"]),
+  variant("announcement.removed", historyDataSchemas["announcement.removed"]),
   variant("request.created", historyDataSchemas["request.created"]),
   variant("request.approved", historyDataSchemas["request.approved"]),
   variant("request.declined", historyDataSchemas["request.declined"]),

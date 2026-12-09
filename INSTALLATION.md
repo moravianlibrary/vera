@@ -286,6 +286,9 @@ The address in `VERA_PUBLIC_URL` (Helm: `vera.publicUrl`) should show the login 
 Log in with the first administrator's email and password, through *Log in with a VERA account*.
 You are *Administrator*, with the role `admin`.
 
+The *System announcement* page lets an administrator publish a message above every page and on
+the login page.
+
 A new VERA has:
 - **Overall intention**: *Celkový výstup / Overall output* begins counting on the installation date.
 - **Document properties**: predefined *Pages*, *Material type*, *Shelf mark* and *Title*. They can be edited but not deleted.

@@ -176,6 +176,7 @@
   "navigation.entry.properties": "Properties",
   "navigation.entry.hooks": "Hooks",
   "navigation.entry.watchlists": "System watchlists",
+  "navigation.entry.announcement": "System announcement",
   "query.loading": "Loading…",
   "notice.dismiss": "Dismiss",
   "dialog.discardTitle": "Discard changes?",
@@ -431,6 +432,7 @@
   "navigation.rail.properties": "Pr",
   "navigation.rail.hooks": "Ho",
   "navigation.rail.watchlists": "WL",
+  "navigation.rail.announcement": "AN",
   "recordList.name": "Name",
   "existingCopy.NotFound": "Not found"
 }

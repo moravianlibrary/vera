@@ -1,4 +1,6 @@
 {
+  "announcement.set": "System announcement published",
+  "announcement.removed": "System announcement removed",
   "request.created": "Asked for",
   "request.approved": "Approved",
   "request.declined": "Declined",

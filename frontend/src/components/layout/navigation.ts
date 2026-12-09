@@ -21,7 +21,8 @@ export type NavigationEntryId =
   | "plugins"
   | "properties"
   | "hooks"
-  | "watchlists";
+  | "watchlists"
+  | "announcement";
 
 export interface NavigationEntry {
   readonly id: NavigationEntryId;
@@ -153,6 +154,13 @@ export const navigationEntries: readonly NavigationEntry[] = [
     rail: "common:navigation.rail.watchlists",
     label: "common:navigation.entry.watchlists",
     requires: ["watchlist.manage_system"],
+  },
+  {
+    id: "announcement",
+    path: "/announcement",
+    rail: "common:navigation.rail.announcement",
+    label: "common:navigation.entry.announcement",
+    requires: ["announcement.manage"],
   },
 ];
 

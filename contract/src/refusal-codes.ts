@@ -1,6 +1,8 @@
 // The codes a server may use for a refusal (ACT-refusal-code).
 
 export const refusalCodes = [
+  "announcement.show_until_past",
+  "announcement.text_required",
   "export.profile_kind",
   "export.too_large",
   "access.agent_no_login",

@@ -579,6 +579,7 @@ function permissionLabel(permission: Permission): string {
     "request.read_payload": "readPayload",
     "plugin.upload_code": "uploadPluginCode",
     "watchlist.manage_system": "manageSystemWatchlists",
+    "announcement.manage": "manageAnnouncement",
     "property.define": "defineProperties",
   };
   if (special[permission])

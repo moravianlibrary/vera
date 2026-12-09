@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { i18n } from "@/i18n";
 
 interface NamesFieldProps {
@@ -22,6 +23,7 @@ interface NamesFieldProps {
   // Enter in either name, where a form moves on without a submit button.
   onEnter?: () => void;
   valueKind?: "name" | "description";
+  multiline?: boolean;
 }
 
 export function NamesField({
@@ -34,6 +36,7 @@ export function NamesField({
   disabled,
   onEnter,
   valueKind = "name",
+  multiline = false,
 }: NamesFieldProps) {
   const { t } = useTranslation("common");
   const language = i18n.language.startsWith("cs") ? "cs" : "en";
@@ -44,7 +47,7 @@ export function NamesField({
   const enter =
     onEnter === undefined
       ? undefined
-      : (event: KeyboardEvent<HTMLInputElement>) => {
+      : (event: KeyboardEvent<HTMLInputElement | HTMLTextAreaElement>) => {
           if (event.key === "Enter") onEnter();
         };
   const [showOther, setShowOther] = useState((names[other] ?? "").trim() !== "");
@@ -60,15 +63,27 @@ export function NamesField({
     <div className="grid gap-2">
       <div className="grid gap-1.5">
         <Label htmlFor={id}>{label}</Label>
-        <Input
-          id={id}
-          placeholder={placeholder}
-          value={names[language] ?? ""}
-          autoFocus={autoFocus}
-          disabled={disabled}
-          onKeyDown={enter}
-          onChange={(event) => onChange(namesAfterEdit(names, language, event.target.value))}
-        />
+        {multiline ? (
+          <Textarea
+            id={id}
+            placeholder={placeholder}
+            value={names[language] ?? ""}
+            autoFocus={autoFocus}
+            disabled={disabled}
+            onKeyDown={enter}
+            onChange={(event) => onChange(namesAfterEdit(names, language, event.target.value))}
+          />
+        ) : (
+          <Input
+            id={id}
+            placeholder={placeholder}
+            value={names[language] ?? ""}
+            autoFocus={autoFocus}
+            disabled={disabled}
+            onKeyDown={enter}
+            onChange={(event) => onChange(namesAfterEdit(names, language, event.target.value))}
+          />
+        )}
       </div>
       {showOther ? (
         <div className="grid gap-1.5">
@@ -83,15 +98,26 @@ export function NamesField({
                   : "names.descriptionCzech",
             )}
           </Label>
-          <Input
-            ref={otherInput}
-            id={`${id}-${otherId}`}
-            placeholder={placeholder}
-            value={names[other] ?? ""}
-            disabled={disabled}
-            onKeyDown={enter}
-            onChange={(event) => onChange(namesAfterEdit(names, other, event.target.value))}
-          />
+          {multiline ? (
+            <Textarea
+              id={`${id}-${otherId}`}
+              placeholder={placeholder}
+              value={names[other] ?? ""}
+              disabled={disabled}
+              onKeyDown={enter}
+              onChange={(event) => onChange(namesAfterEdit(names, other, event.target.value))}
+            />
+          ) : (
+            <Input
+              ref={otherInput}
+              id={`${id}-${otherId}`}
+              placeholder={placeholder}
+              value={names[other] ?? ""}
+              disabled={disabled}
+              onKeyDown={enter}
+              onChange={(event) => onChange(namesAfterEdit(names, other, event.target.value))}
+            />
+          )}
         </div>
       ) : disabled ? null : (
         <Button

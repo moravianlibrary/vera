@@ -1,4 +1,6 @@
 {
+  "announcement.set": "Systémové oznámení zveřejněno",
+  "announcement.removed": "Systémové oznámení odebráno",
   "request.created": "Žádost podána",
   "request.approved": "Schváleno",
   "request.declined": "Zamítnuto",

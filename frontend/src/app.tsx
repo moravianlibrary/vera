@@ -13,6 +13,7 @@ import {
 } from "@/components/layout/navigation";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AccessPage } from "@/features/access/access-page";
+import { AnnouncementPage } from "@/features/announcement/announcement-page";
 import { CategoriesPage } from "@/features/categories/categories-page";
 import { AskRoute } from "@/features/documents/ask-route";
 import { DocumentsPage } from "@/features/documents/documents-page";
@@ -84,6 +85,8 @@ function EntryPage({ entryId }: { entryId: NavigationEntryId }) {
       return <HooksPage />;
     case "watchlists":
       return <WatchlistsPage />;
+    case "announcement":
+      return <AnnouncementPage />;
     default:
       return assertNever(entryId);
   }

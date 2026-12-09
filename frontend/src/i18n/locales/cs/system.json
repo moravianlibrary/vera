@@ -66,5 +66,16 @@
   "appearance.label": "Vzhled",
   "appearance.system": "Podle systému",
   "appearance.light": "Světlý",
-  "appearance.dark": "Tmavý"
+  "appearance.dark": "Tmavý",
+  "announcement.title": "Systémové oznámení",
+  "announcement.none": "Žádné aktivní oznámení.",
+  "announcement.text": "Text oznámení",
+  "announcement.severity": "Závažnost",
+  "announcement.info": "Informace",
+  "announcement.warning": "Varování",
+  "announcement.outage": "Odstávka",
+  "announcement.showUntil": "Zobrazovat do",
+  "announcement.publish": "Zveřejnit",
+  "announcement.remove": "Odebrat",
+  "announcement.until": "Do {{date}}"
 }

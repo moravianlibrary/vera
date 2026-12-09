@@ -104,6 +104,7 @@ zod v4.
 | Doing something | `useActionMutation` → `ActionResult`; refusals are RFC 9457 Problem Details, worded by the action's `refusalTexts[code]`, then `detail`, then by status; `invalidates` lists every query the change shows in |
 | Tier | `useTier`, `valueForTier` (phone < 768, small < 1280, notebook < 1600, large); container queries for what the room decides |
 | Words | `plural`, `formatDay`, `joinDetails`; a moment against the server's `asOf`, `agoText` and `aheadText` (`lib/format-moment.ts`); a schedule's cadence, `cadenceText` (`lib/format-cadence.ts`) |
+| Names and descriptions | `NamesField` selects the current language first, offers the other on demand, and supports multiline descriptions with `multiline` |
 | Saying what was done | `NoticeLine` (`components/notice-line.tsx`): a toned note with *Dismiss* and room for a link onwards; in an open drawer when there is one, since it covers the page on a phone |
 | Iteration dialogs | `components/iteration-dialogs.tsx` (Reclassify), `classification-fields.tsx` |
 | Two panes and a draft | `TransferEditor` (`components/transfer-editor.tsx`), `useDraft` + `isSameSet`, `usePicked`, `LeaveGuard` (`components/leave-guard.tsx`) |

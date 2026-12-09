@@ -66,5 +66,16 @@
   "appearance.label": "Appearance",
   "appearance.system": "System",
   "appearance.light": "Light",
-  "appearance.dark": "Dark"
+  "appearance.dark": "Dark",
+  "announcement.title": "System announcement",
+  "announcement.none": "No announcement is active.",
+  "announcement.text": "Announcement text",
+  "announcement.severity": "Severity",
+  "announcement.info": "Information",
+  "announcement.warning": "Warning",
+  "announcement.outage": "Outage",
+  "announcement.showUntil": "Show until",
+  "announcement.publish": "Publish",
+  "announcement.remove": "Remove",
+  "announcement.until": "Until {{date}}"
 }

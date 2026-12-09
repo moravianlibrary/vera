@@ -3,6 +3,7 @@
 
 export const apiRoutes = {
   session: "/session",
+  announcement: "/announcement",
   login: "/login",
   signUp: "/signup",
   emailVerification: "/email-verification",
