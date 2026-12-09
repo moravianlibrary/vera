@@ -448,6 +448,11 @@ The shipped CSV and XLSX profiles use a **Columns** table. Choose each field fro
 catalog and enter an optional heading; an empty heading uses the field label. **Sort by** is an
 optional export field. Unknown fields are refused when the profile is saved.
 
+| Field | Meaning |
+|---|---|
+| `document.unit` | The volume or issue on the document, when it has one. |
+| `document.barcode` | The unit's barcode, from the document or its catalog mirror when unambiguous. |
+
 ### 7.8 Messages, hooks and entry links
 
 - **Mail** (`MailtoMessage`): lets curators write to askers from their own mail program;
@@ -468,12 +473,12 @@ Six roles ship; edit them on *User management*, or make your own:
 
 | Role | For |
 |---|---|
-| `reader` | proposes and follows their own requests (10 per batch, 100 a day) |
-| `staff` | library staff: the reader's grants with 300 a day |
-| `project-user` | starts projects and runs the ones they manage |
-| `curator` | decides proposals in their request custody; validates, classifies and publishes in their category custody |
-| `dig-curator` | plans the work: lists, intentions, projects |
-| `admin` | everything |
+| Reader (`reader`) | proposes and follows their own requests (10 per batch, 100 a day) |
+| Staff (`staff`) | library staff: the reader's grants with 300 a day |
+| Project user (`project-user`) | starts projects and runs the ones they manage |
+| Curator (`curator`) | decides proposals in their request custody; validates, classifies and publishes in their category custody |
+| Digitization curator (`dig-curator`) | plans the work: lists, intentions, projects |
+| Administrator (`admin`) | everything |
 
 People appear at their first login. A role comes from the login's default role or mappings
 (*mapped*), or from an administrator (*by hand*); *User management* shows which. There you also:

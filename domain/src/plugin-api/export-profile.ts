@@ -18,6 +18,8 @@ export const exportFieldCatalogVersion = 1 as const;
 export const exportFields = [
   ["document.title", "Document title", "Název dokumentu", "public"],
   ["document.catalogId", "Catalog ID", "ID katalogu", "public"],
+  ["document.unit", "Volume", "Svazek", "staff"],
+  ["document.barcode", "Barcode", "Čárový kód", "staff"],
   ["iteration.shelfMark", "Shelf mark", "Signatura", "staff"],
   ["iteration.pages", "Pages", "Počet stran", "staff"],
   ["iteration.category", "Category", "Kategorie", "staff"],

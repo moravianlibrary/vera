@@ -9,7 +9,7 @@ What each page is for, its shape, and what can narrow it. Who sees each page is 
 |---|---|---|
 | Documents, My Documents | every document, or the person's own asks | a list with a record pane |
 | Requests | the requests in the person's reach, and deciding the proposals | a list with a record pane |
-| Documents Validations | ruling on defects and seeing what is forbidden | a list with a record pane |
+| Validations | ruling on defects and seeing what is forbidden | a list with a record pane |
 | Digitization Lists | the lists, and building one | a list with a record pane; the editor is its own page |
 | Projects | projects and how they stand | cards for proposed and active projects, tables for ended and rejected ones; each project has its own page |
 | Categories | the tree, its custody and the selected mix | a tree with a record pane |
@@ -62,7 +62,7 @@ The filter fields and groupings of each page, as the code declares them:
 | Documents | `documents` | Status (on the bar) · Decision (on the bar) · Progress (on the bar) · Validation · Forbidden · Cancelled · Category · Project · Priority · Existing copy · Asked by · Pages (range) · Asked (range) · each property (by its type) | Group by batch · Group by project |
 | My Documents | `my-documents` | Status (on the bar) · Project · each property (by its type) | — |
 | Requests | `requests` | Decision (on the bar) · Request custody (on the bar) · Material type · Project · Existing copy · Asked by · Batch · Askers · After the project's approval · Asked (range) · each property (by its type) | Group by batch · Group by requester |
-| Documents Validations | `validations` | Review (on the bar) · Category (on the bar) · Forbidden · Defect · Priority · Project · Waiting since (range) · each property (by its type) | Group by category · Group by defect |
+| Validations | `validations` | Review (on the bar) · Category (on the bar) · Forbidden · Defect · Priority · Project · Waiting since (range) · each property (by its type) | Group by category · Group by defect |
 | Digitization Lists | `lists` | State (on the bar) · Needs attention · Runs (range) | — |
 | Projects | `projects` | Decision (on the bar) · Period (on the bar) · Pace · Project dates (range) · Time elapsed (range) · Delivered (range) | — |
 | Categories | `categories` | Kind (on the bar) · Custody · Needs attention · Documents (range) · Ready pages (range) | — |
@@ -90,7 +90,7 @@ of its own accord ([DOC-property-filter](../model/documents.md#doc-property-filt
 | Documents | Document · Status · Priority · Pages · Askers · Existing copy; a card per row when the list is narrow |
 | My Documents | Document · Status · Project · Copy · Asked; a card per row when the list is narrow |
 | Requests | Document · Status · Askers · Pages · Asked · Existing copy; a card per row when the list is narrow |
-| Documents Validations | Document · Status · Defects · Priority · Category · Since; a card per row when the list is narrow |
+| Validations | Document · Status · Defects · Priority · Category · Since; a card per row when the list is narrow |
 | Digitization Lists | List · State · Runs · Items · Pages · Delivered; a card per row when the list is narrow |
 | List editor, pool and members | Document · Category · Priority · Pages; a card per row when the list is narrow |
 | Projects, ended | large, notebook: Project · Period · Target · Planned · Delivered · Result<br>small: Project · Target · Planned · Delivered · Result<br>phone: Project · Target · Delivered · Result |
@@ -119,7 +119,7 @@ person may not read is absent, a card included
 | Documents | Asked by · Existing copies · for the current attempt, Defects, Adding, Digitization and Earlier iterations · Catalog record · Properties · History |
 | My Documents | Status, Asked and Read it as tiles · Why I asked · Properties, the public ones · What has happened |
 | Requests | Decide · Asked by · Placed in · Existing copies · Catalog record · Properties · History |
-| Documents Validations | Defects, as outstanding, denied and accepted · Forbidden, when it is · This attempt · Catalog record, with *Open in the catalog* · Properties · History |
+| Validations | Defects, as outstanding, denied and accepted · Forbidden, when it is · This attempt · Catalog record, with *Open in the catalog* · Properties · History |
 | Digitization Lists | its state and figures as tiles · On this list · Counts towards · Mix · History |
 | Categories | its figures as tiles · the shares of its children, or of the top level, in the selected mix · Needs attention, on *All categories* · Documents here, on a leaf · Custody |
 | Tasks | a run, in a drawer that may open over any page: Run · What it changed · Items · Log |
@@ -144,8 +144,8 @@ Each page leaves out what another page owns, so two pages never disagree about i
 | Page | Not here | Instead |
 |---|---|---|
 | Documents | deciding an ask | Requests ([VIEW-requests](../access/views.md#view-requests)) |
-| Documents | ruling on a defect | Documents Validations ([VIEW-validations](../access/views.md#view-validations)) |
-| Documents, Documents Validations | repairing a catalog fact other than the page count | the catalog, read again with *Recheck* ([DOC-manual-page-count](../model/documents.md#doc-manual-page-count)) |
+| Documents | ruling on a defect | Validations ([VIEW-validations](../access/views.md#view-validations)) |
+| Documents, Validations | repairing a catalog fact other than the page count | the catalog, read again with *Recheck* ([DOC-manual-page-count](../model/documents.md#doc-manual-page-count)) |
 | Documents | building a list | the list editor ([VIEW-lists](../access/views.md#view-lists)) |
 | My Documents | staff properties, the internal half of a reason, who did a step | staff detail ([DOC-property-visibility](../model/documents.md#doc-property-visibility), [ACT-reason-two-texts](../access/acts.md#act-reason-two-texts), [LOG-public](../model/log.md#log-public)) |
 | Requests | an approved request | Documents ([VIEW-requests](../access/views.md#view-requests)) |

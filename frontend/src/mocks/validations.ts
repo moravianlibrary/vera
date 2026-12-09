@@ -1,4 +1,4 @@
-// What the server does for Documents Validations: gather the current iterations a defect holds or
+// What the server does for Validations: gather the current iterations a defect holds or
 // a rule forbade, keep them to the caller's category custody (`validation.*` at `custody` reaches
 // the categories under the ones they hold, at `any` every one), then search, filter, count and
 // sort; and rule on them. Each verdict appends one row naming exactly the keys it covers

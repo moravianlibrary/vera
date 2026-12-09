@@ -54,7 +54,7 @@ empty cell means the entry is absent.
 | My Documents | `/my-documents` | `request.read_mine` | My Documents | My Documents | My Documents | My Documents | My Documents | My Documents |
 | Documents | `/documents` | `iteration.read` |  |  |  | Documents | Documents | Documents |
 | Requests | `/requests` | `request.read` |  |  |  | Requests | Requests | Requests |
-| Documents Validations | `/review/documents` | `validation.approve` · `validation.deny` · `validation.revoke` |  |  |  | Documents Validations | Documents Validations | Documents Validations |
+| Validations | `/review/documents` | `validation.approve` · `validation.deny` · `validation.revoke` |  |  |  | Validations | Validations | Validations |
 | Digitization Lists | `/lists` | `list.read` |  |  |  |  | Digitization Lists | Digitization Lists |
 | Projects | `/projects` | `project.read` |  |  | Projects | Projects | Projects | Projects |
 | Categories | `/categories` | `category.read` |  |  |  | Categories | Categories | Categories |
@@ -111,7 +111,7 @@ proposals within its own scope ([ACCESS-membership-not-capability](custody.md#ac
 
 #### VIEW-validations
 
-Documents Validations and its entry open with any of `validation.approve`, `validation.deny` or
+Validations and its entry open with any of `validation.approve`, `validation.deny` or
 `validation.revoke`. It lists the current iterations that are held for review or forbidden, in
 the person's category custody, or everywhere at `any`.
 

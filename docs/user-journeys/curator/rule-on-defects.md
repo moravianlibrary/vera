@@ -11,7 +11,7 @@
 
 ## Steps
 
-1. Kateřina opens *Documents Validations*, grouped by defect.
+1. Kateřina opens *Validations*, grouped by defect.
    → She sees only items in her category custody
    ([VIEW-validations](../../reference/access/views.md#view-validations)).
 2. On the missing page count she enters the counted pages.

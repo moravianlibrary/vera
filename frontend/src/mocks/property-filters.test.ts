@@ -107,7 +107,7 @@ describe("filtering Documents on properties", () => {
 describe("filtering the other pages on properties", () => {
   const admin = resolveSession("admin");
 
-  it("filters Documents Validations and Requests too", () => {
+  it("filters Validations and Requests too", () => {
     const validations = queryValidations(admin, { properties: { "p.size": "A3" } });
     expect(validations.items.map((row) => row.document.id)).toEqual([
       "00000016-0000-7000-8000-000000000003",

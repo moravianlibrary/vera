@@ -56,6 +56,6 @@ The error in an ingest entry's data (the failure text) is withheld from anyone w
 #### LOG-where-read
 
 The log is read:
-- in a record's *History* on Documents, Requests, Documents Validations and Digitization Lists;
+- in a record's *History* on Documents, Requests, Validations and Digitization Lists;
 - on a project's page;
 - on a list's page.

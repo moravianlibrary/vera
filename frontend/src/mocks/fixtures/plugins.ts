@@ -1374,7 +1374,7 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     implementationId: "cz.mzk.vera.csv-export",
     configuration: {
       columns:
-        "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+        "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
       sortBy: "iteration.shelfMark",
     },
     settings: { kind: "ExportProfile", records: ["listMembers"] },

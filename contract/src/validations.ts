@@ -1,4 +1,4 @@
-// The Documents Validations resource ([STAT-validation] §2.3): one row per iteration in the caller's
+// The Validations resource ([STAT-validation] §2.3): one row per iteration in the caller's
 // category custody, or everywhere with `validation.*@any`, whose metadata a defect holds or that
 // a rule forbade; one iteration with its history; and the verdicts on it. A verdict names exactly
 // the defect keys it covers ([STAT-validation] §2): Accept takes the outstanding set as it stands,

@@ -447,7 +447,7 @@
   "statusNote.alreadyBeingDigitized": "Already being digitized",
   "statusNote.duplicateText": "Somebody asked for this first — you are following that work.",
   "detail.decideInRequests": "Decide in Requests",
-  "detail.resolveInValidations": "Resolve in Documents Validations",
+  "detail.resolveInValidations": "Resolve in Validations",
   "page.addProposal": "Add…",
   "page.propose": "Propose…",
   "page.overListLimit": "{{count}} matching items exceed the list limit of {{limit}}",

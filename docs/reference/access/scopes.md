@@ -72,5 +72,5 @@ An empty list is reached only at `any`.
 ## Where a view's rows come from
 
 A view's rows are its own fixed selection narrowed by the person's scope. A curator's
-Documents Validations shows their custody because their `validation.*` grants are at
+Validations shows their custody because their `validation.*` grants are at
 `custody`, not because the view says so.

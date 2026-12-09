@@ -10,7 +10,7 @@
 
 ## Steps
 
-1. **Petr** filters *Documents Validations* to *Review needed* and priority *Urgent*, and saves
+1. **Petr** filters *Validations* to *Review needed* and priority *Urgent*, and saves
    it as a system watchlist for the *Periodicals Curators* group.
    → It appears as a tab for every member who can open the page
    ([WATCH-audience](../../reference/integrations/watchlists.md#watch-audience)).
@@ -18,7 +18,7 @@
    → What matches now is a baseline: no burst of mail
    ([WATCH-delivery](../../reference/integrations/watchlists.md#watch-delivery)).
 3. An urgent item enters review.
-   → *Documents Validations* shows a badge of 1. Within the 15-minute window she gets one mail
+   → *Validations* shows a badge of 1. Within the 15-minute window she gets one mail
    ([WATCH-mail-batch](../../reference/integrations/watchlists.md#watch-mail-batch)).
 4. Another enters, and she opens the watchlist before the window closes.
    → The badge clears and no mail is sent for it

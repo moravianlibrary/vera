@@ -420,10 +420,10 @@
                     "scope": null
                   }
                 ],
-                "name": "reader",
+                "name": "Reader",
                 "names": {
                   "cs": "Čtenář",
-                  "en": "reader"
+                  "en": "Reader"
                 },
                 "isShipped": true
               },
@@ -455,10 +455,10 @@
                     "scope": null
                   }
                 ],
-                "name": "staff",
+                "name": "Staff",
                 "names": {
                   "cs": "Zaměstnanec",
-                  "en": "staff"
+                  "en": "Staff"
                 },
                 "isShipped": true
               },
@@ -514,10 +514,10 @@
                     "scope": "project"
                   }
                 ],
-                "name": "project-user",
+                "name": "Project user",
                 "names": {
                   "cs": "Projektový pracovník",
-                  "en": "project-user"
+                  "en": "Project user"
                 },
                 "isShipped": true
               },
@@ -641,10 +641,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "curator",
+                "name": "Curator",
                 "names": {
                   "cs": "Kurátor",
-                  "en": "curator"
+                  "en": "Curator"
                 },
                 "isShipped": true
               },
@@ -808,10 +808,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "dig-curator",
+                "name": "Digitization curator",
                 "names": {
                   "cs": "Digitalizační kurátor",
-                  "en": "dig-curator"
+                  "en": "Digitization curator"
                 },
                 "isShipped": true
               },
@@ -1047,10 +1047,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "admin",
+                "name": "Administrator",
                 "names": {
                   "cs": "Správce",
-                  "en": "admin"
+                  "en": "Administrator"
                 },
                 "isShipped": true
               }

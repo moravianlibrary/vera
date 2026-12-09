@@ -410,7 +410,7 @@
   "pluginDrawers.offeredOn": "Offered on",
   "exportRecord.documents": "Documents",
   "exportRecord.requests": "Requests",
-  "exportRecord.validations": "Documents Validations",
+  "exportRecord.validations": "Validations",
   "exportRecord.tasks": "Tasks",
   "exportRecord.listMembers": "Digitization Lists"
 }

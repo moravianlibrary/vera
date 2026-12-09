@@ -553,7 +553,15 @@ export const roles: readonly Role[] = shippedRoles.map((role) => ({
         "dig-curator": "Digitalizační kurátor",
         admin: "Správce",
       }[role.id] ?? role.id,
-    en: role.id,
+    en:
+      {
+        reader: "Reader",
+        staff: "Staff",
+        "project-user": "Project user",
+        curator: "Curator",
+        "dig-curator": "Digitization curator",
+        admin: "Administrator",
+      }[role.id] ?? role.id,
   },
   isShipped: true,
 }));

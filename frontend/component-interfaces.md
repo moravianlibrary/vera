@@ -172,7 +172,7 @@ export interface MasterDetailProps<Item> {
 |---|---|---|---|---|
 | Documents | RecordList | `half` | `id` | *Select a document* |
 | Proposals | RecordList | `half` | `id` | *Select a proposal* |
-| Documents Validations | RecordList | `half` | `id` | *Select an item* |
+| Validations | RecordList | `half` | `id` | *Select an item* |
 | Digitization Lists (browse) | RecordList | `half` | `list` | *Select a list* |
 | Hooks | RecordList, grouped by subject | `half` | `hook` | *Select a hook* |
 | Categories | Tree | `{notebook: {rem: 24}, small: {rem: 20}}` | `c` | the *All categories* root, never empty |

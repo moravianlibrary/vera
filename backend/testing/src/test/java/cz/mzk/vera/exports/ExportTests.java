@@ -123,6 +123,44 @@ class ExportTests {
     }
 
     @Test
+    void exportsBarcodeUnitsAndUnambiguousMirroredBarcodes() throws Exception {
+        String id = documentIds(adminCookie, 1).getFirst();
+        jdbc.update("UPDATE plugin_instances SET configuration=?::jsonb WHERE id=?",
+                "{\"records\":\"documents\",\"columns\":\"document.barcode->Barcode\\ndocument.unit->Volume\",\"sortBy\":\"\"}", PROFILE);
+        jdbc.update("UPDATE documents SET unit_type='barcode',unit_value='BARCODE-123' WHERE id=?", id);
+        assertThat(exportCsv(id)).contains("\"BARCODE-123\",\"BARCODE-123\"");
+
+        String catalogId = "MZK03-000112877";
+        String instanceId = jdbc.queryForObject(
+                "SELECT instance_id FROM catalog_mirror WHERE catalog_id=? ORDER BY instance_id LIMIT 1",
+                String.class, catalogId);
+        jdbc.update("UPDATE documents SET catalog_id=?,unit_type='volume-name',unit_value='1939' WHERE id=?",
+                catalogId, id);
+        jdbc.update("INSERT INTO catalog_mirror_keys(instance_id,catalog_id,kind,value,normalized,unit,position) "
+                        + "VALUES (?,?,'barcode','MIRROR-1939','mirror-1939','1939',99)",
+                instanceId, catalogId);
+        assertThat(exportCsv(id)).contains("\"MIRROR-1939\",\"1939\"");
+        jdbc.update("INSERT INTO catalog_mirror_keys(instance_id,catalog_id,kind,value,normalized,unit,position) "
+                        + "VALUES (?,?,'barcode','MIRROR-1939-ALT','mirror-1939-alt','1939',100)",
+                instanceId, catalogId);
+        assertThat(exportCsv(id)).contains("\"\",\"1939\"");
+
+        jdbc.update("UPDATE documents SET unit_value='missing-volume' WHERE id=?", id);
+        assertThat(exportCsv(id)).contains("\"\",\"missing-volume\"");
+    }
+
+    private String exportCsv(String id) throws Exception {
+        JsonNode run = start(adminCookie, Map.of("kind", "documents", "ids", List.of(id)));
+        runner.runDue();
+        JsonNode detail = get("/api/tasks/" + run.path("id").asString(), adminCookie);
+        JsonNode file = detail.path("files").get(0);
+        byte[] bytes = client.get().uri("/api/tasks/" + run.path("id").asString() + "/files/"
+                        + file.path("id").asString()).header("Cookie", adminCookie)
+                .exchange().expectStatus().isOk().expectBody(byte[].class).returnResult().getResponseBody();
+        return new String(bytes, StandardCharsets.UTF_8).replace("\uFEFF", "");
+    }
+
+    @Test
     void resolvesAFilterThroughTheDocumentsView() throws Exception {
         JsonNode documents = get("/api/documents?progress=Ready&limit=10", adminCookie);
         JsonNode run = start(adminCookie, Map.of("kind", "documents", "query", "progress=Ready"));

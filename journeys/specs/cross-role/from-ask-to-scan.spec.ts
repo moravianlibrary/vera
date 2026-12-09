@@ -139,7 +139,7 @@ journey("cross-role/from-ask-to-scan", ({ step, as, api, clock, runJobs, outbox 
   step(4, "ingest and review the missing page count", async () => {
     await runJobs();
     const curator = await as("curator");
-    await curator.getByRole("link", { name: "Documents Validations" }).click();
+    await curator.getByRole("link", { name: "Validations" }).click();
     await curator.reload();
     await expect(curator.getByRole("button", { name: new RegExp(title) })).toContainText(
       "Review needed",

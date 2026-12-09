@@ -5029,7 +5029,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -10352,7 +10352,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -19117,7 +19117,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -24375,7 +24375,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -30300,7 +30300,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -35704,7 +35704,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -40969,7 +40969,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -46191,7 +46191,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -55687,7 +55687,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -61660,7 +61660,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],
@@ -66994,7 +66994,7 @@
                 "version": "1.0.0",
                 "isEnabled": true,
                 "configuration": {
-                  "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+                  "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
                   "sortBy": "iteration.shelfMark"
                 },
                 "secretsSet": [],

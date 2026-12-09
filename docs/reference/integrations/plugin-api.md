@@ -105,6 +105,27 @@ required. Inputs and answers are named here; their fields are in `domain/src/plu
 | Delivery channel | `send` | the recipient, the payload or text | sent | `recipient_rejected` |
 | | `test` | the recipient | sent, with the time it took | `recipient_rejected` |
 
+#### PLG-api-export-fields
+
+Export profiles receive these built-in fields as columns. Staff-only fields are blank for people
+without staff audience; properties add their own visibility and language labels.
+
+| Field | Audience | Value |
+|---|---|---|
+| `document.title` | public | Document title. |
+| `document.catalogId` | public | Catalog record id. |
+| `document.unit` | staff | Volume or issue value from the document's unit. |
+| `document.barcode` | staff | Barcode unit value, or the unique mirrored barcode matched to the unit. |
+| `iteration.shelfMark` | staff | Shelf mark. |
+| `iteration.pages` | staff | Page count. |
+| `iteration.category` | staff | Category id. |
+| `iteration.priority` | staff | Priority. |
+| `iteration.project` | staff | Project id. |
+| `iteration.status` | staff | Iteration progress. |
+| `list.number` | staff | Digitization list number. |
+| `request.number` | public | Request number. |
+| `request.askerCount` | staff | Number of people asking. |
+
 An Input instance's ways in are the operations its version declares; it has no `inputMode`. One
 Input may read barcodes and photos both, and the propose dialog lays out what the enabled
 instances offer.

@@ -1,4 +1,4 @@
-// Documents Validations' read model ([STAT-validation] §2.3, [STAT-validation]): one
+// Validations' read model ([STAT-validation] §2.3, [STAT-validation]): one
 // row per iteration whose metadata a defect holds, or that a rule forbade. Metadata only: an
 // existing copy is a fact on the request and is never judged here. What a row says about itself
 // is derived here, so the list, the pane and the server read it the same way.

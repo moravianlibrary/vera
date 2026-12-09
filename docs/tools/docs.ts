@@ -170,30 +170,182 @@ function permissionRequiresTable(): string {
 }
 
 const valueMeanings: Record<string, Record<string, string>> = {
-  "Request decision": { Pending: "open for a curator to decide", Approved: "curator chose a category; VERA starts the work", Denied: "curator declined it and records a reason for askers", Withdrawn: "asker cancelled the open request" },
-  "Iteration progress": { Enqueued: "approved; waiting for VERA to read its catalog record", IngestFailed: "catalog ingest failed; retry or correct the source before work proceeds", Ready: "ingest completed and gates permit scheduling", Planned: "placed on a digitization list or schedule", InProgress: "a worker is scanning the item", Digitized: "scanning finished; validation and publication can follow", Published: "the digitized result is available to readers" },
-  "Displayed status badge": { Declined: "the request was denied before an iteration existed", Withdrawn: "the requester withdrew the ask before work began", AwaitingReview: "a curator has not decided the request", BeingAdded: "an approved request is waiting for catalog ingest", Cancelled: "work was cancelled by a decision", NotDigitizable: "work was stopped because the item cannot be digitized", Forbidden: "a restriction blocks work until an administrator overrides it", ValidationDenied: "a validator denied a current defect", ReviewNeeded: "current defects still need validation", Enqueued: "approved; waiting for VERA to read its catalog record", IngestFailed: "catalog ingest failed and needs retry", Ready: "ingest completed and gates permit scheduling", Planned: "placed in a digitization schedule", InProgress: "a worker is scanning the item", Digitized: "scanning finished; publication can follow", Published: "the digitized result is available to readers" },
-  Validation: { Needed: "one or more current defects lack an accepted verdict", Denied: "a current defect has a denied verdict", Approved: "every current defect has an accepted verdict", NotRequired: "the iteration has no defects to review" },
-  Review: { Needed: "the iteration has defects not yet accepted", Denied: "a current defect was ruled substantial", Approved: "all current defects were accepted", Forbidden: "a restriction prevents the iteration from proceeding" },
-  Priority: { Low: "schedule after higher urgency work", Normal: "use the ordinary scheduling order", High: "schedule ahead of normal work", Urgent: "schedule ahead of all lower priorities" },
-  "Identifier type": { catalogId: "the catalog record's identifier", nbn: "the Czech National Bibliography number", isbn: "a book's international identifier", issn: "a serial publication's international identifier", barcode: "the library's barcode value", shelfMark: "the item's shelf location" },
-  "Material type": { Periodical: "a serial publication with issues", Monograph: "a standalone publication", Manuscript: "a manuscript or archival item", Map: "a cartographic publication" },
-  "List state": { Planned: "created for future work; members are not yet being processed", InProgress: "members are being digitized; newly taken items join this list", Done: "marked done; open items became Digitized and the list is history" },
-  "Project state": { Proposed: "awaiting the deciding curator", Approved: "approved; its intentions can guide work", Rejected: "declined; it cannot guide work" },
-  "Project period": { Upcoming: "the start date is in the future", Active: "today falls within the project's dates", Ended: "the end date has passed" },
-  "Intention kind": { Target: "sets a page target used to measure pace", Output: "records intended output without a target", Repeat: "creates a separate intention for each period" },
-  "Intention state": { Running: "its period includes today", Upcoming: "its period starts later", Ended: "its period has passed and its result is retained" },
-  "Existing copy": { CheckFailed: "the registry could not be checked; retry the lookup", Unmapped: "the registry returned a state VERA does not map", Planned: "another copy is scheduled for digitization", InProgress: "another copy is being digitized", Digitized: "another copy has been scanned", Published: "another copy is already available", None: "the registry found no digital copy" },
-  "Run state": { Running: "work is still executing and may change records", Done: "all run work finished without errors", DoneWithErrors: "run work finished but some items need attention", Failed: "the run stopped on an error and may be rerun", Cancelled: "a person stopped the run before completion", Skipped: "the run did not start because its overlap rule skipped it" },
-  "Run trigger": { schedule: "started when its configured cadence came due", approval: "started by a curator's approval", manual: "started by a person from its available action", repeat: "started when a repeating intention produced an occurrence" },
-  "Plugin kind": { Identity: "authenticates people and supplies their identity", Input: "collects a proposed item from a person", Identifier: "recognizes and normalizes one identifier type", Harvester: "finds records and proposes them", CatalogAdapter: "reads catalog records and can keep a searchable mirror", PropertySource: "fills a property when the catalog has no value", Registry: "checks whether a digital copy already exists", Validation: "checks whether a record is complete enough to digitize", Restriction: "blocks digitization under rights or embargo rules", Custody: "routes approved requests to a responsible custody", Classifier: "suggests the category for an approval decision", ListGenerator: "selects eligible work for a digitization list", Link: "turns an identifier or URL into a canonical record link", PublicationDetector: "finds where a scanned item was published", Message: "hands a conversation to a mail or chat service", DeliveryChannel: "sends hook notifications through a configured channel", ExportProfile: "chooses export fields and format options" },
-  "Plugin trigger": { OnProposal: "lets proposal handling call the plugin as it evaluates an ask", OnIngest: "lets ingest handling call the plugin after reading a catalog record", OnRecordChange: "calls the plugin after a watched record changes", OnSchedule: "starts the plugin automatically at its configured cadence; its overlap rule applies", OnDemand: "makes the plugin available to an action that requests it", OnLogin: "calls the plugin while VERA resolves a person's sign-in", OnEvent: "calls the plugin for an event declared by its subscription" },
-  "Property type": { text: "stores words; filters match text values", number: "stores a number with an optional unit; filters can use a range", yesNo: "stores a true or false fact", date: "stores a calendar date and supports date-range filters", enum: "stores one configured value, or several when the property is a list" },
-  "Property visibility": { public: "readable wherever the record is visible, including My Documents", staff: "readable only in staff record details" },
-  "Permission scope": { custody: "limits the grant to records in the named custody", project: "limits the grant to records belonging to the named project", managed: "limits the grant to projects held by the role", any: "lets the grant reach every record of its kind" },
-  "Hook delivery state": { waiting: "queued for its due time or a retry", gave_up: "every attempt failed; waits for a person to retry or discard", sent: "the channel accepted the delivery", discarded: "a person discarded it; no more retries will run", suppressed: "delivery was withheld by a recipient or hook rule" },
-  "Watchlist audience kind": { personal: "only its owner sees the saved filter", everyone: "anyone with access to the source view can use it", some: "only selected groups and role holders can use it" },
-  "Announcement severity": { info: "adds a general service update without signaling urgency", warning: "asks people to take notice of a service condition", outage: "tells people to expect the affected service to be unavailable" },
+  "Request decision": {
+    Pending: "open for a curator to decide",
+    Approved: "curator chose a category; VERA starts the work",
+    Denied: "curator declined it and records a reason for askers",
+    Withdrawn: "asker cancelled the open request",
+  },
+  "Iteration progress": {
+    Enqueued: "approved; waiting for VERA to read its catalog record",
+    IngestFailed: "catalog ingest failed; retry or correct the source before work proceeds",
+    Ready: "ingest completed and gates permit scheduling",
+    Planned: "placed on a digitization list or schedule",
+    InProgress: "a worker is scanning the item",
+    Digitized: "scanning finished; validation and publication can follow",
+    Published: "the digitized result is available to readers",
+  },
+  "Displayed status badge": {
+    Declined: "the request was denied before an iteration existed",
+    Withdrawn: "the requester withdrew the ask before work began",
+    AwaitingReview: "a curator has not decided the request",
+    BeingAdded: "an approved request is waiting for catalog ingest",
+    Cancelled: "work was cancelled by a decision",
+    NotDigitizable: "work was stopped because the item cannot be digitized",
+    Forbidden: "a restriction blocks work until an administrator overrides it",
+    ValidationDenied: "a validator denied a current defect",
+    ReviewNeeded: "current defects still need validation",
+    Enqueued: "approved; waiting for VERA to read its catalog record",
+    IngestFailed: "catalog ingest failed and needs retry",
+    Ready: "ingest completed and gates permit scheduling",
+    Planned: "placed in a digitization schedule",
+    InProgress: "a worker is scanning the item",
+    Digitized: "scanning finished; publication can follow",
+    Published: "the digitized result is available to readers",
+  },
+  Validation: {
+    Needed: "one or more current defects lack an accepted verdict",
+    Denied: "a current defect has a denied verdict",
+    Approved: "every current defect has an accepted verdict",
+    NotRequired: "the iteration has no defects to review",
+  },
+  Review: {
+    Needed: "the iteration has defects not yet accepted",
+    Denied: "a current defect was ruled substantial",
+    Approved: "all current defects were accepted",
+    Forbidden: "a restriction prevents the iteration from proceeding",
+  },
+  Priority: {
+    Low: "schedule after higher urgency work",
+    Normal: "use the ordinary scheduling order",
+    High: "schedule ahead of normal work",
+    Urgent: "schedule ahead of all lower priorities",
+  },
+  "Identifier type": {
+    catalogId: "the catalog record's identifier",
+    nbn: "the Czech National Bibliography number",
+    isbn: "a book's international identifier",
+    issn: "a serial publication's international identifier",
+    barcode: "the library's barcode value",
+    shelfMark: "the item's shelf location",
+  },
+  "Material type": {
+    Periodical: "a serial publication with issues",
+    Monograph: "a standalone publication",
+    Manuscript: "a manuscript or archival item",
+    Map: "a cartographic publication",
+  },
+  "List state": {
+    Planned: "created for future work; members are not yet being processed",
+    InProgress: "members are being digitized; newly taken items join this list",
+    Done: "marked done; open items became Digitized and the list is history",
+  },
+  "Project state": {
+    Proposed: "awaiting the deciding curator",
+    Approved: "approved; its intentions can guide work",
+    Rejected: "declined; it cannot guide work",
+  },
+  "Project period": {
+    Upcoming: "the start date is in the future",
+    Active: "today falls within the project's dates",
+    Ended: "the end date has passed",
+  },
+  "Intention kind": {
+    Target: "sets a page target used to measure pace",
+    Output: "records intended output without a target",
+    Repeat: "creates a separate intention for each period",
+  },
+  "Intention state": {
+    Running: "its period includes today",
+    Upcoming: "its period starts later",
+    Ended: "its period has passed and its result is retained",
+  },
+  "Existing copy": {
+    CheckFailed: "the registry could not be checked; retry the lookup",
+    Unmapped: "the registry returned a state VERA does not map",
+    Planned: "another copy is scheduled for digitization",
+    InProgress: "another copy is being digitized",
+    Digitized: "another copy has been scanned",
+    Published: "another copy is already available",
+    None: "the registry found no digital copy",
+  },
+  "Run state": {
+    Running: "work is still executing and may change records",
+    Done: "all run work finished without errors",
+    DoneWithErrors: "run work finished but some items need attention",
+    Failed: "the run stopped on an error and may be rerun",
+    Cancelled: "a person stopped the run before completion",
+    Skipped: "the run did not start because its overlap rule skipped it",
+  },
+  "Run trigger": {
+    schedule: "started when its configured cadence came due",
+    approval: "started by a curator's approval",
+    manual: "started by a person from its available action",
+    repeat: "started when a repeating intention produced an occurrence",
+  },
+  "Plugin kind": {
+    Identity: "authenticates people and supplies their identity",
+    Input: "collects a proposed item from a person",
+    Identifier: "recognizes and normalizes one identifier type",
+    Harvester: "finds records and proposes them",
+    CatalogAdapter: "reads catalog records and can keep a searchable mirror",
+    PropertySource: "fills a property when the catalog has no value",
+    Registry: "checks whether a digital copy already exists",
+    Validation: "checks whether a record is complete enough to digitize",
+    Restriction: "blocks digitization under rights or embargo rules",
+    Custody: "routes approved requests to a responsible custody",
+    Classifier: "suggests the category for an approval decision",
+    ListGenerator: "selects eligible work for a digitization list",
+    Link: "turns an identifier or URL into a canonical record link",
+    PublicationDetector: "finds where a scanned item was published",
+    Message: "hands a conversation to a mail or chat service",
+    DeliveryChannel: "sends hook notifications through a configured channel",
+    ExportProfile: "chooses export fields and format options",
+  },
+  "Plugin trigger": {
+    OnProposal: "lets proposal handling call the plugin as it evaluates an ask",
+    OnIngest: "lets ingest handling call the plugin after reading a catalog record",
+    OnRecordChange: "calls the plugin after a watched record changes",
+    OnSchedule:
+      "starts the plugin automatically at its configured cadence; its overlap rule applies",
+    OnDemand: "makes the plugin available to an action that requests it",
+    OnLogin: "calls the plugin while VERA resolves a person's sign-in",
+    OnEvent: "calls the plugin for an event declared by its subscription",
+  },
+  "Property type": {
+    text: "stores words; filters match text values",
+    number: "stores a number with an optional unit; filters can use a range",
+    yesNo: "stores a true or false fact",
+    date: "stores a calendar date and supports date-range filters",
+    enum: "stores one configured value, or several when the property is a list",
+  },
+  "Property visibility": {
+    public: "readable wherever the record is visible, including My Documents",
+    staff: "readable only in staff record details",
+  },
+  "Permission scope": {
+    custody: "limits the grant to records in the named custody",
+    project: "limits the grant to records belonging to the named project",
+    managed: "limits the grant to projects held by the role",
+    any: "lets the grant reach every record of its kind",
+  },
+  "Hook delivery state": {
+    waiting: "queued for its due time or a retry",
+    gave_up: "every attempt failed; waits for a person to retry or discard",
+    sent: "the channel accepted the delivery",
+    discarded: "a person discarded it; no more retries will run",
+    suppressed: "delivery was withheld by a recipient or hook rule",
+  },
+  "Watchlist audience kind": {
+    personal: "only its owner sees the saved filter",
+    everyone: "anyone with access to the source view can use it",
+    some: "only selected groups and role holders can use it",
+  },
+  "Announcement severity": {
+    info: "adds a general service update without signaling urgency",
+    warning: "asks people to take notice of a service condition",
+    outage: "tells people to expect the affected service to be unavailable",
+  },
 };
 
 const values = [
@@ -284,7 +436,8 @@ function valuesTable(): string {
           const machine = String(value);
           const meaning = valueMeanings[name]?.[machine];
           if (meaning === undefined) throw new Error(`Missing meaning for ${name}: ${machine}`);
-          const ruleLink = name === "Displayed status badge" ? "[`STAT-badge`](status.md#stat-badge) — " : "";
+          const ruleLink =
+            name === "Displayed status badge" ? "[`STAT-badge`](status.md#stat-badge) — " : "";
           const labelKey = `${key}.${machine}`;
           const namespace =
             key === "decision" || key === "validation"
@@ -295,23 +448,23 @@ function valuesTable(): string {
                   ? "requests"
                   : key === "projectPeriod" || key === "projectState"
                     ? "projects"
-                : key === "listState"
-                  ? "lists"
-                  : key === "propertyType" || key === "propertyVisibility"
-                    ? "properties"
-                    : key === "intentionKind" || key === "intentionState"
-                      ? "intentions"
-                    : key === "permissionScope"
-                      ? "access"
-                      : key === "triggerKind"
-                        ? "tasks"
-                    : key === "pluginKind" || key === "trigger"
-                      ? "plugins"
-                  : key === "watchlistAudience"
-                    ? "common"
-                      : key === "announcement"
-                        ? "system"
-                        : "common";
+                    : key === "listState"
+                      ? "lists"
+                      : key === "propertyType" || key === "propertyVisibility"
+                        ? "properties"
+                        : key === "intentionKind" || key === "intentionState"
+                          ? "intentions"
+                          : key === "permissionScope"
+                            ? "access"
+                            : key === "triggerKind"
+                              ? "tasks"
+                              : key === "pluginKind" || key === "trigger"
+                                ? "plugins"
+                                : key === "watchlistAudience"
+                                  ? "common"
+                                  : key === "announcement"
+                                    ? "system"
+                                    : "common";
           const translatedKey =
             key === "material"
               ? `${key}.${machine.toLowerCase()}`
@@ -321,23 +474,23 @@ function valuesTable(): string {
                   ? `pluginWords.kind.${machine}`
                   : key === "trigger"
                     ? `pluginWords.trigger.${machine}`
-                  : key === "triggerKind"
-                    ? `taskWords.${machine}`
-                    : key === "propertyType"
-                      ? `type.${machine}`
-                      : key === "propertyVisibility"
-                        ? `visibility.${machine}`
-                        : key === "permissionScope"
-                          ? `record.scope.${machine}`
-                : key === "watchlistAudience"
-                            ? `watchlist.${machine === "personal" ? "onlyMe" : machine === "some" ? "someGroupsRoles" : "everyone"}`
-                    : key === "intentionKind"
-                      ? `kind.${machine === "Target" ? "targets" : machine === "Output" ? "output" : "repeats"}`
-                      : key === "intentionState"
-                        ? `state.${machine.toLowerCase()}`
-                        : key === "review" && machine === "Forbidden"
-                          ? "progress.Forbidden"
-                    : labelKey;
+                    : key === "triggerKind"
+                      ? `taskWords.${machine}`
+                      : key === "propertyType"
+                        ? `type.${machine}`
+                        : key === "propertyVisibility"
+                          ? `visibility.${machine}`
+                          : key === "permissionScope"
+                            ? `record.scope.${machine}`
+                            : key === "watchlistAudience"
+                              ? `watchlist.${machine === "personal" ? "onlyMe" : machine === "some" ? "someGroupsRoles" : "everyone"}`
+                              : key === "intentionKind"
+                                ? `kind.${machine === "Target" ? "targets" : machine === "Output" ? "output" : "repeats"}`
+                                : key === "intentionState"
+                                  ? `state.${machine.toLowerCase()}`
+                                  : key === "review" && machine === "Forbidden"
+                                    ? "progress.Forbidden"
+                                    : labelKey;
           const labelFor = (language: "cs" | "en") =>
             name === "Identifier type"
               ? identifierLabels[machine as keyof typeof identifierLabels][language]
@@ -419,7 +572,7 @@ const pageViews = [
   ["Documents", documentsView],
   ["My Documents", myDocumentsView],
   ["Requests", requestsView],
-  ["Documents Validations", validationsView],
+  ["Validations", validationsView],
   ["Digitization Lists", listsView],
   ["Projects", projectsView],
   ["Categories", categoriesView],
@@ -463,7 +616,7 @@ const pageColumns: readonly (readonly [string, ColumnSet | PerTier<ColumnSet>])[
   ["Documents", staffDocumentColumns([])],
   ["My Documents", publicDocumentColumns("")],
   ["Requests", requestColumns({ users: [], projects: [], custodies: [] })],
-  ["Documents Validations", validationColumns(nobody)],
+  ["Validations", validationColumns(nobody)],
   ["Digitization Lists", listColumns],
   ["List editor, pool and members", listEditorColumns(nobody)],
   ["Projects, ended", endedProjectColumns],

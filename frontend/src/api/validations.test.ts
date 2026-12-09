@@ -1,4 +1,4 @@
-// Documents Validations end to end against the mock server over HTTP: whose iterations each
+// Validations end to end against the mock server over HTTP: whose iterations each
 // curator reviews (category custody), what the filters and facets read, the verdicts and what each
 // refuses, and the fixes in place and Cancel that the pane offers beside them. Verdicts change the
 // mock's state, so each test rules on its own iterations.

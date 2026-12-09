@@ -1,5 +1,5 @@
 // Shape: Master–detail.
-// The Documents Validations view ([STAT-validation] §2.3): one row per iteration in the caller's
+// The Validations view ([STAT-validation] §2.3): one row per iteration in the caller's
 // category custody whose metadata a defect holds, or that a rule forbade, the iteration beside it.
 // Its state lives in the URL like Documents': the filter, `?id=` naming the open iteration and
 // `?watchlist=` the watchlist the filter was opened from; opened bare it reopens the tab last

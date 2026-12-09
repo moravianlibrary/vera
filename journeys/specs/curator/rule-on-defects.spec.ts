@@ -5,7 +5,7 @@ journey("curator/rule-on-defects", ({ step, as }) => {
 
   step(1, "show only validations in category custody", async () => {
     page = await as("curator");
-    await page.getByRole("link", { name: "Documents Validations" }).click();
+    await page.getByRole("link", { name: "Validations" }).click();
     await expect(page.getByRole("button", { name: /Selské noviny.*2 outstanding/ })).toBeVisible();
     await expect(page.getByRole("button", { name: /Čas.*Forbidden/ })).toBeVisible();
   });
@@ -29,7 +29,7 @@ journey("curator/rule-on-defects", ({ step, as }) => {
   });
 
   step(4, "accept the outstanding defects with a note", async () => {
-    await page.getByRole("link", { name: "Documents Validations" }).click();
+    await page.getByRole("link", { name: "Validations" }).click();
     await page.getByRole("button", { name: /Selské noviny.*2 outstanding/ }).click();
     await page.getByLabel("Note").fill("Accepting for this planning round.");
     await page.getByRole("button", { name: /^Accept all/ }).click();

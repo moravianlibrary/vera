@@ -1,4 +1,4 @@
-// The Documents Validations list on RecordList (components/lists/record-list.tsx), one row per
+// The Validations list on RecordList (components/lists/record-list.tsx), one row per
 // iteration ([STAT-validation] rowOf). Under each row one line says why it is here: the rule
 // that forbade it, the denial, what was accepted, or the defects still to rule on, verbatim when
 // there is one and counted when there are several, so that no one of them stands for the rest.

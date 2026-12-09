@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L147:** the *For scanning* export carries a unit barcode and volume; English role names are
+  capitalized, and the page is *Validations*.
 - **L142:** the reference now keeps the built model's relationships and values; drafting materials
   have been removed.
 - **L143:** developers can follow a Java guide from the plugin contract through a working webhook
@@ -625,7 +627,7 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
   [DOC-property-predefined](reference/model/documents.md#doc-property-predefined)). Each property
   brings `property.<key>.edit`, at `any` only and needing `iteration.read@any`, under its own
   heading in the role editor ([PERM-property-edit](reference/access/permissions.md#perm-property-edit)).
-  The record pane on Documents, My Documents, Requests and Documents Validations shows each
+  The record pane on Documents, My Documents, Requests and Validations shows each
   readable property with every source, its tier, when it was observed and who set it, public
   ones only in public detail; holders enter a value there or, after *Select* on Documents, on
   every picked document, refused once an attempt is scanned, rerunning the checks when a rule
@@ -826,6 +828,6 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
   permissions moved to Requests; *Lists and planning* became *Planning*
   ([the catalog](reference/access/permissions.md#the-catalog),
   [ACT-retry-batch](reference/access/acts.md#request-review)).
-- **L38:** the Documents Validations entry shows with any of `validation.approve`,
+- **L38:** the Validations entry shows with any of `validation.approve`,
   `validation.deny` or `validation.revoke`
   ([VIEW-validations](reference/access/views.md#view-validations)).

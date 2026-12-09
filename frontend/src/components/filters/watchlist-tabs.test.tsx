@@ -174,7 +174,7 @@ describe("WatchlistTabs", () => {
     expect(screen.getAllByText("System watchlist")).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Save new watchlist" })).toBeDisabled();
     fireEvent.click(await screen.findByRole("checkbox", { name: /Reading Room/ }));
-    fireEvent.click(await screen.findByRole("checkbox", { name: "reader" }));
+    fireEvent.click(await screen.findByRole("checkbox", { name: "Reader" }));
     fireEvent.click(screen.getByRole("button", { name: "Save new watchlist" }));
 
     await waitFor(async () => {

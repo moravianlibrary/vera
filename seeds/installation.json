@@ -167,7 +167,7 @@
         "name": "reader",
         "names": {
           "cs": "Čtenář",
-          "en": "reader"
+          "en": "Reader"
         },
         "isShipped": true,
         "descriptions": {
@@ -202,7 +202,7 @@
         "name": "staff",
         "names": {
           "cs": "Zaměstnanec",
-          "en": "staff"
+          "en": "Staff"
         },
         "isShipped": true,
         "descriptions": {
@@ -261,7 +261,7 @@
         "name": "project-user",
         "names": {
           "cs": "Projektový pracovník",
-          "en": "project-user"
+          "en": "Project user"
         },
         "isShipped": true,
         "descriptions": {
@@ -388,7 +388,7 @@
         "name": "curator",
         "names": {
           "cs": "Kurátor",
-          "en": "curator"
+          "en": "Curator"
         },
         "isShipped": true,
         "descriptions": {
@@ -547,7 +547,7 @@
         "name": "dig-curator",
         "names": {
           "cs": "Digitalizační kurátor",
-          "en": "dig-curator"
+          "en": "Digitization curator"
         },
         "isShipped": true,
         "descriptions": {
@@ -778,7 +778,7 @@
         "name": "admin",
         "names": {
           "cs": "Správce",
-          "en": "admin"
+          "en": "Administrator"
         },
         "isShipped": true,
         "descriptions": {
@@ -936,7 +936,7 @@
             "en": "For scanning"
           },
           "configuration": {
-            "columns": "iteration.shelfMark->Shelf mark\ndocument.catalogId->Barcode\ndocument.title->Title\niteration.pages->Pages",
+            "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
             "sortBy": "iteration.shelfMark"
           },
           "settings": {

@@ -6,6 +6,7 @@ import static cz.mzk.vera.db.tables.Tables.PROPERTY_DEFINITIONS;
 import static cz.mzk.vera.db.tables.Tables.RUN_FILES;
 import static cz.mzk.vera.db.tables.Tables.RUN_LOG;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
 
 import cz.mzk.vera.documents.Audience;
 import cz.mzk.vera.documents.DocumentQueries;
@@ -158,7 +159,7 @@ final class ExportRunJob implements JobKind<ExportRunJob.Found> {
                     .where(PROPERTY_DEFINITIONS.KEY.eq(key)).fetchOne(PROPERTY_DEFINITIONS.VISIBILITY);
             return "staff".equals(visibility);
         }
-        return field.startsWith("iteration.") || field.equals("list.number") || field.equals("request.askerCount");
+        return field.startsWith("iteration.") || field.equals("document.unit") || field.equals("document.barcode") || field.equals("list.number") || field.equals("request.askerCount");
     }
 
     private String fieldLabel(String field) {
@@ -178,6 +179,21 @@ final class ExportRunJob implements JobKind<ExportRunJob.Found> {
         Map<String, Object> document = (Map<String, Object>) record.get("document");
         if (field.equals("document.title")) return document.get("title");
         if (field.equals("document.catalogId")) return document.get("catalogId");
+        if (field.equals("document.unit")) {
+            Map<String, Object> unit = (Map<String, Object>) document.get("unit");
+            return unit == null ? null : unit.get("value");
+        }
+        if (field.equals("document.barcode")) {
+            Map<String, Object> unit = (Map<String, Object>) document.get("unit");
+            if (unit == null) return null;
+            if ("barcode".equals(unit.get("type"))) return unit.get("value");
+            List<String> barcodes = dsl.selectDistinct(CATALOG_MIRROR_KEYS.VALUE).from(CATALOG_MIRROR_KEYS)
+                    .where(CATALOG_MIRROR_KEYS.CATALOG_ID.eq((String) document.get("catalogId"))
+                            .and(CATALOG_MIRROR_KEYS.KIND.eq("barcode"))
+                            .and(CATALOG_MIRROR_KEYS.UNIT.eq((String) unit.get("value"))))
+                    .fetch(CATALOG_MIRROR_KEYS.VALUE);
+            return barcodes.size() == 1 ? barcodes.getFirst() : null;
+        }
         if (field.startsWith("property.")) return propertyValue(document, field.substring("property.".length()));
         if (field.startsWith("iteration.")) {
             List<Map<String, Object>> iterations = (List<Map<String, Object>>) record.get("iterations");

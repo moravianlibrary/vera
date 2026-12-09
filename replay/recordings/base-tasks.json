@@ -4996,6 +4996,22 @@
                 "audience": "public"
               },
               {
+                "name": "document.unit",
+                "label": {
+                  "en": "Volume",
+                  "cs": "Svazek"
+                },
+                "audience": "staff"
+              },
+              {
+                "name": "document.barcode",
+                "label": {
+                  "en": "Barcode",
+                  "cs": "Čárový kód"
+                },
+                "audience": "staff"
+              },
+              {
                 "name": "iteration.shelfMark",
                 "label": {
                   "en": "Shelf mark",

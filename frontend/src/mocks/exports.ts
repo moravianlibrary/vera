@@ -9,6 +9,7 @@ import type { Run } from "@vera/contract/tasks";
 import { parseRunSearchParams } from "@vera/contract/tasks";
 import { parseValidationSearchParams } from "@vera/contract/validations";
 import type { Session } from "@vera/domain/entities";
+import { knownCatalogRecords } from "@/mocks/catalog";
 import { database, mockStore } from "@/mocks/database";
 import { audienceOf, findDocumentDetail, queryDocuments } from "@/mocks/documents";
 import { findListDetail } from "@/mocks/lists";
@@ -205,6 +206,19 @@ function exportValue(field: string, record: Record<string, unknown>): string {
   const iteration = iterations?.at(-1);
   if (field === "document.title" || field === "document.catalogId")
     return String(document?.[field.slice(9)] ?? "");
+  if (field === "document.unit")
+    return String((document?.unit as { value?: unknown } | null)?.value ?? "");
+  if (field === "document.barcode") {
+    const unit = document?.unit as { type?: string; value?: string } | null;
+    if (unit?.type === "barcode") return unit.value ?? "";
+    const record = knownCatalogRecords().find(
+      (candidate) => candidate.catalogId === document?.catalogId,
+    );
+    const candidates = Object.entries(record?.barcodes ?? {})
+      .filter(([, mappedUnit]) => mappedUnit === unit?.value)
+      .map(([barcode]) => barcode);
+    return new Set(candidates).size === 1 ? (candidates[0] ?? "") : "";
+  }
   if (field === "iteration.shelfMark") return String(document?.shelfMark ?? "");
   if (field === "iteration.category") return String(iteration?.categoryId ?? "");
   if (field === "iteration.priority") return String(iteration?.priority ?? "");
@@ -251,7 +265,7 @@ function startedFrom(source: ExportRequest["source"]) {
     case "requests":
       return { label: "Requests", path: "/requests" };
     case "validations":
-      return { label: "Documents Validations", path: "/review/documents" };
+      return { label: "Validations", path: "/review/documents" };
     case "tasks":
       return { label: "Tasks", path: "/tasks" };
     case "list":

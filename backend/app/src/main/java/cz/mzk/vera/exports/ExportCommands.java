@@ -170,7 +170,7 @@ class ExportCommands {
     private static Map<String, Object> startedFrom(Source source) {
         return switch (source.kind()) {
             case "requests" -> Map.of("label", "Requests", "path", "/requests");
-            case "validations" -> Map.of("label", "Documents Validations", "path", "/review/documents");
+            case "validations" -> Map.of("label", "Validations", "path", "/review/documents");
             case "tasks" -> Map.of("label", "Tasks", "path", "/tasks");
             case "list" -> Map.of("label", "Digitization Lists", "path", "/lists/" + source.listId());
             default -> Map.of("label", "Documents", "path", "/documents");

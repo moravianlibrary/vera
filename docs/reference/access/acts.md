@@ -145,7 +145,7 @@ An outside portal links to `/ask` to open *Propose…* with one item filled in
 
 ## Iterations
 
-On Documents and Documents Validations. Each act needs its permission at the iteration's
+On Documents and Validations. Each act needs its permission at the iteration's
 category ([SCOPE-custody-category](scopes.md#scope-custody-category)).
 
 | ID | Act | Needs | Allowed when | Writes |
@@ -167,7 +167,7 @@ list's history records why it left, and `iteration.cancelled` lets a hook tell t
 
 ## Validation verdicts
 
-On Documents Validations. Each verdict names exactly the defects it rules on, which must be the
+On Validations. Each verdict names exactly the defects it rules on, which must be the
 ones outstanding now (409 if they changed meanwhile). A forbidden item takes no verdict (409).
 
 | ID | Act | Needs | Allowed when | Writes |

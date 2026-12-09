@@ -9,6 +9,8 @@ public final class ExportFieldCatalog {
         return List.of(
                 new Field("document.title", "Document title", "Název dokumentu", "public"),
                 new Field("document.catalogId", "Catalog ID", "ID katalogu", "public"),
+                new Field("document.unit", "Volume", "Svazek", "staff"),
+                new Field("document.barcode", "Barcode", "Čárový kód", "staff"),
                 new Field("iteration.shelfMark", "Shelf mark", "Signatura", "staff"),
                 new Field("iteration.pages", "Pages", "Počet stran", "staff"),
                 new Field("iteration.category", "Category", "Kategorie", "staff"),

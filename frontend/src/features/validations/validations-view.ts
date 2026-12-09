@@ -1,4 +1,4 @@
-// The Documents Validations view's declaration ([STAT-validation] §9.2): its filter in the
+// The Validations view's declaration ([STAT-validation] §9.2): its filter in the
 // URL, the watchlist comparer and its fields: Review and Category on the bar (the demo's Show and
 // Category, [STAT-validation]), Forbidden (Yes / No, as in Documents, decided 2026-10-06),
 // Defect (the plugin), Priority and Project as chips, and the day it started waiting as a range.

@@ -212,7 +212,7 @@ The foundation is in place:
   `additions.ts` retries a batch's failed additions (`POST /batches/:id/retry`, `addition.retry`
   only): each goes back to Enqueued with its attempt counted and the last error kept, logged
   as "Ingest retried"; the batch header's *Retry failed* calls it (`src/api/additions.ts`).
-  `validations.ts` is Documents Validations (`GET /validations`, `/validations/:id`): one row
+  `validations.ts` is Validations (`GET /validations`, `/validations/:id`): one row
   per current iteration a defect holds or a rule forbade (`src/domain/validations.ts`: the review
   state *Needed · Denied · Approved · Forbidden*, a forbidden item filed apart whatever its
   defects, a cancelled one out; how long it has waited; the defects still to rule on), kept to the caller's category custody (`validation.*` at `custody` reaches the
@@ -357,7 +357,7 @@ The foundation is in place:
   what stays. Beside the pane's heading, *Message askers…* opens the
   Message dialog over the proposal. Its range field is *Asked* (`asked=from..to` or a preset on
   `/proposal-review`), the day any of the row's asks was made.
-- `src/features/validations/` is the Documents Validations view (`/review/documents`), on
+- `src/features/validations/` is the Validations view (`/review/documents`), on
   Proposals' pattern: the watchlist tabs (view `validations`), the filter bar (search, Review and
   Category on the bar, Defect, Priority and Project as chips, *Waiting since* as a range;
   `validations-view.ts`, no groupings yet) and `validation-list.tsx` (Document · Status · Defects
@@ -366,7 +366,7 @@ The foundation is in place:
   denial, what was accepted, or the defects still to rule on). `use-validations-query.ts` holds
   the list, one item, and `validationInvalidations` (Validations, Documents, watchlists). The
   Defect field names plugins through the `defectPlugins` reference kind, which is the name
-  itself until a Plugins resource exists. Documents' *Resolve in Documents Validations* opens
+  itself until a Plugins resource exists. Documents' *Resolve in Validations* opens
   the item (`?id=`). `validation-detail.tsx` is the pane: the review note, the facts, one *Defects* card
   in sections divided by a rule — *Outstanding — n* (Needed) with Accept, Deny… and Recheck,
   *Denied — n* with Recheck, *Accepted — n* with who and when and Revoke — each defect a
@@ -626,7 +626,7 @@ The view routes are:
 
 - Documents (`/documents`; label *My Documents* for reader-only reach)
 - Proposals (`/review/proposals`)
-- Documents Validations (`/review/documents`)
+- Validations (`/review/documents`)
 - Digitization Lists (`/lists`, with create/edit flows)
 - Projects (`/projects`)
 - Categories (`/categories`)

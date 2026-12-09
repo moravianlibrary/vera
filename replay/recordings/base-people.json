@@ -357,10 +357,10 @@
                     "scope": null
                   }
                 ],
-                "name": "reader",
+                "name": "Reader",
                 "names": {
                   "cs": "Čtenář",
-                  "en": "reader"
+                  "en": "Reader"
                 },
                 "isShipped": true
               },
@@ -392,10 +392,10 @@
                     "scope": null
                   }
                 ],
-                "name": "staff",
+                "name": "Staff",
                 "names": {
                   "cs": "Zaměstnanec",
-                  "en": "staff"
+                  "en": "Staff"
                 },
                 "isShipped": true
               },
@@ -451,10 +451,10 @@
                     "scope": "project"
                   }
                 ],
-                "name": "project-user",
+                "name": "Project user",
                 "names": {
                   "cs": "Projektový pracovník",
-                  "en": "project-user"
+                  "en": "Project user"
                 },
                 "isShipped": true
               },
@@ -578,10 +578,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "curator",
+                "name": "Curator",
                 "names": {
                   "cs": "Kurátor",
-                  "en": "curator"
+                  "en": "Curator"
                 },
                 "isShipped": true
               },
@@ -745,10 +745,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "dig-curator",
+                "name": "Digitization curator",
                 "names": {
                   "cs": "Digitalizační kurátor",
-                  "en": "dig-curator"
+                  "en": "Digitization curator"
                 },
                 "isShipped": true
               },
@@ -984,10 +984,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "admin",
+                "name": "Administrator",
                 "names": {
                   "cs": "Správce",
-                  "en": "admin"
+                  "en": "Administrator"
                 },
                 "isShipped": true
               }
@@ -2240,49 +2240,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000003"
@@ -2439,49 +2439,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000008"
@@ -2638,49 +2638,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000002"
@@ -2837,49 +2837,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000004"
@@ -3036,49 +3036,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000005"
@@ -3235,49 +3235,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000010"
@@ -3440,49 +3440,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             }
           ],
           "as": "00000001-0000-7000-8000-000000000009"
@@ -3568,49 +3568,49 @@
               "id": "reader",
               "names": {
                 "cs": "Čtenář",
-                "en": "reader"
+                "en": "Reader"
               },
-              "name": "reader"
+              "name": "Reader"
             },
             {
               "id": "staff",
               "names": {
                 "cs": "Zaměstnanec",
-                "en": "staff"
+                "en": "Staff"
               },
-              "name": "staff"
+              "name": "Staff"
             },
             {
               "id": "project-user",
               "names": {
                 "cs": "Projektový pracovník",
-                "en": "project-user"
+                "en": "Project user"
               },
-              "name": "project-user"
+              "name": "Project user"
             },
             {
               "id": "curator",
               "names": {
                 "cs": "Kurátor",
-                "en": "curator"
+                "en": "Curator"
               },
-              "name": "curator"
+              "name": "Curator"
             },
             {
               "id": "dig-curator",
               "names": {
                 "cs": "Digitalizační kurátor",
-                "en": "dig-curator"
+                "en": "Digitization curator"
               },
-              "name": "dig-curator"
+              "name": "Digitization curator"
             },
             {
               "id": "admin",
               "names": {
                 "cs": "Správce",
-                "en": "admin"
+                "en": "Administrator"
               },
-              "name": "admin"
+              "name": "Administrator"
             },
             {
               "id": "recording-role",
@@ -4012,10 +4012,10 @@
                     "scope": null
                   }
                 ],
-                "name": "reader",
+                "name": "Reader",
                 "names": {
                   "cs": "Čtenář",
-                  "en": "reader"
+                  "en": "Reader"
                 },
                 "isShipped": true
               },
@@ -4047,10 +4047,10 @@
                     "scope": null
                   }
                 ],
-                "name": "staff",
+                "name": "Staff",
                 "names": {
                   "cs": "Zaměstnanec",
-                  "en": "staff"
+                  "en": "Staff"
                 },
                 "isShipped": true
               },
@@ -4106,10 +4106,10 @@
                     "scope": "project"
                   }
                 ],
-                "name": "project-user",
+                "name": "Project user",
                 "names": {
                   "cs": "Projektový pracovník",
-                  "en": "project-user"
+                  "en": "Project user"
                 },
                 "isShipped": true
               },
@@ -4233,10 +4233,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "curator",
+                "name": "Curator",
                 "names": {
                   "cs": "Kurátor",
-                  "en": "curator"
+                  "en": "Curator"
                 },
                 "isShipped": true
               },
@@ -4400,10 +4400,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "dig-curator",
+                "name": "Digitization curator",
                 "names": {
                   "cs": "Digitalizační kurátor",
-                  "en": "dig-curator"
+                  "en": "Digitization curator"
                 },
                 "isShipped": true
               },
@@ -4639,10 +4639,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "admin",
+                "name": "Administrator",
                 "names": {
                   "cs": "Správce",
-                  "en": "admin"
+                  "en": "Administrator"
                 },
                 "isShipped": true
               },
@@ -6173,10 +6173,10 @@
                     "scope": null
                   }
                 ],
-                "name": "reader",
+                "name": "Reader",
                 "names": {
                   "cs": "Čtenář",
-                  "en": "reader"
+                  "en": "Reader"
                 },
                 "isShipped": true
               },
@@ -6208,10 +6208,10 @@
                     "scope": null
                   }
                 ],
-                "name": "staff",
+                "name": "Staff",
                 "names": {
                   "cs": "Zaměstnanec",
-                  "en": "staff"
+                  "en": "Staff"
                 },
                 "isShipped": true
               },
@@ -6267,10 +6267,10 @@
                     "scope": "project"
                   }
                 ],
-                "name": "project-user",
+                "name": "Project user",
                 "names": {
                   "cs": "Projektový pracovník",
-                  "en": "project-user"
+                  "en": "Project user"
                 },
                 "isShipped": true
               },
@@ -6394,10 +6394,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "curator",
+                "name": "Curator",
                 "names": {
                   "cs": "Kurátor",
-                  "en": "curator"
+                  "en": "Curator"
                 },
                 "isShipped": true
               },
@@ -6561,10 +6561,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "dig-curator",
+                "name": "Digitization curator",
                 "names": {
                   "cs": "Digitalizační kurátor",
-                  "en": "dig-curator"
+                  "en": "Digitization curator"
                 },
                 "isShipped": true
               },
@@ -6800,10 +6800,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "admin",
+                "name": "Administrator",
                 "names": {
                   "cs": "Správce",
-                  "en": "admin"
+                  "en": "Administrator"
                 },
                 "isShipped": true
               }
@@ -8771,10 +8771,10 @@
                     "scope": null
                   }
                 ],
-                "name": "reader",
+                "name": "Reader",
                 "names": {
                   "cs": "Čtenář",
-                  "en": "reader"
+                  "en": "Reader"
                 },
                 "isShipped": true
               },
@@ -8806,10 +8806,10 @@
                     "scope": null
                   }
                 ],
-                "name": "staff",
+                "name": "Staff",
                 "names": {
                   "cs": "Zaměstnanec",
-                  "en": "staff"
+                  "en": "Staff"
                 },
                 "isShipped": true
               },
@@ -8865,10 +8865,10 @@
                     "scope": "project"
                   }
                 ],
-                "name": "project-user",
+                "name": "Project user",
                 "names": {
                   "cs": "Projektový pracovník",
-                  "en": "project-user"
+                  "en": "Project user"
                 },
                 "isShipped": true
               },
@@ -8992,10 +8992,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "curator",
+                "name": "Curator",
                 "names": {
                   "cs": "Kurátor",
-                  "en": "curator"
+                  "en": "Curator"
                 },
                 "isShipped": true
               },
@@ -9159,10 +9159,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "dig-curator",
+                "name": "Digitization curator",
                 "names": {
                   "cs": "Digitalizační kurátor",
-                  "en": "dig-curator"
+                  "en": "Digitization curator"
                 },
                 "isShipped": true
               },
@@ -9398,10 +9398,10 @@
                     "scope": "any"
                   }
                 ],
-                "name": "admin",
+                "name": "Administrator",
                 "names": {
                   "cs": "Správce",
-                  "en": "admin"
+                  "en": "Administrator"
                 },
                 "isShipped": true
               }
