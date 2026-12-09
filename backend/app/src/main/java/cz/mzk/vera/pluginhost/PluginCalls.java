@@ -187,9 +187,11 @@ public class PluginCalls {
         } catch (TimeoutException exception) {
             return unavailable(instanceId, kindName, operation);
         } catch (Throwable fault) {
-            // OBS-who: the class says what failed; its message may carry record contents.
-            LOGGER.error("Plugin fault instance={} kind={} operation={} fault={}",
-                    instanceId, kindName, operation, fault.getClass().getName());
+            // OBS-who: the class says what failed; its message may carry record contents. A linkage
+            // error's message is only the class the package could not find, which is what to fix.
+            LOGGER.error("Plugin fault instance={} kind={} operation={} fault={}{}",
+                    instanceId, kindName, operation, fault.getClass().getName(),
+                    fault instanceof LinkageError ? " (" + fault.getMessage() + ")" : "");
             return new PluginOutcome.Unavailable<>(fault.getMessage());
         } finally {
             observation.lowCardinalityKeyValue("outcome", result).stop();

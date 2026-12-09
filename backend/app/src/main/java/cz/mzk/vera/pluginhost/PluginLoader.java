@@ -211,10 +211,13 @@ public class PluginLoader {
             synchronized (getClassLoadingLock(name)) {
                 Class<?> loaded = findLoadedClass(name);
                 if (loaded == null) {
-                    if (parentFirst(name)) {
+                    if (name.startsWith("cz.mzk.vera.plugin.")) {
                         loaded = getParent().loadClass(name);
                     } else {
-                        loaded = findClass(name);
+                        loaded = jdkClass(name);
+                        if (loaded == null) {
+                            loaded = findClass(name);
+                        }
                     }
                 }
                 if (resolve) {
@@ -224,12 +227,14 @@ public class PluginLoader {
             }
         }
 
-        private boolean parentFirst(String name) {
-            return name.startsWith("cz.mzk.vera.plugin.")
-                    || name.startsWith("java.")
-                    || name.startsWith("javax.")
-                    || name.startsWith("jdk.")
-                    || name.startsWith("sun.");
+        // The JDK decides what is its own: org.w3c.dom and org.xml.sax are JDK packages too, and a
+        // list of prefixes missed them, so a plugin parsing XML failed with NoClassDefFoundError.
+        private static Class<?> jdkClass(String name) {
+            try {
+                return ClassLoader.getPlatformClassLoader().loadClass(name);
+            } catch (ClassNotFoundException notTheJdks) {
+                return null;
+            }
         }
 
         void closeQuietly() {

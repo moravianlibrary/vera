@@ -54,6 +54,24 @@ class PluginLoaderTests {
     }
 
     @Test
+    void pluginLoadsTheJdksXmlClassesFromTheJdk() throws Exception {
+        // The Aleph adapter parses MARCXML with org.w3c.dom; outside java.* they still belong to the JDK.
+        PluginLoader.LoadedPlugin plugin = load(standardDeclaration(),
+                Map.of("test.IdentityImpl", source("one", false)), "test.IdentityImpl");
+        try {
+            assertThat(plugin.classLoader().loadClass("org.w3c.dom.Element")).isSameAs(org.w3c.dom.Element.class);
+            assertThat(plugin.classLoader().loadClass("org.xml.sax.InputSource"))
+                    .isSameAs(org.xml.sax.InputSource.class);
+            assertThat(plugin.classLoader().loadClass("javax.xml.parsers.DocumentBuilderFactory"))
+                    .isSameAs(javax.xml.parsers.DocumentBuilderFactory.class);
+            assertThat(plugin.classLoader().loadClass("test.IdentityImpl").getClassLoader())
+                    .isSameAs(plugin.classLoader());
+        } finally {
+            plugin.close();
+        }
+    }
+
+    @Test
     void pluginCannotLoadSpringClassThatIsOnlyInTheParent() throws Exception {
         PluginLoader.LoadedPlugin plugin = load(standardDeclaration(),
                 Map.of("test.IdentityImpl", source("one", true)), "test.IdentityImpl");

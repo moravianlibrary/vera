@@ -4,6 +4,12 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- A plugin that parses XML, such as the Aleph catalog adapter, runs inside VERA: its isolated
+  class loader took only `java.*` and `javax.*` from the JDK, so `org.w3c.dom` was missing and
+  every catalog run failed with *The source did not answer*.
+
 ## [1.0.0-rc5] - 2026-12-09
 
 ### Added
