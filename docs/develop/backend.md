@@ -132,8 +132,9 @@ does it PostgreSQL's way (`jsonb`, `timestamptz`); the `CHECK` lists and text ID
 contract's IDs are strings, and seeds name rows by them).
 
 From the first production deploy, E9 no longer holds: every schema change is a migration,
-written by hand, reviewed, never edited once applied, with its rollback. Liquibase with SQL
-changelogs, because it carries the rollback beside the change.
+written by hand, reviewed, never edited once applied, with its rollback. VERA 1.0.0 starts at
+`0001-schema.sql`; the next migration is `0002-…`. A changelog is never edited after release.
+Liquibase with SQL changelogs, because it carries the rollback beside the change.
 
 Data access with jOOQ, its classes generated in the build against a PostgreSQL started by
 Testcontainers with the migrations applied: typed SQL, joins written out, no lazy loading. Lists, facets and the overview pages are queries over indexes;

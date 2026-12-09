@@ -38,6 +38,12 @@ portal's button linking to `/ask`.
 
 ## Done
 
+### Built, 2026-12-09
+
+- **L127:** VERA 1.0.0 now installs from one final schema file, with a release-candidate database
+  refusal and a matching schema comparison. Plugin descriptors and recordings use contract 1.0;
+  packages requiring a newer minor are refused.
+
 ### Built, 2026-12-08
 
 - **L126:** plugin fields now describe their choices, references, jq inputs and typed tables; saves

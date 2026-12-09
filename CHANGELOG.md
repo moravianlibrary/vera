@@ -29,7 +29,9 @@ All notable changes to this project are documented here.
 
 - Digitization lists show open lists first, newest first.
 - CSV and XLSX export profiles use a columns table and optional sort field; the plugin contract is
-  now 1.9.
+  now 1.0.
+- VERA 1.0.0 starts from a single database schema. A database made by a release candidate is not
+  upgraded; install afresh and load your data again.
 - Traces are sampled, 10% by default (`observability.traceSampleRatio`).
 - The access page is called **User management**.
 

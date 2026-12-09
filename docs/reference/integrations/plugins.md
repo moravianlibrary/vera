@@ -74,8 +74,8 @@ an iteration not yet published.
 
 #### PLG-contract
 
-Each version declares the contract version it was built for. VERA runs contract 1.x; a version
-for another major contract can be installed but not used.
+Each version declares the contract version it was built for. VERA 1.0.0 runs contract 1.0; a
+version that needs a newer minor or another major can be installed but not used.
 
 #### PLG-secrets
 

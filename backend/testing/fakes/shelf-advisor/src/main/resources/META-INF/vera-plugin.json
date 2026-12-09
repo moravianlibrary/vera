@@ -1,10 +1,8 @@
 {
   "implementation": "cz.mzk.vera.shelf-advisor",
   "version": "0.4.0",
-  "contractVersion": "1.6",
-  "triggers": [
-    "OnDemand"
-  ],
+  "contractVersion": "1.0",
+  "triggers": ["OnDemand"],
   "declares": {
     "properties": [],
     "identifierTypes": [],

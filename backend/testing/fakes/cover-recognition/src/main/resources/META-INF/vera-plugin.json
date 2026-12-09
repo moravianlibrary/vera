@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.cover-recognition",
   "version": "0.3.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.0",
   "triggers": ["OnDemand"],
   "declares": {
     "properties": [],

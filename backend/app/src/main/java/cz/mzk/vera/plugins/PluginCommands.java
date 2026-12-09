@@ -20,6 +20,7 @@ import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
+import cz.mzk.vera.plugin.ContractVersion;
 import cz.mzk.vera.plugin.ConfigurationCheck;
 import cz.mzk.vera.plugin.ConfigurationError;
 import cz.mzk.vera.pluginhost.ExportRecords;
@@ -703,7 +704,7 @@ public class PluginCommands {
     }
 
     private boolean runnableContract(String contractVersion) {
-        return contractVersion.startsWith("1.");
+        return ContractVersion.accepts(contractVersion);
     }
 
     private String triggerValues(JsonNode version) {

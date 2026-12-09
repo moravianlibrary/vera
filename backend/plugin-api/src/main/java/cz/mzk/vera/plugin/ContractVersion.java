@@ -2,7 +2,7 @@ package cz.mzk.vera.plugin;
 
 // PLG-contract; PLG-api-version.
 public final class ContractVersion {
-    public static final String CURRENT = "1.9";
+    public static final String CURRENT = "1.0";
 
     private ContractVersion() {}
 
@@ -11,8 +11,10 @@ public final class ContractVersion {
             return false;
         }
         String[] parts = declared.split("\\.");
+        String[] currentParts = CURRENT.split("\\.");
         try {
-            return Integer.parseInt(parts[0]) == 1 && Integer.parseInt(parts[1]) <= 9;
+            return Integer.parseInt(parts[0]) == Integer.parseInt(currentParts[0])
+                    && Integer.parseInt(parts[1]) <= Integer.parseInt(currentParts[1]);
         } catch (NumberFormatException exception) {
             return false;
         }

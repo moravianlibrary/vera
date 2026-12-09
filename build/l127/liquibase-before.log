@@ -1,0 +1,92 @@
+####################################################
+##   _     _             _ _                      ##
+##  | |   (_)           (_) |                     ##
+##  | |    _  __ _ _   _ _| |__   __ _ ___  ___   ##
+##  | |   | |/ _` | | | | | '_ \ / _` / __|/ _ \  ##
+##  | |___| | (_| | |_| | | |_) | (_| \__ \  __/  ##
+##  \_____/_|\__, |\__,_|_|_.__/ \__,_|___/\___|  ##
+##              | |                               ##
+##              |_|                               ##
+##                                                ## 
+##  Get documentation at docs.liquibase.com       ##
+##  Get certified courses at learn.liquibase.com  ## 
+##                                                ##
+####################################################
+Starting Liquibase at 23:09:28 using Java 17.0.14 (version 4.31.1 #6739 built at 2025-02-13 13:46+0000)
+Liquibase Version: 4.31.1
+Liquibase Open Source 4.31.1 by Liquibase
+Running Changeset: 0001-people.sql::0001-people::vera
+Running Changeset: 0002-plugins.sql::0002-plugins::vera
+Running Changeset: 0003-sessions.sql::0003-sessions::vera
+Running Changeset: 0004-test-clock.sql::0004-test-clock::vera
+Running Changeset: 0005-plugin-descriptor.sql::0005-plugin-descriptor::vera
+Running Changeset: 0006-events.sql::0006-events::vera
+Running Changeset: 0007-login-flows.sql::0007-login-flows::vera
+Running Changeset: 0008-local-passwords.sql::0008-local-passwords::vera
+Running Changeset: 0009-user-settings.sql::0009-user-settings::vera
+Running Changeset: 0010-projects.sql::0010-projects::vera
+Running Changeset: 0011-properties.sql::0011-properties::vera
+Running Changeset: 0012-request-custodies.sql::0012-request-custodies::vera
+Running Changeset: 0013-batches.sql::0013-batches::vera
+Running Changeset: 0014-documents.sql::0014-documents::vera
+Running Changeset: 0015-iterations.sql::0015-iterations::vera
+Running Changeset: 0016-requests.sql::0016-requests::vera
+Running Changeset: 0017-document-states.sql::0017-document-states::vera
+Running Changeset: 0018-insertion-order.sql::0018-insertion-order::vera
+Running Changeset: 0019-property-key-order.sql::0019-property-key-order::vera
+Running Changeset: 0020-document-list.sql::0020-document-list::vera
+Running Changeset: 0021-project-fields.sql::0021-project-fields::vera
+Running Changeset: 0022-request-suggestions.sql::0022-request-suggestions::vera
+Running Changeset: 0040-catalog-mirror.sql::0040-catalog-mirror::vera
+Running Changeset: 0070-jobs.sql::0070-jobs::vera
+Running Changeset: 0080-validation-states.sql::0080-validation-states::vera
+Running Changeset: 0140-digitization-lists.sql::0140-digitization-lists::vera
+Running Changeset: 0141-intentions-and-mixes.sql::0141-intentions-and-mixes::vera
+Running Changeset: 0210-intention-templates-and-archives.sql::0210-intention-templates-and-archives::vera
+Running Changeset: 0255-intention-template-descriptions.sql::0255-intention-template-descriptions::vera
+Running Changeset: 0150-properties-acts.sql::0150-properties-acts::vera
+Running Changeset: 0270-list-generator-descriptions.sql::0270-list-generator-descriptions::vera
+Running Changeset: 0290-delivery-outbox-file.sql::0290-delivery-outbox-file::vera
+Running Changeset: 0300-tasks.sql::0300-tasks::vera
+Running Changeset: 0310-run-targets.sql::0310-run-targets::vera
+Running Changeset: 0315-plugin-cursors-and-placement-targets.sql::0315-plugin-cursors-and-placement-targets::vera
+Running Changeset: 0316-run-page-errors.sql::0316-run-page-errors::vera
+Running Changeset: 0320-plugin-instance-details.sql::0320-plugin-instance-details::vera
+Running Changeset: 0340-schedule-occurrence.sql::0340-schedule-occurrence::vera
+Running Changeset: 0350-hook-events.sql::0350-hook-events::vera
+Running Changeset: 0360-hooks.sql::0360-hooks::vera
+Running Changeset: 0460-hook-conditions.sql::0460-hook-conditions::vera
+Running Changeset: 0390-identity-claims.sql::0390-identity-claims::vera
+Running Changeset: 0410-proposal-checks.sql::0410-proposal-checks::vera
+Running Changeset: 0420-document-catalog-state.sql::0420-document-catalog-state::vera
+Running Changeset: 0330-plugin-packages.sql::0330-plugin-packages::vera
+Running Changeset: 0370-watchlists.sql::0370-watchlists::vera
+Running Changeset: 0380-watchlist-engine.sql::0380-watchlist-engine::vera
+Running Changeset: 0381-watchlist-memberships.sql::0381-watchlist-memberships::vera
+Running Changeset: 0430-plugin-signers.sql::0430-plugin-signers::vera
+Running Changeset: 0440-plugin-reset.sql::0440-plugin-reset::vera
+Running Changeset: 0470-names-in-each-language.sql::0470-names-in-each-language::vera
+Running Changeset: 0480-plugin-schedules-repeats-names.sql::0480-plugin-schedules-repeats-names::vera
+Running Changeset: 0490-login-flow-data.sql::0490-login-flow-data::vera
+Running Changeset: 0500-outbox-account-mail.sql::0500-outbox-account-mail::vera
+Running Changeset: 0510-plugin-instance-catalog-bases.sql::0510-plugin-instance-catalog-bases::vera
+Running Changeset: 0530-plugin-instance-request-limit.sql::0530-plugin-instance-request-limit::vera
+Running Changeset: 0540-catalog-mirror-dropped.sql::0540-catalog-mirror-dropped::vera
+Running Changeset: 0550-numbers.sql::0550-numbers::vera
+Running Changeset: 0560-run-files.sql::0560-run-files::vera
+Running Changeset: 0570-export-row-limit.sql::0570-export-row-limit::vera
+Running Changeset: 0580-hook-export-profile.sql::0580-hook-export-profile::vera
+Running Changeset: 0590-documents-unique.sql::0590-documents-unique::vera
+Running Changeset: 0600-notification-watchlists.sql::0600-notification-watchlists::vera
+Running Changeset: 0610-descriptions-in-each-language.sql::0610-descriptions-in-each-language::vera
+Running Changeset: 0620-iteration-link-set-by.sql::0620-iteration-link-set-by::vera
+
+UPDATE SUMMARY
+Run:                         65
+Previously run:               0
+Filtered out:                 0
+-------------------------------
+Total change sets:           65
+
+Liquibase: Update has been successful. Rows affected: 65
+Liquibase command 'update' was executed successfully.

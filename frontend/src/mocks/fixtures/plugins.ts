@@ -196,7 +196,7 @@ function versionOf(source: VersionSource, implementationId: string): PluginVersi
   );
   return {
     version: source.version,
-    contractVersion: descriptor?.contractVersion ?? source.contractVersion ?? "1.6",
+    contractVersion: descriptor?.contractVersion ?? source.contractVersion ?? "1.0",
     maxInstances: source.maxInstances ?? null,
     signer: "Moravská zemská knihovna v Brně",
     installedAt: source.installedAt,
@@ -517,7 +517,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "Usernames and passwords kept by VERA — for people with no institutional account.",
     {
       version: "1.0.0",
-      contractVersion: "1.7",
+      contractVersion: "1.0",
       maxInstances: 1,
       installedAt: "2026-01-15",
       triggers: ["OnLogin"],
@@ -668,7 +668,7 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
     "Suggests a leaf by material type: periodicals and maps; a monograph needs its period.",
     {
       version: "1.1.0",
-      contractVersion: "1.7",
+      contractVersion: "1.0",
       installedAt: "2026-10-07",
       triggers: ["OnProposal"],
       fields: ["table"],

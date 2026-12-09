@@ -260,7 +260,11 @@ export function compareVersions(first: string, second: string): number {
 export const runningContractVersion = "1.0";
 
 export function isRunnableContract(contractVersion: string): boolean {
-  return contractVersion.split(".")[0] === runningContractVersion.split(".")[0];
+  const [major, minor] = contractVersion.split(".").map((part) => Number.parseInt(part, 10));
+  const [runningMajor, runningMinor] = runningContractVersion
+    .split(".")
+    .map((part) => Number.parseInt(part, 10));
+  return major === runningMajor && minor <= runningMinor;
 }
 
 export const declaredNameKinds = ["rule", "property", "rawState", "identifierType"] as const;

@@ -11,30 +11,24 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class ContractVersionTests {
-    @Test void version10CatalogAnswersStillConstruct() {
+    @Test void catalogAnswersConstructWithoutReplacements() {
         ChangesAnswer changes = new ChangesAnswer(List.of("catalog-1"), null);
         SyncAnswer sync = new SyncAnswer(List.of(), List.of(), null, false);
         assertEquals(List.of(), changes.replaced());
         assertEquals(List.of(), sync.replaced());
     }
 
-    @Test void version13RestrictionFindingsStillConstruct() {
+    @Test void restrictionFindingsConstructWithoutPublicText() {
         RestrictionCheckAnswer.Finding finding = new RestrictionCheckAnswer.Finding("rule", true, null, "why");
         assertNull(finding.publicText());
     }
 
-    @Test void acceptsCompatibleContractVersions() {
+    @Test void acceptsThisContractAndRefusesANewerMinorOrAnotherMajor() {
         assertTrue(ContractVersion.accepts("1.0"));
-        assertTrue(ContractVersion.accepts("1.1"));
-        assertTrue(ContractVersion.accepts("1.2"));
         assertTrue(ContractVersion.accepts("1.0.3"));
-        assertTrue(ContractVersion.accepts("1.3"));
-        assertTrue(ContractVersion.accepts("1.4"));
-        assertTrue(ContractVersion.accepts("1.5"));
-        assertTrue(ContractVersion.accepts("1.6"));
-        assertTrue(ContractVersion.accepts("1.7"));
-        assertTrue(ContractVersion.accepts("1.8"));
-        assertTrue(ContractVersion.accepts("1.9"));
+        assertFalse(ContractVersion.accepts("1.1"));
+        assertFalse(ContractVersion.accepts("0.9"));
         assertFalse(ContractVersion.accepts("2.0"));
+        assertFalse(ContractVersion.accepts("1"));
     }
 }

@@ -83,8 +83,8 @@ class PluginLoaderTests {
     }
 
     @Test
-    void refusesContractVersionTwo() throws Exception {
-        String declaration = standardDeclaration().replace("\"contractVersion\":\"1.0\"", "\"contractVersion\":\"2.0\"");
+    void refusesContractVersionNewerMinor() throws Exception {
+        String declaration = standardDeclaration().replace("\"contractVersion\":\"1.0\"", "\"contractVersion\":\"1.1\"");
         assertRefused(jar(declaration, "test.IdentityImpl", Map.of("test.IdentityImpl", source("one", false))),
                 "unsupported contract version");
     }

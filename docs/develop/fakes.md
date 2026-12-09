@@ -287,7 +287,7 @@ Webhooks and `pi21` Scan-ops SFTP (`pt13`, `pt14`, `pt15`, `pt17`, `pt18`).
 
 `send` and `test` record the recipient and payload in the test outbox. SMTP and Mailgun use
 `mail`, Slack uses `chat`, Webhooks use `webhook`, and SFTP uses `file`. The channel check allows
-`file` from migration `0290`. `faults.deliveryChannel.unavailableInstances` lists instance IDs whose `send`
+`file` from the VERA 1.0.0 schema. `faults.deliveryChannel.unavailableInstances` lists instance IDs whose `send`
 throws `PluginUnavailable`; `faults.deliveryChannel.rejectedRecipients` lists recipients refused
 with `recipient_rejected`. A missing entry means neither fault applies.
 

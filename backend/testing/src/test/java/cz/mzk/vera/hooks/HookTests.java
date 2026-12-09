@@ -615,7 +615,7 @@ class HookTests {
                 .set(PLUGIN_IMPLEMENTATIONS.KIND, "ExportProfile")
                 .set(PLUGIN_IMPLEMENTATIONS.POSITION, 99)
                 .set(PLUGIN_IMPLEMENTATIONS.VERSIONS, JSONB.valueOf("""
-                        [{"version":"1.0.0","contractVersion":"1.6","declares":{"exportRecords":["documents","listMembers"]}}]
+                        [{"version":"1.0.0","contractVersion":"1.0","declares":{"exportRecords":["documents","listMembers"]}}]
                         """))
                 .execute();
         dsl.insertInto(PLUGIN_INSTANCES)

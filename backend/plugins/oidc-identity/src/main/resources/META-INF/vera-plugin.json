@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.oidc-identity",
   "version": "1.0.0",
-  "contractVersion": "1.6",
+  "contractVersion": "1.0",
   "triggers": ["OnLogin"],
   "declares": {
     "properties": [],

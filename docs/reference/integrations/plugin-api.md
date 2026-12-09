@@ -4,14 +4,10 @@
 > and 2026-10-31). Built in the mock, the backend and the client ([L73](../../ledger.md#built-2026-11-18)).
 
 What VERA asks of each plugin kind ([PLG-kinds](plugins.md#plg-kinds)), and how a plugin says
-which of it it can do. This is the plugin contract 1.x
+which of it it can do. This is the plugin contract 1.0
 ([PLG-contract](plugins.md#plg-contract)): the mock's fakes implement it in TypeScript, and the
 backend's `plugin-api` module in Java ([B6](../../develop/backend.md#b6-plugins-a-plugin-api-and-one-class-loader-per-version)).
 Both are written from this page and from the types in `domain/src/plugin-api/`.
-
-Version 1.5 adds the optional instance maximum to the package descriptor; a package without it
-has no limit ([PLG-instance-limit](plugins.md#plg-instance-limit)). Version 1.6 holds plugin
-texts as language maps with English required, including configuration field labels and help.
 
 #### PLG-api-call
 
@@ -188,8 +184,7 @@ photo readings. VERA shows the viewer's language, else English, else the first a
 #### PLG-config-check
 
 VERA checks an instance's configuration against its descriptor: required fields present, typed
-fields of their type. Contract 1.9 adds localized choices, export field references, jq inputs and
-suggested table values. A `choice` carries localized `{value, label}` options; an `exportField`
+fields of their type. A `choice` carries localized `{value, label}` options; an `exportField`
 reference names a built-in or property export field. A `jq` field names its input (currently
 `custody`), whose available paths are returned by `GET /api/plugins/inputs/custody`. The editor
 lists those paths and inserts one at the cursor. *Try* sends a document id and draft configuration
@@ -206,15 +201,7 @@ The shipped JqCustody, ShelfMarkToSize, Aleph OAI and Kramerius plugins check th
 
 #### PLG-api-version
 
-The contract's minor versions only add: a new optional operation, a new refusal code, a new
-field in an answer or input. Contract 1.2 adds the optional sender to the Message `handOff` input;
-1.3 adds redirect identity callback details and per-login flow data; 1.4 adds what askers read to
-a Restriction finding; 1.5 adds the optional descriptor instance maximum; 1.6 adds language maps
-for plugin texts and configuration field labels and help; 1.7 adds typed configuration fields
-(number, boolean, a reference to a record, a table); 1.8 adds the optional configuration check
-([PLG-config-check](#plg-config-check)). A plugin built for 1.2 runs on 1.8;
-1.9 adds choice fields, export field references, jq expressions and suggested table values. A
-plugin built for 1.4 declares an operation 1.2 does not know and is refused on a VERA running 1.2
-([PLG-contract](plugins.md#plg-contract)).
-
-The entry answer shape changed while no plugin implements `entry`; no contract version moved.
+The contract described on this page is version 1.0. Its optional capabilities are part of this
+version; the descriptor's `contractVersion` names the version a plugin needs. VERA accepts a
+plugin built for the same major version when its required minor version is no newer than VERA's,
+and refuses a plugin that needs a newer minor or another major.

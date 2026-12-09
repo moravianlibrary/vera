@@ -33,15 +33,7 @@ public class SeedReader {
     private static final Pattern LEGACY_PATH_ID = Pattern.compile("(?<=id=)L-(\\d{4})-(\\d{3})");
     private static final List<String> CHANGELOG_FILES = List.of(
             "db/changelog/db.changelog-master.yaml",
-            "db/changelog/0001-people.sql",
-            "db/changelog/0002-plugins.sql",
-            "db/changelog/0003-sessions.sql",
-            "db/changelog/0004-test-clock.sql",
-            "db/changelog/0005-plugin-descriptor.sql",
-            "db/changelog/0140-digitization-lists.sql",
-            "db/changelog/0141-intentions-and-mixes.sql",
-            "db/changelog/0210-intention-templates-and-archives.sql",
-            "db/changelog/0370-watchlists.sql");
+            "db/changelog/0001-schema.sql");
     private final ObjectMapper mapper = new ObjectMapper();
     private final Path seedDir;
     private final Path contractDir;

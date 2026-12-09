@@ -9,6 +9,7 @@ import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.permissions.Permissions;
 import cz.mzk.vera.events.EventChanges;
 import cz.mzk.vera.events.EventRecorder;
+import cz.mzk.vera.plugin.ContractVersion;
 import cz.mzk.vera.pluginhost.PluginDeclarations;
 import cz.mzk.vera.pluginhost.PluginLoader;
 import cz.mzk.vera.pluginhost.InstalledPlugins;
@@ -332,7 +333,7 @@ public class PluginPackageCommands {
 
     private JsonNode newestRunnable(JsonNode versions) {
         for (JsonNode version : versions) {
-            if (version.path("contractVersion").asString().startsWith("1.")) return version;
+            if (ContractVersion.accepts(version.path("contractVersion").asString())) return version;
         }
         return null;
     }
@@ -427,7 +428,7 @@ public class PluginPackageCommands {
         answer.put("implementationId", implementation == null ? null : implementation.get(PLUGIN_IMPLEMENTATIONS.ID));
         answer.put("currentVersion", current == null ? null : current.path("version").asString());
         answer.put("difference", difference);
-        answer.put("isRunnable", version.path("contractVersion").asString().startsWith("1."));
+        answer.put("isRunnable", ContractVersion.accepts(version.path("contractVersion").asString()));
         answer.put("id", id);
         answer.put("fileName", fileName);
         return answer;

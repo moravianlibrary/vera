@@ -524,6 +524,9 @@ changes, plugin instances, and projects with their requests. In HyperDX open *Da
 
 ## 11. Upgrading
 
+VERA 1.0.0 starts from a new database schema. A database made by a release candidate is not
+upgraded; install afresh and load your data again.
+
 Read the [changelog](CHANGELOG.md) first, and back up (chapter 12). Then build or pull the new
 images and:
 - **Helm**: set the new `tag`s and `helm upgrade` with the same values;

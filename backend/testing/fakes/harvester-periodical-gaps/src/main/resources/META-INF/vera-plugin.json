@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.issnharvester",
   "version": "1.0.4",
-  "contractVersion": "1.6",
+  "contractVersion": "1.0",
   "triggers": ["OnSchedule", "OnDemand"],
   "declares": {
     "properties": [],

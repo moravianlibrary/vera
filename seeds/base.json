@@ -12334,7 +12334,7 @@
         "versions": [
           {
             "version": "2.4.1",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12437,7 +12437,7 @@
         "versions": [
           {
             "version": "1.8.0",
-            "contractVersion": "1.8",
+            "contractVersion": "1.0",
             "signer": "VERA test plugin",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12517,7 +12517,7 @@
         "versions": [
           {
             "version": "1.2.3",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12594,7 +12594,7 @@
         "versions": [
           {
             "version": "0.9.2",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-03-03",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12655,7 +12655,7 @@
         "versions": [
           {
             "version": "1.0.4",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-04-11",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12727,7 +12727,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12799,7 +12799,7 @@
         "versions": [
           {
             "version": "3.1.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "VERA test plugin",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12878,7 +12878,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -12929,7 +12929,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-10",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13013,7 +13013,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-23",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13058,7 +13058,7 @@
         "versions": [
           {
             "version": "0.8.1",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-02-04",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13114,7 +13114,7 @@
         "versions": [
           {
             "version": "0.3.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-09-10",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13183,7 +13183,7 @@
         "versions": [
           {
             "version": "1.2.0",
-            "contractVersion": "1.8",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13227,7 +13227,7 @@
         "versions": [
           {
             "version": "0.4.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-09-01",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13283,7 +13283,7 @@
         "versions": [
           {
             "version": "2.2.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13378,7 +13378,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.7",
+            "contractVersion": "1.0",
             "maxInstances": 1,
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
@@ -13455,7 +13455,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-16",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13498,7 +13498,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-16",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13554,7 +13554,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13662,7 +13662,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-24",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13706,7 +13706,7 @@
         "versions": [
           {
             "version": "0.5.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-24",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13762,7 +13762,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -13925,7 +13925,7 @@
         "versions": [
           {
             "version": "0.6.2",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-05-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14010,7 +14010,7 @@
         "versions": [
           {
             "version": "1.0.3",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-03",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14083,7 +14083,7 @@
         "versions": [
           {
             "version": "2.0.1",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-01-15",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14152,7 +14152,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-03-01",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14234,7 +14234,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14277,7 +14277,7 @@
         "versions": [
           {
             "version": "1.1.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-07",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14343,7 +14343,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-29",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14399,7 +14399,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-10-30",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14455,7 +14455,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14484,7 +14484,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14513,7 +14513,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14542,7 +14542,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14571,7 +14571,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14600,7 +14600,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14629,7 +14629,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14658,7 +14658,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14687,7 +14687,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14768,7 +14768,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.6",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-06-02",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14797,7 +14797,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-11-27",
             "installedBy": "00000001-0000-7000-8000-000000000003",
@@ -14880,7 +14880,7 @@
         "versions": [
           {
             "version": "1.0.0",
-            "contractVersion": "1.9",
+            "contractVersion": "1.0",
             "signer": "Moravská zemská knihovna v Brně",
             "installedAt": "2026-11-27",
             "installedBy": "00000001-0000-7000-8000-000000000003",

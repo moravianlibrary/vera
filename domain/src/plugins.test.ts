@@ -47,7 +47,8 @@ describe("compareVersions", () => {
 
 describe("isRunnableContract", () => {
   it("runs any version built against the same major contract", () => {
-    expect(isRunnableContract("1.3")).toBe(true);
+    expect(isRunnableContract("1.0")).toBe(true);
+    expect(isRunnableContract("1.1")).toBe(false);
     expect(isRunnableContract("2.0")).toBe(false);
   });
 });

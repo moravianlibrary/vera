@@ -1,7 +1,7 @@
 {
   "implementation": "cz.mzk.vera.http-webhook",
   "version": "2.0.1",
-  "contractVersion": "1.6",
+  "contractVersion": "1.0",
   "triggers": ["OnEvent"],
   "declares": {
     "properties": [],

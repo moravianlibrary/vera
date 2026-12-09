@@ -208,8 +208,9 @@ These conventions describe the backend at step 7. Each item points to its source
   (`backend/domain/src/test/java/cz/mzk/vera/domain/cases/SharedCasesTests.java`,
   `domain/src/cases.test.ts`).
 - **Migrations:** each migration applies to the persistent development database and its rows;
-  do not add `NOT NULL` to a column the loader fills later. Sessions running side by side use
-  disjoint migration number ranges
+  do not add `NOT NULL` to a column the loader fills later. VERA 1.0.0 starts at
+  `0001-schema.sql`; the next migration is `0002-…`. Once released, a changelog is never edited.
+  Sessions running side by side use disjoint migration number ranges
   (`backend/app/src/main/resources/db/changelog/db.changelog-master.yaml`,
   `backend/testing/src/main/java/cz/mzk/vera/testing/seeds/RecordsSeedLoader.java`).
 - **Tests:** compare a recorded call list as whole bodies in one parameterized test. A refused act
@@ -254,7 +255,7 @@ These conventions describe the backend at step 7. Each item points to its source
   `backend/app/src/main/java/cz/mzk/vera/events/EventRecorder.java`).
 - **Liquibase:** formatted SQL starts with `--liquibase formatted sql`. Use Liquibase's
   `CommandScope` command API, not deprecated `Liquibase` methods
-  (`backend/app/src/main/resources/db/changelog/0001-people.sql`,
+  (`backend/app/src/main/resources/db/changelog/0001-schema.sql`,
   `backend/testing/src/main/java/cz/mzk/vera/testing/seeds/TemplateResetService.java`).
 - **Resources and time:** read packaged resources from the classpath; use configured
   `VERA_CONTRACT_DIR` and `VERA_SEEDS_DIR` for external `contract/` and `seeds/` resources.
