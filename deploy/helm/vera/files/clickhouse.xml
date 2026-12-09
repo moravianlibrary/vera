@@ -1,6 +1,10 @@
 <?xml version="1.0"?>
 <!-- ClickHouse's own metrics, which the collector scrapes (CLICKHOUSE_PROMETHEUS_METRICS_ENDPOINT). -->
 <clickhouse>
+    <!-- The memory tracker drifts from what the process really uses and then refuses work it has
+         room for ("memory limit exceeded: would use 3.60 GiB" at 0.8 GiB resident); correcting it
+         from the real usage keeps the limit honest. -->
+    <memory_worker_correct_memory_tracker>1</memory_worker_correct_memory_tracker>
     <prometheus>
         <endpoint>/metrics</endpoint>
         <port>9363</port>

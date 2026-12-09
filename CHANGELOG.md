@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- ClickHouse corrects its memory tracker from the memory it really uses, so it no longer refuses
+  writes as over its limit while well under it; HyperDX's traces sort by their own timestamp.
+
 ## [1.0.0-rc6] - 2026-12-09
 
 ### Added
