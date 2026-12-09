@@ -7,6 +7,7 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
 
 import cz.mzk.vera.account.AccountQueries;
+import cz.mzk.vera.domain.Names;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import java.time.Clock;
@@ -33,6 +34,7 @@ public final class WatchlistPushJob implements JobKind<WatchlistPushJob.PushAtte
     private final AccountQueries account;
     private final WatchlistQueries queries;
     private final PushSender sender;
+    private final WatchlistRecordTitles recordTitles;
 
     public WatchlistPushJob(DSLContext dsl, Clock clock, JsonMapper json, AccountQueries account,
             WatchlistQueries queries, PushSender sender) {
@@ -42,6 +44,7 @@ public final class WatchlistPushJob implements JobKind<WatchlistPushJob.PushAtte
         this.account = account;
         this.queries = queries;
         this.sender = sender;
+        this.recordTitles = new WatchlistRecordTitles(dsl);
     }
 
     @Override
@@ -106,14 +109,20 @@ public final class WatchlistPushJob implements JobKind<WatchlistPushJob.PushAtte
                 && clock.instant().isBefore(first.plusSeconds(30))) {
             return new PushAttempt(batchId, List.of(), List.of(), false);
         }
-        List<String> names = pending.stream().limit(3).map(entry -> entry.get(WATCHLIST_ENTRIES.RECORD_ID))
+        List<String> names = pending.stream().limit(3).map(entry -> recordTitles.title(
+                watchlist.get(WATCHLISTS.VIEW), entry.get(WATCHLIST_ENTRIES.RECORD_ID)))
                 .toList();
         int rest = pending.size() - names.size();
-        String body = String.join(", ", names) + (rest > 0 ? " +" + rest + " more" : "");
+        String language = account.settings(userId).path("language").asString("cs");
+        boolean english = "en".equals(language);
+        String body = String.join(", ", names) + (rest > 0 ? " +" + rest + (english ? " more" : " další") : "");
         Map<String, Object> payload = new LinkedHashMap<>();
-        payload.put("title", watchlist.get(WATCHLISTS.NAME));
+        JsonNode watchlistNames = json.readTree(watchlist.get(WATCHLISTS.NAMES).data());
+        Map<String, String> localizedNames = new LinkedHashMap<>();
+        watchlistNames.properties().forEach(property -> localizedNames.put(property.getKey(), property.getValue().asString()));
+        payload.put("title", Names.nameIn(localizedNames, language));
         payload.put("body", body);
-        payload.put("url", "/preferences/watchlists?watchlist=" + watchlistId);
+        payload.put("url", "/" + watchlist.get(WATCHLISTS.VIEW) + "?watchlist=" + watchlistId);
         String serialized = json.writeValueAsString(payload);
         List<DeviceResult> results = new ArrayList<>();
         for (Record device : dsl.selectFrom(PUSH_DEVICES).where(PUSH_DEVICES.USER_ID.eq(userId)).fetch()) {

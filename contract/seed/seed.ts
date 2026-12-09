@@ -507,12 +507,16 @@ const fakesSchema = z.strictObject({
     ),
   ).optional(),
 });
+const installationIntentionSchema = intentionSchema.extend({
+  countsFrom: z.union([z.literal("installation"), z.iso.date()]),
+});
 const seedShape = {
   name: z.string().min(1),
   // Child rows append or replace by id; keyed collections and fakes merge by key, with child values winning.
   extends: z.string().optional(),
   now: z.iso.datetime(),
   shippedPlugins: z.array(shippedPlugin).optional(),
+  installationIntentions: z.array(installationIntentionSchema).optional(),
   installationWatchlists: z.array(seedWatchlist).optional(),
   collections: seedCollections,
   fakes: fakesSchema.optional(),
@@ -534,6 +538,7 @@ export const seedPatchSchema = z.strictObject({
   extends: z.string().optional(),
   now: z.iso.datetime().optional(),
   shippedPlugins: z.array(shippedPlugin).optional(),
+  installationIntentions: z.array(installationIntentionSchema).optional(),
   installationWatchlists: z.array(seedWatchlist).optional(),
   collections: seedCollections.partial().optional(),
   fakes: fakesSchema.partial().optional(),

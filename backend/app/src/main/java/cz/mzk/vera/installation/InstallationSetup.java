@@ -107,6 +107,7 @@ public class InstallationSetup implements ApplicationRunner {
                     "Administrator", email, email, List.of("admin")));
             if (created.detail() != null) throw new IllegalStateException(created.detail());
             String adminId = (String) ((java.util.Map<?, ?>) created.body()).get("id");
+            collections.writeIntentions(dsl, data.path("installationIntentions"));
             collections.writeWatchlists(dsl, data.path("installationWatchlists"), adminId);
             String instance = dsl.select(PLUGIN_INSTANCES.ID).from(PLUGIN_INSTANCES)
                     .join(PLUGIN_IMPLEMENTATIONS).on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))

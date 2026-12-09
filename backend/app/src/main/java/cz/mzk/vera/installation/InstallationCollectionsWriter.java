@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUP_CATEGORIES;
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.GROUPS;
+import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
 import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.TASK_RETENTION;
@@ -19,10 +20,13 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.Clock;
+import java.time.ZoneId;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Map;
 import org.jooq.DSLContext;
+import org.jooq.impl.DSL;
 import org.jooq.JSONB;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -32,9 +36,11 @@ import tools.jackson.databind.json.JsonMapper;
 // INST-seed. Writes the collections shared by production installation and testing seeds.
 public class InstallationCollectionsWriter {
     private final JsonMapper json;
+    private final Clock clock;
 
-    public InstallationCollectionsWriter(JsonMapper json) {
+    public InstallationCollectionsWriter(JsonMapper json, Clock clock) {
         this.json = json;
+        this.clock = clock;
     }
     public void write(DSLContext transaction, JsonNode seed) {
         JsonNode collections = seed.path("collections");
@@ -189,6 +195,37 @@ public class InstallationCollectionsWriter {
             for (JsonNode group : custody.path("groupIds")) transaction.insertInto(REQUEST_CUSTODY_GROUPS)
                     .set(REQUEST_CUSTODY_GROUPS.CUSTODY_ID, id).set(REQUEST_CUSTODY_GROUPS.GROUP_ID, group.asString())
                     .set(REQUEST_CUSTODY_GROUPS.POSITION, groupPosition++).execute();
+        }
+    }
+
+    public void writeIntentions(DSLContext transaction, JsonNode intentions) {
+        int position = 0;
+        for (JsonNode intention : intentions) {
+            JsonNode funding = intention.path("funding");
+            String countsFrom = string(intention, "countsFrom");
+            transaction.insertInto(INTENTIONS)
+                    .set(INTENTIONS.ID, string(intention, "id"))
+                    .set(INTENTIONS.NAME, string(intention, "name"))
+                    .set(INTENTIONS.DESCRIPTION, string(intention, "description"))
+                    .set(INTENTIONS.FUNDING_KIND, string(funding, "kind"))
+                    .set(INTENTIONS.FUNDING_PROJECT_ID, nullableString(funding, "projectId"))
+                    .set(INTENTIONS.PROJECT_ID, nullableString(intention, "projectId"))
+                    .set(INTENTIONS.SCOPE_CATEGORY_ID, nullableString(intention, "scopeCategoryId"))
+                    .set(INTENTIONS.SCOPE_CONDITIONS, (JSONB) null)
+                    .set(INTENTIONS.DISTRIBUTION_ID, nullableString(intention, "distributionId"))
+                    .set(INTENTIONS.MIX_REVISION, DSL.val((Integer) null))
+                    .set(INTENTIONS.TARGET_PAGES, DSL.val((Integer) null))
+                    .set(INTENTIONS.COUNTS_FROM, "installation".equals(countsFrom)
+                            ? LocalDate.ofInstant(clock.instant(), ZoneId.of("Europe/Prague"))
+                            : LocalDate.parse(countsFrom))
+                    .set(INTENTIONS.ENDS_ON, DSL.val((LocalDate) null))
+                    .set(INTENTIONS.IS_OVERALL, intention.path("isOverall").asBoolean())
+                    .set(INTENTIONS.TEMPLATE_ID, DSL.val((String) null))
+                    .set(INTENTIONS.ARCHIVED_ACTOR_KIND, DSL.val((String) null))
+                    .set(INTENTIONS.ARCHIVED_ACTOR_USER_ID, DSL.val((String) null))
+                    .set(INTENTIONS.ARCHIVED_AT, DSL.val((OffsetDateTime) null))
+                    .set(INTENTIONS.POSITION, position++)
+                    .execute();
         }
     }
 

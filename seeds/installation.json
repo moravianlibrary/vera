@@ -1,6 +1,23 @@
 {
   "name": "installation",
   "now": "2026-06-25T08:40:00.000Z",
+  "installationIntentions": [
+    {
+      "id": "00000007-0000-7000-8000-000000000004",
+      "name": "Celkový výstup",
+      "description": "Vše, co se digitalizuje od instalace.",
+      "funding": { "kind": "any" },
+      "projectId": null,
+      "scopeCategoryId": null,
+      "distributionId": null,
+      "targetPages": null,
+      "countsFrom": "installation",
+      "endsOn": null,
+      "isOverall": true,
+      "templateId": null,
+      "archived": null
+    }
+  ],
   "installationWatchlists": [
     {
       "id": "ff000026-0000-7000-8000-000000000101",

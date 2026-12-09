@@ -191,20 +191,18 @@ public class WatchlistQueries {
                 .where(WATCHLIST_VIEWERS.USER_ID.eq(userId))
                 .fetchMap(WATCHLIST_VIEWERS.WATCHLIST_ID);
         int position = existing.size();
-        List<WatchlistViewersRecord> additions = new ArrayList<>();
+        // Two requests of one person can materialize the same rows at once; the second keeps the first's.
+        var insert = dsl.insertInto(WATCHLIST_VIEWERS, WATCHLIST_VIEWERS.USER_ID, WATCHLIST_VIEWERS.WATCHLIST_ID,
+                WATCHLIST_VIEWERS.POSITION, WATCHLIST_VIEWERS.PUSH, WATCHLIST_VIEWERS.CHANNELS);
+        boolean any = false;
         for (String id : ids) {
             if (!existing.containsKey(id)) {
-                WatchlistViewersRecord viewer = dsl.newRecord(WATCHLIST_VIEWERS);
-                viewer.setUserId(userId);
-                viewer.setWatchlistId(id);
-                viewer.setPosition(position++);
-                viewer.setPush(true);
-                viewer.setChannels(JSONB.valueOf("{}"));
-                additions.add(viewer);
+                insert = insert.values(userId, id, position++, true, JSONB.valueOf("{}"));
+                any = true;
             }
         }
-        if (!additions.isEmpty()) {
-            dsl.batchInsert(additions).execute();
+        if (any) {
+            insert.onConflict(WATCHLIST_VIEWERS.USER_ID, WATCHLIST_VIEWERS.WATCHLIST_ID).doNothing().execute();
         }
     }
 

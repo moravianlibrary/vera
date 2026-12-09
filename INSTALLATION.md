@@ -287,6 +287,7 @@ Log in with the first administrator's email and password, through *Log in with a
 You are *Administrator*, with the role `admin`.
 
 A new VERA has:
+- **Overall intention**: *Celkový výstup / Overall output* begins counting on the installation date.
 - **Plugins**: five instances: *Local accounts* (enabled, sign-up off; new accounts get the
   *reader* role), *Mail server* and *Mail* (both disabled), and the enabled export profiles *For
   scanning* and *Overview*;
@@ -335,12 +336,12 @@ TLS modes. The port is numeric.
 **Your library's login** is an `OidcIdentity` instance, for any OpenID Connect provider (Keycloak,
 Azure AD, Google):
 
-1. At the provider, make a confidential client with the authorization code flow. Its redirect URI
-   is `<public URL>/api/login/<instance id>/callback`; the instance id is known once the instance
-   exists, so allow `<public URL>/*` or come back to it.
-2. In VERA, create an instance of *OIDC identity*: `issuer` (such as
+1. In VERA, create an instance of *OIDC identity*: `issuer` (such as
    `https://sso.library.example/realms/library`), `client`, `client_secret`; `scopes` defaults to
-   `openid email profile`, `groups_claim` to `groups`.
+   `openid email profile`, `groups_claim` to `groups`. Its drawer shows the callback address to
+   copy.
+2. At the provider, make a confidential client with the authorization code flow and give it the
+   callback address shown on the instance as its redirect URI.
 3. In its settings:
    - the **label** on the login page, such as *Log in with library account*, and its **order**;
    - the **user id claim**, a claim that never changes for a person (`sub`, or

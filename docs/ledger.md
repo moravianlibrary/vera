@@ -40,6 +40,9 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L133:** fresh installations have an Overall intention; watchlist viewer creation is safe under
+  concurrent reads; browser push subscriptions follow the current VAPID key; plugin editor messages
+  and required-field errors are clearer; identity instance drawers show their callback address.
 - **L127:** VERA 1.0.0 now installs from one final schema file, with a release-candidate database
   refusal and a matching schema comparison. Plugin descriptors and recordings use contract 1.0;
   packages requiring a newer minor are refused.

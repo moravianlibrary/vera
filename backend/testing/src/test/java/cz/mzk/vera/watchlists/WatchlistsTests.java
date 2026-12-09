@@ -12,6 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.time.OffsetDateTime;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.jooq.DSLContext;
 import org.jooq.ExecuteContext;
@@ -83,6 +84,23 @@ class WatchlistsTests {
         client.get().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$.deviceCount").isEqualTo(0);
+    }
+
+    @Test
+    void concurrentReadsMaterializeOneViewerRow() {
+        String userId = "00000001-0000-7000-8000-000000000002";
+        String watchlistId = "ff000026-0000-7000-8000-b4c877cae7f2";
+        jdbc.update("DELETE FROM watchlist_viewers WHERE user_id = ? AND watchlist_id = ?", userId, watchlistId);
+        String cookie = session(userId);
+
+        var first = CompletableFuture.runAsync(() -> client.get().uri("/api/watchlists?view=documents")
+                .header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk());
+        var second = CompletableFuture.runAsync(() -> client.get().uri("/api/watchlists?view=documents")
+                .header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk());
+        CompletableFuture.allOf(first, second).join();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_viewers WHERE user_id = ? AND watchlist_id = ?",
+                Integer.class, userId, watchlistId)).isEqualTo(1);
     }
 
     @Test
@@ -609,6 +627,55 @@ class WatchlistsTests {
                 .isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM push_devices WHERE user_id='00000001-0000-7000-8000-000000000003'", Integer.class))
                 .isEqualTo(1);
+    }
+
+    @Test
+    void pushUsesCzechWatchlistAndRecordNamesAndLink() {
+        assertPushPayload("cs", "Osobní seznam", "další");
+    }
+
+    @Test
+    void pushUsesEnglishWatchlistAndRecordNamesAndLink() {
+        assertPushPayload("en", "Personal watchlist", "more");
+    }
+
+    private void assertPushPayload(String language, String expectedWatchlist, String expectedRest) {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String watchlistId = "ff000026-0000-7000-8000-10322b9e2b33";
+        String cookie = session(userId);
+        jdbc.update("INSERT INTO user_settings(user_id,settings) VALUES (?, jsonb_build_object('language',?::text)) "
+                + "ON CONFLICT (user_id) DO UPDATE SET settings=user_settings.settings || EXCLUDED.settings", userId, language);
+        client.get().uri("/api/watchlists?view=documents").header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isOk();
+        jdbc.update("UPDATE watchlists SET filter='{}'::jsonb,names=?::jsonb WHERE id=?",
+                "{\"cs\":\"Osobní seznam\",\"en\":\"Personal watchlist\"}", watchlistId);
+        client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"endpoint\":\"https://push.example/localized\",\"keys\":{\"p256dh\":\"key\",\"auth\":\"secret\"}}")
+                .exchange().expectStatus().isOk();
+        OffsetDateTime now = currentTime();
+        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id=?", now.minusSeconds(60), userId);
+        List<String> documentIds = jdbc.query("SELECT id FROM documents ORDER BY id LIMIT 4",
+                (rs, row) -> rs.getString(1));
+        for (int i = 0; i < documentIds.size(); i++) {
+            insertEntry(userId, watchlistId, documentIds.get(i), now.minusSeconds(31L - i));
+        }
+        jdbc.update("UPDATE watchlist_viewers SET push=true,push_since=NULL,seen_at=NULL WHERE user_id=? AND watchlist_id=?",
+                userId, watchlistId);
+        jdbc.update("INSERT INTO watchlist_push_batches (id,user_id,watchlist_id,first_at,send_at,state) "
+                        + "VALUES ('00000026-0000-7000-8000-000000000016',?,?,?,?,'waiting')",
+                userId, watchlistId, now.minusSeconds(31), now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.push", now.minusSeconds(1).toInstant(),
+                Map.of("batchId", "00000026-0000-7000-8000-000000000016"));
+
+        runJobs();
+
+        JsonNode captured = jdbc.queryForObject("SELECT payload FROM outbox WHERE channel='push' ORDER BY id DESC LIMIT 1",
+                (rs, row) -> json.readTree(rs.getString(1)));
+        JsonNode payload = json.readTree(captured.path("payload").asString());
+        assertThat(payload.path("title").asString()).isEqualTo(expectedWatchlist);
+        assertThat(payload.path("body").asString()).contains("Lidové noviny").contains("+1 " + expectedRest);
+        assertThat(payload.path("url").asString()).isEqualTo("/documents?watchlist=" + watchlistId);
     }
 
     @Test

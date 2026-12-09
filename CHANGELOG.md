@@ -9,6 +9,12 @@ All notable changes to this project are documented here.
 - A plugin that parses XML, such as the Aleph catalog adapter, runs inside VERA: its isolated
   class loader took only `java.*` and `javax.*` from the JDK, so `org.w3c.dom` was missing and
   every catalog run failed with *The source did not answer*.
+- A fresh installation now has its Overall intention, so list and category views can count work.
+- Opening the same watchlist concurrently no longer fails while creating its viewer row.
+- Push registration replaces a browser subscription when its VAPID key differs from the current key.
+- Plugin instance creation reports the right enabled message; required configuration errors use the
+  field label and have room below the input.
+- Login plugin drawers show the OpenID Connect callback address and provide a Copy button.
 
 ## [1.0.0-rc5] - 2026-12-09
 

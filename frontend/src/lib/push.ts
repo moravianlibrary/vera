@@ -41,12 +41,24 @@ async function subscriptionOf(publicKey: string): Promise<PushSubscriptionBody |
   const registration = await navigator.serviceWorker.register("/push-worker.js", {
     scope: workerScope,
   });
-  const subscription =
-    (await registration.pushManager.getSubscription()) ??
-    (await registration.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: keyBytesOf(publicKey),
-    }));
+  const applicationServerKey = keyBytesOf(publicKey);
+  let subscription = await registration.pushManager.getSubscription();
+  if (subscription !== null) {
+    const existingKey = subscription.options.applicationServerKey;
+    const existingKeyBytes = existingKey === null ? null : new Uint8Array(existingKey);
+    const matches =
+      existingKeyBytes !== null &&
+      existingKeyBytes.byteLength === applicationServerKey.byteLength &&
+      applicationServerKey.every((byte, index) => byte === existingKeyBytes[index]);
+    if (!matches) {
+      await subscription.unsubscribe();
+      subscription = null;
+    }
+  }
+  subscription ??= await registration.pushManager.subscribe({
+    userVisibleOnly: true,
+    applicationServerKey,
+  });
   const json = subscription.toJSON();
   return json.endpoint === undefined ||
     json.keys?.p256dh === undefined ||

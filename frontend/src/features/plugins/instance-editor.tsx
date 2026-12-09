@@ -233,7 +233,9 @@ function formSchemaOf(
           context.addIssue({
             code: "custom",
             path: ["configuration", field.key],
-            message: t("instanceEditor.validationRequired", { key: field.key }),
+            message: t("instanceEditor.validationRequired", {
+              label: textIn(field.label, interfaceLanguage()),
+            }),
           });
         }
         if (!isEmpty && field.type === "number" && !Number.isFinite(Number(value))) {
@@ -528,7 +530,11 @@ export function InstanceEditorDialog({
             isNew
               ? {
                   title: t("instanceEditor.createdTitle", { name: result.value.name }),
-                  text: t("instanceEditor.createdText"),
+                  text: isIdentity
+                    ? t("instanceEditor.createdIdentityText")
+                    : result.value.triggers.includes("OnSchedule")
+                      ? t("instanceEditor.createdText")
+                      : t("instanceEditor.createdSimpleText"),
                   tone: "green",
                 }
               : {
@@ -595,7 +601,7 @@ export function InstanceEditorDialog({
                               }))
                             : [];
                 return (
-                  <div key={field.key} className="grid gap-1">
+                  <div key={field.key} className="grid gap-2">
                     <Field
                       id={`${id}-config-${field.key}`}
                       label={textIn(field.label, interfaceLanguage())}

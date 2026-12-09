@@ -18,6 +18,7 @@ import { nameIn } from "@vera/domain/names";
 import type { InstancePolicy } from "@vera/domain/plugins";
 import { isRunnableContract } from "@vera/domain/plugins";
 import { schedulableKinds } from "@vera/domain/schedules";
+import { Copy } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { ViewAction } from "@/components/actions/action-bar";
@@ -28,6 +29,8 @@ import { DetailCard, DetailRow, FactGrid, FinePrint, Muted } from "@/components/
 import { RunStateBadge } from "@/components/run-state-badge";
 import { ToneBadge } from "@/components/status-badge";
 import { StatusNote } from "@/components/status-note";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   InstanceStateBadge,
   KindBadge,
@@ -493,6 +496,34 @@ export function InstanceDrawer({
 
       {instance.settings !== null && (
         <SettingsCard settings={instance.settings} names={names} reach={reach} />
+      )}
+
+      {instance.kind === "Identity" && version?.declares.loginEntry === "Redirect" && (
+        <DetailCard title={i18n.t("plugins:pluginDrawers.redirectUri")}>
+          <p className="mb-2 text-sm text-muted-foreground">
+            {i18n.t("plugins:pluginDrawers.redirectUriHelp")}
+          </p>
+          <div className="flex gap-2">
+            <Input
+              readOnly
+              aria-label={i18n.t("plugins:pluginDrawers.redirectUri")}
+              value={new URL(`/api/login/${instance.id}/callback`, window.location.origin).href}
+              className="font-mono text-xs"
+            />
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() =>
+                void navigator.clipboard.writeText(
+                  new URL(`/api/login/${instance.id}/callback`, window.location.origin).href,
+                )
+              }
+            >
+              <Copy aria-hidden="true" />
+              {i18n.t("plugins:pluginDrawers.copy")}
+            </Button>
+          </div>
+        </DetailCard>
       )}
 
       {version !== undefined && <PolicyCard policy={instance.policy} version={version} />}

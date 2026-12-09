@@ -4,6 +4,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_BASELINES;
+import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.doThrow;
@@ -96,6 +97,8 @@ class InstallationSetupTests {
         setup.run(null);
         assertThat(dsl.selectCount().from(ROLES).fetchOne(0, int.class)).isEqualTo(6);
         assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
+        assertThat(dsl.selectCount().from(INTENTIONS).where(INTENTIONS.IS_OVERALL.isTrue()).fetchOne(0, int.class))
+                .isEqualTo(1);
         assertThat(dsl.selectCount().from(WATCHLIST_BASELINES).fetchOne(0, int.class)).isZero();
         String adminId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE external_id = ?",
                 String.class, "admin@example.org");
@@ -118,6 +121,23 @@ class InstallationSetupTests {
         for (String path : List.of("/api/documents", "/api/requests", "/api/lists", "/api/tasks", "/api/projects")) {
             http.get().uri(path).header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
         }
+        http.get().uri("/api/categories/overview").header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isOk();
+        var planning = new java.util.LinkedHashMap<String, Object>();
+        planning.put("listId", null);
+        planning.put("startsOn", "2026-06-25");
+        planning.put("memberIds", List.of());
+        planning.put("intentionId", null);
+        planning.put("targetPages", null);
+        planning.put("allocation", null);
+        http.post().uri("/api/digitization-lists/reading").header(HttpHeaders.COOKIE, cookie)
+                .body(planning).exchange().expectStatus().isOk();
+        JsonNode createdList = http.post().uri("/api/digitization-lists").header(HttpHeaders.COOKIE, cookie)
+                .body(Map.of("name", "Installation check", "startsOn", "2026-06-25", "endsOn", "2026-06-26", "targetPages", 100,
+                        "memberIds", List.of()))
+                .exchange().expectStatus().isCreated().expectBody(JsonNode.class).returnResult().getResponseBody();
+        http.get().uri("/api/digitization-lists/" + createdList.path("row").path("list").path("id").asString())
+                .header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
         JsonNode seededWatchlists = json.readTree(Path.of(seed).toFile()).path("installationWatchlists");
         Map<String, String> pagePaths = Map.of(
                 "my-documents", "/api/documents?perspective=my",

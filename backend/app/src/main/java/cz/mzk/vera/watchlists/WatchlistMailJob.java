@@ -5,11 +5,6 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_MAIL_WINDOWS;
-import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
-import static cz.mzk.vera.db.tables.Tables.REQUESTS;
-import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
-import static cz.mzk.vera.db.tables.Tables.DIGITIZATION_LISTS;
-import static cz.mzk.vera.db.tables.Tables.RUNS;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.account.NotificationLinks;
@@ -51,6 +46,7 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
     private final PluginCalls calls;
     private final NotificationLinks links;
     private final PublicUrl publicUrl;
+    private final WatchlistRecordTitles recordTitles;
 
     public WatchlistMailJob(DSLContext dsl, Clock clock, JsonMapper json, WatchlistQueries queries,
             AccountQueries account, IdentityClaims claims, PluginCalls calls,
@@ -64,6 +60,7 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
         this.calls = calls;
         this.links = links;
         this.publicUrl = publicUrl;
+        this.recordTitles = new WatchlistRecordTitles(dsl);
     }
 
     @Override
@@ -266,7 +263,7 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
         for (Map<String, Object> record : records.values()) {
             String view = (String) record.get("view");
             String id = (String) record.get("recordId");
-            String title = recordTitle(view, id);
+            String title = recordTitles.title(view, id);
             @SuppressWarnings("unchecked")
             List<String> ids = (List<String>) record.get("watchlistIds");
             String route = view + "?id=" + URLEncoder.encode(id, StandardCharsets.UTF_8);
@@ -285,29 +282,4 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
         return text.toString();
     }
 
-    private String recordTitle(String view, String id) {
-        String documentId = switch (view) {
-            case "documents", "my-documents" -> id;
-            case "requests" -> dsl.select(REQUESTS.DOCUMENT_ID).from(REQUESTS).where(REQUESTS.ID.eq(id))
-                    .fetchOne(REQUESTS.DOCUMENT_ID);
-            case "validations" -> dsl.select(ITERATIONS.DOCUMENT_ID).from(ITERATIONS).where(ITERATIONS.ID.eq(id))
-                    .fetchOne(ITERATIONS.DOCUMENT_ID);
-            default -> null;
-        };
-        if (documentId != null) {
-            String title = dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId))
-                    .fetchOne(DOCUMENTS.TITLE);
-            if (title != null) return title;
-        }
-        if ("lists".equals(view)) {
-            String name = dsl.select(DIGITIZATION_LISTS.NAME).from(DIGITIZATION_LISTS)
-                    .where(DIGITIZATION_LISTS.ID.eq(id)).fetchOne(DIGITIZATION_LISTS.NAME);
-            if (name != null) return name;
-        }
-        if ("tasks".equals(view)) {
-            String name = dsl.select(RUNS.CORE_NAME).from(RUNS).where(RUNS.ID.eq(id)).fetchOne(RUNS.CORE_NAME);
-            if (name != null) return name;
-        }
-        return id;
-    }
 }
