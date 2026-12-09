@@ -1,4 +1,4 @@
-// Where a proposal stands, as the list and the pane say it (page-proposals.js statusOf): decided
+// Where a proposal stands, as the list and the pane say it ([ENT-request] statusOf): decided
 // one way or the other, still being checked, or awaiting a decision (LC-REQ-approve-now: approve
 // now leaves nothing held apart).
 

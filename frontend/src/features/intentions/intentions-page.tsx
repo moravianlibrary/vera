@@ -3,7 +3,7 @@
 // `?i=` opens one card, marks it and scrolls to it, `?t=` marks one repeat. *New intention* and
 // *Edit* need `intention.edit`, *New repeat* and a repeat's *Edit* `intention.repeat`; what was
 // done is said above the columns, and the card it was done to is marked. Whoever builds lists,
-// while a generator runs, starts one from a card (intentions.md §4.4): shaped by it, with the
+// while a generator runs, starts one from a card ([ENT-intention] §4.4): shaped by it, with the
 // pages a behind-pace target is short, or a correcting run's allocation for a tracking card out
 // of the band. Its mix line links to Categories with its `?i=`: *Edit mix* where the person may
 // edit the owner's, *Proportions* otherwise.
@@ -186,7 +186,7 @@ export function IntentionsPage() {
       const generate = generateActionOf(row);
       const { intention } = row;
       const isMet = intention.targetPages !== null && row.deliveredPages >= intention.targetPages;
-      // A project's own goes with its project (intentions.md §3.4).
+      // A project's own goes with its project ([ENT-intention] §3.4).
       const isArchivable =
         !intention.isOverall &&
         intention.projectId === null &&

@@ -1,9 +1,9 @@
-// The Categories resource (concepts.md *Category*; intentions.md §2.4; STATUS "Categories"): the
+// The Categories resource ([ENT-category] *Category*; [ENT-category] §2.4; [ENT-category] "Categories"): the
 // tree with what each category holds, who holds custody of it and whom that reaches, and
 // the selected mix over it, read-only: a category has no share of its own, and a mix is edited on
 // Mixes. The mix comes with `mix.read` alone (PLAN-house-mix); the tree and custody with
 // `category.read`.
-// Changing the tree (permissions.md §3, Categories; intentions.md §1.1.1, §1.2): a category is
+// Changing the tree ([ENT-category] §3, Categories; [ENT-category] §1.1.1, §1.2): a category is
 // created, renamed or moved, and deleted under `category.edit`, and its custody set written whole
 // under `category.grant_custody`; at `custody` both stay inside the person's own subtree, and the
 // top level is `any`'s. A leaf that holds documents is refined: a child is made and every document

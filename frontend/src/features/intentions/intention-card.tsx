@@ -1,4 +1,4 @@
-// One intention on the Intentions page (docs/demos/shared/page-intentions.js card; STATUS
+// One intention on the Intentions page ([ENT-intention] card; [ENT-intention]
 // "Intentions"). The card is the whole record: it opens in place, never on a page of its own. A
 // target draws time, planned and delivered against its target with the even-pace mark, and what
 // it needs to get there; opened, its share of the target per category and the lists that start

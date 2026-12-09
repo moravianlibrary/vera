@@ -1,5 +1,5 @@
 // Shape: Master–detail.
-// The Categories page (docs/demos/shared/page-categories.js; STATUS "Categories"; concepts.md
+// The Categories page ([ENT-category]; [ENT-category] "Categories"; [ENT-category]
 // *Category*): the tree on the left and one category on the right, *All categories* when none is
 // picked. It is about the tree, what each line of work holds and who holds custody of it; a
 // category has no share of its own, so the selected mix is read-only here and links to its

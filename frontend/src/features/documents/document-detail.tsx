@@ -1,4 +1,4 @@
-// One document's record beside the list (docs/demos/shared/page-documents.js renderWide and
+// One document's record beside the list ([ENT-document] renderWide and
 // renderOwn). Staff read the toned note on what holds it, the facts, then a card for each part:
 // who asked, existing copies, and for an attempt under way its defects, its adding, its
 // digitization and the earlier attempts; then the catalog record and the history. A requester

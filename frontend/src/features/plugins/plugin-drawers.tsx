@@ -1,4 +1,4 @@
-// What Plugins' drawer shows (docs/demos/shared/page-plugins.js `openImpl`, `openInst`; STATUS
+// What Plugins' drawer shows ([PLG-model] `openImpl`, `openInst`; [PLG-model]
 // "Plugins"). An implementation opens its contract: what it supplies and at which tier, a
 // registry's mapping, a harvester's agent, a validation's rules, the identifiers it resolves,
 // a generator's class, the triggers it accepts, the fields an instance is configured with, the

@@ -1,4 +1,4 @@
-// The Tasks view's declaration (component-interfaces.md §9.2; docs/demos/shared/page-tasks.js
+// The Tasks view's declaration ([ENT-run] §9.2; [ENT-run]
 // `filterBar`): its filter in the URL, State and Trigger on the bar, Plugin, Started by and
 // Started date as added filters, and `?run=` naming the open run. Started by is for `task.read` only: with
 // `task.read_own` every run is the person's own. No grouping.

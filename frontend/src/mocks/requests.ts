@@ -1,7 +1,7 @@
 // What the server does for Requests: gather each document's asks into one row, keep the rows to
 // the reach of the caller's `request.read`, then search, filter, count, sort and group; and
 // decide. A decision covers every open ask of the document, writes the status log, and on
-// approval creates the one iteration the oldest ask originates (status-model.md §2.7).
+// approval creates the one iteration the oldest ask originates ([ENT-request] §2.7).
 
 import { newId } from "@vera/contract/ids";
 import {
@@ -96,7 +96,7 @@ export function withdrawAsk(session: Session, documentId: string): Outcome<Withd
 
 // Takes every open row the batch asked for that may be approved together, wherever its earliest
 // ask was, but those unticked; a rescan or an ask still being checked is decided on its own
-// (status-model.md §2.8), and is counted as left out.
+// ([ENT-request] §2.8), and is counted as left out.
 export function bulkApproveProposals(
   session: Session,
   batchId: string,

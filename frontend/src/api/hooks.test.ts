@@ -1,5 +1,5 @@
 // Hooks over HTTP: reach, channel references, preview versus test, delivery
-// transitions and plugin impact (STATUS "Hooks"; plugins.md §4.12).
+// transitions and plugin impact ([ENT-hook] "Hooks"; [ENT-hook] §4.12).
 
 import type { HookDraft } from "@vera/contract/hooks";
 import { setupServer } from "msw/node";

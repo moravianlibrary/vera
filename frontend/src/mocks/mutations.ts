@@ -1,5 +1,5 @@
 // What every action of the mock server shares: its answer is a value or a refusal the handler
-// turns into an HTTP status, the status log it writes (status-log.md), the records it replaces
+// turns into an HTTP status, the status log it writes ([UI-pages]), the records it replaces
 // and the checks more than one action makes. Kept apart from the resources so each of them
 // reads only its own rules.
 
@@ -52,7 +52,7 @@ export function leafCategoryRefusal(categoryId: string): Refusal | null {
 }
 
 // Said in the entry of the act that moved progress, since the move is that act's effect
-// (status-log.md: causes, not derivations).
+// ([UI-pages]: causes, not derivations).
 export function progressNote(
   before: Iteration["progress"],
   after: Iteration["progress"],

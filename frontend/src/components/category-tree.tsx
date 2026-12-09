@@ -1,4 +1,4 @@
-// A category tree beside a pane (docs/demos/shared/page-categories.js `row`; STATUS "Categories"):
+// A category tree beside a pane ([UI-pages] `row`; [UI-pages] "Categories"):
 // a search, the Show picker, and the tree under *All categories*, every branch open to begin
 // with. Categories shows it with counts and the selected mix; an intention's Mix with that mix only.
 // Each row carries the number picked, remembered with the person's settings. A parent whose

@@ -1,7 +1,7 @@
-// What the server does for Projects (projects.md): keep projects to the caller's reach, work out
+// What the server does for Projects ([ENT-project]): keep projects to the caller's reach, work out
 // each one's period, numbers and pace, gather what it funded and what was proposed into it, and
 // carry out its acts: start, edit, members, approve, reject and delete, each logged (§5). Its
-// target, planned, delivered and pace are its own intention's (§1.1; intentions.md §3.4), made
+// target, planned, delivered and pace are its own intention's (§1.1; [ENT-project] §3.4), made
 // with it, counted by the intention rules over the project's period: the project's dates, name
 // and target are written through to it, and it is archived when the project is rejected and
 // deleted with it.
@@ -104,7 +104,7 @@ const sumPages = (iterations: readonly Iteration[]) =>
 const isDelivered = (iteration: Iteration) => isProgressAtLeast(iteration.progress, "Digitized");
 
 // On a list that still exists, or already digitized: a deleted list's items stop counting
-// (STATUS, decided 2026-10-01). Delivered is a part of it.
+// ([ENT-project], decided 2026-10-01). Delivered is a part of it.
 const isPlanned = (iteration: Iteration) =>
   isDelivered(iteration) ||
   (iteration.listId !== null && isProgressAtLeast(iteration.progress, "Planned"));
@@ -165,7 +165,7 @@ export function listMemberGroups(): MemberGroup[] {
   return database.groups.flatMap((group) => memberGroupOf(group.id) ?? []);
 }
 
-// Made with the project; every project has exactly one (intentions.md §3.4).
+// Made with the project; every project has exactly one ([ENT-project] §3.4).
 function intentionOf(project: Pick<Project, "id">): Intention {
   const intention = database.intentions.find((candidate) => candidate.projectId === project.id);
   if (intention === undefined) {
@@ -435,7 +435,7 @@ function replaceProject(project: Project): void {
 }
 
 // Its intention follows the project: name, funding and window are the project's, the target is
-// the one entered on the project form (intentions.md §3.4).
+// the one entered on the project form ([ENT-project] §3.4).
 function intentionFollowing(
   project: Project,
   targetPages: number | null,
@@ -459,7 +459,7 @@ function replaceIntention(intention: Intention): void {
 }
 
 // Starting needs its own grant; it starts Proposed, the creator its manager and only member
-// (flows.md PJ1). Its intention is made with it, without a mix (PLAN-no-mix), and is
+// ([ENT-project] PJ1). Its intention is made with it, without a mix (PLAN-no-mix), and is
 // listed on Intentions once the project is decided.
 export function createProject(session: Session, draft: ProjectDraft): Outcome<ProjectDetail> {
   if (!can(session, "project.create")) {
@@ -525,7 +525,7 @@ export function previewProjectChange(
   };
 }
 
-// Details, description, dates and its intention's target (flows.md PJ2). On an Approved project
+// Details, description, dates and its intention's target ([ENT-project] PJ2). On an Approved project
 // the dates and target stay editable, since a grant can be extended (PJ6); its decision and
 // priority do not. The intention follows: its window moves with the dates and is recounted.
 export function saveProject(
@@ -586,7 +586,7 @@ export function saveProject(
 }
 
 // The whole set of members at once. The manager is always one; handing over keeps the old manager
-// a member until removed, and a removed member's proposals stay in the project (flows.md PJ2,
+// a member until removed, and a removed member's proposals stay in the project ([ENT-project] PJ2,
 // PJ4).
 export function saveProjectMembers(
   session: Session,
@@ -693,7 +693,7 @@ export function previewDecision(session: Session, projectId: string): Outcome<De
   };
 }
 
-// Approving picks the priority, set once (projects.md §2.1); taken proposals stay pending for
+// Approving picks the priority, set once ([ENT-project] §2.1); taken proposals stay pending for
 // a curator to place in a category (LC-PROJ-decide).
 export function approveProject(
   session: Session,
@@ -737,7 +737,7 @@ export function approveProject(
   return { value: detailOf(approved) };
 }
 
-// Only the project's own asks are rejected; a document others asked for stays theirs (flows.md
+// Only the project's own asks are rejected; a document others asked for stays theirs ([ENT-project]
 // D12). Every member reads the reason.
 export function rejectProject(
   session: Session,
@@ -784,7 +784,7 @@ export function rejectProject(
     at: now,
   };
   replaceProject(rejected);
-  // Its intention stays, archived, so what it counted can still be read (intentions.md §3.4).
+  // Its intention stays, archived, so what it counted can still be read ([ENT-project] §3.4).
   const intention = intentionOf(project);
   preserveIntentionArchive({
     ...intention,
@@ -805,7 +805,7 @@ export function rejectProject(
   return { value: detailOf(rejected) };
 }
 
-// Only while nothing was ever proposed into it: anything else is history (projects.md §3).
+// Only while nothing was ever proposed into it: anything else is history ([ENT-project] §3).
 export function deleteProject(session: Session, projectId: string): Outcome<null> {
   const found = projectFor(session, projectId, "project.delete");
   if ("refusal" in found) {

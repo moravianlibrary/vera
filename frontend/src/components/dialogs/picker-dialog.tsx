@@ -1,4 +1,4 @@
-// Kind E (component-interfaces.md §6.6): who or what is in a set, ticked from a list and saved
+// Kind E ([UI-pages] §6.6): who or what is in a set, ticked from a list and saved
 // whole. Long lists get a search; a list of two kinds (a custody's groups and people) comes in
 // sections. A row may also be held some way the dialog does not change (a role an identity
 // provider maps): it says so under the row, and the box is only this dialog's own way. What the

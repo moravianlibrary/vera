@@ -1,4 +1,4 @@
-// What the selected record on User management is connected to (docs/demos/shared/page-access.js
+// What the selected record on User management is connected to ([ENT-access]
 // `links`): a tag on each connected record saying how, and the lines between the columns, which
 // always run left to right: role → user → group, custody or shared watchlist. A role held only
 // through a mapping is a dashed line, as is a custody reached through a group. A shared watchlist

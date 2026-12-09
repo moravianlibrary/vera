@@ -1,4 +1,4 @@
-// The intentions, their mixes and the one repeat, from docs/demos/shared/vera-data.js (i1–i11,
+// The intentions, their mixes and the one repeat, from [ENT-intention] (i1–i11,
 // d1–d2, t1); edit by hand from here on. Overall output selects the House mix; Periodicals push
 // is another mix several intentions use (PLAN-mix). Every project has one intention of its own
 // without a mix, holding the target the demo gave the project (§3.4, decided 2026-10-07); VISK 7

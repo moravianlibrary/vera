@@ -1,5 +1,5 @@
-// What is done to an intention and to a repeat (intentions.md §2.1–§2.2, §3, §3.3; flows.md M1–
-// M4; page-intentions.js modals). One editor makes a new intention, edits one, and makes a new one
+// What is done to an intention and to a repeat ([ENT-intention] §2.1–§2.2, §3, §3.3; [ENT-intention] M1–
+// M4; [ENT-intention] modals). One editor makes a new intention, edits one, and makes a new one
 // from an old one, since the counting start is fixed once created. Its one mix field chooses no
 // mix, the Primary mix, or a mix by its latest or a labelled revision (PLAN-mix, PLAN-no-mix).
 // Before saving it says where the intention lands, what saving recounts and the percentages it would read
@@ -345,7 +345,7 @@ export function IntentionFormDialog({
   const id = useId();
   const edited = source.kind === "edit" ? source.row : null;
   const isOverall = edited?.intention.isOverall === true;
-  // A project's own: only its description, scope and mix are its own (intentions.md §3.4).
+  // A project's own: only its description, scope and mix are its own ([ENT-intention] §3.4).
   const ownProject = edited?.intention.projectId === null ? null : (edited?.project ?? null);
   const save = useActionMutation({
     call: (draft: IntentionDraft) =>
@@ -1055,7 +1055,7 @@ const correctionPagesOf = (typed: string) => {
 };
 
 // The allocation that brings output back towards the mix, shown and accepted before anything is
-// generated (STATUS "Intentions"). What the pool cannot cover stays short, and says so; moving
+// generated ([ENT-intention] "Intentions"). What the pool cannot cover stays short, and says so; moving
 // those pages to another category is a decision, not a default.
 export function CorrectionDialog({ isOpen, onClose, row, onAccept }: CorrectionDialogProps) {
   const id = useId();

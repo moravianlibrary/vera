@@ -2,7 +2,7 @@
 // a rule forbade, keep them to the caller's category custody (`validation.*` at `custody` reaches
 // the categories under the ones they hold, at `any` every one), then search, filter, count and
 // sort; and rule on them. Each verdict appends one row naming exactly the keys it covers
-// (status-model.md §2), moves progress as the gates now say (flows.md V14) and writes the log.
+// ([STAT-validation] §2), moves progress as the gates now say ([STAT-validation] V14) and writes the log.
 
 import { newId } from "@vera/contract/ids";
 import type {

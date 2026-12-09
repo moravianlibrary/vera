@@ -1,4 +1,4 @@
-// A view's filter bar, one line that wraps when narrow (filtering.md §3, §6), read left to right:
+// A view's filter bar, one line that wraps when narrow ([UI-pages] §3, §6), read left to right:
 // the search, the quick fields, the view's own toggles, then the other fields as chips with
 // "+ Add filter". The view declares its fields (lib/view-definition.ts); the bar builds the
 // controls, their options with facet counts and their labels from the declaration. A range is

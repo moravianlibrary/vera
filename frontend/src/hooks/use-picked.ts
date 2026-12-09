@@ -1,4 +1,4 @@
-// Several records picked at once, for a bulk act (component-interfaces.md §9.4). One open record
+// Several records picked at once, for a bulk act ([ENT-hook] §9.4). One open record
 // lives in the URL; several live in memory and are forgotten when what the list shows changes
 // (`resetKey`), so a pick never covers rows nobody can see. A range extends from the last pick.
 

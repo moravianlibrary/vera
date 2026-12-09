@@ -7,7 +7,7 @@ rather than smoothed over here.
 
 | Area | Files |
 |---|---|
-| Model | [entities](model/entities.md) · [relationships](model/relationships.md) · [documents](model/documents.md) · [status](model/status.md) · [events](model/events.md) · [log](model/log.md) |
+| Model | [entities](model/entities.md) · [relationships](model/relationships.md) · [values](model/values.md) · [documents](model/documents.md) · [status](model/status.md) · [events](model/events.md) · [log](model/log.md) |
 | Lifecycles | [request](lifecycles/request.md) · [iteration](lifecycles/iteration.md) · [list](lifecycles/list.md) · [project](lifecycles/project.md) · [intention](lifecycles/intention.md) |
 | Planning | [categories](planning/categories.md) · [mixes](planning/mixes.md) · [intentions](planning/intentions.md) · [generation](planning/generation.md) |
 | Access | [permissions](access/permissions.md) · [scopes](access/scopes.md) · [roles](access/roles.md) · [people](access/people.md) · [custody](access/custody.md) · [views](access/views.md) · [acts](access/acts.md) |

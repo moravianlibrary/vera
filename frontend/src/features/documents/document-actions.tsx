@@ -1,10 +1,10 @@
-// The acts on a document's record in its pane (docs/demos/shared/page-documents.js actionsOf):
+// The acts on a document's record in its pane ([ENT-document] actionsOf):
 // *Withdraw…* beside the menu for the caller's own ask still waiting (ACT-withdraw), the one act
 // a requester has on My Documents. More ▾ holds Reclassify, Set where it is available, Overrule
 // restriction (ACT-overrule), and Cancel or Resume (ACT-cancel, ACT-resume), each a dialog over
 // its own endpoint; Reclassify is shared with Validations (components/iteration-dialogs.tsx). Each
 // is offered only where the caller's grant reaches the current iteration's category and its state
-// allows it; the server decides again (view-rules.md §5.1).
+// allows it; the server decides again ([ENT-document] §5.1).
 // TODO(rrandiak): Ask for this too beside the menu. No Edit descriptive
 // metadata: VERA corrects no catalog data (decided 2026-10-06).
 

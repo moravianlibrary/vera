@@ -409,7 +409,7 @@ function rangePredicatesOf(store: RecordStore, { pages, asked }: DocumentQuery):
 }
 
 // Text matches title and identifiers; an iteration or request ID matches whole, so IT1 is not
-// IT12 (view-rules.md §3).
+// IT12 ([ENT-document] §3).
 function matchesSearch(record: DocumentRecord, search: string): boolean {
   const needle = search.toLowerCase();
   const { document } = record;

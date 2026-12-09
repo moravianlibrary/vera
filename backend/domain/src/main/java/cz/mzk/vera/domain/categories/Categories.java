@@ -32,7 +32,7 @@ public final class Categories {
     return lineageOf(categories, categoryId).contains(topId);
   }
 
-  // searchedCategoriesOf: STATUS-Categories; matching names retain their ancestors.
+  // searchedCategoriesOf: [ENT-category]-Categories; matching names retain their ancestors.
   public static Set<String> searchedCategoriesOf(List<Category> categories, String search) {
     return searchedCategoriesOf(categories, Map.of(), search);
   }

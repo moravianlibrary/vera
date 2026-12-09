@@ -1,5 +1,5 @@
 // Hooks' HTTP contract: subscriptions, channel-backed delivery and public previews
-// (STATUS "Hooks"; plugins.md §4.12; permissions.md §3).
+// ([ENT-hook] "Hooks"; [ENT-hook] §4.12; [ENT-hook] §3).
 
 import { watchlistSchema } from "@vera/domain/entities";
 import { hookEventCodes } from "@vera/domain/events";

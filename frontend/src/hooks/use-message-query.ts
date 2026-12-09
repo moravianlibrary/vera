@@ -1,4 +1,4 @@
-// The Message instances and a message's hand-off (messaging.md). The instances change rarely, so
+// The Message instances and a message's hand-off ([ENT-hook]). The instances change rarely, so
 // they are fetched once per visit: whether there are any decides whether *Message…* exists at all.
 // A hand-off is resolved afresh each time the dialog opens, since who asked may have changed.
 

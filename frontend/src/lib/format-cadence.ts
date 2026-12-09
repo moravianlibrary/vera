@@ -1,4 +1,4 @@
-// A schedule's cadence in words (docs/demos/shared/page-tasks.js `CAD`): Schedules and Tasks say
+// A schedule's cadence in words ([UI-pages] `CAD`): Schedules and Tasks say
 // when something runs by itself, and Plugins says it of an instance's schedules.
 
 import type { Cadence } from "@vera/domain/schedules";

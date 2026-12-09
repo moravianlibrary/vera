@@ -1,7 +1,7 @@
-// How the Projects page arranges what the server worked out (docs/demos/shared/page-projects.js
-// index; STATUS "Projects"): the proposed and active (including upcoming) are cards; the
+// How the Projects page arranges what the server worked out ([ENT-project]
+// index; [ENT-project] "Projects"): the proposed and active (including upcoming) are cards; the
 // ended and rejected sit in tables below. Each section shows its newest projects first. Decision and period are two badges
-// that never mix (projects.md §1). The target, planned, delivered and pace are the project's own
+// that never mix ([ENT-project] §1). The target, planned, delivered and pace are the project's own
 // intention's (§1.1).
 
 import type { ProjectQuery, ProjectRow } from "@vera/contract/projects";
@@ -214,7 +214,7 @@ export interface ProjectNote {
   body: string;
 }
 
-// Where it stands, in words, at the top of its page (page-projects.js detail).
+// Where it stands, in words, at the top of its page ([ENT-project] detail).
 export function projectNoteOf(row: ProjectRow, decidedBy: string): ProjectNote {
   const { project, pending, waiting } = row;
   const target = row.intention.targetPages;

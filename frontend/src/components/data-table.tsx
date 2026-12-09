@@ -1,4 +1,4 @@
-// A full-width table (component-interfaces.md §2.4; docs/demos/shared/vera.css .pj-table): the
+// A full-width table ([UI-pages] §2.4; [UI-pages] .pj-table): the
 // columns each tier declares, the dropped ones gone at that tier, and a row that opens its
 // record anywhere it is clicked; a link or a button inside it is still itself. Used where
 // records pile up for the audit that asks years later, such as the projects that ended or the

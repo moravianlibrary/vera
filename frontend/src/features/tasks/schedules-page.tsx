@@ -1,5 +1,5 @@
 // Shape: Table.
-// Schedules (page-composition.md §5 *Tasks*; docs/demos/shared/page-tasks.js `scheduleView`):
+// Schedules ([ENT-run] §5 *Tasks*; [ENT-run] `scheduleView`):
 // what will run by itself and when. The timeline over the next day, week or month (`?range=`),
 // then the schedules as a table, the plugin schedules and then the intention repeats, so
 // everything that happens by itself is in one place. A schedule is edited here and only here
@@ -355,7 +355,7 @@ interface ScheduleColumnsOptions {
   t?: (key: string) => string;
 }
 
-// The demo's columns per tier (component-interfaces.md §2.4).
+// The demo's columns per tier ([ENT-run] §2.4).
 export function scheduleColumns({
   asOf,
   acts,

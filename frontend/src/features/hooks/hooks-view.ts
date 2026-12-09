@@ -1,4 +1,4 @@
-// Hooks' URL filters, subject grouping and seven-day activity (STATUS "Hooks").
+// Hooks' URL filters, subject grouping and seven-day activity ([ENT-hook] "Hooks").
 
 import type { Hook, HookIndex } from "@vera/contract/hooks";
 import { hookGroupOfEvent, hookGroups, hookInterfaceSchema } from "@vera/contract/hooks";

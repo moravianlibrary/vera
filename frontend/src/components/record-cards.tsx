@@ -1,6 +1,6 @@
 // The cards a record is read through, shared by every view that shows a document: who asked,
 // the existing copies, the catalog record and the history, under the record's heading
-// (docs/demos/shared/page-documents.js and page-proposals.js). Each takes the record as the
+// ([UI-pages] and [UI-pages]). Each takes the record as the
 // server sent it, already withheld to what the caller may read.
 // The catalog record links out when the caller passes the catalog adapter's link (DEC-0006).
 

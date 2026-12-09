@@ -1,6 +1,6 @@
-// A row of declared actions, in a page header or a pane (component-interfaces.md §1.1). The cap
+// A row of declared actions, in a page header or a pane ([UI-pages] §1.1). The cap
 // on buttons is applied here once, rather than by each view: phone 1, small 2, notebook and
-// large 3 (view-rules.md §5.2); the rest go into "…" in declared order. An irreversible action
+// large 3 ([UI-pages] §5.2); the rest go into "…" in declared order. An irreversible action
 // is never primary-styled on a phone (§5.3). The caller passes only what the person may do to
 // this record: an action they may not is absent, never disabled (§5.1). A pane names its menu,
 // "More ▾", and keeps the record's rarer acts in it whatever the cap.
@@ -30,7 +30,7 @@ export type ViewAction = ActionTarget & {
   icon?: LucideIcon;
   // Filled rather than outlined.
   isPrimary?: boolean;
-  // Red; irreversible or seen outside (view-rules.md §5.3).
+  // Red; irreversible or seen outside ([UI-pages] §5.3).
   isDestructive?: boolean;
   // Always in the menu, never a button: a pane's More ▾.
   isInMenu?: boolean;

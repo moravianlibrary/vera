@@ -1,5 +1,5 @@
-// What Plugins says (docs/demos/shared/page-plugins.js `KIND_DESC`, `supplies`, `LOSS`;
-// vera-data.js `KIND_TONE`): each kind's name, colour and the job it does, an instance's
+// What Plugins says ([PLG-model] `KIND_DESC`, `supplies`, `LOSS`;
+// [PLG-model] `KIND_TONE`): each kind's name, colour and the job it does, an instance's
 // triggers, what an implementation declares it supplies, as the chips on its row, and what
 // stops when an instance is switched off.
 
@@ -179,7 +179,7 @@ export function suppliesOf(version: PluginVersion): string[] {
 
 // ---------------------------------------------------------------- what switching one off stops
 
-// What stops while an instance is off, by its kind, from the server's count (STATUS "Plugins":
+// What stops while an instance is off, by its kind, from the server's count ([PLG-model] "Plugins":
 // "the last generator — the Generate button disappears").
 export function lossText(impact: PluginImpact, instanceName: string): string {
   const hasOthers = impact.otherEnabledCount > 0;

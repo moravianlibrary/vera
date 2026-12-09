@@ -163,7 +163,7 @@ export function reachableRows(
 }
 
 // The custodies the Custody rules place each open proposal in now, one entry per document since
-// one decision covers every asker (proposal-custody.md §5, Users & Groups).
+// one decision covers every asker ([ENT-request] §5, Users & Groups).
 export function openProposalPlacements(store: RecordStore, plugins: RequestPlugins): string[][] {
   return openProposalRows(store, plugins).map((row) => row.custodyIds);
 }

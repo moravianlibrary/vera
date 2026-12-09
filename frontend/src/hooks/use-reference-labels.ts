@@ -1,5 +1,5 @@
 // The names of records other records point at by id, so lists, chips and cards stop each
-// writing `users.find(…)?.name ?? id` (component-interfaces.md §9.8). A name not (yet) known
+// writing `users.find(…)?.name ?? id` ([ENT-hook] §9.8). A name not (yet) known
 // reads as its id. Only the kinds asked for are fetched.
 
 import { useQuery } from "@tanstack/react-query";

@@ -113,7 +113,7 @@ export function categoryRoute(categoryId: string): string {
 }
 
 // What is done to one category besides editing it: its custody set, what removing or refining it
-// would change, and refining it (permissions.md §3, Categories).
+// would change, and refining it ([UI-pages] §3, Categories).
 export const categoryActions = ["custody", "impact", "refine"] as const;
 export type CategoryAction = (typeof categoryActions)[number];
 
@@ -174,12 +174,12 @@ export function askWithdrawalRoute(documentId: string): string {
   return `${requestRoute(documentId)}/withdraw`;
 }
 
-// Everything open a batch asked for, approved at once (status-model.md §2.8).
+// Everything open a batch asked for, approved at once ([UI-pages] §2.8).
 export function proposalBulkApprovalRoute(batchId: string): string {
   return `${apiRoutes.requests}/batches/${encodeURIComponent(batchId)}/approve`;
 }
 
-// The verdicts on one iteration's defects, each its own permission (permissions.md §3).
+// The verdicts on one iteration's defects, each its own permission ([UI-pages] §3).
 export const verdictActions = ["accept", "deny", "revoke"] as const;
 export type VerdictAction = (typeof verdictActions)[number];
 
@@ -192,7 +192,7 @@ export function verdictRoute(iterationId: string, action: VerdictAction): string
 }
 
 // What may be done to an iteration from the Documents and Validations panes: each is its own
-// action, so the server checks each permission against the iteration's category (permissions.md
+// action, so the server checks each permission against the iteration's category ([UI-pages]
 // §3). Entering a page count runs the checks again; a recheck runs them over the record as the
 // catalog has it now.
 export const iterationActions = [

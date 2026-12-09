@@ -1,5 +1,5 @@
-// What is asked before changing a schedule (docs/demos/shared/page-tasks.js `editSchedule`,
-// `pause`; STATUS "Tasks"): the editor, with the plugin chosen once when the schedule is made,
+// What is asked before changing a schedule ([ENT-run] `editSchedule`,
+// `pause`; [ENT-run] "Tasks"): the editor, with the plugin chosen once when the schedule is made,
 // Repeat and its fields, what to do when the previous run is still going, and the next three runs
 // it will get; *Delete schedule…* from the editor, saying its runs stay; and Pause, with the
 // reason shown on the row so nobody resumes it too early.

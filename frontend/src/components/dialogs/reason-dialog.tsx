@@ -1,5 +1,5 @@
-// Kind B (component-interfaces.md §6.3): an action that is said to someone. What every reader of
-// the record is told, required whenever one can see it (view-rules.md §5.4), and an internal
+// Kind B ([UI-pages] §6.3): an action that is said to someone. What every reader of
+// the record is told, required whenever one can see it ([UI-pages] §5.4), and an internal
 // note only staff read, as the two texts of one reason. Fields a particular action needs (the
 // rule, the defects, the cause) come before the texts, and a line says whom it reaches.
 
@@ -17,7 +17,7 @@ export interface ReasonText {
   isRequired: boolean;
   placeholder?: string;
   // What it says until it is typed in, following the fields above it: Deny's text follows the
-  // defects picked (page-validation.js).
+  // defects picked ([UI-pages]).
   suggestion?: string;
 }
 

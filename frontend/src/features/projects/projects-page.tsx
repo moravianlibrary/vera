@@ -1,5 +1,5 @@
 // Shape: Board.
-// The Projects page (docs/demos/shared/page-projects.js index; STATUS "Projects"): few projects
+// The Projects page ([ENT-project] index; [ENT-project] "Projects"): few projects
 // run at once, so it is not master–detail but cards for the proposed and active (including
 // upcoming), with compact tables for the ended and rejected. Each populated category is a
 // remembered section unless it is the only one shown. A card or row opens its project.
@@ -74,7 +74,7 @@ const pagesColumn = (
   },
 });
 
-// Its intention's (projects.md §1.1).
+// Its intention's ([ENT-project] §1.1).
 const target = pagesColumn(
   "target",
   "projects:projectsPage.target",

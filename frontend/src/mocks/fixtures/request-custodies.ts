@@ -1,5 +1,5 @@
 // Request custodies and where the Custody plugins placed each open proposal, after
-// docs/demos/shared/vera-data.js (proposal-custody.md). Members come directly or through a
+// [UI-pages] ([UI-pages]). Members come directly or through a
 // group. A placement is the plugins' last answer, by the custody each matching rule picked; a
 // proposal not listed here is placed by `houseRuleOf`, the mock's stand-in for the jq rules.
 

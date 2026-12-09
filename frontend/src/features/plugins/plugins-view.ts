@@ -1,7 +1,7 @@
-// Plugins' state in its URL (docs/demos/shared/page-plugins.js; STATUS "Plugins"): the search,
+// Plugins' state in its URL ([PLG-model]; [PLG-model] "Plugins"): the search,
 // *Type* and *State* narrow the table, and `?i=` opens an instance in the drawer, `?impl=` an
 // implementation's contract. `?i=` is the parameter every other view links an instance with
-// (STATUS *Cross-page links land on the record*). The page holds every record already, so the
+// ([PLG-model] *Cross-page links land on the record*). The page holds every record already, so the
 // filter is applied here: an instance matches by its name, its implementation's or its
 // configuration; an implementation shows with the instances that match, or, with no *State*
 // picked, when its own name does, so one with no instance can still be found.

@@ -1,9 +1,9 @@
-// A view's filter on a phone (component-interfaces.md §3.2; filtering.md §3.3): the bar keeps
+// A view's filter on a phone ([UI-pages] §3.2; [UI-pages] §3.3): the bar keeps
 // the search and one Filter button counting what is set, and the rest opens as a sheet from the
 // bottom. Each field is a list of its values with their counts, the quick ones and those in use
 // open; each range is a section with the same editor as the bar's chip (range-filter.tsx). Every
 // pick applies at once, so the sheet only needs closing.
-// TODO(rrandiak): Back closes the sheet (navigation.md §3.1).
+// TODO(rrandiak): Back closes the sheet ([UI-pages] §3.1).
 
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";

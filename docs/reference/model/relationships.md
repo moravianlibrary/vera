@@ -3,6 +3,11 @@
 Every relationship between the [entities](entities.md), and the ones that deliberately do not
 exist. **Holder** is the side that stores the link, and changes when the link changes.
 
+#### REL-model-reference
+
+The reference model, including its relationships and values, describes the shipped application;
+code comments and other documents cite its rules rather than retained drafting notes.
+
 ```mermaid
 erDiagram
   USER }o--o{ GROUP : "member of"
@@ -25,6 +30,8 @@ erDiagram
   LIST }o--o| INTENTION : "generated with"
 
   USER ||--o{ REQUEST : "asks"
+  USER ||--o{ BATCH : "submits"
+  BATCH ||--|{ REQUEST : "holds"
   BATCH |o--|{ REQUEST : "holds"
   PROJECT |o--o{ REQUEST : "proposed into"
   REQUEST }o--o{ REQUEST_CUSTODY : "placed in"
@@ -34,6 +41,19 @@ erDiagram
   CATEGORY ||--o{ ITERATION : "classifies (leaf)"
   PROJECT |o--o{ ITERATION : "funds"
   LIST |o--o{ ITERATION : "schedules"
+  DOCUMENT ||--o{ ITERATION : "attempted as"
+  DOCUMENT ||--|| CATALOG_RECORD : "identifies"
+  CATALOG_RECORD ||--o{ CATALOG_MIRROR : "mirrored as"
+  PLUGIN_INSTANCE ||--o{ PLUGIN_CURSOR : "tracks"
+  HOOK ||--o{ HOOK_DELIVERY : "delivers"
+  HOOK_DELIVERY ||--o{ HOOK_ATTEMPT : "attempted as"
+  USER ||--o{ WATCHLIST : "owns"
+  WATCHLIST ||--o{ WATCHLIST_VIEWER : "shared with"
+  WATCHLIST ||--o{ WATCHLIST_ENTRY : "records"
+  RUN ||--o{ RUN_TARGET : "targets"
+  RUN ||--o{ RUN_FILE : "produces"
+  RUN ||--o{ RUN_LOG : "logs"
+  SYSTEM_ANNOUNCEMENT }o--|| USER : "set by"
 ```
 
 ## Access
@@ -48,6 +68,8 @@ erDiagram
 | User, Group | Project | M:N | the project's members |
 | Project | User (manager) | N:1 | the project; the creator until handed over |
 | User | Identity | 1:N | the identity, unique per instance and external id |
+| User | Watchlist | 1:N | the watchlist owner |
+| Watchlist | Viewer | 1:N | the audience entries for shared watchlists |
 
 ## Planning
 
@@ -75,6 +97,22 @@ erDiagram
 | Request | Batch | N:1 | the request; none for a single item |
 | Request | Project | N:1 | the request; optional |
 | Request | Iteration (follows) | N:1 | the request: a later ask follows the work already moving |
+| Document | Catalog record | N:1 | the document; catalog and optional unit identify it uniquely |
+| Catalog record | Catalog mirror entry | 1:N | the mirror rows, ordered per catalog instance |
+| Plugin instance | Cursor | 1:N | the plugin cursor, keyed by instance and cursor kind |
+| Hook | Delivery | 1:N | each delivery of an event to a hook |
+| Delivery | Attempt | 1:N | the attempt history, ordered per delivery |
+| Run | Target | 1:N | each item targeted by a run |
+| Run | File, log entry, error, item | 1:N | each retained artifact belongs to its run |
+| System announcement | User | N:1 | the administrator who last set it |
+
+## Additional work records
+
+Catalog mirror rows are keyed to catalog instances and may point to a VERA document; plugin
+cursors belong to their plugin instance. Hook deliveries belong to hooks and retain their
+attempt history. Watchlist audience rows connect a shared watchlist to roles or groups, while
+entries and baselines belong to the watchlist. Runs retain targets, files, logs, errors and
+items for their lifetime. The singleton system announcement records the user who set it.
 
 ## The rules
 

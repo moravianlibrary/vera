@@ -1,4 +1,4 @@
-// The steps of a stepped dialog in its head (component-interfaces.md §6.7): done ones ticked, the
+// The steps of a stepped dialog in its head ([UI-pages] §6.7): done ones ticked, the
 // current one filled, the rest numbered.
 
 import { Check } from "lucide-react";

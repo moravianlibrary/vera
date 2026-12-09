@@ -1,4 +1,4 @@
-// Generated once from docs/demos/shared/vera-data.js so the mock API serves the same coherent
+// Generated once from [ENT-access] so the mock API serves the same coherent
 // dataset the demos were designed against; edit by hand from here on. The demo's "today" is
 // 2026-06-25: list dates and relative observations were resolved against it. Date-only demo
 // values became 09:00 UTC.
@@ -582,9 +582,9 @@ export const groups: readonly AccessGroup[] = [
   },
 ];
 
-// How each person signs in and holds their roles (docs/demos/shared/vera-data.js `users`): roles
+// How each person signs in and holds their roles ([ENT-access] `users`): roles
 // set by hand, and those the Identity instances mapped at their last login, from a claim
-// (identity.md §4). Agents have no identity and hold what they were created with. Adam Kolář
+// ([ENT-access] §4). Agents have no identity and hold what they were created with. Adam Kolář
 // logged in through Local accounts, whose default role is none, and holds nothing yet.
 export interface UserAccess {
   readonly handRoleIds: readonly string[];

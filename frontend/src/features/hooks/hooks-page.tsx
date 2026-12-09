@@ -1,6 +1,6 @@
 // Shape: Master–detail.
 // Outbound Hooks: grouped master–detail, delivery attention, public preview and editor
-// (STATUS "Hooks"; docs/demos/shared/page-hooks.js). The selected hook lives at ?h=.
+// ([ENT-hook] "Hooks"; [ENT-hook]). The selected hook lives at ?h=.
 
 import type { Hook, HookDelivery, HookIndex, HookPreview } from "@vera/contract/hooks";
 import { hasPermission } from "@vera/domain/permissions";

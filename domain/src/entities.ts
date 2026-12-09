@@ -1,6 +1,6 @@
 // Domain entities as transport schemas, with the TypeScript types inferred from them.
 // The API layer parses every response through these, so the rest of the app works with trusted
-// values. Shapes follow docs/design/shared/entities/ (concepts, relationships, status-model):
+// values. Shapes follow [UI-pages] (concepts, relationships, status-model):
 // a document is the item, an iteration one attempt at it, a request one ask for it. The four
 // status axes stay separate; the displayed status is derived in ./status.ts, never stored here.
 
@@ -53,12 +53,12 @@ export const sessionSchema = z.object({
   grants: z.array(grantSchema),
   // Category custody, inherited downward; `custody`-scoped grants apply inside it.
   custodyCategoryIds: z.array(id),
-  // A group brings custody and project membership (permissions.md §1).
+  // A group brings custody and project membership ([UI-pages] §1).
   groupIds: z.array(id),
 });
 export type Session = z.infer<typeof sessionSchema>;
 
-// Who sees and decides a proposal before it has a category (proposal-custody.md): a name with
+// Who sees and decides a proposal before it has a category ([UI-pages]): a name with
 // members. Which proposals are in one is the Custody plugins' answer; what none placed is in the
 // one fallback.
 export const requestCustodySchema = z.object({
@@ -98,7 +98,7 @@ const projectBase = {
 };
 
 // Decision state is stored and final once decided; the period (upcoming, active, ended) is
-// derived from the dates (projects.md §1). It has no target: that is its intention's (§1.1).
+// derived from the dates ([UI-pages] §1). It has no target: that is its intention's (§1.1).
 export const projectSchema = z.discriminatedUnion("state", [
   z.object({ ...projectBase, state: z.literal("Proposed") }),
   z.object({ ...projectBase, state: z.literal("Approved"), priority: prioritySchema, ...actedBy }),
@@ -139,7 +139,7 @@ export const intentionFundingSchema = z.discriminatedUnion("kind", [
 export type IntentionFunding = z.infer<typeof intentionFundingSchema>;
 
 // A scope and an objective, never a container: an item counts towards every intention whose
-// scope it matches (intentions.md §3). With a target it has progress; without one it tracks the
+// scope it matches ([UI-pages] §3). With a target it has progress; without one it tracks the
 // mix. Every intention counts from a date, locked once created; a project's own intention counts
 // over the project's period, which the server reads from the project.
 export const intentionSchema = z.object({
@@ -174,7 +174,7 @@ export type Intention = z.infer<typeof intentionSchema>;
 export const repeatEverySchema = z.enum(["week", "month", "quarter"]);
 export type RepeatEvery = z.infer<typeof repeatEverySchema>;
 
-// A repeat makes one intention per period, each with its own window (intentions.md §3.3).
+// A repeat makes one intention per period, each with its own window ([UI-pages] §3.3).
 export const intentionTemplateSchema = z.object({
   id,
   description: z.string(),
@@ -197,7 +197,7 @@ export const intentionTemplateSchema = z.object({
 });
 export type IntentionTemplate = z.infer<typeof intentionTemplateSchema>;
 
-// What a list was generated with: provenance, never what it counts towards (intentions.md §5).
+// What a list was generated with: provenance, never what it counts towards ([UI-pages] §5).
 export const listGenerationSchema = z.object({
   intentionId: id,
   mixId: id.nullable().optional(),
@@ -248,7 +248,7 @@ export type Batch = z.infer<typeof batchSchema>;
 
 export const pageSourceSchema = z.object({
   source: z.enum(["manual", "catalog", "predictor"]),
-  // The highest tier with a value is the page count in use (document-properties.md §4).
+  // The highest tier with a value is the page count in use ([UI-pages] §4).
   tier: z.number().int(),
   value: z.number().int().nonnegative(),
   observedAt: timestamp,
@@ -268,7 +268,7 @@ export const registryStates = [
 export const registryStateSchema = z.enum(registryStates);
 export type RegistryState = z.infer<typeof registryStateSchema>;
 
-// Evidence from an external registry, not VERA state (registry-status.md).
+// Evidence from an external registry, not VERA state ([UI-pages]).
 export const registryRecordSchema = z.object({
   registry: z.string(),
   state: registryStateSchema,
@@ -296,7 +296,7 @@ export const documentCatalogStateSchema = z.discriminatedUnion("kind", [
 export type DocumentCatalogState = z.infer<typeof documentCatalogStateSchema>;
 
 // Identity is the catalog ID plus, for one part of a larger record, the unit
-// (document-identity.md).
+// ([UI-pages]).
 export const documentSchema = z.object({
   id,
   catalogId: z.string(),
@@ -343,7 +343,7 @@ export const restrictionSchema = z.object({
 });
 export type Restriction = z.infer<typeof restrictionSchema>;
 
-// TODO(rrandiak): the cause RecordGone (status-model.md §2.5, decided 2026-10-06) is set by the
+// TODO(rrandiak): the cause RecordGone ([UI-pages] §2.5, decided 2026-10-06) is set by the
 // catalog sync, not a person, so it waits for the sync and an actor that is not a user.
 export const cancellationSchema = z.object({
   cause: z.enum(["Decided", "NotDigitizable"]),
@@ -463,7 +463,7 @@ const requestBase = {
   approvalAfterCheck: z.object({ categoryId: id, priority: prioritySchema }).nullable().optional(),
 };
 
-// Proposal and addition are phases of a request, not other entities (concepts.md §Request).
+// Proposal and addition are phases of a request, not other entities ([UI-pages] §Request).
 export const requestSchema = z.discriminatedUnion("decision", [
   z.object({
     ...requestBase,
@@ -506,7 +506,7 @@ export type Decision = Request["decision"];
 
 // ---------------------------------------------------------------- history
 
-// Causes, never derivations (status-log.md). One log across entities.
+// Causes, never derivations ([UI-pages]). One log across entities.
 export const statusLogEntrySchema = z.lazy(() => eventEntrySchema);
 export type StatusLogEntry = z.infer<typeof statusLogEntrySchema>;
 
@@ -526,7 +526,7 @@ export const watchlistViewSchema = z.enum([
 ]);
 export type WatchlistView = z.infer<typeof watchlistViewSchema>;
 
-// Who sees a watchlist (filtering.md §4.5, decided 2026-10-06): its owner alone, everyone who
+// Who sees a watchlist ([UI-pages] §4.5, decided 2026-10-06): its owner alone, everyone who
 // opens the view, or the members of some groups and the holders of some roles (by hand or
 // mapped) as one union. Every audience stops at who may open the view. Only those who manage
 // shared watchlists set any audience but personal.

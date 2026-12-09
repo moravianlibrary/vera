@@ -1,6 +1,6 @@
 // Status, priority and registry badges in the palette's status tones. The staff and public vocabularies each
-// carry their own colours, so a public label never borrows an internal one (view-map.md §4).
-// Tones follow docs/demos/shared/vera-model.js.
+// carry their own colours, so a public label never borrows an internal one ([STAT-axes] §4).
+// Tones follow [STAT-axes]
 
 import type { RecordStatus } from "@vera/contract/documents";
 import type { Priority, Project, RegistryRecord, RegistryState } from "@vera/domain/entities";
@@ -125,7 +125,7 @@ interface StatusBadgeProps {
   className?: string;
 }
 
-// The precedence table's labels (status-model.md §4), then the requester's (view-map.md §4).
+// The precedence table's labels ([STAT-axes] §4), then the requester's ([STAT-axes] §4).
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const { t } = useTranslation("common");
   return (
@@ -169,7 +169,7 @@ export function PriorityBadge({ priority, className }: PriorityBadgeProps) {
   );
 }
 
-// Someone else's bookkeeping, in its own words where it has them (registry-status.md).
+// Someone else's bookkeeping, in its own words where it has them ([STAT-axes]).
 const registryTones = {
   CheckFailed: "red",
   NotFound: "slate",

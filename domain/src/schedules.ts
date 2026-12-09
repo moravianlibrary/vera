@@ -1,4 +1,4 @@
-// When something runs by itself (page-composition.md §5 *Tasks*; STATUS "Tasks"): a cadence, what
+// When something runs by itself ([UI-pages] §5 *Tasks*; [UI-pages] "Tasks"): a cadence, what
 // a run does when the previous one is still going, and the moments a cadence falls on. The server
 // and the editor's preview read the same rule, so the next runs a draft shows are the ones it
 // will get. Times are the library's own clock, as a person reads them on the wall.
@@ -12,7 +12,7 @@ export const clockTimeSchema = z
   .regex(/^([01]\d|2[0-3]):[0-5]\d$/, "A time such as 02:00");
 
 // Every 5 minutes is the shortest: anything that has to react faster is an event, and events are
-// Hooks (STATUS "Tasks").
+// Hooks ([UI-pages] "Tasks").
 export const shortestIntervalMinutes = 5;
 
 // Sunday is 0, as a JavaScript date counts. A month's day stops at 28, so every month has it.
@@ -36,7 +36,7 @@ export const cadenceSchema = z.discriminatedUnion("every", [
 export type Cadence = z.infer<typeof cadenceSchema>;
 export type CadenceKind = Cadence["every"];
 
-// What the schedule editor offers (STATUS "Tasks": every N min, every N hours, daily, weekly,
+// What the schedule editor offers ([UI-pages] "Tasks": every N min, every N hours, daily, weekly,
 // monthly).
 export const editableCadenceKinds = ["minutes", "hours", "day", "week", "month"] as const;
 export type EditableCadenceKind = (typeof editableCadenceKinds)[number];
@@ -47,7 +47,7 @@ export const overlaps = ["skip", "wait"] as const;
 export const overlapSchema = z.enum(overlaps);
 export type Overlap = z.infer<typeof overlapSchema>;
 
-// The plugin kinds that can run by themselves (plugins.md §2.4, ON_SCHEDULE); an input, a list
+// The plugin kinds that can run by themselves ([UI-pages] §2.4, ON_SCHEDULE); an input, a list
 // generator or a link runs only while somebody uses it.
 export const schedulableKinds = [
   "CatalogAdapter",
@@ -60,7 +60,7 @@ export const schedulableKinds = [
 ] as const;
 
 // An intention repeat makes the next occurrence as its period starts: Monday, the 1st, or the
-// first day of a quarter, at midnight (intentions.md §3.3).
+// first day of a quarter, at midnight ([UI-pages] §3.3).
 export function repeatCadenceOf(every: RepeatEvery): Cadence {
   switch (every) {
     case "week":

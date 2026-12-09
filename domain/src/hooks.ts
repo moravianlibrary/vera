@@ -1,5 +1,5 @@
 // Pure timing rules for Hooks' quiet wait, hard deadline and retry spacing
-// (STATUS "Hooks"; plugins.md §4.12).
+// ([ENT-hook] "Hooks"; [ENT-hook] §4.12).
 
 export interface HookBatch {
   readonly waitMinutes: number;

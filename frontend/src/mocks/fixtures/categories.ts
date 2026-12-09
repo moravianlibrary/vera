@@ -1,4 +1,4 @@
-// Generated once from docs/demos/shared/vera-data.js so the mock API serves the same coherent
+// Generated once from [ENT-category] so the mock API serves the same coherent
 // dataset the demos were designed against; edit by hand from here on. The demo's "today" is
 // 2026-06-25: list dates and relative observations were resolved against it. Date-only demo
 // values became 09:00 UTC.

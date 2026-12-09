@@ -1,5 +1,5 @@
 // The propose dialog's ways in beyond typing, pasting and a file (ACT-ways-in;
-// docs/demos/shared/page-documents.js `wayPanel`). Catalog search over the catalogs that can be
+// [ENT-document] `wayPanel`). Catalog search over the catalogs that can be
 // searched, and below it the record link or ID for any catalog (a link already copied needs no
 // search). Barcode scanning is
 // continuous: a hardware scanner types the code and presses Enter, so a focused field that adds

@@ -1,7 +1,7 @@
 // What the server does for Digitization Lists: keep the lists to the caller's reach, work out
 // each one's state and counts from its dates and members, gather the pool a list draws from with
 // what review still holds back, and save what the editor built. Saving writes the members'
-// progress as the list's start says (flows.md L1, L2): a real server derives it on read.
+// progress as the list's start says ([ENT-list] L1, L2): a real server derives it on read.
 
 import { parseDocumentSearchParams } from "@vera/contract/documents";
 import { newId } from "@vera/contract/ids";
@@ -251,7 +251,7 @@ export function itemOf(iteration: Iteration): ListItem | null {
   };
 }
 
-// Highest priority first, then the oldest ask: the reference generator's order (intentions.md
+// Highest priority first, then the oldest ask: the reference generator's order ([ENT-list]
 // §4.2), so a hand-built list reads the same way.
 export function byPriorityThenAge(first: ListItem, second: ListItem): number {
   const rankOf = (item: ListItem) => priorities.indexOf(item.iteration.priority);
@@ -435,7 +435,7 @@ export function queryPool(
 
 // ---------------------------------------------------------------- saving
 
-// Creates a list from the editor's draft (flows.md L1, L2).
+// Creates a list from the editor's draft ([ENT-list] L1, L2).
 export function createList(session: Session, draft: ListDraft): Outcome<ListDetail> {
   if (!hasPermission(session, "list.create")) {
     return { refusal: { status: 403, message: "You may not create lists" } };
@@ -508,7 +508,7 @@ export function createList(session: Session, draft: ListDraft): Outcome<ListDeta
 }
 
 // Saves the editor's draft over a list: name, dates, target and the whole set of members. Taking
-// one off returns it to the pool, with no reason (flows.md L9).
+// one off returns it to the pool, with no reason ([ENT-list] L9).
 export function saveList(session: Session, listId: string, draft: ListDraft): Outcome<ListDetail> {
   if (!hasPermission(session, "list.edit")) {
     return { refusal: { status: 403, message: "You may not edit lists" } };
@@ -801,7 +801,7 @@ export function previewMarkDone(session: Session, listId: string): Outcome<MarkD
   };
 }
 
-// Done is an act (flows.md L14): every open member moves to Digitized, and the list's dates are
+// Done is an act ([ENT-list] L14): every open member moves to Digitized, and the list's dates are
 // fixed from then on.
 export function markListDone(session: Session, listId: string): Outcome<ListDetail> {
   const found = runningList(session, listId);
@@ -879,7 +879,7 @@ export function previewDeletion(session: Session, listId: string): Outcome<Delet
   };
 }
 
-// Lists are deleted, not cancelled (flows.md L15): no reason, and each member's history keeps
+// Lists are deleted, not cancelled ([ENT-list] L15): no reason, and each member's history keeps
 // that it was listed, by the list's name.
 export function deleteList(session: Session, listId: string): Outcome<null> {
   const found = actionableList(session, listId, "list.delete");
@@ -911,7 +911,7 @@ export function deleteList(session: Session, listId: string): Outcome<null> {
   return { value: null };
 }
 
-// It stays on the list, marked, with a message every asker reads (flows.md L13); Done does not
+// It stays on the list, marked, with a message every asker reads ([ENT-list] L13); Done does not
 // move it, and Resume in Documents brings it back to Ready.
 export function markNotDigitizable(
   session: Session,

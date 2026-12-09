@@ -5,7 +5,7 @@
 // filter stays relative, or two days; a count offers the field's presets (Pages: under 100 up to
 // 1,000 and more), plain ranges, or two ends. Every tier edits it, the phone in
 // its filter sheet (filter-sheet.tsx) through the same editor.
-// TODO(rrandiak): the rest of filtering.md §3.3 — *not*, *empty* and fields reached through
+// TODO(rrandiak): the rest of [UI-pages] §3.3 — *not*, *empty* and fields reached through
 // another record.
 
 import type { DayPreset, DayRange, ValueRange } from "@vera/domain/value-range";

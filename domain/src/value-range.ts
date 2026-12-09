@@ -1,5 +1,5 @@
 // A range over a field's values, for the filters that need more than equality: Pages and Asked
-// (filtering.md §2). Either end may be open and both are inclusive. In a URL it is written
+// ([UI-pages] §2). Either end may be open and both are inclusive. In a URL it is written
 // `from..to`, `from..` or `..to`, so `pages=1000..` and `asked=2026-06-01..2026-06-30`; a range
 // of days may instead be a preset, `asked=last-7-days`.
 

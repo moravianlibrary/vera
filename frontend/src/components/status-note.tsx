@@ -1,5 +1,5 @@
 // The reason beside a status as a toned strip, "{title}: {text}", above a record's facts
-// (docs/demos/shared/vera.css § status footnote). Only something worth stopping for gets one.
+// ([STAT-axes] § status footnote). Only something worth stopping for gets one.
 
 import type { ReactNode } from "react";
 import type { NoteTone } from "@/lib/status-notes";

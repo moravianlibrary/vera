@@ -1,9 +1,9 @@
 // Watchlists the emulated users start with, so the Documents, Requests and Validations tabs have
-// something to show. Validations seeds Page counts and Denied in review (docs/demos/STATUS.md), and
+// something to show. Validations seeds Page counts and Denied in review ([ENT-list]), and
 // Review needed, the queue it opens on in the demo.
 // Written by hand; the demos keep none. Filters are in the URL form of each view. The shared
 // ones were saved by the administrator (u3): most for everyone who opens their view, Periodicals
-// for the Periodicals Curators group and Page counts for the curator role (filtering.md §4.5).
+// for the Periodicals Curators group and Page counts for the curator role ([ENT-list] §4.5).
 
 import type { WatchlistAudience, WatchlistView } from "@vera/domain/entities";
 import type { StoredWatchlist } from "@/mocks/database";

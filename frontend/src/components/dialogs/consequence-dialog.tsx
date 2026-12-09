@@ -1,4 +1,4 @@
-// Kind A (component-interfaces.md §6.2): "Delete X?" and what happens if you do, as the server's
+// Kind A ([UI-pages] §6.2): "Delete X?" and what happens if you do, as the server's
 // dry run counts it, never as the client works it out. No reason is asked for.
 
 import { useState } from "react";

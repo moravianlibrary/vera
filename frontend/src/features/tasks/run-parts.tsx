@@ -1,4 +1,4 @@
-// A run as Tasks shows it (docs/demos/shared/page-tasks.js `runCard`, `historyTable`): its state
+// A run as Tasks shows it ([ENT-run] `runCard`, `historyTable`): its state
 // badge, what started it, what it changed, a running run's card with its progress, and the
 // finished table's columns per tier, with a failed run's red line under its row. Who started a
 // run is named through the reference data; VERA itself starts schedules and repeats.
@@ -239,7 +239,7 @@ interface RunColumnsOptions {
   onOpen: (runId: string) => void;
 }
 
-// The demo's columns per tier (component-interfaces.md §2.4): the large table gives the plugin
+// The demo's columns per tier ([ENT-run] §2.4): the large table gives the plugin
 // and the state their own columns; narrower ones fold them into the first and last cells.
 export function runColumns({
   asOf,

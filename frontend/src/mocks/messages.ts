@@ -1,4 +1,4 @@
-// What the server does for *Message…* (messaging.md): offers the enabled Message instances in
+// What the server does for *Message…* ([UI-pages]): offers the enabled Message instances in
 // their order, resolves who a message about a record goes to (MSG-recipients) and lets each
 // instance say whom it can reach and where it hands off to (§2). It keeps nothing: a redirect
 // is not logged, since VERA cannot know it was sent (§4). A record the caller cannot see is not

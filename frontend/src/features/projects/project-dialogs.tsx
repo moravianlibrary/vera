@@ -1,9 +1,9 @@
-// What is done to a project (projects.md §2–§3; flows.md PJ1–PJ6, D11, D12; page-projects.js
+// What is done to a project ([ENT-project] §2–§3; [ENT-project] PJ1–PJ6, D11, D12; [ENT-project]
 // modals). One editor starts and edits it; the manager and the members are their own act. The
 // decision is said before it is made, from the server's dry run: approving picks the priority
 // and lists what it approves and the copies it skips; rejecting asks a reason every member reads
 // and says what stays with other askers. Deleting is offered only while nothing was proposed.
-// TODO(rrandiak): the Members dialog moves onto PickerDialog (component-interfaces.md §6.6) once
+// TODO(rrandiak): the Members dialog moves onto PickerDialog ([ENT-project] §6.6) once
 // User management builds it (plan.md step 9).
 
 import { useQuery } from "@tanstack/react-query";
@@ -96,7 +96,7 @@ interface ProjectFormDialogProps {
 }
 
 // A new project is an empty one; the manager is not here, since handing over is a members act
-// (projects.md §3). The target is its intention's, made with it; new dates move that intention's
+// ([ENT-project] §3). The target is its intention's, made with it; new dates move that intention's
 // window, and the form shows what that does to its figures before saving (§1.1).
 export function ProjectFormDialog({ isOpen, onClose, row, onSaved }: ProjectFormDialogProps) {
   const { t } = useTranslation("projects");
@@ -142,7 +142,7 @@ export function ProjectFormDialog({ isOpen, onClose, row, onSaved }: ProjectForm
         return result;
       }}
       // A grant can be extended, so an approved project's dates and target still change; its
-      // pace follows (flows.md PJ6).
+      // pace follows ([ENT-project] PJ6).
       warningOf={(values) => {
         if (row === null || project === null || project.state !== "Approved") {
           return null;
@@ -209,7 +209,7 @@ export function ProjectFormDialog({ isOpen, onClose, row, onSaved }: ProjectForm
 }
 
 // New dates move its intention's window and recount it: said before saving, from the server
-// (intentions.md §3.4).
+// ([ENT-project] §3.4).
 function FiguresChange({ row, values }: { row: ProjectRow; values: ProjectForm }) {
   const { t } = useTranslation("projects");
   const parsed = projectFormSchemaOf(t).safeParse(values);
@@ -267,7 +267,7 @@ interface MembersState {
 }
 
 // The whole set at once. The manager is always a member; handing over keeps the old one a member
-// until removed, and a removed member's proposals stay in the project (flows.md PJ2, PJ4).
+// until removed, and a removed member's proposals stay in the project ([ENT-project] PJ2, PJ4).
 export function MembersDialog({ isOpen, onClose, row }: MembersDialogProps) {
   const { t, i18n } = useTranslation("projects");
   const id = useId();
@@ -489,7 +489,7 @@ const approvalFormSchema = z.object({ priority: prioritySchema });
 type ApprovalForm = z.infer<typeof approvalFormSchema>;
 
 // Approving picks the priority, set once; it approves what is pending at that moment but the
-// copies, which are decided on their own as rescans (flows.md D11).
+// copies, which are decided on their own as rescans ([ENT-project] D11).
 export function ApproveDialog({ isOpen, onClose, row }: DecisionDialogProps) {
   const { t } = useTranslation("projects");
   const id = useId();
@@ -570,7 +570,7 @@ export function ApproveDialog({ isOpen, onClose, row }: DecisionDialogProps) {
   );
 }
 
-// Only the project's own asks are rejected; a document others asked for stays theirs (flows.md
+// Only the project's own asks are rejected; a document others asked for stays theirs ([ENT-project]
 // D12).
 export function RejectDialog({ isOpen, onClose, row }: DecisionDialogProps) {
   const { t } = useTranslation("projects");
@@ -633,7 +633,7 @@ interface DeleteDialogProps {
 }
 
 // Offered only while nothing was proposed into it, so nothing depends on it; anything else is
-// history and stays (projects.md §3).
+// history and stays ([ENT-project] §3).
 export function DeleteProjectDialog({ isOpen, onClose, row, onDeleted }: DeleteDialogProps) {
   const { t } = useTranslation("projects");
   const { project } = row;

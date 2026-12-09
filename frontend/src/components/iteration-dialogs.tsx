@@ -1,5 +1,5 @@
-// The form dialogs that change an iteration from more than one pane (component-interfaces.md
-// §6.4): Reclassify (More ▾ in Documents and Validations, flows.md V13). Each runs its own endpoint, says a
+// The form dialogs that change an iteration from more than one pane ([UI-pages]
+// §6.4): Reclassify (More ▾ in Documents and Validations, [UI-pages] V13). Each runs its own endpoint, says a
 // refusal in the dialog and refetches what the caller names, since each view shows the change in
 // its own lists.
 

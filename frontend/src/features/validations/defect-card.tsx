@@ -1,4 +1,4 @@
-// One defect in the Validations pane (component-interfaces.md §4.5, page-validation.js
+// One defect in the Validations pane ([STAT-validation] §4.5, [STAT-validation]
 // defectHTML): what the plugin found, in its internal words and in what askers read. Nothing is
 // corrected here: a defect is repaired in the catalog and picked up by Recheck. The page count is
 // the one exception (decided 2026-10-06): it is entered here, and entering it runs the checks

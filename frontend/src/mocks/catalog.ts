@@ -8,7 +8,7 @@ import type { CatalogRecord } from "@/mocks/fixtures/catalog";
 import { catalogAdapter, catalogRecords, catalogRepairs } from "@/mocks/fixtures/catalog";
 
 // Where the record opens in the library's catalog, for a curator to repair it there: the catalog
-// adapter's toLink (plugins.md §4.1), null when it gives none.
+// adapter's toLink ([UI-pages] §4.1), null when it gives none.
 export function catalogLinkOf(catalogId: string): string | null {
   return catalogAdapter.toLink?.(catalogId) ?? null;
 }
@@ -23,7 +23,7 @@ export function knownCatalogRecords(): CatalogRecord[] {
 }
 
 // The document VERA holds for a catalog ID and unit, which together are unique
-// (document-identity.md).
+// ([UI-pages]).
 export function findDocumentByIdentity(catalogId: string, unit: string | null): Document | null {
   return (
     database.documents.find(
@@ -33,7 +33,7 @@ export function findDocumentByIdentity(catalogId: string, unit: string | null): 
 }
 
 // What kind of unit a value is, by its shape: a barcode and a volume number are recognisable, a
-// volume name is anything else (document-identity.md, Unit ID forms).
+// volume name is anything else ([UI-pages], Unit ID forms).
 export function unitTypeOf(unit: string): NonNullable<Document["unit"]>["type"] {
   if (/^MZK-\d{4}-\d{6}$/.test(unit)) {
     return "barcode";

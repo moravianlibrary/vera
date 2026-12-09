@@ -1,5 +1,5 @@
-// What the server does for Schedules (page-composition.md §5 *Tasks*; STATUS "Tasks";
-// permissions.md §3): with `task.read`, every plugin schedule and then the intention repeats,
+// What the server does for Schedules ([UI-pages] §5 *Tasks*; [UI-pages] "Tasks";
+// [UI-pages] §3): with `task.read`, every plugin schedule and then the intention repeats,
 // each with its last run, its next and the runs it makes over the timeline's window. Making,
 // editing, pausing, resuming and deleting a schedule is `task.schedule`'s; *Run now* is
 // `plugin.run`'s and leaves the schedule as it was. A repeat is listed, never changed here.

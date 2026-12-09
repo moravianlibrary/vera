@@ -1,5 +1,5 @@
 // The document read model: one row per document, with every attempt and every ask behind it.
-// Earlier iterations live in the record, never as extra rows (view-map.md §2.1). A document
+// Earlier iterations live in the record, never as extra rows ([ENT-document] §2.1). A document
 // with no iteration is shown through its requests until one is approved and ingested.
 
 import { z } from "zod";
@@ -18,7 +18,7 @@ import type { DisplayStatus, PublicStatus } from "./status";
 import { decisionStatusOf, iterationStatusOf, publicStatusOf } from "./status";
 
 // Who reads a record: staff in the internal vocabulary, a requester in the public one, about
-// their own asks only (view-map.md §4).
+// their own asks only ([ENT-document] §4).
 export const audienceSchema = z.enum(["staff", "public"]);
 export type Audience = z.infer<typeof audienceSchema>;
 
@@ -204,7 +204,7 @@ export function additionStateOf(record: DocumentRecord): AdditionState | null {
 
 // ---------------------------------------------------------------- catalog facts
 
-// The highest tier that has a value wins (document-properties.md §4).
+// The highest tier that has a value wins ([ENT-document] §4).
 export function effectivePageCount(document: Document): PageSource | null {
   return document.pageSources.toSorted((first, second) => second.tier - first.tier)[0] ?? null;
 }

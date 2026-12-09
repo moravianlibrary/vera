@@ -1,4 +1,4 @@
-// What a category tree's rows can carry and how they are named (STATUS "Categories"): the three
+// What a category tree's rows can carry and how they are named ([UI-pages] "Categories"): the three
 // that read a mix, and the three that count what a subtree holds. A page offers the ones it has:
 // Categories all six with Overall's mix and the counts alone without it, an intention's Mix the
 // three of the mix. The pick is remembered per viewer and falls back to the first one offered.

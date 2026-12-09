@@ -1,7 +1,7 @@
 // The strip over a list: what it counts, and how its rows may be grouped
-// (component-interfaces.md §2.2). It sticks to the top of the list's scroll box; the table
+// ([ENT-list] §2.2). It sticks to the top of the list's scroll box; the table
 // header sticks under it, so it keeps its height of 2.5rem.
-// Acts over the picked rows sit after the count (view-rules.md §1.2).
+// Acts over the picked rows sit after the count ([ENT-list] §1.2).
 
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";

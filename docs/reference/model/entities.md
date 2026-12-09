@@ -4,6 +4,9 @@ What each thing in VERA is, who it is for, and the facts it holds. How they conn
 [relationships](relationships.md); what states they pass through is in the
 [lifecycles](../lifecycles/).
 
+Machine values, their Czech and English labels, and their meanings are listed in
+[values](values.md).
+
 > VERA decides **what gets digitized next**, and keeps track of why.
 
 ## Work

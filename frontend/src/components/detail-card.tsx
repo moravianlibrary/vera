@@ -1,4 +1,4 @@
-// The parts a record's detail pane is built from (docs/demos/shared/vera.css § cards inside a
+// The parts a record's detail pane is built from ([UI-pages] § cards inside a
 // pane): stat tiles across the top, cards with a small uppercase title and an optional action,
 // facts as label and value pairs, rows that read across with their date or badge on the right,
 // and the fine print under them. Two columns of facts and three of tiles where the pane has the

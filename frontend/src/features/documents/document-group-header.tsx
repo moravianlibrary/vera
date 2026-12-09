@@ -1,4 +1,4 @@
-// The header over a group of Documents rows (docs/demos/shared/page-documents.js, byBatch and
+// The header over a group of Documents rows ([ENT-document], byBatch and
 // byProject), on the shared GroupHeader frame. A batch says when and by whom it came in and how
 // far adding it got (decided 2026-10-06: each document counted once, by the status its row
 // shows, so a retry or a new batch does not read as all added, what a gate holds does not read

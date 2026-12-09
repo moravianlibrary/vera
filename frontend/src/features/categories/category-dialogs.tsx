@@ -1,5 +1,5 @@
-// What is done to the tree from the Categories pane (docs/demos/shared/page-categories.js
-// `grantCustody`, `editCategory`, `newChild`, `del`; permissions.md §3, Categories; intentions.md
+// What is done to the tree from the Categories pane ([ENT-category]
+// `grantCustody`, `editCategory`, `newChild`, `del`; [ENT-category] §3, Categories; [ENT-category]
 // §1.1.1, §1.2): the custody set granted on a category, written whole; a new category, or one
 // renamed or moved; and deleting an empty leaf, with what it leaves behind as the server counts it.
 // Nothing here edits a mix: a category entering a set has no share there, and one leaving it
@@ -73,9 +73,9 @@ interface CustodyDialogProps {
   onSaved: (notice: CategoryNotice) => void;
 }
 
-// Groups and people, the whole set (component-interfaces.md §6.5). It makes them responsible for
+// Groups and people, the whole set ([ENT-category] §6.5). It makes them responsible for
 // the subtree; what they may do there is their role. At `custody` a curator grants only inside
-// their own subtree (permissions.md §3), which is the only place the action is offered.
+// their own subtree ([ENT-category] §3), which is the only place the action is offered.
 export function CustodyDialog({
   isOpen,
   onClose,

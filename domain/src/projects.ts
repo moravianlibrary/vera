@@ -1,4 +1,4 @@
-// What is worked out about a project rather than stored (projects.md §1): its period, from the
+// What is worked out about a project rather than stored ([ENT-project] §1): its period, from the
 // dates and today. The decision is stored and never mixes with the period. A project has no
 // target or pace of its own: those are its intention's (§1.1, `domain/intentions.ts`).
 
@@ -40,7 +40,7 @@ export function daysUntil(calendarDate: string, today: string): number {
   return Math.round((millisecondsOf(calendarDate) - millisecondsOf(today)) / dayInMilliseconds);
 }
 
-// Members directly or through a group; the manager is always one (projects.md §3).
+// Members directly or through a group; the manager is always one ([ENT-project] §3).
 export function isProjectMember(
   project: Pick<Project, "managerId" | "memberIds" | "memberGroupIds">,
   userId: string,

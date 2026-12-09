@@ -1,4 +1,4 @@
-// One run in the drawer (docs/demos/shared/page-tasks.js `openRun`): its state and how far it is,
+// One run in the drawer ([ENT-run] `openRun`): its state and how far it is,
 // why it failed or was skipped, what ran and what started it, what it changed, its items (All or
 // only the Errors), its log, and *Cancel…*, *Run again* and *Download log*. A link to its
 // schedule is for `task.read`, who sees Schedules; to its plugin for `plugin.read`.

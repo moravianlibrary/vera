@@ -1,4 +1,4 @@
-// What is asked before acting on runs (docs/demos/shared/page-tasks.js `cancel`, `retention`):
+// What is asked before acting on runs ([ENT-run] `cancel`, `retention`):
 // cancelling a run says where it stands and what stops, from the run as the server last counted
 // it; how long runs are kept is two numbers, failed and cancelled ones at least as long as the
 // rest. Running a run again asks nothing: the old run stays as it was.

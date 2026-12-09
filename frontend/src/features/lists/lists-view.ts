@@ -47,7 +47,7 @@ export const listsView: ViewDefinition<ListQuery> = {
 
 // ---------------------------------------------------------------- generating from an intention
 
-// What a new list opens with when an intention's card starts it (intentions.md §4.4):
+// What a new list opens with when an intention's card starts it ([ENT-list] §4.4):
 // `/lists/new?generate&shape=i8&pages=3000&alloc=c21:1650,"00000005-0000-7000-8000-000000000022":1350`. The Generate dialog opens
 // at once, shaped by that intention, with the pages; a correcting run's allocation fixes them.
 export interface GenerationStart {

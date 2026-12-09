@@ -1,4 +1,4 @@
-// One iteration beside the Documents Validations list (page-validation.js render): a note on what
+// One iteration beside the Documents Validations list ([STAT-validation] render): a note on what
 // holds it, the facts, then the cards. One Defects card holds every finding in sections divided
 // by a rule (decided 2026-10-06): outstanding, D \ A, with Accept, Deny… and Recheck; denied, the
 // ones ruled substantial, which lapse once gone; accepted, with who and when, and Revoke. Nothing

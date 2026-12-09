@@ -2,7 +2,7 @@
 // reclassify it, set where its scan is available, enter its
 // page count, run the checks again over the record as the catalog has it now, cancel it and resume
 // it (ACT-cancel, ACT-resume), and overrule its restriction (ACT-overrule). Each is its own
-// permission, scoped by the iteration's category (permissions.md §3), and the server checks it
+// permission, scoped by the iteration's category ([UI-pages] §3), and the server checks it
 // again; a pane only leaves out what the caller may not do.
 
 import { prioritySchema, progressSchema, publicationLinkSchema } from "@vera/domain/entities";
@@ -13,7 +13,7 @@ const idValueSchema = z.uuid();
 
 // ---------------------------------------------------------------- reclassify
 
-// Category and priority after approval, before the scan exists (flows.md V13).
+// Category and priority after approval, before the scan exists ([UI-pages] V13).
 export const reclassificationSchema = z.object({
   categoryId: idValueSchema,
   priority: prioritySchema,
@@ -51,7 +51,7 @@ export type PublicationResult = z.infer<typeof publicationResultSchema>;
 // ---------------------------------------------------------------- page count and recheck
 
 // A page count someone counted: the manual source, above the catalog and the predictor
-// (document-properties.md §4). The one value entered in VERA; entering it runs the checks again.
+// ([UI-pages] §4). The one value entered in VERA; entering it runs the checks again.
 // Every other defect is repaired in the catalog and picked up by a recheck (decided 2026-10-06).
 export const pageCountSchema = z
   .object({
@@ -78,7 +78,7 @@ export type RecheckResult = z.infer<typeof recheckResultSchema>;
 
 // ---------------------------------------------------------------- cancel
 
-// Held at the gate rather than moved; every asker reads why (component-interfaces.md §6.3).
+// Held at the gate rather than moved; every asker reads why ([UI-pages] §6.3).
 export const cancellationRequestSchema = z.object({
   publicText: z.string().trim().min(1),
   internalText: z.string().trim().min(1).nullable(),

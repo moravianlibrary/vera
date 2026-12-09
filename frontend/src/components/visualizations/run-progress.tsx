@@ -1,4 +1,4 @@
-// How far a run has got (component-interfaces.md §5 RunProgress; navigation.md §6): a bar, and
+// How far a run has got ([UI-pages] §5 RunProgress; [UI-pages] §6): a bar, and
 // under it the count, the errors so far and the time left, on a running card; the bar alone
 // under the name in the sidebar's panel, where progress is the whole message. The numbers are
 // the server's.

@@ -1,5 +1,5 @@
 // The counting rules for intentions, in one place because Intentions, Lists and Projects must
-// agree (intentions.md §3, §6; docs/demos/shared/vera-data.js `intentionCount`, `shareWithin`).
+// agree ([ENT-intention] §3, §6; [ENT-intention] `intentionCount`, `shareWithin`).
 // Nothing is attached: an item counts towards every intention whose funding and category scope
 // it matches. Planned is what sits on a list that still exists and starts in the window;
 // delivered is the part of it digitized in the window, plan completion; output is everything
@@ -29,7 +29,7 @@ export const anyProjectFundingFilterValue = "__project_funding__";
 export const noProjectFundingFilterValue = "__no_project_funding__";
 
 // On pace or behind while it runs, met or short once ended, and a target already covered by what
-// is planned. Projects shows its own intention's (projects.md §1.1).
+// is planned. Projects shows its own intention's ([ENT-intention] §1.1).
 export const targetVerdicts = [
   "onPace",
   "behindPace",
@@ -248,7 +248,7 @@ export function pagesPerWeekNeededOf({
 }
 
 // What a behind-pace target is short of an even pace on lists, in tens: what a catch-up
-// Generate is pre-filled with (STATUS, *A behind-pace target gets a catch-up Generate*).
+// Generate is pre-filled with ([ENT-intention], *A behind-pace target gets a catch-up Generate*).
 export function catchUpPagesOf(input: TargetInput): number | null {
   const target = input.intention.targetPages;
   const timeElapsed = intentionTimeElapsedOf(input.intention, input.today);
@@ -262,7 +262,7 @@ export function catchUpPagesOf(input: TargetInput): number | null {
 // ---------------------------------------------------------------- who may
 
 // `intention.read@project` and `.edit@project` reach an intention a project the person is on
-// funds; any other only `any` reaches (permissions.md §3).
+// funds; any other only `any` reaches ([ENT-intention] §3).
 export function scopeOfIntention(
   intention: Pick<Intention, "funding">,
   projects: readonly Project[],
@@ -518,7 +518,7 @@ export interface Correction {
   readonly isCut: boolean;
 }
 
-// The allocation that brings output back towards the mix (STATUS "Intentions"): each category
+// The allocation that brings output back towards the mix ([ENT-intention] "Intentions"): each category
 // gets what it lacks against its share of the output plus the new pages; gaps over the pages are
 // cut in proportion, and pages left over follow the shares. A category with no share gets none.
 export function correctionOf({
@@ -599,7 +599,7 @@ export interface ListMixRow {
   readonly goalPages: number | null;
 }
 
-// A list's fill read against one intention's mix, inside its scope (page-lists.js `mixOf`).
+// A list's fill read against one intention's mix, inside its scope ([ENT-intention] `mixOf`).
 export function listMixOf(
   intention: Pick<Intention, "scopeCategoryId">,
   distribution: Pick<Distribution, "shares">,

@@ -1,5 +1,5 @@
-// Propose: one dialog holding one list of items (view-map.md §1, propose;
-// docs/demos/shared/page-documents.js § propose). Items come in by any of the ways in, mixed
+// Propose: one dialog holding one list of items ([ENT-document] §1, propose;
+// [ENT-document] § propose). Items come in by any of the ways in, mixed
 // freely: typed, found by a catalog search or a record link, pasted, from a file, scanned or
 // read from a photo, each way there only while its plugin is enabled (ACT-ways-in). Each is
 // checked as it lands, so every row already says what submitting will do: propose it, ask for

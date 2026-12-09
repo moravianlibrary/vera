@@ -1,6 +1,6 @@
-// What User management changes, besides a role (view-catalog.md *User management*; docs/demos/
-// shared/page-access.js `userRoles`, `userGroups`, `linkIdentity`, `newLocal`, `editGroup`,
-// `groupMembers`, `editCust`, `custMembersModal`, `delCust`; component-interfaces.md §6.6). A
+// What User management changes, besides a role ([ENT-access] *User management*; [ENT-access]/
+// shared/[ENT-access] `userRoles`, `userGroups`, `linkIdentity`, `newLocal`, `editGroup`,
+// `groupMembers`, `editCust`, `custMembersModal`, `delCust`; [ENT-access] §6.6). A
 // person's roles by hand, mapped ones said beside and left to the provider; their groups, each
 // with what it gives; another identity for the same person; a local account for somebody with no
 // institutional one. A group's name and members, with what each member added gets, never a

@@ -8,6 +8,10 @@ All notable changes to this project are documented here.
 
 - A guide to writing a plugin, with a webhook delivery channel as its worked example.
 
+### Changed
+
+- The reference keeps the model's relationships and enumerations; the drafting material is removed.
+
 ### Fixed
 
 - The Access stream keeps every request again and has its own HyperDX source; traces no longer hold idle polls and probes, and a browser trace continues into the backend.

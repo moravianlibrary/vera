@@ -1,4 +1,4 @@
-// What a curator does in the Validations pane (page-validation.js decideCard, acceptedCard,
+// What a curator does in the Validations pane ([STAT-validation] decideCard, acceptedCard,
 // moreMenu and forbiddenPane). The verdicts: Accept takes the defects picked, all of them to
 // begin with, with an optional note; Deny… picks which are substantial and the text every asker
 // reads follows the pick; Revoke takes the acceptances back. Recheck sits beside them: the

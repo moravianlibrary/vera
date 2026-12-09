@@ -1,4 +1,4 @@
-// What the server does for watchlists (filtering.md §4.5, §5): show each caller their own and the
+// What the server does for watchlists ([ENT-list] §4.5, §5): show each caller their own and the
 // shared ones whose audience reaches them, which stops at who may open the view and, on Documents,
 // at staff, since a shared lens is drawn over the staff vocabulary; let only those who manage
 // shared watchlists share or change a shared one; keep each person's own row for every watchlist

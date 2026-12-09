@@ -1,4 +1,4 @@
-// What is done to a digitization list from its pane (page-lists.js browse; flows.md L12–L16).
+// What is done to a digitization list from its pane ([ENT-list] browse; [ENT-list] L12–L16).
 // *Mark Done…* while it runs, primary once it has ended: every open member moves to Digitized,
 // as the server's dry run counts it first. *Start now…* on a Planned list moves its start date to
 // today (ACT-list-start, LC-LIST-start-now). *Delete…* in More ▾, never on a Done list: no reason,
@@ -82,7 +82,7 @@ export function useListActions({ detail, session, onDeleted }: ListActionsOption
     refusalTexts: listRefusalTextsOf(t),
   });
 
-  // A Done list is history: nothing on it or about it changes (flows.md L16).
+  // A Done list is history: nothing on it or about it changes ([ENT-list] L16).
   const isOpen = row.state !== "Done";
   const markDoneAction: ViewAction | null =
     hasPermission(session, "list.edit") && row.state === "InProgress"

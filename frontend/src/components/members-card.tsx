@@ -1,4 +1,4 @@
-// Who is on a record (component-interfaces.md §4.4): people with their role, and groups, whose
+// Who is on a record ([UI-pages] §4.4): people with their role, and groups, whose
 // people are members while they are in them. Used for a project's members; group, custody and
 // category custody members come with User management.
 

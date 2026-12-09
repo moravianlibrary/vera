@@ -1,4 +1,4 @@
-// The Projects resource (projects.md, flows.md PJ1–PJ6, D11, D12): every project the caller may
+// The Projects resource ([ENT-project], [ENT-project] PJ1–PJ6, D11, D12): every project the caller may
 // see with its period, and its own intention's target, numbers and pace (§1.1), all worked out by
 // the server; one project with its proposals, the lists carrying what it funded, the iterations it
 // funded and its history; and what is done to one: start, edit (with what a change does to its
@@ -136,7 +136,7 @@ export const memberGroupSchema = groupSchema;
 
 export type MemberGroup = Group;
 
-// The intention made with the project (intentions.md §3.4): its name and window are the
+// The intention made with the project ([ENT-project] §3.4): its name and window are the
 // project's; the target is entered on the project form and stored on it.
 export const projectIntentionSchema = z.object({
   id: z.uuid(),
@@ -147,7 +147,7 @@ export const projectIntentionSchema = z.object({
 export type ProjectIntention = z.infer<typeof projectIntentionSchema>;
 
 // Planned and delivered are its intention's, counted over the project's period by the intention
-// rules; they are never added (STATUS, *Planned counts only items on a list that still exists*).
+// rules; they are never added ([ENT-project], *Planned counts only items on a list that still exists*).
 export const projectRowSchema = z.object({
   project: projectSchema,
   intention: projectIntentionSchema,
@@ -167,7 +167,7 @@ export const projectRowSchema = z.object({
   deliveredPages: pages,
   // Approved and funded, not on a list yet.
   waiting: z.object({ itemCount: count, pages }),
-  // What a decision would act on, one per document (flows.md D11).
+  // What a decision would act on, one per document ([ENT-project] D11).
   pending: z.object({ documentCount: count, withCopyCount: count }),
   // Any decision; a project with none can be deleted.
   proposalCount: count,
@@ -177,7 +177,7 @@ export const projectRowSchema = z.object({
 
 export type ProjectRow = z.infer<typeof projectRowSchema>;
 
-// Few projects run at once (STATUS "Projects"): the whole index, not a page of it.
+// Few projects run at once ([ENT-project] "Projects"): the whole index, not a page of it.
 export const projectIndexSchema = z.object({
   rows: z.array(projectRowSchema),
   total: count,
@@ -207,7 +207,7 @@ export const projectProposalSchema = z.object({
 
 export type ProjectProposal = z.infer<typeof projectProposalSchema>;
 
-// A list reaches a project only through the iterations it funds (relationships.md §4).
+// A list reaches a project only through the iterations it funds ([ENT-project] §4).
 export const projectListSchema = z.object({
   list: digitizationListSchema,
   state: listStateSchema,
@@ -244,7 +244,7 @@ export type ProjectDetail = z.infer<typeof projectDetailSchema>;
 
 const calendarDate = z.iso.date();
 
-// Start or edit (flows.md PJ1, PJ2). The manager and members are their own act.
+// Start or edit ([ENT-project] PJ1, PJ2). The manager and members are their own act.
 export const projectDraftSchema = z
   .object({
     name: z.string().trim().min(1, "A project needs a name"),
@@ -264,7 +264,7 @@ export type ProjectDraft = z.infer<typeof projectDraftSchema>;
 const beforeAfterSchema = z.object({ before: pages, after: pages });
 
 // What an edit does to its intention's figures, said before saving: new dates move its window and
-// recount it (intentions.md §3.4).
+// recount it ([ENT-project] §3.4).
 export const projectChangeSchema = z.object({
   plannedPages: beforeAfterSchema,
   deliveredPages: beforeAfterSchema,
@@ -272,7 +272,7 @@ export const projectChangeSchema = z.object({
 
 export type ProjectChange = z.infer<typeof projectChangeSchema>;
 
-// The whole set at once, the manager among the people (projects.md §3).
+// The whole set at once, the manager among the people ([ENT-project] §3).
 export const projectMembersSchema = z
   .object({
     managerId: z.uuid(),
@@ -295,7 +295,7 @@ const decidedDocumentSchema = z.object({
 
 export type DecidedDocument = z.infer<typeof decidedDocumentSchema>;
 
-// What a decision would do, said before it is made (flows.md D11, D12): approving takes the
+// What a decision would do, said before it is made ([ENT-project] D11, D12): approving takes the
 // pending documents without a copy and skips those with one; rejecting declines the project's
 // own asks.
 export const decisionDryRunSchema = z.object({

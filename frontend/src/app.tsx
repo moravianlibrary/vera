@@ -189,7 +189,7 @@ export const router = createBrowserRouter([
           </Gate>
         ),
       })),
-      // Digitization Lists' editor: one page, three surfaces (view-map.md §2.4).
+      // Digitization Lists' editor: one page, three surfaces ([UI-pages] §2.4).
       ...["lists/new", "lists/:listId/edit"].map((path) => ({
         path,
         handle: { template: path === "lists/new" ? "/lists/new" : "/lists/:listId/edit" },
@@ -199,7 +199,7 @@ export const router = createBrowserRouter([
           </Gate>
         ),
       })),
-      // A project's own page: few run at once, so it is not a pane (STATUS "Projects").
+      // A project's own page: few run at once, so it is not a pane ([UI-pages] "Projects").
       {
         path: "projects/:projectId",
         handle: { template: "/projects/:projectId" },

@@ -1,10 +1,10 @@
 // Shape: Record page.
-// A project's own page, `/projects/:projectId` (docs/demos/shared/page-projects.js detail;
-// projects.md §1.1, §4): where it stands in words, the bars against its target, what was proposed
+// A project's own page, `/projects/:projectId` ([ENT-project] detail;
+// [ENT-project] §1.1, §4): where it stands in words, the bars against its target, what was proposed
 // into it, the lists carrying what it funded, the iterations it funded; beside them what it is,
 // its members and its history. The target, planned, delivered and pace are its own intention's,
 // linked on Intentions once approved; other intentions counting the same funding are measures
-// beside it and are not shown here (intentions.md §3.4).
+// beside it and are not shown here ([ENT-project] §3.4).
 
 import type { FundedItem, ProjectDetail, ProjectProposal } from "@vera/contract/projects";
 import { documentIdentifierOf } from "@vera/domain/documents";

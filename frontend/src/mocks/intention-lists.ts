@@ -1,4 +1,4 @@
-// Where intentions meet lists, as the server works it out (intentions.md §4–§5): what a list
+// Where intentions meet lists, as the server works it out ([ENT-list] §4–§5): what a list
 // counts towards from what is on it and when it starts, never attached; its fill read against
 // one intention's mix inside its scope; the intentions a draft can be shaped by; and the
 // allocation a correcting run would hand to the list editor. A member cancelled before it was
@@ -137,7 +137,7 @@ export function canBuildWithIntentions(session: Session): boolean {
 
 const mayNotBuild: Refusal = { status: 403, message: "You may not build lists" };
 
-// Not archived and not ended; Overall first (page-lists.js `shapeable`).
+// Not archived and not ended; Overall first ([ENT-list] `shapeable`).
 export function shapeableIntentions(): Intention[] {
   return database.intentions
     .filter(
@@ -217,7 +217,7 @@ export function readList(session: Session, request: ListReadingRequest): Outcome
 // ---------------------------------------------------------------- a correcting run
 
 // What a correcting list of so many pages would take per category, shown before anything is
-// generated (STATUS "Intentions"): supply is what is ready within the intention's scope.
+// generated ([ENT-list] "Intentions"): supply is what is ready within the intention's scope.
 export function previewCorrection(
   session: Session,
   intentionId: string,

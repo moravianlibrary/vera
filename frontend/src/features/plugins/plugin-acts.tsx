@@ -1,5 +1,5 @@
-// What may be done on Plugins, and the dialog each act opens (docs/demos/shared/page-plugins.js;
-// STATUS "Plugins"; plugins.md §2.6; permissions.md §3). The header uploads code
+// What may be done on Plugins, and the dialog each act opens ([PLG-model];
+// [PLG-model] "Plugins"; [PLG-model] §2.6; [PLG-model] §3). The header uploads code
 // (`plugin.upload_code`). An implementation makes a new instance (`plugin.configure`) and takes a
 // new version. An instance runs now (`plugin.run`, a kind that runs by itself, enabled), has its
 // configuration edited, is switched on or off, moves to the newest version VERA can run, and is

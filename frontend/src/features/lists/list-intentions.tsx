@@ -1,4 +1,4 @@
-// A list against intentions (intentions.md §5; page-lists.js `mixHTML`, the *Counts towards* and
+// A list against intentions ([ENT-intention] §5; [ENT-intention] `mixHTML`, the *Counts towards* and
 // *Mix* cards): what it counts towards, worked out from what is on it and when it starts, never
 // attached, and its fill per category against one intention's mix, inside its scope. A correcting
 // run is read against the allocation it accepted. The editor's top and the pane both use them.

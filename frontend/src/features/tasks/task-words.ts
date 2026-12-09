@@ -1,4 +1,4 @@
-// What Tasks and Schedules say about runs and time (docs/demos/shared/page-tasks.js): a trigger,
+// What Tasks and Schedules say about runs and time ([ENT-run]): a trigger,
 // an overlap, how long a run took. A run's state is components/run-state-badge.tsx's, a cadence
 // lib/format-cadence.ts's and a moment lib/format-moment.ts's.
 

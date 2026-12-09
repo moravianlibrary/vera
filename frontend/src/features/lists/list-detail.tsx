@@ -1,9 +1,9 @@
-// One digitization list beside the browse list (page-lists.js render): a note on where it
+// One digitization list beside the browse list ([ENT-list] render): a note on where it
 // stands, planned against delivered, what is on it, and its history. A member a gate stopped
-// after listing stays on, flagged (flows.md L11); one that could not be digitized carries its
+// after listing stays on, flagged ([ENT-list] L11); one that could not be digitized carries its
 // message, and a cancelled one its reason. Its acts, and each member's, are list-actions.tsx.
 // What it counts towards is worked out, never attached; what it was generated with is
-// provenance, and its mix is read against that intention, else Overall (intentions.md §5).
+// provenance, and its mix is read against that intention, else Overall ([ENT-list] §5).
 
 import type { ListDetail, ListItem } from "@vera/contract/lists";
 import { documentIdentifierOf } from "@vera/domain/documents";

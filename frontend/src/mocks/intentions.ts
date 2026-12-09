@@ -1,7 +1,7 @@
 // What the server does for Intentions: keep intentions to the caller's reach, count each one by
 // `domain/intentions.ts`, read its optional mix, and preserve its displayed result at Archive.
 // `intention.read@project` reaches an intention a
-// project the caller is on funds; every other intention only `any` reaches (permissions.md §3).
+// project the caller is on funds; every other intention only `any` reaches ([ENT-intention] §3).
 // An intention chooses a mix directly, none, the Primary mix or a mix any number of others use too
 // (PLAN-mix, PLAN-no-mix). All of it is `intention.edit` on the intention changed, a repeat
 // `intention.repeat`. A repeat's occurrences are fixtures; the mock makes no new ones.

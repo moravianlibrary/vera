@@ -1,4 +1,4 @@
-// The Intentions resource (intentions.md §2, §3, §6; flows.md M1–M7): every intention the caller
+// The Intentions resource ([ENT-intention] §2, §3, §6; [ENT-intention] M1–M7): every intention the caller
 // may see with what the server counts for it, planned, delivered and output in its window, its
 // pace against a target, and its mix read against the output; which mix it chose (PLAN-mix);
 // and the repeats that make new ones. Figures of different intentions overlap and are never
@@ -216,7 +216,7 @@ export const intentionDeletionSchema = z.object({
 export type IntentionDeletion = z.infer<typeof intentionDeletionSchema>;
 
 // What a correcting list of so many pages would take, per category of the scope, shown and
-// accepted before anything is generated (STATUS "Intentions").
+// accepted before anything is generated ([ENT-intention] "Intentions").
 export const correctionPreviewSchema = z.object({
   outputPages: pages,
   pages,

@@ -1,5 +1,5 @@
-// Asks "Discard changes?" before leaving a page that holds a draft (component-interfaces.md §9.5,
-// page-composition.md §1): a route change waits for the answer, and the browser asks on its own
+// Asks "Discard changes?" before leaving a page that holds a draft ([UI-pages] §9.5,
+// [UI-pages] §1): a route change waits for the answer, and the browser asks on its own
 // before a reload or a closed tab.
 
 import { useEffect } from "react";

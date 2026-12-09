@@ -1,5 +1,5 @@
-// A role's editor and its delete (view-catalog.md *User management*; docs/demos/shared/
-// page-access.js `editRole`, `delRole`; component-interfaces.md §6.5). The editor sets a scope
+// A role's editor and its delete ([ENT-access] *User management*; [ENT-access]
+// [ENT-access] `editRole`, `delRole`; [ENT-access] §6.5). The editor sets a scope
 // per permission, only from those the permission takes, *own* for a self-scoped one, and ticks
 // what a permission needs with it (PERM-requires); New role
 // and Duplicate open it empty or copied. A role people hold is saved whole after a second step

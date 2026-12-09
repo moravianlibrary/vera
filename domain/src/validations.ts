@@ -1,4 +1,4 @@
-// Documents Validations' read model (view-map.md §2.3, docs/demos/shared/page-validation.js): one
+// Documents Validations' read model ([STAT-validation] §2.3, [STAT-validation]): one
 // row per iteration whose metadata a defect holds, or that a rule forbade. Metadata only: an
 // existing copy is a fact on the request and is never judged here. What a row says about itself
 // is derived here, so the list, the pane and the server read it the same way.
@@ -16,7 +16,7 @@ import {
 } from "./status";
 
 // Where a row stands. Forbidden outranks review: a restriction is the one verdict nothing here
-// discharges (status-model.md §4), so a forbidden item is filed apart, whatever its defects.
+// discharges ([STAT-validation] §4), so a forbidden item is filed apart, whatever its defects.
 export const reviewStates = ["Needed", "Denied", "Approved", "Forbidden"] as const;
 export const reviewStateSchema = z.enum(reviewStates);
 export type ReviewState = z.infer<typeof reviewStateSchema>;
@@ -64,7 +64,7 @@ export function waitingSinceOf(iteration: Iteration): string {
 }
 
 // What is still to rule on: a defect already accepted does not put an item under its instance, so
-// an accepted page count leaves a page-count watchlist (page-validation.js).
+// an accepted page count leaves a page-count watchlist ([STAT-validation]).
 export function defectsToRuleOn(iteration: Iteration): Defect[] {
   return validationOf(iteration) === "Needed" ? outstandingDefects(iteration) : iteration.defects;
 }

@@ -1,5 +1,5 @@
 // Days between two ends, either open: the Asked filter's custom range now, Tasks' Started and the
-// lists' dates later (component-interfaces.md §7, DateRange). Native date inputs, so a phone gets
+// lists' dates later ([UI-pages] §7, DateRange). Native date inputs, so a phone gets
 // its own picker. The presets are the filter's (components/filters/range-filter.tsx).
 
 import type { ValueRange } from "@vera/domain/value-range";

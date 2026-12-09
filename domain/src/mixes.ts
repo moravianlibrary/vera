@@ -1,4 +1,4 @@
-// A mix: percentages over the category tree, each sibling set summing to at most 100 (intentions.md
+// A mix: percentages over the category tree, each sibling set summing to at most 100 ([UI-pages]
 // §1). A category's effective share is its own share times its parent's, all the way up; a set
 // summing to less leaves the rest unallocated, flagged rather than corrected.
 

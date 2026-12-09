@@ -1,4 +1,4 @@
-// What was just done, said where it was done, until it is dismissed (docs/demos/shared/vera-ui.js
+// What was just done, said where it was done, until it is dismissed ([UI-pages]
 // `saved`): a status note with *Dismiss* beside it, and room for a link onwards, such as the run
 // an act started. User management, Tasks and Plugins say their acts this way.
 

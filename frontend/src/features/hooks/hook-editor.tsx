@@ -1,4 +1,4 @@
-// A hook editor and explicit test flow over the shared dialog shell (STATUS "Hooks").
+// A hook editor and explicit test flow over the shared dialog shell ([ENT-hook] "Hooks").
 // The draft stays in the form while the preview and send-test steps are open.
 
 import { zodResolver } from "@hookform/resolvers/zod";

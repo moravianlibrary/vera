@@ -1,4 +1,4 @@
-// A run's state as a badge (docs/demos/shared/page-tasks.js `RUN`): on Tasks and Schedules, and
+// A run's state as a badge ([UI-pages] `RUN`): on Tasks and Schedules, and
 // on Plugins for an instance's last and recent runs. Done with errors counts them.
 
 import type { Run } from "@vera/contract/tasks";

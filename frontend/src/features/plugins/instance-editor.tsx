@@ -1,5 +1,5 @@
-// *New instance* and *Edit configuration…* (docs/demos/shared/page-plugins.js `editInst`;
-// plugins.md §2.2): its name, a field for each key the version is configured with, and what it
+// *New instance* and *Edit configuration…* ([PLG-model] `editInst`;
+// [PLG-model] §2.2): its name, a field for each key the version is configured with, and what it
 // serves. A secret is never shown: blank keeps it, and a new instance must be given one. VERA's
 // settings on it sit beside the configuration: an identity's login button, its order, the role a
 // new user gets, *match by email* and the claims it maps to roles (one per line, "claim → role");

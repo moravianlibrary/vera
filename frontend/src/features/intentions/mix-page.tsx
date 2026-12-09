@@ -1,6 +1,6 @@
 // Shape: Record page.
-// An intention's Mix, `/intentions/:intentionId/mix` (intentions.md §2.3–§2.5; concepts.md *Mix*,
-// decided 2026-10-07; docs/demos/shared/page-categories.js for the tree and the set editor, which
+// An intention's Mix, `/intentions/:intentionId/mix` ([ENT-intention] §2.3–§2.5; [ENT-intention] *Mix*,
+// decided 2026-10-07; [ENT-intention] for the tree and the set editor, which
 // the demo still keeps on Categories). The category tree with the intention's shares, read
 // against its own output, and one category in the pane, *All categories* when none is picked.
 // Read-only: the mix is its own record, edited on Mixes (PLAN-mix, ACT-mix-save), which the header

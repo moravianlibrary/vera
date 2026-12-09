@@ -1,4 +1,4 @@
-// The Tasks resource (page-composition.md §5 *Tasks*; STATUS "Tasks"; plugins.md §2.4): the runs
+// The Tasks resource ([ENT-run] §5 *Tasks*; [ENT-run] "Tasks"; [ENT-run] §2.4): the runs
 // the caller sees, `task.read` everyone's and `task.read_own` only their own, with the running ones
 // apart, the finished ones filtered, the tiles' numbers and how long runs are kept; one run with
 // its items, what it changed and its log; the running runs alone, for the sidebar's panel; and
@@ -23,7 +23,7 @@ const count = z.int32().nonnegative();
 
 // ---------------------------------------------------------------- query
 
-// Each list matches any of its values; the fields together match all of them (filtering.md §2).
+// Each list matches any of its values; the fields together match all of them ([ENT-run] §2).
 // A state may name Running as well as a finished state; Running is still its own page section.
 export interface RunQuery {
   readonly search?: string;
@@ -143,7 +143,7 @@ export const runTriggerSchema = z.discriminatedUnion("kind", [
     name: z.string(),
     cadence: cadenceSchema,
   }),
-  // Ingest, when an approval enqueued it: never started by hand (plugins.md §2.4).
+  // Ingest, when an approval enqueued it: never started by hand ([ENT-run] §2.4).
   z.object({ kind: z.literal("approval"), from: placeSchema }),
   z.object({ kind: z.literal("manual"), from: placeSchema }),
 ]);
@@ -257,7 +257,7 @@ export const runDetailSchema = z.object({
 
 export type RunDetail = z.infer<typeof runDetailSchema>;
 
-// The sidebar's panel: what is running that the caller sees (navigation.md §6).
+// The sidebar's panel: what is running that the caller sees ([ENT-run] §6).
 export const runningRunsSchema = z.object({ asOf: timestamp, runs: z.array(runSchema) });
 
 export type RunningRuns = z.infer<typeof runningRunsSchema>;

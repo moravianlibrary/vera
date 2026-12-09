@@ -1,5 +1,5 @@
 // Status derivations over the four stored axes: decision, restriction, validation, progress.
-// Pure functions only. Implements docs/design/shared/entities/status-model.md: validation from
+// Pure functions only. Implements [STAT-axes] validation from
 // defects and verdicts (§2), the gates (§3), the displayed status by precedence (§4) and the
 // coarser public vocabulary a requester reads (§5, view-map §4).
 
@@ -27,7 +27,7 @@ export type DisplayStatus = (typeof displayStatuses)[number];
 
 export type StatusFootnote = "ReviewNeeded" | "ValidationDenied";
 
-// What a requester reads: coarser, it only says whether to wait (view-map.md §4).
+// What a requester reads: coarser, it only says whether to wait ([STAT-axes] §4).
 export const publicStatuses = [
   "WaitingForReview",
   "NotAccepted",
@@ -50,7 +50,7 @@ export function isProgressAtLeast(progress: Progress, threshold: Progress): bool
 
 // ---------------------------------------------------------------- validation
 
-// Compares the current defect set D with approved keys A and denied keys N (status-model.md §2).
+// Compares the current defect set D with approved keys A and denied keys N ([STAT-axes] §2).
 export function validationOf(iteration: Iteration): Validation {
   const defectKeys = iteration.defects.map((defect) => defect.key);
   if (defectKeys.length === 0) {
@@ -115,7 +115,7 @@ export function passesGates(iteration: Iteration): boolean {
 
 // ---------------------------------------------------------------- displayed status
 
-// Precedence table rows 4–11 of status-model.md §4; first match wins.
+// Precedence table rows 4–11 of [STAT-axes] §4; first match wins.
 export function iterationStatusOf(iteration: Iteration): DisplayStatus {
   if (iteration.cancellation?.cause === "Decided") {
     return "Cancelled";
@@ -175,7 +175,7 @@ export function statusFootnoteOf(iteration: Iteration): StatusFootnote | null {
 // ---------------------------------------------------------------- public vocabulary
 
 // What a requester reads about their own request. A request following other work shows that
-// work's status, never the word "duplicate" (status-model.md §2.7).
+// work's status, never the word "duplicate" ([STAT-axes] §2.7).
 export function publicStatusOf(request: Request, iteration: Iteration | null): PublicStatus {
   if (request.decision === "Pending") {
     return "WaitingForReview";

@@ -9,6 +9,7 @@ rule itself.
 |---|---|
 | What a thing is, what it holds | [model/entities](reference/model/entities.md), [model/documents](reference/model/documents.md) |
 | How things connect, and what must not | [model/relationships](reference/model/relationships.md) |
+| Machine values and their labels | [model/values](reference/model/values.md) |
 | Status, gates, the badge | [model/status](reference/model/status.md) |
 | What is logged | [model/log](reference/model/log.md) |
 | States and transitions | [lifecycles/](reference/lifecycles/) |
@@ -30,8 +31,7 @@ The [reference README](reference/README.md) gives the ID scheme and what is gene
 - State a rule outside the reference. Cite its ID instead: `// LC-LIST-done` in code, the ID in a
   test's name, a link in a document.
 - Edit a generated table by hand. Run `make docs`.
-- Edit `docs/demos/`, `docs/design/` or the other older material; they are sources, not targets.
-- Cite the older material from new code or documents.
+- Keep each rule in the reference and cite its rule ID from code and other documents.
 - Add a navigation group, divider or count nobody asked for
   ([DEC-0007](decisions/DEC-0007-flat-navigation.md)).
 - Add a way to fix a catalog record in VERA

@@ -1,7 +1,7 @@
-// Plugins' implementations and instances (docs/demos/shared/vera-data.js `pluginTypes`;
-// plugins.md §1, §4): every instance other records name, in one place, with its configuration,
+// Plugins' implementations and instances ([PLG-model] `pluginTypes`;
+// [PLG-model] §1, §4): every instance other records name, in one place, with its configuration,
 // VERA's settings on it and when it last ran. The Identity instances carry the login page's
-// label and order, the default role and the claim mappings (identity.md §1); each Custody rule the
+// label and order, the default role and the claim mappings ([PLG-model] §1); each Custody rule the
 // custody it picks; the Message and Classifier instances their order. The two
 // classifiers are not in the demo (the kind is new on 2026-10-07). A run still on Tasks says when
 // an instance last ran; `lastRunAt` holds it for those whose runs are not there.
@@ -1405,7 +1405,7 @@ export interface NextVersionChange {
 }
 
 export const nextVersionChanges: Readonly<Record<string, NextVersionChange>> = {
-  // R11 retired: its approvals then cover nothing (plugins.md §2.6).
+  // R11 retired: its approvals then cover nothing ([PLG-model] §2.6).
   "cz.mzk.vera.catalog-validity": {
     declares: {
       rules: [

@@ -1,4 +1,4 @@
-// A list view's state, kept in its URL so that any state is a link (component-interfaces.md
+// A list view's state, kept in its URL so that any state is a link ([ENT-hook]
 // §9.1): the filter in the view's own parameters, the open record (`?id=` or the view's own
 // name for it), the grouping and `?watchlist=`, the tab the filter was opened from. Every change
 // replaces the history entry, so Back leaves the view rather than stepping through its filters.

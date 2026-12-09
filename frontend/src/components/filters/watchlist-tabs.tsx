@@ -2,7 +2,7 @@
 // Current search when the full current filter matches none of them. Changing search or any field
 // selects the matching saved tab, or Current search; that tab can save a new watchlist or replace
 // an editable one's filter. A bare view reopens the last saved tab. Grouping is not saved.
-// New-entry badges and per-person seen state follow watchlists-and-notifications.md.
+// New-entry badges and per-person seen state follow [UI-pages].
 
 import type { WatchlistSummary } from "@vera/contract/watchlists";
 import { isSameWatchlistFilter } from "@vera/contract/watchlists";

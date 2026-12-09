@@ -1,4 +1,4 @@
-// What the server does for Tasks (page-composition.md §5 *Tasks*; STATUS "Tasks"; permissions.md
+// What the server does for Tasks ([ENT-run] §5 *Tasks*; [ENT-run] "Tasks"; [ENT-run]
 // §3, Administration): it answers the runs a person sees, `task.read` everyone's and
 // `task.read_own` the ones they started, as they stand at the mock's moment, so a run still going
 // has got as far as its pace takes it and finishes by itself. Runs past retention are gone. Cancel

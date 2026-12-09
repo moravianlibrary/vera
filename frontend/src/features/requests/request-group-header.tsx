@@ -1,4 +1,4 @@
-// The header over a group of Requests rows (page-proposals.js groupHead). A batch says how it
+// The header over a group of Requests rows ([ENT-request] groupHead). A batch says how it
 // came in, who sent it and when, how many of its asks are listed, and how many sit on rows
 // listed with an earlier ask; it carries the bulk approve, with what that leaves out. A
 // requester says how many documents they asked for first. On the shared GroupHeader frame.

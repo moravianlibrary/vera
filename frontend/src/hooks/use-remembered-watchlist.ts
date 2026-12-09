@@ -1,6 +1,6 @@
 // The tab a view was last left on, per person and per view, so the view reopens where they
 // work: a curator who reviews from "Awaiting a decision" lands there, one who browses lands on
-// "All" (filtering.md §4.2). Kept with the person's settings on the server, so it follows them
+// "All" ([ENT-hook] §4.2). Kept with the person's settings on the server, so it follows them
 // to another device.
 // TODO(rrandiak): a fixed opening tab per view, chosen in Preferences → Display.
 

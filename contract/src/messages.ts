@@ -1,4 +1,4 @@
-// Messaging (messaging.md): VERA does not carry the conversation. It resolves who a message about
+// Messaging ([UI-pages]): VERA does not carry the conversation. It resolves who a message about
 // a record goes to and hands off to a Message plugin instance, which opens a mail or a chat,
 // pre-filled, in the person's own tool. VERA keeps none of the text and needs no permission of
 // its own: a message about a record can be started by anyone who can see the record, and there

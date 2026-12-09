@@ -9,7 +9,21 @@
 
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
+import { announcementSeveritySchema } from "../../contract/src/announcement.ts";
+import { hookDeliverySchema } from "../../contract/src/hooks.ts";
+import { intentionKinds } from "../../contract/src/intention-filters.ts";
+import { projectStates } from "../../contract/src/projects.ts";
 import { type Role, roleSchema } from "../../domain/src/access.ts";
+import { askDecisions, existingCopyStates } from "../../domain/src/documents.ts";
+import {
+  documentTypeSchema,
+  priorities,
+  progressValues,
+  watchlistAudienceSchema,
+} from "../../domain/src/entities.ts";
+import { identifierTypes } from "../../domain/src/identifiers.ts";
+import { intentionStates } from "../../domain/src/intentions.ts";
+import { listStates } from "../../domain/src/lists.ts";
 import type {
   PermissionEntry,
   Requirement,
@@ -17,13 +31,23 @@ import type {
 } from "../../domain/src/permissions.ts";
 import {
   catalogEntryOf,
+  grantScopeSchema,
   permissionCatalog,
   permissionGroups,
   permissionKeys,
   permissionRequires,
   propertyEditRequires,
 } from "../../domain/src/permissions.ts";
-import { editPermissionOf } from "../../domain/src/properties.ts";
+import { pluginKinds, pluginTriggers } from "../../domain/src/plugins.ts";
+import { projectPeriods } from "../../domain/src/projects.ts";
+import {
+  editPermissionOf,
+  propertyTypeKinds,
+  propertyVisibilities,
+} from "../../domain/src/properties.ts";
+import { displayStatuses, validations } from "../../domain/src/status.ts";
+import { runStates, triggerKinds } from "../../domain/src/tasks.ts";
+import { reviewStates } from "../../domain/src/validations.ts";
 import {
   navigationEntries,
   visibleNavigation,
@@ -143,6 +167,115 @@ function permissionRequiresTable(): string {
         `| ${permissions.map((permission) => `\`${permission}\``).join(", ")} | ${needs} |`,
     ),
   ].join("\n");
+}
+
+const values = [
+  ["Request decision", askDecisions, "decision", "The request’s decision state."],
+  [
+    "Iteration progress",
+    progressValues,
+    "progress",
+    "The iteration’s progress along digitization.",
+  ],
+  ["Displayed status badge", displayStatuses, "progress", "[`STAT-badge`](status.md#stat-badge)"],
+  ["Validation", validations, "validation", "Validation status for an iteration."],
+  ["Review", reviewStates, "review", "The review queue state."],
+  ["Priority", priorities, "priority", "The urgency assigned to an iteration."],
+  ["Identifier type", identifierTypes, "identifier", "A value used to identify a document."],
+  ["Material type", documentTypeSchema.options, "material", "The document’s material type."],
+  ["List state", listStates, "listState", "The lifecycle state of a digitization list."],
+  ["Project state", projectStates, "projectState", "The project’s decision state."],
+  ["Project period", projectPeriods, "projectPeriod", "The project’s time period."],
+  ["Intention kind", intentionKinds, "intentionKind", "The kind of planning intention."],
+  ["Intention state", intentionStates, "intentionState", "The intention’s period state."],
+  [
+    "Existing copy",
+    existingCopyStates,
+    "existingCopy",
+    "The registry evidence about an existing copy.",
+  ],
+  ["Run state", runStates, "runState", "The state of a plugin or job run."],
+  ["Run trigger", triggerKinds, "triggerKind", "What starts a run."],
+  ["Plugin kind", pluginKinds, "pluginKind", "The kind of integration plugin."],
+  ["Plugin trigger", pluginTriggers, "trigger", "How a plugin run is started."],
+  ["Property type", propertyTypeKinds, "propertyType", "The type of a document property."],
+  [
+    "Property visibility",
+    propertyVisibilities,
+    "propertyVisibility",
+    "Who can see a property value.",
+  ],
+  [
+    "Permission scope",
+    grantScopeSchema.unwrap().options,
+    "permissionScope",
+    "Where a permission grant applies.",
+  ],
+  [
+    "Hook delivery state",
+    hookDeliverySchema.shape.state.options,
+    "hookDelivery",
+    "The delivery state of a hook notification.",
+  ],
+  [
+    "Watchlist audience kind",
+    watchlistAudienceSchema.options.map((option) => option.shape.kind.value),
+    "watchlistAudience",
+    "Who a shared watchlist reaches.",
+  ],
+  [
+    "Announcement severity",
+    announcementSeveritySchema.options,
+    "announcement",
+    "How prominently an announcement is shown.",
+  ],
+] as const;
+
+const valueLabel = (labelKey: string, value: string, namespace: string, language: "cs" | "en") => {
+  const label = i18n.t(labelKey, { lng: language, ns: namespace });
+  return label === labelKey ? value : label;
+};
+
+function valuesTable(): string {
+  return values
+    .map(([name, entries, key, meaning]) =>
+      [
+        `### ${name}`,
+        "",
+        "| Machine value | Česky | English | Meaning |",
+        "|---|---|---|---|",
+        ...entries.map((value) => {
+          const machine = String(value);
+          const labelKey = `${key}.${machine}`;
+          const namespace =
+            key === "decision" || key === "validation"
+              ? "documents"
+              : key === "review"
+                ? "validations"
+                : key === "material"
+                  ? "requests"
+                  : key === "projectPeriod" || key === "projectState"
+                    ? "projects"
+                    : key === "pluginKind" || key === "trigger"
+                      ? "plugins"
+                      : key === "announcement"
+                        ? "system"
+                        : "common";
+          const translatedKey =
+            key === "material"
+              ? `${key}.${machine.toLowerCase()}`
+              : key === "review"
+                ? `review.${machine === "Approved" ? "accepted" : machine.toLowerCase()}`
+                : key === "pluginKind"
+                  ? `pluginWords.kind.${machine}`
+                  : key === "trigger"
+                    ? `pluginWords.trigger.${machine}`
+                    : labelKey;
+          return `| \`${machine}\` | ${valueLabel(translatedKey, machine, namespace, "cs")} | ${valueLabel(translatedKey, machine, namespace, "en")} | ${meaning} |`;
+        }),
+      ].join("\n"),
+    )
+    .join("\n\n");
 }
 
 function scopeCell(role: Role, permission: StaticPermission): string {
@@ -315,6 +448,7 @@ function pageColumnsTable(): string {
 }
 
 const generators: Record<string, () => string> = {
+  values: valuesTable,
   "page-columns": pageColumnsTable,
   "page-filters": pageFiltersTable,
   sidebar: sidebarTable,
@@ -513,7 +647,7 @@ for (const file of newDocs) {
 // ---------------------------------------------------------------- old citations
 
 const oldSources =
-  /docs\/demos|docs\/design|STATUS|\b(?:component-interfaces|component-inventory|continuation|intentions|flows|plugins|permissions|filtering|view-map|status-model|projects|view-rules|navigation|messaging|concepts|proposal-custody|identity|page-composition|view-catalog|status-log|document-properties|relationships|document-identity|registry-status|priority-levels|identifier-types|watchlists-and-notifications|users-management-redesign)\.md\b|page-[a-z]+\.js|vera-[a-z]+\.(?:js|css)/g;
+  /docs\/demos|docs\/design|\b(?:component-interfaces|component-inventory|continuation|intentions|flows|plugins|permissions|filtering|view-map|status-model|projects|view-rules|navigation|messaging|concepts|proposal-custody|identity|page-composition|view-catalog|status-log|document-properties|relationships|document-identity|registry-status|priority-levels|identifier-types|watchlists-and-notifications|users-management-redesign)\.md\b|docs\/demos\/[^\s`]*|page-[a-z]+\.js|vera-[a-z]+\.(?:js|css)(?![a-z])/g;
 let oldCitations = 0;
 let oldFiles = 0;
 for (const file of codeFiles) {

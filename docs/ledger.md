@@ -40,6 +40,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L140:** Access is every web request as logs, kept 90 days with its own HyperDX source; sampled
+  traces retain work, continue browser requests into the backend, and drop idle polls and probes.
+- **L142:** the reference now keeps the built model's relationships and values; drafting materials
+  have been removed.
 - **L143:** developers can follow a Java guide from the plugin contract through a working webhook
   delivery channel, tests, and a signed package.
 - **L141:** the deployment wizard writes sign-up, bilingual OpenID Connect labels and Observability
@@ -212,10 +216,6 @@ server's Access stream is built the same day: the image is nginx's `-otel` varia
 passed on to the API) through an access collector (`files/web-otel.yaml`: a Helm sidecar, the
 `web-otel` Compose service) that drops the filled path, query, user agent and caller's address
 before the collector (OBS-who); bare metal has the same, commented, in its nginx.conf.
-
-### Built, 2026-12-09
-
-- **L140:** Access is every web request as logs, kept 90 days with its own HyperDX source; sampled traces retain work, continue browser requests into the backend, and drop idle polls and probes.
 
 ### Built, 2026-12-01
 

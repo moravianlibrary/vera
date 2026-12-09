@@ -1,5 +1,5 @@
 // Requests' read model (VIEW-requests): one row per document, never one per ask, since
-// a decision on one ask is a decision on all of them (status-model.md §2.7). A row holds the
+// a decision on one ask is a decision on all of them ([ENT-request] §2.7). A row holds the
 // document's asks that share its decision, oldest first: the open ones while any is open,
 // otherwise the declined or the withdrawn ones. Everything a row says about itself is derived
 // here, so the list, the pane and the server read it the same way.
@@ -10,14 +10,14 @@ import type { Request } from "./entities";
 import { languageTextSchema } from "./language-text";
 
 // The decisions a proposal can rest at. Pending is open; the others stay one filter away
-// (status-model.md §6), which the shared "Awaiting a decision" watchlist leaves out.
+// ([ENT-request] §6), which the shared "Awaiting a decision" watchlist leaves out.
 export const proposalDecisions = ["Pending", "Denied", "Withdrawn"] as const;
 export const proposalDecisionSchema = z.enum(proposalDecisions);
 export type ProposalDecision = z.infer<typeof proposalDecisionSchema>;
 
-// A Classifier plugin's suggestion (plugins.md §4.13): a leaf and the sentence the decider reads
+// A Classifier plugin's suggestion ([ENT-request] §4.13): a leaf and the sentence the decider reads
 // beside it, from the instance that made it. It only opens the decide form on that leaf; a
-// suggestion nobody confirmed is not a classification (concepts.md *Category*).
+// suggestion nobody confirmed is not a classification ([ENT-request] *Category*).
 export const classifierSuggestionSchema = z.object({
   categoryId: z.uuid(),
   reason: languageTextSchema,

@@ -1,5 +1,5 @@
-// Refine, in the pane (docs/demos/shared/page-categories.js `refine`; intentions.md §1.2, *A leaf
-// that gains a child*; component-interfaces.md §1.9): a leaf that holds documents gains a child,
+// Refine, in the pane ([ENT-category] `refine`; [ENT-category] §1.2, *A leaf
+// that gains a child*; [ENT-category] §1.9): a leaf that holds documents gains a child,
 // and every document moves into it, so they stay on a leaf. Two steps, because it moves data: the
 // new category's name, then what moves, as the server counts it. The child takes all of the leaf's
 // share in each mix that gives it one, since it holds everything that was there; left with none,

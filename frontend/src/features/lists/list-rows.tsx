@@ -1,5 +1,5 @@
 // The digitization lists on RecordList (components/lists/record-list.tsx), one row per list:
-// List, State, Runs, Items, Pages and Delivered (page-lists.js browse). Under each row one line
+// List, State, Runs, Items, Pages and Delivered ([ENT-list] browse). Under each row one line
 // says what needs a look: a list past its end and not marked Done, members blocked since
 // listing, scans a new defect holds, or that it is empty; then what it counts towards besides
 // the house mix, and the intention it was generated with.

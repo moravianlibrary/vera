@@ -1,4 +1,4 @@
-// The frame of a header over a group of list rows (component-interfaces.md §2.3): a title, a
+// The frame of a header over a group of list rows ([ENT-list] §2.3): a title, a
 // line about the group, and the group's action with what it leaves out. It spans every column
 // of a table. The view says what the group is; the frame is the same for all.
 

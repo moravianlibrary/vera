@@ -1,4 +1,4 @@
-// What the AI-based list generator (docs/demos/shared/vera-data.js pt12; plugins.md §4.9) says
+// What the AI-based list generator ([UI-pages] pt12; [UI-pages] §4.9) says
 // for itself: the model's own sentence per pick. The instances are Plugins'
 // (fixtures/plugins.ts).
 

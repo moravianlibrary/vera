@@ -1,4 +1,4 @@
-// Additions: approved items being added to VERA by ingest (concepts.md, Request). An ingest that
+// Additions: approved items being added to VERA by ingest ([UI-pages], Request). An ingest that
 // failed is retried, never deleted, and the batch it came in on is the unit retried
 // (ACT-retry-batch; `request.retry`, at `custody` or `any`).
 

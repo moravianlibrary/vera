@@ -1,5 +1,5 @@
-// Which of a project's acts the person may do, and their dialogs (projects.md §3;
-// page-projects.js). Approve… and Reject… on a Proposed project for whoever decides projects,
+// Which of a project's acts the person may do, and their dialogs ([ENT-project] §3;
+// [ENT-project]). Approve… and Reject… on a Proposed project for whoever decides projects,
 // on its card and its page; on the page also Edit for its manager or a dig-curator, Delete…
 // under More only while nothing was proposed into it, and Members' Edit on the members card.
 // An act the person may not do is absent. Approve… comes first, as the primary, while it waits.

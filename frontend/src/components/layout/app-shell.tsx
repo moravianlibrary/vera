@@ -1,8 +1,8 @@
 // The application frame. It fills the viewport and never scrolls itself: each view lays out its
 // header and body in the column beside the sidebar and scrolls only its own regions.
 // From the notebook tier up the sidebar is docked; below it ☰ before each page's title opens it
-// as a sheet (component-interfaces.md §8). Collapsed, the rail opens over the content on hover
-// (navigation.md §4.2): the aside keeps the rail's width in the layout and the bar inside it
+// as a sheet ([UI-pages] §8). Collapsed, the rail opens over the content on hover
+// ([UI-pages] §4.2): the aside keeps the rail's width in the layout and the bar inside it
 // grows, so the content never moves. The tier is stamped on <html> as `data-tier`, which sets
 // the root size.
 

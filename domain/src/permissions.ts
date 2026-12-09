@@ -1,5 +1,5 @@
 // Permission vocabulary and grant checks.
-// Keys and accepted scopes follow docs/design/shared/entities/permissions.md §3. The shell and
+// Keys and accepted scopes follow [ENT-access] §3. The shell and
 // views ask these helpers whether an entry or action exists; a missing grant hides it.
 
 import { z } from "zod";
@@ -119,12 +119,12 @@ export function proposeActOf(holder: GrantHolder): "Add" | "Propose" {
 
 // ---------------------------------------------------------------- scope against a record
 
-// What a pane's action is about, as far as a grant's scope can tell (permissions.md §2).
+// What a pane's action is about, as far as a grant's scope can tell ([ENT-access] §2).
 export type ScopedRecord =
   | { readonly kind: "proposal"; readonly askerIds: readonly string[] }
   // Root first, so custody of any ancestor holds.
   | { readonly kind: "iteration"; readonly categoryPathIds: readonly string[] }
-  // A category itself, root first: custody of it or of anything above it holds (permissions.md
+  // A category itself, root first: custody of it or of anything above it holds ([ENT-access]
   // §3, Categories). The root of the tree, which is no category, is `unscoped`.
   | { readonly kind: "category"; readonly categoryPathIds: readonly string[] }
   | {
@@ -197,7 +197,7 @@ function isOwnedBy(record: ScopedRecord, userId: string): boolean {
 function isInCustody(holder: ScopeHolder, record: ScopedRecord): boolean {
   switch (record.kind) {
     // Before approval custody is request custody, and the server lists a decider only the
-    // proposals in their request custodies (permissions.md §3, Requests).
+    // proposals in their request custodies ([ENT-access] §3, Requests).
     case "proposal":
       return true;
     case "iteration":
@@ -212,7 +212,7 @@ function isInCustody(holder: ScopeHolder, record: ScopedRecord): boolean {
 
 // ---------------------------------------------------------------- the catalogue
 
-// What a role is built from (permissions.md §3): each permission's heading and the scopes it
+// What a role is built from ([ENT-access] §3): each permission's heading and the scopes it
 // accepts, `null` for a self-scoped one, which takes none. A property of the model, not of any
 // role: the role editor offers only these, and the server refuses any other.
 export const permissionGroups = [

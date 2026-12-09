@@ -1,8 +1,8 @@
-// What the server does for Categories (concepts.md *Category*; intentions.md §2.4; STATUS
+// What the server does for Categories ([ENT-category] *Category*; [ENT-category] §2.4; [ENT-category]
 // "Categories"): total each category's subtree, resolve who holds custody of it and whom that
 // reaches, and read the selected mix (the Primary one by default) under `mix.read` alone
 // (PLAN-house-mix). Mixes are edited on Mixes (`mocks/mix-catalog.ts`).
-// Changing the tree (permissions.md §3, Categories; intentions.md §1.1.1, §1.2): create, rename
+// Changing the tree ([ENT-category] §3, Categories; [ENT-category] §1.1.1, §1.2): create, rename
 // and move, delete, refine, under `category.edit`; the custody set under
 // `category.grant_custody`. At `custody` each reaches the person's own subtree only, and the top
 // level is `any`'s. Nothing rebalances a mix: a category entering a sibling set has no share there,
@@ -140,7 +140,7 @@ function findCategory(categoryId: string): Category | null {
 }
 
 // Whether it may sit under the parent: an existing one, inside the person's reach, and not a leaf
-// holding documents, which would stop them being on a leaf (intentions.md §1.2).
+// holding documents, which would stop them being on a leaf ([ENT-category] §1.2).
 function placeRefusal(session: Session, parentId: string | null): Refusal | null {
   if (parentId !== null && findCategory(parentId) === null) {
     return { status: 422, code: "category.not_found", message: `No category ${parentId}` };
@@ -189,7 +189,7 @@ function nameRefusal(
 }
 
 // Each mix that had a share on them loses it, and its revision moves on, so an editor opened on
-// the old set is refused rather than writing it back (intentions.md §1.1).
+// the old set is refused rather than writing it back ([ENT-category] §1.1).
 function dropShares(categoryId: string): void {
   database.distributions = database.distributions.map((distribution) => {
     if (distribution.archivedAt !== null || distribution.shares[categoryId] === undefined) {
@@ -392,8 +392,8 @@ export function deleteCategory(session: Session, categoryId: string): Outcome<nu
   return { value: null };
 }
 
-// The set granted on the category, written whole (component-interfaces.md §6.5). At `custody` the
-// person grants only inside their own subtree, so delegation cannot widen (permissions.md §3).
+// The set granted on the category, written whole ([ENT-category] §6.5). At `custody` the
+// person grants only inside their own subtree, so delegation cannot widen ([ENT-category] §3).
 export function saveCategoryCustody(
   session: Session,
   categoryId: string,
@@ -435,7 +435,7 @@ export function saveCategoryCustody(
   return { value: nodeOf(categoryId) };
 }
 
-// A leaf that holds documents gains a child and every document moves into it (intentions.md §1.2,
+// A leaf that holds documents gains a child and every document moves into it ([ENT-category] §1.2,
 // *A leaf that gains a child*). The child takes all of the leaf's share in each mix that gives it
 // one, since it holds everything that was there; left with none, the branch would drop out of
 // generation. Custody on the leaf still reaches them, and each document's history records the move.

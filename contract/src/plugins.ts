@@ -1,4 +1,4 @@
-// The Plugins resource (plugins.md §1–§2, §4; STATUS "Plugins"; permissions.md §3, `plugin.*`):
+// The Plugins resource ([PLG-model] §1–§2, §4; [PLG-model] "Plugins"; [PLG-model] §3, `plugin.*`):
 // every implementation with the versions installed and what each declares, and every instance
 // with its configuration, VERA's settings on it, when it runs (its triggers, and its schedules,
 // which only Schedules edits), its recent runs and its last. Making and editing an instance,
@@ -110,7 +110,7 @@ export const identitySettingsSchema = z.object({
   // The login page's button, in this order.
   labels: namesSchema,
   order: z.int32().positive(),
-  // Fixed once users exist (identity.md §1).
+  // Fixed once users exist ([PLG-model] §1).
   userIdClaim: z.string(),
   // Null gives a user first seen here nothing: they see "no access yet".
   defaultRoleId: id.nullable(),
@@ -227,7 +227,7 @@ export const newInstanceSchema = instanceDraftSchema.extend({ implementationId: 
 
 export type NewInstance = z.infer<typeof newInstanceSchema>;
 
-// What stops while it is off or once it is gone, said before either (STATUS "Plugins").
+// What stops while it is off or once it is gone, said before either ([PLG-model] "Plugins").
 export const pluginImpactSchema = z.object({
   kind: pluginKindSchema,
   // Others of its kind still enabled; for an input, others offering the same way in.

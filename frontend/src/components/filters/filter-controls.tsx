@@ -1,4 +1,4 @@
-// The controls of a view's filter bar: quick fields on the bar itself (filtering.md §3.1), and
+// The controls of a view's filter bar: quick fields on the bar itself ([UI-pages] §3.1), and
 // the chips with their "+ Add filter" picker (§3.2). A view declares its fields; each is a list
 // of values the rows may match, any of them. A quick field always shows and reads "any" when
 // empty. Any other field becomes a chip once a value is picked; clicking the chip reopens its

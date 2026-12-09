@@ -1,4 +1,4 @@
-// Runs and schedules, from docs/demos/shared/vera-data.js `tasks`, `schedules` and
+// Runs and schedules, from [ENT-run] `tasks`, `schedules` and
 // `taskRetention`, dated around the demo's moment (mocks/today.ts, 2026-06-25 10:40) in the
 // library's own time. A run still going holds its pace instead of a count, so the mock works out
 // how far it is at any moment, and when it finishes. The curator's re-check (T-9915) is theirs
@@ -498,5 +498,5 @@ export const runs: readonly StoredRun[] = runFixtures.map((run) => ({
   number: `T-${Number(run.id.slice(-12))}`,
 }));
 
-// Runs 90 days, failed and cancelled ones a year (STATUS "Tasks").
+// Runs 90 days, failed and cancelled ones a year ([ENT-run] "Tasks").
 export const retention: Retention = { days: 90, failedDays: 365 };

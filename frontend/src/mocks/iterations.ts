@@ -5,7 +5,7 @@
 // refuses what the iteration's state does not allow, and writes the status log. Entering a
 // page count runs the checks again, and a recheck runs them over the record as the catalog has
 // it now; a defect they no longer find needs no verdict, and the gates move progress
-// (flows.md V14).
+// ([UI-pages] V14).
 
 import { newId } from "@vera/contract/ids";
 import type {
@@ -300,12 +300,12 @@ export function enterPageCount(
   };
 }
 
-// The manual source's tier in document-properties.md §4, as the fixtures carry it.
+// The manual source's tier in [UI-pages] §4, as the fixtures carry it.
 const manualPageTier = 100;
 
 // Reads the record from the catalog again and runs the checks: what was repaired there is gone,
 // everything else is found again with the same keys, so its verdicts still stand. Checks run at
-// any time, after the scan too (status-model.md §2).
+// any time, after the scan too ([UI-pages] §2).
 export function recheckIteration(
   session: Session,
   iterationId: string,
@@ -508,7 +508,7 @@ function applyRecheck(
 // ---------------------------------------------------------------- cancel
 
 // Held at the gate, not moved: progress stays, and Resume in Documents lets it through again.
-// One on a list comes off it and stops counting as planned (flows.md C3), back to what its gates
+// One on a list comes off it and stops counting as planned ([UI-pages] C3), back to what its gates
 // say; resumed, it returns to the pool, not to the old list.
 export function cancelIteration(
   session: Session,

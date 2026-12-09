@@ -1,7 +1,7 @@
-// Plugins' one table, grouped twice (docs/demos/shared/page-plugins.js `table`; decided with the
+// Plugins' one table, grouped twice ([PLG-model] `table`; decided with the
 // user 2026-09-26): a kind's row, which collapses, then each implementation's row with its name,
 // version, what it does and what it supplies, and *New instance*; then the instances, with the
-// columns the tier has room for (component-interfaces.md §2.4): Instance · Configuration · Linked
+// columns the tier has room for ([PLG-model] §2.4): Instance · Configuration · Linked
 // to · Runs · Last run · state on a large screen, Configuration and Runs going as it narrows. An
 // implementation with no instance says it does nothing until one is configured.
 

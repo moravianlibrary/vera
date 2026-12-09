@@ -1,5 +1,5 @@
 // The Requests list on RecordList (components/lists/record-list.tsx), one row per document
-// (page-proposals.js rowOf). Under each row one line says why it is here: a copy that makes
+// ([ENT-request] rowOf). Under each row one line says why it is here: a copy that makes
 // approving a rescan, checks still running, the project, and the askers' reason verbatim, or how
 // many reasons there are when they differ, so that no one asker's reason stands for the rest.
 
