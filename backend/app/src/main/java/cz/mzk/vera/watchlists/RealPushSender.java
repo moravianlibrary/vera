@@ -2,13 +2,14 @@ package cz.mzk.vera.watchlists;
 
 import java.nio.charset.StandardCharsets;
 import java.security.Security;
+import nl.martijndwars.webpush.Encoding;
 import nl.martijndwars.webpush.Notification;
 import nl.martijndwars.webpush.PushService;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-// WATCH-push; decision 7. web-push-java handles VAPID and RFC 8291 encryption.
+// WATCH-push; decision 7. web-push-java handles VAPID (RFC 8292) and RFC 8291 aes128gcm encryption.
 @Component
 public final class RealPushSender implements PushSender {
     private final String publicKey;
@@ -29,6 +30,6 @@ public final class RealPushSender implements PushSender {
         PushService service = new PushService(publicKey, privateKey, subject);
         Notification notification = new Notification(endpoint, p256dh, auth,
                 payload.getBytes(StandardCharsets.UTF_8), 60);
-        return service.send(notification).getStatusLine().getStatusCode();
+        return service.send(notification, Encoding.AES128GCM).getStatusLine().getStatusCode();
     }
 }

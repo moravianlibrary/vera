@@ -14,6 +14,7 @@ export const apiRoutes = {
   // WATCH-push: the browsers this person allowed to be notified in, and the key they subscribe
   // with.
   pushDevices: "/session/push-devices",
+  pushDeviceTest: "/push-devices/test",
   // WATCH-delivery: the Delivery channel instances that can reach this person.
   watchlistChannels: "/session/watchlist-channels",
   notificationPreferences: "/notification-preferences",

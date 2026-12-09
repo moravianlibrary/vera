@@ -87,6 +87,27 @@ class WatchlistsTests {
     }
 
     @Test
+    void testNotificationUsesTheRegisteredDeviceAndReportsAcceptance() {
+        client.post().uri("/api/push-devices/test").contentType(MediaType.APPLICATION_JSON).body("{}")
+                .exchange().expectStatus().isUnauthorized();
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"endpoint\":\"https://push.example/test\",\"keys\":{\"p256dh\":\"key\",\"auth\":\"secret\"}}")
+                .exchange().expectStatus().isOk();
+
+        client.post().uri("/api/push-devices/test").header(HttpHeaders.COOKIE, cookie)
+                .contentType(MediaType.APPLICATION_JSON).body("{}")
+                .exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.devices[0].accepted").isEqualTo(true)
+                .jsonPath("$.devices[0].status").isEqualTo(201);
+        JsonNode delivered = json.readTree(jdbc.queryForObject(
+                "SELECT payload->>'payload' FROM outbox WHERE channel='push'", String.class));
+        assertThat(delivered.path("title").asString()).isEqualTo("VERA");
+        assertThat(delivered.path("url").asString()).isEqualTo("/preferences/notifications");
+    }
+
+    @Test
     void concurrentReadsMaterializeOneViewerRow() {
         String userId = "00000001-0000-7000-8000-000000000002";
         String watchlistId = "ff000026-0000-7000-8000-b4c877cae7f2";

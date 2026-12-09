@@ -4291,6 +4291,48 @@
         }
       }
     },
+    "/push-devices/test": {
+      "post": {
+        "operationId": "pushDeviceTest",
+        "summary": "Send a test notification to registered push devices.",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushTestResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Problem",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "x-vera-codes": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$schema": "https://json-schema.org/draft/2020-12/schema",
+                "type": "object",
+                "properties": {}
+              }
+            }
+          }
+        }
+      }
+    },
     "/notification-preferences/{token}": {
       "get": {
         "operationId": "notificationPreferenceGet",
@@ -10150,6 +10192,7 @@
       "RecordLink": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/RecordLink","type":"object","properties":{"catalogInstanceId":{"type":"string"},"link":{"type":"string","minLength":1}},"required":["catalogInstanceId","link"],"additionalProperties":false},
       "PushDevices": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushDevices","type":"object","properties":{"publicKey":{"type":"string","minLength":1},"deviceCount":{"type":"integer","minimum":0,"maximum":2147483647}},"required":["publicKey","deviceCount"],"additionalProperties":false},
       "PushSubscription": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushSubscription","type":"object","properties":{"endpoint":{"type":"string","format":"uri"},"keys":{"type":"object","properties":{"p256dh":{"type":"string","minLength":1},"auth":{"type":"string","minLength":1}},"required":["p256dh","auth"],"additionalProperties":false}},"required":["endpoint","keys"],"additionalProperties":false},
+      "PushTestResult": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushTestResult","type":"object","properties":{"devices":{"type":"array","items":{"type":"object","properties":{"status":{"type":"integer","minimum":-2147483648,"maximum":2147483647},"accepted":{"type":"boolean"}},"required":["status","accepted"],"additionalProperties":false}}},"required":["devices"],"additionalProperties":false},
       "Group": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/Group","type":"object","properties":{"id":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"name":{"type":"string"},"peopleCount":{"type":"integer","minimum":0,"maximum":2147483647}},"required":["id","name","peopleCount"],"additionalProperties":false},
       "RoleName": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/RoleName","type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"names":{"$ref":"#/components/schemas/Names","x-vera-refined":true}},"required":["id","name","names"],"additionalProperties":false},
       "Approval": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/Approval","type":"object","properties":{"categoryId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"priority":{"$ref":"#/components/schemas/Priority"},"rescanNote":{"anyOf":[{"type":"string","minLength":1},{"type":"null"}]}},"required":["categoryId","priority","rescanNote"],"additionalProperties":false},
@@ -10470,6 +10513,7 @@
       "RecordLinkReadingInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/RecordLinkReadingInput","type":"object","properties":{"catalogId":{"type":"string"}},"required":["catalogId"]},
       "PushDevicesInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushDevicesInput","type":"object","properties":{"publicKey":{"type":"string","minLength":1},"deviceCount":{"type":"integer","minimum":0,"maximum":2147483647}},"required":["publicKey","deviceCount"]},
       "PushSubscriptionInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushSubscriptionInput","type":"object","properties":{"endpoint":{"type":"string","format":"uri"},"keys":{"type":"object","properties":{"p256dh":{"type":"string","minLength":1},"auth":{"type":"string","minLength":1}},"required":["p256dh","auth"]}},"required":["endpoint","keys"]},
+      "PushTestResultInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/PushTestResultInput","type":"object","properties":{"devices":{"type":"array","items":{"type":"object","properties":{"status":{"type":"integer","minimum":-2147483648,"maximum":2147483647},"accepted":{"type":"boolean"}},"required":["status","accepted"]}}},"required":["devices"]},
       "GroupInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/GroupInput","type":"object","properties":{"id":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"name":{"type":"string"},"peopleCount":{"type":"integer","minimum":0,"maximum":2147483647}},"required":["id","name","peopleCount"]},
       "RoleNameInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/RoleNameInput","type":"object","properties":{"id":{"type":"string"},"name":{"type":"string"},"names":{"$ref":"#/components/schemas/NamesInput","x-vera-refined":true}},"required":["id","name","names"]},
       "ApprovalInput": {"$schema":"https://json-schema.org/draft/2020-12/schema","$id":"#/components/schemas/ApprovalInput","type":"object","properties":{"categoryId":{"type":"string","format":"uuid","pattern":"^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"},"priority":{"$ref":"#/components/schemas/Priority"},"rescanNote":{"anyOf":[{"type":"string","minLength":1},{"type":"null"}]}},"required":["categoryId","priority","rescanNote"]},

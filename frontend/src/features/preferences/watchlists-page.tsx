@@ -16,6 +16,7 @@ import { ArrowDown, ArrowUp, Pencil, Share2, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
+import { getPushDevices, sendPushTest } from "@/api/push";
 import { listWatchlists } from "@/api/watchlists";
 import { DataTable } from "@/components/data-table";
 import { ConsequenceDialog } from "@/components/dialogs/consequence-dialog";
@@ -525,14 +526,21 @@ function PushPermissionLine() {
   const { t } = useTranslation("preferences");
   const [permission, setPermission] = useState<PushPermission>(pushPermission);
   const [isAsking, setIsAsking] = useState(false);
+  const [registered, setRegistered] = useState(false);
+  const [testResult, setTestResult] = useState<string | null>(null);
+  const [isSendingTest, setIsSendingTest] = useState(false);
   useEffect(() => {
     if (permission === "granted") {
-      void registerThisBrowser().catch(() => false);
+      void registerThisBrowser()
+        .then(async (ok) => {
+          if (ok) setRegistered((await getPushDevices()).deviceCount > 0);
+        })
+        .catch(() => false);
     }
   }, [permission]);
 
   return (
-    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+    <div className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
       {permission === "granted" && t("push.granted")}
       {permission === "denied" && t("push.denied")}
       {permission === "unsupported" && t("push.unsupported")}
@@ -553,6 +561,35 @@ function PushPermissionLine() {
           </Button>
         </>
       )}
-    </p>
+      {permission === "granted" && (
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={!registered || isSendingTest}
+          onClick={async () => {
+            setIsSendingTest(true);
+            try {
+              const result = await sendPushTest();
+              setTestResult(
+                result.devices.length === 0
+                  ? t("push.testNone")
+                  : result.devices
+                      .map((device) =>
+                        device.accepted ? t("push.testAccepted") : t("push.testRefused"),
+                      )
+                      .join(" "),
+              );
+            } catch {
+              setTestResult(t("push.testError"));
+            } finally {
+              setIsSendingTest(false);
+            }
+          }}
+        >
+          {t("push.test")}
+        </Button>
+      )}
+      {testResult && <span role="status">{testResult}</span>}
+    </div>
   );
 }

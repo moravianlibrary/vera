@@ -40,6 +40,9 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L134:** browser notification delivery can be tested from Preferences, and a task run
+  notification and watchlist email link to the run's first file.
+
 - **L133:** fresh installations have an Overall intention; watchlist viewer creation is safe under
   concurrent reads; browser push subscriptions follow the current VAPID key; plugin editor messages
   and required-field errors are clearer; identity instance drawers show their callback address.

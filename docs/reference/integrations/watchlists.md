@@ -85,7 +85,13 @@ A push names the watchlist and the records that entered it: the first three by n
 *+N more*. Pushes are batched per person and watchlist, in seconds: the batch is sent once
 nothing new has entered for 5 seconds, and 30 seconds after its first record at most. Entries
 the person opened before it is sent are left out, and if none remain nothing is pushed.
-Clicking a push opens Preferences → Watchlists with that watchlist selected.
+Clicking a push opens the matching view with that watchlist selected. A single task run with a
+file names the run and says the file is ready; supported browsers show a *Download* action that
+opens the first file, while clicking the notification opens the run's drawer. Browsers without
+notification actions can click to open the run and download its file there. Several task runs
+still open the watchlist. In Preferences → Notifications, *Send a test notification* sends a
+localized VERA notification to every registered browser; its result reports whether the push
+service accepted each push.
 
 #### WATCH-system-change
 

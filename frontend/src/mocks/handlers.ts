@@ -648,6 +648,9 @@ export function createHandlers(profile: MockUserProfile) {
         ? HttpResponse.json(registerPushDevice(currentSession().user.id, subscription.data))
         : invalidResponse(subscription.error);
     }),
+    http.post(route(apiRoutes.pushDeviceTest), () =>
+      HttpResponse.json({ devices: [{ status: 201, accepted: true }] }),
+    ),
 
     http.get(route(apiRoutes.notificationHooks), () =>
       HttpResponse.json(

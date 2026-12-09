@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_PUSH_BATCHES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
+import static cz.mzk.vera.db.tables.Tables.RUN_FILES;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.domain.Names;
@@ -116,13 +117,32 @@ public final class WatchlistPushJob implements JobKind<WatchlistPushJob.PushAtte
         String language = account.settings(userId).path("language").asString("cs");
         boolean english = "en".equals(language);
         String body = String.join(", ", names) + (rest > 0 ? " +" + rest + (english ? " more" : " další") : "");
+        String clickUrl = "/" + watchlist.get(WATCHLISTS.VIEW) + "?watchlist=" + watchlistId;
+        Map<String, Object> taskFields = null;
+        if ("tasks".equals(watchlist.get(WATCHLISTS.VIEW))) {
+            List<TaskPushNotification.Run> runs = pending.stream().map(entry -> {
+                String runId = entry.get(WATCHLIST_ENTRIES.RECORD_ID);
+                String fileId = null;
+                if (pending.size() == 1) {
+                    Record file = dsl.select(RUN_FILES.ID).from(RUN_FILES).where(RUN_FILES.RUN_ID.eq(runId))
+                            .orderBy(RUN_FILES.ID).limit(1).fetchOne();
+                    if (file != null) fileId = file.get(RUN_FILES.ID);
+                }
+                return new TaskPushNotification.Run(runId,
+                        recordTitles.title("tasks", runId), fileId);
+            }).toList();
+            taskFields = TaskPushNotification.fields(runs, watchlistId, english);
+            body = String.valueOf(taskFields.get("body"));
+            clickUrl = String.valueOf(taskFields.get("url"));
+        }
         Map<String, Object> payload = new LinkedHashMap<>();
         JsonNode watchlistNames = json.readTree(watchlist.get(WATCHLISTS.NAMES).data());
         Map<String, String> localizedNames = new LinkedHashMap<>();
         watchlistNames.properties().forEach(property -> localizedNames.put(property.getKey(), property.getValue().asString()));
         payload.put("title", Names.nameIn(localizedNames, language));
         payload.put("body", body);
-        payload.put("url", "/" + watchlist.get(WATCHLISTS.VIEW) + "?watchlist=" + watchlistId);
+        payload.put("url", clickUrl);
+        if (taskFields != null) payload.putAll(taskFields);
         String serialized = json.writeValueAsString(payload);
         List<DeviceResult> results = new ArrayList<>();
         for (Record device : dsl.selectFrom(PUSH_DEVICES).where(PUSH_DEVICES.USER_ID.eq(userId)).fetch()) {

@@ -240,7 +240,7 @@ class ApiBoundaryTests {
                 + "\"propertyEntry\",\"propertyImpact\",\"propertySave\",\"proposalBarcode\","
                 + "\"proposalCatalogSearch\",\"proposalEntry\",\"proposalLookup\","
                 + "\"proposalPhoto\",\"proposalRateLimit\",\"proposalRecordLink\",\"proposalSettings\","
-                + "\"proposals\",\"pushDeviceRegister\",\"pushDevices\",\"requestApprove\",\"requestCustodies\","
+                + "\"proposals\",\"pushDeviceRegister\",\"pushDeviceTest\",\"pushDevices\",\"requestApprove\",\"requestCustodies\","
                 + "\"requestDecline\",\"requestDetail\",\"requestPasswordReset\","
                 + "\"requestWithdraw\",\"requests\",\"resetPassword\",\"roleCreate\",\"roleDelete\","
                 + "\"roleImpact\",\"roleSave\",\"roles\",\"runningTasks\",\"scheduleCreate\",\"scheduleDelete\",\"schedulePause\","

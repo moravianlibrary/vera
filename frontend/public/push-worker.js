@@ -7,12 +7,16 @@ self.addEventListener("push", (event) => {
     self.registration.showNotification(push.title ?? "VERA", {
       body: push.body ?? "",
       tag: push.tag,
-      data: { url: push.url ?? "/" },
+      actions: push.actions ?? [],
+      data: { url: push.url ?? "/", downloadUrl: push.downloadUrl },
     }),
   );
 });
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
-  event.waitUntil(self.clients.openWindow(event.notification.data?.url ?? "/"));
+  const data = event.notification.data ?? {};
+  const url =
+    event.action === "download" && data.downloadUrl ? data.downloadUrl : (data.url ?? "/");
+  event.waitUntil(self.clients.openWindow(url));
 });

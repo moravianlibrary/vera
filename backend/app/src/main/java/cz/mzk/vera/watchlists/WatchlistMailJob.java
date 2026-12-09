@@ -5,6 +5,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_MAIL_WINDOWS;
+import static cz.mzk.vera.db.tables.Tables.RUN_FILES;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.account.NotificationLinks;
@@ -269,8 +270,16 @@ public final class WatchlistMailJob implements JobKind<WatchlistMailJob.MailAtte
             String route = view + "?id=" + URLEncoder.encode(id, StandardCharsets.UTF_8);
             for (String watchlistId : ids) {
                 String name = String.valueOf(watchlists.get(watchlistId).get("name"));
-                byWatchlist.computeIfAbsent(name, ignored -> new ArrayList<>())
-                        .add(title + " — " + origin + "/" + route);
+                String line = title + " — " + origin + "/" + route;
+                if ("tasks".equals(view)) {
+                    String fileId = dsl.select(RUN_FILES.ID).from(RUN_FILES)
+                            .where(RUN_FILES.RUN_ID.eq(id)).orderBy(RUN_FILES.ID).limit(1)
+                            .fetchOne(RUN_FILES.ID);
+                    if (fileId != null) {
+                        line += " — " + origin + "/api/tasks/" + id + "/files/" + fileId;
+                    }
+                }
+                byWatchlist.computeIfAbsent(name, ignored -> new ArrayList<>()).add(line);
             }
         }
         StringBuilder text = new StringBuilder();

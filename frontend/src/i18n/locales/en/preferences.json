@@ -201,6 +201,11 @@
   "push.unsupported": "This browser cannot show notifications.",
   "push.default": "Browser notifications start once you allow them here.",
   "push.allow": "Allow notifications in this browser",
+  "push.test": "Send a test notification",
+  "push.testAccepted": "The push service accepted the notification — if nothing appears, check the browser's and the system's notification settings.",
+  "push.testRefused": "The push service refused the notification.",
+  "push.testNone": "This browser is not registered.",
+  "push.testError": "Could not send the test notification.",
   "emailLink.stopWatchlist": "Stop notifications for “{{name}}”",
   "emailLink.watchlistStopped": "You will get no more notifications for “{{name}}”."
 }

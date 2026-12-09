@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Preferences can send a test browser notification, and a task notification links directly to its
+  first file for download.
+
 ### Fixed
 
 - A plugin that parses XML, such as the Aleph catalog adapter, runs inside VERA: its isolated

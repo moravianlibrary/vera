@@ -201,6 +201,11 @@
   "push.unsupported": "Tento prohlížeč neumí zobrazovat oznámení.",
   "push.default": "Oznámení v prohlížeči začnou, jakmile je tady povolíte.",
   "push.allow": "Povolit oznámení v tomto prohlížeči",
+  "push.test": "Poslat zkušební oznámení",
+  "push.testAccepted": "Push služba oznámení přijala — pokud se nic nezobrazí, zkontrolujte nastavení oznámení v prohlížeči a systému.",
+  "push.testRefused": "Push služba oznámení odmítla.",
+  "push.testNone": "Tento prohlížeč není zaregistrován.",
+  "push.testError": "Zkušební oznámení se nepodařilo odeslat.",
   "emailLink.stopWatchlist": "Zastavit oznámení pro „{{name}}“",
   "emailLink.watchlistStopped": "Pro „{{name}}“ už žádná oznámení nedostanete."
 }

@@ -190,7 +190,7 @@ import {
   recordLinkReadingSchema,
   recordLinkSchema,
 } from "./proposals";
-import { pushDevicesSchema, pushSubscriptionSchema } from "./push";
+import { pushDevicesSchema, pushSubscriptionSchema, pushTestResultSchema } from "./push";
 import { groupSchema, roleNameSchema } from "./reference";
 import {
   approvalSchema,
@@ -1098,6 +1098,14 @@ export const endpoints = {
     summary: "Registers a push device.",
     body: pushSubscriptionSchema,
     response: pushDevicesSchema,
+    codes: [],
+  }),
+  pushDeviceTest: spec({
+    method: "POST",
+    path: apiRoutes.pushDeviceTest,
+    summary: "Send a test notification to registered push devices.",
+    body: z.object({}),
+    response: pushTestResultSchema,
     codes: [],
   }),
   notificationPreferenceGet: spec({

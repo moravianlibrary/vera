@@ -19,3 +19,8 @@ export const pushSubscriptionSchema = z.object({
 });
 
 export type PushSubscriptionBody = z.infer<typeof pushSubscriptionSchema>;
+
+export const pushTestResultSchema = z.object({
+  devices: z.array(z.object({ status: z.int32(), accepted: z.boolean() })),
+});
+export type PushTestResult = z.infer<typeof pushTestResultSchema>;

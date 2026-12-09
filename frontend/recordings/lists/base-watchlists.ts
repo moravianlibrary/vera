@@ -49,6 +49,25 @@ export default {
       ],
     },
     {
+      name: "browser-notification-test",
+      calls: [
+        {
+          as: "reader",
+          method: "POST",
+          path: "/api/session/push-devices",
+          requestBody: subscription,
+          compare: "body",
+        },
+        {
+          as: "reader",
+          method: "POST",
+          path: "/api/push-devices/test",
+          requestBody: {},
+          compare: "body",
+        },
+      ],
+    },
+    {
       name: "admin-watchlist-and-push-acts",
       calls: [
         {

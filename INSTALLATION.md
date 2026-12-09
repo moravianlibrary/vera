@@ -301,6 +301,8 @@ A new VERA has:
   `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and `VERA_PUSH_SUBJECT`: generate
   the key pair with `bunx web-push generate-vapid-keys --json`, set the subject to a `mailto:`
   address, and never change the keys after people subscribe;
+  *Send a test notification* in Preferences → Notifications checks that a registered browser
+  subscription reaches the push service and can display a notification;
 - no categories, projects, documents or schedules (MZK's seed adds the two Aleph catalogs and
   their paused schedules).
 

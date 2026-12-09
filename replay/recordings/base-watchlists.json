@@ -814,6 +814,43 @@
       ]
     },
     {
+      "name": "browser-notification-test",
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/api/session/push-devices",
+          "status": 200,
+          "body": {
+            "publicKey": "BNbxGYNMhEIi9zrneh7mqV4oUanjLUK3m-mYZBc62frMKrEoMk88r3Lk596T0ck9xlT-aOe2kJPcZ4TlTjaUeCs",
+            "deviceCount": 1
+          },
+          "requestBody": {
+            "endpoint": "https://push.example/recording-browser",
+            "keys": {
+              "p256dh": "recording-key",
+              "auth": "recording-secret"
+            }
+          },
+          "as": "00000001-0000-7000-8000-000000000005"
+        },
+        {
+          "method": "POST",
+          "path": "/api/push-devices/test",
+          "status": 200,
+          "body": {
+            "devices": [
+              {
+                "status": 201,
+                "accepted": true
+              }
+            ]
+          },
+          "requestBody": {},
+          "as": "00000001-0000-7000-8000-000000000005"
+        }
+      ]
+    },
+    {
       "name": "admin-watchlist-and-push-acts",
       "calls": [
         {
