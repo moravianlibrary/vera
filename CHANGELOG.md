@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc5] - 2026-12-09
+
 ### Added
 
 - A new VERA comes with system watchlists for each role.
