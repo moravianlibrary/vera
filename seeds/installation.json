@@ -110,6 +110,24 @@
       "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
     },
     {
+      "id": "ff000026-0000-7000-8000-000000000112",
+      "name": "My finished tasks",
+      "names": { "cs": "Moje dokončené úlohy", "en": "My finished tasks" },
+      "filter": { "state": "Done,DoneWithErrors,Failed", "by": "me" },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator", "admin"] }
+    },
+    {
+      "id": "ff000026-0000-7000-8000-000000000113",
+      "name": "Finished, started by hand",
+      "names": { "cs": "Dokončené ručně spuštěné", "en": "Finished, started by hand" },
+      "filter": { "state": "Done,DoneWithErrors", "trigger": "manual" },
+      "view": "tasks",
+      "createdAt": "2026-06-25T08:40:00Z",
+      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+    },
+    {
       "id": "ff000026-0000-7000-8000-000000000111",
       "name": "Without custody",
       "names": { "cs": "Bez správce", "en": "Without custody" },

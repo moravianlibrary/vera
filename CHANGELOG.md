@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- *Started by* can filter by *Me*, and new installations notify people when tasks they started
+  finish.
+
 ### Fixed
 
 - ClickHouse corrects its memory tracker from the memory it really uses, so it no longer refuses

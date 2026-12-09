@@ -38,7 +38,11 @@ export type ListFieldKind =
       readonly values: readonly string[];
       readonly labels: Readonly<Record<string, string>>;
     }
-  | { readonly kind: "reference"; readonly reference: ReferenceKind };
+  | {
+      readonly kind: "reference";
+      readonly reference: ReferenceKind;
+      readonly specialOptions?: readonly { readonly value: string; readonly label: string }[];
+    };
 
 // A closed vocabulary whose labels name every value.
 export function vocabulary<Value extends string>(

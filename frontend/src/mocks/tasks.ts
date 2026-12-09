@@ -200,7 +200,13 @@ function predicatesOf(query: RunQuery, now: Date) {
 export function queryRuns(session: Session, query: RunQuery): RunIndex {
   const now = mockNow();
   const visible = visibleRuns(session, now);
-  const predicates = predicatesOf(query, now);
+  const resolvedQuery = query.startedBy?.includes("me")
+    ? {
+        ...query,
+        startedBy: query.startedBy.map((value) => (value === "me" ? session.user.id : value)),
+      }
+    : query;
+  const predicates = predicatesOf(resolvedQuery, now);
   const matchingAllBut = (field: RunListField | null) =>
     visible.filter((run) =>
       predicates.every((predicate) => predicate.field === field || predicate.matches(run)),

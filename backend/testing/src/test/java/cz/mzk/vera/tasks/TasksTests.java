@@ -112,6 +112,14 @@ class TasksTests {
         assertThat(own.path("visibleCount").asInt()).isEqualTo(2);
         assertThat(own.path("running").get(0).path("id").asString()).isEqualTo("00000013-0000-7000-8000-000000009915");
         assertThat(own.path("schedules").isNull()).isTrue();
+        JsonNode ownByMe = get("/api/tasks?by=me", "00000001-0000-7000-8000-000000000008");
+        assertThat(ownByMe.path("running").size() + ownByMe.path("finished").size()).isEqualTo(2);
+        assertThat(ownByMe.path("running").toString() + ownByMe.path("finished").toString())
+                .contains("00000001-0000-7000-8000-000000000008");
+        JsonNode adminByMe = get("/api/tasks?by=me", "00000001-0000-7000-8000-000000000003");
+        assertThat(adminByMe.path("running").toString() + adminByMe.path("finished").toString())
+                .contains("00000001-0000-7000-8000-000000000003")
+                .doesNotContain("00000001-0000-7000-8000-000000000008");
     }
 
     @Test

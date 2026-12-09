@@ -295,7 +295,11 @@ A new VERA has:
 - **System watchlists**: *Available to read* is visible to everyone; *Awaiting a decision*,
   *Several askers* and *Review needed* to curators and digitization curators; *Urgent, no copy*,
   *Could not be added* and *Current* to digitization curators; *Active* to project users and
-  digitization curators; and the two task watchlists and *Without custody* to administrators.
+  digitization curators; *My finished tasks* to people who can open Tasks; *Finished, started by
+  hand*, *Failed in the last 7 days*, *Running* and *Without custody* to administrators. *Running*
+  is for long tasks that are still running when VERA matches their event; short tasks may have
+  finished by then. *My finished tasks* follows the viewer, so one shared watchlist covers each
+  person's own runs.
   Administrators who manage system watchlists see all of them. Each person can turn notifications
   for a watchlist on or off in *Preferences → Notifications*. Browser notifications also require
   `VERA_PUSH_VAPID_PUBLIC_KEY`, `VERA_PUSH_VAPID_PRIVATE_KEY` and `VERA_PUSH_SUBJECT`: generate

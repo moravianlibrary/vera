@@ -96,7 +96,7 @@ class InstallationSetupTests {
                 "admin@example.org", "long-installation-password");
         setup.run(null);
         assertThat(dsl.selectCount().from(ROLES).fetchOne(0, int.class)).isEqualTo(6);
-        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
         assertThat(dsl.selectCount().from(INTENTIONS).where(INTENTIONS.IS_OVERALL.isTrue()).fetchOne(0, int.class))
                 .isEqualTo(1);
         assertThat(dsl.selectCount().from(WATCHLIST_BASELINES).fetchOne(0, int.class)).isZero();
@@ -111,8 +111,8 @@ class InstallationSetupTests {
         int usersBefore = jdbc.queryForObject("SELECT count(*) FROM users", Integer.class);
         setup.run(null);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(usersBefore);
-        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
-        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(11);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
+        assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_packages", Integer.class)).isEqualTo(14);
         var login = http.post().uri("/api/login/ff000010-0000-7000-8000-95c374429e5c")
                 .body(java.util.Map.of("username", "admin@example.org", "password", "long-installation-password"))
@@ -155,7 +155,7 @@ class InstallationSetupTests {
                 "documents", List.of("priority", "copy", "progress"),
                 "lists", List.of("state"),
                 "projects", List.of("state", "period"),
-                "tasks", List.of("state", "started"),
+                "tasks", List.of("state", "started", "by", "trigger"),
                 "categories", List.of("custody"));
         List<String> seededRoleIds = dsl.select(ROLES.ID).from(ROLES).fetch(ROLES.ID);
         for (JsonNode watchlist : seededWatchlists) {
@@ -178,7 +178,7 @@ class InstallationSetupTests {
             http.get().uri(path.toString()).header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
         }
 
-        assertThat(watchlists.list(adminId, null, false, false)).hasSize(11);
+        assertThat(watchlists.list(adminId, null, false, false)).hasSize(13);
         var reader = users.localAccount(null,
                 new AccessUserCommands.LocalAccount("Reader", "reader-test", "reader-test@example.org", List.of("reader")));
         assertThat(reader.status()).isEqualTo(200);

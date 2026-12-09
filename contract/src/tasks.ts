@@ -15,6 +15,7 @@ import { z } from "zod";
 import { facetCountsOf } from "./facets";
 
 const id = z.uuid();
+const startedById = z.union([id, z.literal("me")]);
 
 const timestamp = z.iso.datetime();
 
@@ -59,7 +60,7 @@ const runFieldSchemas = {
   states: runQueryEnumParams.state,
   triggers: runQueryEnumParams.trigger,
   instanceIds: id,
-  startedBy: id,
+  startedBy: startedById,
 } as const satisfies Record<RunListField, z.ZodType<string>>;
 
 const listFields = Object.keys(runFieldSchemas) as RunListField[];

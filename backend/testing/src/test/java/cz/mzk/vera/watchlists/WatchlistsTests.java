@@ -472,6 +472,12 @@ class WatchlistsTests {
                 ? tasksPage.path("finished").get(0) : tasksPage.path("running").get(0);
         String runId = taskRun.path("id").asString();
         assertThat(watchlists.matchesRecord("tasks", json.readTree("{}"), "00000001-0000-7000-8000-000000000002", runId)).isTrue();
+        String ownRunId = "00000013-0000-7000-8000-000000009915";
+        JsonNode byMe = json.readTree("{\"by\":\"me\"}");
+        assertThat(watchlists.matchesRecord("tasks", byMe, "00000001-0000-7000-8000-000000000008", ownRunId))
+                .isTrue();
+        assertThat(watchlists.matchesRecord("tasks", byMe, "00000001-0000-7000-8000-000000000003", ownRunId))
+                .isFalse();
     }
 
     // WATCH-model: a watchlist counts what its page shows under its filter now, entered or not.
@@ -658,6 +664,54 @@ class WatchlistsTests {
     @Test
     void pushUsesEnglishWatchlistAndRecordNamesAndLink() {
         assertPushPayload("en", "Personal watchlist", "more");
+    }
+
+    @Test
+    void myFinishedTasksPushOffersTheExportFileDownload() {
+        String admin = session("00000001-0000-7000-8000-000000000003");
+        JsonNode watchlist = client.post().uri("/api/watchlists").header(HttpHeaders.COOKIE, admin)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"names\":{\"en\":\"My finished tasks\"},\"view\":\"tasks\","
+                        + "\"filter\":{\"state\":\"Done\",\"by\":\"me\"},"
+                        + "\"audience\":{\"kind\":\"some\",\"groupIds\":[],\"roleIds\":[\"curator\"]}}")
+                .exchange().expectStatus().isCreated().expectBody(JsonNode.class).returnResult().getResponseBody();
+        String watchlistId = watchlist.path("id").asString();
+        String userId = "00000001-0000-7000-8000-000000000008";
+        String runId = "00000013-0000-7000-8000-000000009893";
+        String cookie = session(userId);
+        client.get().uri("/api/watchlists?view=tasks").header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isOk();
+        client.post().uri("/api/session/push-devices").header(HttpHeaders.COOKIE, cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body("{\"endpoint\":\"https://push.example/my-finished-task\","
+                        + "\"keys\":{\"p256dh\":\"key\",\"auth\":\"secret\"}}")
+                .exchange().expectStatus().isOk();
+        OffsetDateTime now = currentTime();
+        OffsetDateTime enteredAt = now.minusSeconds(31);
+        String fileId = "00000026-0000-7000-8000-000000000115";
+        jdbc.update("INSERT INTO run_files (id,run_id,name,size,type,content) VALUES (?,?,?,?,?,?)",
+                fileId, runId, "export.csv", 5, "text/csv", new byte[] {1, 2, 3, 4, 5});
+        jdbc.update("UPDATE push_devices SET created_at=? WHERE user_id=?", now.minusSeconds(60), userId);
+        jdbc.update("INSERT INTO watchlist_entries (user_id,watchlist_id,record_id,entered_at,baseline,"
+                        + "filter_version,delivered_at) VALUES (?,?,?, ?,false,1,'{}'::jsonb)",
+                userId, watchlistId, runId, enteredAt);
+        jdbc.update("UPDATE watchlist_viewers SET push=true,push_since=NULL,seen_at=NULL WHERE user_id=? AND watchlist_id=?",
+                userId, watchlistId);
+        String batchId = "00000026-0000-7000-8000-000000000116";
+        jdbc.update("INSERT INTO watchlist_push_batches (id,user_id,watchlist_id,first_at,send_at,state) "
+                        + "VALUES (?,?,?,?,?,'waiting')",
+                batchId, userId, watchlistId, enteredAt, now.minusSeconds(1));
+        jobs.enqueue(dsl, "watchlist.push", now.minusSeconds(1).toInstant(), Map.of("batchId", batchId));
+
+        runJobs();
+
+        JsonNode captured = jdbc.queryForObject("SELECT payload FROM outbox WHERE channel='push' ORDER BY id DESC LIMIT 1",
+                (rs, row) -> json.readTree(rs.getString(1)));
+        JsonNode payload = json.readTree(captured.path("payload").asString());
+        assertThat(payload.path("title").asString()).isEqualTo("My finished tasks");
+        assertThat(payload.path("url").asString()).isEqualTo("/tasks?run=" + runId);
+        assertThat(payload.path("downloadUrl").asString()).isEqualTo("/api/tasks/" + runId + "/files/" + fileId);
+        assertThat(payload.path("actions").get(0).path("action").asString()).isEqualTo("download");
     }
 
     private void assertPushPayload(String language, String expectedWatchlist, String expectedRest) {

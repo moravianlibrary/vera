@@ -3,6 +3,7 @@
   "tasksView.trigger": "Trigger",
   "tasksView.plugin": "Plugin",
   "tasksView.startedBy": "Started by",
+  "tasksView.me": "Me",
   "tasksView.started": "Started",
   "schedulesView.day": "24 h",
   "schedulesView.week": "7 days",

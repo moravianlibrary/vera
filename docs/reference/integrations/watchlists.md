@@ -9,6 +9,10 @@ A watchlist is a saved filter over one page: Documents, My Documents, Requests, 
 Validations, Digitization Lists, Projects, Categories, Category mixes, Intentions or Tasks. Opening
 it shows every record that matches now. Grouping is presentation and is never part of it.
 
+VERA matches a record after its event, against the record's state then. A task that finishes before
+matching is not in *Running*; that watchlist is for long runs that are still going when matched.
+Use a finished-state filter to hear about completed tasks.
+
 #### WATCH-personal-system
 
 A watchlist is either:

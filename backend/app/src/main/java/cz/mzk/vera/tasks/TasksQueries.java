@@ -68,7 +68,7 @@ public class TasksQueries {
 
     public List<String> exportIds(List<String> requested, Map<String, String> parameters, String userId) {
         Instant now = clock.instant();
-        List<String> visible = visibleRows(userId, now).stream().filter(row -> matches(row, parameters, now))
+        List<String> visible = visibleRows(userId, now).stream().filter(row -> matches(row, parameters, now, userId))
                 .map(row -> row.get(RUNS.ID)).toList();
         if (requested == null || requested.isEmpty()) return visible;
         Set<String> selected = Set.copyOf(requested);
@@ -82,7 +82,7 @@ public class TasksQueries {
     public Map<String, Object> index(String userId, Map<String, String> parameters) {
         Instant now = clock.instant();
         List<Record> visible = visibleRows(userId, now);
-        List<Record> matching = visible.stream().filter(row -> matches(row, parameters, now)).toList();
+        List<Record> matching = visible.stream().filter(row -> matches(row, parameters, now, userId)).toList();
         List<Record> running = matching.stream().filter(row -> row.get(RUNS.STATE).equals("Running")).toList();
         List<Record> finished = matching.stream().filter(row -> !row.get(RUNS.STATE).equals("Running")).toList();
         List<Record> recent = visible.stream().filter(row -> !row.get(RUNS.STATE).equals("Running"))
@@ -106,7 +106,7 @@ public class TasksQueries {
         tiles.put("nextRun", next.isEmpty() ? null : Map.of("at", next.getFirst().get("at"), "name", next.getFirst().get("name")));
         result.put("tiles", tiles);
         result.put("nextRuns", next);
-        result.put("facets", facets(visible, parameters, now));
+        result.put("facets", facets(visible, parameters, now, userId));
         Record retention = retention();
         result.put("retention", retentionMap(retention));
         if (canReadAll(userId)) {
@@ -271,7 +271,7 @@ public class TasksQueries {
         return result;
     }
 
-    private boolean matches(Record row, Map<String, String> query, Instant now) {
+    private boolean matches(Record row, Map<String, String> query, Instant now, String userId) {
         String search = query.get("q");
         if (search != null && !search.isBlank()) {
             String needle = search.trim().toLowerCase();
@@ -290,7 +290,10 @@ public class TasksQueries {
         if (query.containsKey("plugin") && !listMatches(query.get("plugin"), row.get(RUNS.INSTANCE_ID))) {
             return false;
         }
-        if (query.containsKey("by") && !listMatches(query.get("by"), row.get(RUNS.STARTED_BY))) {
+        String startedBy = query.get("by") == null ? null : List.of(query.get("by").split(","))
+                .stream().map(value -> "me".equals(value) ? userId : value)
+                .collect(Collectors.joining(","));
+        if (query.containsKey("by") && !listMatches(startedBy, row.get(RUNS.STARTED_BY))) {
             return false;
         }
         String started = query.get("started");
@@ -312,20 +315,21 @@ public class TasksQueries {
     public boolean matchesForHook(Map<String, String> parameters, String runId) {
         Instant now = clock.instant();
         Record row = dsl.selectFrom(RUNS).where(RUNS.ID.eq(runId)).fetchOne();
-        return row != null && matches(row, parameters, now);
+        return row != null && matches(row, parameters, now, "");
     }
 
-    private Map<String, Object> facets(List<Record> visible, Map<String, String> query, Instant now) {
+    private Map<String, Object> facets(List<Record> visible, Map<String, String> query, Instant now,
+            String userId) {
         Map<String, Object> result = new LinkedHashMap<>();
-        result.put("states", facet(visible, query, now, "state"));
-        result.put("triggers", facet(visible, query, now, "trigger"));
-        result.put("instanceIds", facet(visible, query, now, "plugin"));
-        result.put("startedBy", facet(visible, query, now, "by"));
+        result.put("states", facet(visible, query, now, "state", userId));
+        result.put("triggers", facet(visible, query, now, "trigger", userId));
+        result.put("instanceIds", facet(visible, query, now, "plugin", userId));
+        result.put("startedBy", facet(visible, query, now, "by", userId));
         return result;
     }
 
     private List<Map<String, Object>> facet(List<Record> visible, Map<String, String> query,
-            Instant now, String field) {
+            Instant now, String field, String userId) {
         Map<String, Integer> counts = new LinkedHashMap<>();
         String param = switch (field) {
             case "state" -> "state";
@@ -334,7 +338,7 @@ public class TasksQueries {
             default -> "by";
         };
         for (Record row : visible) {
-            if (!matchesWithout(query, row, now, param)) {
+            if (!matchesWithout(query, row, now, param, userId)) {
                 continue;
             }
             String value = switch (field) {
@@ -355,10 +359,11 @@ public class TasksQueries {
         }).toList();
     }
 
-    private boolean matchesWithout(Map<String, String> query, Record row, Instant now, String skip) {
+    private boolean matchesWithout(Map<String, String> query, Record row, Instant now, String skip,
+            String userId) {
         Map<String, String> adjusted = new LinkedHashMap<>(query);
         adjusted.remove(skip);
-        return matches(row, adjusted, now);
+        return matches(row, adjusted, now, userId);
     }
 
     private List<Map<String, Object>> nextRuns(Instant now) {

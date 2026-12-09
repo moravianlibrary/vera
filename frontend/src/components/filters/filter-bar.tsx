@@ -106,15 +106,25 @@ export function FilterBar<Query extends FilterableQuery>({
     const change = (values: string[]) => onQueryChange({ ...query, [key]: values });
 
     if (field.kind === "reference") {
+      const specialOptions = field.specialOptions ?? [];
       return {
         key,
         label,
-        options: optionsOf(
-          counts,
-          selected,
-          labels[field.reference],
-          offersEvery ? everyReference[field.reference] : [],
-        ).toSorted(byLabel),
+        options: [
+          ...specialOptions.map(({ value, label: optionLabel }) => ({
+            value,
+            label: t(optionLabel),
+            count: counts?.find((entry) => entry.value === value)?.count ?? 0,
+          })),
+          ...optionsOf(
+            counts,
+            selected,
+            labels[field.reference],
+            offersEvery ? everyReference[field.reference] : [],
+          )
+            .filter((option) => !specialOptions.some((special) => special.value === option.value))
+            .toSorted(byLabel),
+        ],
         selected,
         onChange: change,
       };

@@ -69,6 +69,12 @@ describe("the query in the URL", () => {
       parseRunSearchParams(toRunSearchParams({ started: { preset: "last-7-days" } })).started,
     ).toEqual({ preset: "last-7-days" });
   });
+
+  it("keeps Me as a saved Started by value", () => {
+    expect(parseRunSearchParams(toRunSearchParams({ startedBy: ["me"] }))).toMatchObject({
+      startedBy: ["me"],
+    });
+  });
 });
 
 describe("listRuns", () => {

@@ -39,7 +39,11 @@ export const tasksView: ViewDefinition<RunQuery> = {
     {
       key: "startedBy",
       label: "tasks:tasksView.startedBy",
-      field: { kind: "reference", reference: "users" },
+      field: {
+        kind: "reference",
+        reference: "users",
+        specialOptions: [{ value: "me", label: "tasks:tasksView.me" }],
+      },
     },
     { key: "started", label: "tasks:tasksView.started", field: { kind: "dateRange" } },
   ],
