@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L144:** the plugin API is published as a Maven artifact on GitHub Pages, and released charts
+  are available from the `charts/` Helm repository.
 - **L147:** the *For scanning* export carries a unit barcode and volume; English role names are
   capitalized, and the page is *Validations*.
 - **L142:** the reference now keeps the built model's relationships and values; drafting materials

@@ -116,8 +116,8 @@ The seed runs once, on an empty database. Everything after it is set up in VERA 
 
 ## 3. With Helm
 
-The chart is [`deploy/helm/vera`](deploy/helm/vera). It needs the CloudNativePG operator in the
-cluster:
+The chart is available from VERA's Helm repository and from this checkout for development. It
+needs the CloudNativePG operator in the cluster:
 
 ```sh
 helm upgrade --install cnpg cloudnative-pg --repo https://cloudnative-pg.github.io/charts \
@@ -204,7 +204,16 @@ only once the application has synced. Without `existingSecret`, the chart makes 
 kubectl -n <namespace> rollout restart deploy/<release>-frontend deploy/<release>-api deploy/<release>-worker
 ```
 
-Install:
+Install a released chart:
+
+```sh
+helm repo add vera https://moravianlibrary.github.io/vera/charts
+helm repo update
+helm upgrade --install vera vera/vera --version <VERSION> -f values-library.yaml \
+  --namespace vera --wait --timeout 15m
+```
+
+For development from a checkout, install the chart source instead:
 
 ```sh
 helm upgrade --install vera deploy/helm/vera -f values-library.yaml \

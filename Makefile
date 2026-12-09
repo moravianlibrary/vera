@@ -29,7 +29,7 @@ ROLES_BASE_PORT := 5200
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .DEFAULT_GOAL := help
-.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env release-signed release-assets images-push
+.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env release-signed release-assets images-push maven-pages chart-pages plugin-api-publish-check
 
 help: ## Show available tasks
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -299,7 +299,7 @@ typecheck: ## Type-check the frontend and the shared packages
 	cd journeys && bun run typecheck
 
 # check and test do not build the backend; they will once the backend builds in CI.
-check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check helm-check ## Run the project checks
+check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check helm-check plugin-api-publish-check ## Run the project checks
 
 docs: ## Rewrite the generated blocks in the reference from the code
 	cd frontend && bun ../docs/tools/docs.ts
@@ -511,6 +511,31 @@ release-assets: ## Assemble verified release artifacts under dist/assets
 	tools/helm/check.sh
 	helm package deploy/helm/vera -d dist/assets
 	cd dist/assets && sha256sum *.jar *.pem *.tar.gz *.tgz > SHA256SUMS
+
+maven-pages: ## Publish the plugin API to a gh-pages checkout (PAGES=path)
+	@test -n "$(PAGES)" || { echo "Usage: make maven-pages PAGES=/path/to/gh-pages"; exit 1; }
+	@test -d "$(PAGES)" || { echo "No gh-pages checkout at $(PAGES)"; exit 1; }
+	@test ! -e "$(PAGES)/maven/cz/mzk/vera/plugin-api/$(shell cat VERSION)" || { echo "plugin-api version $(shell cat VERSION) already exists in $(PAGES)/maven"; exit 1; }
+	cd backend && ./gradlew :plugin-api:publish -PmavenPagesDir="$(abspath $(PAGES))/maven"
+
+chart-pages: ## Add the chart to a gh-pages checkout (PAGES=path)
+	@test -n "$(PAGES)" || { echo "Usage: make chart-pages PAGES=/path/to/gh-pages"; exit 1; }
+	@test -d "$(PAGES)" || { echo "No gh-pages checkout at $(PAGES)"; exit 1; }
+	@test -f "dist/assets/vera-$(IMAGE_TAG).tgz" || { echo "Missing dist/assets/vera-$(IMAGE_TAG).tgz; run make release-assets first"; exit 1; }
+	@test ! -e "$(PAGES)/charts/vera-$(IMAGE_TAG).tgz" || { echo "chart version $(IMAGE_TAG) already exists in $(PAGES)/charts"; exit 1; }
+	mkdir -p "$(PAGES)/charts"
+	cp "dist/assets/vera-$(IMAGE_TAG).tgz" "$(PAGES)/charts/"
+	cd "$(PAGES)" && helm repo index charts --url https://moravianlibrary.github.io/vera/charts
+
+plugin-api-publish-check: ## Check that the plugin API Maven repository is usable
+	@set -eu; repo=$$(mktemp -d); trap 'rm -rf "$$repo"' EXIT HUP INT TERM; \
+	  (cd backend && ./gradlew :plugin-api:publish -PmavenPagesDir="$$repo"); \
+	  artifact="$$repo/cz/mzk/vera/plugin-api/$$(cat VERSION)"; \
+	  for file in plugin-api-$$(cat VERSION).jar plugin-api-$$(cat VERSION).pom plugin-api-$$(cat VERSION)-sources.jar plugin-api-$$(cat VERSION)-javadoc.jar; do \
+	    test -s "$$artifact/$$file" && test -s "$$artifact/$$file.sha256" || { echo "Missing published file or checksum: $$file"; exit 1; }; \
+	  done; \
+	  metadata="$$repo/cz/mzk/vera/plugin-api/maven-metadata.xml"; \
+	  test -s "$$metadata" && test -s "$$metadata.sha256" && grep -q "<version>$$(cat VERSION)</version>" "$$metadata" || { echo "Maven metadata does not list $$(cat VERSION)"; exit 1; }
 
 images-push: ## Push tagged VERA images to REGISTRY
 	@test -n "$(REGISTRY)" || { echo "Usage: make images-push REGISTRY=registry.example/vera"; exit 1; }

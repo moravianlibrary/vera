@@ -13,11 +13,32 @@ in `backend/settings.gradle.kts`; `backend/plugins/build.gradle.kts` builds and 
 and `backend/plugins`' Gradle settings include each module. This route shares the repository's
 Java toolchain, dependencies and tests.
 
-Outside the repository, make an ordinary Gradle Java project and depend on the plugin API jar. It
-has no runtime dependencies. The API is not published to a Maven repository. Build it from a
-checkout with `cd backend && ./gradlew :plugin-api:jar`; the jar is
-`backend/plugin-api/build/libs/plugin-api-1.0.0-rc7.jar` for this checkout. Use that jar as a
-`compileOnly` dependency. The example below can be built either way.
+Outside the repository, make an ordinary Gradle Java project and depend on the published plugin
+API. It has no runtime dependencies. Add the GitHub Pages Maven repository and use the API as a
+`provided` dependency (Gradle's `compileOnly`):
+
+```kotlin
+repositories { maven { url = uri("https://moravianlibrary.github.io/vera/maven") } }
+dependencies { compileOnly("cz.mzk.vera:plugin-api:<VERSION>") }
+```
+
+For Maven, add the same repository and a `provided` dependency:
+
+```xml
+<repository>
+  <id>vera</id>
+  <url>https://moravianlibrary.github.io/vera/maven</url>
+</repository>
+<dependency>
+  <groupId>cz.mzk.vera</groupId>
+  <artifactId>plugin-api</artifactId>
+  <version>&lt;VERSION&gt;</version>
+  <scope>provided</scope>
+</dependency>
+```
+
+To try an unreleased API, build it from a checkout with `cd backend && ./gradlew :plugin-api:jar`
+and use that jar as a `compileOnly` dependency. The example below shows both routes.
 
 ## Describe the package
 
@@ -114,14 +135,17 @@ plugins { java }
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }
 }
-repositories { mavenCentral() }
-dependencies {
-    compileOnly(files(providers.gradleProperty("pluginApiJar").get()))
+repositories {
+    maven { url = uri("https://moravianlibrary.github.io/vera/maven") }
+    mavenCentral()
 }
+dependencies { compileOnly("cz.mzk.vera:plugin-api:<VERSION>") }
 EOF
 ```
 
-Build it with the Gradle wrapper from the checkout, pointing the dependency at the API jar:
+Build it with the Gradle wrapper from the checkout. To try the unreleased API, replace the
+published dependency above with `compileOnly(files(providers.gradleProperty("pluginApiJar").get()))`
+and point it at the API jar:
 
 ```sh
 cd backend

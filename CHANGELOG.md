@@ -7,9 +7,11 @@ All notable changes to this project are documented here.
 ### Added
 
 - A guide to writing a plugin, with a webhook delivery channel as its worked example.
+- The plugin API is published as `cz.mzk.vera:plugin-api` on GitHub Pages.
 
 ### Changed
 
+- The Helm repository is `https://moravianlibrary.github.io/vera/charts`.
 - The reference keeps the model's relationships and enumerations; the drafting material is removed.
 
 ### Fixed
