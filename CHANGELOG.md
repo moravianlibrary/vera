@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc6] - 2026-12-09
+
 ### Added
 
 - Preferences can send a test browser notification, and a task notification links directly to its
