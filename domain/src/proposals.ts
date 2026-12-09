@@ -1,5 +1,5 @@
 // What a proposal is made of before anything is looked up: an identifier of a known type, the
-// volume or issue it names and why it is asked for ([UI-pages] §1, propose). The format is
+// volume or issue it names and why it is asked for ([ENT-request]). The format is
 // checked here, synchronously, by the rules the server sends for each type (domain/identifiers.ts,
 // DOC-identifiers); what the identifier resolves to is the catalog's answer, asked of the server.
 

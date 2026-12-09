@@ -1,7 +1,7 @@
 // Status derivations over the four stored axes: decision, restriction, validation, progress.
 // Pure functions only. Implements [STAT-axes] validation from
-// defects and verdicts (§2), the gates (§3), the displayed status by precedence (§4) and the
-// coarser public vocabulary a requester reads (§5, view-map §4).
+// defects and verdicts, the gates, the displayed status by precedence and the coarser public
+// vocabulary a requester reads ([STAT-axes], [STAT-public]).
 
 import type { Decision, Iteration, Progress, Request, Restriction } from "./entities";
 import { progressValues } from "./entities";
@@ -27,7 +27,7 @@ export type DisplayStatus = (typeof displayStatuses)[number];
 
 export type StatusFootnote = "ReviewNeeded" | "ValidationDenied";
 
-// What a requester reads: coarser, it only says whether to wait ([STAT-axes] §4).
+// What a requester reads: coarser, it only says whether to wait ([STAT-public]).
 export const publicStatuses = [
   "WaitingForReview",
   "NotAccepted",
@@ -50,7 +50,7 @@ export function isProgressAtLeast(progress: Progress, threshold: Progress): bool
 
 // ---------------------------------------------------------------- validation
 
-// Compares the current defect set D with approved keys A and denied keys N ([STAT-axes] §2).
+// Compares the current defect set D with approved keys A and denied keys N ([STAT-defect-key]).
 export function validationOf(iteration: Iteration): Validation {
   const defectKeys = iteration.defects.map((defect) => defect.key);
   if (defectKeys.length === 0) {
@@ -88,7 +88,7 @@ export function approvedKeysOf(iteration: Iteration): Set<string> {
   return approved;
 }
 
-// N: the keys ruled substantial. A denial lapses only when its defect is gone (status-model §2).
+// N: the keys ruled substantial. A denial lapses only when its defect is gone ([STAT-denial-lapses]).
 export function deniedKeysOf(iteration: Iteration): Set<string> {
   return new Set(
     iteration.verdicts
@@ -115,7 +115,7 @@ export function passesGates(iteration: Iteration): boolean {
 
 // ---------------------------------------------------------------- displayed status
 
-// Precedence table rows 4–11 of [STAT-axes] §4; first match wins.
+// Precedence table rows 4–11 of [STAT-axes]; first match wins.
 export function iterationStatusOf(iteration: Iteration): DisplayStatus {
   if (iteration.cancellation?.cause === "Decided") {
     return "Cancelled";
@@ -175,7 +175,7 @@ export function statusFootnoteOf(iteration: Iteration): StatusFootnote | null {
 // ---------------------------------------------------------------- public vocabulary
 
 // What a requester reads about their own request. A request following other work shows that
-// work's status, never the word "duplicate" ([STAT-axes] §2.7).
+// work's status, never the word "duplicate" ([STAT-never-duplicate]).
 export function publicStatusOf(request: Request, iteration: Iteration | null): PublicStatus {
   if (request.decision === "Pending") {
     return "WaitingForReview";

@@ -1,11 +1,11 @@
 // The category tree: a category stands for itself and everything under it. Documents sit on
-// leaves only; custody attaches at any node and reaches everything under it ([ENT-category] §1.2,
-// [ENT-category] §5.2).
+// leaves only ([PLAN-leaf-with-documents]). Custody attaches at any node and reaches everything
+// under it ([ACCESS-category-custody]).
 
 import type { Category } from "./entities";
 import type { ScopedRecord } from "./permissions";
 
-// What each row of a category tree carries, picked per viewer ([ENT-category] "Categories"): the first
+// What each row of a category tree carries, picked per viewer ([VIEW-categories-mix]): the first
 // three read a mix, the rest count what the subtree holds.
 export const categoryTreeValues = ["share", "whole", "mix", "documents", "pages", "ready"] as const;
 export type CategoryTreeValue = (typeof categoryTreeValues)[number];
@@ -99,7 +99,7 @@ export interface CustodyReach {
 }
 
 // Everyone custody reaches on the category, each once, by the grant nearest the root: provenance,
-// not just names ([ENT-category] "Categories").
+// not just names ([ACCESS-provenance]).
 export function custodyReachOf(
   categories: readonly Category[],
   holders: CustodyHolders,
@@ -163,7 +163,7 @@ export function scopeOfCategory(
 }
 
 // Where a category may go, null being the top level: never under itself, and never under a leaf
-// that holds documents, which would stop them being on a leaf ([ENT-category] §1.2). Who may put it
+// that holds documents, which would stop them being on a leaf ([PLAN-leaf-with-documents]). Who may put it
 // there is the caller's to add.
 export function placesFor(
   categories: readonly Category[],

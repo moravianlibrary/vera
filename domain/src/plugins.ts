@@ -1,7 +1,7 @@
-// Plugins ([PLG-model] §1–§2, §4): a kind is the job, an implementation the code that does it, with
+// Plugins ([PLG-model]): a kind is the job, an implementation the code that does it, with
 // what it declares, and an instance a configured copy that runs. Other records name an instance by
 // its summary; Plugins reads the whole of each. What a new version declares beside the one an
-// instance runs is worked out here, for the upload and for moving an instance (§2.5–§2.6).
+// instance runs is worked out here, for the upload and for moving an instance ([PLG-upgrade]).
 
 import { z } from "zod";
 import type { LanguageText } from "./language-text";
@@ -81,7 +81,7 @@ export const pluginInstanceSchema = z.object({
 });
 export type PluginInstance = z.infer<typeof pluginInstanceSchema>;
 
-// [PLG-model] §2.4.
+// [PLG-triggers].
 export const pluginTriggers = [
   "OnProposal",
   "OnIngest",
@@ -98,15 +98,15 @@ export const generatorClasses = ["RuleBased", "AiBased"] as const;
 export const generatorClassSchema = z.enum(generatorClasses);
 export type GeneratorClass = z.infer<typeof generatorClassSchema>;
 
-// A delivery channel provides one interface ([PLG-model] "Hooks"); an input one way into Propose (§4.8).
+// A delivery channel provides one interface ([PLG-delivery-hooks]); an input one way into Propose.
 export const channelInterfaces = ["Email", "Chat", "Webhook", "File"] as const;
-// An identity is a button that redirects, or VERA's own form (§4.10).
+// An identity is a button that redirects, or VERA's own form ([ACCESS-login-page]).
 export const loginEntries = ["Redirect", "Form"] as const;
-// What a harvester's agent proposes into: review, or already approved ([PLG-model] §6).
+// What a harvester's agent proposes into: review, or already approved ([ACCESS-user-kinds]).
 export const entryPoints = ["proposals", "additions"] as const;
 export type EntryPoint = (typeof entryPoints)[number];
 
-// What an implementation declares, each a closed list it keeps stable ([PLG-model] §2.1, §2.5).
+// What an implementation declares, each a closed list it keeps stable ([PLG-declares]).
 // Its property tiers, which registry states count as a copy and its agent are only the defaults
 // of each instance's policy (PLG-upgrade).
 export const declarationsSchema = z.object({
@@ -206,7 +206,7 @@ export function policyMismatchOf(policy: InstancePolicy, declares: Declarations)
   return null;
 }
 
-// One field of an instance's configuration ([PLG-model] §2.2): a secret is stored apart and never
+// One field of an instance's configuration ([PLG-secrets]): a secret is stored apart and never
 // sent back.
 const configColumnSchema = z.object({
   key: z.string(),
@@ -256,7 +256,7 @@ export function compareVersions(first: string, second: string): number {
   return 0;
 }
 
-// VERA runs an implementation built against the same major contract version ([PLG-model] §2.6).
+// VERA runs an implementation built against the same major contract version ([PLG-contract]).
 export const runningContractVersion = "1.0";
 
 export function isRunnableContract(contractVersion: string): boolean {

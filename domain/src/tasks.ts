@@ -1,5 +1,5 @@
 // A task is one run of a plugin instance, or of a core job such as an intention repeat making its
-// next occurrence ([ENT-run] §2.4; [ENT-run] "Tasks"). What started it is its trigger; who it
+// next occurrence ([ENT-run]). What started it is its trigger; who it
 // belongs to is who started it, and `task.read_own` reaches exactly those. Runs are never deleted
 // by hand: they expire under a retention setting, since they are the record of what changed the
 // data.

@@ -1,13 +1,13 @@
 // What may be done to an iteration, by its state rather than by who asks: the server refuses the
 // rest, and the Documents and Validations panes leave it out. Who may is a grant's scope against the iteration's
-// category path ([UI-pages] §2), which `scopeOfIteration` gives `can()`.
+// category path ([SCOPE-custody-category]), which `scopeOfIteration` gives `can()`.
 
 import { categoryLineageOf } from "./categories";
 import type { Category, Iteration, Progress, PublicationLink } from "./entities";
 import type { ScopedRecord } from "./permissions";
 import { isProgressAtLeast, isRestricted, validationOf } from "./status";
 
-// Category and priority change until the scan exists ([UI-pages] V13).
+// Category and priority change until the scan exists ([LC-ITER-scanned]).
 export function isReclassifiable(iteration: Iteration): boolean {
   return !isProgressAtLeast(iteration.progress, "Digitized");
 }
@@ -21,7 +21,7 @@ export function primaryLinkOf(iteration: Iteration): PublicationLink | null {
   return iteration.links.find((link) => link.isPrimary) ?? null;
 }
 
-// Held at the gate rather than moved, and only before the scan exists ([UI-pages] §2.5).
+// Held at the gate rather than moved, and only before the scan exists ([LC-ITER-cancel]).
 export function isCancellable(iteration: Iteration): boolean {
   return iteration.cancellation === null && !isProgressAtLeast(iteration.progress, "Digitized");
 }

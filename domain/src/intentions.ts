@@ -1,5 +1,5 @@
 // The counting rules for intentions, in one place because Intentions, Lists and Projects must
-// agree ([ENT-intention] §3, §6; [ENT-intention] `intentionCount`, `shareWithin`).
+// agree ([PLAN-counting], [PLAN-mix-reading]).
 // Nothing is attached: an item counts towards every intention whose funding and category scope
 // it matches. Planned is what sits on a list that still exists and starts in the window;
 // delivered is the part of it digitized in the window, plan completion; output is everything
@@ -29,7 +29,7 @@ export const anyProjectFundingFilterValue = "__project_funding__";
 export const noProjectFundingFilterValue = "__no_project_funding__";
 
 // On pace or behind while it runs, met or short once ended, and a target already covered by what
-// is planned. Projects shows its own intention's ([ENT-intention] §1.1).
+// is planned. Projects shows its own intention's ([LC-PROJ-own-intention]).
 export const targetVerdicts = [
   "onPace",
   "behindPace",
@@ -262,7 +262,7 @@ export function catchUpPagesOf(input: TargetInput): number | null {
 // ---------------------------------------------------------------- who may
 
 // `intention.read@project` and `.edit@project` reach an intention a project the person is on
-// funds; any other only `any` reaches ([ENT-intention] §3).
+// funds; any other only `any` reaches ([PLAN-scope]).
 export function scopeOfIntention(
   intention: Pick<Intention, "funding">,
   projects: readonly Project[],
@@ -278,7 +278,7 @@ export function scopeOfIntention(
 // ---------------------------------------------------------------- repeats
 
 // When a repeat makes its next occurrence: the first day of the period after today's, a week
-// from Monday, a month or a quarter from its first day (§3.3).
+// from Monday, a month or a quarter from its first day ([ENT-repeat]).
 export function nextPeriodStartOf(every: RepeatEvery, today: string): string {
   const day = new Date(`${today}T00:00:00Z`);
   if (every === "week") {
@@ -306,7 +306,7 @@ export function mixCategoriesOf(
 }
 
 // A share read inside the scope: the scope node is 100% and its children split it, recursively
-// (§3.2). A change of reference frame, not a rescale; null where something on the way down has no
+// ([PLAN-mix-reading]). A change of reference frame, not a rescale; null where something on the way down has no
 // share.
 export function shareWithinOf(
   categories: readonly Category[],
@@ -477,7 +477,7 @@ export function fillOf(
 
 // ---------------------------------------------------------------- a correcting run
 
-// The categories a mix is read across, a leaf scope being itself (§3.2).
+// The categories a mix is read across, a leaf scope being itself ([PLAN-mix-reading]).
 export function mixNodesOf(
   categories: readonly Category[],
   scopeCategoryId: string | null,
@@ -564,7 +564,7 @@ export interface CountsTowards {
   readonly pages: number;
 }
 
-// Worked out, never attached (§5): every intention not archived whose window holds the list's
+// Worked out, never attached ([PLAN-counting]): every intention not archived whose window holds the list's
 // start, with the part of its members that matches its scope. Figures overlap; never add them.
 export function countsTowardsOf(
   intentions: readonly Intention[],

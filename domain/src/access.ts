@@ -1,8 +1,8 @@
 // Users, roles, groups and request custody as the server keeps them, and what follows from them
-// ([ENT-access] §1, §4, §6; [ENT-access] §2, §4; [ENT-access] §2). A role is held by
+// ([ACCESS-role-ways], [ACCESS-group], [ACCESS-provenance]). A role is held by
 // hand or mapped by an Identity instance from a claim, never through a group; a group gives
 // category custody, request custody and project membership. Every answer keeps its provenance,
-// since "how they came to it" is part of the answer ([ENT-access] §6). The mock resolves
+// since "how they came to it" is part of the answer ([ACCESS-provenance]). The mock resolves
 // sessions with these, and Users & Groups shows them.
 
 import { z } from "zod";
@@ -43,7 +43,7 @@ export const mappedRoleSchema = z.object({
 });
 export type MappedRole = z.infer<typeof mappedRoleSchema>;
 
-// One way in: found by (instance, external id), never by a name ([ENT-access] §2).
+// One way in: found by (instance, external id), never by a name ([ACCESS-identity-key]).
 export const identitySchema = z.object({
   instanceId: id,
   externalId: z.string().min(1),
@@ -88,7 +88,7 @@ export type CustodyRecord = z.infer<typeof custodyRecordSchema>;
 export const identityInstanceSchema = z.object({
   id,
   name: z.string(),
-  // The claim it returns as the user id; fixed once users exist ([ENT-access] §1).
+  // The claim it returns as the user id; fixed once users exist ([ACCESS-user-claim-fixed]).
   userIdClaim: z.string(),
   // What a user first seen through it gets: null gives nothing, and they see "no access yet".
   defaultRoleId: z.string().nullable(),
@@ -267,7 +267,7 @@ export function includedRolesOf(roles: readonly Role[], role: Role): Role[] {
 }
 
 // What a request custody's member can do with its proposals, through their roles: decide, only
-// see, or nothing at all, since membership is not capability ([ENT-access] §2).
+// see, or nothing at all, since membership is not capability ([ACCESS-membership-not-capability]).
 export type RequestReach = "decides" | "sees" | null;
 
 export function requestReachOf(roles: readonly Role[], roleIds: readonly string[]): RequestReach {

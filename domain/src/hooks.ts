@@ -1,5 +1,5 @@
 // Pure timing rules for Hooks' quiet wait, hard deadline and retry spacing
-// ([ENT-hook] "Hooks"; [ENT-hook] §4.12).
+// ([HOOK-batch], [HOOK-retry]).
 
 export interface HookBatch {
   readonly waitMinutes: number;
@@ -24,7 +24,7 @@ export function sendAtOf(firstAt: Date, lastAt: Date, batch: HookBatch): Date {
 }
 
 // The first attempt is immediate; growing retries wait 1, 2, 4… minutes,
-// while a fixed retry waits 5 minutes each time (Hooks demo retry wording).
+// while a fixed retry waits 5 minutes each time.
 export function retryAtOf(failedAt: Date, failedAttempt: number, retry: HookRetry): Date | null {
   if (failedAttempt >= retry.attempts) {
     return null;

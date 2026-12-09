@@ -1,4 +1,4 @@
-// Validations' read model ([STAT-validation] §2.3, [STAT-validation]): one
+// Validations' read model ([STAT-validation]): one
 // row per iteration whose metadata a defect holds, or that a rule forbade. Metadata only: an
 // existing copy is a fact on the request and is never judged here. What a row says about itself
 // is derived here, so the list, the pane and the server read it the same way.
@@ -16,7 +16,7 @@ import {
 } from "./status";
 
 // Where a row stands. Forbidden outranks review: a restriction is the one verdict nothing here
-// discharges ([STAT-validation] §4), so a forbidden item is filed apart, whatever its defects.
+// discharges ([STAT-gates]), so a forbidden item is filed apart, whatever its defects.
 export const reviewStates = ["Needed", "Denied", "Approved", "Forbidden"] as const;
 export const reviewStateSchema = z.enum(reviewStates);
 export type ReviewState = z.infer<typeof reviewStateSchema>;

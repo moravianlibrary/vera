@@ -1,4 +1,4 @@
-// What a new version declares beside an older one ([PLG-model] §2.5–§2.6): names added and retired
+// What a new version declares beside an older one ([PLG-upgrade]): names added and retired
 // by their kind, config fields added and dropped, versions compared by number, and which contract
 // versions VERA runs; and an instance's policy, its defaults, and carried to another version
 // (PLG-upgrade).

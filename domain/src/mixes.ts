@@ -1,5 +1,5 @@
-// A mix: percentages over the category tree, each sibling set summing to at most 100 ([UI-pages]
-// §1). A category's effective share is its own share times its parent's, all the way up; a set
+// A mix: percentages over the category tree, each sibling set summing to at most 100 ([PLAN-mix]).
+// A category's effective share is its own share times its parent's, all the way up; a set
 // summing to less leaves the rest unallocated, flagged rather than corrected.
 
 import { categoryPathOf } from "./categories";
@@ -36,7 +36,7 @@ export function effectiveShareOf(
 export interface SiblingSet {
   // Percent of the parent's share no child has; 0 for a leaf.
   readonly unallocated: number;
-  // The children without a share: unallocated, flagged rather than corrected (§1.1.1).
+  // The children without a share: unallocated, flagged rather than corrected ([PLAN-mix-flags]).
   readonly noShareIds: string[];
 }
 
