@@ -53,6 +53,14 @@ plugins are how another library would connect its own.
 - the [user journeys](docs/user-journeys/README.md) walk through each role;
 - the [ledger](docs/ledger.md) tracks what is built.
 
+## Funding
+
+The software VERA was funded by the Institutional support for long term conceptual development of
+a research organization (The Moravian Library) by the Czech Ministry of Culture.
+
+Software VERA vznikl na základě institucionální podpory dlouhodobého koncepčního rozvoje výzkumné
+organizace poskytované Ministerstvem kultury.
+
 ## Licence
 
 VERA — digitization planning for the Moravian Library\
