@@ -963,5 +963,98 @@
         }
       ]
     }
+  ],
+  "installationPropertyDefinitions": [
+    {
+      "key": "page_count",
+      "names": {
+        "en": "Page count",
+        "cs": "Počet stran"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "number",
+        "unit": "pages"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": 100,
+      "isPredefined": true
+    },
+    {
+      "key": "material_type",
+      "names": {
+        "en": "Material type",
+        "cs": "Typ dokumentu"
+      },
+      "visibility": "public",
+      "type": {
+        "kind": "enum",
+        "values": [
+          {
+            "value": "Periodical",
+            "names": {
+              "en": "Periodical",
+              "cs": "Periodikum"
+            }
+          },
+          {
+            "value": "Monograph",
+            "names": {
+              "en": "Monograph",
+              "cs": "Monografie"
+            }
+          },
+          {
+            "value": "Manuscript",
+            "names": {
+              "en": "Manuscript",
+              "cs": "Rukopis"
+            }
+          },
+          {
+            "value": "Map",
+            "names": {
+              "en": "Map",
+              "cs": "Mapa"
+            }
+          }
+        ]
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "shelf_mark",
+      "names": {
+        "en": "Shelf mark",
+        "cs": "Signatura"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "text"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "title",
+      "names": {
+        "en": "Title",
+        "cs": "Název"
+      },
+      "visibility": "public",
+      "type": {
+        "kind": "text"
+      },
+      "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    }
   ]
 }

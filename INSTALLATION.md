@@ -288,6 +288,7 @@ You are *Administrator*, with the role `admin`.
 
 A new VERA has:
 - **Overall intention**: *Celkový výstup / Overall output* begins counting on the installation date.
+- **Document properties**: predefined *Pages*, *Material type*, *Shelf mark* and *Title*. They can be edited but not deleted.
 - **Plugins**: five instances: *Local accounts* (enabled, sign-up off; new accounts get the
   *reader* role), *Mail server* and *Mail* (both disabled), and the enabled export profiles *For
   scanning* and *Overview*;

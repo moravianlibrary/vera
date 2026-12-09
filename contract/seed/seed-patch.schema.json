@@ -787,6 +787,153 @@
         "additionalProperties": false
       }
     },
+    "installationPropertyDefinitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "names": {
+            "type": "object",
+            "properties": {
+              "en": {
+                "type": "string",
+                "minLength": 1
+              },
+              "cs": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": ["en", "cs"]
+          },
+          "visibility": {
+            "type": "string",
+            "enum": ["public", "staff"]
+          },
+          "type": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "text"
+                  }
+                },
+                "required": ["kind"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "number"
+                  },
+                  "unit": {
+                    "type": "string"
+                  }
+                },
+                "required": ["kind", "unit"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "yesNo"
+                  }
+                },
+                "required": ["kind"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "date"
+                  }
+                },
+                "required": ["kind"]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "enum"
+                  },
+                  "values": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "names": {
+                          "type": "object",
+                          "properties": {
+                            "en": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "cs": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          },
+                          "required": ["en", "cs"]
+                        }
+                      },
+                      "required": ["value", "names"]
+                    }
+                  }
+                },
+                "required": ["kind", "values"]
+              }
+            ]
+          },
+          "isList": {
+            "type": "boolean"
+          },
+          "about": {
+            "type": "string",
+            "enum": ["document", "attempt"]
+          },
+          "handTier": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "isPredefined": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "names",
+          "visibility",
+          "type",
+          "isList",
+          "about",
+          "handTier",
+          "key",
+          "isPredefined"
+        ]
+      }
+    },
     "collections": {
       "type": "object",
       "properties": {

@@ -17,6 +17,7 @@ import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_GROUPS;
 import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_MEMBERS;
 import static cz.mzk.vera.db.tables.Tables.USERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
+import static cz.mzk.vera.db.tables.Tables.PROPERTY_DEFINITIONS;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -248,6 +249,23 @@ public class InstallationCollectionsWriter {
                     .set(WATCHLISTS.COPIED_FROM, nullableString(row, "copiedFrom"))
                     .set(WATCHLISTS.FILTER_VERSION, row.path("filterVersion").asInt(1))
                     .set(WATCHLISTS.POSITION, position++)
+                    .execute();
+        }
+    }
+
+    public void writePropertyDefinitions(DSLContext transaction, JsonNode definitions) {
+        int position = transaction.selectCount().from(PROPERTY_DEFINITIONS).fetchOne(0, int.class);
+        for (JsonNode row : definitions) {
+            transaction.insertInto(PROPERTY_DEFINITIONS)
+                    .set(PROPERTY_DEFINITIONS.KEY, string(row, "key"))
+                    .set(PROPERTY_DEFINITIONS.NAMES, JSONB.valueOf(row.path("names").toString()))
+                    .set(PROPERTY_DEFINITIONS.VISIBILITY, string(row, "visibility"))
+                    .set(PROPERTY_DEFINITIONS.TYPE, JSONB.valueOf(row.path("type").toString()))
+                    .set(PROPERTY_DEFINITIONS.IS_LIST, row.path("isList").asBoolean())
+                    .set(PROPERTY_DEFINITIONS.ABOUT, string(row, "about"))
+                    .set(PROPERTY_DEFINITIONS.HAND_TIER, nullableInteger(row, "handTier"))
+                    .set(PROPERTY_DEFINITIONS.IS_PREDEFINED, row.path("isPredefined").asBoolean())
+                    .set(PROPERTY_DEFINITIONS.POSITION, position++)
                     .execute();
         }
     }

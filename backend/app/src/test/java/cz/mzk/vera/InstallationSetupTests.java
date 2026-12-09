@@ -5,6 +5,11 @@ import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_BASELINES;
 import static cz.mzk.vera.db.tables.Tables.INTENTIONS;
+import static cz.mzk.vera.db.tables.Tables.PROPERTY_DEFINITIONS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_VALUES;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.doThrow;
@@ -13,6 +18,7 @@ import static org.mockito.Mockito.mock;
 import cz.mzk.vera.access.AccessUserCommands;
 import cz.mzk.vera.installation.InstallationCollectionsWriter;
 import cz.mzk.vera.installation.InstallationSetup;
+import cz.mzk.vera.documents.DocumentStates;
 import cz.mzk.vera.login.LocalPasswordStore;
 import cz.mzk.vera.login.Passwords;
 import cz.mzk.vera.plugins.PluginPackageCommands;
@@ -57,6 +63,7 @@ class InstallationSetupTests {
     }
 
     @Autowired DSLContext dsl;
+    @Autowired DocumentStates documentStates;
     @Autowired JdbcTemplate jdbc;
     @Autowired TransactionTemplate transactions;
     @Autowired JsonMapper json;
@@ -99,6 +106,26 @@ class InstallationSetupTests {
         assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
         assertThat(dsl.selectCount().from(INTENTIONS).where(INTENTIONS.IS_OVERALL.isTrue()).fetchOne(0, int.class))
                 .isEqualTo(1);
+        assertThat(dsl.select(PROPERTY_DEFINITIONS.KEY).from(PROPERTY_DEFINITIONS)
+                .where(PROPERTY_DEFINITIONS.IS_PREDEFINED.isTrue()).fetch(PROPERTY_DEFINITIONS.KEY))
+                .contains("page_count", "material_type", "shelf_mark", "title");
+        String cataloguedDocument = "5c40a4b8-8ba3-4f3e-9192-5cc8eb79c871";
+        dsl.insertInto(DOCUMENTS).set(DOCUMENTS.ID, cataloguedDocument).set(DOCUMENTS.CATALOG_ID, "MZK01-TEST")
+                .set(DOCUMENTS.TITLE, "A catalogued record").set(DOCUMENTS.TYPE, "Map")
+                .set(DOCUMENTS.SHELF_MARK, "A 17").execute();
+        dsl.insertInto(DOCUMENT_PAGE_SOURCES).set(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID, cataloguedDocument)
+                .set(DOCUMENT_PAGE_SOURCES.POSITION, 0).set(DOCUMENT_PAGE_SOURCES.SOURCE, "catalog")
+                .set(DOCUMENT_PAGE_SOURCES.TIER, 100).set(DOCUMENT_PAGE_SOURCES.VALUE, 42)
+                .set(DOCUMENT_PAGE_SOURCES.OBSERVED_AT, java.time.OffsetDateTime.now(clock)).execute();
+        documentStates.recompute(dsl, cataloguedDocument);
+        assertThat(dsl.select(DOCUMENT_PROPERTY_VALUES.KEY, DOCUMENT_PROPERTY_VALUES.TEXT_VALUE)
+                .from(DOCUMENT_PROPERTY_VALUES).where(DOCUMENT_PROPERTY_VALUES.DOCUMENT_ID.eq(cataloguedDocument))
+                .fetchMap(DOCUMENT_PROPERTY_VALUES.KEY, DOCUMENT_PROPERTY_VALUES.TEXT_VALUE))
+                .containsEntry("material_type", "Map").containsEntry("shelf_mark", "A 17")
+                .containsEntry("title", "A catalogued record");
+        assertThat(dsl.select(DOCUMENT_STATES.PAGE_COUNT).from(DOCUMENT_STATES)
+                .where(DOCUMENT_STATES.DOCUMENT_ID.eq(cataloguedDocument)).fetchOne(DOCUMENT_STATES.PAGE_COUNT))
+                .isEqualTo(42);
         assertThat(dsl.selectCount().from(WATCHLIST_BASELINES).fetchOne(0, int.class)).isZero();
         String adminId = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE external_id = ?",
                 String.class, "admin@example.org");
@@ -118,6 +145,10 @@ class InstallationSetupTests {
                 .body(java.util.Map.of("username", "admin@example.org", "password", "long-installation-password"))
                 .exchange().expectStatus().isNoContent().returnResult();
         String cookie = login.getResponseHeaders().getFirst(HttpHeaders.SET_COOKIE);
+        for (String key : List.of("page_count", "material_type", "shelf_mark", "title")) {
+            http.delete().uri("/api/properties/" + key).header(HttpHeaders.COOKIE, cookie)
+                    .exchange().expectStatus().isEqualTo(409);
+        }
         for (String path : List.of("/api/documents", "/api/requests", "/api/lists", "/api/tasks", "/api/projects")) {
             http.get().uri(path).header(HttpHeaders.COOKIE, cookie).exchange().expectStatus().isOk();
         }

@@ -316,9 +316,54 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
 
     private String pageCount(Element record) {
         String extent = subfield(record, "300", "a");
+        return pageCount(extent);
+    }
+
+    String pageCount(String extent) {
         if (extent == null) return null;
-        Matcher matcher = Pattern.compile("(?:^|\\D)(\\d+)\\s*(?:s\\.|p\\.)", Pattern.CASE_INSENSITIVE).matcher(extent);
-        return matcher.find() ? matcher.group(1) : null;
+        // Stop before illustrations, size and other notes.
+        String catalogued = extent.split("[:;]", 2)[0];
+        int pages = 0;
+        // A numbered range includes both ends.
+        Matcher range = Pattern.compile("(?i)(?:^|\\b)s?\\.?\\s*(\\d+)\\s*[-–]\\s*(\\d+)").matcher(catalogued);
+        if (range.find()) pages += Integer.parseInt(range.group(2)) - Integer.parseInt(range.group(1)) + 1;
+
+        String[] parts = catalogued.split(",");
+        for (String part : parts) {
+            // Count every numbered page or leaf part; leaves and maps are two pages each.
+            Matcher unit = Pattern.compile("(?i)(\\[?\\d+\\]?)\\s*(?:vol\\.\\s*)?(?:s\\.|p\\.|(?:nečíslovaných\\s*)?stran(?:ek)?|stránek|list(?:\\.|ů)?|l\\.|(?:sloz\\.|slož\\.)\\s*list\\.|map(?:a|y)?)")
+                    .matcher(part);
+            while (unit.find()) {
+                int count = Integer.parseInt(unit.group(1).replace("[", "").replace("]", ""));
+                String kind = unit.group().toLowerCase(java.util.Locale.ROOT);
+                pages += kind.contains("list") || kind.contains("l.") || kind.matches(".*\\bmap(?:a|y)?\\b.*")
+                        ? 2 * count : count;
+            }
+            // Roman preliminaries contribute their page total too.
+            Matcher roman = Pattern.compile("(?i)^\\s*([ivxlcdm]+)\\s*$").matcher(part);
+            if (roman.matches() && parts.length > 1) pages += roman(roman.group(1));
+        }
+        return pages == 0 ? null : Integer.toString(pages);
+    }
+
+    private int roman(String value) {
+        int total = 0;
+        int previous = 0;
+        for (int i = value.length() - 1; i >= 0; i--) {
+            int current = switch (Character.toUpperCase(value.charAt(i))) {
+                case 'I' -> 1;
+                case 'V' -> 5;
+                case 'X' -> 10;
+                case 'L' -> 50;
+                case 'C' -> 100;
+                case 'D' -> 500;
+                case 'M' -> 1000;
+                default -> 0;
+            };
+            total += current < previous ? -current : current;
+            previous = Math.max(previous, current);
+        }
+        return total;
     }
 
     private String joinUnit(String volume, String year, String description) {

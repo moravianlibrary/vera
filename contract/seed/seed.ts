@@ -518,6 +518,9 @@ const seedShape = {
   shippedPlugins: z.array(shippedPlugin).optional(),
   installationIntentions: z.array(installationIntentionSchema).optional(),
   installationWatchlists: z.array(seedWatchlist).optional(),
+  installationPropertyDefinitions: z
+    .array(propertyDefinitionSchema.omit({ isCatalogFact: true }))
+    .optional(),
   collections: seedCollections,
   fakes: fakesSchema.optional(),
   faults: z
@@ -540,6 +543,9 @@ export const seedPatchSchema = z.strictObject({
   shippedPlugins: z.array(shippedPlugin).optional(),
   installationIntentions: z.array(installationIntentionSchema).optional(),
   installationWatchlists: z.array(seedWatchlist).optional(),
+  installationPropertyDefinitions: z
+    .array(propertyDefinitionSchema.omit({ isCatalogFact: true }))
+    .optional(),
   collections: seedCollections.partial().optional(),
   fakes: fakesSchema.partial().optional(),
   faults: seedShape.faults,

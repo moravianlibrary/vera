@@ -13,6 +13,8 @@ All notable changes to this project are documented here.
 
 - ClickHouse corrects its memory tracker from the memory it really uses, so it no longer refuses
   writes as over its limit while well under it; HyperDX's traces sort by their own timestamp.
+- A new VERA has the predefined document properties; the Aleph adapter reads page counts written as
+  `stran`, leaves, brackets, ranges and supplements.
 
 ## [1.0.0-rc6] - 2026-12-09
 

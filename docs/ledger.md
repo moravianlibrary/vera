@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-09
 
+- **L137:** fresh installations have the four predefined document properties; the Aleph adapter
+  reads page counts in the catalogued extent forms.
 - **L135:** *Started by* can match *Me*, including in shared watchlists; new installations notify
   task starters when their runs finish, and administrators can follow hand-started completions.
 - **L134:** browser notification delivery can be tested from Preferences, and a task run

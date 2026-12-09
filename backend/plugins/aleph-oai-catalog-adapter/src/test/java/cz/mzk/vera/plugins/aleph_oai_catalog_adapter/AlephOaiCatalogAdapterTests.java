@@ -19,7 +19,12 @@ import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.regex.Pattern;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.Arguments;
 import net.jqwik.api.Arbitraries;
 import net.jqwik.api.ForAll;
 import net.jqwik.api.Property;
@@ -28,6 +33,53 @@ import net.jqwik.api.Provide;
 class AlephOaiCatalogAdapterTests {
     private final AlephOaiCatalogAdapter adapter = new AlephOaiCatalogAdapter();
     private final Path recorded = Path.of(System.getProperty("vera.recorded.dir"));
+
+    static Stream<Arguments> pageCounts() {
+        return Stream.of(
+                Arguments.of("179 s.", "179"), Arguments.of("38 stran", "38"), Arguments.of("203 stran", "203"),
+                Arguments.of("15 nečíslovaných stran :", "15"),
+                Arguments.of("[50] s. ;", "50"), Arguments.of("[8] s. :", "8"), Arguments.of("[4] s.", "4"),
+                Arguments.of("7 listů", "14"), Arguments.of("1 list. ;", "2"), Arguments.of("1 slož. list.", "2"),
+                Arguments.of("S. 524-529.", "6"), Arguments.of("s. 95-168, 2 příl.", "74"),
+                Arguments.of("s. 51-58", "8"), Arguments.of("1 mapa :", "2"),
+                Arguments.of("106 s. 4 s. barev. příl. ;", "110"),
+                Arguments.of("53 s., [4] l. obr. příl. :", "61"),
+                Arguments.of("114 s., [8] s. obrazových příloh ;", "122"),
+                Arguments.of("XII, 245 s.", "257"), Arguments.of("xxxii, 748 s. ;", "780"),
+                Arguments.of("xvi, 279 s. :", "295"), Arguments.of("3 sv.", null),
+                Arguments.of("7 sv.", null), Arguments.of("^^^sv. ;", null),
+                Arguments.of("1 nestránkovaný sv.", null), Arguments.of("1 sv. (nestránkováno)", null),
+                Arguments.of("1 svazek (nestránkováno) :", null), Arguments.of("Nestr.", null),
+                Arguments.of("Nestr. ;", null), Arguments.of("Přeruš. str.", null),
+                Arguments.of("28 cm", null), Arguments.of("1, 36 vol. listů v obalu", "72"));
+    }
+
+    @ParameterizedTest
+    @MethodSource("pageCounts")
+    void parsesCataloguedExtent(String extent, String expected) {
+        assertThat(adapter.pageCount(extent)).isEqualTo(expected);
+    }
+
+    @Test
+    void readsPageCountsFromAtLeastNinetyFivePercentOfRealExtents() throws Exception {
+        try (var input = getClass().getResourceAsStream("/l137-extents.json")) {
+            List<String> applicable = new ArrayList<>();
+            List<String> misses = new ArrayList<>();
+            for (String line : new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList()) {
+                var match = Pattern.compile("\\\"extent\\\": \\\"(.*)\\\"").matcher(line.trim());
+                if (!match.matches()) continue;
+                String extent = match.group(1);
+                if (extent.matches("(?is).*\\d+.*(?:s\\.|p\\.|stran|list|l\\.|map).*")) {
+                    applicable.add(extent);
+                    if (adapter.pageCount(extent) == null) misses.add(extent);
+                }
+            }
+            assertThat(misses).as("misses among %d real extents", applicable.size())
+                    .withFailMessage("Parsed %d of %d; misses: %s", applicable.size() - misses.size(),
+                            applicable.size(), misses)
+                    .hasSizeLessThanOrEqualTo((int) Math.floor(applicable.size() * 0.05));
+        }
+    }
 
     @Property(tries = 120)
     void mutatedRecordedOaiAndMarcAnswersReturnPluginOutcomes(@ForAll("mutationOffsets") int offset,
@@ -134,8 +186,9 @@ class AlephOaiCatalogAdapterTests {
 
     @Test
     void readHasTheFakeRecordFieldNamesAndKinds() {
-        var answer = adapter.read(context(new FakeHttp(recorded, null)), new ReadInput("MZK01-000067431"));
-        assertThat(answer.fields()).containsKeys("title", "identifiers", "shelfMarks", "barcodes");
+        var answer = adapter.read(context(new FakeHttp(recorded, null)), new ReadInput("MZK01-000061502"));
+        assertThat(answer.fields()).containsKeys("title", "identifiers", "shelfMarks", "barcodes",
+                "materialType", "shelfMark", "pageCount");
         assertThat(answer.fields().get("title")).isInstanceOf(String.class);
         assertThat(answer.fields().get("identifiers")).isInstanceOf(List.class);
         assertThat(answer.fields().get("shelfMarks")).isInstanceOf(Map.class);
