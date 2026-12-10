@@ -1,11 +1,15 @@
 package cz.mzk.vera.iterations;
 
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
@@ -14,6 +18,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import cz.mzk.vera.iterations.IterationAccess;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.testing.fakes.FakeRecords;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -35,6 +40,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.json.JsonMapper;
 
 // ACT-recheck; DOC-property-predefined; DOC-property-values; PLG-triggers.
@@ -53,11 +59,33 @@ class IterationRecheckTests {
     @Autowired private DSLContext dsl;
     @Autowired private JsonMapper json;
     @Autowired private IterationAccess access;
+    @Autowired private FakeRecords fakeRecords;
 
     @Test
     void recheckReadsTheSourceAdapterAndNamesTheEarlierTitle() {
         reset.reset("l67-recheck", true);
+        enableCatalogMirror();
+        fakeRecords.livePageCount("MZK01-001284756", "444");
+        String cursor = dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.INSTANCE_ID.eq("ff000010-0000-7000-8000-000000000067")
+                        .and(PLUGIN_CURSORS.OPERATION.eq("sync"))).fetchOne(PLUGIN_CURSORS.CURSOR);
         recheck();
+        assertThat(dsl.select(CATALOG_MIRROR.field("source", String.class)).from(CATALOG_MIRROR)
+                .where(CATALOG_MIRROR.INSTANCE_ID.eq("ff000010-0000-7000-8000-000000000067")
+                        .and(CATALOG_MIRROR.CATALOG_ID.eq("MZK01-001284756")))
+                .fetchOne(CATALOG_MIRROR.field("source", String.class)))
+                .isEqualTo("fake:MZK01-001284756");
+        assertThat(dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.INSTANCE_ID.eq("ff000010-0000-7000-8000-000000000067")
+                        .and(PLUGIN_CURSORS.OPERATION.eq("sync"))).fetchOne(PLUGIN_CURSORS.CURSOR)).isEqualTo(cursor);
+        assertThat(dsl.select(DOCUMENT_PAGE_SOURCES.VALUE).from(DOCUMENT_PAGE_SOURCES)
+                .where(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")
+                        .and(DOCUMENT_PAGE_SOURCES.SOURCE.eq("catalog")))
+                .fetchOne(DOCUMENT_PAGE_SOURCES.VALUE)).isEqualTo(444);
+        assertThat(dsl.select(DOCUMENT_PROPERTY_SOURCES.VALUE).from(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")
+                        .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("page_count")))
+                .fetchOne(DOCUMENT_PROPERTY_SOURCES.VALUE).data()).isEqualTo("444");
         assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq("00000016-0000-7000-8000-000000000001"))
                 .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Rechecked title");
         var sources = dsl.select(DOCUMENT_PROPERTY_SOURCES.SOURCE).from(DOCUMENT_PROPERTY_SOURCES)
@@ -321,5 +349,17 @@ class IterationRecheckTests {
         return client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("userId", userId)).exchange().expectStatus().isOk().expectBody()
                 .returnResult().getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
+    }
+
+    private void enableCatalogMirror() {
+        var implementation = dsl.select(PLUGIN_IMPLEMENTATIONS.VERSIONS).from(PLUGIN_IMPLEMENTATIONS)
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq("cz.mzk.vera.aleph-catalog-adapter"))
+                .fetchOne(PLUGIN_IMPLEMENTATIONS.VERSIONS);
+        JsonNode versions = json.readTree(implementation.data());
+        ArrayNode operations = (ArrayNode) versions.get(0).path("declares").get("operations");
+        if (!operations.toString().contains("\"sync\"")) operations.add("sync");
+        dsl.update(PLUGIN_IMPLEMENTATIONS).set(PLUGIN_IMPLEMENTATIONS.VERSIONS,
+                org.jooq.JSONB.valueOf(versions.toString()))
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq("cz.mzk.vera.aleph-catalog-adapter")).execute();
     }
 }

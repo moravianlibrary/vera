@@ -78,9 +78,10 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
 
     private ReadAnswer answer(PluginContext context, String catalogId, Element record) {
         Parsed parsed = parsed(record);
+        SyncAnswer.Keep keep = keep(catalogId, record, parsed);
         return new ReadAnswer(catalogId, Map.copyOf(parsed.fields()), parsed.units().isEmpty() ? null
-                : List.copyOf(parsed.units()), parsed.issuance(), context.clock().instant(), parsed.properties(),
-                parsed.propertiesByUnit());
+                : keep.units(), parsed.issuance(), context.clock().instant(), parsed.properties(),
+                parsed.propertiesByUnit(), keep.source(), keep.sourceFormat(), keep);
     }
 
     // What one MARC record says, for a read and for the mirror alike.
@@ -250,7 +251,10 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     // A mirrored record holds what VERA reads from it: its id, title, type, units, identifiers,
     // barcodes and shelf marks, beside the rest a read gives.
     private SyncAnswer.Keep keep(String catalogId, Element marc) {
-        Parsed parsed = parsed(marc);
+        return keep(catalogId, marc, parsed(marc));
+    }
+
+    private SyncAnswer.Keep keep(String catalogId, Element marc, Parsed parsed) {
         Map<String, Object> record = new LinkedHashMap<>(parsed.fields());
         record.put("catalogId", catalogId);
         record.put("type", parsed.type());

@@ -80,13 +80,24 @@ public final class AlephCatalogAdapter implements CatalogAdapter, LinkReader, Se
         refusal(answer);
         Map<String, Object> recordFields = new HashMap<>();
         recordFields.put("title", Wire.first(answer, "title"));
+        recordFields.put("materialType", Wire.first(answer, "issuanceType"));
+        if (Wire.first(answer, "pageCount") != null) recordFields.put("pageCount", Wire.first(answer, "pageCount"));
         recordFields.put("identifiers", Wire.all(answer, "identifiers"));
         recordFields.put("shelfMarks", pairs(Wire.all(answer, "shelfMark")));
         recordFields.put("barcodes", pairs(Wire.all(answer, "barcode")));
         List<String> units = "true".equals(Wire.first(answer, "unitsNull"))
                 ? null : Wire.all(answer, "units");
+        if (units != null) recordFields.put("units", units);
+        String title = Wire.first(answer, "title");
+        String type = Wire.first(answer, "issuanceType");
+        List<String> identifiers = Wire.all(answer, "identifiers");
+        Map<String, Object> mirrorRecord = new HashMap<>();
+        mirrorRecord.put("type", type);
+        mirrorRecord.put("title", title);
+        SyncAnswer.Keep mirror = new SyncAnswer.Keep(input.catalogId(), title, split(Wire.first(answer, "units")),
+                identifiers, null, mirrorRecord, "fake:" + input.catalogId(), "fake");
         return new ReadAnswer(input.catalogId(), Map.copyOf(recordFields), units,
-                Wire.first(answer, "issuanceType"), context.clock().instant());
+                type, context.clock().instant(), Map.of(), Map.of(), mirror.source(), mirror.sourceFormat(), mirror);
     }
 
     @Override

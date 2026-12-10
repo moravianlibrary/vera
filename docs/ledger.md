@@ -72,6 +72,8 @@ portal's button linking to `/ask`.
 - **L166:** catalog mirrors retain source records; the Aleph adapter can reparse its stored MARCXML
   through a resumable Plugins run without contacting the catalog, and installations can measure
   the extra per-record storage.
+- **L167:** successful live catalog reads refresh the mirror from the answer already received,
+  preserving the sync cursor.
 
 ### Built, 2026-12-10
 

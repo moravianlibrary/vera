@@ -11,6 +11,7 @@ import cz.mzk.vera.plugin.catalog.ChangesInput;
 import cz.mzk.vera.plugin.catalog.ReadInput;
 import cz.mzk.vera.plugin.catalog.ReadLinkInput;
 import cz.mzk.vera.plugin.catalog.ReparseInput;
+import cz.mzk.vera.plugin.catalog.SyncAnswer;
 import cz.mzk.vera.plugin.catalog.SyncInput;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -147,10 +148,15 @@ class AlephOaiCatalogAdapterTests {
         for (String id : ids) {
             var answer = adapter.read(context, new ReadInput(id));
             assertThat(answer.catalogId()).isEqualTo(id);
+            assertThat(answer.source()).contains("<marc:record").contains("<marc:leader");
+            assertThat(answer.sourceFormat()).isEqualTo("marcxml");
             assertThat(answer.fields().get("title")).as(id).isNotNull();
+            assertThat(answer.fields()).containsKeys("identifiers", "barcodes", "shelfMarks");
             assertThat(answer.fields().get("shelfMarks")).isInstanceOf(Map.class);
             assertThat(answer.fields().get("barcodes")).isInstanceOf(Map.class);
             var xml = Files.readString(recorded.resolve("aleph").resolve(id + ".xml"));
+            assertThat(answer.source()).contains("<marc:record").contains("<marc:leader");
+            assertThat(answer.sourceFormat()).isEqualTo("marcxml");
             int volumeCount = distinctSubfieldValues(xml, "v");
             int barcodeCount = distinctSubfieldValues(xml, "b");
             if (volumeCount == 0) assertThat(answer.units()).as(id + " no volumes").isNull();
@@ -215,6 +221,9 @@ class AlephOaiCatalogAdapterTests {
         assertThat(answer.fields().get("identifiers")).isInstanceOf(List.class);
         assertThat(answer.fields().get("shelfMarks")).isInstanceOf(Map.class);
         assertThat(answer.fields().get("barcodes")).isInstanceOf(Map.class);
+        assertThat(answer.mirror()).isNotNull();
+        assertThat(answer.mirror().source()).isEqualTo(answer.source());
+        assertThat(answer.mirror().sourceFormat()).isEqualTo(answer.sourceFormat());
     }
 
     // PLG-api-mirror: the first pass reads the base's full set page by page and keeps what VERA reads.
@@ -269,6 +278,29 @@ class AlephOaiCatalogAdapterTests {
 
         assertThat(sync.keep()).hasSize(1);
         assertThat(sync.keep().getFirst().record()).containsEntry("pageCount", "123");
+    }
+
+    @Test
+    void readMirrorMatchesSyncForARecordedRecord() throws Exception {
+        String catalogId = "MZK01-000061502";
+        String recordedRead = Files.readString(recorded.resolve("aleph").resolve(catalogId + ".xml"));
+        String record = recordedRead.substring(recordedRead.indexOf("<record>"),
+                recordedRead.lastIndexOf("</record>") + "</record>".length());
+        String page = "<OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\"><ListRecords>"
+                + record + "</ListRecords></OAI-PMH>";
+        FakeHttp http = new FakeHttp(recorded, null);
+        http.pages = List.of(page);
+        TestContext context = context(http);
+        SyncAnswer.Keep synced = adapter.sync(context, new SyncInput(null)).keep().getFirst();
+        SyncAnswer.Keep readMirror = adapter.read(context, new ReadInput(catalogId)).mirror();
+
+        assertThat(readMirror).isEqualTo(synced);
+        assertThat(readMirror.record()).isEqualTo(synced.record());
+        assertThat(readMirror.title()).isEqualTo(synced.title());
+        assertThat(readMirror.record().get("type")).isEqualTo(synced.record().get("type"));
+        assertThat(readMirror.units()).isEqualTo(synced.units());
+        assertThat(readMirror.identifiers()).isEqualTo(synced.identifiers());
+        assertThat(readMirror.text()).isEqualTo(synced.text());
     }
 
     @Test

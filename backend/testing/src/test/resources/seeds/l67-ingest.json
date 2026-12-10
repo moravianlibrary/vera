@@ -46,5 +46,18 @@
         "isDeleted": false
       }
     ]
+  },
+  "fakes": {
+    "catalogRecords": [
+      {
+        "catalogId": "MZK03-000778120",
+        "title": "Live catalog title",
+        "type": "Monograph",
+        "units": null,
+        "identifiers": ["978-80-7325-456-8"],
+        "shelfMarks": { "ST3-0871": null, "ST3-0880": null },
+        "barcodes": {}
+      }
+    ]
   }
 }

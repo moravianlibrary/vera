@@ -24,6 +24,7 @@ public class FakeRecords {
     private final Outbox outbox;
     private final JsonMapper json;
     private volatile List<JsonNode> catalogRecords = List.of();
+    private volatile Map<String, String> livePageCounts = Map.of();
     private volatile Map<String, String> catalogReplacements = Map.of();
     private volatile List<String> catalogDrops = List.of();
     private volatile Map<String, String> catalogHosts = Map.of();
@@ -53,6 +54,7 @@ public class FakeRecords {
     public synchronized void reset(JsonNode seed) {
         JsonNode fakes = seed.path("fakes");
         catalogRecords = copies(fakes.path("catalogRecords"));
+        livePageCounts = Map.of();
         Map<String, String> replacements = new HashMap<>();
         fakes.path("catalogReplacements").properties().forEach(entry ->
                 replacements.put(entry.getKey(), entry.getValue().asString()));
@@ -153,6 +155,12 @@ public class FakeRecords {
         Map<String, Integer> next = new HashMap<>(failedCatalogPages);
         next.put(instanceId, page);
         failedCatalogPages = Map.copyOf(next);
+    }
+
+    public synchronized void livePageCount(String catalogId, String pages) {
+        Map<String, String> next = new HashMap<>(livePageCounts);
+        next.put(catalogId, pages);
+        livePageCounts = Map.copyOf(next);
     }
 
     public synchronized void clearCatalogFailure(String instanceId) {
@@ -336,6 +344,11 @@ public class FakeRecords {
         addAll(result, "units", strings(record.path("units")));
         add(result, "unitsNull", Boolean.toString(record.path("units").isNull()));
         add(result, "issuanceType", record.path("type").asString());
+        String livePages = livePageCounts.get(catalogId);
+        if (livePages != null) add(result, "pageCount", livePages);
+        if (!record.path("pageCount").isMissingNode() && !record.path("pageCount").isNull()) {
+            add(result, "pageCount", record.path("pageCount").asString());
+        }
         return result;
     }
 

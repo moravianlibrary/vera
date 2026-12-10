@@ -21,6 +21,7 @@ import cz.mzk.vera.db.tables.tables.records.DocumentPropertySourcesRecord;
 import cz.mzk.vera.db.tables.tables.records.DocumentsRecord;
 import cz.mzk.vera.db.tables.tables.records.IterationsRecord;
 import cz.mzk.vera.documents.DocumentStates;
+import cz.mzk.vera.documents.CatalogMirrorWriter;
 import cz.mzk.vera.documents.PluginAnswerWrites;
 import cz.mzk.vera.domain.entities.Defect;
 import cz.mzk.vera.domain.entities.Document;
@@ -31,6 +32,7 @@ import cz.mzk.vera.domain.entities.RestrictionOverride;
 import cz.mzk.vera.domain.events.EventCode;
 import cz.mzk.vera.domain.iterations.Iterations;
 import cz.mzk.vera.domain.validations.Validations;
+import cz.mzk.vera.documents.CatalogReadingWrites;
 import cz.mzk.vera.events.Correlation;
 import cz.mzk.vera.events.EventInput;
 import cz.mzk.vera.events.EventRecorder;
@@ -77,12 +79,15 @@ public class IterationReviewCommands {
     private final PluginInstances pluginInstances;
     private final TransactionTemplate outsideTransaction;
     private final PluginAnswerWrites answerWrites;
+    private final CatalogMirrorWriter mirrorWriter;
+    private final CatalogReadingWrites catalogReadingWrites;
 
     public IterationReviewCommands(DSLContext dsl, IterationAccess access,
             DocumentStates states, IterationChecks checks,
             EventRecorder events, Clock clock, JsonMapper json, PluginCalls pluginCalls,
             PluginInstances pluginInstances, PlatformTransactionManager transactions,
-            PluginAnswerWrites answerWrites) {
+            PluginAnswerWrites answerWrites, CatalogMirrorWriter mirrorWriter,
+            CatalogReadingWrites catalogReadingWrites) {
         this.dsl = dsl;
         this.access = access;
         this.states = states;
@@ -93,6 +98,8 @@ public class IterationReviewCommands {
         this.pluginCalls = pluginCalls;
         this.pluginInstances = pluginInstances;
         this.answerWrites = answerWrites;
+        this.mirrorWriter = mirrorWriter;
+        this.catalogReadingWrites = catalogReadingWrites;
         this.outsideTransaction = new TransactionTemplate(transactions);
         this.outsideTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_NOT_SUPPORTED);
     }
@@ -213,8 +220,8 @@ public class IterationReviewCommands {
         for (CatalogIterationCheck item : results) {
             DocumentIteration current = load(documentId, item.iterationId());
             DocumentsRecord before = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
-            applyCatalogReading(documentId, item.reading());
             refreshPropertySources(current);
+            applyCatalogReading(documentId, item.reading());
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
@@ -286,8 +293,9 @@ public class IterationReviewCommands {
     private RecheckAnswer performRecheck(Caller caller, String documentId, String id, boolean preferMirror) {
         DocumentIteration current = load(documentId, id);
         DocumentsRecord before = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
-        refreshCatalogReading(documentId, preferMirror);
         refreshPropertySources(current);
+        // After the property sources, so their held values do not overwrite the fresh catalog reading.
+        refreshCatalogReading(documentId, preferMirror);
         IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                 IterationChecks.Run.RECHECK);
         int gone = current.iteration().defects().size() - result.defects().size();
@@ -308,8 +316,8 @@ public class IterationReviewCommands {
         for (String id : ids) {
             DocumentIteration current = load(documentId, id);
             DocumentsRecord before = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
-            refreshCatalogReading(documentId);
             refreshPropertySources(current);
+            refreshCatalogReading(documentId);
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
             int gone = current.iteration().defects().size() - result.defects().size();
@@ -496,20 +504,30 @@ public class IterationReviewCommands {
             }
             String catalogId = document.getCatalogId();
             if (preferMirror) {
-                var mirror = dsl.selectFrom(CATALOG_MIRROR)
+                // The extracted record only: the stored source is read by the re-read run alone.
+                var mirror = dsl.select(CATALOG_MIRROR.RECORD, CATALOG_MIRROR.UNITS, CATALOG_MIRROR.TYPE,
+                                CATALOG_MIRROR.FETCHED_AT).from(CATALOG_MIRROR)
                         .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId))
                         .and(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).fetchOne();
                 if (mirror != null) {
-                    JsonNode record = json.readTree(mirror.getRecord().data());
+                    JsonNode record = json.readTree(mirror.get(CATALOG_MIRROR.RECORD).data());
                     // Older Aleph mirrors predate pageCount; never apply an incomplete reading.
                     if (record.has("pageCount")) {
                         Map<String, Object> fields = json.convertValue(record,
                                 json.getTypeFactory().constructMapType(Map.class, String.class, Object.class));
-                        JsonNode rawUnits = mirror.getUnits() == null ? null : json.readTree(mirror.getUnits().data());
+                        JsonNode rawUnits = mirror.get(CATALOG_MIRROR.UNITS) == null ? null
+                                : json.readTree(mirror.get(CATALOG_MIRROR.UNITS).data());
                         List<String> units = rawUnits == null || rawUnits.isNull() ? null
                                 : json.convertValue(rawUnits, json.getTypeFactory().constructCollectionType(List.class, String.class));
-                        ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.getType(),
-                                mirror.getFetchedAt().toInstant());
+                        // The adapter's property maps travel in the record, so a mirror reading keeps them.
+                        Map<String, Object> properties = record.path("properties").isObject()
+                                ? json.convertValue(record.path("properties"), json.getTypeFactory()
+                                        .constructMapType(Map.class, String.class, Object.class)) : Map.of();
+                        Map<String, Map<String, Object>> propertiesByUnit = record.path("propertiesByUnit").isObject()
+                                ? json.convertValue(record.path("propertiesByUnit"), new tools.jackson.core.type.TypeReference<Map<String, Map<String, Object>>>() {})
+                                : Map.of();
+                        ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.get(CATALOG_MIRROR.TYPE),
+                                mirror.get(CATALOG_MIRROR.FETCHED_AT).toInstant(), properties, propertiesByUnit);
                         return new CatalogReading(source, row.getTier(), answer);
                     }
                 }
@@ -540,60 +558,10 @@ public class IterationReviewCommands {
         }
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
         ReadAnswer answer = reading.answer();
-        JsonNode fields = json.valueToTree(answer.fields());
-        Map<String, Object> values = new LinkedHashMap<>();
-        values.put("title", fields.path("title").asString());
-        values.put("material_type", answer.issuanceType());
-        String shelfMark = null;
-        for (Map.Entry<String, JsonNode> entry : fields.path("shelfMarks").properties()) {
-            String unit = entry.getValue().isNull() ? null : entry.getValue().asString();
-            if (Objects.equals(unit, document.getUnitValue())) {
-                shelfMark = entry.getKey();
-                break;
-            }
-        }
-        values.put("shelf_mark", shelfMark);
-        values.putAll(document.getUnitValue() == null ? answer.properties()
-                : answer.propertiesByUnit().getOrDefault(document.getUnitValue(), Map.of()));
-        OffsetDateTime at = answer.readAt() == null ? now() : answer.readAt().atOffset(ZoneOffset.UTC);
-        int keyPosition = dsl.selectCount().from(DOCUMENT_PROPERTY_SOURCES)
-                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId)).fetchOne(0, int.class);
-        // A key the catalog gave no value for keeps the reading VERA holds.
-        values.values().removeIf(Objects::isNull);
-        for (Map.Entry<String, Object> entry : values.entrySet()) {
-            Result<DocumentPropertySourcesRecord> rows = dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
-                    .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId))
-                    .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq(entry.getKey())).fetch();
-            Integer position = null;
-            for (DocumentPropertySourcesRecord row : rows) {
-                JsonNode source = json.readTree(row.getSource().data());
-                if (reading.source().equals(source)) {
-                    position = row.getPosition();
-                    break;
-                }
-            }
-            if (position == null) {
-                position = rows.stream().mapToInt(row -> row.getPosition()).max().orElse(-1) + 1;
-            }
-            dsl.insertInto(DOCUMENT_PROPERTY_SOURCES)
-                    .set(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID, documentId)
-                    .set(DOCUMENT_PROPERTY_SOURCES.KEY, entry.getKey())
-                    .set(DOCUMENT_PROPERTY_SOURCES.KEY_POSITION,
-                            rows.isEmpty() ? keyPosition++ : rows.getFirst().getKeyPosition())
-                    .set(DOCUMENT_PROPERTY_SOURCES.POSITION, position)
-                    .set(DOCUMENT_PROPERTY_SOURCES.SOURCE, JSONB.valueOf(json.writeValueAsString(reading.source())))
-                    .set(DOCUMENT_PROPERTY_SOURCES.TIER, reading.tier())
-                    .set(DOCUMENT_PROPERTY_SOURCES.VALUE, JSONB.valueOf(json.writeValueAsString(entry.getValue())))
-                    .set(DOCUMENT_PROPERTY_SOURCES.OBSERVED_AT, at)
-                    .onDuplicateKeyUpdate()
-                    .set(DOCUMENT_PROPERTY_SOURCES.VALUE, JSONB.valueOf(json.writeValueAsString(entry.getValue())))
-                    .set(DOCUMENT_PROPERTY_SOURCES.OBSERVED_AT, at).execute();
-        }
-        dsl.update(DOCUMENTS)
-                .set(DOCUMENTS.TITLE, (String) values.getOrDefault("title", document.getTitle()))
-                .set(DOCUMENTS.TYPE, (String) values.getOrDefault("material_type", document.getType()))
-                .set(DOCUMENTS.SHELF_MARK, (String) values.getOrDefault("shelf_mark", document.getShelfMark()))
-                .where(DOCUMENTS.ID.eq(documentId)).execute();
+        String instanceId = reading.source().path("instanceId").asString();
+        mirrorWriter.refresh(dsl, instanceId, answer, now());
+        catalogReadingWrites.write(dsl, documentId, document.getUnitValue(), reading.source(), reading.tier(),
+                answer, now());
     }
 
     // PLG-api-record-change; PLG-triggers: each enabled source replaces only its own answer.

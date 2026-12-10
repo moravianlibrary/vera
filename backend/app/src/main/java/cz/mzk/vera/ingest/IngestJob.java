@@ -1,14 +1,14 @@
 package cz.mzk.vera.ingest;
 
-import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
-import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
-import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
 import static cz.mzk.vera.domain.iterations.Iterations.progressAfterGates;
 
 import cz.mzk.vera.documents.DocumentStates;
+import cz.mzk.vera.documents.CatalogReadingWrites;
+import cz.mzk.vera.documents.CatalogMirrorWriter;
 import cz.mzk.vera.documents.PluginAnswerWrites;
 import cz.mzk.vera.documents.RegistryLookupRun;
 import cz.mzk.vera.domain.events.EventCode;
@@ -59,10 +59,13 @@ public class IngestJob implements JobKind<IngestJob.Result> {
     private final Clock clock;
     private final JsonMapper json;
     private final RegistryLookupRun registryLookups;
+    private final CatalogMirrorWriter mirrorWriter;
+    private final CatalogReadingWrites catalogReadingWrites;
 
     public IngestJob(DSLContext dsl, PluginCalls calls, PluginInstances instances, DocumentStates states,
             PluginAnswerWrites answerWrites, IterationCheckRun checkRun, EventRecorder events,
-            Clock clock, JsonMapper json, RegistryLookupRun registryLookups) {
+            Clock clock, JsonMapper json, RegistryLookupRun registryLookups, CatalogMirrorWriter mirrorWriter,
+            CatalogReadingWrites catalogReadingWrites) {
         this.dsl = dsl;
         this.calls = calls;
         this.instances = instances;
@@ -73,6 +76,8 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         this.clock = clock;
         this.json = json;
         this.registryLookups = registryLookups;
+        this.mirrorWriter = mirrorWriter;
+        this.catalogReadingWrites = catalogReadingWrites;
     }
 
     @Override
@@ -100,26 +105,34 @@ public class IngestJob implements JobKind<IngestJob.Result> {
                 row.get(ITERATIONS.PROJECT_ID), row.get(ITERATIONS.PROGRESS), row.get(ITERATIONS.LIST_ID),
                 row.get(ITERATIONS.FORMER_LIST_NAME), null, null, null, List.of(), List.of(), null, null,
                 List.of(), null, iterationProperties(id));
-        Record mirror = dsl.select(CATALOG_MIRROR.RECORD).from(CATALOG_MIRROR)
-                .where(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).orderBy(CATALOG_MIRROR.POSITION)
-                .limit(1).fetchOne();
-        if (mirror == null) {
+        PluginInstances.Instance catalog = instances.enabled(dsl, "CatalogAdapter").stream()
+                .filter(instance -> instance.reads(catalogId)).findFirst().orElse(null);
+        if (catalog == null) {
             return Result.failed(id, documentId, row.get(ITERATIONS.ATTEMPT), "Catalog record is unavailable");
         }
-        String catalogInstance = dsl.select(CATALOG_MIRROR.INSTANCE_ID).from(CATALOG_MIRROR)
-                .where(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).orderBy(CATALOG_MIRROR.POSITION)
-                .limit(1).fetchOne(0, String.class);
-        PluginOutcome<ReadAnswer> read = calls.call(catalogInstance, CatalogAdapter.class, "read",
+        PluginOutcome<ReadAnswer> read = calls.call(catalog.id(), CatalogAdapter.class, "read",
                 (plugin, context) -> plugin.read(context, new ReadInput(catalogId)));
         if (!(read instanceof PluginOutcome.Answered<ReadAnswer> answeredRead)) {
             return Result.failed(id, documentId, row.get(ITERATIONS.ATTEMPT), outcome("Catalog adapter", read));
         }
-        Document record = new Document(documentId, catalogId, null, row.get(DOCUMENTS.TITLE),
-                row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK));
-        List<String> identifiers = dsl.select(CATALOG_MIRROR_KEYS.VALUE).from(CATALOG_MIRROR_KEYS)
-                .where(CATALOG_MIRROR_KEYS.CATALOG_ID.eq(catalogId))
-                .and(CATALOG_MIRROR_KEYS.KIND.eq("identifier"))
-                .orderBy(CATALOG_MIRROR_KEYS.POSITION).fetch(CATALOG_MIRROR_KEYS.VALUE);
+        ReadAnswer catalogRead = answeredRead.answer();
+        JsonNode fields = json.valueToTree(catalogRead.fields());
+        String shelfMark = fields.path("shelfMark").asString(null);
+        if (shelfMark == null) {
+            for (Map.Entry<String, JsonNode> entry : fields.path("shelfMarks").properties()) {
+                JsonNode unit = entry.getValue();
+                if ((unit.isNull() && row.get(DOCUMENTS.UNIT_VALUE) == null)
+                        || row.get(DOCUMENTS.UNIT_VALUE) != null
+                                && row.get(DOCUMENTS.UNIT_VALUE).equals(unit.asString())) {
+                    shelfMark = entry.getKey();
+                    break;
+                }
+            }
+        }
+        Document record = new Document(documentId, catalogId, null, fields.path("title").asString(),
+                fields.path("materialType").asString(), shelfMark);
+        List<String> identifiers = catalogRead.fields().get("identifiers") instanceof List<?> values
+                ? values.stream().map(String.class::cast).toList() : List.of();
         List<PluginInstances.Instance> propertySources = instances.enabled(dsl, "PropertySource", "OnIngest");
         List<RegistryAnswer> registryAnswers = new ArrayList<>();
         List<PropertyAnswer> propertyAnswers = new ArrayList<>();
@@ -179,8 +192,9 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         for (IterationCheckRun.RestrictionAnswer answer : checked.restrictions()) {
             restrictionAnswers.add(new RestrictionAnswer(answer.instance(), answer.answer()));
         }
-        return new Result(id, documentId, row.get(ITERATIONS.ATTEMPT), record, registryAnswers, propertyAnswers,
-                defects, restrictionAnswers, null, false);
+        return new Result(id, documentId, row.get(ITERATIONS.ATTEMPT), row.get(DOCUMENTS.UNIT_VALUE), record,
+                catalog.id(), catalog.name(), catalogRead,
+                registryAnswers, propertyAnswers, defects, restrictionAnswers, null, false);
     }
 
     static Map<String, Object> catalogProperties(ReadAnswer answer, String unitValue) {
@@ -209,6 +223,10 @@ public class IngestJob implements JobKind<IngestJob.Result> {
             return;
         }
         applyRegistry(tx, result);
+        mirrorWriter.refresh(tx, result.catalogInstanceId(), result.catalogRead(), now());
+        catalogReadingWrites.write(tx, result.documentId(), result.unitValue(),
+                json.valueToTree(Map.of("kind", "plugin", "instanceId", result.catalogInstanceId(),
+                        "instanceName", result.catalogInstanceName())), 50, result.catalogRead(), now());
         applyProperties(tx, result);
         applyDefects(tx, result);
         applyRestriction(tx, job, result);
@@ -302,17 +320,20 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         return clock.instant().atOffset(ZoneOffset.UTC);
     }
 
-    public record Result(String iterationId, String documentId, int attempt, Document record,
+    public record Result(String iterationId, String documentId, int attempt, String unitValue, Document record,
+            String catalogInstanceId, String catalogInstanceName, ReadAnswer catalogRead,
             List<RegistryAnswer> registryAnswers, List<PropertyAnswer> propertyAnswers,
             List<DefectAnswer> defects, List<RestrictionAnswer> restrictionAnswers, String error, boolean stale) {
         static Result stale(String id) {
-            return new Result(id, null, 0, null, List.of(), List.of(), List.of(), List.of(), null, true);
+            return new Result(id, null, 0, null, null, null, null, null,
+                    List.of(), List.of(), List.of(), List.of(), null, true);
         }
         static Result failed(String id, String error) {
             return failed(id, null, 0, error);
         }
         static Result failed(String id, String documentId, int attempt, String error) {
-            return new Result(id, documentId, attempt, null, List.of(), List.of(), List.of(), List.of(), error, false);
+            return new Result(id, documentId, attempt, null, null, null, null, null,
+                    List.of(), List.of(), List.of(), List.of(), error, false);
         }
     }
     public record RegistryAnswer(PluginInstances.Instance instance, String registry, LookupAnswer answer) {}

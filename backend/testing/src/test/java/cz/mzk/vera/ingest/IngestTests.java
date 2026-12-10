@@ -1,17 +1,23 @@
 package cz.mzk.vera.ingest;
 
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_REGISTRY_RECORDS;
-import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_DEFECTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.JOBS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.fakes.FakeIngest;
+import cz.mzk.vera.testing.fakes.FakeRecords;
 import cz.mzk.vera.testing.seeds.SeedReader;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
@@ -33,6 +39,7 @@ import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import tools.jackson.databind.json.JsonMapper;
 
 // LC-ITER-ingest; B5; STAT-defect-key; STAT-gates.
@@ -56,6 +63,8 @@ class IngestTests {
     private IngestQueue ingestQueue;
     @Autowired
     private FakeIngest fakeIngest;
+    @Autowired
+    private FakeRecords fakeRecords;
     @Autowired
     private SeedReader seeds;
     @Autowired
@@ -99,6 +108,64 @@ class IngestTests {
                         .and(ITERATION_PROPERTY_SOURCES.KEY.eq("page_count")))).isZero();
         assertThat(dsl.select(ITERATIONS.PROGRESS).from(ITERATIONS).where(ITERATIONS.ID.eq(iterationId))
                 .fetchOne(ITERATIONS.PROGRESS)).isNotEqualTo("IngestFailed");
+        assertThat(dsl.select(CATALOG_MIRROR.field("source", String.class)).from(CATALOG_MIRROR)
+                .where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120"))
+                .fetchOne(CATALOG_MIRROR.field("source", String.class))).isNull();
+    }
+
+    @Test
+    void ingestReadsLiveWithoutAMirrorAndRefreshesStaleMirrorFields() throws Exception {
+        submitNew("l67-ingest");
+        enableCatalogMirror();
+        fakeRecords.livePageCount("MZK03-000778120", "77");
+        String documentId = dsl.select(DOCUMENTS.ID).from(DOCUMENTS)
+                .where(DOCUMENTS.CATALOG_ID.eq("MZK03-000778120")).fetchOne(DOCUMENTS.ID);
+        String cursor = dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.OPERATION.eq("sync")).fetchOne(PLUGIN_CURSORS.CURSOR);
+        dsl.deleteFrom(CATALOG_MIRROR_KEYS).where(CATALOG_MIRROR_KEYS.CATALOG_ID.eq("MZK03-000778120")).execute();
+        dsl.deleteFrom(CATALOG_MIRROR).where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120")).execute();
+        runJobs();
+        assertThat(dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.OPERATION.eq("sync")).fetchOne(PLUGIN_CURSORS.CURSOR)).isEqualTo(cursor);
+        var created = dsl.select(CATALOG_MIRROR.TITLE, CATALOG_MIRROR.RECORD,
+                CATALOG_MIRROR.field("source", String.class), CATALOG_MIRROR.field("source_format", String.class))
+                .from(CATALOG_MIRROR).where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120")).fetchOne();
+        assertThat(created).isNotNull();
+        assertThat(created.get(CATALOG_MIRROR.field("source", String.class))).isEqualTo("fake:MZK03-000778120");
+        assertThat(created.get(CATALOG_MIRROR.field("source_format", String.class))).isEqualTo("fake");
+        assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId))
+                .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Live catalog title");
+        assertThat(dsl.select(DOCUMENT_PAGE_SOURCES.VALUE).from(DOCUMENT_PAGE_SOURCES)
+                .where(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID.eq(documentId)
+                        .and(DOCUMENT_PAGE_SOURCES.SOURCE.eq("catalog")))
+                .fetchOne(DOCUMENT_PAGE_SOURCES.VALUE)).isEqualTo(77);
+
+        submitNew("l67-ingest");
+        enableCatalogMirror();
+        fakeRecords.livePageCount("MZK03-000778120", "77");
+        documentId = dsl.select(DOCUMENTS.ID).from(DOCUMENTS)
+                .where(DOCUMENTS.CATALOG_ID.eq("MZK03-000778120")).fetchOne(DOCUMENTS.ID);
+        dsl.update(CATALOG_MIRROR).set(CATALOG_MIRROR.TITLE, "Stale title")
+                .where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120")).execute();
+        dsl.update(CATALOG_MIRROR).set(CATALOG_MIRROR.RECORD,
+                org.jooq.JSONB.valueOf("{\"title\":\"Stale title\",\"pageCount\":\"1\"}"))
+                .where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120")).execute();
+        dsl.update(DOCUMENTS).set(DOCUMENTS.TITLE, "Stale document title")
+                .where(DOCUMENTS.ID.eq(documentId)).execute();
+        cursor = dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.OPERATION.eq("sync")).fetchOne(PLUGIN_CURSORS.CURSOR);
+        runJobs();
+        assertThat(dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.OPERATION.eq("sync")).fetchOne(PLUGIN_CURSORS.CURSOR)).isEqualTo(cursor);
+        assertThat(dsl.select(CATALOG_MIRROR.TITLE).from(CATALOG_MIRROR)
+                .where(CATALOG_MIRROR.CATALOG_ID.eq("MZK03-000778120")).fetchOne(CATALOG_MIRROR.TITLE))
+                .isEqualTo("Live catalog title");
+        assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId))
+                .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Live catalog title");
+        assertThat(dsl.select(DOCUMENT_PAGE_SOURCES.VALUE).from(DOCUMENT_PAGE_SOURCES)
+                .where(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID.eq(documentId)
+                        .and(DOCUMENT_PAGE_SOURCES.SOURCE.eq("catalog")))
+                .fetchOne(DOCUMENT_PAGE_SOURCES.VALUE)).isEqualTo(77);
     }
 
     @Test
@@ -204,6 +271,18 @@ class IngestTests {
                 .expectBody(String.class).returnResult().getResponseBody();
         JsonNode report = json.readTree(response);
         assertThat(report.path("failed").asInt()).isZero();
+    }
+
+    private void enableCatalogMirror() {
+        var implementation = dsl.select(PLUGIN_IMPLEMENTATIONS.VERSIONS).from(PLUGIN_IMPLEMENTATIONS)
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq("cz.mzk.vera.aleph-catalog-adapter"))
+                .fetchOne(PLUGIN_IMPLEMENTATIONS.VERSIONS);
+        JsonNode versions = json.readTree(implementation.data());
+        ArrayNode operations = (ArrayNode) versions.get(0).path("declares").get("operations");
+        if (!operations.toString().contains("\"sync\"")) operations.add("sync");
+        dsl.update(PLUGIN_IMPLEMENTATIONS).set(PLUGIN_IMPLEMENTATIONS.VERSIONS,
+                org.jooq.JSONB.valueOf(versions.toString()))
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq("cz.mzk.vera.aleph-catalog-adapter")).execute();
     }
 
     private void submitNew(String seed) {

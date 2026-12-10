@@ -10,9 +10,9 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.RUN_TARGETS;
 import static org.jooq.impl.DSL.coalesce;
-import static org.jooq.impl.DSL.max;
 
 import cz.mzk.vera.iterations.IterationReviewCommands;
+import cz.mzk.vera.documents.CatalogMirrorWriter;
 import cz.mzk.vera.plugin.catalog.ChangeFeed;
 import cz.mzk.vera.plugin.catalog.CatalogAdapter;
 import cz.mzk.vera.plugin.catalog.CatalogReplacement;
@@ -34,7 +34,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import org.jooq.DSLContext;
@@ -56,15 +55,18 @@ public class CatalogRunKind implements RunKind {
     private final IterationReviewCommands reviewCommands;
     private final Clock clock;
     private final JsonMapper json;
+    private final CatalogMirrorWriter mirrorWriter;
 
     public CatalogRunKind(DSLContext dsl, PluginCalls calls, RunSets runSets,
-            IterationReviewCommands reviewCommands, Clock clock, JsonMapper json) {
+            IterationReviewCommands reviewCommands, Clock clock, JsonMapper json,
+            CatalogMirrorWriter mirrorWriter) {
         this.dsl = dsl;
         this.calls = calls;
         this.runSets = runSets;
         this.reviewCommands = reviewCommands;
         this.clock = clock;
         this.json = json;
+        this.mirrorWriter = mirrorWriter;
     }
 
     @Override
@@ -204,7 +206,7 @@ public class CatalogRunKind implements RunKind {
             return new Applied(held.gone().size(), 0, 0, !held.done(), true, false, List.of(), "/documents");
         }
         if (page.answer() instanceof ReparsePage result) {
-            for (Reparsed reparsed : result.records()) upsertMirror(tx, page.instanceId(), reparsed.keep(), now);
+            for (Reparsed reparsed : result.records()) mirrorWriter.write(tx, page.instanceId(), reparsed.keep(), now);
             int total = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
                     .and(CATALOG_MIRROR.field("source", String.class).isNotNull()).fetchOne(0, int.class);
             int skipped = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
@@ -230,7 +232,7 @@ public class CatalogRunKind implements RunKind {
             nextCursor = answer.nextCursor();
             more = answer.hasMore();
             for (SyncAnswer.Keep keep : answer.keep()) {
-                upsertMirror(tx, page.instanceId(), keep, now);
+                mirrorWriter.write(tx, page.instanceId(), keep, now);
                 catalogIds.add(keep.catalogId());
             }
             for (String catalogId : answer.drop()) {
@@ -407,60 +409,6 @@ public class CatalogRunKind implements RunKind {
                 .set(PLUGIN_CURSORS.OPERATION, operation).set(PLUGIN_CURSORS.CURSOR, cursor)
                 .onConflict(PLUGIN_CURSORS.INSTANCE_ID, PLUGIN_CURSORS.OPERATION)
                 .doUpdate().set(PLUGIN_CURSORS.CURSOR, cursor).execute();
-    }
-
-    private void upsertMirror(DSLContext tx, String instanceId, SyncAnswer.Keep keep, OffsetDateTime now) {
-        // The next position from the index: a mirror of a whole catalog is never counted row by row.
-        int position = tx.select(coalesce(max(CATALOG_MIRROR.POSITION), -1).add(1)).from(CATALOG_MIRROR)
-                .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId)).fetchOne(0, int.class);
-        Object recordType = keep.record() == null ? null : keep.record().get("type");
-        String type = recordType instanceof String named && !named.isBlank() ? named : "Unknown";
-        tx.insertInto(CATALOG_MIRROR).set(CATALOG_MIRROR.INSTANCE_ID, instanceId)
-                .set(CATALOG_MIRROR.CATALOG_ID, keep.catalogId()).set(CATALOG_MIRROR.TITLE, keep.title())
-                .set(CATALOG_MIRROR.TYPE, type)
-                .set(CATALOG_MIRROR.UNITS, JSONB.valueOf(json.writeValueAsString(keep.units())))
-                .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(keep.record())))
-                .set(CATALOG_MIRROR.field("source", String.class), keep.source())
-                .set(CATALOG_MIRROR.field("source_format", String.class), keep.sourceFormat())
-                .set(CATALOG_MIRROR.FETCHED_AT, now).set(CATALOG_MIRROR.POSITION, position)
-                .onConflict(CATALOG_MIRROR.INSTANCE_ID, CATALOG_MIRROR.CATALOG_ID).doUpdate()
-                .set(CATALOG_MIRROR.TITLE, keep.title())
-                .set(CATALOG_MIRROR.TYPE, type)
-                .set(CATALOG_MIRROR.UNITS, JSONB.valueOf(json.writeValueAsString(keep.units())))
-                .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(keep.record())))
-                .set(CATALOG_MIRROR.field("source", String.class), keep.source())
-                .set(CATALOG_MIRROR.field("source_format", String.class), keep.sourceFormat())
-                .set(CATALOG_MIRROR.FETCHED_AT, now).setNull(CATALOG_MIRROR.DROPPED_AT).execute();
-        tx.deleteFrom(CATALOG_MIRROR_KEYS).where(CATALOG_MIRROR_KEYS.INSTANCE_ID.eq(instanceId)
-                .and(CATALOG_MIRROR_KEYS.CATALOG_ID.eq(keep.catalogId()))).execute();
-        int keyPosition = 0;
-        for (String identifier : keep.identifiers()) {
-            keyPosition = addKey(tx, instanceId, keep.catalogId(), "identifier", identifier, null, keyPosition);
-        }
-        // Barcodes and shelf marks, each with its unit, as the record keeps them.
-        for (String kind : List.of("barcode", "shelfMark")) {
-            Object values = keep.record() == null ? null : keep.record().get(kind + "s");
-            if (values instanceof Map<?, ?> byValue) {
-                for (Map.Entry<?, ?> entry : byValue.entrySet()) {
-                    keyPosition = addKey(tx, instanceId, keep.catalogId(), kind, String.valueOf(entry.getKey()),
-                            entry.getValue() == null ? null : String.valueOf(entry.getValue()), keyPosition);
-                }
-            }
-        }
-    }
-
-    private int addKey(DSLContext tx, String instanceId, String catalogId, String kind, String value, String unit,
-            int position) {
-        String normalized = switch (kind) {
-            case "identifier" -> value.replace("-", "").toLowerCase(Locale.ROOT);
-            case "shelfMark" -> value.trim().toUpperCase(Locale.ROOT);
-            default -> value;
-        };
-        tx.insertInto(CATALOG_MIRROR_KEYS).set(CATALOG_MIRROR_KEYS.INSTANCE_ID, instanceId)
-                .set(CATALOG_MIRROR_KEYS.CATALOG_ID, catalogId).set(CATALOG_MIRROR_KEYS.KIND, kind)
-                .set(CATALOG_MIRROR_KEYS.VALUE, value).set(CATALOG_MIRROR_KEYS.NORMALIZED, normalized)
-                .set(CATALOG_MIRROR_KEYS.UNIT, unit).set(CATALOG_MIRROR_KEYS.POSITION, position).execute();
-        return position + 1;
     }
 
     private Map<String, List<String>> readReplacementUnits(String instanceId,

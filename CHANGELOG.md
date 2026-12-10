@@ -43,6 +43,10 @@ All notable changes to this project are documented here.
 - Catalog mirrors retain source records; catalog adapters can re-read the mirror offline after
   changing extraction logic.
 
+### Changed
+
+- Successful live catalog reads refresh the matching mirror row without advancing its sync cursor.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added
