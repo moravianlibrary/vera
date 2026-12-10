@@ -299,7 +299,7 @@ typecheck: ## Type-check the frontend and the shared packages
 	cd journeys && bun run typecheck
 
 # check and test do not build the backend; they will once the backend builds in CI.
-check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check helm-check plugin-api-publish-check ## Run the project checks
+check: format-check lint ui-check typecheck version-check docs-check openapi-check seed-schema-check plugin-schema-check event-catalogue-check helm-check ## Run the project checks
 
 docs: ## Rewrite the generated blocks in the reference from the code
 	cd frontend && bun ../docs/tools/docs.ts
@@ -503,7 +503,7 @@ release-signed: ## Build dist with MZK's signing key and verify every plugin
 	export VERA_PLUGIN_KEYSTORE="$$keystore" VERA_PLUGIN_KEYSTORE_PASSWORD="$$password" VERA_PLUGIN_KEY_ALIAS="$(PLUGIN_KEY_ALIAS)"; \
 	$(MAKE) dist; tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
 
-release-assets: ## Assemble verified release artifacts under dist/assets
+release-assets: plugin-api-publish-check ## Assemble verified release artifacts under dist/assets
 	@test -f "dist/vera-$(IMAGE_TAG).tar.gz" || { echo "Missing dist/vera-$(IMAGE_TAG).tar.gz; run make release-signed first"; exit 1; }
 	@tools/release/verify-plugins.sh deploy/certificates/vera-plugins.pem backend/plugins/build/packages/*.jar
 	rm -rf dist/assets && mkdir -p dist/assets
