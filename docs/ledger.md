@@ -40,6 +40,12 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-10
 
+- **L157:** the signed `RdczRegistry` checks the public RDCZ Solr API, preserves raw states and
+  record links, maps its three known states as existing-copy evidence, and is enabled in MZK's
+  installation seed.
+
+### Built, 2026-12-10
+
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids
   and paths, and Tasks renders both in the viewer's language while retaining old run compatibility.
 

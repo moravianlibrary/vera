@@ -1,0 +1,52 @@
+{
+  "responseHeader": {
+    "status": 0,
+    "QTime": 0,
+    "params": {
+      "q": "ccnb:\"cnb000341581\"",
+      "start": "0",
+      "rows": "10"
+    }
+  },
+  "response": {
+    "numFound": 1,
+    "start": 0,
+    "numFoundExact": true,
+    "docs": [
+      {
+        "id": "473427",
+        "titul_id": 473427,
+        "title": "Anglicky pro vystěhovalce",
+        "titlesort": "Anglicky pro vystěhovalce",
+        "autor": "Pacák, Ludvík",
+        "autor_first": "Pacák, Ludvík",
+        "rokvydstr": "1912",
+        "vydavatel": "Tiskem a nákladem Dělnické knihtiskárny",
+        "mistovyd": "V Praze",
+        "vydani_rok": "1912",
+        "ccnb": ["cnb000341581"],
+        "pole001": "nos190234012",
+        "financovano": "iop-ndku",
+        "cislordcz": "Pr000473533",
+        "carkod": "1001864349",
+        "druhdokumentu": "BK",
+        "signatura": "54 K 002506",
+        "vlastnik": "ABA001",
+        "kod_katalog": ["NKC01"],
+        "status": ["dokončeno"],
+        "stav": "dokončeno",
+        "cnb_collaps": "cnb000341581",
+        "isxn_collaps": "-473427",
+        "aba_collaps": "ABA001-nos190234012",
+        "url": "https://ndk.cz/uuid/uuid:b35e28e0-9a16-11e7-ae0a-005056827e52",
+        "digknihovna": ["ABA001-DK", "BOA001-DK"],
+        "bibliographich_data": [
+          "http://aleph.nkp.cz/F/?local_base=NKC01&func=find-c&ccl_term=ICZ=nos190234012"
+        ],
+        "rokvyd": 1912,
+        "index_time": "2026-12-05T03:31:54.967Z",
+        "_version_": 1883705458011668489
+      }
+    ]
+  }
+}

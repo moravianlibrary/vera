@@ -3,6 +3,22 @@
   "extends": "installation",
   "shippedPlugins": [
     {
+      "package": "rdcz-registry",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000048",
+          "names": { "cs": "RDCZ", "en": "RDCZ" },
+          "configuration": {
+            "api_url": "https://registrdigitalizace.cz/search/rdcz/",
+            "client_url": "https://registrdigitalizace.cz/results;q=id:"
+          },
+          "settings": null,
+          "triggers": ["OnProposal", "OnIngest", "OnSchedule"],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
       "package": "aleph-oai-catalog-adapter",
       "instances": [
         {

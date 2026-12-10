@@ -919,6 +919,10 @@
       "instances": []
     },
     {
+      "package": "rdcz-registry",
+      "instances": []
+    },
+    {
       "package": "marc-comparator",
       "instances": []
     },

@@ -108,7 +108,10 @@ matches; otherwise it answers nothing. It has no refusal codes, and no MZK prefi
 
 ## Registry
 
-`KrameriusRegistry` (one instance per Kramerius: MZK, NDK, ČDK) · `RdczRegistry`.
+| Implementation | Instances | Notes |
+|---|---|---|
+| `KrameriusRegistry` | one per Kramerius: MZK, NDK, ČDK | Looks up digital copies in Kramerius. |
+| `RdczRegistry` | RDCZ | Looks up Czech digitization registry records by ČNB, ISBN/ISSN, barcode or record id; preserves RDCZ's raw state and links to the record. |
 
 ## Validation
 

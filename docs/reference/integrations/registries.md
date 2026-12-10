@@ -2,6 +2,11 @@
 
 What other registries (Kramerius, RDCZ, VERA itself) say about a document.
 
+RDCZ checks use the public Solr search API. They look up ČNB first, then ISBN/ISSN, then a
+barcode or RDCZ record id. A result keeps its raw state and links to the public RDCZ record page;
+`plánováno` maps to Planned, `zpracování` to In progress, and `dokončeno` to Published. A unit
+lookup selects its matching barcode, year, volume or issue from the title's results.
+
 #### REG-evidence
 
 A registry state is evidence, an observation of somebody else's bookkeeping. It is not VERA's

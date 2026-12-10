@@ -1,0 +1,54 @@
+{
+  "implementation": "cz.mzk.vera.rdcz-registry",
+  "version": "1.0.0",
+  "contractVersion": "1.0",
+  "triggers": ["OnProposal", "OnIngest", "OnSchedule"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [
+      { "raw": "plánováno", "state": "Planned", "isExistingCopy": true },
+      { "raw": "zpracování", "state": "InProgress", "isExistingCopy": true },
+      { "raw": "dokončeno", "state": "Digitized", "isExistingCopy": true },
+      { "raw": "(absent)", "state": "NotFound", "isExistingCopy": false }
+    ],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null
+  },
+  "configFields": [
+    {
+      "key": "api_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "API URL", "cs": "URL API" },
+      "help": {
+        "en": "RDCZ Solr search base, for example https://registrdigitalizace.cz/search/rdcz/.",
+        "cs": "Základ vyhledávání RDCZ Solr, například https://registrdigitalizace.cz/search/rdcz/."
+      }
+    },
+    {
+      "key": "client_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Record page URL", "cs": "URL stránky záznamu" },
+      "help": {
+        "en": "Public RDCZ record page base, for example https://registrdigitalizace.cz/results;q=id:.",
+        "cs": "Základ veřejné stránky záznamu RDCZ, například https://registrdigitalizace.cz/results;q=id:."
+      }
+    },
+    {
+      "key": "timeout",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Request timeout", "cs": "Časový limit požadavku" },
+      "help": {
+        "en": "Maximum time to wait for an RDCZ request, for example 30s.",
+        "cs": "Nejdelší čekání na odpověď RDCZ, například 30s."
+      }
+    }
+  ]
+}

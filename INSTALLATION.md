@@ -406,6 +406,9 @@ With MZK's seed the two instances exist and their schedules are paused: resume t
 
 - **Kramerius** (`KrameriusRegistry`): one instance per Kramerius to check whether a document is
   digitized already: `api_url` (the Kramerius API) and `client_url` (its viewer, for links).
+- **RDCZ** (`RdczRegistry`): MZK's enabled instance checks the public Czech digitization registry
+  by ČNB, ISBN/ISSN, barcode and record id; its results keep the RDCZ state and link to the public
+  record page.
 - **MARC comparator** (`MarcComparator`): a client of the separate MARC comparator application,
   which compares records with SKC and ČNB: `api_url`, `email`, `password`; `base_map`,
   `poor_below`, `wait` and `poll` are optional.

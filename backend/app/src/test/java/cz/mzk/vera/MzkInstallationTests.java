@@ -71,7 +71,15 @@ class MzkInstallationTests {
                 .fetch(PLUGIN_INSTANCES.ID)).containsExactly("ff000010-0000-7000-8000-95c374429e5c",
                         "ff000010-0000-7000-8000-216a9e80eb31", "ff000010-0000-7000-8000-de3bf745b4bf",
                         "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9",
+                        "ff000010-0000-7000-8000-000000000048",
                         "ff000010-0000-7000-8000-000000000046", "ff000010-0000-7000-8000-000000000047");
+        assertThat(dsl.select(PLUGIN_INSTANCES.IS_ENABLED).from(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-000000000048"))
+                .fetchOne(PLUGIN_INSTANCES.IS_ENABLED)).isTrue();
+        assertThat(json.readTree(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-000000000048"))
+                .fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data()).path("api_url").asString())
+                .isEqualTo("https://registrdigitalizace.cz/search/rdcz/");
         assertThat(json.readTree(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-f47ae49c80f9")).fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data())
                 .path("set").asString()).isEqualTo("MZK03-VDK");

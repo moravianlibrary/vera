@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- An RDCZ registry plugin: VERA checks the Czech digitization registry (Registr digitalizace) by
+  ČNB, ISBN/ISSN and barcode, and MZK's installation enables it.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

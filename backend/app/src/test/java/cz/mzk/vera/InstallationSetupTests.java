@@ -140,7 +140,7 @@ class InstallationSetupTests {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM users", Integer.class)).isEqualTo(usersBefore);
         assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
         assertThat(dsl.selectCount().from(WATCHLISTS).fetchOne(0, int.class)).isEqualTo(13);
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_packages", Integer.class)).isEqualTo(14);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM plugin_packages", Integer.class)).isEqualTo(15);
         var login = http.post().uri("/api/login/ff000010-0000-7000-8000-95c374429e5c")
                 .body(java.util.Map.of("username", "admin@example.org", "password", "long-installation-password"))
                 .exchange().expectStatus().isNoContent().returnResult();
