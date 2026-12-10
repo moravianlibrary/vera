@@ -53,6 +53,9 @@ portal's button linking to `/ask`.
 - **L161:** the proposal dialog opens the MZK catalog home; the Aleph adapter reads VuFind record
   links with their source prefix, and the MZK seed configures each catalog's record base.
 
+- **L162:** watchlist matching resolves audiences in bulk and writes membership transitions in
+  batches.
+
 ### Built, 2026-12-10
 
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids

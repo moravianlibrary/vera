@@ -23,6 +23,10 @@ All notable changes to this project are documented here.
 - Record links from VuFind resolve with their source prefix; the proposal dialog opens the MZK
   catalog home, and both shipped MZK Aleph instances link to VuFind records.
 
+### Fixed
+
+- Watchlist matching resolves recipients in bulk and writes membership transitions in batches.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

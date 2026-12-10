@@ -5,7 +5,6 @@ import static cz.mzk.vera.db.tables.Tables.HOOK_EVENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 import static cz.mzk.vera.db.tables.Tables.PUSH_DEVICES;
-import static cz.mzk.vera.db.tables.Tables.USERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLISTS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_ENTRIES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_BASELINES;
@@ -27,7 +26,6 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Record;
@@ -45,16 +43,19 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
     private final Clock clock;
     private final Jobs jobs;
     private final WatchlistQueries watchlists;
+    private final WatchlistAudiences audiences;
     private final DocumentQueries documents;
     private final AccountQueries account;
 
     public WatchlistMatchJob(DSLContext dsl, JsonMapper json, Clock clock, Jobs jobs,
-            WatchlistQueries watchlists, DocumentQueries documents, AccountQueries account) {
+            WatchlistQueries watchlists, WatchlistAudiences audiences,
+            DocumentQueries documents, AccountQueries account) {
         this.dsl = dsl;
         this.json = json;
         this.clock = clock;
         this.jobs = jobs;
         this.watchlists = watchlists;
+        this.audiences = audiences;
         this.documents = documents;
         this.account = account;
     }
@@ -86,62 +87,61 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
                 "intention", "run").contains(event.subjectKind())) {
             return;
         }
-        List<String> userIds = tx.select(USERS.ID).from(USERS).where(USERS.SUSPENDED_AT.isNull())
-                .fetch(USERS.ID);
-        for (String userId : userIds) {
-            for (Map<String, Object> summary : watchlists.openable(userId)) {
-                String view = (String) summary.get("view");
-                if (!List.of("documents", "my-documents", "requests", "validations", "lists",
-                        "projects", "categories", "mixes", "intentions", "tasks")
-                        .contains(view)) {
-                    continue;
-                }
-                String recordId = recordId(view, event, documentId);
-                if (recordId == null) {
-                    continue;
-                }
-                String id = (String) summary.get("id");
-                int filterVersion = (Integer) summary.get("filterVersion");
-                tx.insertInto(WATCHLIST_BASELINES)
-                        .set(WATCHLIST_BASELINES.USER_ID, userId)
-                        .set(WATCHLIST_BASELINES.WATCHLIST_ID, id)
-                        .set(WATCHLIST_BASELINES.FILTER_VERSION, filterVersion)
-                        .onConflictDoNothing().execute();
-                JsonNode filter = json.valueToTree(summary.get("filter"));
-                boolean matches = watchlists.matchesRecord(view, filter, userId, recordId, event.subjectId());
-                if (!matches) {
-                    tx.deleteFrom(WATCHLIST_MEMBERSHIPS).where(WATCHLIST_MEMBERSHIPS.USER_ID.eq(userId))
-                            .and(WATCHLIST_MEMBERSHIPS.WATCHLIST_ID.eq(id))
-                            .and(WATCHLIST_MEMBERSHIPS.RECORD_ID.eq(recordId)).execute();
-                    continue;
-                }
-                boolean alreadyMatches = tx.fetchExists(tx.selectOne().from(WATCHLIST_MEMBERSHIPS)
-                        .where(WATCHLIST_MEMBERSHIPS.USER_ID.eq(userId))
-                        .and(WATCHLIST_MEMBERSHIPS.WATCHLIST_ID.eq(id))
-                        .and(WATCHLIST_MEMBERSHIPS.RECORD_ID.eq(recordId)));
-                tx.insertInto(WATCHLIST_MEMBERSHIPS)
-                        .set(WATCHLIST_MEMBERSHIPS.USER_ID, userId)
-                        .set(WATCHLIST_MEMBERSHIPS.WATCHLIST_ID, id)
-                        .set(WATCHLIST_MEMBERSHIPS.RECORD_ID, recordId)
-                        .onConflictDoNothing().execute();
-                if (alreadyMatches) {
-                    continue;
-                }
-                boolean baseline = event.at().isBefore(OffsetDateTime.parse((String) summary.get("createdAt"))
-                        .toInstant());
-                boolean inserted = tx.insertInto(WATCHLIST_ENTRIES)
-                        .set(WATCHLIST_ENTRIES.USER_ID, userId)
-                        .set(WATCHLIST_ENTRIES.WATCHLIST_ID, id)
-                        .set(WATCHLIST_ENTRIES.RECORD_ID, recordId)
-                        .set(WATCHLIST_ENTRIES.ENTERED_AT, event.at().atOffset(ZoneOffset.UTC))
-                        .set(WATCHLIST_ENTRIES.BASELINE, baseline)
-                        .set(WATCHLIST_ENTRIES.FILTER_VERSION, filterVersion)
-                        .set(WATCHLIST_ENTRIES.DELIVERED_AT, JSONB.valueOf("{}"))
-                        .onConflictDoNothing().execute() > 0;
-                if (inserted && !baseline) {
-                    queueForPerson(tx, userId, id, recordId, event.at());
-                }
+        for (Map.Entry<String, WatchlistAudiences.Audience> item : audiences.byWatchlist().entrySet()) {
+            Map<String, Object> summary = item.getValue().summary();
+            String view = (String) summary.get("view");
+            if (!List.of("documents", "my-documents", "requests", "validations", "lists",
+                    "projects", "categories", "mixes", "intentions", "tasks").contains(view)) continue;
+            String recordId = recordId(view, event, documentId);
+            List<String> userIds = item.getValue().userIds().stream().sorted().toList();
+            if (recordId == null || userIds.isEmpty()) continue;
+            String id = item.getKey();
+            int filterVersion = (Integer) summary.get("filterVersion");
+            var baselines = tx.insertInto(WATCHLIST_BASELINES,
+                    WATCHLIST_BASELINES.USER_ID, WATCHLIST_BASELINES.WATCHLIST_ID,
+                    WATCHLIST_BASELINES.FILTER_VERSION)
+                    .values(userIds.get(0), id, filterVersion);
+            for (int index = 1; index < userIds.size(); index++) {
+                baselines = baselines.values(userIds.get(index), id, filterVersion);
             }
+            baselines.onConflictDoNothing().execute();
+
+            JsonNode filter = json.valueToTree(summary.get("filter"));
+            List<String> matchingUsers = userIds.stream()
+                    .filter(userId -> watchlists.matchesRecord(view, filter, userId, recordId, event.subjectId()))
+                    .toList();
+            List<String> nonmatching = userIds.stream().filter(userId -> !matchingUsers.contains(userId)).toList();
+            if (!nonmatching.isEmpty()) {
+                tx.deleteFrom(WATCHLIST_MEMBERSHIPS).where(WATCHLIST_MEMBERSHIPS.USER_ID.in(nonmatching))
+                        .and(WATCHLIST_MEMBERSHIPS.WATCHLIST_ID.eq(id))
+                        .and(WATCHLIST_MEMBERSHIPS.RECORD_ID.eq(recordId)).execute();
+            }
+            if (matchingUsers.isEmpty()) {
+                continue;
+            }
+            var memberships = tx.insertInto(WATCHLIST_MEMBERSHIPS,
+                    WATCHLIST_MEMBERSHIPS.USER_ID, WATCHLIST_MEMBERSHIPS.WATCHLIST_ID,
+                    WATCHLIST_MEMBERSHIPS.RECORD_ID).values(matchingUsers.get(0), id, recordId);
+            for (int index = 1; index < matchingUsers.size(); index++) {
+                memberships = memberships.values(matchingUsers.get(index), id, recordId);
+            }
+            List<String> entering = memberships.onConflictDoNothing()
+                    .returning(WATCHLIST_MEMBERSHIPS.USER_ID).fetch(WATCHLIST_MEMBERSHIPS.USER_ID);
+            if (entering.isEmpty()) continue;
+            boolean baseline = event.at().isBefore(OffsetDateTime.parse((String) summary.get("createdAt")).toInstant());
+            var entries = tx.insertInto(WATCHLIST_ENTRIES, WATCHLIST_ENTRIES.USER_ID,
+                    WATCHLIST_ENTRIES.WATCHLIST_ID, WATCHLIST_ENTRIES.RECORD_ID,
+                    WATCHLIST_ENTRIES.ENTERED_AT, WATCHLIST_ENTRIES.BASELINE,
+                    WATCHLIST_ENTRIES.FILTER_VERSION, WATCHLIST_ENTRIES.DELIVERED_AT)
+                    .values(entering.getFirst(), id, recordId, event.at().atOffset(ZoneOffset.UTC),
+                            baseline, filterVersion, JSONB.valueOf("{}"));
+            for (int index = 1; index < entering.size(); index++) {
+                entries = entries.values(entering.get(index), id, recordId, event.at().atOffset(ZoneOffset.UTC),
+                        baseline, filterVersion, JSONB.valueOf("{}"));
+            }
+            List<String> notified = entries.onConflictDoNothing().returning(WATCHLIST_ENTRIES.USER_ID)
+                    .fetch(WATCHLIST_ENTRIES.USER_ID);
+            if (!baseline) for (String userId : notified) queueForPerson(tx, userId, id, recordId, event.at());
         }
     }
 

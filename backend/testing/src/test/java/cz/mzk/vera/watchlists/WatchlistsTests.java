@@ -55,6 +55,8 @@ class WatchlistsTests {
     @Autowired
     private WatchlistQueries watchlists;
     @Autowired
+    private WatchlistAudiences audiences;
+    @Autowired
     private EventRecorder events;
     @Autowired
     private Jobs jobs;
@@ -63,9 +65,25 @@ class WatchlistsTests {
 
     @BeforeEach
     void reset() {
+        audiences.invalidate();
         client.post().uri("/_engine/reset").contentType(MediaType.APPLICATION_JSON)
                 .body("{\"seed\":\"base\",\"frozen\":true}")
                 .exchange().expectStatus().isOk();
+    }
+
+    @Test
+    void bulkAudiencesMatchEveryUsersOpenableWatchlists() {
+        Map<String, java.util.Set<String>> expected = new java.util.HashMap<>();
+        for (String userId : dsl.select(cz.mzk.vera.db.tables.Tables.USERS.ID)
+                .from(cz.mzk.vera.db.tables.Tables.USERS).fetch(cz.mzk.vera.db.tables.Tables.USERS.ID)) {
+            for (Map<String, Object> watchlist : watchlists.openable(userId)) {
+                expected.computeIfAbsent((String) watchlist.get("id"), ignored -> new java.util.HashSet<>())
+                        .add(userId);
+            }
+        }
+        Map<String, java.util.Set<String>> actual = new java.util.HashMap<>();
+        audiences.byWatchlist().forEach((id, audience) -> actual.put(id, audience.userIds()));
+        assertThat(actual).isEqualTo(expected);
     }
 
     @Test

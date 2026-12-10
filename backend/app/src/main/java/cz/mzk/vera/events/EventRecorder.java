@@ -38,6 +38,7 @@ import org.slf4j.MDC;
 import io.opentelemetry.api.trace.Span;
 import cz.mzk.vera.telemetry.Telemetry;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -50,6 +51,7 @@ public class EventRecorder {
     private final Clock clock;
     private final JsonMapper json;
     private final Jobs jobs;
+    private final ApplicationEventPublisher eventPublisher;
     private final SchemaRegistry schemas = SchemaRegistry.withDefaultDialect(SpecificationVersion.DRAFT_2020_12);
     private final Map<String, Schema> historySchemas;
     private final Schema configurationSchema;
@@ -57,11 +59,13 @@ public class EventRecorder {
     public EventRecorder(
             DSLContext dsl,
             Jobs jobs,
+            ApplicationEventPublisher eventPublisher,
             Clock clock,
             JsonMapper json,
             @Value("${VERA_CONTRACT_DIR}") String contractDir) throws IOException {
         this.dsl = dsl;
         this.jobs = jobs;
+        this.eventPublisher = eventPublisher;
         this.clock = clock;
         this.json = json;
 
@@ -177,6 +181,7 @@ public class EventRecorder {
                     .set(AUDIT_OUTBOX.RECORD, JSONB.valueOf(json.writeValueAsString(record)))
                     .execute();
         }
+        eventPublisher.publishEvent(input);
     }
 
     // EVENT-derived; HOOK-list-transitions. Derived events never create History or Audit rows.

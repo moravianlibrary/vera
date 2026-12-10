@@ -125,6 +125,28 @@ public class WatchlistQueries {
         return result;
     }
 
+    // WATCH-audience: resolve every recipient with the same bulk access index as viewer materialization.
+    public Map<String, List<Map<String, Object>>> openableByUser() {
+        List<WatchlistsRecord> rows = dsl.selectFrom(WATCHLISTS).orderBy(WATCHLISTS.POSITION).fetch();
+        List<UsersRecord> users = dsl.selectFrom(USERS).orderBy(USERS.POSITION).fetch();
+        Map<String, Set<String>> roles = rolesByUser(users);
+        Map<String, Set<String>> permissions = permissionsByUser(users, roles);
+        Map<String, Set<String>> groups = groupsByUser(users);
+        Map<String, List<Map<String, Object>>> result = new HashMap<>();
+        for (UsersRecord user : users) {
+            List<Map<String, Object>> openable = visibleRows(user, rows,
+                    permissions.getOrDefault(user.getId(), Set.of()),
+                    groups.getOrDefault(user.getId(), Set.of()), roles.getOrDefault(user.getId(), Set.of()))
+                    .stream().map(row -> {
+                        Map<String, Object> watchlist = stored(row);
+                        watchlist.put("filterVersion", row.getFilterVersion());
+                        return watchlist;
+                    }).toList();
+            result.put(user.getId(), openable);
+        }
+        return Map.copyOf(result);
+    }
+
     private List<WatchlistsRecord> visibleRows(String userId, String view, boolean manageSystem,
             HeldScopes access, boolean manager) {
         Set<String> groupIds = new HashSet<>(access.groupIds());

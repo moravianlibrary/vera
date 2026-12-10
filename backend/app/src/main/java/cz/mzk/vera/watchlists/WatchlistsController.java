@@ -55,6 +55,7 @@ import tools.jackson.databind.ObjectMapper;
 final class WatchlistsController {
     private final DSLContext dsl;
     private final WatchlistQueries queries;
+    private final WatchlistAudiences audiences;
     private final HeldAccessQueries held;
     private final ObjectMapper mapper;
     private final Clock clock;
@@ -64,11 +65,13 @@ final class WatchlistsController {
     private final IdentityClaims claims;
     private final NotificationLinks links;
 
-    WatchlistsController(DSLContext dsl, WatchlistQueries queries, HeldAccessQueries held,
+    WatchlistsController(DSLContext dsl, WatchlistQueries queries, WatchlistAudiences audiences,
+            HeldAccessQueries held,
             ObjectMapper mapper, Clock clock, PropertyDefinitions propertyDefinitions,
             Jobs jobs, WatchlistChannels channels, IdentityClaims claims, NotificationLinks links) {
         this.dsl = dsl;
         this.queries = queries;
+        this.audiences = audiences;
         this.held = held;
         this.mapper = mapper;
         this.clock = clock;
@@ -149,6 +152,7 @@ final class WatchlistsController {
                 .set(WATCHLISTS.FILTER_VERSION, 1)
                 .set(WATCHLISTS.POSITION, nextPosition())
                 .execute();
+        audiences.invalidate();
         created.put("id", id);
         return ResponseEntity.status(201).body(created);
     }
@@ -244,6 +248,7 @@ final class WatchlistsController {
         if (!audience.equals(previousAudience)) {
             queueNotices(watchlistId, row.getName(), "audience_removed", previousAudience, audience);
         }
+        audiences.invalidate();
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("name", localizedName(names));
         response.put("names", names);
@@ -334,6 +339,7 @@ final class WatchlistsController {
         }
         queueNotices(watchlistId, (String) record.get("name"), "removed", null, null);
         dsl.deleteFrom(WATCHLISTS).where(WATCHLISTS.ID.eq(watchlistId)).execute();
+        audiences.invalidate();
         return ResponseEntity.noContent().build();
     }
 
