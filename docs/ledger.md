@@ -40,6 +40,8 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-10
 
+- **L156:** User management names identity instances in the viewer's language, says when claim
+  mappings are empty, and explores the people and roles attached to ways in and watchlist audiences.
 - **L155c:** paused schedule notes read as sentences in Czech and English, and MZK's shipped
   catalog schedules give their pause reason in Czech; the deployment wizard keeps a generic
   English reason.

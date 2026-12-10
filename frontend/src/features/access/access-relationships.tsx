@@ -11,7 +11,14 @@ import type { AccessNames } from "@/features/access/access-records";
 import { categoryPath, categorySourcesOf, uniquePeople } from "@/features/access/access-resources";
 import { i18n } from "@/i18n";
 
-type Kind = "users" | "roles" | "groups" | "custodies" | "categories";
+type Kind =
+  | "users"
+  | "roles"
+  | "groups"
+  | "custodies"
+  | "categories"
+  | "identity-instances"
+  | "watchlists";
 const message = (key: string, options?: Record<string, unknown>) =>
   i18n.t(key, { ns: "access", ...options });
 export interface RelationshipSelection {
@@ -201,6 +208,59 @@ export function AccessRelationships({
             source: message("record.placedByCustodyRule"),
           })),
       );
+    }
+  } else if (selected.kind === "identity-instances") {
+    const instance = index.identityInstances.find((item) => item.id === selected.id);
+    if (instance) {
+      add(
+        message("relationships.signIns"),
+        index.users
+          .filter((user) => user.identities.some((identity) => identity.instanceId === instance.id))
+          .map((user) => ({ kind: "users", id: user.id, title: names.user(user.id) })),
+      );
+      add(
+        message("relationships.roles"),
+        [
+          ...(instance.defaultRoleId
+            ? [{ roleId: instance.defaultRoleId, source: message("relationships.defaultRole") }]
+            : []),
+          ...instance.mappings.map(({ roleId, claim }) => ({
+            roleId,
+            source: message("relationships.mappedClaim", { claim }),
+          })),
+        ].map(({ roleId, source }) => ({
+          kind: "roles",
+          id: roleId,
+          title: names.role(roleId),
+          source,
+        })),
+      );
+    }
+  } else if (selected.kind === "watchlists") {
+    const watchlist = index.sharedWatchlists.find((item) => item.id === selected.id);
+    if (watchlist) {
+      const audience = watchlist.audience;
+      add(message("relationships.audience"), [
+        ...(audience.kind === "some"
+          ? [
+              ...audience.roleIds.map((id) => ({
+                kind: "roles" as const,
+                id,
+                title: names.role(id),
+              })),
+              ...audience.groupIds.map((id) => ({
+                kind: "groups" as const,
+                id,
+                title: names.group(id),
+              })),
+            ]
+          : []),
+        ...watchlist.reachedUserIds.map((id) => ({
+          kind: "users" as const,
+          id,
+          title: names.user(id),
+        })),
+      ]);
     }
   } else {
     add(

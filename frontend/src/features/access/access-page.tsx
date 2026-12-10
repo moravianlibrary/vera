@@ -85,6 +85,7 @@ function selectionFrom(params: URLSearchParams): Selected | null {
     custodies: "c",
     categories: "category",
     "identity-instances": "identity",
+    watchlists: "w",
   })) {
     const id = params.get(key);
     if (id) return { kind: kind as Selected["kind"], id };
@@ -176,7 +177,7 @@ function rowsOf(
     return index.identityInstances.map((instance) => ({
       id: instance.id,
       kind: "identity-instances",
-      title: instance.name,
+      title: pluginNames(instance.id),
       secondary: message(instance.isLocal ? "managementRow.form" : "managementRow.redirect"),
       third:
         index.roles.find((role) => role.id === instance.defaultRoleId)?.name ??
@@ -434,7 +435,22 @@ export function AccessPage() {
   );
   const selectedRow =
     selected && index
-      ? allRows.find((row) => row.id === selected.id && row.kind === selected.kind)
+      ? (allRows.find((row) => row.id === selected.id && row.kind === selected.kind) ??
+        (selected.kind === "watchlists"
+          ? (() => {
+              const watchlist = index.sharedWatchlists.find((item) => item.id === selected.id);
+              return watchlist
+                ? {
+                    id: watchlist.id,
+                    kind: "watchlists" as const,
+                    title: watchlist.name,
+                    secondary: "",
+                    third: "",
+                    access: "",
+                  }
+                : undefined;
+            })()
+          : undefined))
       : undefined;
   const canManage = session ? hasPermission(session, "access.manage") : false;
   const setQuery = (next: AccessQuery) => {
@@ -465,9 +481,11 @@ export function AccessPage() {
           ? "groups"
           : choice?.kind === "identity-instances"
             ? "ways-in"
-            : choice?.kind === "custodies" || choice?.kind === "categories"
-              ? "custodies"
-              : "users";
+            : choice?.kind === "watchlists"
+              ? "users"
+              : choice?.kind === "custodies" || choice?.kind === "categories"
+                ? "custodies"
+                : "users";
     const targetType = choice?.kind === "categories" ? "categories" : "proposals";
     const targetKey = `${targetView}:${targetType}`;
     const currentKey = `${view}:${type}`;
@@ -500,9 +518,11 @@ export function AccessPage() {
             ? "roles"
             : choice.kind === "identity-instances"
               ? "ways-in"
-              : choice.kind === "groups"
-                ? "groups"
-                : "custodies",
+              : choice.kind === "watchlists"
+                ? "users"
+                : choice.kind === "groups"
+                  ? "groups"
+                  : "custodies",
       );
       if (choice.kind === "custodies") next.set("type", "proposals");
       if (choice.kind === "categories") next.set("type", "categories");
@@ -710,7 +730,7 @@ export function AccessPage() {
           )}
           {selectedIdentity && (
             <section className="rounded-lg border bg-card p-5">
-              <h2 className="text-base font-semibold">{selectedIdentity.name}</h2>
+              <h2 className="text-base font-semibold">{names.instance(selectedIdentity.id)}</h2>
               <ActionBar
                 actions={
                   canManage
@@ -732,6 +752,7 @@ export function AccessPage() {
                   : message("record.noAccessYet")}
               </p>
               <h3>{message("management.claimMappings")}</h3>
+              {selectedIdentity.mappings.length === 0 && <p>{message("record.none")}</p>}
               {selectedIdentity.mappings.map((mapping) => (
                 <p key={`${mapping.claim}:${mapping.roleId}`}>
                   {mapping.claim} →{" "}
