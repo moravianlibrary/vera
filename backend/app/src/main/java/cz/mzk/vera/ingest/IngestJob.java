@@ -161,9 +161,7 @@ public class IngestJob implements JobKind<IngestJob.Result> {
                         json.readTree(value.get(ITERATION_PROPERTY_SOURCES.VALUE).data()),
                         json.readTree(value.get(ITERATION_PROPERTY_SOURCES.SOURCE).data())
                                 .path("kind").asString())));
-        Map<String, Object> catalogProperties = row.get(DOCUMENTS.UNIT_VALUE) == null
-                ? answeredRead.answer().properties()
-                : answeredRead.answer().propertiesByUnit().getOrDefault(row.get(DOCUMENTS.UNIT_VALUE), Map.of());
+        Map<String, Object> catalogProperties = catalogProperties(answeredRead.answer(), row.get(DOCUMENTS.UNIT_VALUE));
         catalogProperties.forEach((key, value) -> currentValues.add(
                 new IterationCheckRun.Value(key, json.valueToTree(value), "plugin")));
         IterationCheckRun.Result checked;
@@ -183,6 +181,11 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         }
         return new Result(id, documentId, row.get(ITERATIONS.ATTEMPT), record, registryAnswers, propertyAnswers,
                 defects, restrictionAnswers, null, false);
+    }
+
+    static Map<String, Object> catalogProperties(ReadAnswer answer, String unitValue) {
+        return unitValue == null ? answer.properties()
+                : answer.propertiesByUnit().getOrDefault(unitValue, Map.of());
     }
 
     @Override

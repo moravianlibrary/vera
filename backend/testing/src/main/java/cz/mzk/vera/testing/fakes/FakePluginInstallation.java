@@ -22,6 +22,7 @@ public class FakePluginInstallation {
             installed.install(read("fakes/entry-link.jar"));
             installed.install(read("fakes/cover-recognition.jar"));
             installed.install(read("fakes/jq-custody.jar"));
+            installed.install(read("fakes/jq-restriction.jar"));
             installed.install(read("fakes/place-of-publication.jar"));
             installed.install(read("fakes/material-type.jar"));
             installed.install(read("fakes/kramerius-registry.jar"));

@@ -149,6 +149,42 @@ it("shows the custody jq field list and document Try control", async () => {
   expect(await screen.findByRole("status")).toHaveTextContent("Matches:");
 });
 
+it("tries a restriction draft and shows its asker and curator texts", async () => {
+  await i18n.changeLanguage("en");
+  server.use(...createHandlers("admin"));
+  const source = pluginImplementations.find(({ id }) => id === "cz.mzk.vera.jq-restriction");
+  if (source === undefined) throw new Error("Missing jq restriction implementation fixture");
+  render(
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
+      <I18nextProvider i18n={i18n}>
+        <InstanceEditorDialog
+          onClose={() => {}}
+          implementation={pluginImplementationSchema.parse(source)}
+          instance={null}
+          kindCount={1}
+          onSaved={() => {}}
+        />
+      </I18nextProvider>
+    </QueryClientProvider>,
+  );
+  fireEvent.change(screen.getByLabelText(/Restriction condition/), { target: { value: "true" } });
+  fireEvent.change(screen.getByLabelText(/Text for askers \(English\)/), {
+    target: { value: "Ask the library" },
+  });
+  fireEvent.change(screen.getByLabelText(/Text for curators \(English\)/), {
+    target: { value: "Rights note" },
+  });
+  fireEvent.change(screen.getByLabelText("Document id to try"), {
+    target: { value: "00000016-0000-7000-8000-000000000001" },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Try" }));
+  expect(await screen.findByText("Matches this restriction")).toBeInTheDocument();
+  expect(screen.getByText("For askers (en): Ask the library")).toBeInTheDocument();
+  expect(screen.getByText("For curators (en): Rights note")).toBeInTheDocument();
+});
+
 it("offers document type suggestions and marks values not seen in documents", async () => {
   await i18n.changeLanguage("en");
   server.use(...createHandlers("admin"));

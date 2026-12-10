@@ -93,6 +93,7 @@ const settings = z.discriminatedUnion("kind", [
     mappings: z.array(z.strictObject({ claim: z.string(), roleId: id })),
   }),
   z.strictObject({ kind: z.literal("Custody"), custodyId: id }),
+  z.strictObject({ kind: z.literal("Restriction"), catalogBases: z.array(z.string()) }),
   z.strictObject({ kind: z.enum(["Message", "Classifier", "Identifier"]), order: z.number() }),
   z.strictObject({ kind: z.literal("ExportProfile"), records: z.array(exportRecordSchema).min(1) }),
 ]);

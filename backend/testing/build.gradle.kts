@@ -168,6 +168,12 @@ tasks.named<ProcessResources>("processResources") {
             rename { "$name.jar" }
         }
     }
+    val jqRestriction = project(":plugins:jq-restriction").tasks.named<Jar>("jar")
+    dependsOn(jqRestriction)
+    from(jqRestriction) {
+        into("fakes")
+        rename { "jq-restriction.jar" }
+    }
 }
 
 // make journeys-up runs the boot jar outside Gradle, with the toolchain's java.

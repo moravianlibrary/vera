@@ -148,6 +148,23 @@
                           "properties": {
                             "kind": {
                               "type": "string",
+                              "const": "Restriction"
+                            },
+                            "catalogBases": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "required": ["kind", "catalogBases"],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "kind": {
+                              "type": "string",
                               "enum": ["Message", "Classifier", "Identifier"]
                             },
                             "order": {
@@ -12773,6 +12790,23 @@
                           }
                         },
                         "required": ["kind", "custodyId"],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "kind": {
+                            "type": "string",
+                            "const": "Restriction"
+                          },
+                          "catalogBases": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": ["kind", "catalogBases"],
                         "additionalProperties": false
                       },
                       {

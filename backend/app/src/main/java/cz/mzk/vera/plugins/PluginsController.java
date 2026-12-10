@@ -8,6 +8,10 @@ import cz.mzk.vera.web.Problems;
 import cz.mzk.vera.pluginhost.PluginCalls;
 import cz.mzk.vera.plugin.custody.PlaceAnswer;
 import cz.mzk.vera.plugin.custody.PlaceInput;
+import cz.mzk.vera.plugin.restriction.RestrictionCheckAnswer;
+import cz.mzk.vera.plugin.restriction.RestrictionCheckInput;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_VALUES;
 import cz.mzk.vera.pluginhost.RequestPluginInput;
 import org.jooq.DSLContext;
 import jakarta.servlet.http.HttpServletRequest;
@@ -109,11 +113,34 @@ class PluginsController {
         Map<String, String> configuration = new java.util.LinkedHashMap<>();
         body.path("configuration").properties().forEach(entry -> configuration.put(entry.getKey(), entry.getValue().asString()));
         try {
-            PlaceAnswer answer = pluginCalls.tryCustody(body.path("implementationId").asString(),
-                    body.path("version").asString(), configuration,
-                    new PlaceInput(source.request(), source.document(), "preview"));
+            String implementationId = body.path("implementationId").asString();
+            String kind = dsl.select(PLUGIN_IMPLEMENTATIONS.KIND).from(PLUGIN_IMPLEMENTATIONS)
+                    .where(PLUGIN_IMPLEMENTATIONS.ID.eq(implementationId)).fetchOne(PLUGIN_IMPLEMENTATIONS.KIND);
+            if ("Restriction".equals(kind)) {
+                List<RestrictionCheckInput.PropertyValue> properties = dsl
+                        .select(DOCUMENT_PROPERTY_VALUES.KEY, DOCUMENT_PROPERTY_VALUES.TEXT_VALUE,
+                                DOCUMENT_PROPERTY_VALUES.NUMBER_VALUE)
+                        .from(DOCUMENT_PROPERTY_VALUES).where(DOCUMENT_PROPERTY_VALUES.DOCUMENT_ID.eq(documentId))
+                        .orderBy(DOCUMENT_PROPERTY_VALUES.KEY, DOCUMENT_PROPERTY_VALUES.ORDINAL)
+                        .fetch(row -> new RestrictionCheckInput.PropertyValue(
+                                row.get(DOCUMENT_PROPERTY_VALUES.KEY), row.get(DOCUMENT_PROPERTY_VALUES.NUMBER_VALUE) == null
+                                        ? row.get(DOCUMENT_PROPERTY_VALUES.TEXT_VALUE)
+                                        : row.get(DOCUMENT_PROPERTY_VALUES.NUMBER_VALUE)));
+                RestrictionCheckAnswer answer = pluginCalls.tryRestriction(implementationId,
+                        body.path("version").asString(), configuration,
+                        new RestrictionCheckInput(source.document(), properties));
+                RestrictionCheckAnswer.Finding finding = answer.findings().stream()
+                        .filter(RestrictionCheckAnswer.Finding::forbidden).findFirst().orElse(null);
+                return ResponseEntity.ok(Map.of("result", finding == null ? "no_match" : "match",
+                        "detail", "", "publicText", finding == null || finding.publicText() == null
+                                ? Map.of() : finding.publicText(),
+                        "internalText", finding == null ? Map.of() : finding.why()));
+            }
+            PlaceAnswer answer = pluginCalls.tryCustody(implementationId, body.path("version").asString(),
+                    configuration, new PlaceInput(source.request(), source.document(), "preview"));
             boolean matches = answer.custodies().contains("preview");
-            return ResponseEntity.ok(Map.of("result", matches ? "match" : "no_match", "detail", "preview"));
+            return ResponseEntity.ok(Map.of("result", matches ? "match" : "no_match", "detail", "preview",
+                    "publicText", Map.of(), "internalText", Map.of()));
         } catch (Exception exception) {
             String message = exception.getMessage() == null ? "The plugin could not try this document." : exception.getMessage();
             return ResponseEntity.ok(Map.of("result", "error", "detail", message));

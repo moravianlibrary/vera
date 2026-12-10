@@ -1034,6 +1034,7 @@ export function createHandlers(profile: MockUserProfile) {
     http.post(route(apiRoutes.pluginInstanceTry), async ({ request }) => {
       const body = (await request.json()) as {
         documentId?: string;
+        implementationId?: string;
         configuration?: Record<string, string>;
       };
       if (
@@ -1042,7 +1043,19 @@ export function createHandlers(profile: MockUserProfile) {
       ) {
         return HttpResponse.json({ result: "error", detail: "No such document." });
       }
-      const expression = body.configuration?.expr ?? "";
+      const expression = body.configuration?.condition ?? body.configuration?.expr ?? "";
+      if (body.implementationId === "cz.mzk.vera.jq-restriction") {
+        return HttpResponse.json(
+          expression.trim() === "false"
+            ? { result: "no_match", detail: "" }
+            : {
+                result: "match",
+                detail: "",
+                publicText: { en: body.configuration?.public_text_en ?? "" },
+                internalText: { en: body.configuration?.internal_text_en ?? "" },
+              },
+        );
+      }
       return HttpResponse.json(
         expression.trim() === "false"
           ? { result: "no_match", detail: "" }

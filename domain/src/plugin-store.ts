@@ -32,6 +32,7 @@ export type StoredInstanceSettings =
       mappings: { claim: string; roleId: string }[];
     }
   | { kind: "Custody"; custodyId: string }
+  | { kind: "Restriction"; catalogBases: string[] }
   | { kind: "Message" | "Classifier" | "Identifier"; order: number }
   | { kind: "ExportProfile"; records: ExportRecord[] };
 

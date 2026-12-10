@@ -40,6 +40,9 @@ import cz.mzk.vera.telemetry.Telemetry;
 import cz.mzk.vera.plugin.custody.Custody;
 import cz.mzk.vera.plugin.custody.PlaceAnswer;
 import cz.mzk.vera.plugin.custody.PlaceInput;
+import cz.mzk.vera.plugin.restriction.Restriction;
+import cz.mzk.vera.plugin.restriction.RestrictionCheckInput;
+import cz.mzk.vera.plugin.restriction.RestrictionCheckAnswer;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -101,6 +104,20 @@ public class PluginCalls {
                 localPasswords.forInstance(implementationId));
         return invoke(plugin, Custody.class.cast(plugin.implementation()), context, timeout, new AtomicLong(),
                 (custody, callContext) -> custody.place(callContext, input));
+    }
+
+    public RestrictionCheckAnswer tryRestriction(String implementationId, String version,
+            Map<String, String> configuration, RestrictionCheckInput input) throws Exception {
+        Record row = dsl.select(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID).from(PLUGIN_IMPLEMENTATIONS)
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq(implementationId)).fetchOne();
+        if (row == null) throw new IllegalArgumentException("No such plugin implementation.");
+        PluginLoader.LoadedPlugin plugin = installed.find(row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID), version);
+        if (plugin == null || plugin.kind() != Restriction.class) throw new IllegalArgumentException("Restriction version is unavailable.");
+        PluginHttp http = request -> { throw new PluginUnavailable("This preview does not use HTTP."); };
+        PluginContext context = new CallContext(implementationId, Map.copyOf(configuration), Map.of(), http, clock,
+                localPasswords.forInstance(implementationId));
+        return invoke(plugin, Restriction.class.cast(plugin.implementation()), context, timeout, new AtomicLong(),
+                (restriction, callContext) -> restriction.check(callContext, input));
     }
 
     public <K, A> PluginOutcome<A> call(DSLContext source, String instanceId, Class<K> kind,

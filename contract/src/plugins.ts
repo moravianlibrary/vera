@@ -45,6 +45,8 @@ export const pluginTryRequestSchema = z.object({
 export const pluginTryAnswerSchema = z.object({
   result: z.enum(["match", "no_match", "error"]),
   detail: z.string(),
+  publicText: z.record(z.string(), z.string()).optional(),
+  internalText: z.record(z.string(), z.string()).optional(),
 });
 export type PluginTryRequest = z.infer<typeof pluginTryRequestSchema>;
 export type PluginTryAnswer = z.infer<typeof pluginTryAnswerSchema>;
@@ -127,6 +129,7 @@ export const instanceSettingsSchema = z.discriminatedUnion("kind", [
   // a rename changes nothing (ACCESS-custody-rename); a deleted one's id stays and places nothing
   // until another is picked (ACCESS-custody-delete). The condition is its configuration.
   z.object({ kind: z.literal("Custody"), custodyId: id }),
+  z.object({ kind: z.literal("Restriction"), catalogBases: z.array(z.string()) }),
   // Which the Message… dialog offers first.
   z.object({ kind: z.literal("Message"), order: z.int32().positive() }),
   // The first suggestion wins (PLG-order).

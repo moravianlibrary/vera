@@ -133,7 +133,7 @@ class AlephOaiCatalogAdapterTests {
         assertThat(answer.propertiesByUnit().get("2").get("holding_note"))
                 .isEqualTo(List.of("dar ; nelze digi."));
         assertThat(answer.propertiesByUnit().get("3").get("holding_note")).isEqualTo(List.of("volně"));
-        assertThat(answer.properties()).get("holding_note").isEqualTo(List.of("dar ; nelze digi.", "volně"));
+        assertThat(answer.properties().get("holding_note")).isEqualTo(List.of("dar ; nelze digi.", "volně"));
     }
 
     @Test

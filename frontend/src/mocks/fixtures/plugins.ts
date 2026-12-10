@@ -22,6 +22,7 @@ import pluginAlephOaiCatalogAdapter from "../../../../backend/plugins/aleph-oai-
 import pluginCsvExport from "../../../../backend/plugins/csv-export/src/main/resources/META-INF/vera-plugin.json";
 import pluginEntryLink from "../../../../backend/plugins/entry-link/src/main/resources/META-INF/vera-plugin.json";
 import pluginJqCustody from "../../../../backend/plugins/jq-custody/src/main/resources/META-INF/vera-plugin.json";
+import pluginJqRestriction from "../../../../backend/plugins/jq-restriction/src/main/resources/META-INF/vera-plugin.json";
 import pluginKrameriusRegistry from "../../../../backend/plugins/kramerius-registry/src/main/resources/META-INF/vera-plugin.json";
 import pluginLocalAccounts from "../../../../backend/plugins/local-accounts/src/main/resources/META-INF/vera-plugin.json";
 import pluginMailtoMessage from "../../../../backend/plugins/mailto-message/src/main/resources/META-INF/vera-plugin.json";
@@ -83,6 +84,7 @@ const installedDescriptorFiles = [
   pluginCsvExport,
   pluginEntryLink,
   pluginJqCustody,
+  pluginJqRestriction,
   pluginKrameriusRegistry,
   pluginLocalAccounts,
   pluginMailtoMessage,
@@ -438,6 +440,25 @@ export const pluginImplementations: readonly StoredPluginImplementation[] = [
       installedAt: "2026-06-23",
       triggers: ["OnProposal", "OnRecordChange"],
       fields: ["expr"],
+    },
+  ),
+  implementation(
+    "cz.mzk.vera.jq-restriction",
+    "JqRestriction",
+    "Restriction",
+    "Forbids digitizing when a jq condition matches a document and its properties.",
+    {
+      version: "1.0.0",
+      installedAt: "2026-12-10",
+      triggers: ["OnProposal", "OnRecordChange"],
+      fields: [
+        "condition",
+        "public_text_cs?",
+        "public_text_en?",
+        "internal_text_cs",
+        "internal_text_en",
+        "rule?",
+      ],
     },
   ),
   implementation(

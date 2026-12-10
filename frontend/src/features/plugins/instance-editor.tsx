@@ -412,7 +412,12 @@ export function InstanceEditorDialog({
   });
   const jqInputs = useRef<Record<string, HTMLTextAreaElement | null>>({});
   const [tryDocumentId, setTryDocumentId] = useState("");
-  const [tryAnswer, setTryAnswer] = useState<{ result: string; detail: string } | null>(null);
+  const [tryAnswer, setTryAnswer] = useState<{
+    result: string;
+    detail: string;
+    publicText?: Record<string, string>;
+    internalText?: Record<string, string>;
+  } | null>(null);
   const [trying, setTrying] = useState(false);
   const id = useId();
   const { data: roles = [] } = useRolesQuery();
@@ -696,7 +701,7 @@ export function InstanceEditorDialog({
                               form.setValue(path, event.target.value, { shouldDirty: true })
                             }
                           />
-                          {field.input === "custody" && (
+                          {(field.input === "custody" || field.input === "document") && (
                             <div className="grid gap-2 sm:grid-cols-[1fr_auto]">
                               <Input
                                 aria-label={t("instanceEditor.tryDocumentId")}
@@ -717,7 +722,7 @@ export function InstanceEditorDialog({
                                       documentId: tryDocumentId.trim(),
                                     });
                                     setTryAnswer(
-                                      answer.result === "match"
+                                      answer.result === "match" && isCustody
                                         ? {
                                             ...answer,
                                             detail:
@@ -744,15 +749,38 @@ export function InstanceEditorDialog({
                               {tryAnswer && (
                                 <p role="status" className="text-sm sm:col-span-2">
                                   {tryAnswer.result === "match"
-                                    ? t("instanceEditor.tryMatch", {
-                                        custody:
-                                          pickable.find(
-                                            (custody) => custody.id === form.watch("custodyId"),
-                                          )?.name ?? t("instanceEditor.pickCustody"),
-                                      })
+                                    ? isCustody
+                                      ? t("instanceEditor.tryMatch", {
+                                          custody:
+                                            pickable.find(
+                                              (custody) => custody.id === form.watch("custodyId"),
+                                            )?.name ?? t("instanceEditor.pickCustody"),
+                                        })
+                                      : t("instanceEditor.tryRestrictionMatch")
                                     : tryAnswer.result === "no_match"
                                       ? t("instanceEditor.tryNoMatch")
                                       : tryAnswer.detail}
+                                  {tryAnswer.result === "match" && !isCustody && (
+                                    <span className="mt-1 block">
+                                      {Object.entries(tryAnswer.publicText ?? {}).map(
+                                        ([language, text]) => (
+                                          <span key={`public-${language}`} className="block">
+                                            {t("instanceEditor.tryPublicText", { language, text })}
+                                          </span>
+                                        ),
+                                      )}
+                                      {Object.entries(tryAnswer.internalText ?? {}).map(
+                                        ([language, text]) => (
+                                          <span key={`internal-${language}`} className="block">
+                                            {t("instanceEditor.tryInternalText", {
+                                              language,
+                                              text,
+                                            })}
+                                          </span>
+                                        ),
+                                      )}
+                                    </span>
+                                  )}
                                 </p>
                               )}
                             </div>

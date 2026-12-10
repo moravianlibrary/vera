@@ -3,6 +3,7 @@ package cz.mzk.vera.plugins;
 import static org.assertj.core.api.Assertions.assertThat;
 import static cz.mzk.vera.db.tables.Tables.AUDIT_OUTBOX;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 
@@ -151,6 +152,17 @@ class PluginTests {
     }
 
     @Test
+    void triesRestrictionDraftAgainstDocumentAndReturnsBothTexts() throws Exception {
+        addRestrictionImplementationFixture();
+        JsonNode match = tryRestriction(".document.type == \"Periodical\"", "00000016-0000-7000-8000-000000000001");
+        assertThat(match.path("result").asString()).as(match.path("detail").asString()).isEqualTo("match");
+        assertThat(match.path("publicText").path("en").asString()).isEqualTo("Ask the library");
+        assertThat(match.path("internalText").path("en").asString()).isEqualTo("Rights review required");
+        JsonNode noMatch = tryRestriction("false", "00000016-0000-7000-8000-000000000001");
+        assertThat(noMatch.path("result").asString()).isEqualTo("no_match");
+    }
+
+    @Test
     void everyPublishedCustodyPathExistsInTheBuiltPluginInput() throws Exception {
         JsonNode catalog = body(client.get().uri("/api/plugins/inputs/custody").header("Cookie", adminCookie)
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
@@ -190,6 +202,29 @@ class PluginTests {
                         "configuration", Map.of("expr", expression), "documentId", documentId))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         return mapper.readTree(response);
+    }
+
+    private JsonNode tryRestriction(String expression, String documentId) throws Exception {
+        String response = client.post().uri("/api/plugins/instances/try").header("Cookie", adminCookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of(
+                        "implementationId", "cz.mzk.vera.jq-restriction", "version", "1.0.0",
+                        "configuration", Map.of("condition", expression,
+                                "public_text_en", "Ask the library", "internal_text_en", "Rights review required"),
+                        "documentId", documentId))
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        return mapper.readTree(response);
+    }
+
+    private void addRestrictionImplementationFixture() {
+        dsl.insertInto(PLUGIN_IMPLEMENTATIONS)
+                .set(PLUGIN_IMPLEMENTATIONS.ID, "cz.mzk.vera.jq-restriction")
+                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, "cz.mzk.vera.jq-restriction")
+                .set(PLUGIN_IMPLEMENTATIONS.NAME, "JqRestriction")
+                .set(PLUGIN_IMPLEMENTATIONS.KIND, "Restriction")
+                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTION, "Evaluates a jq restriction condition.")
+                .set(PLUGIN_IMPLEMENTATIONS.VERSIONS, JSONB.valueOf("[]"))
+                .set(PLUGIN_IMPLEMENTATIONS.POSITION, 999)
+                .execute();
     }
 
     private void refusesConfiguration(String id, Map<String, String> configuration, Object settings) {
