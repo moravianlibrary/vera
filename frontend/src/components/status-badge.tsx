@@ -1,6 +1,6 @@
 // Status, priority and registry badges in the palette's status tones. The staff and public vocabularies each
-// carry their own colours, so a public label never borrows an internal one ([STAT-axes] §4).
-// Tones follow [STAT-axes]
+// carry their own colours, so a public label never borrows an internal one ([STAT-public]).
+// Tones follow [STAT-badge]
 
 import type { RecordStatus } from "@vera/contract/documents";
 import type { Priority, Project, RegistryRecord, RegistryState } from "@vera/domain/entities";
@@ -125,7 +125,7 @@ interface StatusBadgeProps {
   className?: string;
 }
 
-// The precedence table's labels ([STAT-axes] §4), then the requester's ([STAT-axes] §4).
+// The precedence table's labels ([STAT-badge]), then the requester's ([STAT-public]).
 export function StatusBadge({ status, className }: StatusBadgeProps) {
   const { t } = useTranslation("common");
   return (
@@ -137,7 +137,7 @@ export function StatusBadge({ status, className }: StatusBadgeProps) {
 
 interface StatusWithFootnoteProps {
   status: RecordStatus;
-  // Once scanned, a new defect rides beside the progress instead of hiding it (status-model §4).
+  // Once scanned, a new defect rides beside the progress instead of hiding it ([STAT-checks-after-scan]).
   footnote: StatusFootnote | null;
 }
 

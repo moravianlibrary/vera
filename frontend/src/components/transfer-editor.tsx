@@ -1,9 +1,8 @@
-// Two panes and the thing being built above them ([UI-pages] §1.3, [UI-pages]
-// §2.4): what is on it, and what it could take. Rows are picked by their checkbox, moved one at a
+// Two panes and the thing being built above them ([UI-pages]): what is on it, and what it could take. Rows are picked by their checkbox, moved one at a
 // time or picked together, and nothing is saved until Save. Side by side from notebook up, each
 // pane a table where it has the width; stacked below, the target over the source, so the moves
 // read up and down. Leaving with changes asks first (LeaveGuard).
-// TODO(rrandiak): the phone's long-press to start picking ([UI-pages] §5.5).
+// TODO(rrandiak): the phone's long-press to start picking.
 
 import type { CSSProperties, ReactNode } from "react";
 import { Fragment } from "react";

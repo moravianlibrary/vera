@@ -1,4 +1,4 @@
-// A count between two ends, either open: the Pages filter ([UI-pages] §2, range). Both ends are
+// A count between two ends, either open: the Pages filter ([UI-pages]). Both ends are
 // included; an empty end is open.
 
 import type { ValueRange } from "@vera/domain/value-range";

@@ -1,5 +1,5 @@
-// A wizard drawn in the pane rather than a dialog ([UI-pages] §1.9), for a change that
-// moves data and deserves its room: the same step frame as SteppedDialog (§6.7), a Cancel that
+// A wizard drawn in the pane rather than a dialog ([UI-pages]), for a change that
+// moves data and deserves its room: the same step frame as SteppedDialog, a Cancel that
 // goes back to the record, Back from the second step on, and the server's refusal said inline
 // above the primary. The page routes it (Categories: `?refine=1`), so a phone gets it in its
 // full-screen pane sheet. Refine on Categories is the first.

@@ -1,4 +1,4 @@
-// Three bars against a target ([UI-pages] §5; [UI-pages] .pj-bars):
+// Three bars against a target ([UI-pages]):
 // the time gone, the pages planned and the pages delivered. A mark on planned and delivered shows
 // where an even pace would be by today. Delivered is a part of planned and the two are never
 // added. Every number is the server's; this only draws them. Labels sit beside the bars where the

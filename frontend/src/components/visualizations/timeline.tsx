@@ -1,5 +1,4 @@
-// What will run by itself over the next day, week or month ([UI-pages] §5 Timeline;
-// [UI-pages] `timeline`): a lane per schedule, a dot per run, a band where
+// What will run by itself over the next day, week or month ([UI-pages]): a lane per schedule, a dot per run, a band where
 // runs are too dense to show one by one, and hatching where a schedule is paused. The moments are
 // the server's; the axis starts at its now. A phone ticks every 6 hours, 2 days or 10 days, and
 // draws a band sooner.

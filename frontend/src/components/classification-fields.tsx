@@ -1,5 +1,5 @@
 // The fields that classify an item as it is approved, its category and its priority, and the
-// labelled field they sit in. Approving is the one place a person classifies ([UI-pages] §2),
+// labelled field they sit in. Approving is the one place a person classifies ([UI-pages]),
 // whether one proposal, a batch at once or a curator's own items as they are proposed.
 
 import { categoryPathOf, leafCategoriesOf } from "@vera/domain/categories";

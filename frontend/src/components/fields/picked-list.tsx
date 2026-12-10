@@ -1,6 +1,6 @@
 // A set picked one at a time: each picked row with a way to remove it, and a select that adds the
 // next and goes back to its placeholder. Project members and category custody pick people and
-// groups this way, until PickerDialog ([UI-pages] §6.6) is built.
+// groups this way ([UI-pages]).
 // Labels supplied by callers are translated here; plain text falls through unchanged.
 
 import { X } from "lucide-react";

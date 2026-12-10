@@ -1,6 +1,5 @@
-// Records side by side in columns, with what the selected one is connected to lit up and the rest
-// dimmed, and the links drawn as lines in the gutters ([UI-pages] §1.7; [UI-pages]/
-// shared/[UI-pages] `columns`, `drawLines`). A column holds one or more sections, each one
+// Records side by side in columns ([UI-pages]), with what the selected one is connected to lit up and the rest
+// dimmed, and the links drawn as lines in the gutters. A column holds one or more sections, each one
 // kind of record; a record of the selected kind is never dimmed, so the others stay a click
 // away. A line runs from the right edge of a record to the left edge of one in a later column,
 // solid or dashed. The selected record is shown underneath. A phone has no room for lines: each

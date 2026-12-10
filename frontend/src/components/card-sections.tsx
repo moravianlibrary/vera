@@ -1,4 +1,4 @@
-// A page of cards in sections ([UI-pages] §1.4; [UI-pages] .pj-cards):
+// A page of cards in sections ([UI-pages]):
 // for the few records that run at once, each a card with its numbers, where a queue would be
 // master–detail. A section can be a card group or a compact table, and a view can control its
 // open state. A whole card opens its record, where it has a page of its own; a link or button

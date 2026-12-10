@@ -1,4 +1,4 @@
-// A full-width table ([UI-pages] §2.4; [UI-pages] .pj-table): the
+// A full-width table ([UI-pages]): the
 // columns each tier declares, the dropped ones gone at that tier, and a row that opens its
 // record anywhere it is clicked; a link or a button inside it is still itself. Used where
 // records pile up for the audit that asks years later, such as the projects that ended or the
@@ -9,7 +9,7 @@
 // level may name its groups itself, so a group with no rows still shows, with a line saying so;
 // and a group's header may open the group as a row opens its record (an implementation's
 // contract).
-// TODO(rrandiak): row actions and paging (§2.4) arrive with the first table that needs them.
+// TODO(rrandiak): row actions and paging arrive with the first table that needs them.
 
 import { ChevronDownIcon, ChevronRightIcon } from "lucide-react";
 import type { ReactNode } from "react";

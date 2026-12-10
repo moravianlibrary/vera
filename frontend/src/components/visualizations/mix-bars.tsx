@@ -1,4 +1,4 @@
-// A mix drawn as stacked bars ([UI-pages] §5; [UI-pages] .in-strip):
+// A mix drawn as stacked bars ([UI-pages]):
 // each category's share in its own blue of the chart ramp, in the same order and colour on every
 // bar, so the intended mix and the output read against each other; what no category has a share
 // of is left hatched. Every number is the server's; this only draws them. Where a row has no room

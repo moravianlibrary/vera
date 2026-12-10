@@ -1,4 +1,4 @@
-// What the pane beside a list shows ([UI-pages] §4.1): an invitation while nothing
+// What the pane beside a list shows ([UI-pages]): an invitation while nothing
 // is selected, nothing while the record loads, a line when the record has left the view, the
 // outcome once an action took it off the list, or the record itself. On a phone the pane is a
 // sheet that is closed while nothing is selected, so "none" never shows there.

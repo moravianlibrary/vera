@@ -1,4 +1,4 @@
-// A table whose row opens in a drawer ([UI-pages] §1.6; [UI-pages]
+// A table whose row opens in a drawer ([UI-pages])
 // `detail('drawer')`): what sits above it (tiles, running cards, a timeline), the table, what
 // sits under it, and the open row's drawer at the right, 28rem at every tier and full width on a
 // phone. The drawer does not hold the page: another row opens in it at once, and Escape or ×

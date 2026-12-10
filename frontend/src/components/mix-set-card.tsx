@@ -1,5 +1,4 @@
-// One sibling set of a mix ([UI-pages] §1, §1.1.1; [UI-pages]
-// `render`): each child's share of its parent, of the whole (or the scope), and what it actually
+// One sibling set of a mix ([UI-pages]): each child's share of its parent, of the whole (or the scope), and what it actually
 // got of the intention's output, with the drift marker outside the band; what the set leaves
 // unallocated, flagged, never scaled. Categories and an intention's Mix show the mix read-only; it
 // is edited on Mixes (ACT-mix-save), which Categories links to as the card's action.

@@ -1,5 +1,5 @@
-// A tree to pick one node from, beside a pane ([UI-pages] §2.5; [UI-pages]
-// vera.css .ca-row): a row per node, indented by depth, with a toggle on a branch, a ⚠ where
+// A tree to pick one node from, beside a pane ([UI-pages]): a row per node, indented by depth,
+// with a toggle on a branch, a ⚠ where
 // something under it needs a look, and a number on the right. A virtual root may stand above the
 // roots, selected when nothing else is; it is always open. Dimmed rows stay selectable. One row
 // is in the tab order; the arrow keys move between rows, open and close branches, Home and End
