@@ -268,7 +268,7 @@ describe("changing a schedule", () => {
       secondsLeft: null,
       trigger: {
         kind: "manual",
-        from: { label: "Schedules", path: "/schedules?s=00000012-0000-7000-8000-000000000003" },
+        from: { entry: "schedules", path: "/schedules?s=00000012-0000-7000-8000-000000000003" },
       },
     });
     expect((await listRuns({})).running.map(({ id }) => id)).toContain(run.id);

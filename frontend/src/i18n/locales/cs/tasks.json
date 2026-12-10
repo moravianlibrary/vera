@@ -47,6 +47,7 @@
   "runParts.nothingChanged": "nic se nezměnilo",
   "runParts.mirrorStored_one": "uloženo {{formatted}} záznam do zrcadla, {{dropped}} vyřazeno",
   "runParts.mirrorStored_few": "uloženy {{formatted}} záznamy do zrcadla, {{dropped}} vyřazeno",
+  "runParts.mirrorStored_many": "uloženo {{formatted}} záznamu do zrcadla, {{dropped}} vyřazeno",
   "runParts.mirrorStored_other": "uloženo {{formatted}} záznamů do zrcadla, {{dropped}} vyřazeno",
   "runParts.didNotRun": "neproběhlo",
   "runParts.processed": "zpracováno {{done}} z {{total}}",

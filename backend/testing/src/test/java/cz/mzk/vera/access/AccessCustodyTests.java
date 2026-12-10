@@ -84,7 +84,7 @@ class AccessCustodyTests {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         client.delete().uri("/api/access/custodies/00000004-0000-7000-8000-000000000002").header("Cookie", cookie)
                 .exchange().expectStatus().isNoContent();
-        assertThat(jdbc.queryForObject("SELECT count(*) FROM runs WHERE what='Placing open proposals again'",
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM runs WHERE what LIKE '%\"kind\":\"placing\"%'",
                 Integer.class)).isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM request_placements WHERE custody_id='00000004-0000-7000-8000-000000000002'",
                 Integer.class)).isZero();
