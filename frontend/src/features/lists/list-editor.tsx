@@ -1,15 +1,14 @@
-// The list editor, for a new list and for an existing one alike ([ENT-list] §2.4, [ENT-list]
-// L1, L2, L9): the list itself on top (name, when it starts and ends, pages against a target),
+// The list editor, for a new list and for an existing one alike ([ENT-list]): the list itself on top (name, when it starts and ends, pages against a target),
 // what is on it on the left and what is ready to list on the right. Everything is a draft until
 // Save; taking an item off returns it to the pool with no reason. The pool filters by category
 // and search, and says what review still holds back. Saving goes back to the list in browse.
-// Generate… in the left pane's head drafts a fill with a configured list generator (L3–L5): its
+// Generate… in the left pane's head drafts a fill with a configured list generator ([PLAN-generate]): its
 // picks join the left pane marked *generated* with their reason, and its report stays in the
 // top strip. Without a generator there is no Generate. Started from an intention's card, a new
 // list opens Generate at once, shaped by it, with the pages or a correcting run's allocation
-// ([ENT-list] §4.4). The top says what the draft counts towards, worked out from what is on
+// ([ENT-list]). The top says what the draft counts towards, worked out from what is on
 // it and when it starts, its fill against one intention's mix, and warns when it will not count
-// towards the intention it was generated with, or will stop counting towards one (L8, L10).
+// towards the intention it was generated with, or will stop counting towards one .
 
 import { useQueries } from "@tanstack/react-query";
 import type { DocumentQuery } from "@vera/contract/documents";
@@ -737,7 +736,7 @@ interface IntentionsStripProps {
   isDatesChanged: boolean;
 }
 
-// Read-only: what it counts towards follows from what is on it and when it starts (§5).
+// Read-only: what it counts towards follows from what is on it and when it starts.
 function IntentionsStrip({
   reading,
   shapes,

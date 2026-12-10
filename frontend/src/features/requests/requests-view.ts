@@ -1,6 +1,6 @@
-// The Requests view's declaration ([ENT-request] §9.2): its filter in the URL, the
+// The Requests view's declaration ([ENT-request]): its filter in the URL, the
 // watchlist comparer, its fields (Decision and Request custody on the bar, the rest as chips,
-// and the advanced range Asked, [ENT-request] §6) and its groupings.
+// and the advanced range Asked, [ENT-request]) and its groupings.
 
 import { answers } from "@vera/contract/documents";
 import type { AskerCount, RequestGrouping, RequestQuery } from "@vera/contract/requests";

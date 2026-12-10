@@ -1,5 +1,5 @@
 // Shape: Record page.
-// An intention's Mix, `/intentions/:intentionId/mix` ([ENT-intention] §2.3–§2.5; [ENT-intention] *Mix*,
+// An intention's Mix, `/intentions/:intentionId/mix` ([ENT-intention] *Mix*,
 // decided 2026-10-07; [ENT-intention] for the tree and the set editor, which
 // the demo still keeps on Categories). The category tree with the intention's shares, read
 // against its own output, and one category in the pane, *All categories* when none is picked.

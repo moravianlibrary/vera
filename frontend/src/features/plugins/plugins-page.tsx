@@ -1,5 +1,5 @@
 // Shape: Table + drawer.
-// Plugins ([PLG-model] "Plugins"; [PLG-model]; [PLG-model] §3, `plugin.read`):
+// Plugins ([PLG-model] "Plugins"; [PLG-model], `plugin.read`):
 // one table grouped twice, kind → implementation → instance, since that is how the model reads:
 // a kind is the job, an implementation the code and what it declares, an instance a configured
 // copy that runs. An implementation's row opens its contract in the drawer (`?impl=`), an

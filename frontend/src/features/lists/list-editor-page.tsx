@@ -1,5 +1,5 @@
 // Shape: Wizard / editor.
-// The Digitization Lists editor surfaces ([ENT-list] §2.4): `/lists/new` needs `list.create`,
+// The Digitization Lists editor surfaces ([ENT-list]): `/lists/new` needs `list.create`,
 // `/lists/:listId/edit` needs `list.edit`; without it the page goes back to browse, as the action
 // that leads here is absent. A Done list is history and is not edited. `/lists/new?generate…`
 // is a new list an intention's card started (lists-view.ts `generationStartOf`).

@@ -1,5 +1,5 @@
-// One project on the Projects page ([ENT-project] card; [ENT-project] §1.1,
-// §4): its decision and period as two badges, the pace once approved, who runs it, what it is
+// One project on the Projects page ([ENT-project]; [UI-pages]; [LC-PROJ-own-intention]):
+// its decision and period as two badges, the pace once approved, who runs it, what it is
 // for, the bars against its target, and across the foot what waits on it: the proposals a
 // decision would act on, the lists carrying its items, its members, and what is approved but on
 // no list yet. The target, planned, delivered and pace are its own intention's, the one number

@@ -1,6 +1,6 @@
-// What User management says ([ENT-access], [ENT-access] `PERMISSIONS`): a line
+// What User management says ([ENT-access] `PERMISSIONS`): a line
 // for each permission, how a role reaches a person, and how a responsibility does, with its
-// provenance ([ENT-access] §6): "mapped by MZK Keycloak from group mzk-staff", "via Periodicals
+// provenance ([ENT-access]): "mapped by MZK Keycloak from group mzk-staff", "via Periodicals
 // Curators".
 
 import type { RoleWay, Via } from "@vera/domain/access";

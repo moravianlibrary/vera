@@ -4,9 +4,9 @@
 // whom it reaches and from where. *All categories* totals the tree, holds the top-level set and
 // says what needs attention: sets under 100 in the selected mix, and branches nobody holds. The
 // shares are read-only here; the set card links to where they are edited
-// ([ENT-category] §2.4). Whoever may change this part of the tree gets *Edit…*, *+ Child category*
+// ([ENT-category]). Whoever may change this part of the tree gets *Edit…*, *+ Child category*
 // (*+ Top-level category* on the root, at `any`), *Refine…* on a leaf that holds documents,
-// *Delete…* on an empty leaf, and *Grant custody…* on the custody card ([ENT-category] §3).
+// *Delete…* on an empty leaf, and *Grant custody…* on the custody card ([ENT-category]).
 import { skipToken, useQuery } from "@tanstack/react-query";
 import type { CategoryIndex, CategoryNode, CategoryTotals } from "@vera/contract/categories";
 import type { MixTree } from "@vera/contract/mixes";

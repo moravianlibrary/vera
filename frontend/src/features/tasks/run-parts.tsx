@@ -239,7 +239,7 @@ interface RunColumnsOptions {
   onOpen: (runId: string) => void;
 }
 
-// The demo's columns per tier ([ENT-run] §2.4): the large table gives the plugin
+// The run columns per tier ([ENT-run]; [UI-columns]): the large table gives the plugin
 // and the state their own columns; narrower ones fold them into the first and last cells.
 export function runColumns({
   asOf,

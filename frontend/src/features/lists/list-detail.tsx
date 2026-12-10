@@ -3,7 +3,7 @@
 // after listing stays on, flagged ([ENT-list] L11); one that could not be digitized carries its
 // message, and a cancelled one its reason. Its acts, and each member's, are list-actions.tsx.
 // What it counts towards is worked out, never attached; what it was generated with is
-// provenance, and its mix is read against that intention, else Overall ([ENT-list] §5).
+// provenance, and its mix is read against that intention, else Overall ([ENT-list]).
 
 import type { ListDetail, ListItem } from "@vera/contract/lists";
 import { documentIdentifierOf } from "@vera/domain/documents";

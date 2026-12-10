@@ -1,7 +1,7 @@
-// The Documents view's declaration ([ENT-document] §9.2): its filter in the URL, the
+// The Documents view's declaration ([ENT-document]; [UI-filters]; [VIEW-documents-audience]): its filter in the URL, the
 // watchlist comparer, its fields and its groupings. Staff filter on the stored dimensions a
 // status is made from, Decision and Progress on the bar, and on the advanced ranges Pages and
-// Asked ([ENT-document] §6); a requester has only the status of their own ask, in the public
+// Asked ([ENT-document]); a requester has only the status of their own ask, in the public
 // vocabulary, and the other fields do not exist for them.
 
 import type { DocumentGrouping, DocumentQuery } from "@vera/contract/documents";

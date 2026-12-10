@@ -1,5 +1,4 @@
-// What is done to an intention and to a repeat ([ENT-intention] §2.1–§2.2, §3, §3.3; [ENT-intention] M1–
-// M4; [ENT-intention] modals). One editor makes a new intention, edits one, and makes a new one
+// What is done to an intention and to a repeat (PLAN-intention). One editor makes a new intention, edits one, and makes a new one
 // from an old one, since the counting start is fixed once created. Its one mix field chooses no
 // mix, the Primary mix, or a mix by its latest or a labelled revision (PLAN-mix, PLAN-no-mix).
 // Before saving it says where the intention lands, what saving recounts and the percentages it would read
@@ -345,7 +344,7 @@ export function IntentionFormDialog({
   const id = useId();
   const edited = source.kind === "edit" ? source.row : null;
   const isOverall = edited?.intention.isOverall === true;
-  // A project's own: only its description, scope and mix are its own ([ENT-intention] §3.4).
+  // A project's own: only its description, scope and mix are its own ([ENT-intention]).
   const ownProject = edited?.intention.projectId === null ? null : (edited?.project ?? null);
   const save = useActionMutation({
     call: (draft: IntentionDraft) =>
@@ -537,7 +536,7 @@ function IntentionFields({
             session={session}
             onChange={(value, project) => {
               form.setValue("funding", value, touched);
-              // Choosing a project pre-fills its dates (§3); a fixed start stays.
+              // Choosing a project pre-fills its dates; a fixed start stays.
               if (project !== null && edited === null) {
                 form.setValue("countsFrom", project.startsOn, touched);
                 form.setValue("endsOn", project.endsOn, touched);
@@ -643,7 +642,7 @@ const previewRequestOf = (
       };
 };
 
-// Where it lands, and what saving recounts over its whole window (§3), from the server.
+// Where it lands, and what saving recounts over its whole window, from the server.
 function LandingNote({ values, edited }: { values: IntentionForm; edited: IntentionRow | null }) {
   const request = previewRequestOf(values, edited);
   const { data: preview } = useQuery({

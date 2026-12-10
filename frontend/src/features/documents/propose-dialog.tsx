@@ -1,5 +1,4 @@
-// Propose: one dialog holding one list of items ([ENT-document] §1, propose;
-// [ENT-document] § propose). Items come in by any of the ways in, mixed
+// Propose: one dialog holding one list of items ([ENT-document]; [ACT-ways-in]). Items come in by any of the ways in, mixed
 // freely: typed, found by a catalog search or a record link, pasted, from a file, scanned or
 // read from a photo, each way there only while its plugin is enabled (ACT-ways-in). Each is
 // checked as it lands, so every row already says what submitting will do: propose it, ask for
@@ -68,8 +67,7 @@ import { requestsQueryKey } from "@/features/requests/use-requests-query";
 import { referenceQueryKey, useProjectsQuery } from "@/hooks/use-reference-query";
 import { watchlistsQueryKey } from "@/hooks/use-watchlists-query";
 import { i18n } from "@/i18n";
-import { textForViewer } from "@/i18n/language";
-import { interfaceLanguage } from "@/i18n/language";
+import { interfaceLanguage, textForViewer } from "@/i18n/language";
 import { recordAct } from "@/lib/telemetry/telemetry";
 import { cn } from "@/lib/utils";
 

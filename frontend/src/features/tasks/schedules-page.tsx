@@ -1,5 +1,5 @@
 // Shape: Table.
-// Schedules ([ENT-run] §5 *Tasks*; [ENT-run] `scheduleView`):
+// Schedules (VIEW-tasks):
 // what will run by itself and when. The timeline over the next day, week or month (`?range=`),
 // then the schedules as a table, the plugin schedules and then the intention repeats, so
 // everything that happens by itself is in one place. A schedule is edited here and only here
@@ -355,7 +355,7 @@ interface ScheduleColumnsOptions {
   t?: (key: string) => string;
 }
 
-// The demo's columns per tier ([ENT-run] §2.4).
+// Schedule columns follow the tier rules ([ENT-run]; [UI-columns]).
 export function scheduleColumns({
   asOf,
   acts,

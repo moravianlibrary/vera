@@ -2,8 +2,8 @@
 // the facts, then a card for each part: who asked, where it was placed, the existing copies, the
 // catalog record and the history. The decision, with its category and priority, sits at the top
 // of the cards; the category opens on a Classifier plugin's suggestion, when there is one
-// ([ENT-request] §4.13).
-// Beside the heading, *Message askers…* writes to everyone who asked ([ENT-request] §3).
+// ([ENT-request]).
+// Beside the heading, *Message askers…* writes to everyone who asked ([ENT-request]).
 
 import type { ProjectReference } from "@vera/contract/projects";
 import type { Decline, RequestDetail } from "@vera/contract/requests";
@@ -96,7 +96,7 @@ export function RequestDetailPane({ detail, session, onDecided }: RequestDetailP
   const { data: messageChannels = [] } = useMessageChannelsQuery();
   const [isMessaging, setIsMessaging] = useState(false);
 
-  // Message… needs no permission of its own, only an enabled Message instance ([ENT-request] §4).
+  // Message… needs no permission of its own, only an enabled Message instance ([ENT-request]).
   const headingActions: ViewAction[] = [];
   if (messageChannels.length > 0) {
     headingActions.push({
@@ -154,7 +154,7 @@ export function RequestDetailPane({ detail, session, onDecided }: RequestDetailP
 // ---------------------------------------------------------------- deciding
 
 // The project's priority, when the proposal came into an approved project after its approval
-// ([ENT-request] §2.1); the decider may pick another.
+// ([ENT-request]); the decider may pick another.
 function prefilledPriorityOf(
   row: RequestRow,
   projects: readonly ProjectReference[],
@@ -179,7 +179,7 @@ interface DecideCardProps {
   onDecided: (outcome: DecisionOutcome) => void;
 }
 
-// One decision for every asker ([ENT-request] §2.7). Approving needs a category, and over a
+// One decision for every asker ([ENT-request]). Approving needs a category, and over a
 // copy a note on why it is scanned again; declining needs what every asker is told.
 function DecideCard({ row, projects, onDecided }: DecideCardProps) {
   const { t } = useTranslation("requests");

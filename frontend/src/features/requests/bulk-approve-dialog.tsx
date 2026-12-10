@@ -1,4 +1,4 @@
-// Approving a batch at once ([ENT-request] openBulk; [ENT-request] §2.8): one category and
+// Approving a batch at once : one category and
 // one priority for what the batch can take, each item untickable so it is decided on its own.
 // A rescan and an item still being checked are listed as left out, never dropped silently. Each
 // item names the leaf a classifier suggested, and the one category overrides the others. The
@@ -228,7 +228,7 @@ interface SuggestionSummaryProps {
 }
 
 // One category for the batch overrides every suggestion for another leaf, and the form says how
-// many ([ENT-request] §4.13); each is logged as overridden.
+// many ([ENT-request]); each is logged as overridden.
 function SuggestionSummary({
   group,
   categories,

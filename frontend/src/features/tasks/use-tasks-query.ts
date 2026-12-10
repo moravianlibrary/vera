@@ -1,6 +1,6 @@
 // The runs in the caller's reach, one run with its items and log, and the schedules over a
 // window. While something runs they
-// are asked again every few seconds, since progress is the whole message ([ENT-run] §6); once
+// are asked again every few seconds, since progress is the whole message ([ENT-run]); once
 // nothing runs they stop asking. Cancelling or running something again changes both, the
 // sidebar's panel and Schedules' last runs.
 

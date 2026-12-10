@@ -74,7 +74,7 @@ const pagesColumn = (
   },
 });
 
-// Its intention's ([ENT-project] §1.1).
+// Its intention's ([ENT-project]).
 const target = pagesColumn(
   "target",
   "projects:projectsPage.target",

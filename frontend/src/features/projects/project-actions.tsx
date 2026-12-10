@@ -1,4 +1,4 @@
-// Which of a project's acts the person may do, and their dialogs ([ENT-project] §3;
+// Which of a project's acts the person may do, and their dialogs ([ENT-project];
 // [ENT-project]). Approve… and Reject… on a Proposed project for whoever decides projects,
 // on its card and its page; on the page also Edit for its manager or a dig-curator, Delete…
 // under More only while nothing was proposed into it, and Members' Edit on the members card.

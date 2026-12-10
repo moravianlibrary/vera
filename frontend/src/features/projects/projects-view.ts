@@ -1,8 +1,8 @@
 // How the Projects page arranges what the server worked out ([ENT-project]
 // index; [ENT-project] "Projects"): the proposed and active (including upcoming) are cards; the
 // ended and rejected sit in tables below. Each section shows its newest projects first. Decision and period are two badges
-// that never mix ([ENT-project] §1). The target, planned, delivered and pace are the project's own
-// intention's (§1.1).
+// that never mix ([ENT-project]). The target, planned, delivered and pace are the project's own
+// intention's.
 
 import type { ProjectQuery, ProjectRow } from "@vera/contract/projects";
 import {

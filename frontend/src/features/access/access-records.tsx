@@ -1,5 +1,5 @@
 // Access records in User management's detail pane. Everything comes with
-// its provenance ([ENT-access] §6): a user's roles and how each is held, how they sign in, their
+// its provenance ([ENT-access]): a user's roles and how each is held, how they sign in, their
 // groups, the custody and projects they hold directly or via which group, and every permission
 // with the roles it comes from; a role's holders, the Identity mappings that give it and its
 // grants; what joining a group gives, never a role; a custody's members, what each can do with

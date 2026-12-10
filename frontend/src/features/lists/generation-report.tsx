@@ -1,4 +1,4 @@
-// What a generator made of the request ([ENT-list] §4.2–4.3; [ENT-list] run): the picks'
+// What a generator made of the request ([ENT-list] run): the picks'
 // pages against the pages asked, how many were re-spread, any late copies,
 // and which categories ended short or unallocated, with why. A list silently short of its own
 // plan is worse than one that says so. Shown in the Generate preview and, once taken, in the

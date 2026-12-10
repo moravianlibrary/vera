@@ -1,10 +1,10 @@
-// Generate… in the list editor ([ENT-list] §2.4, [ENT-list] L3–L5; [ENT-list] generate): over
+// Generate… in the list editor (PLAN-generate): over
 // one configured list generator, ask for the pages (required) and the categories (all if none),
 // let the generator draft a fill, show it, and hand it to the editor's left pane. One generator
 // needs no picker; several each say whether a rule or a model chose. The current members stay
 // fixed and the draft tops them up. Nothing is saved by generating, and nothing is attached:
-// what the list counts towards follows from what ends up on it ([ENT-list] §5). One intention
-// shapes the draft, Overall unless another is picked or a card started it (§4.1, §4.4); a
+// what the list counts towards follows from what ends up on it ([ENT-list]). One intention
+// shapes the draft, Overall unless another is picked or a card started it; a
 // correcting run's allocation, accepted on Intentions, fixes the pages and the shape until it is
 // dropped for the plain mix.
 

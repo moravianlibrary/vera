@@ -4,7 +4,7 @@
 // restriction (ACT-overrule), and Cancel or Resume (ACT-cancel, ACT-resume), each a dialog over
 // its own endpoint; Reclassify is shared with Validations (components/iteration-dialogs.tsx). Each
 // is offered only where the caller's grant reaches the current iteration's category and its state
-// allows it; the server decides again ([ENT-document] §5.1).
+// allows it; the server decides again ([ENT-document]).
 // TODO(rrandiak): Ask for this too beside the menu. No Edit descriptive
 // metadata: VERA corrects no catalog data (decided 2026-10-06).
 

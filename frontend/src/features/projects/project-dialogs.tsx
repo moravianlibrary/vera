@@ -1,9 +1,8 @@
-// What is done to a project ([ENT-project] §2–§3; [ENT-project] PJ1–PJ6, D11, D12; [ENT-project]
-// modals). One editor starts and edits it; the manager and the members are their own act. The
+// What is done to a project. One editor starts and edits it; the manager and the members are their own act. The
 // decision is said before it is made, from the server's dry run: approving picks the priority
 // and lists what it approves and the copies it skips; rejecting asks a reason every member reads
 // and says what stays with other askers. Deleting is offered only while nothing was proposed.
-// TODO(rrandiak): the Members dialog moves onto PickerDialog ([ENT-project] §6.6) once
+// TODO(rrandiak): the Members dialog moves onto PickerDialog once
 // User management builds it (plan.md step 9).
 
 import { useQuery } from "@tanstack/react-query";
@@ -96,8 +95,8 @@ interface ProjectFormDialogProps {
 }
 
 // A new project is an empty one; the manager is not here, since handing over is a members act
-// ([ENT-project] §3). The target is its intention's, made with it; new dates move that intention's
-// window, and the form shows what that does to its figures before saving (§1.1).
+// ([ENT-project]). The target is its intention's, made with it; new dates move that intention's
+// window, and the form shows what that does to its figures before saving.
 export function ProjectFormDialog({ isOpen, onClose, row, onSaved }: ProjectFormDialogProps) {
   const { t } = useTranslation("projects");
   const schema = projectFormSchemaOf(t);
@@ -209,7 +208,7 @@ export function ProjectFormDialog({ isOpen, onClose, row, onSaved }: ProjectForm
 }
 
 // New dates move its intention's window and recount it: said before saving, from the server
-// ([ENT-project] §3.4).
+// ([ENT-project]).
 function FiguresChange({ row, values }: { row: ProjectRow; values: ProjectForm }) {
   const { t } = useTranslation("projects");
   const parsed = projectFormSchemaOf(t).safeParse(values);
@@ -633,7 +632,7 @@ interface DeleteDialogProps {
 }
 
 // Offered only while nothing was proposed into it, so nothing depends on it; anything else is
-// history and stays ([ENT-project] §3).
+// history and stays ([ENT-project]).
 export function DeleteProjectDialog({ isOpen, onClose, row, onDeleted }: DeleteDialogProps) {
   const { t } = useTranslation("projects");
   const { project } = row;
