@@ -4,14 +4,25 @@ import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
+import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import cz.mzk.vera.iterations.IterationAccess;
+import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import org.jooq.DSLContext;
+import org.jooq.JSONB;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
@@ -41,6 +52,7 @@ class IterationRecheckTests {
     @Autowired private TemplateResetService reset;
     @Autowired private DSLContext dsl;
     @Autowired private JsonMapper json;
+    @Autowired private IterationAccess access;
 
     @Test
     void recheckReadsTheSourceAdapterAndNamesTheEarlierTitle() {
@@ -111,6 +123,133 @@ class IterationRecheckTests {
     }
 
     @Test
+    void bulkRecheckStartsAProgressRunAndWritesPredefinedProperties() {
+        reset.reset("l67-recheck", true);
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        var started = client.post().uri("/api/documents/recheck-run").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", java.util.List.of("00000016-0000-7000-8000-000000000001"), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(started.path("count").asInt()).isEqualTo(1);
+        assertThat(started.path("skipped").asInt()).isZero();
+        String runId = started.path("runId").asString();
+        client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
+        var run = client.get().uri("/api/tasks/" + runId).header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(run.path("run").path("itemCount").asInt()).isEqualTo(1);
+        assertThat(run.path("run").path("doneCount").asInt()).isEqualTo(1);
+        assertThat(run.path("errors").toString()).isEqualTo("[]");
+        assertThat(rechecked().path("by").asString()).isEqualTo("run");
+        assertThat(dsl.select(DOCUMENT_PROPERTY_SOURCES.SOURCE).from(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001"))
+                .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("title")).fetch()).hasSize(1);
+    }
+
+    @Test
+    void bulkRecheckUsesCompleteMirrorsFallsBackForPartialMirrorsAndSkipsOutOfReach() {
+        reset.reset("l67-recheck", true);
+        Caller caller = new Caller("00000001-0000-7000-8000-000000000008", null, null);
+        List<MirrorTarget> reachable = new ArrayList<>();
+        MirrorTarget outOfReach = null;
+        Set<String> seen = new LinkedHashSet<>();
+        var candidates = dsl.select(DOCUMENTS.ID, ITERATIONS.ID, DOCUMENTS.CATALOG_ID,
+                        DOCUMENTS.TITLE, DOCUMENTS.TYPE)
+                .from(ITERATIONS).join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
+                .where(ITERATIONS.PROGRESS.notIn("Published", "Cancelled"))
+                .orderBy(DOCUMENTS.ID, ITERATIONS.ATTEMPT.desc()).fetch();
+        for (var candidate : candidates) {
+            String documentId = candidate.get(DOCUMENTS.ID);
+            if (!seen.add(documentId)) {
+                continue;
+            }
+            String instanceId = catalogSourceInstance(documentId);
+            if (instanceId == null) continue;
+            Map<String, Object> record = new java.util.LinkedHashMap<>();
+            record.put("catalogId", candidate.get(DOCUMENTS.CATALOG_ID));
+            record.put("title", candidate.get(DOCUMENTS.TITLE));
+            record.put("type", candidate.get(DOCUMENTS.TYPE));
+            record.put("units", List.of());
+            record.put("shelfMarks", Map.of());
+            record.put("identifiers", List.of());
+            record.put("barcodes", Map.of());
+            MirrorTarget target = new MirrorTarget(documentId, candidate.get(ITERATIONS.ID), instanceId,
+                    JSONB.valueOf(json.writeValueAsString(record)));
+            if (access.actionableIteration(caller, target.iterationId(), IterationCodes.RECHECK).refusal() == null) {
+                reachable.add(target);
+            } else if (outOfReach == null) {
+                outOfReach = target;
+            }
+        }
+        assertThat(reachable).hasSizeGreaterThanOrEqualTo(2);
+        assertThat(outOfReach).isNotNull();
+        MirrorTarget full = reachable.get(0);
+        MirrorTarget partial = reachable.get(1);
+        insertMirror(full, "777");
+        insertMirror(partial, null);
+        insertMirror(outOfReach, "555");
+        var completeRecord = (tools.jackson.databind.node.ObjectNode) json.readTree(full.record().data());
+        completeRecord.put("pageCount", "777");
+        completeRecord.put("title", "Complete mirror title");
+        dsl.update(CATALOG_MIRROR).set(CATALOG_MIRROR.RECORD,
+                        JSONB.valueOf(json.writeValueAsString(completeRecord)))
+                .where(CATALOG_MIRROR.INSTANCE_ID.eq(full.instanceId()))
+                .and(CATALOG_MIRROR.CATALOG_ID.eq(dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
+                        .where(DOCUMENTS.ID.eq(full.documentId())).fetchOne(0, String.class))).execute();
+        var partialRecord = (tools.jackson.databind.node.ObjectNode) json.readTree(partial.record().data());
+        partialRecord.remove("pageCount");
+        dsl.update(CATALOG_MIRROR).set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(partialRecord)))
+                .where(CATALOG_MIRROR.INSTANCE_ID.eq(partial.instanceId()))
+                .and(CATALOG_MIRROR.CATALOG_ID.eq(dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
+                        .where(DOCUMENTS.ID.eq(partial.documentId())).fetchOne(0, String.class))).execute();
+
+        String cookie = session(caller.userId());
+        var started = client.post().uri("/api/documents/recheck-run").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", List.of(full.documentId(), partial.documentId(), outOfReach.documentId()), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(started.path("count").asInt()).isEqualTo(2);
+        assertThat(started.path("skipped").asInt()).isEqualTo(1);
+        String runId = started.path("runId").asString();
+        client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
+        var run = client.get().uri("/api/tasks/" + runId).header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(run.path("run").path("itemCount").asInt()).isEqualTo(2);
+        assertThat(run.path("run").path("doneCount").asInt()).isEqualTo(2);
+        assertThat(run.path("errors")).isEmpty();
+        assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(full.documentId()))
+                .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Complete mirror title");
+        for (MirrorTarget target : List.of(full, partial)) {
+            var event = dsl.select(EVENTS.DATA).from(EVENTS).where(EVENTS.SUBJECT_ID.eq(target.iterationId()))
+                    .and(EVENTS.CODE.eq("iteration.rechecked")).fetchOne(EVENTS.DATA);
+            assertThat(json.readTree(event.data()).path("by").asString()).isEqualTo("run");
+        }
+        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS)
+                .where(EVENTS.SUBJECT_ID.eq(outOfReach.iterationId()))
+                .and(EVENTS.CODE.eq("iteration.rechecked")))).isFalse();
+    }
+
+    @Test
+    void aBulkRecheckRunCanBeCancelledBeforeItsFirstItem() {
+        reset.reset("l67-recheck", true);
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        var started = client.post().uri("/api/documents/recheck-run").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", List.of("00000016-0000-7000-8000-000000000001"), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        String runId = started.path("runId").asString();
+        client.post().uri("/api/tasks/" + runId + "/cancel").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
+                .expectBody().jsonPath("$.state").isEqualTo("Cancelled");
+        var run = client.get().uri("/api/tasks/" + runId).header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(run.path("run").path("state").asString()).isEqualTo("Cancelled");
+        assertThat(run.path("run").path("doneCount").asInt()).isZero();
+        assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS)
+                .where(EVENTS.SUBJECT_ID.eq("00000018-0000-7000-8000-000000000001"))
+                .and(EVENTS.CODE.eq("iteration.rechecked")))).isFalse();
+    }
+
+    @Test
     void aCatalogRunNamesItsCause() {
         reset.reset("l67-unchanged", true);
         String cookie = session("00000001-0000-7000-8000-000000000003");
@@ -140,6 +279,43 @@ class IterationRecheckTests {
         assertThat(event).isNotNull();
         return json.readTree(event.data());
     }
+
+    private String catalogSourceInstance(String documentId) {
+        return dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId))
+                .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("title")).fetch().stream()
+                .map(row -> json.readTree(row.getSource().data()))
+                .filter(source -> "plugin".equals(source.path("kind").asString()))
+                .map(source -> source.path("instanceId").asString())
+                .filter(instanceId -> dsl.fetchExists(dsl.selectOne().from(PLUGIN_INSTANCES)
+                        .join(PLUGIN_IMPLEMENTATIONS).on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
+                        .where(PLUGIN_INSTANCES.ID.eq(instanceId)).and(PLUGIN_INSTANCES.IS_ENABLED.isTrue())
+                        .and(PLUGIN_IMPLEMENTATIONS.KIND.eq("CatalogAdapter"))))
+                .findFirst().orElse(null);
+    }
+
+    private void insertMirror(MirrorTarget target, String pageCount) {
+        var record = (tools.jackson.databind.node.ObjectNode) json.readTree(target.record().data());
+        if (pageCount != null) record.put("pageCount", pageCount);
+        dsl.insertInto(CATALOG_MIRROR)
+                .set(CATALOG_MIRROR.INSTANCE_ID, target.instanceId())
+                .set(CATALOG_MIRROR.CATALOG_ID, dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
+                        .where(DOCUMENTS.ID.eq(target.documentId())).fetchOne(0, String.class))
+                .set(CATALOG_MIRROR.TITLE, record.path("title").asString())
+                .set(CATALOG_MIRROR.TYPE, record.path("type").asString())
+                .set(CATALOG_MIRROR.UNITS, JSONB.valueOf("[]"))
+                .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(record)))
+                .set(CATALOG_MIRROR.FETCHED_AT, OffsetDateTime.parse("2026-12-01T10:00:00Z"))
+                .set(CATALOG_MIRROR.POSITION, 0)
+                .onDuplicateKeyUpdate()
+                .set(CATALOG_MIRROR.TITLE, record.path("title").asString())
+                .set(CATALOG_MIRROR.TYPE, record.path("type").asString())
+                .set(CATALOG_MIRROR.UNITS, JSONB.valueOf("[]"))
+                .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(record)))
+                .set(CATALOG_MIRROR.FETCHED_AT, OffsetDateTime.parse("2026-12-01T10:00:00Z")).execute();
+    }
+
+    private record MirrorTarget(String documentId, String iterationId, String instanceId, JSONB record) {}
 
     private String session(String userId) {
         return client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)

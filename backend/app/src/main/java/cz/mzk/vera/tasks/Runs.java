@@ -58,6 +58,16 @@ public class Runs {
                 List.of(), targets);
     }
 
+    @Transactional
+    public String startRecheck(String startedBy, Map<String, Object> from, List<RunSets.Target> targets) {
+        from = RunSources.machine(from);
+        Map<String, Object> trigger = new LinkedHashMap<>();
+        trigger.put("kind", "manual");
+        trigger.put("from", from);
+        return start(RunTitles.of("recheck", Map.of(), json), null, "recheck", trigger,
+                startedBy, null, targets, List.of());
+    }
+
     private String start(String what, String instanceId, String coreName,
             Map<String, Object> trigger, String startedBy, String rerunOf,
             List<RunSets.Target> targets, List<RunSets.PlacementTarget> placementTargets) {

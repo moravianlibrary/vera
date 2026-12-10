@@ -152,6 +152,10 @@ category ([SCOPE-custody-category](scopes.md#scope-custody-category)).
 |---|---|---|---|---|
 | `ACT-reclassify` | *Reclassify — category, priority…* | `iteration.classify` | not scanned yet (409); a leaf category (422); something changed (422) | log *Reclassified*; outside the person's custody it is handed over; hook `iteration.reclassified` |
 | `ACT-recheck` | *Recheck* | `iteration.recheck` | any time, after the scan too | the record is read from the catalog again, its title, material type and shelf mark recorded with the recheck's time ([DOC-property-predefined](../model/documents.md#doc-property-predefined)), and the checks rerun; defects no longer found are gone; log *Rechecked*; hook `document.property_changed` per catalog value that changed |
+
+On a selection of Documents, *Recheck…* starts a task over the selected documents, or all matching
+the current filter. It fixes the iterations at start; iterations outside the caller's reach are
+skipped and counted. Each item reads the record and reruns the same checks as *Recheck*.
 | `ACT-relink` | *Relink…*, on the document's drawer | `iteration.recheck`, at the current iteration's category, or any for a document with no iteration | a catalog id the catalog adapter reads (422); not the document's own (422); not another document's in VERA (409) | the document linked to that record ([DOC-relink](../model/documents.md#doc-relink)), then a recheck; `document.relinked`, and `document.property_changed` per catalog value that changed |
 | `ACT-page-count` | *Enter page count…* | `iteration.recheck` | not scanned (409) | a manual page count above every other source, then a recheck; log *Page count entered* |
 | `ACT-cancel` | *Cancel…* | `iteration.cancel` | not cancelled and not scanned (409) | held where it is with the two texts; taken off its list; log *Cancelled*; hook `iteration.cancelled` |

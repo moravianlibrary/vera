@@ -555,5 +555,9 @@
   "selection.add": "Přidat",
   "selection.takeable": "{{count}} z {{total}}",
   "selection.enterProperty": "Zadat vlastnost",
-  "selection.propertyNeedsPicks": "Vlastnost se zadává vybraným dokumentům, ne všem odpovídajícím."
+  "selection.propertyNeedsPicks": "Vlastnost se zadává vybraným dokumentům, ne všem odpovídajícím.",
+  "selection.recheck": "Znovu zkontrolovat…",
+  "selection.recheckTitle": "Znovu zkontrolovat dokumenty?",
+  "selection.recheckDescription": "Dokumenty: {{count}}. Kontrola poběží jako úloha. Dokumenty mimo váš dosah budou přeskočeny.",
+  "selection.recheckConfirm": "Spustit kontrolu"
 }

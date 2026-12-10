@@ -76,6 +76,15 @@ export const recheckResultSchema = z.object({
 
 export type RecheckResult = z.infer<typeof recheckResultSchema>;
 
+export const bulkRecheckSchema = z.object({ ids: z.array(idValueSchema), query: z.string() }).strict();
+export const bulkRecheckResultSchema = z.object({
+  runId: idValueSchema,
+  count: z.int32().nonnegative(),
+  skipped: z.int32().nonnegative(),
+});
+export type BulkRecheck = z.infer<typeof bulkRecheckSchema>;
+export type BulkRecheckResult = z.infer<typeof bulkRecheckResultSchema>;
+
 // ---------------------------------------------------------------- cancel
 
 // Held at the gate rather than moved; every asker reads why (STAT-gates).

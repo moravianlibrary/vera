@@ -83,6 +83,8 @@ import {
 import {
   cancellationRequestSchema,
   cancellationResultSchema,
+  bulkRecheckResultSchema,
+  bulkRecheckSchema,
   overruleSchema,
   pageCountSchema,
   publicationResultSchema,
@@ -345,6 +347,14 @@ export const endpoints = {
     ),
     propertyFilters: true,
     response: documentPageSchema,
+    codes: [],
+  }),
+  documentRecheckRun: spec({
+    method: "POST",
+    path: apiRoutes.documentRecheckRun,
+    summary: "Starts a recheck task for selected or matching documents.",
+    body: bulkRecheckSchema,
+    response: bulkRecheckResultSchema,
     codes: [],
   }),
   documentDetail: spec({

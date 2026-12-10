@@ -1,6 +1,7 @@
 package cz.mzk.vera.iterations;
 
 import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PAGE_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
@@ -271,20 +272,31 @@ public class IterationReviewCommands {
         if (found.refusal() != null) {
             return found.refusal();
         }
-        String documentId = found.value().iteration().getDocumentId();
+        RecheckAnswer answer = performRecheck(caller, found.value().iteration().getDocumentId(), id, false);
+        return ActResult.ok(answer.body());
+    }
+
+    @Transactional
+    public void recheckFromRun(String id) {
+        IterationsRecord iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq(id)).fetchOne();
+        if (iteration == null) throw new IllegalStateException("The iteration no longer exists");
+        performRecheck(null, iteration.getDocumentId(), id, true);
+    }
+
+    private RecheckAnswer performRecheck(Caller caller, String documentId, String id, boolean preferMirror) {
         DocumentIteration current = load(documentId, id);
         DocumentsRecord before = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
-        refreshCatalogReading(documentId);
+        refreshCatalogReading(documentId, preferMirror);
         refreshPropertySources(current);
         IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                 IterationChecks.Run.RECHECK);
         int gone = current.iteration().defects().size() - result.defects().size();
         RecheckAnswer answer = applyRecheck(caller, current, result, EventCode.ITERATION_RECHECKED,
-                Map.of("by", "act", "found", result.defects().size(), "gone", gone,
+                Map.of("by", caller == null ? "run" : "act", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, caller)),
                 null);
         states.recompute(dsl, documentId);
-        return ActResult.ok(answer.body());
+        return answer;
     }
 
     @Transactional
@@ -467,6 +479,10 @@ public class IterationReviewCommands {
 
     // DOC-property-predefined: the stored reading identifies the adapter, never a fixed instance id.
     private CatalogReading readCatalog(String documentId) {
+        return readCatalog(documentId, false);
+    }
+
+    private CatalogReading readCatalog(String documentId, boolean preferMirror) {
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
         for (DocumentPropertySourcesRecord row : dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
                 .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId))
@@ -480,6 +496,25 @@ public class IterationReviewCommands {
                 continue;
             }
             String catalogId = document.getCatalogId();
+            if (preferMirror) {
+                var mirror = dsl.selectFrom(CATALOG_MIRROR)
+                        .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId))
+                        .and(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).fetchOne();
+                if (mirror != null) {
+                    JsonNode record = json.readTree(mirror.getRecord().data());
+                    // Older Aleph mirrors predate pageCount; never apply an incomplete reading.
+                    if (record.has("pageCount")) {
+                        Map<String, Object> fields = json.convertValue(record,
+                                json.getTypeFactory().constructMapType(Map.class, String.class, Object.class));
+                        JsonNode rawUnits = mirror.getUnits() == null ? null : json.readTree(mirror.getUnits().data());
+                        List<String> units = rawUnits == null || rawUnits.isNull() ? null
+                                : json.convertValue(rawUnits, json.getTypeFactory().constructCollectionType(List.class, String.class));
+                        ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.getType(),
+                                mirror.getFetchedAt().toInstant());
+                        return new CatalogReading(source, row.getTier(), answer);
+                    }
+                }
+            }
             PluginOutcome<ReadAnswer> outcome = outsideTransaction.execute(status -> pluginCalls.call(
                     instanceId, CatalogAdapter.class, "read",
                     (plugin, context) -> plugin.read(context, new ReadInput(catalogId))));
@@ -493,7 +528,11 @@ public class IterationReviewCommands {
     }
 
     private void refreshCatalogReading(String documentId) {
-        applyCatalogReading(documentId, readCatalog(documentId));
+        refreshCatalogReading(documentId, false);
+    }
+
+    private void refreshCatalogReading(String documentId, boolean preferMirror) {
+        applyCatalogReading(documentId, readCatalog(documentId, preferMirror));
     }
 
     private void applyCatalogReading(String documentId, CatalogReading reading) {
@@ -515,7 +554,7 @@ public class IterationReviewCommands {
             }
         }
         values.put("shelf_mark", shelfMark);
-        OffsetDateTime at = now();
+        OffsetDateTime at = answer.readAt() == null ? now() : answer.readAt().atOffset(ZoneOffset.UTC);
         int keyPosition = dsl.selectCount().from(DOCUMENT_PROPERTY_SOURCES)
                 .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId)).fetchOne(0, int.class);
         // A key the catalog gave no value for keeps the reading VERA holds.

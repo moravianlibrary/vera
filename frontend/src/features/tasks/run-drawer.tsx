@@ -19,7 +19,13 @@ import { RunProgress } from "@/components/visualizations/run-progress";
 import { pluginInstanceHrefOf } from "@/features/plugins/plugins-view";
 import type { NameOf } from "@/features/tasks/run-parts";
 import { starterOf } from "@/features/tasks/run-parts";
-import { placeName, repeatNameOf, timeLeftText, tookText } from "@/features/tasks/task-words";
+import {
+  placeName,
+  repeatNameOf,
+  runSourceText,
+  timeLeftText,
+  tookText,
+} from "@/features/tasks/task-words";
 import { i18n } from "@/i18n";
 import { cadenceText } from "@/lib/format-cadence";
 import { agoText, clockTimeOf, dayAndTimeOf } from "@/lib/format-moment";
@@ -223,7 +229,7 @@ function PluginFact({ detail, canSeePlugins }: { detail: RunDetail; canSeePlugin
   if (source.kind === "core") {
     return (
       <>
-        {source.name}{" "}
+        {runSourceText(source.name)}{" "}
         <span className="text-muted-foreground">· {i18n.t("tasks:runDrawer.core")}</span>
       </>
     );

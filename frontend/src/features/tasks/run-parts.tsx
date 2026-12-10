@@ -15,6 +15,7 @@ import { RunProgress } from "@/components/visualizations/run-progress";
 import {
   placeName,
   repeatNameOf,
+  runSourceText,
   runTitleText,
   timeLeftText,
   tookText,
@@ -32,7 +33,7 @@ export function starterOf(run: Run, nameOf: NameOf): string {
 }
 
 export function sourceOf(run: Run): string {
-  return run.source.kind === "plugin" ? run.source.instance.name : run.source.name;
+  return run.source.kind === "plugin" ? run.source.instance.name : runSourceText(run.source.name);
 }
 
 // What started it, in a word, and under it the detail: the cadence, or where a person started it.

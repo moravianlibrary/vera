@@ -20,6 +20,7 @@ public final class RunTitles {
         return switch (kind) {
             case "manual" -> name + " — run by hand";
             case "placing" -> "Placing open proposals again";
+            case "recheck" -> "Rechecking documents";
             default -> name;
         };
     }

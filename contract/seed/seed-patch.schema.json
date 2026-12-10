@@ -6857,7 +6857,7 @@
                         "properties": {
                           "by": {
                             "type": "string",
-                            "enum": ["act", "catalog_change"]
+                            "enum": ["act", "catalog_change", "run"]
                           },
                           "found": {
                             "type": "integer",

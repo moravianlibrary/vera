@@ -46,6 +46,7 @@ export const apiRoutes = {
   listReading: "/digitization-lists/reading",
   batches: "/batches",
   documents: "/documents",
+  documentRecheckRun: "/documents/recheck-run",
   iterations: "/iterations",
   watchlists: "/watchlists",
   // Who an audience would reach, before a watchlist is shared with it.

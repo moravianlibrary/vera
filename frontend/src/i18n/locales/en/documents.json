@@ -475,5 +475,9 @@
   "selection.add": "Add",
   "selection.takeable": "{{count}} of {{total}}",
   "selection.enterProperty": "Enter a property",
-  "selection.propertyNeedsPicks": "A property is entered on picked documents, not on all matching."
+  "selection.propertyNeedsPicks": "A property is entered on picked documents, not on all matching.",
+  "selection.recheck": "Recheck…",
+  "selection.recheckTitle": "Recheck documents?",
+  "selection.recheckDescription": "{{count}} documents will be rechecked as a task. Documents outside your reach will be skipped.",
+  "selection.recheckConfirm": "Start recheck"
 }

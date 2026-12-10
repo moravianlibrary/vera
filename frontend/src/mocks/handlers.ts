@@ -1741,6 +1741,22 @@ export function createHandlers(profile: MockUserProfile) {
       return HttpResponse.json(page);
     }),
 
+    http.post(route(`${apiRoutes.documents}/recheck-run`), async ({ request }) => {
+      const session = currentSession();
+      if (!hasPermission(session, "iteration.recheck")) {
+        return problemResponse({ status: 403, message: "You may not recheck iterations" });
+      }
+      const body = (await request.json()) as { ids?: string[]; query?: string };
+      const matches = queryDocuments(
+        session,
+        parseDocumentSearchParams(new URLSearchParams(body.query ?? "")),
+        { cursor: null, limit: 1 },
+        null,
+      );
+      const count = body.ids !== undefined && body.ids.length > 0 ? body.ids.length : matches.total;
+      return HttpResponse.json({ runId: newId(), count, skipped: 0 });
+    }),
+
     http.get(route(`${apiRoutes.documents}/:documentId`), ({ params, request }) => {
       const session = currentSession();
       const isMy = new URL(request.url).searchParams.get("perspective") === "my";

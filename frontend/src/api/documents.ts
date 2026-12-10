@@ -18,8 +18,8 @@ import {
   toDocumentSearchParams,
   writeDocumentSort,
 } from "@vera/contract/documents";
-import type { RecheckResult } from "@vera/contract/iterations";
-import { recheckResultSchema } from "@vera/contract/iterations";
+import type { BulkRecheckResult, RecheckResult } from "@vera/contract/iterations";
+import { bulkRecheckResultSchema, recheckResultSchema } from "@vera/contract/iterations";
 import { apiRoutes, documentRelinkRoute, documentRoute } from "@vera/contract/routes";
 import { findJson, getJson, postJson } from "@/api/http";
 
@@ -72,4 +72,11 @@ export async function relinkDocument(
 ): Promise<RecheckResult | null> {
   // ACT-relink: send the catalog ID and validate the follow-up check result.
   return postJson(documentRelinkRoute(documentId), { catalogId }, recheckResultSchema.nullable());
+}
+
+export async function startBulkRecheck(
+  ids: readonly string[],
+  query: string,
+): Promise<BulkRecheckResult> {
+  return postJson(`/api${apiRoutes.documentRecheckRun}`, { ids, query }, bulkRecheckResultSchema);
 }

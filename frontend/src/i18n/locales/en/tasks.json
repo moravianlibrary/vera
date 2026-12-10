@@ -42,6 +42,8 @@
   "runParts.scheduleTitle": "{{name}}",
   "runParts.exportTitle": "{{name}}",
   "runParts.placingTitle": "Placing open proposals again",
+  "runParts.recheckTitle": "Rechecking documents",
+  "runParts.recheckSource": "VERA recheck",
   "runParts.otherTitle": "{{name}}",
   "runParts.openRun": "Open the run",
   "runParts.nothingChanged": "nothing changed",

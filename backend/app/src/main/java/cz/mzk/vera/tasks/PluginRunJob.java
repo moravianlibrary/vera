@@ -70,6 +70,21 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
         }
         String instanceId = run.get(RUNS.INSTANCE_ID);
         String coreName = run.get(RUNS.CORE_NAME);
+        if (instanceId == null && "recheck".equals(coreName)) {
+            RunKind kind = findKind("recheck", coreName);
+            List<RunKind.Target> targets = dsl.select(RUN_TARGETS.POSITION, RUN_TARGETS.DOCUMENT_ID,
+                            RUN_TARGETS.ITERATION_ID, DOCUMENTS.CATALOG_ID, DOCUMENTS.TITLE,
+                            DOCUMENTS.TYPE, DOCUMENTS.SHELF_MARK)
+                    .from(RUN_TARGETS).join(DOCUMENTS).on(DOCUMENTS.ID.eq(RUN_TARGETS.DOCUMENT_ID))
+                    .where(RUN_TARGETS.RUN_ID.eq(runId)).and(RUN_TARGETS.POSITION.ge(offset))
+                    .orderBy(RUN_TARGETS.POSITION).limit(CHUNK_SIZE)
+                    .fetch(row -> new RunKind.Target(row.get(RUN_TARGETS.POSITION), row.get(RUN_TARGETS.DOCUMENT_ID),
+                            null, row.get(RUN_TARGETS.ITERATION_ID), row.get(DOCUMENTS.CATALOG_ID),
+                            row.get(DOCUMENTS.TITLE), row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK)));
+            RunKind.Context context = new RunKind.Context(runId, offset, null, null, "recheck", coreName,
+                    null, targets, List.of());
+            return new Chunk(runId, offset, kind, context, kind.call(context), false, false);
+        }
         if (instanceId == null && "VERA".equals(coreName)) {
             RunKind kind = findKind("Custody", coreName);
             List<RunKind.PlacementTarget> targets = dsl.select(RUN_TARGETS.POSITION, RUN_TARGETS.REQUEST_ID)

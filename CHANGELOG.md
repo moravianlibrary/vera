@@ -16,6 +16,8 @@ All notable changes to this project are documented here.
   hold documents in Validations. Validator defects can link to the comparator record, and
   administrators can choose which validators to include.
 
+- Documents can be rechecked in bulk as a cancellable task, using complete held catalog mirror records when available. Existing Aleph mirrors fill page counts as records change or after a reset.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

@@ -226,6 +226,25 @@ class AlephOaiCatalogAdapterTests {
     }
 
     @Test
+    void syncKeepsPageCountFromTheSameThreeHundredSubfieldAsRead() {
+        FakeHttp http = new FakeHttp(recorded, null);
+        String marc = "<record xmlns=\"http://www.loc.gov/MARC21/slim\">"
+                + "<leader>00000nam a2200000 i 4500</leader>"
+                + "<controlfield tag=\"008\">230101s2023    xxu                 eng  </controlfield>"
+                + "<datafield tag=\"245\"><subfield code=\"a\">A title</subfield></datafield>"
+                + "<datafield tag=\"300\"><subfield code=\"a\">123 p. : ill.</subfield></datafield>"
+                + "</record>";
+        http.pages = List.of(listRecords("<record><header><identifier>oai:aleph.mzk.cz:MZK01-000000123</identifier>"
+                + "<datestamp>2026-12-01T10:00:00Z</datestamp></header><metadata>" + marc
+                + "</metadata></record>", ""));
+
+        var sync = adapter.sync(context(http), new SyncInput("from:2026-11-30T00:00:00Z"));
+
+        assertThat(sync.keep()).hasSize(1);
+        assertThat(sync.keep().getFirst().record()).containsEntry("pageCount", "123");
+    }
+
+    @Test
     void theLastPageOfAPassDropsDeletedRecordsAndGoesOnFromTheNewestDatestamp() {
         FakeHttp http = new FakeHttp(recorded, null);
         http.pages = List.of(listRecords(

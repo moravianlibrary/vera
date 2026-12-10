@@ -41,9 +41,15 @@ export function runTitleText(what: Run["what"]): string {
       return i18n.t("tasks:runParts.exportTitle", { name });
     case "placing":
       return i18n.t("tasks:runParts.placingTitle");
+    case "recheck":
+      return i18n.t("tasks:runParts.recheckTitle");
     case "other":
       return i18n.t("tasks:runParts.otherTitle", { name });
   }
+}
+
+export function runSourceText(name: string): string {
+  return name === "recheck" ? i18n.t("tasks:runParts.recheckSource") : name;
 }
 
 export function placeName(from: RunFrom): string {

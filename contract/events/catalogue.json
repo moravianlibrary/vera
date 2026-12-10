@@ -1194,7 +1194,8 @@
           "type": "string",
           "enum": [
             "act",
-            "catalog_change"
+            "catalog_change",
+            "run"
           ]
         },
         "found": {

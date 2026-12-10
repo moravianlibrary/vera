@@ -718,7 +718,7 @@ export const historyDataSchemas = {
   "iteration.ingested": empty,
   "iteration.ingest_failed": z.object({ attempt: count, error: z.string().nullable() }),
   "iteration.rechecked": z.object({
-    by: z.enum(["act", "catalog_change"]),
+    by: z.enum(["act", "catalog_change", "run"]),
     found: count,
     gone: count,
     changed: z.array(z.object({ key: z.string(), previous: z.unknown(), value: z.unknown() })),

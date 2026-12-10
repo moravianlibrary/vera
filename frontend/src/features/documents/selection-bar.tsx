@@ -6,9 +6,12 @@
 import type { DocumentQuery, DocumentSort } from "@vera/contract/documents";
 import { toDocumentSearchParams, writeDocumentSort } from "@vera/contract/documents";
 import type { Session } from "@vera/domain/entities";
+import { hasPermission } from "@vera/domain/permissions";
 import { ChevronDown, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { startBulkRecheck } from "@/api/documents";
+import { DialogShell } from "@/components/dialogs/dialog-shell";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -25,6 +28,9 @@ import { ListIntakeItems } from "@/features/documents/list-intake-actions";
 import { ExportActions, ExportSubmenu } from "@/features/exports/export-actions";
 import type { BulkPropertyEntryState } from "@/features/properties/bulk-property-entry";
 import { propertyNameOf } from "@/features/properties/property-names";
+import { taskInvalidations } from "@/features/tasks/use-tasks-query";
+import type { Refusal } from "@/hooks/use-action-mutation";
+import { useActionMutation } from "@/hooks/use-action-mutation";
 
 export function SelectionBar({
   session,
@@ -43,8 +49,15 @@ export function SelectionBar({
 }) {
   const { t } = useTranslation("documents");
   const [allMatching, setAllMatching] = useState(false);
+  const [recheckOpen, setRecheckOpen] = useState(false);
+  const [recheckRefusal, setRecheckRefusal] = useState<Refusal | null>(null);
   const { pickedIds } = bulk;
   const filter = toDocumentSearchParams(query).toString();
+  const recheck = useActionMutation({
+    call: () => startBulkRecheck(allMatching ? [] : [...(pickedIds ?? [])], filter),
+    invalidates: taskInvalidations,
+    act: "iteration.recheck",
+  });
   const exportParams = toDocumentSearchParams(query);
   writeDocumentSort(exportParams, sort as DocumentSort);
   const exportQuery = exportParams.toString();
@@ -127,6 +140,11 @@ export function SelectionBar({
               </DropdownMenuSubContent>
             </DropdownMenuSub>
           )}
+          {hasPermission(session, "iteration.recheck") && (
+            <DropdownMenuItem onSelect={() => setRecheckOpen(true)}>
+              {t("selection.recheck")}
+            </DropdownMenuItem>
+          )}
           <ExportSubmenu
             session={session}
             source={
@@ -143,6 +161,31 @@ export function SelectionBar({
           )}
         </DropdownMenuContent>
       </DropdownMenu>
+      <DialogShell
+        isOpen={recheckOpen}
+        onClose={() => setRecheckOpen(false)}
+        title={t("selection.recheckTitle")}
+        description={t("selection.recheckDescription", { count })}
+        primary={{
+          label: t("selection.recheckConfirm"),
+          isPending: recheck.isPending,
+          isDisabled: recheck.isPending,
+          onSelect: () => {
+            void recheck.run(undefined).then((result) => {
+              if (result.isDone) {
+                setRecheckOpen(false);
+                setRecheckRefusal(null);
+                bulk.stop();
+              } else {
+                setRecheckRefusal(result.refusal);
+              }
+            });
+          },
+        }}
+        refusal={recheckRefusal}
+      >
+        <p>{t("selection.recheckDescription", { count })}</p>
+      </DialogShell>
     </div>
   );
 }

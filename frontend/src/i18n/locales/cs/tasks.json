@@ -42,6 +42,8 @@
   "runParts.scheduleTitle": "{{name}}",
   "runParts.exportTitle": "{{name}}",
   "runParts.placingTitle": "Opětovné umístění otevřených návrhů",
+  "runParts.recheckTitle": "Opětovná kontrola dokumentů",
+  "runParts.recheckSource": "Kontrola VERA",
   "runParts.otherTitle": "{{name}}",
   "runParts.openRun": "Otevřít běh",
   "runParts.nothingChanged": "nic se nezměnilo",

@@ -159,7 +159,7 @@ export const runSourceSchema = z.discriminatedUnion("kind", [
 export type RunSource = z.infer<typeof runSourceSchema>;
 
 export const runTitleSchema = z.object({
-  kind: z.enum(["manual", "schedule", "export", "placing", "other"]),
+  kind: z.enum(["manual", "schedule", "export", "placing", "recheck", "other"]),
   names: z.record(z.string(), z.string()),
 });
 export type RunTitle = z.infer<typeof runTitleSchema>;
