@@ -40,6 +40,7 @@ export interface StoredRun {
   readonly errors: readonly StoredRunError[];
   // What it changes, shown once it has finished.
   readonly changes: readonly Place[];
+  readonly mirror?: { readonly stored: number; readonly dropped: number } | null;
   readonly failure: string | null;
   readonly note: string | null;
   readonly cancelledBy: string | null;

@@ -205,6 +205,10 @@ public class CatalogRunKind implements RunKind {
             }
             replacements = answer.replaced();
             replacementUnits.putAll(result.units());
+            tx.update(RUNS)
+                    .set(RUNS.MIRROR_STORED, coalesce(RUNS.MIRROR_STORED, 0).add(answer.keep().size()))
+                    .set(RUNS.MIRROR_DROPPED, coalesce(RUNS.MIRROR_DROPPED, 0).add(droppedIds.size()))
+                    .where(RUNS.ID.eq(context.runId())).execute();
         } else {
             ChangesPage result = (ChangesPage) page.answer();
             ChangesAnswer answer = result.answer();

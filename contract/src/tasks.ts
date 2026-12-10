@@ -200,6 +200,7 @@ export const runSchema = z.object({
   secondsLeft: count.nullable(),
   // Each with the page that shows it; null while it runs.
   changes: z.array(placeSchema).nullable(),
+  mirror: z.object({ stored: count, dropped: count }).nullable(),
   // What stopped a failed run.
   failure: z.string().nullable(),
   // Why it was skipped, or where a cancelled one stopped.

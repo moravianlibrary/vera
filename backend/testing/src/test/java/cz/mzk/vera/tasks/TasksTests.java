@@ -30,6 +30,8 @@ import org.springframework.test.web.servlet.client.RestTestClient;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
@@ -285,6 +287,7 @@ class TasksTests {
 
     @Test
     void catalogSyncKeepsPagesRechecksHeldDocumentsResumesAndDoesNotAdvanceOnFailure() throws Exception {
+        useThreeCatalogRecords();
         declareOperation("00000010-0000-7000-8000-000000000001", "sync");
         fakeRecords.failCatalogPage("00000010-0000-7000-8000-000000000001", 1);
         String firstRun = startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog sync");
@@ -296,6 +299,9 @@ class TasksTests {
                 .isGreaterThan(0);
         JsonNode failed = finishRun(firstRun);
         assertThat(failed.path("run").path("state").asString()).isEqualTo("Failed");
+        assertThat(failed.path("run").path("mirror").path("stored").asInt()).isEqualTo(2);
+        assertThat(jdbc.queryForObject("SELECT mirror_stored FROM runs WHERE id=?", Integer.class, firstRun))
+                .isEqualTo(2);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_kind='iteration' "
                 + "AND subject_id='00000018-0000-7000-8000-000000000008' AND code='iteration.rechecked'", Integer.class)).isGreaterThan(0);
         assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id='00000010-0000-7000-8000-000000000001' "
@@ -307,6 +313,17 @@ class TasksTests {
         assertThat(done.path("run").path("state").asString()).isEqualTo("Done");
         assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001'", Integer.class))
                 .isGreaterThan(2);
+        assertThat(done.path("run").path("mirror").path("stored").asInt()).isEqualTo(1);
+    }
+
+    @Test
+    void catalogSyncCountsKeptAndDroppedRecordsAcrossPages() throws Exception {
+        useThreeCatalogRecords();
+        declareOperation("00000010-0000-7000-8000-000000000001", "sync");
+        String runId = startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog sync");
+        JsonNode done = finishRun(runId);
+        assertThat(done.path("run").path("mirror").path("stored").asInt()).isEqualTo(3);
+        assertThat(done.path("run").path("mirror").path("dropped").asInt()).isZero();
     }
 
     @Test
@@ -537,6 +554,16 @@ class TasksTests {
         return runs.start(what, instanceId, null,
                 Map.of("kind", "manual", "from", Map.of("label", "Plugins", "path", "/plugins")),
                 "00000001-0000-7000-8000-000000000003", null);
+    }
+
+    private void useThreeCatalogRecords() throws Exception {
+        JsonNode seed = mapper.readTree(Path.of("../../seeds/base.json").toFile());
+        ObjectNode fakes = (ObjectNode) seed.path("fakes");
+        ArrayNode records = (ArrayNode) fakes.path("catalogRecords");
+        while (records.size() > 3) {
+            records.remove(records.size() - 1);
+        }
+        fakeRecords.reset(seed);
     }
 
     private void declareOperation(String instanceId, String operation) {

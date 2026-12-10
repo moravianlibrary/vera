@@ -114,10 +114,20 @@ export function SectionTitle({ title, count }: { title: string; count?: number }
 
 // What the run changed, each linked to where it shows; or why there is nothing.
 export function RunResult({ run }: { run: Run }) {
+  const mirrorResult =
+    run.mirror === null
+      ? null
+      : i18n.t("tasks:runParts.mirrorStored", {
+          count: run.mirror.stored,
+          formatted: formatCount(run.mirror.stored),
+          dropped: formatCount(run.mirror.dropped),
+        });
   switch (run.state) {
     case "Failed":
-      return (
+      return mirrorResult === null ? (
         <span className="text-muted-foreground">{i18n.t("tasks:runParts.nothingChanged")}</span>
+      ) : (
+        <span>{mirrorResult}</span>
       );
     case "Skipped":
       return <span className="text-muted-foreground">{i18n.t("tasks:runParts.didNotRun")}</span>;
@@ -135,7 +145,10 @@ export function RunResult({ run }: { run: Run }) {
         <span className="text-muted-foreground">{i18n.t("tasks:runParts.shownWhenFinished")}</span>
       );
     default:
-      if (run.changes === null || run.changes.length === 0) {
+      if (
+        (run.changes === null || run.changes.length === 0) &&
+        (run.mirror === null || (run.mirror.stored === 0 && run.mirror.dropped === 0))
+      ) {
         return (
           <span className="text-muted-foreground">{i18n.t("tasks:runParts.nothingChanged")}</span>
         );
@@ -143,9 +156,10 @@ export function RunResult({ run }: { run: Run }) {
 
       return (
         <span>
-          {run.changes.map((change, index) => (
+          {mirrorResult}
+          {run.changes?.map((change, index) => (
             <span key={change.label}>
-              {index > 0 && " · "}
+              {(index > 0 || mirrorResult !== null) && " · "}
               <Link to={change.path} className="text-primary underline-offset-2 hover:underline">
                 {change.label}
               </Link>

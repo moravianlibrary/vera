@@ -111,6 +111,7 @@ export function publicRunOf(run: StoredRun, _now: Date): Run {
         ? Math.ceil(((run.itemCount - progress.doneCount) / pace) * 60 - 1e-9)
         : null,
     changes: isRunning ? null : hasFinishedItsWork(progress.state) ? [...run.changes] : [],
+    mirror: run.mirror ?? null,
     failure: run.failure,
     note: run.note,
     cancelledBy: run.cancelledBy,
@@ -503,6 +504,7 @@ export function startRun(start: RunStart): StoredRun {
     ending: null,
     errors: [],
     changes: [] satisfies Place[],
+    mirror: null,
     failure: null,
     note: null,
     cancelledBy: null,

@@ -240,6 +240,9 @@ public class TasksQueries {
                 ? (int) Math.ceil(((itemCount - done) / pace) * 60 - 1e-9) : null);
         result.put("changes", state.equals("Running") ? null
                 : Set.of("Done", "DoneWithErrors").contains(state) ? read(row.get(RUNS.CHANGES).data()) : List.of());
+        Integer mirrorStored = row.get(RUNS.MIRROR_STORED);
+        Integer mirrorDropped = row.get(RUNS.MIRROR_DROPPED);
+        result.put("mirror", mirrorStored == null ? null : Map.of("stored", mirrorStored, "dropped", mirrorDropped));
         result.put("failure", row.get(RUNS.FAILURE));
         result.put("note", row.get(RUNS.NOTE));
         result.put("cancelledBy", row.get(RUNS.CANCELLED_BY));

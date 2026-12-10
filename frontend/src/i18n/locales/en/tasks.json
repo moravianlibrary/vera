@@ -45,6 +45,8 @@
   "runParts.otherTitle": "{{name}}",
   "runParts.openRun": "Open the run",
   "runParts.nothingChanged": "nothing changed",
+  "runParts.mirrorStored_one": "stored {{formatted}} record in the mirror, {{dropped}} dropped",
+  "runParts.mirrorStored_other": "stored {{formatted}} records in the mirror, {{dropped}} dropped",
   "runParts.didNotRun": "did not run",
   "runParts.processed": "{{done}} of {{total}} processed",
   "runParts.shownWhenFinished": "shown when it finishes",
