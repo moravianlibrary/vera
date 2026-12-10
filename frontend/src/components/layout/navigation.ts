@@ -1,4 +1,4 @@
-// The sidebar entries, in [UI-pages] §1 order. An entry the session holds no grant for is
+// The sidebar entries, in [UI-flat-sidebar] order. An entry the session holds no grant for is
 // absent, never disabled. Holding a permission at any scope reveals the entry.
 
 import type { Session } from "@vera/domain/entities";

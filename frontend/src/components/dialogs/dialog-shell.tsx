@@ -1,11 +1,11 @@
-// The frame every dialog shares ([UI-pages] §6.1): the title, the body, a footer
+// The frame every dialog shares: the title, the body, a footer
 // with Cancel and the one primary button, and a server refusal said inline above it, keeping
 // what was typed. Once something is typed it closes only deliberately: Esc, the overlay, × and
-// Cancel ask "Discard changes?" first ([UI-pages] §1). Centred where there is room,
+// Cancel ask "Discard changes?" first. Centred where there is room,
 // a full-screen sheet on a phone (decided 2026-10-06), where × in its head is the Cancel and
-// an irreversible primary is outlined rather than filled ([UI-pages] §5.3).
-// A stepped dialog puts its steps under the title and a Back before the primary (§6.7).
-// TODO(rrandiak): Back closing it on a phone (§8.1).
+// an irreversible primary is outlined rather than filled.
+// A stepped dialog puts its steps under the title and a Back before the primary.
+// TODO(rrandiak): Back closing it on a phone.
 
 import type { ReactNode } from "react";
 import { useState } from "react";

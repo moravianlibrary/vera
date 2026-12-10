@@ -1,9 +1,9 @@
-// A list beside a pane that answers in full ([UI-pages] § master–detail). It
+// A list beside a pane that answers in full. It
 // takes the height left under the view's header and filters, and the list and the docked pane
 // scroll independently. Docked, the list takes half the room and never less than a card's width;
 // it is a container, so its rows lay themselves out by its width. A tree is narrower: a fixed
-// width that leaves the pane the room ([UI-pages] §1.2). The pane docks at every tier
-// but the phone, the small tier included ([UI-pages] §1.5); on a phone it opens as a sheet
+// width that leaves the pane the room. The pane docks at every tier
+// but the phone, the small tier included; on a phone it opens as a sheet
 // over the list.
 
 import type { ReactNode } from "react";

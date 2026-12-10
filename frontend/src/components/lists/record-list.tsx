@@ -1,14 +1,14 @@
-// A list of records beside a pane ([ENT-list] §2.2). Its layout follows the room it
+// A list of records beside a pane ([ENT-list]). Its layout follows the room it
 // has, not the viewport, so opening the sidebar or the pane changes it: a narrow list stacks
 // each row as a card, a wide one (42rem, `@2xl`) reads as a table whose columns line up down the
-// list ([ENT-list] § the list as a TABLE). Every row is a subgrid of one grid,
+// list. Every row is a subgrid of one grid,
 // so a column is as wide as its widest cell. Under each row one line may say why it is there.
 // Rows arrive a slice at a time; nearing the end of the loaded rows asks for the next slice.
 // Grouped, a header row spanning every column opens each group; the server sorts by group first,
 // so a group may run on into the next slice but never comes back after another.
-// While rows are being picked (§9.4), a click picks or unpicks a row instead of opening it.
+// While rows are being picked, a click picks or unpicks a row instead of opening it.
 // TODO(rrandiak): render only the visible rows once lists run to thousands loaded; ↑ and ↓
-// moving the selection (§9.9).
+// moving the selection.
 
 import { Check } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
@@ -67,7 +67,7 @@ export interface RecordListProps<Row, Group extends GroupCounts, Grouping extend
   total: number | undefined;
   columns: readonly ColumnDefinition<Row>[];
   card: CardDefinition<Row>;
-  // The one line under each row that says why it is here ([ENT-list] §1.1).
+  // The one line under each row that says why it is here ([ENT-list]).
   whyOf?: (row: Row) => ReactNode;
   toolbar: ListToolbarProps<Grouping>;
   groups?: ListGroups<Group>;

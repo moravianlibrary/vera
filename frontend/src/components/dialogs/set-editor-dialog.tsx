@@ -1,4 +1,4 @@
-// Kind D ([UI-pages] §6.5): a set edited and saved whole. Changing one entry is
+// Kind D: a set edited and saved whole. Changing one entry is
 // deciding where the difference goes, so the whole set is sent and the server checks it. What the
 // client can already see is wrong (over 100, nobody left to manage) holds Save back with the
 // reason. Where the change reaches others, Save first shows whom, as a second step with Back;

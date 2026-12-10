@@ -1,9 +1,9 @@
 // The navigation bar: the logo, the toggle, the entries the session holds and the user at the
 // foot. Docked, it switches between the expanded list and the two-letter rail with a toggle row
-// under the logo ([UI-pages] §4.1, §4.3). Inside the narrow tiers' sheet it is always expanded
-// and has no toggle. The rail's hover-expand (§4.2) is the shell's: it passes `isPeeking` while
+// under the logo ([UI-rail]). Inside the narrow tiers' sheet it is always expanded
+// and has no toggle. The rail's hover-expand is the shell's: it passes `isPeeking` while
 // the rail is open over the content, and the toggle still answers for the remembered choice.
-// After a rule at the foot comes what is running, while anything is (§6).
+// After a rule at the foot comes what is running, while anything is ([UI-running]).
 // User options live in a dropdown at the foot.
 
 import { useQuery } from "@tanstack/react-query";

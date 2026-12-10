@@ -1,4 +1,4 @@
-// The one Message dialog ([UI-pages] §6.8; [UI-pages]; [UI-pages] message): who it
+// The one Message dialog: who it
 // goes to, resolved by the server from the record and never typed, what it is about, and which
 // Message instance to send it with, the first preselected. It hands off: *Open in Email* opens
 // the person's own mail or chat, pre-filled, in a new tab, and VERA keeps none of the text. A

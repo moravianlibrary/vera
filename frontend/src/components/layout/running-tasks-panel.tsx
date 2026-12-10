@@ -1,4 +1,4 @@
-// The sidebar's *Running tasks* ([ENT-run] §6): a small panel at the foot with each run the
+// The sidebar's *Running tasks* ([UI-running]): a small panel at the foot with each run the
 // person sees going and its progress, since a bar says whether to wait thirty seconds or go and
 // do something else. Absent while nothing runs. On the rail it is one filled dot with the count.
 // It reads what Tasks reads, in the same reach: everything for `task.read`, else the person's own.

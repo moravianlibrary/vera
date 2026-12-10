@@ -1,6 +1,6 @@
 // The strip at the top of every view, on one line at every tier: ☰ where the sidebar is a sheet,
 // the title, and the view's declared actions on the right, capped per tier
-// ([UI-pages] § top bar; [UI-pages] §1.1). Counts belong to the
+// Counts belong to the
 // list they count, not here. It never scrolls; the view's body below it does. A control that
 // picks what the whole view reads sits before the actions, and on a phone wraps to a line of its
 // own.

@@ -1,5 +1,5 @@
-// Kind B ([UI-pages] §6.3): an action that is said to someone. What every reader of
-// the record is told, required whenever one can see it ([UI-pages] §5.4), and an internal
+// Kind B: an action that is said to someone. What every reader of
+// the record is told, required whenever one can see it, and an internal
 // note only staff read, as the two texts of one reason. Fields a particular action needs (the
 // rule, the defects, the cause) come before the texts, and a line says whom it reaches.
 

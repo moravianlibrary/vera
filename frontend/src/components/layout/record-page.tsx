@@ -1,4 +1,4 @@
-// A record's own page ([UI-pages] §1.5; [UI-pages] .pj-detail): the
+// A record's own page: the
 // header with the way back to the index, a note on where the record stands, then its cards
 // beside a narrow aside of facts and people, its history under the aside. The room decides: one
 // column where it is narrow, the aside on top and the history last, so a long history never

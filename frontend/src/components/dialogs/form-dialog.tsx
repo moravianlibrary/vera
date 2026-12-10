@@ -1,4 +1,4 @@
-// Kind C ([UI-pages] §6.4): an editor of a few fields. Zod checks the values,
+// Kind C: an editor of a few fields. Zod checks the values,
 // React Hook Form holds them; a warning computed from the values sits above the footer, and a
 // refusal naming a field shows under it. Typed changes make closing ask first.
 

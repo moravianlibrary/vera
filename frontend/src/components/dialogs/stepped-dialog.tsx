@@ -1,4 +1,4 @@
-// Kind F ([UI-pages] §6.7): one dialog walked through in steps, named in its head.
+// Kind F: one dialog walked through in steps, named in its head.
 // Leaving a step may ask the server first (Generate's preview), and its refusal is said beside
 // what was entered, which stays. The last step's primary submits; with a result screen it then
 // shows what was done, else it closes. Anything entered makes closing ask first.
