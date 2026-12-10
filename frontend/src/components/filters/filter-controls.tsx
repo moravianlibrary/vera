@@ -260,7 +260,8 @@ function FilterOptionItems({ field }: FilterOptionItemsProps) {
             checked={field.selected.includes(option.value)}
             onCheckedChange={(isChecked) => toggle(option.value, isChecked)}
             onSelect={(event) => event.preventDefault()}
-            className="text-xs"
+            // The check mark's room only when a value is checked, so a count ends at the edge.
+            className="pr-2 text-xs data-[state=checked]:pr-8"
           >
             <span className="min-w-0 flex-1 truncate">{option.label}</span>
             {option.count !== null && (

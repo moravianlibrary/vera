@@ -188,8 +188,12 @@ interface RegistryBadgeProps {
 export function RegistryBadge({ record, className }: RegistryBadgeProps) {
   const { t } = useTranslation("common");
   return (
-    <Badge className={cn(toneVariants({ tone: registryTones[record.state] }), className)}>
-      {record.registry}: {record.rawState ?? t(existingCopyLabels[record.state])}
+    // The registry's own word stays in the tooltip; the badge speaks the viewer's language.
+    <Badge
+      className={cn(toneVariants({ tone: registryTones[record.state] }), className)}
+      title={record.rawState ?? undefined}
+    >
+      {record.registry}: {t(existingCopyLabels[record.state])}
     </Badge>
   );
 }
