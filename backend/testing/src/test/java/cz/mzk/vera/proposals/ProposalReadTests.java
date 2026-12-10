@@ -69,6 +69,16 @@ class ProposalReadTests {
     }
 
     @Test
+    void recordLinkCatalogPointsAtTheCatalogHome() {
+        dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.CONFIGURATION,
+                        JSONB.valueOf("{\"opac_url\":\"https://vufind.mzk.cz/Record/\"}"))
+                .where(PLUGIN_INSTANCES.ID.eq("00000010-0000-7000-8000-000000000001")).execute();
+        client.get().uri("/api/proposals/settings").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isOk().expectBody()
+                .jsonPath("$.linkCatalogs[0].opacUrl").isEqualTo("https://vufind.mzk.cz");
+    }
+
+    @Test
     void rateLimitIsUnlimitedForU3() {
         client.get().uri("/api/proposals/rate-limit").header("Cookie", session("00000001-0000-7000-8000-000000000003")).exchange()
                 .expectStatus().isOk().expectBody().json("{\"perDay\":null}");

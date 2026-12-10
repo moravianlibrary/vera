@@ -168,9 +168,13 @@ class AlephOaiCatalogAdapterTests {
     void recognizesPastedLinksAndBareIds() {
         TestContext context = context(new FakeHttp(recorded, null));
         assertThat(adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/MZK01-000067431")).catalogId()).isEqualTo("MZK01-000067431");
+        assertThat(adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/mzk.MZK01-000067431")).catalogId()).isEqualTo("MZK01-000067431");
+        assertThat(adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/mzk.MZK01-000067431#details")).catalogId()).isEqualTo("MZK01-000067431");
+        assertThat(adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/mzk.MZK01-000067431?query=title")).catalogId()).isEqualTo("MZK01-000067431");
         assertThat(adapter.readLink(context, new ReadLinkInput("https://aleph.mzk.cz/F?func=find-b&doc_number=000067431&base=MZK01")).catalogId()).isEqualTo("MZK01-000067431");
         assertThat(adapter.readLink(context, new ReadLinkInput("MZK01-000067431")).catalogId()).isEqualTo("MZK01-000067431");
         assertThat(adapter.readLink(context, new ReadLinkInput("000067431")).catalogId()).isEqualTo("MZK01-000067431");
+        assertThatThrownBy(() -> adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/mzk.MZK03-000067431"))).isInstanceOf(CatalogAdapterRefused.class);
         assertThatThrownBy(() -> adapter.readLink(context, new ReadLinkInput("not a record"))).isInstanceOf(CatalogAdapterRefused.class);
     }
 

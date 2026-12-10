@@ -132,6 +132,10 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
                     && pasted.getPath().startsWith(URI.create(opacBase).getPath())) {
                 String tail = pasted.getPath().substring(URI.create(opacBase).getPath().length());
                 id = tail.split("/", 2)[0];
+                int source = id.lastIndexOf('.');
+                if (source >= 0 && id.substring(source + 1).matches(Pattern.quote(base) + "-\\d{9}")) {
+                    id = id.substring(source + 1);
+                }
             }
         } catch (IllegalArgumentException ignored) {
             // Bare ids are handled below.

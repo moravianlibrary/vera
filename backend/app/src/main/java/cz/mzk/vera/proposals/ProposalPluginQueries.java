@@ -161,7 +161,19 @@ public class ProposalPluginQueries {
         result.put("id", instance.get("id"));
         result.put("name", instance.get("name"));
         if (opacUrl) {
-            result.put("opacUrl", configuration(instance).get("opac_url"));
+            String configured = configuration(instance).get("opac_url");
+            String home = null;
+            if (configured != null) {
+                try {
+                    URI uri = URI.create(configured);
+                    if (uri.getScheme() != null && uri.getAuthority() != null) {
+                        home = uri.getScheme() + "://" + uri.getAuthority();
+                    }
+                } catch (IllegalArgumentException ignored) {
+                    // Invalid catalog URLs are not shown as links.
+                }
+            }
+            result.put("opacUrl", home);
         }
         return result;
     }

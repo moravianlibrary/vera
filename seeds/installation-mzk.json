@@ -30,7 +30,8 @@
           "configuration": {
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK01",
-            "set": "MZK01-VDK"
+            "set": "MZK01-VDK",
+            "opac_url": "https://vufind.mzk.cz/Record/"
           },
           "settings": null,
           "triggers": ["OnProposal", "OnIngest", "OnSchedule", "OnDemand"],
@@ -60,7 +61,8 @@
           "configuration": {
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK03",
-            "set": "MZK03-VDK"
+            "set": "MZK03-VDK",
+            "opac_url": "https://vufind.mzk.cz/Record/"
           },
           "settings": null,
           "triggers": ["OnProposal", "OnIngest", "OnSchedule", "OnDemand"],

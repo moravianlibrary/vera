@@ -18,6 +18,11 @@ All notable changes to this project are documented here.
 
 - Documents can be rechecked in bulk as a cancellable task, using complete held catalog mirror records when available. Existing Aleph mirrors fill page counts as records change or after a reset.
 
+### Fixed
+
+- Record links from VuFind resolve with their source prefix; the proposal dialog opens the MZK
+  catalog home, and both shipped MZK Aleph instances link to VuFind records.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added
