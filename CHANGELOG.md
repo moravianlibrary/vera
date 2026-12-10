@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc8] - 2026-12-10
+
 ### Added
 
 - A guide to writing a plugin, with a webhook delivery channel as its worked example.
@@ -14,12 +16,27 @@ All notable changes to this project are documented here.
 - Code comments cite reference rules by ID instead of the removed drafting documents.
 - The Helm repository is `https://moravianlibrary.github.io/vera/charts`.
 - The reference keeps the model's relationships and enumerations; the drafting material is removed.
+- English role names are capitalized (*Reader*, *Staff*, …), and the page *Documents Validations* is
+  *Validations*.
+- `make check` stays quick and offline; the plugin API publish check runs with `make
+  release-assets`.
 
 ### Fixed
 
-- The Access stream keeps every request again and has its own HyperDX source; traces no longer hold idle polls and probes, and a browser trace continues into the backend.
+- The Access stream keeps every request again and has its own HyperDX source; traces no longer hold
+  idle polls and probes, and a browser trace continues into the backend.
 - The deployment wizard turns sign-up on when asked, gives the OpenID Connect button its text in
   both languages, and carries its Observability choice into the chart values.
+- The *For scanning* export carries the barcode and the volume, through the new export fields
+  `document.barcode` and `document.unit`; its *Barcode* column held the catalog record ID.
+- A run's title and source read in the viewer's language (*spuštěno ručně*, *od Pluginy*), runs made
+  before included.
+- A catalog run says how many records it stored in and dropped from the mirror, instead of *nothing
+  changed*.
+- A paused schedule reads as one line, and MZK's shipped mirror schedules give their reason in Czech
+  with the real duration.
+- *Ways in* names each login in the viewer's language, says when it maps no claims, and *Explore
+  relationships* shows who signs in through it.
 
 ## [1.0.0-rc7] - 2026-12-09
 
