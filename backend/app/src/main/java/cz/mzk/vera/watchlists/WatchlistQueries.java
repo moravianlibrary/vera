@@ -680,6 +680,49 @@ public class WatchlistQueries {
         };
     }
 
+    // WATCH-new: the page's current rows are the baseline, before any event is evaluated.
+    public List<String> matchingRecordIds(String view, JsonNode filter, String userId) {
+        Map<String, String> parameters = filterParameters(filter);
+        if ("documents".equals(view)) return documents.matchingIds(parameters, userId, false).stream().toList();
+        if ("my-documents".equals(view)) return documents.matchingIds(parameters, userId, true).stream().toList();
+        Map<String, Object> page = page(view, parameters, userId, new PageReads(userId));
+        return ((List<?>) page.get("items")).stream().map(item -> recordIdFromItem(view, item))
+                .filter(id -> id != null).distinct().toList();
+    }
+
+    private String recordIdFromItem(String view, Object item) {
+        if (!(item instanceof Map<?, ?> row)) return null;
+        if ("categories".equals(view)) {
+            Object id = row.get("categoryId");
+            return id == null ? valueId(row) : id.toString();
+        }
+        if ("lists".equals(view)) {
+            Object id = row.get("listId");
+            if (id == null && row.get("list") instanceof Map<?, ?> list) id = list.get("id");
+            return id == null ? null : id.toString();
+        }
+        if ("validations".equals(view)) return nestedId(row.get("iteration"));
+        if ("projects".equals(view)) return nestedId(row.get("project"));
+        if ("intentions".equals(view)) return nestedId(row.containsKey("template") ? row.get("template") : row.get("intention"));
+        if ("requests".equals(view) || "documents".equals(view) || "my-documents".equals(view)) {
+            Object record = row.get("requests".equals(view) ? "record" : "document");
+            if (record instanceof Map<?, ?> values) {
+                Object document = values.get("document");
+                return document instanceof Map<?, ?> nested ? valueId(nested) : valueId(values);
+            }
+        }
+        return valueId(row);
+    }
+
+    private String nestedId(Object value) {
+        return value instanceof Map<?, ?> map ? valueId(map) : null;
+    }
+
+    private String valueId(Map<?, ?> value) {
+        Object id = value.get("id");
+        return id == null ? null : id.toString();
+    }
+
     // HOOK-condition: evaluate page filters without applying a person's reach or access.
     public boolean matchesRecordForHook(String view, JsonNode filter, String recordId) {
         Map<String, String> parameters = filterParameters(filter);

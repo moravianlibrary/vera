@@ -26,6 +26,8 @@ All notable changes to this project are documented here.
 ### Fixed
 
 - Long plugin runs now record each item batch as its own trace, linked to the run span.
+
+- A document that was already in a watchlist is no longer announced as new when it changes.
 - Watchlist matching resolves recipients in bulk and writes membership transitions in batches.
 
 - Run items can be downloaded as a complete CSV in the selected tab, with document catalog IDs,

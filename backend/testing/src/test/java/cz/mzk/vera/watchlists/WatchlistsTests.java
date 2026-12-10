@@ -173,6 +173,106 @@ class WatchlistsTests {
         assertThat(syntheticResult.evaluations()).isEqualTo(1);
     }
 
+    @Test
+    void incompleteBaselineBackfillAddsCurrentMembershipsOnce() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String watchlistId = "ff000026-0000-7000-8000-10322b9e2b33";
+        jdbc.update("INSERT INTO watchlist_baselines (user_id,watchlist_id,filter_version,baseline_complete) "
+                + "VALUES (?,?,1,false) ON CONFLICT (user_id,watchlist_id,filter_version) "
+                + "DO UPDATE SET baseline_complete=false", userId, watchlistId);
+
+        matchJob.backfillIncompleteBaselines();
+
+        assertThat(jdbc.queryForObject("SELECT baseline_complete FROM watchlist_baselines "
+                + "WHERE user_id=? AND watchlist_id=? AND filter_version=1", Boolean.class, userId, watchlistId))
+                .isTrue();
+        int first = jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=?",
+                Integer.class, userId, watchlistId);
+        assertThat(first).isGreaterThan(0);
+
+        matchJob.backfillIncompleteBaselines();
+
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=?",
+                Integer.class, userId, watchlistId)).isEqualTo(first);
+    }
+
+    @Test
+    void baselineBulkMeasuresEveryDocumentInTheTestSeed() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String watchlistId = createWatchlist(session(userId), "All documents baseline", "documents", "{}");
+        int expected = jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=?",
+                Integer.class, userId, watchlistId);
+        jdbc.update("UPDATE watchlist_baselines SET baseline_complete=false WHERE user_id=? AND watchlist_id=?",
+                userId, watchlistId);
+        jdbc.update("DELETE FROM watchlist_memberships WHERE user_id=? AND watchlist_id=?", userId, watchlistId);
+        AtomicInteger queries = new AtomicInteger();
+        ExecuteListener listener = new ExecuteListener() {
+            @Override
+            public void executeStart(ExecuteContext context) {
+                queries.incrementAndGet();
+            }
+        };
+        ExecuteListenerProvider[] original = dsl.configuration().executeListenerProviders();
+        ExecuteListenerProvider[] instrumented = Arrays.copyOf(original, original.length + 1);
+        instrumented[original.length] = new DefaultExecuteListenerProvider(listener);
+        dsl.configuration().set(instrumented);
+        try {
+            long startedAt = System.nanoTime();
+            matchJob.ensureBaseline(watchlistId, List.of(userId));
+            long elapsedMillis = (System.nanoTime() - startedAt) / 1_000_000;
+            int inserted = jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=?",
+                    Integer.class, userId, watchlistId);
+            System.out.printf("watchlist baseline all documents: %d memberships, %d SQL executions, %d ms%n",
+                    inserted, queries.get(), elapsedMillis);
+            assertThat(inserted).isEqualTo(expected);
+        } finally {
+            dsl.configuration().set(original);
+        }
+    }
+
+    @Test
+    void baselineEntryLeaveAndReentryFollowFilterTransitions() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String cookie = session(userId);
+        String watchlistId = createWatchlist(cookie, "Urgent documents", "documents", "{\"priority\":\"Urgent\"}");
+        String documentId = jdbc.queryForObject("SELECT d.id FROM documents d JOIN document_states s ON s.document_id=d.id "
+                + "JOIN iterations i ON i.id=s.current_iteration_id WHERE i.priority='Normal' ORDER BY d.id LIMIT 1", String.class);
+        String iterationId = jdbc.queryForObject("SELECT current_iteration_id FROM document_states WHERE document_id=?",
+                String.class, documentId);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=? AND record_id=?",
+                Integer.class, userId, watchlistId, documentId)).isZero();
+
+        jdbc.update("UPDATE iterations SET priority='Urgent' WHERE id=?", iterationId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000061", "document", documentId);
+        runJobs();
+        assertThat(newsCount(userId, watchlistId, documentId)).isEqualTo(1);
+
+        jdbc.update("UPDATE test_clock SET at=at + interval '1 second' WHERE id=true");
+        jdbc.update("UPDATE iterations SET priority='Normal' WHERE id=?", iterationId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000062", "document", documentId);
+        runJobs();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id=? AND watchlist_id=? AND record_id=?",
+                Integer.class, userId, watchlistId, documentId)).isZero();
+
+        jdbc.update("UPDATE test_clock SET at=at + interval '1 second' WHERE id=true");
+        jdbc.update("UPDATE iterations SET priority='Urgent' WHERE id=?", iterationId);
+        recordMatchEvent("00000019-0000-7000-8000-000000000063", "document", documentId);
+        runJobs();
+        assertThat(newsCount(userId, watchlistId, documentId)).isEqualTo(2);
+
+        String baselineDocumentId = jdbc.queryForObject("SELECT record_id FROM watchlist_memberships WHERE user_id=? "
+                + "AND watchlist_id=? AND record_id<>? LIMIT 1", String.class, userId, watchlistId, documentId);
+        jdbc.update("UPDATE test_clock SET at=at + interval '1 second' WHERE id=true");
+        recordMatchEvent("00000019-0000-7000-8000-000000000064", "document", baselineDocumentId);
+        runJobs();
+        assertThat(newsCount(userId, watchlistId, baselineDocumentId)).isZero();
+    }
+
+    private int newsCount(String userId, String watchlistId, String documentId) {
+        return jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id=? AND watchlist_id=? "
+                + "AND record_id=? AND baseline=false", Integer.class, userId, watchlistId, documentId);
+    }
+
     private String parityRecordId(String view) {
         String query = switch (view) {
             case "documents", "my-documents", "requests" -> "SELECT id FROM documents ORDER BY id LIMIT 1";
@@ -294,6 +394,9 @@ class WatchlistsTests {
 
         assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000003' "
                 + "AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33' AND record_id=? AND baseline=false", Integer.class,
+                documentId)).isZero();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_memberships WHERE user_id='00000001-0000-7000-8000-000000000003' "
+                + "AND watchlist_id='ff000026-0000-7000-8000-10322b9e2b33' AND record_id=?", Integer.class,
                 documentId)).isEqualTo(1);
     }
 
@@ -308,7 +411,7 @@ class WatchlistsTests {
 
         assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000008' "
                 + "AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b' AND record_id='00000016-0000-7000-8000-000000000021' AND baseline=false", Integer.class))
-                .isEqualTo(1);
+                .isZero();
         assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000004' "
                 + "AND watchlist_id='ff000026-0000-7000-8000-97239db3d73b' AND record_id='00000016-0000-7000-8000-000000000021'", Integer.class)).isZero();
     }
@@ -666,7 +769,7 @@ class WatchlistsTests {
         for (Map.Entry<String, String> entry : watchlistIds.entrySet()) {
             assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE watchlist_id=? "
                     + "AND baseline=false", Integer.class, entry.getValue()))
-                    .as(entry.getKey()).isEqualTo(1);
+                    .as(entry.getKey()).isZero();
         }
     }
 
@@ -683,7 +786,7 @@ class WatchlistsTests {
 
         assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000008' "
                 + "AND watchlist_id='ff000026-0000-7000-8000-9ed1130ef088' AND record_id=? AND baseline=false", Integer.class,
-                iterationId)).isEqualTo(1);
+                iterationId)).isZero();
     }
 
     @Test
@@ -701,7 +804,7 @@ class WatchlistsTests {
 
         assertThat(jdbc.queryForObject("SELECT count(*) FROM watchlist_entries WHERE user_id='00000001-0000-7000-8000-000000000003' "
                 + "AND watchlist_id=? AND record_id=? AND baseline=false", Integer.class, watchlistId, listId))
-                .isEqualTo(1);
+                .isZero();
     }
 
     @Test

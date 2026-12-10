@@ -64,11 +64,13 @@ final class WatchlistsController {
     private final WatchlistChannels channels;
     private final IdentityClaims claims;
     private final NotificationLinks links;
+    private final WatchlistMatchJob matches;
 
     WatchlistsController(DSLContext dsl, WatchlistQueries queries, WatchlistAudiences audiences,
             HeldAccessQueries held,
             ObjectMapper mapper, Clock clock, PropertyDefinitions propertyDefinitions,
-            Jobs jobs, WatchlistChannels channels, IdentityClaims claims, NotificationLinks links) {
+            Jobs jobs, WatchlistChannels channels, IdentityClaims claims, NotificationLinks links,
+            WatchlistMatchJob matches) {
         this.dsl = dsl;
         this.queries = queries;
         this.audiences = audiences;
@@ -80,6 +82,7 @@ final class WatchlistsController {
         this.channels = channels;
         this.claims = claims;
         this.links = links;
+        this.matches = matches;
     }
 
     @GetMapping
@@ -94,6 +97,7 @@ final class WatchlistsController {
             return managerRequired();
         }
         queries.materializeViewersForVisibleWatchlists();
+        if (view != null) rows.forEach(row -> matches.ensureBaseline((String) row.get("id"), List.of(caller.userId())));
         return ResponseEntity.ok(rows);
     }
 
@@ -153,6 +157,7 @@ final class WatchlistsController {
                 .set(WATCHLISTS.POSITION, nextPosition())
                 .execute();
         audiences.invalidate();
+        matches.ensureBaseline(id, List.of());
         created.put("id", id);
         return ResponseEntity.status(201).body(created);
     }
@@ -249,6 +254,7 @@ final class WatchlistsController {
             queueNotices(watchlistId, row.getName(), "audience_removed", previousAudience, audience);
         }
         audiences.invalidate();
+        if (filterChanged || !audience.equals(previousAudience)) matches.ensureBaseline(watchlistId, List.of());
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("name", localizedName(names));
         response.put("names", names);
@@ -272,6 +278,7 @@ final class WatchlistsController {
             return Problems.response(404, "Watchlist not found");
         }
         Map<String, Object> viewer = queries.viewer(caller.userId(), watchlistId);
+        boolean wasPush = Boolean.TRUE.equals(viewer.get("push"));
         if (change.has("position")) {
             viewer.put("position", change.path("position").asInt());
         }
@@ -287,8 +294,11 @@ final class WatchlistsController {
                     ? null : change.path("confirmedFilter").asString());
         }
         JsonNode channels = change.path("channels");
+        boolean channelEnabled = false;
         if (channels.isObject()) {
             JsonNode current = mapper.valueToTree(viewer.get("channels"));
+            channelEnabled = channels.properties().stream().anyMatch(entry -> entry.getValue().asBoolean()
+                    && !current.path(entry.getKey()).path("isOn").asBoolean());
             Map<String, Object> changed = new LinkedHashMap<>();
             current.properties().forEach(entry -> changed.put(entry.getKey(), toValue(entry.getValue())));
             channels.properties().forEach(entry -> {
@@ -304,6 +314,9 @@ final class WatchlistsController {
             viewer.put("channels", changed);
         }
         queries.saveViewer(caller.userId(), watchlistId, viewer);
+        if (change.path("push").asBoolean(false) && !wasPush || channelEnabled) {
+            matches.ensureBaseline(watchlistId, List.of(caller.userId()));
+        }
         return ResponseEntity.ok(viewer);
     }
 

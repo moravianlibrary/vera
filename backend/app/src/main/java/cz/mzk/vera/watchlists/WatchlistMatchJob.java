@@ -39,14 +39,20 @@ import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Record;
 import org.jooq.Field;
+import org.jooq.impl.DSL;
 import cz.mzk.vera.db.tables.tables.records.HookEventsRecord;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 // WATCH-new; WATCH-mail-batch. Event matching runs after the act's transaction has committed.
 @Component
 public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match> {
+    private static final Logger LOG = LoggerFactory.getLogger(WatchlistMatchJob.class);
     private static final Duration MAIL_WINDOW = Duration.ofMinutes(15);
     private final DSLContext dsl;
     private final JsonMapper json;
@@ -73,6 +79,46 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
     @Override
     public String name() {
         return "watchlist.match";
+    }
+
+    public int ensureBaseline(String watchlistId, List<String> userIds) {
+        if (!userIds.isEmpty()) {
+            Field<Boolean> complete = WATCHLIST_BASELINES.BASELINE_COMPLETE;
+            Integer version = dsl.select(WATCHLISTS.FILTER_VERSION).from(WATCHLISTS)
+                    .where(WATCHLISTS.ID.eq(watchlistId)).fetchOne(WATCHLISTS.FILTER_VERSION);
+            boolean alreadyComplete = dsl.fetchExists(dsl.selectOne().from(WATCHLIST_BASELINES)
+                    .where(WATCHLIST_BASELINES.USER_ID.in(userIds))
+                    .and(WATCHLIST_BASELINES.WATCHLIST_ID.eq(watchlistId))
+                    .and(WATCHLIST_BASELINES.FILTER_VERSION.eq(version))
+                    .and(complete.isTrue()));
+            if (alreadyComplete) return 0;
+        }
+        WatchlistQueries.OpenableSnapshot snapshot = watchlists.openableSnapshot();
+        List<Map<String, Object>> recipients = snapshot.byUser().entrySet().stream()
+                .filter(entry -> entry.getValue().stream().anyMatch(row -> watchlistId.equals(row.get("id"))))
+                .map(entry -> entry.getValue().stream().filter(row -> watchlistId.equals(row.get("id")))
+                        .findFirst().orElseThrow()).toList();
+        Map<String, Object> summary = recipients.stream().findFirst().orElse(null);
+        if (summary == null) return 0;
+        List<String> baselineUsers = userIds.isEmpty()
+                ? snapshot.byUser().entrySet().stream()
+                        .filter(entry -> entry.getValue().stream().anyMatch(row -> watchlistId.equals(row.get("id"))))
+                        .map(Map.Entry::getKey).sorted().toList()
+                : userIds;
+        if (baselineUsers.isEmpty()) return 0;
+        int version = ((Number) summary.get("filterVersion")).intValue();
+        String view = (String) summary.get("view");
+        JsonNode filter = json.valueToTree(summary.get("filter"));
+        return dsl.transactionResult(configuration -> {
+            DSLContext tx = DSL.using(configuration);
+            var insert = tx.insertInto(WATCHLIST_BASELINES, WATCHLIST_BASELINES.USER_ID,
+                    WATCHLIST_BASELINES.WATCHLIST_ID, WATCHLIST_BASELINES.FILTER_VERSION)
+                    .values(baselineUsers.getFirst(), watchlistId, version);
+            for (int index = 1; index < baselineUsers.size(); index++)
+                insert = insert.values(baselineUsers.get(index), watchlistId, version);
+            insert.onConflictDoNothing().execute();
+            return completeBaseline(tx, watchlistId, version, view, filter, baselineUsers, snapshot.fingerprints());
+        });
     }
 
     @Override
@@ -117,6 +163,7 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
             baselines.onConflictDoNothing().execute();
 
             JsonNode filter = json.valueToTree(summary.get("filter"));
+            completeBaseline(tx, id, filterVersion, view, filter, userIds, item.getValue().fingerprints());
             List<String> matchingUsers = matchingUsers(view, filter, userIds, recordId, event.subjectId(),
                     item.getValue().fingerprints()).users();
             List<String> nonmatching = userIds.stream().filter(userId -> !matchingUsers.contains(userId)).toList();
@@ -152,6 +199,75 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
                     .fetch(WATCHLIST_ENTRIES.USER_ID);
             if (!baseline) for (String userId : notified) queueForPerson(tx, userId, id, recordId, event.at());
         }
+    }
+
+    private int completeBaseline(DSLContext tx, String watchlistId, int filterVersion, String view,
+            JsonNode filter, List<String> userIds, Map<String, String> fingerprints) {
+        Field<Boolean> complete = WATCHLIST_BASELINES.BASELINE_COMPLETE;
+        List<String> pending = tx.select(WATCHLIST_BASELINES.USER_ID).from(WATCHLIST_BASELINES)
+                .where(WATCHLIST_BASELINES.WATCHLIST_ID.eq(watchlistId))
+                .and(WATCHLIST_BASELINES.FILTER_VERSION.eq(filterVersion))
+                .and(complete.isFalse()).fetch(WATCHLIST_BASELINES.USER_ID);
+        if (pending.isEmpty()) return 0;
+        Map<String, List<String>> groups = new HashMap<>();
+        for (String userId : pending) {
+            groups.computeIfAbsent(fingerprints.getOrDefault(userId, ""), ignored -> new ArrayList<>()).add(userId);
+        }
+        int membershipsAdded = 0;
+        for (List<String> group : groups.values()) {
+            List<String> recordIds = watchlists.matchingRecordIds(view, filter, group.getFirst());
+            int rowsPerChunk = 1000;
+            int totalRows = recordIds.size() * group.size();
+            for (int start = 0; start < totalRows; start += rowsPerChunk) {
+                var insert = tx.insertInto(WATCHLIST_MEMBERSHIPS, WATCHLIST_MEMBERSHIPS.USER_ID,
+                        WATCHLIST_MEMBERSHIPS.WATCHLIST_ID, WATCHLIST_MEMBERSHIPS.RECORD_ID);
+                int end = Math.min(start + rowsPerChunk, totalRows);
+                for (int row = start; row < end; row++) {
+                    insert = insert.values(group.get(row / recordIds.size()), watchlistId,
+                            recordIds.get(row % recordIds.size()));
+                }
+                membershipsAdded += insert.onConflictDoNothing().execute();
+            }
+        }
+        tx.update(WATCHLIST_BASELINES).set(complete, true)
+                .where(WATCHLIST_BASELINES.WATCHLIST_ID.eq(watchlistId))
+                .and(WATCHLIST_BASELINES.FILTER_VERSION.eq(filterVersion))
+                .and(WATCHLIST_BASELINES.USER_ID.in(pending)).execute();
+        return membershipsAdded;
+    }
+
+    @EventListener(ApplicationReadyEvent.class)
+    public void backfillIncompleteBaselines() {
+        Field<Boolean> complete = WATCHLIST_BASELINES.BASELINE_COMPLETE;
+        var old = dsl.select(WATCHLIST_BASELINES.USER_ID, WATCHLIST_BASELINES.WATCHLIST_ID,
+                WATCHLIST_BASELINES.FILTER_VERSION, WATCHLISTS.VIEW, WATCHLISTS.FILTER)
+                .from(WATCHLIST_BASELINES).join(WATCHLISTS).on(WATCHLISTS.ID.eq(WATCHLIST_BASELINES.WATCHLIST_ID))
+                .where(complete.isFalse()).fetch();
+        Map<String, String> fingerprints = watchlists.openableSnapshot().fingerprints();
+        Map<String, Record> byKey = new HashMap<>();
+        old.forEach(row -> byKey.put(row.get(WATCHLIST_BASELINES.WATCHLIST_ID) + ":"
+                + row.get(WATCHLIST_BASELINES.FILTER_VERSION), row));
+        int memberships = 0;
+        for (Record row : byKey.values()) {
+            String id = row.get(WATCHLIST_BASELINES.WATCHLIST_ID);
+            int version = row.get(WATCHLIST_BASELINES.FILTER_VERSION);
+            memberships += dsl.transactionResult(configuration -> {
+                DSLContext tx = org.jooq.impl.DSL.using(configuration);
+                List<String> users = old.stream().filter(candidate -> id.equals(candidate.get(WATCHLIST_BASELINES.WATCHLIST_ID))
+                        && version == candidate.get(WATCHLIST_BASELINES.FILTER_VERSION))
+                        .map(candidate -> candidate.get(WATCHLIST_BASELINES.USER_ID)).distinct().toList();
+                return completeBaseline(tx, id, version, row.get(WATCHLISTS.VIEW),
+                        json.readTree(row.get(WATCHLISTS.FILTER).data()), users, fingerprints);
+            });
+        }
+        Set<String> watchlistIds = watchlists.openableSnapshot().byUser().values().stream()
+                .flatMap(List::stream).map(row -> (String) row.get("id")).collect(java.util.stream.Collectors.toSet());
+        int completed = byKey.size();
+        for (String watchlistId : watchlistIds) {
+            memberships += ensureBaseline(watchlistId, List.of());
+            completed++;
+        }
+        LOG.info("Completed {} watchlist baselines and inserted {} memberships", completed, memberships);
     }
 
     MatchingUsers matchingUsers(String view, JsonNode filter, List<String> userIds,

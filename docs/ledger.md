@@ -57,6 +57,10 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-10
 
+- **L168:** a watchlist baseline stores every current match before evaluating an event, so a change
+  to a document already in the watchlist is not announced as new; old baselines are completed on
+  startup ([WATCH-new](reference/integrations/watchlists.md#watch-new),
+  [WATCH-delivery](reference/integrations/watchlists.md#watch-delivery)).
 - **L162:** watchlist matching resolves audiences in bulk and writes membership transitions in
   batches.
 
