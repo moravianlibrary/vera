@@ -13,6 +13,11 @@ import static cz.mzk.vera.db.tables.Tables.WATCHLIST_MEMBERSHIPS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_PUSH_BATCHES;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
 import static cz.mzk.vera.db.tables.Tables.WATCHLIST_VIEWERS;
+import static cz.mzk.vera.db.tables.Tables.RUNS;
+import static cz.mzk.vera.db.tables.Tables.PROJECTS;
+import static cz.mzk.vera.db.tables.Tables.PROJECT_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.PROJECT_MEMBER_GROUPS;
+import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
 
 import cz.mzk.vera.account.AccountQueries;
 import cz.mzk.vera.documents.DocumentQueries;
@@ -26,9 +31,14 @@ import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Record;
+import org.jooq.Field;
 import cz.mzk.vera.db.tables.tables.records.HookEventsRecord;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -107,9 +117,8 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
             baselines.onConflictDoNothing().execute();
 
             JsonNode filter = json.valueToTree(summary.get("filter"));
-            List<String> matchingUsers = userIds.stream()
-                    .filter(userId -> watchlists.matchesRecord(view, filter, userId, recordId, event.subjectId()))
-                    .toList();
+            List<String> matchingUsers = matchingUsers(view, filter, userIds, recordId, event.subjectId(),
+                    item.getValue().fingerprints()).users();
             List<String> nonmatching = userIds.stream().filter(userId -> !matchingUsers.contains(userId)).toList();
             if (!nonmatching.isEmpty()) {
                 tx.deleteFrom(WATCHLIST_MEMBERSHIPS).where(WATCHLIST_MEMBERSHIPS.USER_ID.in(nonmatching))
@@ -143,6 +152,76 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
                     .fetch(WATCHLIST_ENTRIES.USER_ID);
             if (!baseline) for (String userId : notified) queueForPerson(tx, userId, id, recordId, event.at());
         }
+    }
+
+    MatchingUsers matchingUsers(String view, JsonNode filter, List<String> userIds,
+            String recordId, String subjectId, Map<String, String> fingerprints) {
+        // SCOPE-own; VIEW-tasks: own reach and `by=me` name the viewer.
+        String identityPermission = switch (view) {
+            case "documents" -> "iteration.read:own";
+            case "my-documents" -> "request.read_mine:";
+            case "tasks" -> "task.read_own:own";
+            default -> null;
+        };
+        boolean taskMe = "tasks".equals(view) && containsMe(filter.path("by").asString(""));
+        Set<String> related = identityPermission == null && !taskMe
+                ? Set.of() : relatedUsers(view, recordId, subjectId);
+        if (taskMe) {
+            Set<String> named = new HashSet<>(related);
+            List.of(filter.path("by").asString("").split(",")).stream().map(String::trim)
+                    .filter(value -> !value.isBlank() && !"me".equals(value)).forEach(named::add);
+            related = Set.copyOf(named);
+        }
+        Map<String, List<String>> groups = new HashMap<>();
+        for (String userId : userIds) {
+            String fingerprint = fingerprints.getOrDefault(userId, "");
+            boolean identityScoped = identityPermission != null && fingerprint.contains(identityPermission);
+            if ((identityScoped || taskMe) && !related.contains(userId)) continue;
+            String key = identityScoped || taskMe ? fingerprint + "|viewer:" + userId : fingerprint;
+            groups.computeIfAbsent(key, ignored -> new ArrayList<>()).add(userId);
+        }
+        List<String> matching = new ArrayList<>();
+        int evaluations = groups.size();
+        groups.values().forEach(group -> {
+            if (watchlists.matchesRecord(view, filter, group.getFirst(), recordId, subjectId)) {
+                matching.addAll(group);
+            }
+        });
+        return new MatchingUsers(List.copyOf(matching), evaluations);
+    }
+
+    private boolean containsMe(String values) {
+        return List.of(values.split(",")).stream().map(String::trim).anyMatch("me"::equals);
+    }
+
+    private Set<String> relatedUsers(String view, String recordId, String subjectId) {
+        if ("tasks".equals(view)) {
+            String starter = dsl.select(RUNS.STARTED_BY).from(RUNS).where(RUNS.ID.eq(recordId))
+                    .fetchOne(RUNS.STARTED_BY);
+            return starter == null ? Set.of() : Set.of(starter);
+        }
+        if ("requests".equals(view)) {
+            return new HashSet<>(dsl.select(REQUESTS.REQUESTER_ID).from(REQUESTS)
+                    .where(REQUESTS.ID.eq(subjectId)).fetch(REQUESTS.REQUESTER_ID));
+        }
+        if ("documents".equals(view) || "my-documents".equals(view)) {
+            Field<String> userId = org.jooq.impl.DSL.field("related_user_id", String.class);
+            var requesters = dsl.select(REQUESTS.REQUESTER_ID.as("related_user_id")).from(REQUESTS)
+                    .where(REQUESTS.DOCUMENT_ID.eq(recordId));
+            var managers = dsl.select(PROJECTS.MANAGER_ID.as("related_user_id")).from(REQUESTS)
+                    .join(PROJECTS).on(PROJECTS.ID.eq(REQUESTS.PROJECT_ID))
+                    .where(REQUESTS.DOCUMENT_ID.eq(recordId));
+            var members = dsl.select(PROJECT_MEMBERS.USER_ID.as("related_user_id")).from(REQUESTS)
+                    .join(PROJECT_MEMBERS).on(PROJECT_MEMBERS.PROJECT_ID.eq(REQUESTS.PROJECT_ID))
+                    .where(REQUESTS.DOCUMENT_ID.eq(recordId));
+            var groupMembers = dsl.select(GROUP_MEMBERS.USER_ID.as("related_user_id")).from(REQUESTS)
+                    .join(PROJECT_MEMBER_GROUPS).on(PROJECT_MEMBER_GROUPS.PROJECT_ID.eq(REQUESTS.PROJECT_ID))
+                    .join(GROUP_MEMBERS).on(GROUP_MEMBERS.GROUP_ID.eq(PROJECT_MEMBER_GROUPS.GROUP_ID))
+                    .where(REQUESTS.DOCUMENT_ID.eq(recordId));
+            return new HashSet<>(requesters.union(managers).union(members).union(groupMembers)
+                    .fetch(userId));
+        }
+        return Set.of();
     }
 
     private void queueForPerson(DSLContext tx, String userId, String watchlistId,
@@ -262,4 +341,5 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
     }
 
     public record Match(String eventId, String subjectKind, String subjectId, Instant at) {}
+    record MatchingUsers(List<String> users, int evaluations) { }
 }

@@ -57,6 +57,8 @@ class WatchlistsTests {
     @Autowired
     private WatchlistAudiences audiences;
     @Autowired
+    private WatchlistMatchJob matchJob;
+    @Autowired
     private EventRecorder events;
     @Autowired
     private Jobs jobs;
@@ -84,6 +86,106 @@ class WatchlistsTests {
         Map<String, java.util.Set<String>> actual = new java.util.HashMap<>();
         audiences.byWatchlist().forEach((id, audience) -> actual.put(id, audience.userIds()));
         assertThat(actual).isEqualTo(expected);
+    }
+
+    @Test
+    void fingerprintGroupsPreservePerUserMatchingForSeededWatchlists() {
+        Map<String, String> fingerprints = audiences.accessFingerprints();
+        Map<String, WatchlistAudiences.Audience> byWatchlist = audiences.byWatchlist();
+        assertThat(new java.util.HashSet<>(fingerprints.values())).hasSizeGreaterThan(1);
+        AtomicInteger statements = new AtomicInteger();
+        ExecuteListener listener = new ExecuteListener() {
+            @Override
+            public void executeStart(ExecuteContext context) {
+                statements.incrementAndGet();
+            }
+        };
+        ExecuteListenerProvider[] original = dsl.configuration().executeListenerProviders();
+        ExecuteListenerProvider[] instrumented = Arrays.copyOf(original, original.length + 1);
+        instrumented[original.length] = new DefaultExecuteListenerProvider(listener);
+        dsl.configuration().set(instrumented);
+        int beforeCalls = 0;
+        int afterCalls = 0;
+        int beforeSql = 0;
+        int afterSql = 0;
+        int measured = 0;
+        try {
+            for (WatchlistAudiences.Audience audience : byWatchlist.values()) {
+                Map<String, Object> summary = audience.summary();
+                String view = (String) summary.get("view");
+                String id = parityRecordId(view);
+                if (id == null || audience.userIds().isEmpty()) continue;
+                JsonNode filter = json.valueToTree(summary.get("filter"));
+                String subject = "requests".equals(view)
+                        ? jdbc.queryForObject("SELECT id FROM requests ORDER BY id LIMIT 1", String.class) : id;
+                List<String> users = audience.userIds().stream().sorted().toList();
+                statements.set(0);
+                List<String> expected = users.stream().filter(user ->
+                        watchlists.matchesRecord(view, filter, user, id, subject)).toList();
+                beforeSql += statements.get();
+                beforeCalls += users.size();
+                statements.set(0);
+                WatchlistMatchJob.MatchingUsers result =
+                        matchJob.matchingUsers(view, filter, users, id, subject, fingerprints);
+                afterSql += statements.get();
+                afterCalls += result.evaluations();
+                measured++;
+                assertThat(result.users()).as("%s watchlist %s", view, summary.get("id"))
+                        .containsExactlyInAnyOrderElementsOf(expected);
+            }
+        } finally {
+            dsl.configuration().set(original);
+        }
+        System.out.printf("watchlist match measurement: %d seeded watchlists, matchesRecord calls %d -> %d, SQL statements %d -> %d%n",
+                measured, beforeCalls, afterCalls, beforeSql, afterSql);
+        String category = parityRecordId("categories");
+        String representative = fingerprints.keySet().iterator().next();
+        String fingerprint = fingerprints.get(representative);
+        List<String> syntheticReaders = new java.util.ArrayList<>();
+        Map<String, String> syntheticFingerprints = new java.util.HashMap<>();
+        syntheticReaders.add(representative);
+        syntheticFingerprints.put(representative, fingerprint);
+        for (int index = 1; index < 600; index++) {
+            String synthetic = "synthetic-reader-" + index;
+            syntheticReaders.add(synthetic);
+            syntheticFingerprints.put(synthetic, fingerprint);
+        }
+        JsonNode noFilter = json.readTree("{}");
+        dsl.configuration().set(instrumented);
+        int syntheticBeforeSql;
+        int syntheticAfterSql;
+        WatchlistMatchJob.MatchingUsers syntheticResult;
+        try {
+            statements.set(0);
+            for (int index = 0; index < syntheticReaders.size(); index++) {
+                watchlists.matchesRecord("categories", noFilter, representative, category);
+            }
+            syntheticBeforeSql = statements.get();
+            statements.set(0);
+            syntheticResult = matchJob.matchingUsers("categories", noFilter,
+                    syntheticReaders, category, category, syntheticFingerprints);
+            syntheticAfterSql = statements.get();
+        } finally {
+            dsl.configuration().set(original);
+        }
+        System.out.printf("synthetic 600-reader category record: matchesRecord calls %d -> %d, SQL statements %d -> %d%n",
+                syntheticReaders.size(), syntheticResult.evaluations(), syntheticBeforeSql, syntheticAfterSql);
+        assertThat(syntheticResult.evaluations()).isEqualTo(1);
+    }
+
+    private String parityRecordId(String view) {
+        String query = switch (view) {
+            case "documents", "my-documents", "requests" -> "SELECT id FROM documents ORDER BY id LIMIT 1";
+            case "validations" -> "SELECT id FROM iterations ORDER BY id LIMIT 1";
+            case "lists" -> "SELECT id FROM digitization_lists ORDER BY id LIMIT 1";
+            case "projects" -> "SELECT id FROM projects ORDER BY id LIMIT 1";
+            case "categories" -> "SELECT id FROM categories ORDER BY id LIMIT 1";
+            case "mixes" -> "SELECT id FROM mixes ORDER BY id LIMIT 1";
+            case "intentions" -> "SELECT id FROM intentions ORDER BY id LIMIT 1";
+            case "tasks" -> "SELECT id FROM runs ORDER BY id LIMIT 1";
+            default -> null;
+        };
+        return query == null ? null : jdbc.query(query, rs -> rs.next() ? rs.getString(1) : null);
     }
 
     @Test

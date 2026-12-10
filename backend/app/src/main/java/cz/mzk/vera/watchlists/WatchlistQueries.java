@@ -1,6 +1,13 @@
 package cz.mzk.vera.watchlists;
 
 import static cz.mzk.vera.db.tables.Tables.GROUP_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.GROUP_CATEGORIES;
+import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.CATEGORIES;
+import static cz.mzk.vera.db.tables.Tables.REQUEST_CUSTODY_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.PROJECTS;
+import static cz.mzk.vera.db.tables.Tables.PROJECT_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.PROJECT_MEMBER_GROUPS;
 import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_MAPPED_ROLES;
@@ -31,6 +38,8 @@ import cz.mzk.vera.validations.ValidationQueries;
 import cz.mzk.vera.web.Instants;
 import cz.mzk.vera.web.RequestLanguage;
 import cz.mzk.vera.domain.Names;
+import cz.mzk.vera.domain.categories.Categories;
+import cz.mzk.vera.domain.entities.Category;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -127,11 +136,16 @@ public class WatchlistQueries {
 
     // WATCH-audience: resolve every recipient with the same bulk access index as viewer materialization.
     public Map<String, List<Map<String, Object>>> openableByUser() {
+        return openableSnapshot().byUser();
+    }
+
+    public OpenableSnapshot openableSnapshot() {
         List<WatchlistsRecord> rows = dsl.selectFrom(WATCHLISTS).orderBy(WATCHLISTS.POSITION).fetch();
         List<UsersRecord> users = dsl.selectFrom(USERS).orderBy(USERS.POSITION).fetch();
         Map<String, Set<String>> roles = rolesByUser(users);
         Map<String, Set<String>> permissions = permissionsByUser(users, roles);
         Map<String, Set<String>> groups = groupsByUser(users);
+        Map<String, String> fingerprints = accessFingerprints(users, roles, groups);
         Map<String, List<Map<String, Object>>> result = new HashMap<>();
         for (UsersRecord user : users) {
             List<Map<String, Object>> openable = visibleRows(user, rows,
@@ -144,8 +158,71 @@ public class WatchlistQueries {
                     }).toList();
             result.put(user.getId(), openable);
         }
+        return new OpenableSnapshot(Map.copyOf(result), fingerprints);
+    }
+
+    private Map<String, String> accessFingerprints(List<UsersRecord> users,
+            Map<String, Set<String>> roles, Map<String, Set<String>> groups) {
+        Set<String> suspended = users.stream().filter(user -> user.getSuspendedAt() != null)
+                .map(UsersRecord::getId).collect(Collectors.toSet());
+        Map<String, Set<String>> grantsByRole = new HashMap<>();
+        dsl.select(ROLE_GRANTS.ROLE_ID, ROLE_GRANTS.PERMISSION, ROLE_GRANTS.SCOPE).from(ROLE_GRANTS).fetch()
+                .forEach(row -> grantsByRole.computeIfAbsent(row.get(ROLE_GRANTS.ROLE_ID), ignored -> new HashSet<>())
+                        .add(row.get(ROLE_GRANTS.PERMISSION) + ":"
+                                + (row.get(ROLE_GRANTS.SCOPE) == null ? "own" : row.get(ROLE_GRANTS.SCOPE))));
+        Map<String, Set<String>> custodies = new HashMap<>();
+        Map<String, Set<String>> requestCustodies = new HashMap<>();
+        dsl.select(CATEGORY_MEMBERS.USER_ID, CATEGORY_MEMBERS.CATEGORY_ID).from(CATEGORY_MEMBERS).fetch()
+                .forEach(row -> custodies.computeIfAbsent(row.get(CATEGORY_MEMBERS.USER_ID), ignored -> new HashSet<>())
+                        .add(row.get(CATEGORY_MEMBERS.CATEGORY_ID)));
+        dsl.select(GROUP_MEMBERS.USER_ID, GROUP_CATEGORIES.CATEGORY_ID).from(GROUP_MEMBERS)
+                .join(GROUP_CATEGORIES).on(GROUP_CATEGORIES.GROUP_ID.eq(GROUP_MEMBERS.GROUP_ID)).fetch()
+                .forEach(row -> custodies.computeIfAbsent(row.get(GROUP_MEMBERS.USER_ID), ignored -> new HashSet<>())
+                        .add(row.get(GROUP_CATEGORIES.CATEGORY_ID)));
+        dsl.select(REQUEST_CUSTODY_MEMBERS.USER_ID, REQUEST_CUSTODY_MEMBERS.CUSTODY_ID)
+                .from(REQUEST_CUSTODY_MEMBERS).fetch().forEach(row ->
+                        requestCustodies.computeIfAbsent(row.get(REQUEST_CUSTODY_MEMBERS.USER_ID), ignored -> new HashSet<>())
+                                .add(row.get(REQUEST_CUSTODY_MEMBERS.CUSTODY_ID)));
+        List<Category> categories = dsl.selectFrom(CATEGORIES)
+                .fetch(row -> new Category(row.getId(), row.getParentId()));
+        Map<String, Set<String>> resolvedCustodies = new HashMap<>();
+        custodies.forEach((userId, heldCategories) -> categories.forEach(category -> {
+            if (Categories.lineageOf(categories, category.id()).stream().anyMatch(heldCategories::contains)) {
+                resolvedCustodies.computeIfAbsent(userId, ignored -> new HashSet<>()).add(category.id());
+            }
+        }));
+        Map<String, Set<String>> projects = new HashMap<>();
+        dsl.select(PROJECTS.ID, PROJECTS.MANAGER_ID, PROJECT_MEMBERS.USER_ID, GROUP_MEMBERS.USER_ID)
+                .from(PROJECTS.leftJoin(PROJECT_MEMBERS).on(PROJECT_MEMBERS.PROJECT_ID.eq(PROJECTS.ID))
+                        .leftJoin(PROJECT_MEMBER_GROUPS).on(PROJECT_MEMBER_GROUPS.PROJECT_ID.eq(PROJECTS.ID))
+                        .leftJoin(GROUP_MEMBERS).on(GROUP_MEMBERS.GROUP_ID.eq(PROJECT_MEMBER_GROUPS.GROUP_ID)))
+                .fetch().forEach(row -> {
+                    String project = row.get(PROJECTS.ID);
+                    String manager = row.get(PROJECTS.MANAGER_ID);
+                    String member = row.get(PROJECT_MEMBERS.USER_ID);
+                    String groupMember = row.get(GROUP_MEMBERS.USER_ID);
+                    if (manager != null) projects.computeIfAbsent(manager, ignored -> new HashSet<>()).add(project);
+                    if (member != null) projects.computeIfAbsent(member, ignored -> new HashSet<>()).add(project);
+                    if (groupMember != null) projects.computeIfAbsent(groupMember, ignored -> new HashSet<>()).add(project);
+                });
+        Map<String, String> result = new HashMap<>();
+        for (UsersRecord user : users) {
+            String id = user.getId();
+            Set<String> grants = new HashSet<>();
+            if (!suspended.contains(id)) roles.getOrDefault(id, Set.of())
+                    .forEach(role -> grants.addAll(grantsByRole.getOrDefault(role, Set.of())));
+            List<String> sortedGrants = grants.stream().sorted().toList();
+            boolean staff = sortedGrants.stream().anyMatch(grant -> grant.startsWith("iteration.read:"));
+            result.put(id, List.of(sortedGrants, groups.getOrDefault(id, Set.of()).stream().sorted().toList(),
+                    requestCustodies.getOrDefault(id, Set.of()).stream().sorted().toList(),
+                    resolvedCustodies.getOrDefault(id, Set.of()).stream().sorted().toList(),
+                    projects.getOrDefault(id, Set.of()).stream().sorted().toList(), staff).toString());
+        }
         return Map.copyOf(result);
     }
+
+    public record OpenableSnapshot(Map<String, List<Map<String, Object>>> byUser,
+            Map<String, String> fingerprints) { }
 
     private List<WatchlistsRecord> visibleRows(String userId, String view, boolean manageSystem,
             HeldScopes access, boolean manager) {
