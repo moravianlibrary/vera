@@ -36,7 +36,7 @@ public class RequestGrouping {
     public Arrangement arrange(String grouping, List<String> orderedIds, Table<?> rows,
             Condition matching, Condition decideReach) {
         if (grouping == null) {
-            return new Arrangement(null, DSL.inline(0), Map.of(), Map.of(), Map.of(), Map.of());
+            return new Arrangement(null, null, Map.of(), Map.of(), Map.of(), Map.of());
         }
         if ("batch".equals(grouping)) {
             return batchArrangement(orderedIds, rows, matching, decideReach);
@@ -115,8 +115,9 @@ public class RequestGrouping {
     }
 
     private Field<Integer> rankOf(Field<String> key, List<String> order) {
+        // No order, no rank: a constant in ORDER BY is read as a column position (position 0).
         if (order.isEmpty()) {
-            return DSL.inline(0);
+            return null;
         }
         CaseConditionStep<Integer> rank = order.getFirst() == null
             ? DSL.case_().when(key.isNull(), 0) : DSL.case_().when(key.eq(order.getFirst()), 0);

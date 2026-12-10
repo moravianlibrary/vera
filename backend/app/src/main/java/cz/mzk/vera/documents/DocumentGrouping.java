@@ -55,15 +55,16 @@ public class DocumentGrouping {
 
     private Field<Integer> rank(DocumentSearch.Grouping effective, Condition reach,
             Map<String, Map<String, Object>> served, Map<String, Integer> requestCounts) {
+        // No grouping, no rank: a constant in ORDER BY is read as a column position (position 0).
         if (effective == null) {
-            return DSL.inline(0);
+            return null;
         }
         List<String> keys = effective == DocumentSearch.Grouping.BATCH
             ? batchOrder(reach, served, requestCounts) : projects.idsByName();
         Field<String> key = effective == DocumentSearch.Grouping.BATCH
             ? DOCUMENT_STATES.BATCH_ID : DOCUMENT_STATES.PROJECT_ID;
         if (keys.isEmpty()) {
-            return DSL.inline(0);
+            return null;
         }
         CaseConditionStep<Integer> rank = DSL.case_().when(key.eq(keys.getFirst()), 0);
         for (int index = 1; index < keys.size(); index++) {
