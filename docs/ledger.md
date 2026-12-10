@@ -53,6 +53,10 @@ portal's button linking to `/ask`.
 - **L161:** the proposal dialog opens the MZK catalog home; the Aleph adapter reads VuFind record
   links with their source prefix, and the MZK seed configures each catalog's record base.
 
+- **L162c:** plugin run batches are separate root traces linked to one short run span.
+
+### Built, 2026-12-10
+
 - **L162:** watchlist matching resolves audiences in bulk and writes membership transitions in
   batches.
 

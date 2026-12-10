@@ -1,6 +1,7 @@
 package cz.mzk.vera.telemetry;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 import io.opentelemetry.api.common.AttributeKey;
@@ -78,6 +79,49 @@ class TelemetryTests {
         var attributes = exporter.getFinishedSpanItems().getFirst().getAttributes();
         assertEquals("request.created", attributes.get(AttributeKey.stringKey("vera.act")));
         assertNull(attributes.get(AttributeKey.stringKey("vera.user.id")));
+        provider.close();
+    }
+
+    @Test
+    void runBatchesAreIndependentRootsLinkedToOneRunSpan() {
+        InMemorySpanExporter exporter = InMemorySpanExporter.create();
+        SdkTracerProvider provider = SdkTracerProvider.builder()
+                .addSpanProcessor(SimpleSpanProcessor.create(exporter))
+                .build();
+        Tracer tracer = provider.get("test");
+        var run = Telemetry.startRun(tracer, "R-17", "Registry");
+        String runTraceParent = Telemetry.traceParent(run);
+        var runContext = W3CTraceContextPropagator.getInstance().extract(
+                io.opentelemetry.context.Context.root(), java.util.Map.of("traceparent", runTraceParent),
+                new io.opentelemetry.context.propagation.TextMapGetter<java.util.Map<String, String>>() {
+                    @SuppressWarnings("deprecation")
+                    public Iterable<String> keys(java.util.Map<String, String> carrier) { return carrier.keySet(); }
+                    public String get(java.util.Map<String, String> carrier, String key) { return carrier.get(key); }
+                });
+        var runSpanContext = io.opentelemetry.api.trace.Span.fromContext(runContext).getSpanContext();
+        run.end();
+
+        int[] batchSizes = {25, 7};
+        for (int size : batchSizes) {
+            Telemetry.startRunBatch(tracer, "R-17", "Registry", size,
+                    W3CTraceContextPropagator.getInstance(), runTraceParent).end();
+        }
+
+        var spans = exporter.getFinishedSpanItems();
+        assertEquals(3, spans.size());
+        assertEquals(2, spans.stream().filter(span -> span.getName().equals("plugin run batch")).count());
+        var batches = spans.stream().filter(span -> span.getName().equals("plugin run batch")).toList();
+        assertNotEquals(batches.get(0).getTraceId(), batches.get(1).getTraceId());
+        for (int index = 0; index < batches.size(); index++) {
+            var batch = batches.get(index);
+            assertEquals("0000000000000000", batch.getParentSpanId());
+            assertNotEquals(runSpanContext.getTraceId(), batch.getTraceId());
+            assertEquals(1, batch.getLinks().size());
+            assertEquals(runSpanContext, batch.getLinks().getFirst().getSpanContext());
+            assertEquals("R-17", batch.getAttributes().get(AttributeKey.stringKey("vera.run.id")));
+            assertEquals("Registry", batch.getAttributes().get(AttributeKey.stringKey("vera.run.kind")));
+            assertEquals(batchSizes[index], batch.getAttributes().get(AttributeKey.longKey("vera.run.batch.size")));
+        }
         provider.close();
     }
 }

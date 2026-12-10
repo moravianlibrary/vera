@@ -25,6 +25,7 @@ All notable changes to this project are documented here.
 
 ### Fixed
 
+- Long plugin runs now record each item batch as its own trace, linked to the run span.
 - Watchlist matching resolves recipients in bulk and writes membership transitions in batches.
 
 ## [1.0.0-rc8] - 2026-12-10

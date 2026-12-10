@@ -16,6 +16,10 @@ import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import cz.mzk.vera.jobs.Jobs;
+import cz.mzk.vera.telemetry.Telemetry;
+import io.opentelemetry.api.GlobalOpenTelemetry;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.context.Scope;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.OffsetDateTime;
@@ -25,6 +29,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Supplier;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Record;
@@ -94,7 +99,9 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                             row.get(RUN_TARGETS.POSITION), row.get(RUN_TARGETS.REQUEST_ID)));
             RunKind.Context context = new RunKind.Context(runId, offset, null, null, "Custody", coreName,
                     null, List.of(), targets);
-            return new Chunk(runId, offset, kind, context, kind.call(context), false, false);
+            return runBatch(job, runId, offset, "Custody", targets.size(),
+                    () -> new Chunk(runId, offset, kind, context, kind.call(context), false, false,
+                            null, null, null));
         }
         Record instance = dsl.select(PLUGIN_IMPLEMENTATIONS.KIND, PLUGIN_INSTANCES.NAME,
                         PLUGIN_INSTANCES.IS_ENABLED, PLUGIN_INSTANCES.IS_DELETED,
@@ -121,7 +128,29 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
         RunKind.Context context = new RunKind.Context(runId, offset, instanceId,
                 instance.get(PLUGIN_INSTANCES.NAME), kindName, coreName,
                 instance.get(PLUGIN_IMPLEMENTATIONS.VERSIONS), targets, List.of());
-        return new Chunk(runId, offset, kind, context, kind.call(context), false, false);
+        return runBatch(job, runId, offset, kindName, targets.size(),
+                () -> new Chunk(runId, offset, kind, context, kind.call(context), false, false,
+                        null, null, null));
+    }
+
+    private Chunk runBatch(Job job, String runId, int offset, String kind, int size, Supplier<Chunk> work) {
+        JsonNode traceParent = job.payload().path("runTraceParent");
+        String runTraceParent = traceParent.isMissingNode() || traceParent.isNull() ? null : traceParent.asString();
+        if (runTraceParent == null) {
+            Span runSpan = Telemetry.startRun(GlobalOpenTelemetry.getTracer("vera-backend"), runId, kind);
+            runTraceParent = Telemetry.traceParent(runSpan);
+            runSpan.end();
+        }
+        Span batch = Telemetry.startRunBatch(GlobalOpenTelemetry.getTracer("vera-backend"), runId, kind, size,
+                GlobalOpenTelemetry.getPropagators().getTextMapPropagator(), runTraceParent);
+        Scope scope = batch.makeCurrent();
+        try {
+            return work.get().withTrace(runTraceParent, batch, scope);
+        } catch (RuntimeException | Error failure) {
+            scope.close();
+            batch.end();
+            throw failure;
+        }
     }
 
     private RunKind findKind(String kind, String coreName) {
@@ -131,6 +160,14 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
 
     @Override
     public void apply(DSLContext tx, Job job, Chunk chunk) {
+        try {
+            applyChunk(tx, job, chunk);
+        } finally {
+            chunk.finishBatch();
+        }
+    }
+
+    private void applyChunk(DSLContext tx, Job job, Chunk chunk) {
         Record run = tx.selectFrom(RUNS).where(RUNS.ID.eq(chunk.runId())).fetchOne();
         if (run == null || !"Running".equals(run.get(RUNS.STATE)) || chunk.stale()) {
             return;
@@ -180,7 +217,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                             Map.of("label", done + " proposals placed", "path", applied.changePath())))))
                     .where(RUNS.ID.eq(chunk.runId())).execute();
         } else {
-            enqueueNext(tx, chunk.runId(), done);
+            enqueueNext(tx, chunk.runId(), done, chunk.runTraceParent());
         }
     }
 
@@ -203,7 +240,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
         tx.update(RUNS).set(RUNS.ITEM_COUNT, total).set(RUNS.DONE_COUNT, done)
                 .where(RUNS.ID.eq(chunk.runId())).execute();
         if (applied.more()) {
-            enqueueNext(tx, chunk.runId(), done);
+            enqueueNext(tx, chunk.runId(), done, chunk.runTraceParent());
             return;
         }
         List<Map<String, Object>> changes = applied.itemCountDelta() == 0 ? List.of()
@@ -258,14 +295,15 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                     new EventInput.System(), Ids.next(), now.toInstant(),
                     json.createObjectNode(), null));
         } else {
-            enqueueNext(tx, chunk.runId(), done);
+            enqueueNext(tx, chunk.runId(), done, chunk.runTraceParent());
         }
     }
 
-    private void enqueueNext(DSLContext tx, String runId, int offset) {
+    private void enqueueNext(DSLContext tx, String runId, int offset, String runTraceParent) {
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("runId", runId);
         payload.put("offset", offset);
+        payload.put("runTraceParent", runTraceParent);
         // A millisecond later, so a frozen test clock stops between chunks; nothing waits on it.
         jobs.enqueue(tx, "plugin.run", clock.instant().plusMillis(1), payload);
     }
@@ -313,13 +351,24 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
     }
 
     public record Chunk(String runId, int offset, RunKind kind, RunKind.Context context, RunKind.Call answer,
-            boolean switchedOff, boolean stale) {
+            boolean switchedOff, boolean stale, String runTraceParent, Span batchSpan, Scope batchScope) {
+        Chunk withTrace(String value, Span span, Scope scope) {
+            return new Chunk(runId, offset, kind, context, answer, switchedOff, stale, value, span, scope);
+        }
+
+        void finishBatch() {
+            if (batchScope != null) {
+                batchScope.close();
+                batchSpan.end();
+            }
+        }
+
         static Chunk stale(String runId, int offset) {
-            return new Chunk(runId, offset, null, null, null, false, true);
+            return new Chunk(runId, offset, null, null, null, false, true, null, null, null);
         }
 
         static Chunk switchedOff(String runId, int offset) {
-            return new Chunk(runId, offset, null, null, null, true, false);
+            return new Chunk(runId, offset, null, null, null, true, false, null, null, null);
         }
     }
 }

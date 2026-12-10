@@ -25,8 +25,9 @@ the collector. Without a configured endpoint, a part records nothing and runs as
 
 A trace follows the work across parts: the client's request carries its trace context to the
 application, a job keeps the context of the act that queued it, and a plugin call is a span of
-its run. The crash page's reference ([G-STATE-2](../../../frontend/ui-gates.md)) is recorded with
-the error, so it finds the trace.
+its run. A long run has a short span of its own; each batch of items is a separate root trace,
+linked to that run span, so the configured sampler decides per batch. The crash page's reference
+([G-STATE-2](../../../frontend/ui-gates.md)) is recorded with the error, so it finds the trace.
 
 #### OBS-who
 

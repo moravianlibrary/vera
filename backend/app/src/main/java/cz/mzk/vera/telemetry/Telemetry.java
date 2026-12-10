@@ -4,6 +4,7 @@ import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.propagation.TextMapGetter;
@@ -30,10 +31,43 @@ public final class Telemetry {
     private Telemetry() { }
 
     public static String traceParent() {
+        return traceParent(Context.current());
+    }
+
+    public static String traceParent(Span span) {
+        SpanContext context = span.getSpanContext();
+        if (!context.isValid()) return null;
+        return "00-" + context.getTraceId() + "-" + context.getSpanId() + "-"
+                + (context.getTraceFlags().isSampled() ? "01" : "00");
+    }
+
+    private static String traceParent(Context context) {
         Map<String, String> carrier = new java.util.HashMap<>();
         GlobalOpenTelemetry.getPropagators().getTextMapPropagator()
-                .inject(Context.current(), carrier, SETTER);
+                .inject(context, carrier, SETTER);
         return carrier.get("traceparent");
+    }
+
+    public static Span startRun(Tracer tracer, String runId, String kind) {
+        return tracer.spanBuilder("plugin run")
+                .setNoParent()
+                .startSpan()
+                .setAttribute("vera.run.id", runId)
+                .setAttribute("vera.run.kind", kind);
+    }
+
+    public static Span startRunBatch(Tracer tracer, String runId, String kind, int size,
+            TextMapPropagator propagator, String runTraceParent) {
+        var builder = tracer.spanBuilder("plugin run batch").setNoParent();
+        if (runTraceParent != null) {
+            Context runContext = propagator.extract(Context.root(), Map.of("traceparent", runTraceParent), GETTER);
+            SpanContext runSpan = Span.fromContext(runContext).getSpanContext();
+            if (runSpan.isValid()) builder.addLink(runSpan);
+        }
+        return builder.startSpan()
+                .setAttribute("vera.run.id", runId)
+                .setAttribute("vera.run.kind", kind)
+                .setAttribute("vera.run.batch.size", size);
     }
 
     public static void setAct(Span span, String act, String userId, boolean reader) {
