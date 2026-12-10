@@ -1,10 +1,10 @@
-// What the server does for User management ([ENT-access]; [ENT-access] §1, §4; [ENT-access];
-// [ENT-access] §2, §7): with `access.read`, every user, role, group and request custody
+// What the server does for User management ([ENT-access]): with `access.read`, every user, role, group and
+// request custody
 // and what links them; with `access.manage`, changing them. It refuses whatever would leave
 // nobody able to manage access, a grant at a scope its permission does not take, and a name or
 // an identity already taken. Mapped roles are the providers' and are never written here. Deleting
 // a custody starts a run to place its open proposals again (L8).
-// TODO(rrandiak): log these as `access` events ([ENT-access] §3) once the log has subjects other
+// TODO(rrandiak): log these as `access` events once the log has subjects other
 // than documents.
 
 import type {
@@ -473,7 +473,7 @@ function identityHolder(instanceId: string, externalId: string): AccessUser | nu
   return holder === undefined ? null : accessUserOf(holder);
 }
 
-// Another way in for the same person: their record, roles and history stay one ([ENT-access] §2).
+// Another way in for the same person: their record, roles and history stay one ([ACCESS-link-identity]).
 export function linkIdentity(
   session: Session,
   userId: string,

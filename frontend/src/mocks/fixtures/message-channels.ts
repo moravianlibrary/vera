@@ -1,4 +1,4 @@
-// What the Message plugins ([UI-pages] pt23, pt24; [UI-pages] §2) need of a
+// What the Message plugins ([UI-pages]) need of a
 // person to reach them; the instances are Plugins' (fixtures/plugins.ts). Email needs an address
 // from the user record; Slack needs a handle, the `slack_id` claim of the person's MZK Keycloak
 // identity, which only those who sign in with it carry. Both hand off as a redirect, pre-filled.

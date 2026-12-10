@@ -1,6 +1,6 @@
 // Resolves the emulated user into a session the way the server would: roles held by hand or
 // mapped by an Identity plugin, grants as the union of those roles, and category custody from
-// groups plus direct membership ([UI-pages] §1, §4). Read afresh on every request, so a role
+// groups plus direct membership ([UI-pages], [ACCESS-mapping-at-login]). Read afresh on every request, so a role
 // changed on User management reaches the next one.
 
 import type { AccessUser } from "@vera/domain/access";

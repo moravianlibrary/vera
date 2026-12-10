@@ -1,8 +1,5 @@
-// What the AI-based list generator ([UI-pages] pt12; [UI-pages] §4.9) says
-// for itself: the model's own sentence per pick. The instances are Plugins'
-// (fixtures/plugins.ts).
+// What the AI-based list generator ([UI-pages]) says for itself: the model's own sentence per pick.
 
-// What the AI-based generator says for itself: the model's own sentence per pick.
 export const advisorReasons: Readonly<Record<string, string>> = {
   "00000018-0000-7000-8000-000000000003":
     "Urgent and asked for an exhibition; its page count was reviewed and accepted.",

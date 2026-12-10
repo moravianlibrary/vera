@@ -1,11 +1,11 @@
 // What the server does for Intentions: keep intentions to the caller's reach, count each one by
 // `domain/intentions.ts`, read its optional mix, and preserve its displayed result at Archive.
 // `intention.read@project` reaches an intention a
-// project the caller is on funds; every other intention only `any` reaches ([ENT-intention] §3).
+// project the caller is on funds; every other intention only `any` reaches ([ENT-intention], [SCOPE-project]).
 // An intention chooses a mix directly, none, the Primary mix or a mix any number of others use too
 // (PLAN-mix, PLAN-no-mix). All of it is `intention.edit` on the intention changed, a repeat
 // `intention.repeat`. A repeat's occurrences are fixtures; the mock makes no new ones.
-// A project's own intention (§3.4) is listed once its project is decided; its name, funding,
+// A project's own intention is listed once its project is decided; its name, funding,
 // window and target are the project's, changed on Projects, and it is never archived or deleted
 // on its own.
 
@@ -72,7 +72,7 @@ const scopeOf = (intention: Pick<Intention, "funding">) =>
   scopeOfIntention(intention, database.projects);
 
 // A project's own intention is listed once the project is decided: Approved, or archived with a
-// Rejected one (§3.4).
+// Rejected one ([LC-PROJ-own-intention]).
 function isListed(intention: Pick<Intention, "projectId">): boolean {
   const project = database.projects.find((candidate) => candidate.id === intention.projectId);
   return project === undefined || project.state !== "Proposed";
@@ -352,7 +352,8 @@ function mixChosen(choice: MixChoice): Distribution | null {
     : distributionOf({ distributionId: selected.id, mixRevision: choice.revision });
 }
 
-// What the editor says before saving (§2.2, §3): the counts over the draft's whole window, and
+// What the editor says before saving ([PLAN-counting]): the counts over the draft's whole window,
+// and
 // its mix within the draft's scope beside the one it reads now.
 export function previewIntention(
   session: Session,
@@ -541,7 +542,7 @@ export function createIntention(session: Session, draft: IntentionDraft): Outcom
   return { value: rowOf(intention) };
 }
 
-// Editing scope or end recounts the whole window; the counting start never moves (§3).
+// Editing scope or end recounts the whole window; the counting start never moves ([PLAN-counting]).
 export function saveIntention(
   session: Session,
   intentionId: string,
@@ -614,7 +615,7 @@ function isSameFunding(first: Intention["funding"], second: Intention["funding"]
   );
 }
 
-// Off the page only; it keeps counting (§3.3).
+// Off the page only; it keeps counting ([LC-INT-archive]).
 export function archiveIntention(session: Session, intentionId: string): Outcome<IntentionRow> {
   const found = intentionFor(session, intentionId);
   if ("refusal" in found) {
@@ -791,7 +792,7 @@ export function createIntentionTemplate(
   return { value: templateRowOf(template) };
 }
 
-// From the next occurrence on; those already made keep their definition (§3.3).
+// From the next occurrence on; those already made keep their definition ([LC-INT-repeat]).
 export function saveIntentionTemplate(
   session: Session,
   templateId: string,

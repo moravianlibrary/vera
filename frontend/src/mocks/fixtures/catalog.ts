@@ -1,5 +1,5 @@
 // What the mock catalog knows beyond the documents VERA already holds, after the demo's CAT
-// table ([UI-pages] § propose). Every fixture document's catalog ID
+// table. Every fixture document's catalog ID
 // resolves too; the mock catalog reads those from the documents themselves. A record of several
 // volumes or issues lists them, and a barcode names one of them.
 
@@ -156,7 +156,7 @@ export const catalogRepairs: Readonly<Record<string, readonly string[]>> = {
 };
 
 // The catalog adapter plugin the mock stands in for, MZK's, with only what the frontend sees of
-// it: where a record opens, for a curator to repair it ([UI-pages] §4.1 toLink).
+// it: where a record opens, for a curator to repair it ([UI-pages], [UI-record-links]).
 export interface CatalogAdapterFixture {
   readonly name: string;
   readonly toLink?: (catalogId: string) => string;

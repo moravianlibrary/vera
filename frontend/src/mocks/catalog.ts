@@ -7,8 +7,8 @@ import { database } from "@/mocks/database";
 import type { CatalogRecord } from "@/mocks/fixtures/catalog";
 import { catalogAdapter, catalogRecords, catalogRepairs } from "@/mocks/fixtures/catalog";
 
-// Where the record opens in the library's catalog, for a curator to repair it there: the catalog
-// adapter's toLink ([UI-pages] §4.1), null when it gives none.
+// Where the record opens in the library's catalog, for a curator to repair it there ([UI-pages]): the catalog
+// adapter's toLink ([UI-record-links]), null when it gives none.
 export function catalogLinkOf(catalogId: string): string | null {
   return catalogAdapter.toLink?.(catalogId) ?? null;
 }

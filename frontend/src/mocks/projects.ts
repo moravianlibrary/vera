@@ -1,7 +1,7 @@
 // What the server does for Projects ([ENT-project]): keep projects to the caller's reach, work out
 // each one's period, numbers and pace, gather what it funded and what was proposed into it, and
-// carry out its acts: start, edit, members, approve, reject and delete, each logged (§5). Its
-// target, planned, delivered and pace are its own intention's (§1.1; [ENT-project] §3.4), made
+// carry out its acts: start, edit, members, approve, reject and delete, each logged. Its
+// target, planned, delivered and pace are its own intention's ([ENT-project], [LC-PROJ-own-intention]), made
 // with it, counted by the intention rules over the project's period: the project's dates, name
 // and target are written through to it, and it is archived when the project is rejected and
 // deleted with it.
@@ -165,7 +165,7 @@ export function listMemberGroups(): MemberGroup[] {
   return database.groups.flatMap((group) => memberGroupOf(group.id) ?? []);
 }
 
-// Made with the project; every project has exactly one ([ENT-project] §3.4).
+// Made with the project; every project has exactly one ([LC-PROJ-own-intention]).
 function intentionOf(project: Pick<Project, "id">): Intention {
   const intention = database.intentions.find((candidate) => candidate.projectId === project.id);
   if (intention === undefined) {
@@ -435,7 +435,7 @@ function replaceProject(project: Project): void {
 }
 
 // Its intention follows the project: name, funding and window are the project's, the target is
-// the one entered on the project form ([ENT-project] §3.4).
+// the one entered on the project form ([LC-PROJ-own-intention]).
 function intentionFollowing(
   project: Project,
   targetPages: number | null,
@@ -497,7 +497,7 @@ export function createProject(session: Session, draft: ProjectDraft): Outcome<Pr
   return { value: detailOf(project) };
 }
 
-// What the edit would do to its intention's figures: new dates move its window (§3.4).
+// What the edit would do to its intention's figures: new dates move its window ([LC-PROJ-period]).
 export function previewProjectChange(
   session: Session,
   projectId: string,
@@ -693,7 +693,7 @@ export function previewDecision(session: Session, projectId: string): Outcome<De
   };
 }
 
-// Approving picks the priority, set once ([ENT-project] §2.1); taken proposals stay pending for
+// Approving picks the priority; taken proposals stay pending for
 // a curator to place in a category (LC-PROJ-decide).
 export function approveProject(
   session: Session,
@@ -784,7 +784,7 @@ export function rejectProject(
     at: now,
   };
   replaceProject(rejected);
-  // Its intention stays, archived, so what it counted can still be read ([ENT-project] §3.4).
+  // Its intention stays, archived, so what it counted can still be read ([LC-PROJ-own-intention]).
   const intention = intentionOf(project);
   preserveIntentionArchive({
     ...intention,
@@ -805,7 +805,7 @@ export function rejectProject(
   return { value: detailOf(rejected) };
 }
 
-// Only while nothing was ever proposed into it: anything else is history ([ENT-project] §3).
+// Only while nothing was ever proposed into it: anything else is history ([LC-PROJ-delete]).
 export function deleteProject(session: Session, projectId: string): Outcome<null> {
   const found = projectFor(session, projectId, "project.delete");
   if ("refusal" in found) {

@@ -1,5 +1,5 @@
 // What the server does for Digitization Lists: permission and refusal checks around a generator
-// plugin call, then the draft details only VERA can assemble ([UI-pages] §4).
+// plugin call, then the draft details only VERA can assemble ([UI-pages], [PLAN-generate]).
 
 import type { GenerationDraft, GenerationRequest, ListGenerator } from "@vera/contract/lists";
 import { categoryLineageOf, leafCategoriesOf } from "@vera/domain/categories";

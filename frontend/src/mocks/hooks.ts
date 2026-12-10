@@ -1,5 +1,5 @@
 // The Hooks mock owns subscriptions, batching, retries and exhausted deliveries;
-// each channel invocation is a single delivery attempt ([ENT-hook] "Hooks"; [ENT-hook] §4.12).
+// each channel invocation is a single delivery attempt ([ENT-hook], [HOOK-retry]).
 
 import type {
   Hook,

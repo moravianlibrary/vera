@@ -1,4 +1,4 @@
-// What the server does for Plugins ([PLG-model] §1–§2, §2.6; [PLG-model] "Plugins"; [PLG-model] §3):
+// What the server does for Plugins ([PLG-model]):
 // with `plugin.read`, every implementation and every instance not deleted, each instance with its
 // configuration less its secrets, its schedules, its runs still kept and its last run. Making,
 // editing, switching on and off, moving to a newer version and deleting an instance are

@@ -1,4 +1,4 @@
-// What the two Classifier plugins ([UI-pages] §4.13, a kind new on 2026-10-07, so not in the
+// What the two Classifier plugins ([UI-pages]), a kind new on 2026-10-07, so not in the
 // demo data) read a proposal by; the instances, in the order whose first suggestion wins, are
 // Plugins' (fixtures/plugins.ts). Each answers a leaf with its reason, or nothing.
 

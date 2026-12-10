@@ -1,4 +1,4 @@
-// Where intentions meet lists, as the server works it out ([ENT-list] §4–§5): what a list
+// Where intentions meet lists, as the server works it out ([ENT-list], [PLAN-counting]): what a list
 // counts towards from what is on it and when it starts, never attached; its fill read against
 // one intention's mix inside its scope; the intentions a draft can be shaped by; and the
 // allocation a correcting run would hand to the list editor. A member cancelled before it was

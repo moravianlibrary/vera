@@ -1,4 +1,4 @@
-// The plugin instances as the rest of the mock server reads them ([UI-pages] §1): the summary
+// The plugin instances as the rest of the mock server reads them ([UI-pages], [PLG-model]): the summary
 // other records name, and each kind's enabled instances in their order, so that disabling or
 // deleting one on Plugins takes it out of Generate, the decide form's suggestion, *Message…*,
 // the login page and custody placement. A deleted instance is kept only so its runs name it.

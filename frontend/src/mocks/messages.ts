@@ -1,7 +1,8 @@
 // What the server does for *Message…* ([UI-pages]): offers the enabled Message instances in
 // their order, resolves who a message about a record goes to (MSG-recipients) and lets each
-// instance say whom it can reach and where it hands off to (§2). It keeps nothing: a redirect
-// is not logged, since VERA cannot know it was sent (§4). A record the caller cannot see is not
+// instance say whom it can reach and where it hands off to ([MSG-handoff]). It keeps nothing: a
+// redirect is not logged, since VERA cannot know it was sent ([MSG-handoff]). A record the caller
+// cannot see is not
 // found.
 
 import type { MessageChannel, MessageHandOff, MessageSubject } from "@vera/contract/messages";
@@ -101,7 +102,7 @@ function resolveProposal(session: Session, documentId: string): ResolvedSubject 
       i18n.t("message.ask", { ns: "common", count: asksOf(row).length }),
       ...projectNames,
     ].join(" · "),
-    // A proposal's message goes to its requesters (§3).
+    // A proposal's message goes to its requesters ([MSG-recipients]).
     recipientIds: askerIdsOf(row),
   };
 }

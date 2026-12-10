@@ -3,7 +3,7 @@
 // Review needed, the queue it opens on in the demo.
 // Written by hand; the demos keep none. Filters are in the URL form of each view. The shared
 // ones were saved by the administrator (u3): most for everyone who opens their view, Periodicals
-// for the Periodicals Curators group and Page counts for the curator role ([ENT-list] §4.5).
+// for the Periodicals Curators group and Page counts for the curator role ([ENT-list], [WATCH-personal-system]).
 
 import type { WatchlistAudience, WatchlistView } from "@vera/domain/entities";
 import type { StoredWatchlist } from "@/mocks/database";

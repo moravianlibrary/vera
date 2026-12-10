@@ -1,7 +1,7 @@
-// What the Classifier plugins answer for a proposal, played by the mock ([UI-pages] §4.13): the
+// What the Classifier plugins answer for a proposal, played by the mock ([UI-pages]):
 // enabled instances in tier order, the first suggestion winning. Only once the checks have
 // answered, since they run when the checks finish. A node with children is rejected as an
-// answer (§3), so the decider never sees it.
+// answer ([PLAN-tree]), so the decider never sees it.
 
 import { leafCategoriesOf } from "@vera/domain/categories";
 import type { Document, Request } from "@vera/domain/entities";

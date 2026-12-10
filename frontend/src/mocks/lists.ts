@@ -251,8 +251,7 @@ export function itemOf(iteration: Iteration): ListItem | null {
   };
 }
 
-// Highest priority first, then the oldest ask: the reference generator's order ([ENT-list]
-// §4.2), so a hand-built list reads the same way.
+// Highest priority first, then the oldest ask, so a hand-built list reads the same way ([ENT-list]).
 export function byPriorityThenAge(first: ListItem, second: ListItem): number {
   const rankOf = (item: ListItem) => priorities.indexOf(item.iteration.priority);
   return rankOf(second) - rankOf(first) || first.askedAt.localeCompare(second.askedAt);

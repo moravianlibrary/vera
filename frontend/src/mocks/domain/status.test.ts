@@ -82,7 +82,7 @@ describe("iterationStatusOf", () => {
     const forbiddenAndDefective = iteration("00000018-0000-7000-8000-000000000014");
 
     expect(validationOf(forbiddenAndDefective)).toBe("Needed");
-    expect(iterationStatusOf(forbiddenAndDefective)).toBe("Forbidden"); // §4: Forbidden is never hidden
+    expect(iterationStatusOf(forbiddenAndDefective)).toBe("Forbidden"); // [STAT-badge]: restriction comes before validation
   });
 });
 

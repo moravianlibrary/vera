@@ -590,9 +590,9 @@ export const groups: readonly AccessGroup[] = [
   },
 ];
 
-// How each person signs in and holds their roles ([ENT-access] `users`): roles
+// How each person signs in and holds their roles ([ENT-access], [ACCESS-mapping-at-login]): roles
 // set by hand, and those the Identity instances mapped at their last login, from a claim
-// ([ENT-access] §4). Agents have no identity and hold what they were created with. Adam Kolář
+// Agents have no identity and hold what they were created with. Adam Kolář
 // logged in through Local accounts, whose default role is none, and holds nothing yet.
 export interface UserAccess {
   readonly handRoleIds: readonly string[];

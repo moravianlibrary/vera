@@ -300,12 +300,12 @@ export function enterPageCount(
   };
 }
 
-// The manual source's tier in [UI-pages] §4, as the fixtures carry it.
+// The manual source's tier ([UI-pages]), as the fixtures carry it.
 const manualPageTier = 100;
 
 // Reads the record from the catalog again and runs the checks: what was repaired there is gone,
 // everything else is found again with the same keys, so its verdicts still stand. Checks run at
-// any time, after the scan too ([UI-pages] §2).
+// any time, after the scan too ([UI-pages], [STAT-axes]).
 export function recheckIteration(
   session: Session,
   iterationId: string,
