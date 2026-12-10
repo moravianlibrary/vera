@@ -20,7 +20,8 @@ rootProject.name = "vera-backend"
 include("plugin-api", "domain", "app", "testing", "otel-extension", "plugins", "plugins:mailto-message",
     "plugins:local-accounts", "plugins:entry-link", "plugins:material-type", "plugins:shelf-mark-to-size",
     "plugins:jq-custody", "plugins:jq-restriction", "plugins:oidc-identity", "plugins:priority-then-mix", "plugins:aleph-oai-catalog-adapter",
-    "plugins:kramerius-registry", "plugins:rdcz-registry", "plugins:marc-comparator", "plugins:smtp-mailer",
+    "plugins:kramerius-registry", "plugins:kramerius-link", "plugins:kramerius-publication-detector",
+    "plugins:rdcz-registry", "plugins:marc-comparator", "plugins:smtp-mailer",
     "plugins:csv-export", "plugins:xlsx-export",
     "plugins:examples:webhook-delivery",
     "testing:fakes:oidc-identity", "testing:fakes:local-accounts",
@@ -34,5 +35,5 @@ include("plugin-api", "domain", "app", "testing", "otel-extension", "plugins", "
     "testing:fakes:harvester-periodical-gaps", "testing:fakes:harvester-kramerius",
     "testing:fakes:publication-detector", "testing:fakes:smtp-mailer", "testing:fakes:mailgun-mailer",
     "testing:fakes:slack-notifier", "testing:fakes:http-webhook", "testing:fakes:sftp-drop",
-    "testing:fakes:mailto-message", "testing:fakes:slack-message", "testing:fakes:slack-bot-message",
+    "testing:fakes:kramerius-link", "testing:fakes:mailto-message", "testing:fakes:slack-message", "testing:fakes:slack-bot-message",
     "testing:fakes:entry-link", "testing:fakes:export-profile")

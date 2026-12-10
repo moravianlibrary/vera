@@ -65,6 +65,9 @@ portal's button linking to `/ask`.
 - **L163:** task run items show linked catalog IDs and units, and download as a streamed CSV for
   all items or errors only, with the same task-read permission as the run.
 
+- **L165:** Kramerius links canonicalize through Link instances, and the publication detector
+  finds digitized unpublished documents by ČNB or barcode; MZK's enabled instances ship with a
+  paused daily schedule.
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids
   and paths, and Tasks renders both in the viewer's language while retaining old run compatibility.
 

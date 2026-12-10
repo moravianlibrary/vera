@@ -12,7 +12,9 @@ import cz.mzk.vera.plugin.message.HandOffInput;
 import cz.mzk.vera.plugin.message.Message;
 import cz.mzk.vera.plugin.publicationdetector.DetectInput;
 import cz.mzk.vera.plugin.publicationdetector.PublicationDetector;
+import cz.mzk.vera.plugin.records.Document;
 import cz.mzk.vera.plugin.records.Iteration;
+import cz.mzk.vera.plugin.registry.LookupInput;
 import cz.mzk.vera.pluginhost.PluginCalls;
 import cz.mzk.vera.pluginhost.PluginOutcome;
 import cz.mzk.vera.testing.VeraTestingApplication;
@@ -75,12 +77,13 @@ class AdditionalPluginFakesTests {
     @Test
     void publicationDetectorUsesMockPidAndCanonicalLinkForDigitizedIterations() {
         Iteration iteration = new Iteration("00000018-0000-7000-8000-000000000001", "00000016-0000-7000-8000-000000000001", 1, "00000017-0000-7000-8000-000000000001", "00000005-0000-7000-8000-000000000001", "Normal", null,
-                "Digitized", null, null);
+                "Digitized", null, null, new LookupInput(new Document("00000016-0000-7000-8000-000000000001",
+                        "MZK01-000148004", null, null, null, null), List.of("cnb002183059")));
         var result = answer(calls.call("00000010-0000-7000-8000-000000000033", PublicationDetector.class, "detect",
                 (plugin, context) -> plugin.detect(context, new DetectInput(List.of(iteration)))));
         // From links.ts pidOf("00000018-0000-7000-8000-000000000001") and canonicalLinkOf, using the seeded Link instance 00000010-0000-7000-8000-000000000032.
         assertThat(result.links()).containsExactly(new cz.mzk.vera.plugin.publicationdetector.DetectAnswer.FoundLink(
-                "00000018-0000-7000-8000-000000000001", "https://www.digitalniknihovna.cz/mzk/uuid/uuid:00000000-0000-4000-8000-303030303031"));
+                "00000018-0000-7000-8000-000000000001", "https://www.digitalniknihovna.cz/mzk/view/uuid:00000000-0000-4000-8000-303030303031"));
     }
 
     @Test

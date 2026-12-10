@@ -58,7 +58,7 @@ class MzkInstallationTests {
     @Autowired Clock clock;
 
     @Test
-    void installsMzksTwoCatalogsWithTheirMirrorsPaused() throws Exception {
+    void installsMzksCatalogsAndKrameriusPluginsWithTheirSchedulesPaused() throws Exception {
         Path root = Path.of("..").toAbsolutePath().normalize();
         var setup = new InstallationSetup(dsl, jdbc, transactions, json, writer, packages, users,
                 localPasswords, passwords, queue, clock, true, "api",
@@ -74,7 +74,8 @@ class MzkInstallationTests {
                         "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9",
                         "ff000010-0000-7000-8000-000000000048",
                         "ff000010-0000-7000-8000-000000000046", "ff000010-0000-7000-8000-000000000047",
-                        "ff000010-0000-7000-8000-000000000081");
+                        "ff000010-0000-7000-8000-000000000081",
+                        "ff000010-0000-7000-8000-0a1650010001", "ff000010-0000-7000-8000-0a1650010002");
         assertThat(dsl.select(PLUGIN_INSTANCES.IS_ENABLED).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-000000000048"))
                 .fetchOne(PLUGIN_INSTANCES.IS_ENABLED)).isTrue();
@@ -96,7 +97,8 @@ class MzkInstallationTests {
                 String.class, "admin@example.org");
         var schedules = dsl.selectFrom(SCHEDULES).orderBy(SCHEDULES.POSITION).fetch();
         assertThat(schedules).extracting(row -> row.get(SCHEDULES.INSTANCE_ID))
-                .containsExactly("ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9");
+                .containsExactly("ff000010-0000-7000-8000-b01a92d31ac7",
+                        "ff000010-0000-7000-8000-f47ae49c80f9", "ff000010-0000-7000-8000-0a1650010002");
         assertThat(schedules).allSatisfy(row -> {
             assertThat(row.get(SCHEDULES.CREATED_BY)).isEqualTo(admin);
             assertThat(row.get(SCHEDULES.PAUSED_BY)).isEqualTo(admin);
@@ -105,5 +107,8 @@ class MzkInstallationTests {
         });
         assertThat(jdbc.queryForObject("SELECT count(*) FROM jobs WHERE kind = 'schedule.fire'",
                 Integer.class)).isZero();
+        assertThat(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-0a1650010002"))
+                .fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data()).contains("api.kramerius.mzk.cz");
     }
 }

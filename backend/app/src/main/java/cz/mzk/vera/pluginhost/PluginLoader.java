@@ -18,6 +18,7 @@ import cz.mzk.vera.plugin.input.EntryLinkInput;
 import cz.mzk.vera.plugin.input.Input;
 import cz.mzk.vera.plugin.input.PhotoReader;
 import cz.mzk.vera.plugin.listgenerator.ListGenerator;
+import cz.mzk.vera.plugin.link.Link;
 import cz.mzk.vera.plugin.harvester.Harvester;
 import cz.mzk.vera.plugin.publicationdetector.PublicationDetector;
 import cz.mzk.vera.plugin.deliverychannel.DeliveryChannel;
@@ -66,6 +67,7 @@ public class PluginLoader {
             Map.entry(Validation.class, Map.of()),
             Map.entry(Restriction.class, Map.of()),
             Map.entry(ListGenerator.class, Map.of()),
+            Map.entry(Link.class, Map.of()),
             Map.entry(Harvester.class, Map.of()),
             Map.entry(PublicationDetector.class, Map.of()),
             Map.entry(DeliveryChannel.class, Map.of()),

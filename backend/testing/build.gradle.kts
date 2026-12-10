@@ -62,7 +62,7 @@ tasks.named<JavaExec>("bootRun") {
 
 val fakeNames = listOf(
     "oidc-identity", "local-accounts", "aleph-catalog-adapter", "barcode-reader",
-    "cover-recognition", "jq-custody", "place-of-publication", "material-type",
+    "cover-recognition", "jq-custody", "place-of-publication", "material-type", "kramerius-link",
     "kramerius-registry", "rdcz-registry", "page-count-predictor", "catalog-validity",
     "language-check", "copyright-rule", "priority-first", "shelf-advisor",
     "harvester-periodical-gaps", "harvester-kramerius", "publication-detector", "smtp-mailer", "export-profile",

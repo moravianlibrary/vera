@@ -21,33 +21,29 @@ import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.web.Instants;
-import java.net.URI;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import cz.mzk.vera.plugin.link.CanonicalAnswer;
+import cz.mzk.vera.plugin.link.CanonicalInput;
+import cz.mzk.vera.pluginhost.PluginCalls;
+import cz.mzk.vera.pluginhost.PluginOutcome;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 import org.jooq.JSONB;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 
 // ACT-reclassify; ACT-publish; ACT-link-replace; ACT-link-primary; ACT-link-remove; LOG-one-act-one-story.
 @Component
 public class IterationCommands {
-    private static final Pattern KRAMERIUS_PID = Pattern.compile(
-            "uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
-            Pattern.CASE_INSENSITIVE);
     private static final String PUBLISHED = "Published";
     private final DSLContext dsl;
     private final IterationAccess access;
@@ -56,9 +52,10 @@ public class IterationCommands {
     private final HeldAccessQueries heldAccess;
     private final Clock clock;
     private final JsonMapper json;
+    private final PluginCalls calls;
 
     public IterationCommands(DSLContext dsl, IterationAccess access, DocumentStates states,
-            EventRecorder events, HeldAccessQueries heldAccess, Clock clock, JsonMapper json) {
+            EventRecorder events, HeldAccessQueries heldAccess, Clock clock, JsonMapper json, PluginCalls calls) {
         this.dsl = dsl;
         this.access = access;
         this.states = states;
@@ -66,6 +63,7 @@ public class IterationCommands {
         this.heldAccess = heldAccess;
         this.clock = clock;
         this.json = json;
+        this.calls = calls;
     }
 
     // reclassifyIteration: V13, LC-ITER-reclassify; change category and priority before the scan.
@@ -272,27 +270,23 @@ public class IterationCommands {
 
     private Link canonicalLinkOf(String typed) {
         String text = typed.trim();
-        var instances = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.CONFIGURATION)
+        var instances = dsl.select(PLUGIN_INSTANCES.ID)
                 .from(PLUGIN_INSTANCES.join(PLUGIN_IMPLEMENTATIONS)
                         .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID)))
                 .where(PLUGIN_IMPLEMENTATIONS.KIND.eq("Link")
-                        .and(PLUGIN_IMPLEMENTATIONS.NAME.eq("KrameriusLink"))
                         .and(PLUGIN_INSTANCES.IS_ENABLED.isTrue())
                         .and(PLUGIN_INSTANCES.IS_DELETED.isFalse()))
-                .orderBy(PLUGIN_INSTANCES.POSITION).fetch();
-        Matcher matcher = KRAMERIUS_PID.matcher(text);
-        String pid = matcher.find() ? matcher.group() : null;
+                .orderBy(PLUGIN_INSTANCES.POSITION).fetch(PLUGIN_INSTANCES.ID);
         for (var instance : instances) {
-            JsonNode configuration = json.readTree(instance.get(PLUGIN_INSTANCES.CONFIGURATION).data());
-            String base = configuration.path("base_url").asString("").replaceAll("/+$", "");
-            if (pid != null && !base.isEmpty()
-                    && (text.equals(pid) || text.startsWith(base + "/"))) {
-                return new Link(base + "/uuid/" + pid.toLowerCase(Locale.ROOT),
-                        instance.get(PLUGIN_INSTANCES.ID));
+            PluginOutcome<CanonicalAnswer> outcome = calls.call(dsl, instance,
+                    cz.mzk.vera.plugin.link.Link.class, "canonical",
+                    (plugin, context) -> plugin.canonical(context, new CanonicalInput(text)));
+            if (outcome instanceof PluginOutcome.Answered<CanonicalAnswer> answered) {
+                return new Link(answered.answer().url(), instance);
             }
         }
         try {
-            String scheme = URI.create(text).getScheme();
+            String scheme = java.net.URI.create(text).getScheme();
             return "http".equals(scheme) || "https".equals(scheme) ? new Link(text, null) : null;
         } catch (IllegalArgumentException exception) {
             return null;

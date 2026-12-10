@@ -1,0 +1,29 @@
+{
+  "implementation": "cz.mzk.vera.kramerius-link",
+  "version": "1.0.0",
+  "contractVersion": "1.0",
+  "triggers": [],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null
+  },
+  "configFields": [
+    {
+      "key": "base_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Kramerius viewer address", "cs": "Adresa prohlížeče Krameria" },
+      "help": {
+        "en": "Base address of this Kramerius viewer, for example https://digitalniknihovna.cz/mzk.",
+        "cs": "Základní adresa tohoto prohlížeče Krameria, například https://digitalniknihovna.cz/mzk."
+      }
+    }
+  ]
+}

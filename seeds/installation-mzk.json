@@ -19,6 +19,59 @@
       ]
     },
     {
+      "package": "kramerius-link",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-0a1650010001",
+          "names": {
+            "cs": "Kramerius MZK — odkazy",
+            "en": "Kramerius MZK — links"
+          },
+          "configuration": {
+            "base_url": "https://digitalniknihovna.cz/mzk"
+          },
+          "settings": null,
+          "triggers": ["OnDemand"],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "kramerius-publication-detector",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-0a1650010002",
+          "names": {
+            "cs": "Kramerius MZK — zveřejnění",
+            "en": "Kramerius MZK — publications"
+          },
+          "configuration": {
+            "api_url": "https://api.kramerius.mzk.cz",
+            "client_url": "https://digitalniknihovna.cz/mzk",
+            "timeout": "30s"
+          },
+          "settings": null,
+          "triggers": ["OnSchedule", "OnDemand"],
+          "isEnabled": true,
+          "schedules": [
+            {
+              "id": "ff000010-0000-7000-8000-0a1650010003",
+              "names": {
+                "cs": "Kramerius MZK — kontrola zveřejnění",
+                "en": "Kramerius MZK — publication check"
+              },
+              "cadence": {
+                "every": "day",
+                "at": "02:00"
+              },
+              "overlap": "skip",
+              "pauseReason": "Vypnuto při instalaci: obnovte, až budou dokumenty digitalizované."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "package": "aleph-oai-catalog-adapter",
       "instances": [
         {

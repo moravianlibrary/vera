@@ -555,6 +555,13 @@ class TasksTests {
                 + "('iteration.published','iteration.link_added') AND actor->>'kind'='system' "
                 + "AND data->'link'->>'instanceId'='00000010-0000-7000-8000-000000000033'", Integer.class))
                 .isGreaterThan(0);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE code='iteration.published' "
+                + "AND actor->>'kind'='system' AND data->'link'->>'instanceId'="
+                + "'00000010-0000-7000-8000-000000000033'", Integer.class)).isGreaterThan(0);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM request_states s JOIN iterations i "
+                + "ON i.request_id=s.request_id JOIN iteration_links l ON l.iteration_id=i.id "
+                + "WHERE l.instance_id='00000010-0000-7000-8000-000000000033' AND s.is_asker "
+                + "AND s.public_status='Available'", Integer.class)).isGreaterThan(0);
         int linksAfter = linksAfterFirst.size();
 
         JsonNode second = finishRun(startPluginRun("00000010-0000-7000-8000-000000000033", "Publication detection again"));

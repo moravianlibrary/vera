@@ -17,6 +17,10 @@ public final class DetectorFake implements PublicationDetector {
         for (Iteration iteration : input.iterations()) {
             Wire.put(fields, "iterationId", iteration.id());
             Wire.put(fields, "progress", iteration.progress());
+            Wire.put(fields, "catalogId", iteration.registryInput() == null
+                    ? null : iteration.registryInput().record().catalogId());
+            Wire.put(fields, "identifiers", iteration.registryInput() == null
+                    ? "" : String.join("\n", iteration.registryInput().identifiers()));
             iteration.links().forEach(link -> {
                 Wire.put(fields, "heldLinkId", iteration.id());
                 Wire.put(fields, "heldLink", link.url());

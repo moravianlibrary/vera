@@ -402,6 +402,12 @@ it has read so far.
 With MZK's seed the two instances exist and their schedules are paused: resume them on
 *Schedules*.
 
+MZK's seed also installs `KrameriusLink` (*Kramerius MZK — odkazy*) and
+`KrameriusPublicationDetector` (*Kramerius MZK — zveřejnění*). The detector checks daily at 02:00,
+skips an overlapping run and ships paused; resume its schedule once documents have been digitized.
+The link and detector both use `https://digitalniknihovna.cz/mzk`, and the detector searches
+`https://api.kramerius.mzk.cz`.
+
 ### 7.4 Registries and validation
 
 - **Kramerius** (`KrameriusRegistry`): one instance per Kramerius to check whether a document is

@@ -2,10 +2,14 @@ package cz.mzk.vera.tasks;
 
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_LINKS;
+import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 
 import cz.mzk.vera.iterations.IterationCommands;
 import cz.mzk.vera.plugin.records.Iteration;
 import cz.mzk.vera.plugin.records.Iteration.PublicationLink;
+import cz.mzk.vera.plugin.records.Document;
+import cz.mzk.vera.plugin.registry.LookupInput;
 import cz.mzk.vera.plugin.publicationdetector.DetectAnswer;
 import cz.mzk.vera.plugin.publicationdetector.DetectInput;
 import cz.mzk.vera.plugin.publicationdetector.PublicationDetector;
@@ -71,6 +75,17 @@ public class PublicationDetectorRunKind implements RunKind {
 
     private Iteration iteration(Target target) {
         Record row = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq(target.iterationId())).fetchOne();
+        Record document = dsl.select(DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_TYPE, DOCUMENTS.UNIT_VALUE)
+                .from(DOCUMENTS).where(DOCUMENTS.ID.eq(target.documentId())).fetchOne();
+        String catalogId = document.get(DOCUMENTS.CATALOG_ID);
+        List<String> identifiers = catalogId == null ? List.of() : dsl.select(CATALOG_MIRROR_KEYS.VALUE)
+                .from(CATALOG_MIRROR_KEYS).where(CATALOG_MIRROR_KEYS.CATALOG_ID.eq(catalogId))
+                .and(CATALOG_MIRROR_KEYS.KIND.eq("identifier")).orderBy(CATALOG_MIRROR_KEYS.POSITION)
+                .fetch(CATALOG_MIRROR_KEYS.VALUE);
+        Document.Unit unit = document.get(DOCUMENTS.UNIT_TYPE) == null ? null
+                : new Document.Unit(document.get(DOCUMENTS.UNIT_TYPE), document.get(DOCUMENTS.UNIT_VALUE));
+        Document record = new Document(target.documentId(), catalogId, unit, null, null, null);
+        LookupInput registryInput = new LookupInput(record, identifiers);
         List<PublicationLink> links = dsl.selectFrom(ITERATION_LINKS)
                 .where(ITERATION_LINKS.ITERATION_ID.eq(target.iterationId()))
                 .orderBy(ITERATION_LINKS.POSITION)
@@ -81,6 +96,6 @@ public class PublicationDetectorRunKind implements RunKind {
                 row.get(ITERATIONS.PROJECT_ID), row.get(ITERATIONS.PROGRESS), row.get(ITERATIONS.LIST_ID),
                 row.get(ITERATIONS.FORMER_LIST_NAME), null, null, null, List.of(), List.of(), null,
                 row.get(ITERATIONS.DIGITIZED_AT) == null ? null : row.get(ITERATIONS.DIGITIZED_AT).toInstant(),
-                links, row.get(ITERATIONS.SCAN_DPI), List.of());
+                links, row.get(ITERATIONS.SCAN_DPI), List.of(), registryInput);
     }
 }

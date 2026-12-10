@@ -104,7 +104,7 @@ absent link remains `null` and requires no change from existing plugins.
 | Classifier | `suggest` | the request (including `projectName`) and its document | a category and why, or none | — |
 | List generator | `generate` | the shaping intention, its leaves and shares in scope, the pool, the current members, the pages, the top categories, a correcting allocation | the picks and why each, how many were spread, and each short leaf with its cause | — |
 | Link | `canonical` | a pasted PID or viewer address | the canonical link and where it is | `not_this_registry`, `malformed` |
-| Publication detector | `detect` | digitized and published iterations | links found | — |
+| Publication detector | `detect` | digitized, unpublished iterations with their registry lookup input (document and identifiers) | links found | — |
 | Message | `handOff` | recipients, subject, text, and the sender (optional) | an address to open (mailto, a chat link), or *sent* | — |
 | Delivery channel | `send` | the recipient, the payload or text | sent | `recipient_rejected` |
 | | `test` | the recipient | sent, with the time it took | `recipient_rejected` |

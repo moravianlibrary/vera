@@ -274,10 +274,13 @@ public class FakeRecords {
         Map<String, List<String>> result = new LinkedHashMap<>();
         List<String> ids = input.getOrDefault("iterationId", List.of());
         List<String> progress = input.getOrDefault("progress", List.of());
+        List<String> catalogIds = input.getOrDefault("catalogId", List.of());
+        List<String> identifiers = input.getOrDefault("identifiers", List.of());
         List<String> heldIds = input.getOrDefault("heldLinkId", List.of());
         List<String> heldLinks = input.getOrDefault("heldLink", List.of());
         for (int i = 0; i < ids.size(); i++) {
-            if (!("Digitized".equals(progress.get(i)) || "Published".equals(progress.get(i)))) {
+            if (!"Digitized".equals(progress.get(i)) || i >= catalogIds.size()
+                    || catalogIds.get(i).isBlank()) {
                 continue;
             }
             StringBuilder hex = new StringBuilder();
@@ -288,7 +291,7 @@ public class FakeRecords {
             if (suffix.length() > 12) {
                 suffix = suffix.substring(suffix.length() - 12);
             }
-            String url = linkBase + "/uuid/uuid:00000000-0000-4000-8000-" + suffix;
+            String url = linkBase + "/view/uuid:00000000-0000-4000-8000-" + suffix;
             boolean held = false;
             for (int link = 0; link < heldLinks.size(); link++) {
                 if (ids.get(i).equals(heldIds.get(link)) && url.equals(heldLinks.get(link))) {

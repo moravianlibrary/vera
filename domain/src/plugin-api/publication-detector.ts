@@ -1,8 +1,11 @@
 // PLG-api-kinds: Publication detector; PLG-api-outcome.
 import { z } from "zod";
 import { iterationSchema } from "../entities";
+import { lookupInputSchema } from "./registry";
 export const publicationDetectorRefusals = z.never();
-export const detectInputSchema = z.object({ iterations: z.array(iterationSchema) });
+export const detectInputSchema = z.object({
+  iterations: z.array(iterationSchema.extend({ registryInput: lookupInputSchema })),
+});
 export const detectAnswerSchema = z.object({
   links: z.array(z.object({ iterationId: z.uuid(), url: z.string().url() })),
 });

@@ -120,6 +120,21 @@ class IterationActTests {
     }
 
     @Test
+    void pastingAPidOrViewerAddressStoresThePluginCanonicalLink() throws Exception {
+        String base = "https://www.digitalniknihovna.cz/mzk";
+        String pid = "uuid:090df7f9-7e4c-11e1-a68c-0050569d679d";
+        JsonNode byPid = post("/api/iterations/00000018-0000-7000-8000-000000000034/publish",
+                session("00000001-0000-7000-8000-000000000008"), Map.of("link", pid), 200);
+        assertThat(byPid.path("links").get(1).path("url").asString()).isEqualTo(base + "/view/" + pid);
+
+        String secondPid = "uuid:090df7f9-7e4c-11e1-a68c-0050569d679e";
+        JsonNode byViewer = post("/api/iterations/00000018-0000-7000-8000-000000000034/publish",
+                session("00000001-0000-7000-8000-000000000008"),
+                Map.of("link", base + "/uuid/" + secondPid), 200);
+        assertThat(byViewer.path("links").get(2).path("url").asString()).isEqualTo(base + "/view/" + secondPid);
+    }
+
+    @Test
     void replacesTheRecordedLinkInPlaceAndWritesItsChangeEvent() throws Exception {
         JsonNode result = post("/api/iterations/00000018-0000-7000-8000-000000000034/links/ff000025-0000-7000-8000-eeae108bb521/replace", session("00000001-0000-7000-8000-000000000008"),
                 Map.of("link", "https://example.org/replaced"), 200);

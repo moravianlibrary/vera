@@ -1,0 +1,49 @@
+{
+  "implementation": "cz.mzk.vera.kramerius-publication-detector",
+  "version": "1.0.0",
+  "contractVersion": "1.0",
+  "triggers": ["OnSchedule", "OnDemand"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null
+  },
+  "configFields": [
+    {
+      "key": "api_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "API URL", "cs": "URL API" },
+      "help": {
+        "en": "Kramerius search API base, for example https://api.kramerius.mzk.cz.",
+        "cs": "Základ API Krameria pro hledání, například https://api.kramerius.mzk.cz."
+      }
+    },
+    {
+      "key": "client_url",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Viewer URL", "cs": "URL prohlížeče" },
+      "help": {
+        "en": "Public viewer base, for example https://digitalniknihovna.cz/mzk.",
+        "cs": "Základ veřejného prohlížeče, například https://digitalniknihovna.cz/mzk."
+      }
+    },
+    {
+      "key": "timeout",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Request timeout", "cs": "Časový limit požadavku" },
+      "help": {
+        "en": "Maximum time to wait for a Kramerius request, for example 30s.",
+        "cs": "Nejdelší čekání na odpověď Krameria, například 30s."
+      }
+    }
+  ]
+}

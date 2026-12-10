@@ -37,6 +37,9 @@ All notable changes to this project are documented here.
 
 - MZK's Aleph holdings expose 996 $p notes as the staff-only *Holding note* property, and the shipped jq restriction forbids records marked *nelze digi*.
 
+- Kramerius PID and viewer links, and a publication detector that adds links to digitized MZK
+  documents; MZK's installation includes both plugins and a paused nightly schedule.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

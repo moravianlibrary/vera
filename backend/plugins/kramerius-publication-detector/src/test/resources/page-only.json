@@ -1,0 +1,13 @@
+{
+  "response": {
+    "docs": [
+      {
+        "pid": "uuid:090df7f9-7e4c-11e1-a68c-0050569d679d",
+        "root.pid": "uuid:090df7f9-7e4c-11e1-a68c-0050569d679d",
+        "model": "page",
+        "id_ccnb": ["cnb002183059"]
+      }
+    ]
+  },
+  "responseHeader": { "status": 0 }
+}

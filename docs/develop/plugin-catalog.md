@@ -177,12 +177,14 @@ answers follow [PLAN-generate](../reference/planning/generation.md#plan-generate
 
 ## Link
 
-`KrameriusLink`: a PID or viewer address to the canonical link, naming which Kramerius. An
-iteration may hold several links ([DEC-0014](../decisions/DEC-0014-several-publication-links.md)).
+`KrameriusLink`: a PID or viewer address to the canonical `/view/uuid:…` link, naming which
+Kramerius. Set `base_url` to the viewer's base address. An iteration may hold several links
+([DEC-0014](../decisions/DEC-0014-several-publication-links.md)).
 
 ## Publication detector
 
-`Kramerius72XPublicationDetector`.
+`KrameriusPublicationDetector`: looks up ČNB and barcode identifiers in Kramerius for each
+digitized, unpublished iteration. Configure `api_url`, `client_url`, and optionally `timeout`.
 
 ## Message
 
