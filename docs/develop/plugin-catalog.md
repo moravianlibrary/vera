@@ -122,7 +122,11 @@ matches; otherwise it answers nothing. It has no refusal codes, and no MZK prefi
 
 ## Restriction
 
-`ForbiddenByRecordValue`: a field or subfield value that forbids digitizing.
+| Implementation | Notes |
+|---|---|
+| `JqRestriction` | `condition` is a required jq 1.6 filter over `{ document, properties }`; the properties object maps each property key to its value. An exact `true` answers one forbidden finding, with the configured public and internal texts per language and an optional rule code (default `jq`). An invalid expression is rejected when saved. |
+
+MZK's *Nelze digitalizovat (996 $p)* instance reads `holding_note`, supplied by Aleph from 996 $p, and forbids records whose note contains *nelze digi*. It is limited to MZK01 and MZK03.
 
 ## Custody
 

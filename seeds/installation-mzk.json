@@ -90,12 +90,18 @@
       "instances": [
         {
           "id": "ff000010-0000-7000-8000-000000000046",
-          "names": { "cs": "Pro skenování", "en": "For scanning" },
+          "names": {
+            "cs": "Pro skenování",
+            "en": "For scanning"
+          },
           "configuration": {
             "columns": "iteration.shelfMark->Shelf mark\ndocument.barcode->Barcode\ndocument.title->Title\ndocument.unit->Volume\niteration.pages->Pages",
             "sortBy": "iteration.shelfMark"
           },
-          "settings": { "kind": "ExportProfile", "records": ["listMembers"] },
+          "settings": {
+            "kind": "ExportProfile",
+            "records": ["listMembers"]
+          },
           "triggers": ["OnDemand"],
           "isEnabled": true
         }
@@ -106,12 +112,41 @@
       "instances": [
         {
           "id": "ff000010-0000-7000-8000-000000000047",
-          "names": { "cs": "Přehled", "en": "Overview" },
+          "names": {
+            "cs": "Přehled",
+            "en": "Overview"
+          },
           "configuration": {
             "columns": "document.title->Title\niteration.category->Category\niteration.priority->Priority\niteration.project->Project\niteration.status->Status\niteration.pages->Pages\nlist.number->List"
           },
           "settings": null,
           "triggers": ["OnDemand"],
+          "isEnabled": true
+        }
+      ]
+    },
+    {
+      "package": "jq-restriction",
+      "instances": [
+        {
+          "id": "ff000010-0000-7000-8000-000000000081",
+          "names": {
+            "cs": "Nelze digitalizovat (996 $p)",
+            "en": "Cannot digitize (996 $p)"
+          },
+          "configuration": {
+            "condition": "(.properties.holding_note // []) | any(test(\"nelze\\\\s*digi\"; \"i\"))",
+            "public_text_cs": "Tento dokument nelze digitalizovat.",
+            "public_text_en": "This document cannot be digitized.",
+            "internal_text_cs": "Jednotka má v poli 996 $p poznámku „nelze digi“.",
+            "internal_text_en": "The holding's 996 $p notes \"nelze digi\".",
+            "rule": "jq"
+          },
+          "settings": {
+            "kind": "Restriction",
+            "catalogBases": ["MZK01", "MZK03"]
+          },
+          "triggers": ["OnProposal", "OnRecordChange"],
           "isEnabled": true
         }
       ]

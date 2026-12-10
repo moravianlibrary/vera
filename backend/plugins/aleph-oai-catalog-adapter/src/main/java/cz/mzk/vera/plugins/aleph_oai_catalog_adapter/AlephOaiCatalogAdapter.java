@@ -73,7 +73,8 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     private ReadAnswer answer(PluginContext context, String catalogId, Element record) {
         Parsed parsed = parsed(record);
         return new ReadAnswer(catalogId, Map.copyOf(parsed.fields()), parsed.units().isEmpty() ? null
-                : List.copyOf(parsed.units()), parsed.issuance(), context.clock().instant());
+                : List.copyOf(parsed.units()), parsed.issuance(), context.clock().instant(), parsed.properties(),
+                parsed.propertiesByUnit());
     }
 
     // What one MARC record says, for a read and for the mirror alike.
@@ -92,6 +93,7 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
         }
         fields.put("shelfMarks", shelfMarks);
         Map<String, String> barcodes = new LinkedHashMap<>();
+        Map<String, List<String>> holdingNotes = new LinkedHashMap<>();
         List<String> units = new ArrayList<>();
         Set<String> volumes = new LinkedHashSet<>();
         for (Element holding : holdings) {
@@ -101,11 +103,14 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
             String unit = joinUnit(volume, year, description);
             if (unit != null && volume != null && volumes.add(volume)) units.add(unit);
             String barcode = subfield(holding, "b");
+            String note = subfield(holding, "p");
+            if (note != null) holdingNotes.computeIfAbsent(unit == null ? "" : unit, ignored -> new ArrayList<>()).add(note);
             String shelf = subfield(holding, "c");
             if (shelf != null) shelfMarks.put(shelf, unit);
             if (barcode != null) barcodes.put(barcode, unit);
         }
         fields.put("barcodes", barcodes);
+
         add(fields, "materialType", materialType(record));
         add(fields, "shelfMark", mainShelf == null && !shelfMarks.isEmpty() ? shelfMarks.keySet().iterator().next() : mainShelf);
         add(fields, "pageCount", pageCount(record));
@@ -117,7 +122,13 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
         add(fields, "years", slice(control008, 7, 15));
         String issuance = "s".equals(slice(control(record, "leader"), 7, 8)) && !units.isEmpty()
                 ? "Unit" : materialType(record);
-        return new Parsed(fields, units, issuance, materialType(record));
+        Map<String, Object> properties = holdingNotes.isEmpty() ? Map.of()
+                : Map.of("holding_note", holdingNotes.values().stream().flatMap(List::stream).toList());
+        Map<String, Map<String, Object>> propertiesByUnit = new LinkedHashMap<>();
+        holdingNotes.forEach((unit, notes) -> {
+            if (!unit.isEmpty()) propertiesByUnit.put(unit, Map.of("holding_note", List.copyOf(notes)));
+        });
+        return new Parsed(fields, units, issuance, materialType(record), properties, propertiesByUnit);
     }
 
     @Override
@@ -238,6 +249,8 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
         record.put("catalogId", catalogId);
         record.put("type", parsed.type());
         record.put("units", parsed.units().isEmpty() ? null : List.copyOf(parsed.units()));
+        record.put("properties", parsed.properties());
+        record.put("propertiesByUnit", parsed.propertiesByUnit());
         String title = (String) parsed.fields().get("title");
         @SuppressWarnings("unchecked")
         List<String> identifiers = (List<String>) parsed.fields().get("identifiers");
@@ -446,7 +459,8 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     private String decode(String value) { return java.net.URLDecoder.decode(value, StandardCharsets.UTF_8); }
     private CatalogAdapterRefused refused(CatalogAdapterRefusal refusal) { return new CatalogAdapterRefused(refusal); }
     private record Document(Element root) {}
-    private record Parsed(Map<String, Object> fields, List<String> units, String issuance, String type) {}
+    private record Parsed(Map<String, Object> fields, List<String> units, String issuance, String type,
+            Map<String, Object> properties, Map<String, Map<String, Object>> propertiesByUnit) {}
     // PLG-config-check: each address an absolute http(s) URL; whether it answers shows at the first call.
     @Override
     public List<ConfigurationError> check(Map<String, String> configuration) {

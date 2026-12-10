@@ -6,7 +6,9 @@
       "id": "00000007-0000-7000-8000-000000000004",
       "name": "Celkový výstup",
       "description": "Vše, co se digitalizuje od instalace.",
-      "funding": { "kind": "any" },
+      "funding": {
+        "kind": "any"
+      },
       "projectId": null,
       "scopeCategoryId": null,
       "distributionId": null,
@@ -22,119 +24,240 @@
     {
       "id": "ff000026-0000-7000-8000-000000000101",
       "name": "Available to read",
-      "names": { "cs": "Dostupné ke čtení", "en": "Available to read" },
-      "filter": { "status": "Available" },
+      "names": {
+        "cs": "Dostupné ke čtení",
+        "en": "Available to read"
+      },
+      "filter": {
+        "status": "Available"
+      },
       "view": "my-documents",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "everyone" }
+      "audience": {
+        "kind": "everyone"
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000102",
       "name": "Awaiting a decision",
-      "names": { "cs": "Čeká na rozhodnutí", "en": "Awaiting a decision" },
-      "filter": { "decision": "Pending" },
+      "names": {
+        "cs": "Čeká na rozhodnutí",
+        "en": "Awaiting a decision"
+      },
+      "filter": {
+        "decision": "Pending"
+      },
       "view": "requests",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["curator", "dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000103",
       "name": "Several askers",
-      "names": { "cs": "Více žadatelů", "en": "Several askers" },
-      "filter": { "decision": "Pending", "askers": "Several" },
+      "names": {
+        "cs": "Více žadatelů",
+        "en": "Several askers"
+      },
+      "filter": {
+        "decision": "Pending",
+        "askers": "Several"
+      },
       "view": "requests",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["curator", "dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000104",
       "name": "Review needed",
-      "names": { "cs": "Vyžaduje kontrolu", "en": "Review needed" },
-      "filter": { "review": "Needed" },
+      "names": {
+        "cs": "Vyžaduje kontrolu",
+        "en": "Review needed"
+      },
+      "filter": {
+        "review": "Needed"
+      },
       "view": "validations",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["curator", "dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000105",
       "name": "Urgent, no copy",
-      "names": { "cs": "Urgentní, bez kopie", "en": "Urgent, no copy" },
-      "filter": { "priority": "Urgent,High", "copy": "None" },
+      "names": {
+        "cs": "Urgentní, bez kopie",
+        "en": "Urgent, no copy"
+      },
+      "filter": {
+        "priority": "Urgent,High",
+        "copy": "None"
+      },
       "view": "documents",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000106",
       "name": "Could not be added",
-      "names": { "cs": "Nelze přidat", "en": "Could not be added" },
-      "filter": { "progress": "IngestFailed" },
+      "names": {
+        "cs": "Nelze přidat",
+        "en": "Could not be added"
+      },
+      "filter": {
+        "progress": "IngestFailed"
+      },
       "view": "documents",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000107",
       "name": "Current",
-      "names": { "cs": "Aktuální", "en": "Current" },
-      "filter": { "state": "Planned,InProgress" },
+      "names": {
+        "cs": "Aktuální",
+        "en": "Current"
+      },
+      "filter": {
+        "state": "Planned,InProgress"
+      },
       "view": "lists",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000108",
       "name": "Active",
-      "names": { "cs": "Aktivní", "en": "Active" },
-      "filter": { "state": "Approved", "period": "Active" },
+      "names": {
+        "cs": "Aktivní",
+        "en": "Active"
+      },
+      "filter": {
+        "state": "Approved",
+        "period": "Active"
+      },
       "view": "projects",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["project-user", "dig-curator"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["project-user", "dig-curator"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000109",
       "name": "Failed in the last 7 days",
-      "names": { "cs": "Selhalo za 7 dní", "en": "Failed in the last 7 days" },
-      "filter": { "state": "Failed", "started": "last-7-days" },
+      "names": {
+        "cs": "Selhalo za 7 dní",
+        "en": "Failed in the last 7 days"
+      },
+      "filter": {
+        "state": "Failed",
+        "started": "last-7-days"
+      },
       "view": "tasks",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["admin"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000110",
       "name": "Running",
-      "names": { "cs": "Běžící", "en": "Running" },
-      "filter": { "state": "Running" },
+      "names": {
+        "cs": "Běžící",
+        "en": "Running"
+      },
+      "filter": {
+        "state": "Running"
+      },
       "view": "tasks",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["admin"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000112",
       "name": "My finished tasks",
-      "names": { "cs": "Moje dokončené úlohy", "en": "My finished tasks" },
-      "filter": { "state": "Done,DoneWithErrors,Failed", "by": "me" },
+      "names": {
+        "cs": "Moje dokončené úlohy",
+        "en": "My finished tasks"
+      },
+      "filter": {
+        "state": "Done,DoneWithErrors,Failed",
+        "by": "me"
+      },
       "view": "tasks",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["curator", "dig-curator", "admin"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["curator", "dig-curator", "admin"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000113",
       "name": "Finished, started by hand",
-      "names": { "cs": "Dokončené ručně spuštěné", "en": "Finished, started by hand" },
-      "filter": { "state": "Done,DoneWithErrors", "trigger": "manual" },
+      "names": {
+        "cs": "Dokončené ručně spuštěné",
+        "en": "Finished, started by hand"
+      },
+      "filter": {
+        "state": "Done,DoneWithErrors",
+        "trigger": "manual"
+      },
       "view": "tasks",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["admin"]
+      }
     },
     {
       "id": "ff000026-0000-7000-8000-000000000111",
       "name": "Without custody",
-      "names": { "cs": "Bez správce", "en": "Without custody" },
-      "filter": { "custody": "Unheld" },
+      "names": {
+        "cs": "Bez správce",
+        "en": "Without custody"
+      },
+      "filter": {
+        "custody": "Unheld"
+      },
       "view": "categories",
       "createdAt": "2026-06-25T08:40:00Z",
-      "audience": { "kind": "some", "groupIds": [], "roleIds": ["admin"] }
+      "audience": {
+        "kind": "some",
+        "groupIds": [],
+        "roleIds": ["admin"]
+      }
     }
   ],
   "collections": {
@@ -1060,6 +1183,21 @@
         "kind": "text"
       },
       "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "holding_note",
+      "names": {
+        "en": "Holding note",
+        "cs": "Poznámka k jednotce"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "text"
+      },
+      "isList": true,
       "about": "document",
       "handTier": null,
       "isPredefined": true

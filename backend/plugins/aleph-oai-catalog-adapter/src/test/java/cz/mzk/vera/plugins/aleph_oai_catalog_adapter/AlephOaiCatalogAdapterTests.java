@@ -120,6 +120,23 @@ class AlephOaiCatalogAdapterTests {
     }
 
     @Test
+    void reads996HoldingNotesAndKeepsThemGroupedByUnit() {
+        String marc = "<OAI-PMH xmlns=\"http://www.openarchives.org/OAI/2.0/\"><GetRecord><record><header/>"
+                + "<metadata><record xmlns=\"http://www.loc.gov/MARC21/slim\"><leader>00000nas a2200000</leader>"
+                + "<datafield tag=\"245\"><subfield code=\"a\">Example title</subfield></datafield>"
+                + "<datafield tag=\"996\"><subfield code=\"v\">2</subfield><subfield code=\"p\">dar ; nelze digi.</subfield></datafield>"
+                + "<datafield tag=\"996\"><subfield code=\"v\">3</subfield><subfield code=\"p\">volně</subfield></datafield>"
+                + "</record></metadata></record></GetRecord></OAI-PMH>";
+        var answer = adapter.read(context(new FakeHttp(recorded, null, marc.getBytes(java.nio.charset.StandardCharsets.UTF_8))),
+                new ReadInput("MZK01-000000001"));
+        assertThat(answer.propertiesByUnit()).containsOnlyKeys("2", "3");
+        assertThat(answer.propertiesByUnit().get("2").get("holding_note"))
+                .isEqualTo(List.of("dar ; nelze digi."));
+        assertThat(answer.propertiesByUnit().get("3").get("holding_note")).isEqualTo(List.of("volně"));
+        assertThat(answer.properties()).get("holding_note").isEqualTo(List.of("dar ; nelze digi.", "volně"));
+    }
+
+    @Test
     void readsEveryRecordedRecordAndMatchesHandCountedUnits() throws Exception {
         List<String> ids = Files.readAllLines(recorded.resolve("records.psv")).stream()
                 .filter(line -> !line.isBlank() && !line.startsWith("#"))

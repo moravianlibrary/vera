@@ -595,3 +595,5 @@ The rest of HyperDX's data can be lost without harm.
   ```
 
 Keep the secrets and the trusted certificates with the backups.
+
+MZK also ships the enabled *Nelze digitalizovat (996 $p)* restriction for catalog bases MZK01 and MZK03. It forbids digitization when a holding note contains *nelze digi*.

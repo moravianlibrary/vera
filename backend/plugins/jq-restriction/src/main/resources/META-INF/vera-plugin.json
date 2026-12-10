@@ -1,0 +1,80 @@
+{
+  "implementation": "cz.mzk.vera.jq-restriction",
+  "version": "1.0.0",
+  "contractVersion": "1.0",
+  "triggers": ["OnProposal", "OnRecordChange"],
+  "declares": {
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null
+  },
+  "configFields": [
+    {
+      "key": "condition",
+      "type": "jq",
+      "input": "document",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Restriction condition", "cs": "Podmínka omezení" },
+      "help": {
+        "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+        "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+      }
+    },
+    {
+      "key": "public_text_cs",
+      "type": "text",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Text for askers (Czech)", "cs": "Text pro žadatele (česky)" },
+      "help": {
+        "en": "Shown to askers when this restriction matches.",
+        "cs": "Zobrazí se žadatelům při shodě omezení."
+      }
+    },
+    {
+      "key": "public_text_en",
+      "type": "text",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Text for askers (English)", "cs": "Text pro žadatele (anglicky)" },
+      "help": {
+        "en": "Shown to askers when this restriction matches.",
+        "cs": "Zobrazí se žadatelům při shodě omezení."
+      }
+    },
+    {
+      "key": "internal_text_cs",
+      "type": "text",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Text for curators (Czech)", "cs": "Text pro kurátory (česky)" },
+      "help": { "en": "Staff-only reason for this restriction.", "cs": "Interní důvod omezení." }
+    },
+    {
+      "key": "internal_text_en",
+      "type": "text",
+      "isSecret": false,
+      "isRequired": true,
+      "label": { "en": "Text for curators (English)", "cs": "Text pro kurátory (anglicky)" },
+      "help": { "en": "Staff-only reason for this restriction.", "cs": "Interní důvod omezení." }
+    },
+    {
+      "key": "rule",
+      "type": "text",
+      "isSecret": false,
+      "isRequired": false,
+      "label": { "en": "Rule code", "cs": "Kód pravidla" },
+      "help": {
+        "en": "Shown with the finding; defaults to jq.",
+        "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+      }
+    }
+  ]
+}

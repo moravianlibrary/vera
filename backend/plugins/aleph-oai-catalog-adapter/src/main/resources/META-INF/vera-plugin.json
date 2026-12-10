@@ -24,6 +24,10 @@
       {
         "key": "unit_enumeration",
         "tier": 50
+      },
+      {
+        "key": "holding_note",
+        "tier": 50
       }
     ],
     "identifierTypes": ["NBN", "ISSN", "ISBN", "Shelf mark"],

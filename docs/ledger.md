@@ -873,3 +873,5 @@ before the collector (OBS-who); bare metal has the same, commented, in its nginx
 - **L38:** the Validations entry shows with any of `validation.approve`,
   `validation.deny` or `validation.revoke`
   ([VIEW-validations](reference/access/views.md#view-validations)).
+
+- **L164:** Aleph reads holding notes from 996 $p; MZK forbids digitization when a note says *nelze digi*, through the shipped `JqRestriction` implementation.

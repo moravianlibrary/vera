@@ -114,7 +114,6 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         if (!(read instanceof PluginOutcome.Answered<ReadAnswer> answeredRead)) {
             return Result.failed(id, documentId, row.get(ITERATIONS.ATTEMPT), outcome("Catalog adapter", read));
         }
-        JsonNode recordJson = json.readTree(mirror.get(CATALOG_MIRROR.RECORD).data());
         Document record = new Document(documentId, catalogId, null, row.get(DOCUMENTS.TITLE),
                 row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK));
         List<String> identifiers = dsl.select(CATALOG_MIRROR_KEYS.VALUE).from(CATALOG_MIRROR_KEYS)
@@ -162,6 +161,11 @@ public class IngestJob implements JobKind<IngestJob.Result> {
                         json.readTree(value.get(ITERATION_PROPERTY_SOURCES.VALUE).data()),
                         json.readTree(value.get(ITERATION_PROPERTY_SOURCES.SOURCE).data())
                                 .path("kind").asString())));
+        Map<String, Object> catalogProperties = row.get(DOCUMENTS.UNIT_VALUE) == null
+                ? answeredRead.answer().properties()
+                : answeredRead.answer().propertiesByUnit().getOrDefault(row.get(DOCUMENTS.UNIT_VALUE), Map.of());
+        catalogProperties.forEach((key, value) -> currentValues.add(
+                new IterationCheckRun.Value(key, json.valueToTree(value), "plugin")));
         IterationCheckRun.Result checked;
         try {
             checked = checkRun.run(record, currentValues);

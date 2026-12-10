@@ -35,6 +35,8 @@ All notable changes to this project are documented here.
 
 - Run items name their document by catalog ID and unit, link to it, and keep the title beside it.
 
+- MZK's Aleph holdings expose 996 $p notes as the staff-only *Holding note* property, and the shipped jq restriction forbids records marked *nelze digi*.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

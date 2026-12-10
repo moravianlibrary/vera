@@ -486,7 +486,6 @@ public class IterationReviewCommands {
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
         for (DocumentPropertySourcesRecord row : dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
                 .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId))
-                .and(DOCUMENT_PROPERTY_SOURCES.KEY.in("title", "material_type", "shelf_mark"))
                 .orderBy(DOCUMENT_PROPERTY_SOURCES.KEY_POSITION, DOCUMENT_PROPERTY_SOURCES.POSITION).fetch()) {
             JsonNode source = json.readTree(row.getSource().data());
             String instanceId = source.path("instanceId").asString();
@@ -554,6 +553,8 @@ public class IterationReviewCommands {
             }
         }
         values.put("shelf_mark", shelfMark);
+        values.putAll(document.getUnitValue() == null ? answer.properties()
+                : answer.propertiesByUnit().getOrDefault(document.getUnitValue(), Map.of()));
         OffsetDateTime at = answer.readAt() == null ? now() : answer.readAt().atOffset(ZoneOffset.UTC);
         int keyPosition = dsl.selectCount().from(DOCUMENT_PROPERTY_SOURCES)
                 .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId)).fetchOne(0, int.class);

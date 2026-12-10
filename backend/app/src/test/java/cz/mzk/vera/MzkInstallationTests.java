@@ -1,6 +1,7 @@
 package cz.mzk.vera;
 
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
+import static cz.mzk.vera.db.tables.Tables.PROPERTY_DEFINITIONS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -72,7 +73,8 @@ class MzkInstallationTests {
                         "ff000010-0000-7000-8000-216a9e80eb31", "ff000010-0000-7000-8000-de3bf745b4bf",
                         "ff000010-0000-7000-8000-b01a92d31ac7", "ff000010-0000-7000-8000-f47ae49c80f9",
                         "ff000010-0000-7000-8000-000000000048",
-                        "ff000010-0000-7000-8000-000000000046", "ff000010-0000-7000-8000-000000000047");
+                        "ff000010-0000-7000-8000-000000000046", "ff000010-0000-7000-8000-000000000047",
+                        "ff000010-0000-7000-8000-000000000081");
         assertThat(dsl.select(PLUGIN_INSTANCES.IS_ENABLED).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-000000000048"))
                 .fetchOne(PLUGIN_INSTANCES.IS_ENABLED)).isTrue();
@@ -83,6 +85,12 @@ class MzkInstallationTests {
         assertThat(json.readTree(dsl.select(PLUGIN_INSTANCES.CONFIGURATION).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-f47ae49c80f9")).fetchOne(PLUGIN_INSTANCES.CONFIGURATION).data())
                 .path("set").asString()).isEqualTo("MZK03-VDK");
+
+        var restriction = dsl.selectFrom(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq("ff000010-0000-7000-8000-000000000081")).fetchOne();
+        assertThat(restriction.get(PLUGIN_INSTANCES.IS_ENABLED)).isTrue();
+        assertThat(json.readTree(restriction.get(PLUGIN_INSTANCES.SETTINGS).data()).path("catalogBases").toString())
+                .isEqualTo("[\"MZK01\",\"MZK03\"]");
 
         String admin = jdbc.queryForObject("SELECT user_id FROM user_identities WHERE external_id = ?",
                 String.class, "admin@example.org");
