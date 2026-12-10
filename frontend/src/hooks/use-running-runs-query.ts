@@ -1,4 +1,4 @@
-// What is running in the caller's reach, for the sidebar's panel ([ENT-hook] §6), and the key
+// What is running in the caller's reach, for the sidebar's panel (UI-running), and the key
 // every runs query shares, so an act on a run refreshes the panel with the page. While something
 // runs it asks again every few seconds, since progress is the whole message; otherwise now and
 // then, for a run started somewhere else.

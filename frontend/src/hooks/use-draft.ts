@@ -1,4 +1,4 @@
-// An edit kept apart from what was saved until Save ([ENT-hook] §9.5): what it
+// An edit kept apart from what was saved until Save: what it
 // started from, what it holds now, and whether the two differ. Nothing reaches the server, or
 // anybody else's view, before then.
 

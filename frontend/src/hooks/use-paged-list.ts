@@ -1,4 +1,4 @@
-// A list that arrives a slice at a time ([ENT-hook] §9.3). The first slice also
+// A list that arrives a slice at a time. The first slice also
 // carries what describes the whole list: its totals, groups and facet counts. A new query keeps
 // the previous rows on screen until its first slice answers.
 

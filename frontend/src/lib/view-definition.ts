@@ -1,7 +1,7 @@
 // What a list view declares once, so the parts that read its state agree on it: how its filter
 // is written in the URL, when two filters are the same (the watchlist comparer), the fields its
-// filter bar offers and how its rows may be grouped (frontend/[UI-pages] §9.2,
-// §3.1). The URL hook, the filter bar, the watchlist tabs and the list read it.
+// filter bar offers (UI-filters) and how its rows may be grouped (UI-grouping). The URL hook,
+// the filter bar, the watchlist tabs and the list read it.
 
 import type { Audience } from "@vera/domain/documents";
 import type { WatchlistView } from "@vera/domain/entities";
@@ -66,8 +66,8 @@ export interface ListFieldDefinition<Query> extends FilterFieldBase {
   readonly isQuick?: boolean;
 }
 
-// A range is advanced ([UI-pages] §3.3, §6): only the Advanced editor builds it, at notebook
-// and large; every tier shows it as a chip that can be removed ([UI-pages] §2, rule 1).
+// A range is advanced (UI-filters): only the Advanced editor builds it, at notebook
+// and large; every tier shows it as a chip that can be removed.
 export interface NumberRangeFieldDefinition<Query> extends FilterFieldBase {
   readonly key: NumberRangeFieldOf<Query>;
   // "pages", after the numbers; the ranges offered before two ends are typed.
@@ -113,7 +113,7 @@ export interface ViewDefinition<Query, Grouping extends string = never> {
   // (DOC-property-filter), after its own fields.
   readonly filtersProperties?: boolean;
   // Every grouping the view knows; a page offers those the caller may use. Grouping is
-  // presentation, never part of the filter or of a watchlist ([UI-pages] §3.4).
+  // presentation, never part of the filter or of a watchlist (UI-grouping).
   readonly groupings: readonly ViewGroupingOption<Grouping>[];
   readonly groupingParam: string;
   readonly sorts?: readonly ViewGroupingOption<string>[];

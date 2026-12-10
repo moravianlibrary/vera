@@ -1,5 +1,5 @@
-// The reason beside a status, readable with no interaction: "{title}: {text}"
-// ([STAT-axes] noteParts, [STAT-axes] §4.3), and the desk a record waits on.
+// The reason beside a status, readable with no interaction: "{title}: {text}", and the desk
+// a record waits on.
 // A note is graded by audience: staff read the internal wording where they hold it; a requester
 // reads only the public one and nothing of the machinery behind their ask, such as a failed
 // ingest or the copies a curator decides over.
@@ -241,7 +241,7 @@ export function publicRecordNoteOf(record: DocumentRecord, userId: string): Stat
 
 // ---------------------------------------------------------------- desk
 
-// The view whose queue a record waits in ([STAT-axes] §4), by navigation entry; null when it
+// The view whose queue a record waits in, by navigation entry; null when it
 // waits on nobody.
 export const desks = ["documents", "requests", "validations", "lists"] as const;
 export type Desk = (typeof desks)[number];

@@ -1,7 +1,7 @@
-// The display tier the window is in ([ENT-hook] §1; [ENT-hook] §0.1). A tier is
+// The display tier the window is in (UI-tier-is-a-display). A tier is
 // a display, not a breakpoint: it decides the navigation, whether a pane docks, the dialog form,
 // the action cap and the filter depth. What the room decides (list columns, fact columns) is a
-// container query instead (§0.2).
+// container query instead.
 
 import { useMediaQuery } from "@/hooks/use-media-query";
 

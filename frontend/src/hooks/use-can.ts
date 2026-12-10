@@ -1,5 +1,5 @@
-// Whether the person signed in may do this, to this record ([ENT-hook] §9.6). An
-// action they may not do is not offered at all ([ENT-hook] §5.1); the server decides again.
+// Whether the person signed in may do this, to this record. An action they may not do is not
+// offered at all (PERM-absent-not-disabled); the server decides again (PERM-server-decides).
 
 import type { Permission, ScopedRecord } from "@vera/domain/permissions";
 import { can } from "@vera/domain/permissions";

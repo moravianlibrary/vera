@@ -1,4 +1,4 @@
-// Whether the collapsed rail is showing the expanded bar for a moment ([ENT-hook] §4.2).
+// Whether the collapsed rail is showing the expanded bar for a moment (UI-rail).
 // With a fine pointer it opens after a short hover and closes as soon as the pointer leaves;
 // without one, a tap on the rail opens it and a tap outside closes it. Keyboard focus opens it
 // too and keeps it open while focus stays inside. After a navigation it stays shut until the

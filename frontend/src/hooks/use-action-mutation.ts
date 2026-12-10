@@ -1,4 +1,4 @@
-// One mutation per action ([ENT-hook] §9.7). The server's refusal (403, 404, 409,
+// One mutation per action. The server's refusal (403, 404, 409,
 // 422) comes back as a value the dialog shows beside what was typed, never as a toast; any other
 // failure is said the same way, as one that may pass on a retry. On success the lists, details
 // and counts the action touches are refetched without being awaited, so the dialog closes at

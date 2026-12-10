@@ -1,5 +1,5 @@
 // Whether the docked sidebar is expanded or collapsed to the rail. The choice is remembered per
-// device and per size tier ([ENT-hook] §4.3): one person wants a different answer on a large
+// device and per size tier (UI-rail): one person wants a different answer on a large
 // monitor and on a notebook, so a tier never inherits the other's choice. Without a stored
 // choice, large is expanded and notebook collapsed.
 
