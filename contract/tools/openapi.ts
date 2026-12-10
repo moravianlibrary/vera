@@ -281,7 +281,9 @@ export function openApiOf(table: Record<string, OpenApiEndpoint>) {
         ? {
             description: "Success",
             content: {
-              "application/octet-stream": { schema: { type: "string", format: "binary" } },
+              [endpoint.contentType ?? "application/octet-stream"]: {
+                schema: { type: "string", format: "binary" },
+              },
             },
           }
         : endpoint.response

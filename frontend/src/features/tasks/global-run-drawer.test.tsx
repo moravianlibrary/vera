@@ -42,6 +42,10 @@ describe("UI-running", () => {
       "/projects?state=Active&run=00000013-0000-7000-8000-000000009915",
     );
     await waitFor(() => expect(screen.getByRole("dialog")).toHaveTextContent("T-9915"));
+    expect(screen.getByRole("button", { name: "Download items" })).toBeInTheDocument();
+    expect(
+      (await screen.findAllByRole("link")).some((link) => /^MZK\d\d-/.test(link.textContent ?? "")),
+    ).toBe(true);
     expect(screen.getByRole("heading", { name: "Projects" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Close" }));
     await waitFor(() =>

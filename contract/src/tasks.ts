@@ -266,8 +266,11 @@ export type RunIndex = z.infer<typeof runIndexSchema>;
 // One item of the run: an iteration, and what went wrong with it, if anything.
 export const runItemSchema = z.object({
   iterationId: id,
+  catalogId: z.string().nullable(),
+  unit: z.string().nullable(),
   title: z.string(),
   error: z.string().nullable(),
+  documentPath: z.string().startsWith("/").nullable(),
 });
 
 export type RunItem = z.infer<typeof runItemSchema>;

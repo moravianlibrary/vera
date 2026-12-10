@@ -62,6 +62,9 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-10
 
+- **L163:** task run items show linked catalog IDs and units, and download as a streamed CSV for
+  all items or errors only, with the same task-read permission as the run.
+
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids
   and paths, and Tasks renders both in the viewer's language while retaining old run compatibility.
 

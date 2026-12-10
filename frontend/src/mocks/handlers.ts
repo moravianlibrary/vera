@@ -882,6 +882,28 @@ export function createHandlers(profile: MockUserProfile) {
         ? noSuchRun()
         : HttpResponse.json(pluginNamesInLanguage(detail, languageOf(request)));
     }),
+    http.get(route(`${apiRoutes.tasks}/:runId/items.csv`), ({ params, request }) => {
+      const session = currentSession();
+      const detail = canReadRuns(session) ? findRunDetail(session, String(params.runId)) : null;
+      if (detail === null) {
+        return noSuchRun();
+      }
+
+      const errorsOnly = new URL(request.url).searchParams.get("only") === "errors";
+      const rows = detail.items
+        .filter((item) => !errorsOnly || item.error !== null)
+        .map((item) => [item.catalogId ?? "", item.unit ?? "", item.title, item.error ?? ""]);
+      const csv = [
+        "Catalog ID,Unit,Title,Outcome,Error or note,Link",
+        ...rows.map((row) => row.join(",")),
+      ].join("\r\n");
+      return new HttpResponse(`\uFEFF${csv}`, {
+        headers: {
+          "Content-Type": "text/csv; charset=UTF-8",
+          "Content-Disposition": `attachment; filename="${detail.run.number}-items.csv"`,
+        },
+      });
+    }),
     http.get(route(`${apiRoutes.tasks}/:runId/files/:fileId`), ({ params }) => {
       const file = fileOf(currentSession(), String(params.runId), String(params.fileId));
       return file === null

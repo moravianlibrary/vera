@@ -4928,65 +4928,101 @@
             "errors": [
               {
                 "iterationId": "00000018-0000-7000-8000-000000000010",
+                "catalogId": "MZK03-000445012",
+                "unit": null,
                 "title": "Dějiny Velehradu",
-                "error": "R03 — unbalanced bracket in 245$a"
+                "error": "R03 — unbalanced bracket in 245$a",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000010"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000013",
+                "catalogId": "MZK01-001388120",
+                "unit": "1907–1911",
                 "title": "Selské noviny",
-                "error": "R07 — publication years not resolvable (260$c “190u-191u”)"
+                "error": "R07 — publication years not resolvable (260$c “190u-191u”)",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000013"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000012",
+                "catalogId": "MZK05-000009901",
+                "unit": null,
                 "title": "Kodex Gigas — fragment",
-                "error": "R11 — extent 16 ff., 18 images delivered"
+                "error": "R11 — extent 16 ff., 18 images delivered",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000012"
               }
             ],
             "items": [
               {
                 "iterationId": "00000018-0000-7000-8000-000000000010",
+                "catalogId": "MZK03-000445012",
+                "unit": null,
                 "title": "Dějiny Velehradu",
-                "error": "R03 — unbalanced bracket in 245$a"
+                "error": "R03 — unbalanced bracket in 245$a",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000010"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000013",
+                "catalogId": "MZK01-001388120",
+                "unit": "1907–1911",
                 "title": "Selské noviny",
-                "error": "R07 — publication years not resolvable (260$c “190u-191u”)"
+                "error": "R07 — publication years not resolvable (260$c “190u-191u”)",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000013"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000012",
+                "catalogId": "MZK05-000009901",
+                "unit": null,
                 "title": "Kodex Gigas — fragment",
-                "error": "R11 — extent 16 ff., 18 images delivered"
+                "error": "R11 — extent 16 ff., 18 images delivered",
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000012"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000001",
+                "catalogId": "MZK01-001284756",
+                "unit": "1918–1925",
                 "title": "Lidové noviny",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000001"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000002",
+                "catalogId": "MZK01-001198432",
+                "unit": "roč. 35",
                 "title": "Právo lidu",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000002"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000003",
+                "catalogId": "MZK01-000998431",
+                "unit": "1899",
                 "title": "Moravská orlice",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000003"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000004",
+                "catalogId": "MZK03-000112877",
+                "unit": null,
                 "title": "Kniha o Brně",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000004"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000005",
+                "catalogId": "MZK01-001452200",
+                "unit": "MZK-2801-000341",
                 "title": "Hlas Moravy",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000005"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000006",
+                "catalogId": "MZK05-000004412",
+                "unit": null,
                 "title": "Graduál rajhradský",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000006"
               }
             ],
             "log": [
@@ -5050,6 +5086,14 @@
           "status": 200,
           "text": "[2026-06-25T00:00:00.000Z] T-9905 started — Catalog validity — nightly sweep (schedule 00000012-0000-7000-8000-000000000004)\n[2026-06-25T00:03:48.903Z] 00000018-0000-7000-8000-000000000010 R03 — unbalanced bracket in 245$a\n[2026-06-25T00:11:31.029Z] 00000018-0000-7000-8000-000000000013 R07 — publication years not resolvable (260$c “190u-191u”)\n[2026-06-25T00:16:45.232Z] 00000018-0000-7000-8000-000000000012 R11 — extent 16 ff., 18 images delivered\n[2026-06-25T00:21:40.000Z] 1204 of 1204 processed\n[2026-06-25T00:21:40.000Z] changed: 3 documents newly failing a rule\n[2026-06-25T00:21:40.000Z] finished — done with errors",
           "contentType": "text/plain",
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "GET",
+          "path": "/api/tasks/00000013-0000-7000-8000-000000009905/items.csv",
+          "status": 200,
+          "text": "Catalog ID,Unit,Title,Outcome,Error or note,Link\r\nMZK03-000445012,,Dějiny Velehradu,R03 — unbalanced bracket in 245$a\r\nMZK01-001388120,1907–1911,Selské noviny,R07 — publication years not resolvable (260$c “190u-191u”)\r\nMZK05-000009901,,Kodex Gigas — fragment,R11 — extent 16 ff., 18 images delivered\r\nMZK01-001284756,1918–1925,Lidové noviny,\r\nMZK01-001198432,roč. 35,Právo lidu,\r\nMZK01-000998431,1899,Moravská orlice,\r\nMZK03-000112877,,Kniha o Brně,\r\nMZK01-001452200,MZK-2801-000341,Hlas Moravy,\r\nMZK05-000004412,,Graduál rajhradský,",
+          "contentType": "text/csv",
           "as": "00000001-0000-7000-8000-000000000003"
         },
         {
@@ -14346,33 +14390,51 @@
             "items": [
               {
                 "iterationId": "00000018-0000-7000-8000-000000000001",
+                "catalogId": "MZK01-001284756",
+                "unit": "1918–1925",
                 "title": "Lidové noviny",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000001"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000002",
+                "catalogId": "MZK01-001198432",
+                "unit": "roč. 35",
                 "title": "Právo lidu",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000002"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000003",
+                "catalogId": "MZK01-000998431",
+                "unit": "1899",
                 "title": "Moravská orlice",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000003"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000004",
+                "catalogId": "MZK03-000112877",
+                "unit": null,
                 "title": "Kniha o Brně",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000004"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000005",
+                "catalogId": "MZK01-001452200",
+                "unit": "MZK-2801-000341",
                 "title": "Hlas Moravy",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000005"
               },
               {
                 "iterationId": "00000018-0000-7000-8000-000000000006",
+                "catalogId": "MZK05-000004412",
+                "unit": null,
                 "title": "Graduál rajhradský",
-                "error": null
+                "error": null,
+                "documentPath": "/documents/00000016-0000-7000-8000-000000000006"
               }
             ],
             "log": [

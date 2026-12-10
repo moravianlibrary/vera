@@ -31,6 +31,10 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
@@ -38,6 +42,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.jooq.Cursor;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 import org.springframework.stereotype.Repository;
@@ -140,11 +145,14 @@ public class TasksQueries {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("asOf", Instants.format(now));
         result.put("run", run(row, now));
-        List<Map<String, Object>> items = dsl.select(RUN_ITEMS.ITERATION_ID, RUN_ITEMS.ERROR, DOCUMENTS.TITLE)
+        List<Map<String, Object>> items = dsl.select(RUN_ITEMS.ITERATION_ID, RUN_ITEMS.ERROR, DOCUMENTS.TITLE,
+                        DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE, DOCUMENTS.ID)
                 .from(RUN_ITEMS).join(ITERATIONS).on(ITERATIONS.ID.eq(RUN_ITEMS.ITERATION_ID))
                 .join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
                 .where(RUN_ITEMS.RUN_ID.eq(id)).orderBy(RUN_ITEMS.POSITION).fetch(r -> item(
-                        r.get(RUN_ITEMS.ITERATION_ID), r.get(DOCUMENTS.TITLE), r.get(RUN_ITEMS.ERROR)));
+                        r.get(RUN_ITEMS.ITERATION_ID), r.get(DOCUMENTS.TITLE), r.get(RUN_ITEMS.ERROR),
+                        r.get(DOCUMENTS.CATALOG_ID), r.get(DOCUMENTS.UNIT_VALUE),
+                        r.get(DOCUMENTS.ID)));
         List<Map<String, Object>> errors = items.stream().filter(item -> item.get("error") != null).toList();
         result.put("errors", errors);
         result.put("items", items);
@@ -175,6 +183,49 @@ public class TasksQueries {
         }
         return log(row, now).stream().map(line -> "[" + line.get("at") + "] " + line.get("text"))
                 .collect(Collectors.joining("\n"));
+    }
+
+    public String itemsCsvName(String userId, String id, String language) {
+        Instant now = clock.instant();
+        Record row = visibleRun(userId, id, now);
+        return row == null ? null : "T-%d-%s.csv".formatted(row.get(RUNS.NUMBER),
+                language.equals("cs") ? "polozky" : "items");
+    }
+
+    public void writeItemsCsv(String userId, String id, boolean errorsOnly, String language, OutputStream output)
+            throws IOException {
+        OutputStreamWriter writer = new OutputStreamWriter(output, StandardCharsets.UTF_8);
+        writer.write('\ufeff');
+        writeCsvRow(writer, language.equals("cs")
+                ? List.of("Katalogové ID", "Jednotka", "Název", "Výsledek", "Chyba nebo poznámka", "Odkaz")
+                : List.of("Catalog ID", "Unit", "Title", "Outcome", "Error or note", "Link"));
+        try (Cursor<? extends Record> rows = dsl.select(DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE,
+                        DOCUMENTS.TITLE, RUN_ITEMS.ERROR, DOCUMENTS.ID)
+                .from(RUN_ITEMS).join(ITERATIONS).on(ITERATIONS.ID.eq(RUN_ITEMS.ITERATION_ID))
+                .join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
+                .where(RUN_ITEMS.RUN_ID.eq(id)).and(errorsOnly ? RUN_ITEMS.ERROR.isNotNull() : trueCondition())
+                .orderBy(RUN_ITEMS.POSITION).fetchLazy()) {
+            for (Record row : rows) {
+                String error = row.get(RUN_ITEMS.ERROR);
+                String unit = row.get(DOCUMENTS.UNIT_VALUE);
+                writeCsvRow(writer, java.util.Arrays.asList(row.get(DOCUMENTS.CATALOG_ID), unit,
+                        row.get(DOCUMENTS.TITLE), error == null ? (language.equals("cs") ? "v pořádku" : "ok")
+                                : (language.equals("cs") ? "chyba" : "error"), error,
+                        "/documents/" + row.get(DOCUMENTS.ID)));
+            }
+        }
+        writer.flush();
+    }
+
+    private void writeCsvRow(OutputStreamWriter writer, List<String> values) throws IOException {
+        for (int i = 0; i < values.size(); i++) {
+            if (i > 0) writer.write(',');
+            String value = values.get(i) == null ? "" : values.get(i);
+            writer.write('"');
+            writer.write(value.replace("\"", "\"\""));
+            writer.write('"');
+        }
+        writer.write("\r\n");
     }
 
     public Record visibleRun(String userId, String id, Instant now) {
@@ -469,11 +520,15 @@ public class TasksQueries {
         return result;
     }
 
-    private Map<String, Object> item(String id, String title, String error) {
+    private Map<String, Object> item(String id, String title, String error, String catalogId, String unit,
+            String documentId) {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("iterationId", id);
+        result.put("catalogId", catalogId);
+        result.put("unit", unit);
         result.put("title", title);
         result.put("error", error);
+        result.put("documentPath", "/documents/" + documentId);
         return result;
     }
 

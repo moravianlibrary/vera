@@ -318,7 +318,14 @@ export function findRunDetail(session: Session, runId: string): RunDetail | null
 function itemOf(iterationId: string, error: string | null): RunItem {
   const iteration = database.iterations.find((candidate) => candidate.id === iterationId);
   const document = database.documents.find((candidate) => candidate.id === iteration?.documentId);
-  return { iterationId, title: document?.title ?? "", error };
+  return {
+    iterationId,
+    catalogId: document?.catalogId ?? null,
+    unit: document?.unit?.value ?? null,
+    title: document?.title ?? "",
+    error,
+    documentPath: document === undefined ? null : `/documents/${document.id}`,
+  };
 }
 
 function nameOf(userId: string | null): string {

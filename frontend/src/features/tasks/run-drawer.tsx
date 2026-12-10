@@ -9,7 +9,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { getRunFile, getRunLog } from "@/api/tasks";
+import { getRunFile, getRunItemsCsv, getRunLog } from "@/api/tasks";
 import { DetailCard, FactGrid, FinePrint } from "@/components/detail-card";
 import { RunStateBadge } from "@/components/run-state-badge";
 import { ToneBadge } from "@/components/status-badge";
@@ -55,6 +55,7 @@ export function RunDrawer({
   const { t } = useTranslation("tasks");
   const { run, asOf } = detail;
   const isRunning = run.state === "Running";
+  const [itemTab, setItemTab] = useState<ItemTab>("all");
 
   const facts = [
     {
@@ -156,7 +157,7 @@ export function RunDrawer({
         )}
       </DetailCard>
 
-      {run.itemCount > 1 && <ItemsCard detail={detail} />}
+      {run.itemCount > 1 && <ItemsCard detail={detail} tab={itemTab} setTab={setItemTab} />}
 
       <DetailCard title={t("runDrawer.log")}>
         <pre className="max-h-72 overflow-auto rounded-md bg-muted px-3 py-2.5 font-mono text-caption leading-relaxed whitespace-pre-wrap">
@@ -199,6 +200,16 @@ export function RunDrawer({
         {onCancel !== undefined && (
           <Button size="sm" variant="outline" onClick={onCancel}>
             {t("runParts.cancel")}
+          </Button>
+        )}
+        {run.itemCount > 0 && (
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => void downloadItems(run, itemTab === "errors")}
+          >
+            <Download />
+            {t("runDrawer.downloadItems")}
           </Button>
         )}
         <Button size="sm" variant="outline" onClick={() => void downloadLog(run.id)}>
@@ -315,9 +326,16 @@ function TriggerFact({
 const itemTabs = ["all", "errors"] as const;
 type ItemTab = (typeof itemTabs)[number];
 
-function ItemsCard({ detail }: { detail: RunDetail }) {
+function ItemsCard({
+  detail,
+  tab,
+  setTab,
+}: {
+  detail: RunDetail;
+  tab: ItemTab;
+  setTab: (tab: ItemTab) => void;
+}) {
   const { t } = useTranslation("tasks");
-  const [tab, setTab] = useState<ItemTab>("all");
   const items = tab === "errors" ? detail.errors : detail.items;
   const total = tab === "errors" ? detail.run.errorCount : detail.run.doneCount;
   const tabLabels = {
@@ -364,7 +382,17 @@ function ItemRow({ item }: { item: RunItem }) {
   return (
     <li className="flex items-start justify-between gap-3 py-1.5">
       <span className="min-w-0">
-        <span className="font-mono text-xs">{item.iterationId}</span> {item.title}
+        <span>
+          {item.documentPath !== null ? (
+            <Link to={item.documentPath} className={`${linkClass} font-mono text-xs`}>
+              {item.catalogId}
+            </Link>
+          ) : (
+            <span className="font-mono text-xs">{item.iterationId}</span>
+          )}
+          {item.unit !== null && <span className="text-muted-foreground"> · {item.unit}</span>}
+        </span>{" "}
+        {item.title}
         {item.error !== null && (
           <span className="block text-xs text-tone-red-foreground">{item.error}</span>
         )}
@@ -383,6 +411,16 @@ async function downloadLog(runId: string): Promise<void> {
   const link = document.createElement("a");
   link.href = url;
   link.download = `${runId}.log`;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+async function downloadItems(run: RunDetail["run"], onlyErrors: boolean): Promise<void> {
+  const blob = await getRunItemsCsv(run.id, onlyErrors);
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `${run.number}-${i18n.language.startsWith("cs") ? "polozky" : "items"}.csv`;
   link.click();
   URL.revokeObjectURL(url);
 }

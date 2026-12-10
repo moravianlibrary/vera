@@ -146,6 +146,38 @@ class TasksTests {
     }
 
     @Test
+    void itemsCsvStreamsAllItemsOrOnlyErrorsAndUsesTaskReadPermission() throws Exception {
+        String runId = "00000013-0000-7000-8000-000000009905";
+        jdbc.update("DELETE FROM run_items WHERE run_id=?", runId);
+        List<String> iterations = jdbc.queryForList("SELECT id FROM iterations ORDER BY id LIMIT 3", String.class);
+        assertThat(iterations).hasSize(3);
+        for (int i = 0; i < iterations.size(); i++) {
+            jdbc.update("INSERT INTO run_items(run_id, position, iteration_id, error) VALUES (?, ?, ?, ?)",
+                    runId, i, iterations.get(i), i == 0 ? "Test error" : null);
+        }
+        byte[] all = client.get().uri("/api/tasks/" + runId + "/items.csv")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .header("Accept-Language", "en")
+                .exchange().expectStatus().isOk().expectHeader().contentTypeCompatibleWith("text/csv")
+                .expectHeader().valueEquals("Content-Disposition", "attachment; filename=\"T-9905-items.csv\"")
+                .expectBody(byte[].class).returnResult().getResponseBody();
+        String csv = new String(all, java.nio.charset.StandardCharsets.UTF_8);
+        assertThat(all).startsWith((byte) 0xef, (byte) 0xbb, (byte) 0xbf);
+        assertThat(csv.lines()).hasSize(4);
+        assertThat(csv).contains("Catalog ID", "Outcome", "/documents/");
+
+        String errors = client.get().uri("/api/tasks/" + runId + "/items.csv?only=errors")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        int errorCount = jdbc.queryForObject("SELECT count(*) FROM run_items WHERE run_id=? AND error IS NOT NULL",
+                Integer.class, runId);
+        assertThat(errors.lines()).hasSize(errorCount + 1);
+        client.get().uri("/api/tasks/" + runId + "/items.csv")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000008"))
+                .exchange().expectStatus().isNotFound();
+    }
+
+    @Test
     void ordinaryRunsExpireAtDaysAndFailedRunsAtFailedDays() throws Exception {
         int before = get("/api/tasks", "00000001-0000-7000-8000-000000000003").path("visibleCount").asInt();
         jdbc.update("UPDATE runs SET started_at='2026-03-01T00:00:00Z' WHERE id='00000013-0000-7000-8000-000000009912'");

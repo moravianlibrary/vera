@@ -50,6 +50,12 @@ export default {
           compare: "body",
         },
         {
+          as: "admin",
+          method: "GET",
+          path: "/api/tasks/00000013-0000-7000-8000-000000009905/items.csv",
+          compare: "body",
+        },
+        {
           as: "curator",
           method: "GET",
           path: "/api/tasks/00000013-0000-7000-8000-000000009905/log",

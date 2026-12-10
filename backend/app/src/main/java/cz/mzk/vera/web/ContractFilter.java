@@ -329,6 +329,10 @@ public final class ContractFilter extends OncePerRequestFilter {
 
     private void runAndCheckAnswer(HttpServletRequest request, HttpServletResponse response, FilterChain chain,
             Match found, byte[] input) throws IOException, ServletException {
+        if (isBinaryResponse(found.operation().node())) {
+            chain.doFilter(request, response);
+            return;
+        }
         BufferResponse buffered = new BufferResponse(response);
         boolean multipart = request.getContentType() != null
                 && request.getContentType().toLowerCase(java.util.Locale.ROOT).startsWith("multipart/form-data");
@@ -362,6 +366,12 @@ public final class ContractFilter extends OncePerRequestFilter {
         response.setStatus(status);
         buffered.copyHeaders();
         response.getOutputStream().write(output);
+    }
+
+    private boolean isBinaryResponse(JsonNode operation) {
+        JsonNode response = operation.path("responses").path("200");
+        return response.path("content").properties().stream()
+                .anyMatch(content -> "binary".equals(content.getValue().path("schema").path("format").asString()));
     }
 
     private JsonNode responseSchema(JsonNode operation, int status) {

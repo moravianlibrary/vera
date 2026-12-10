@@ -230,6 +230,10 @@ export function taskRoute(runId: string): string {
   return `${apiRoutes.tasks}/${encodeURIComponent(runId)}`;
 }
 
+export function taskItemsCsvRoute(runId: string, onlyErrors = false): string {
+  return `${taskRoute(runId)}/items.csv${onlyErrors ? "?only=errors" : ""}`;
+}
+
 export function taskFileRoute(runId: string, fileId: string): string {
   return `${taskRoute(runId)}/files/${encodeURIComponent(fileId)}`;
 }

@@ -267,6 +267,7 @@ export interface EndpointSpec<Params = unknown, Query = unknown, Body = unknown,
   form?: readonly string[];
   // Absent for an endpoint that answers 204 with no body.
   response?: z.ZodType<Value>;
+  contentType?: string;
   redirects?: boolean;
   binary?: boolean;
   public?: boolean;
@@ -1969,6 +1970,17 @@ export const endpoints = {
     summary: "Read a task run log.",
     params: z.object({ runId: z.uuid() }),
     response: z.string(),
+    codes: [],
+  }),
+  taskItemsCsv: spec({
+    method: "GET",
+    path: `${apiRoutes.tasks}/:runId/items.csv`,
+    summary: "Downloads a task run's items as CSV.",
+    status: 200,
+    params: z.object({ runId: z.uuid() }),
+    query: z.object({ only: z.literal("errors").optional() }),
+    binary: true,
+    contentType: "text/csv",
     codes: [],
   }),
   taskCancel: spec({

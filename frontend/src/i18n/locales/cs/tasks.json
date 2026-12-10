@@ -114,6 +114,7 @@
   "runDrawer.nothing": "Nic.",
   "runDrawer.log": "Záznam",
   "runDrawer.downloadLog": "Stáhnout záznam",
+  "runDrawer.downloadItems": "Stáhnout položky",
   "runDrawer.files": "Výsledné soubory",
   "runDrawer.schedule": "Plán spouštění, {{cadence}}",
   "runDrawer.seeSchedule": "zobrazit",
