@@ -10,6 +10,7 @@ import cz.mzk.vera.plugin.catalog.CatalogAdapterRefused;
 import cz.mzk.vera.plugin.catalog.ChangesInput;
 import cz.mzk.vera.plugin.catalog.ReadInput;
 import cz.mzk.vera.plugin.catalog.ReadLinkInput;
+import cz.mzk.vera.plugin.catalog.ReparseInput;
 import cz.mzk.vera.plugin.catalog.SyncInput;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -244,6 +245,11 @@ class AlephOaiCatalogAdapterTests {
         assertThat(second.keep()).isNotEmpty();
         assertThat(second.keep()).extracting(keep -> keep.catalogId())
                 .doesNotContainAnyElementsOf(first.keep().stream().map(keep -> keep.catalogId()).toList());
+        var kept = first.keep().getFirst();
+        assertThat(kept.source()).contains("<marc:record").contains("<marc:leader");
+        assertThat(kept.sourceFormat()).isEqualTo("marcxml");
+        assertThat(adapter.reparse(mzk03, new ReparseInput(kept.catalogId(), kept.source(), kept.sourceFormat())))
+                .isEqualTo(kept);
     }
 
     @Test

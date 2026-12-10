@@ -1875,6 +1875,15 @@ export const endpoints = {
     response: runSchema,
     codes: ["forbidden", "plugin.not_runnable", "plugin.disabled"],
   }),
+  pluginInstanceReparseMirror: spec({
+    method: "POST",
+    path: `${apiRoutes.pluginInstances}/:id/reparse-mirror`,
+    summary: "Re-reads a catalog instance's mirror from stored source records.",
+    params: z.object({ id: z.uuid() }),
+    body: z.object({}),
+    response: runSchema,
+    codes: ["forbidden", "plugin.not_runnable", "plugin.disabled"],
+  }),
   pluginInstanceUpgradeRead: spec({
     method: "GET",
     path: `${apiRoutes.pluginInstances}/:id/upgrade`,

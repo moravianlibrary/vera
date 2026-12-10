@@ -5,6 +5,7 @@ import cz.mzk.vera.plugin.catalog.CatalogAdapter;
 import cz.mzk.vera.plugin.catalog.ChangeFeed;
 import cz.mzk.vera.plugin.catalog.LinkReader;
 import cz.mzk.vera.plugin.catalog.MirroredCatalog;
+import cz.mzk.vera.plugin.catalog.MirrorReparser;
 import cz.mzk.vera.plugin.catalog.SearchableCatalog;
 import cz.mzk.vera.plugin.classifier.Classifier;
 import cz.mzk.vera.plugin.custody.Custody;
@@ -55,7 +56,8 @@ public class PluginLoader {
                     LinkReader.class, "readLink",
                     SearchableCatalog.class, "search",
                     ChangeFeed.class, "changes",
-                    MirroredCatalog.class, "sync")),
+                    MirroredCatalog.class, "sync",
+                    MirrorReparser.class, "reparse")),
             Map.entry(Input.class, Map.of(
                     BarcodeReader.class, "readBarcode",
                     PhotoReader.class, "readPhoto",

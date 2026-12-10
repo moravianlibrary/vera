@@ -12262,7 +12262,8 @@
                               "readLink",
                               "search",
                               "changes",
-                              "sync"
+                              "sync",
+                              "reparse"
                             ]
                           }
                         },
@@ -13323,7 +13324,8 @@
                             "readLink",
                             "search",
                             "changes",
-                            "sync"
+                            "sync",
+                            "reparse"
                           ]
                         }
                       },

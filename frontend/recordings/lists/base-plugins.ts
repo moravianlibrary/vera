@@ -92,6 +92,18 @@ export default {
       ],
     },
     {
+      name: "plugin-reparse-mirror",
+      calls: [
+        {
+          as: "admin",
+          method: "POST",
+          path: "/api/plugin-instances/00000010-0000-7000-8000-000000000001/reparse-mirror",
+          requestBody: {},
+          compare: "body",
+        },
+      ],
+    },
+    {
       name: "create-plugin-instance",
       calls: [
         {

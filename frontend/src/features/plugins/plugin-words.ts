@@ -108,6 +108,7 @@ const operationLabels = {
   search: "plugins:pluginWords.operation.search",
   changes: "plugins:pluginWords.operation.changes",
   sync: "plugins:pluginWords.operation.sync",
+  reparse: "plugins:pluginWords.operation.reparse",
 } as const;
 
 export function operationText(operation: keyof typeof operationLabels): string {

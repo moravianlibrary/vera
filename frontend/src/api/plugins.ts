@@ -85,6 +85,10 @@ export async function runPluginInstance(instanceId: string): Promise<Run> {
   return postJson(pluginInstanceActionRoute(instanceId, "run"), {}, runSchema);
 }
 
+export async function reparsePluginMirror(instanceId: string): Promise<Run> {
+  return postJson(pluginInstanceActionRoute(instanceId, "reparse-mirror"), {}, runSchema);
+}
+
 export async function getInstanceUpgrade(instanceId: string): Promise<InstanceUpgrade> {
   return getJson(pluginInstanceActionRoute(instanceId, "upgrade"), instanceUpgradeSchema);
 }

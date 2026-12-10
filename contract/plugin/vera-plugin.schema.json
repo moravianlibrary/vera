@@ -70,7 +70,8 @@
               "readLink",
               "search",
               "changes",
-              "sync"
+              "sync",
+              "reparse"
             ]
           }
         },

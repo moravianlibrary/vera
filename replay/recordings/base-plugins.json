@@ -14011,6 +14011,65 @@
       ]
     },
     {
+      "name": "plugin-reparse-mirror",
+      "calls": [
+        {
+          "method": "POST",
+          "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000001/reparse-mirror",
+          "status": 200,
+          "body": {
+            "id": "<U1>",
+            "number": "<T1>",
+            "what": {
+              "kind": "manual",
+              "names": {
+                "cs": "MZK Aleph",
+                "en": "MZK Aleph"
+              }
+            },
+            "source": {
+              "kind": "plugin",
+              "instance": {
+                "id": "00000010-0000-7000-8000-000000000001",
+                "name": "MZK Aleph",
+                "names": {
+                  "cs": "MZK Aleph",
+                  "en": "MZK Aleph"
+                },
+                "plugin": "AlephOaiCatalogAdapter",
+                "kind": "CatalogAdapter",
+                "isEnabled": true
+              }
+            },
+            "trigger": {
+              "kind": "manual",
+              "from": {
+                "entry": "plugins",
+                "path": "/plugins?i=00000010-0000-7000-8000-000000000001"
+              }
+            },
+            "startedBy": "00000001-0000-7000-8000-000000000003",
+            "state": "Running",
+            "startedAt": "<time>",
+            "finishedAt": null,
+            "itemCount": 0,
+            "doneCount": 0,
+            "errorCount": 0,
+            "secondsLeft": null,
+            "changes": null,
+            "mirror": null,
+            "failure": null,
+            "note": null,
+            "cancelledBy": null,
+            "rerunOf": null,
+            "isRerunnable": true
+          },
+          "requestBody": {},
+          "as": "00000001-0000-7000-8000-000000000003"
+        }
+      ]
+    },
+    {
       "name": "create-plugin-instance",
       "calls": [
         {

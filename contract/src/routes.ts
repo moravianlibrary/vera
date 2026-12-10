@@ -305,6 +305,7 @@ export const pluginInstanceActions = [
   "disable",
   "impact",
   "run",
+  "reparse-mirror",
   "upgrade",
   "reset",
 ] as const;

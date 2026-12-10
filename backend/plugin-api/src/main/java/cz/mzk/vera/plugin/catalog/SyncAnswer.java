@@ -11,5 +11,10 @@ public record SyncAnswer(List<Keep> keep, List<String> drop, List<CatalogReplace
     }
 
     public record Keep(String catalogId, String title, List<String> units,
-            List<String> identifiers, String text, Map<String, Object> record) {}
+            List<String> identifiers, String text, Map<String, Object> record, String source, String sourceFormat) {
+        public Keep(String catalogId, String title, List<String> units,
+                List<String> identifiers, String text, Map<String, Object> record) {
+            this(catalogId, title, units, identifiers, text, record, null, null);
+        }
+    }
 }

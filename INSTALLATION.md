@@ -399,6 +399,11 @@ keeps. The first run reads the whole set and can take about a day for a large ca
 read only what changed. Watch it on *Tasks*. Until the first run is done, search finds only what
 it has read so far.
 
+Each mirrored record uses about 2.3 kB before its source MARCXML; the additional source size varies
+by record (measured with PostgreSQL `pg_column_size`). On *Plugins*, choose *Re-read the mirror…*
+after changing extraction logic. It reparses stored records without contacting Aleph; rows without
+a stored source are skipped until the next catalog sync.
+
 With MZK's seed the two instances exist and their schedules are paused: resume them on
 *Schedules*.
 

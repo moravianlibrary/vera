@@ -18,7 +18,7 @@ import type { ReactNode } from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
-import { enablePluginInstance, runPluginInstance } from "@/api/plugins";
+import { enablePluginInstance, reparsePluginMirror, runPluginInstance } from "@/api/plugins";
 import type { ViewAction } from "@/components/actions/action-bar";
 import { FilterBar } from "@/components/filters/filter-bar";
 import { PageContent, PageHeader } from "@/components/layout/page-header";
@@ -204,6 +204,10 @@ function PluginTable({
     invalidates: pluginInvalidations,
     refusalTexts: { "plugin.contract": t("pluginsPage.refusalContract") },
   });
+  const reparse = useActionMutation({
+    call: reparsePluginMirror,
+    invalidates: pluginInvalidations,
+  });
   const implementationOf = (instance: PluginInstanceDetail) =>
     index.implementations.find((candidate) => candidate.id === instance.implementationId);
   const custodyOf = (custodyId: string) =>
@@ -255,6 +259,24 @@ function PluginTable({
     );
   };
 
+  const reparseNow = async (instance: PluginInstanceDetail) => {
+    const result = await reparse.run(instance.id);
+    onNotice(
+      result.isDone
+        ? {
+            title: t("pluginsPage.reparseStartedTitle", { name: instance.name }),
+            text: t("pluginsPage.runStarted"),
+            tone: "green",
+            runId: result.value.id,
+          }
+        : {
+            title: t("pluginsPage.runFailedTitle", { name: instance.name }),
+            text: result.refusal.message,
+            tone: "red",
+          },
+    );
+  };
+
   const instanceActions = (
     instance: PluginInstanceDetail,
     implementation: PluginImplementation,
@@ -263,6 +285,7 @@ function PluginTable({
       open: onDialog,
       onRun: () => void runNow(instance),
       onEnable: () => void enableNow(instance),
+      onReparse: () => void reparseNow(instance),
     });
 
   const noticeLine =

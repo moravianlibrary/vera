@@ -92,6 +92,7 @@ required. Inputs and answers are named here; their fields are in `domain/src/plu
 | | `search` *(optional)* | a text query | hits: catalog id, title, units | — |
 | | `changes` *(optional)* | its cursor | catalog ids changed since, ids replaced by another (old, new), and the next cursor | — |
 | | `sync` *(optional)* | its cursor | a page of records to keep, ids to drop and ids replaced by another (old, new), the next cursor, and whether more follow | — |
+| | `reparse` *(optional; MirrorReparser)* | a catalog id, stored source and its format | the same kept record as `sync`, extracted offline | — |
 | Property source | `values` | the record and its iteration | values for the properties it declares, each with its tier | — |
 | Registry | `lookup` | the record's identifiers | the raw state and its link, per record found | — |
 | Validation | `check` | the record and its properties | defects: rule, field, public and internal text per language, optional link | — |
@@ -185,6 +186,10 @@ first fetch resumes where it stopped.
 
 A mirrored record holds its catalog id, title, units, identifiers, the text to search and the
 record itself as the plugin gave it, with the moment it was fetched.
+When supplied, its source record and format are kept too. A version declaring `reparse` offers
+*Re-read the mirror* on Plugins: VERA reparses sourced rows in batches, updates the mirror and
+rechecks documents that name them without calling the catalog or changing its cursor. Rows
+without a source are skipped and counted; the next sync fetches them.
 - **Search:** VERA searches the mirror itself, by text and by identifier, after at least three trimmed characters. It returns at most 50 results across searched catalogs, with an exact catalog ID first, so an instance with a
   mirror offers Catalog search ([ACT-ways-in](../access/acts.md#act-ways-in)) even when its
   version does not declare `search` and its catalog cannot be searched.

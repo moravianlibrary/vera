@@ -224,6 +224,13 @@ class PluginsController {
                 : ActResult.answer(commands.runNow(caller, id));
     }
 
+    @PostMapping("/plugin-instances/{id}/reparse-mirror")
+    ResponseEntity<?> reparseMirror(HttpServletRequest request, @PathVariable String id) {
+        Caller caller = caller(request);
+        return caller == null ? Problems.response(401, "Nobody is signed in.")
+                : ActResult.answer(commands.reparseMirror(caller, id));
+    }
+
     @PostMapping("/plugin-implementations/uploads")
     ResponseEntity<?> upload(HttpServletRequest request, @RequestPart(value = "file", required = false) MultipartFile file,
             @RequestParam(required = false) String implementationId) throws java.io.IOException {

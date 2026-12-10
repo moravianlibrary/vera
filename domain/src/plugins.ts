@@ -38,7 +38,7 @@ export const optionalOperationsByKind = {
   Input: ["readBarcode", "readPhoto", "entry"],
   Identifier: [],
   Harvester: [],
-  CatalogAdapter: ["readLink", "search", "changes", "sync"],
+  CatalogAdapter: ["readLink", "search", "changes", "sync", "reparse"],
   PropertySource: [],
   Registry: [],
   Validation: [],
@@ -114,7 +114,18 @@ export const declarationsSchema = z.object({
   exportRecords: z.array(exportRecordSchema).optional(),
   // PLG-api-capabilities: optional operations are visible before plugin code loads.
   operations: z
-    .array(z.enum(["readBarcode", "readPhoto", "entry", "readLink", "search", "changes", "sync"]))
+    .array(
+      z.enum([
+        "readBarcode",
+        "readPhoto",
+        "entry",
+        "readLink",
+        "search",
+        "changes",
+        "sync",
+        "reparse",
+      ]),
+    )
     .optional(),
   properties: z.array(z.object({ key: z.string(), tier: z.number().int() })),
   identifierTypes: z.array(z.string()),

@@ -137,11 +137,21 @@ export function instanceActionsFor(
   session: Session,
   instance: PluginInstanceDetail,
   implementation: PluginImplementation,
-  { open, onRun, onEnable }: { open: Open; onRun: () => void; onEnable: () => void },
+  {
+    open,
+    onRun,
+    onEnable,
+    onReparse,
+  }: { open: Open; onRun: () => void; onEnable: () => void; onReparse?: () => void },
 ): ViewAction[] {
   const isRunnable = (schedulableKinds as readonly string[]).includes(instance.kind);
   const canConfigure = hasPermission(session, "plugin.configure");
   const newer = newerVersionOf(instance, implementation);
+  const instanceVersion = implementation.versions.find(
+    (version) => version.version === instance.version,
+  );
+  const canReparse =
+    instance.kind === "CatalogAdapter" && instanceVersion?.declares.operations?.includes("reparse");
   const act = (kind: "edit" | "disable" | "delete" | "upgrade" | "reset") => () =>
     open({ kind, instanceId: instance.id });
   return [
@@ -152,6 +162,15 @@ export function instanceActionsFor(
             label: i18n.t("plugins:pluginActs.runNow"),
             isPrimary: true,
             onSelect: onRun,
+          },
+        ]
+      : []),
+    ...(canReparse && instance.isEnabled && hasPermission(session, "plugin.run")
+      ? [
+          {
+            id: "reparse-mirror",
+            label: i18n.t("plugins:pluginActs.reparseMirror"),
+            onSelect: () => onReparse?.(),
           },
         ]
       : []),

@@ -21,6 +21,8 @@ import cz.mzk.vera.plugin.catalog.ReadInput;
 import cz.mzk.vera.plugin.catalog.ChangesAnswer;
 import cz.mzk.vera.plugin.catalog.ChangesInput;
 import cz.mzk.vera.plugin.catalog.MirroredCatalog;
+import cz.mzk.vera.plugin.catalog.MirrorReparser;
+import cz.mzk.vera.plugin.catalog.ReparseInput;
 import cz.mzk.vera.plugin.catalog.SyncAnswer;
 import cz.mzk.vera.plugin.catalog.SyncInput;
 import cz.mzk.vera.pluginhost.PluginCalls;
@@ -72,6 +74,7 @@ public class CatalogRunKind implements RunKind {
 
     @Override
     public Call call(Context context) {
+        if ("reparse".equals(context.coreName())) return reparse(context);
         String recheckOperation = recheckOperation(context.runId());
         String recheckMarker = dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
                 .where(PLUGIN_CURSORS.INSTANCE_ID.eq(context.instanceId())
@@ -128,6 +131,31 @@ public class CatalogRunKind implements RunKind {
         return new Call(List.of(), List.of(), 0, false, null, page);
     }
 
+    private Call reparse(Context context) {
+        var source = CATALOG_MIRROR.field("source", String.class);
+        var sourceFormat = CATALOG_MIRROR.field("source_format", String.class);
+        List<MirrorRow> rows = dsl.select(CATALOG_MIRROR.CATALOG_ID, source, sourceFormat)
+                .from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(context.instanceId()))
+                .and(source.isNotNull()).orderBy(CATALOG_MIRROR.POSITION).limit(25)
+                .offset(context.offset()).fetch(row -> new MirrorRow(row.get(CATALOG_MIRROR.CATALOG_ID),
+                        row.get(source), row.get(sourceFormat)));
+        List<Reparsed> records = new ArrayList<>();
+        for (MirrorRow row : rows) {
+            PluginOutcome<SyncAnswer.Keep> outcome = calls.call(context.instanceId(), CatalogAdapter.class,
+                    "reparse", (plugin, pluginContext) -> ((MirrorReparser) plugin).reparse(pluginContext,
+                            new ReparseInput(row.catalogId(), row.source(), row.sourceFormat())));
+            if (outcome instanceof PluginOutcome.Answered<SyncAnswer.Keep> answered) {
+                records.add(new Reparsed(answered.answer()));
+            } else if (outcome instanceof PluginOutcome.Refused<SyncAnswer.Keep> refused) {
+                return new Call(List.of(), List.of(), 0, false, refused.code() + ": " + refused.message(), null);
+            } else {
+                return new Call(List.of(), List.of(), 0, false, "The source record could not be reparsed.", null);
+            }
+        }
+        return new Call(List.of(), List.of(), rows.size(), false, null,
+                new RunKind.Page(context.instanceId(), "reparse", new ReparsePage(records, rows.size()), null, null));
+    }
+
     @Override
     public Applied apply(DSLContext tx, Context context, Call call) {
         if (call.page() == null) {
@@ -174,6 +202,21 @@ public class CatalogRunKind implements RunKind {
                 saveCursor(tx, page.instanceId(), HELD_CHECK, held.last());
             }
             return new Applied(held.gone().size(), 0, 0, !held.done(), true, false, List.of(), "/documents");
+        }
+        if (page.answer() instanceof ReparsePage result) {
+            for (Reparsed reparsed : result.records()) upsertMirror(tx, page.instanceId(), reparsed.keep(), now);
+            int total = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
+                    .and(CATALOG_MIRROR.field("source", String.class).isNotNull()).fetchOne(0, int.class);
+            int skipped = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
+                    .and(CATALOG_MIRROR.field("source", String.class).isNull()).fetchOne(0, int.class);
+            boolean more = context.offset() + result.processed() < total;
+            if (!more) {
+                tx.update(RUNS).set(RUNS.CHANGES, JSONB.valueOf(json.writeValueAsString(List.of(
+                        Map.of("label", total + " records reread; " + skipped
+                                + " without source — fetched next time", "path", "/plugins")))))
+                        .where(RUNS.ID.eq(context.runId())).execute();
+            }
+            return new Applied(result.processed(), 0, result.processed(), more, true, false, List.of(), "/plugins");
         }
         List<String> catalogIds = new ArrayList<>();
         List<String> droppedIds = new ArrayList<>();
@@ -377,12 +420,16 @@ public class CatalogRunKind implements RunKind {
                 .set(CATALOG_MIRROR.TYPE, type)
                 .set(CATALOG_MIRROR.UNITS, JSONB.valueOf(json.writeValueAsString(keep.units())))
                 .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(keep.record())))
+                .set(CATALOG_MIRROR.field("source", String.class), keep.source())
+                .set(CATALOG_MIRROR.field("source_format", String.class), keep.sourceFormat())
                 .set(CATALOG_MIRROR.FETCHED_AT, now).set(CATALOG_MIRROR.POSITION, position)
                 .onConflict(CATALOG_MIRROR.INSTANCE_ID, CATALOG_MIRROR.CATALOG_ID).doUpdate()
                 .set(CATALOG_MIRROR.TITLE, keep.title())
                 .set(CATALOG_MIRROR.TYPE, type)
                 .set(CATALOG_MIRROR.UNITS, JSONB.valueOf(json.writeValueAsString(keep.units())))
                 .set(CATALOG_MIRROR.RECORD, JSONB.valueOf(json.writeValueAsString(keep.record())))
+                .set(CATALOG_MIRROR.field("source", String.class), keep.source())
+                .set(CATALOG_MIRROR.field("source_format", String.class), keep.sourceFormat())
                 .set(CATALOG_MIRROR.FETCHED_AT, now).setNull(CATALOG_MIRROR.DROPPED_AT).execute();
         tx.deleteFrom(CATALOG_MIRROR_KEYS).where(CATALOG_MIRROR_KEYS.INSTANCE_ID.eq(instanceId)
                 .and(CATALOG_MIRROR_KEYS.CATALOG_ID.eq(keep.catalogId()))).execute();
@@ -434,5 +481,8 @@ public class CatalogRunKind implements RunKind {
 
     private record ChangesPage(ChangesAnswer answer, Map<String, List<String>> units) {}
     private record SyncPage(SyncAnswer answer, Map<String, List<String>> units) {}
+    private record MirrorRow(String catalogId, String source, String sourceFormat) {}
+    private record Reparsed(SyncAnswer.Keep keep) {}
+    private record ReparsePage(List<Reparsed> records, int processed) {}
     private record HeldPage(List<String> gone, String last, boolean done) {}
 }

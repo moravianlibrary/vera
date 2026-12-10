@@ -372,6 +372,39 @@ public class PluginCommands {
         return ActResult.ok(tasks.run(run, started.toInstant()));
     }
 
+    @Transactional
+    public ActResult reparseMirror(Caller caller, String id) {
+        if (!Permissions.hasPermission(access.heldBy(caller.userId()).grants(), "plugin.run")) {
+            return ActResult.refused(403, "You may not run plugins", "forbidden");
+        }
+        Record instance = live(id);
+        if (instance == null) return ActResult.unknown("plugin instance");
+        Record implementation = dsl.selectFrom(PLUGIN_IMPLEMENTATIONS)
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq(instance.get(PLUGIN_INSTANCES.IMPLEMENTATION_ID))).fetchOne();
+        JsonNode version = json.readTree(implementation.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data()).get(0);
+        if (!version.path("declares").path("operations").toString().contains("reparse")) {
+            return ActResult.refused(422, "That catalog cannot re-read its mirror", "plugin.not_runnable");
+        }
+        if (!instance.get(PLUGIN_INSTANCES.IS_ENABLED)) {
+            return ActResult.refused(409, "It is disabled", "plugin.disabled");
+        }
+        int sourceCount = ((Number) dsl.fetchValue(
+                "select count(*) from catalog_mirror where instance_id = ?::uuid and source is not null", id)).intValue();
+        Map<String, String> runNames = new LinkedHashMap<>();
+        JsonNode names = json.readTree(instance.get(PLUGIN_INSTANCES.NAMES).data());
+        names.properties().forEach(entry -> runNames.put(entry.getKey(), entry.getValue().asString()));
+        runNames.put("en", runNames.getOrDefault("en", "Catalog") + " — Re-read the mirror");
+        runNames.put("cs", runNames.getOrDefault("cs", "Katalog") + " — Znovu přečíst zrcadlo");
+        String title = RunTitles.of("manual", runNames, json);
+        String runId = runs.start(title, id, "reparse", trigger("Plugins", "/plugins?i=" + id),
+                caller.userId(), null);
+        dsl.update(RUNS).set(RUNS.ITEM_COUNT, sourceCount).where(RUNS.ID.eq(runId)).execute();
+        OffsetDateTime started = now();
+        dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.LAST_RUN_AT, started)
+                .where(PLUGIN_INSTANCES.ID.eq(id)).execute();
+        return ActResult.ok(tasks.run(dsl.selectFrom(RUNS).where(RUNS.ID.eq(runId)).fetchOne(), started.toInstant()));
+    }
+
     private ActResult draftRefusal(Record implementation, JsonNode body, Record existing, JsonNode version) {
         JsonNode names = body.path("names");
         SelectConditionStep<Record1<Integer>> query = dsl.selectOne().from(PLUGIN_INSTANCES)

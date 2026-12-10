@@ -13,6 +13,8 @@ import cz.mzk.vera.plugin.catalog.ChangesAnswer;
 import cz.mzk.vera.plugin.catalog.ChangesInput;
 import cz.mzk.vera.plugin.catalog.LinkReader;
 import cz.mzk.vera.plugin.catalog.MirroredCatalog;
+import cz.mzk.vera.plugin.catalog.MirrorReparser;
+import cz.mzk.vera.plugin.catalog.ReparseInput;
 import cz.mzk.vera.plugin.catalog.ReadAnswer;
 import cz.mzk.vera.plugin.catalog.ReadInput;
 import cz.mzk.vera.plugin.catalog.ReadLinkAnswer;
@@ -35,12 +37,16 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 
 // Reads MZK's public OAI-PMH records and holdings, and keeps a mirror of one set (PLG-api-mirror).
 public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader, ChangeFeed, MirroredCatalog,
+        MirrorReparser,
         ConfigurationCheck {
     private static final String OAI_NS = "http://www.openarchives.org/OAI/2.0/";
     private static final String MARC_NS = "http://www.loc.gov/MARC21/slim";
@@ -260,7 +266,43 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
         if (author != null) text.add(author);
         text.addAll(identifiers);
         return new SyncAnswer.Keep(catalogId, title == null ? catalogId : title, List.copyOf(parsed.units()),
-                identifiers, String.join(" ", text), record);
+                identifiers, String.join(" ", text), record, xml(marc), "marcxml");
+    }
+
+    @Override
+    public SyncAnswer.Keep reparse(PluginContext context, ReparseInput input) {
+        if (!"marcxml".equals(input.sourceFormat())) throw refused(CatalogAdapterRefusal.MALFORMED);
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            factory.setNamespaceAware(true);
+            factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+            factory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+            factory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_DTD, "");
+            factory.setAttribute(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "");
+            Element marc = factory.newDocumentBuilder().parse(new InputSource(new java.io.StringReader(input.source())))
+                    .getDocumentElement();
+            if (!"record".equals(marc.getLocalName()) || !MARC_NS.equals(marc.getNamespaceURI())) {
+                throw refused(CatalogAdapterRefusal.MALFORMED);
+            }
+            return keep(input.catalogId(), marc);
+        } catch (CatalogAdapterRefused exception) {
+            throw exception;
+        } catch (Exception exception) {
+            throw refused(CatalogAdapterRefusal.MALFORMED);
+        }
+    }
+
+    private String xml(Element element) {
+        try {
+            var transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.setOutputProperty(javax.xml.transform.OutputKeys.OMIT_XML_DECLARATION, "yes");
+            var output = new java.io.StringWriter();
+            transformer.transform(new DOMSource(element), new StreamResult(output));
+            return output.toString();
+        } catch (Exception exception) {
+            throw new IllegalStateException("Could not retain MARCXML source", exception);
+        }
     }
 
     private PluginHttp.Response send(PluginContext context, URI uri) {

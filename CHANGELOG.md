@@ -40,6 +40,9 @@ All notable changes to this project are documented here.
 - Kramerius PID and viewer links, and a publication detector that adds links to digitized MZK
   documents; MZK's installation includes both plugins and a paused nightly schedule.
 
+- Catalog mirrors retain source records; catalog adapters can re-read the mirror offline after
+  changing extraction logic.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

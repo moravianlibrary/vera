@@ -1113,6 +1113,9 @@ export function createHandlers(profile: MockUserProfile) {
     http.post(route(apiRoutes.pluginInstanceReset), ({ params }) =>
       outcomeResponse(resetInstance(currentSession(), String(params.id))),
     ),
+    http.post(route(`${apiRoutes.pluginInstances}/:id/reparse-mirror`), ({ params }) =>
+      outcomeResponse(runInstanceNow(currentSession(), String(params.id))),
+    ),
     http.get(route(`${apiRoutes.pluginInstances}/:id/impact`), ({ params }) =>
       outcomeResponse(instanceImpact(currentSession(), String(params.id))),
     ),

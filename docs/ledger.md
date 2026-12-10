@@ -68,6 +68,13 @@ portal's button linking to `/ask`.
 - **L165:** Kramerius links canonicalize through Link instances, and the publication detector
   finds digitized unpublished documents by ČNB or barcode; MZK's enabled instances ship with a
   paused daily schedule.
+
+- **L166:** catalog mirrors retain source records; the Aleph adapter can reparse its stored MARCXML
+  through a resumable Plugins run without contacting the catalog, and installations can measure
+  the extra per-record storage.
+
+### Built, 2026-12-10
+
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids
   and paths, and Tasks renders both in the viewer's language while retaining old run compatibility.
 
