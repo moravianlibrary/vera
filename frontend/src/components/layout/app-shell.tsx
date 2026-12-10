@@ -163,7 +163,11 @@ export function AppShell() {
       </div>
 
       <Sheet open={isSheetOpen && !isDocked} onOpenChange={setIsSheetOpen}>
-        <SheetContent side="left" showCloseButton={false} className="w-auto gap-0 border-0 p-0">
+        <SheetContent
+          side="left"
+          showCloseButton={false}
+          className="gap-0 border-0 bg-sidebar p-0 data-[side=left]:w-auto data-[side=left]:sm:max-w-none"
+        >
           <SheetTitle className="sr-only">{t("navigation.title")}</SheetTitle>
           <SheetDescription className="sr-only">{t("navigation.description")}</SheetDescription>
           <Sidebar
