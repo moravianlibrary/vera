@@ -212,3 +212,15 @@ html[data-density="compact"] [data-slot="record-list-row"] > span > span {
   --tone-slate: #262626;
   --tone-slate-foreground: #a3a3a3;
 }
+
+/* The sidebar's list scrolls when its entries do not fit: a thin bar in the sidebar's own colours,
+   shown only while the pointer is over the list, that never narrows the entries. */
+@utility sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  scrollbar-gutter: stable;
+  &:hover,
+  &:focus-within {
+    scrollbar-color: var(--sidebar-ring) transparent;
+  }
+}

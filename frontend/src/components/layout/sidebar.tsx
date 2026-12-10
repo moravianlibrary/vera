@@ -128,7 +128,7 @@ export function Sidebar({
         </button>
       )}
 
-      <nav className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2">
+      <nav className="sidebar-scroll flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2">
         {entries.map((entry) => {
           const badgeCount = changedByView.get(entry.id) ?? 0;
           return (
