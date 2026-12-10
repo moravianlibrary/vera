@@ -59,6 +59,7 @@ import {
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useMessageChannelsQuery } from "@/hooks/use-message-query";
 import {
+  useBatchOf,
   useCategoriesQuery,
   useIsShownBatch,
   useProjectsQuery,
@@ -454,14 +455,16 @@ function RequestFacts({ row }: { row: RequestRow }) {
   const { t } = useTranslation("requests");
   const first = firstAskOf(row);
   const isShownBatch = useIsShownBatch();
+  const batchOf = useBatchOf();
+  const batchName = (batchId: string) => batchOf(batchId)?.number ?? batchId;
   const elsewhere = batchIdsOf(row).filter(
     (batchId) => batchId !== first?.batchId && isShownBatch(batchId),
   );
   const batchLine = [
     first === null || !isShownBatch(first.batchId)
       ? t("note.askedOnOwn")
-      : t("note.inBatch", { batch: first.batchId }),
-    ...elsewhere.map((batchId) => t("note.alsoBatch", { batch: batchId })),
+      : t("note.inBatch", { batch: batchName(first.batchId) }),
+    ...elsewhere.map((batchId) => t("note.alsoBatch", { batch: batchName(batchId) })),
   ].join(" · ");
 
   return (

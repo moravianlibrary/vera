@@ -90,6 +90,15 @@ export function useIsShownBatch(): (batchId: string) => boolean {
   return (batchId) => batches.some((batch) => batch.id === batchId && isShownAsBatch(batch));
 }
 
+// A batch as people know it: its number (B-…), never its internal id.
+export function useBatchOf(): (batchId: string) => { number: string; name: string } | null {
+  const { data: batches = [] } = useBatchesQuery();
+  return (batchId) => {
+    const batch = batches.find((candidate) => candidate.id === batchId);
+    return batch === undefined ? null : { number: batch.number, name: batch.name };
+  };
+}
+
 export function useRequestCustodiesQuery({ isEnabled = true }: ReferenceQueryOptions = {}) {
   return useQuery({
     queryKey: [...referenceQueryKey, "requestCustodies"],

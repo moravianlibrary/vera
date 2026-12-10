@@ -24,7 +24,7 @@ import { existingCopyLabels } from "@/components/filters/value-labels";
 import type { Tone } from "@/components/status-badge";
 import { RegistryBadge, ToneBadge } from "@/components/status-badge";
 import { StatusNote } from "@/components/status-note";
-import { useIsShownBatch, useProjectsQuery } from "@/hooks/use-reference-query";
+import { useBatchOf, useIsShownBatch, useProjectsQuery } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
 import { publicWordingOf, wordingOf } from "@/lib/event-wording";
 import { formatDay, formatLongDay } from "@/lib/format-date";
@@ -45,6 +45,7 @@ export function AskersCard({
   const current = currentIterationOf(record);
   const { data: projects = [] } = useProjectsQuery();
   const isShownBatch = useIsShownBatch();
+  const batchOf = useBatchOf();
   const requests = record.requests.toSorted((first, second) => second.at.localeCompare(first.at));
   const askerCount = new Set(record.requests.map((request) => request.requesterId)).size;
 
@@ -59,8 +60,10 @@ export function AskersCard({
             aside={
               <Muted>
                 {formatDay(request.at)}
-                {isShownBatch(request.batchId) && (
-                  <span className="block font-mono">{request.batchId}</span>
+                {isShownBatch(request.batchId) && batchOf(request.batchId) !== null && (
+                  <span className="block font-mono" title={batchOf(request.batchId)?.name}>
+                    {batchOf(request.batchId)?.number}
+                  </span>
                 )}
               </Muted>
             }
