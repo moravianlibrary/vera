@@ -57,7 +57,7 @@ export function seedFor(profile: Profile, installation: any, makeId: () => strin
           names: { en: `${a.base} catalog mirror`, cs: `${a.base} — zrcadlo katalogu` },
           cadence: { every: "hours", interval: 1 },
           overlap: "skip",
-          pauseReason: "Shipped off until the first full catalog fetch is complete.",
+          pauseReason: "Paused until the first full catalog fetch is complete.",
         },
       ],
     });

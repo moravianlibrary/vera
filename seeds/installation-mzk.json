@@ -31,7 +31,7 @@
                 "interval": 1
               },
               "overlap": "skip",
-              "pauseReason": "Shipped off: the first run fetches the whole catalog, about a day."
+              "pauseReason": "Vypnuto při instalaci: první běh načte celý katalog, MZK01 asi 10 hodin. Obnovte, až budete připraveni."
             }
           ]
         },
@@ -61,7 +61,7 @@
                 "interval": 1
               },
               "overlap": "skip",
-              "pauseReason": "Shipped off: the first run fetches the whole catalog, about a day."
+              "pauseReason": "Vypnuto při instalaci: první běh načte celý katalog, MZK01 asi 10 hodin. Obnovte, až budete připraveni."
             }
           ]
         }

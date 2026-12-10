@@ -155,7 +155,7 @@
   "schedulesPage.resume": "Obnovit",
   "schedulesPage.edit": "Upravit",
   "schedulesPage.pausedTitle": "Pozastaveno",
-  "schedulesPage.pausedBy": "— {{name}}, {{date}} — {{reason}}",
+  "schedulesPage.pausedBy": "{{name}}, {{date}} — {{reason}}",
   "schedulesPage.repeatSource": "Opakování záměru · vytvoří další výskyt",
   "schedulesPage.what": "Co",
   "schedulesPage.plugin": "Plugin",

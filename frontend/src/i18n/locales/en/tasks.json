@@ -151,7 +151,7 @@
   "schedulesPage.resume": "Resume",
   "schedulesPage.edit": "Edit",
   "schedulesPage.pausedTitle": "Paused",
-  "schedulesPage.pausedBy": "by {{name}} on {{date}} — {{reason}}",
+  "schedulesPage.pausedBy": "{{name}}, {{date}} — {{reason}}",
   "schedulesPage.repeatSource": "Intention repeat · makes the next occurrence",
   "schedulesPage.what": "What",
   "schedulesPage.plugin": "Plugin",

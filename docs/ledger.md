@@ -40,6 +40,9 @@ portal's button linking to `/ask`.
 
 ### Built, 2026-12-10
 
+- **L155c:** paused schedule notes read as sentences in Czech and English, and MZK's shipped
+  catalog schedules give their pause reason in Czech; the deployment wizard keeps a generic
+  English reason.
 - **L146, L148, L150–L154:** code comments in the backend, contract, domain and frontend cite
   reference rules by ID; no comment points at the removed drafting documents.
 
