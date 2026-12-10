@@ -38,6 +38,11 @@ portal's button linking to `/ask`.
 
 ## Done
 
+### Built, 2026-12-10
+
+- **L146, L148, L150–L154:** code comments in the backend, contract, domain and frontend cite
+  reference rules by ID; no comment points at the removed drafting documents.
+
 ### Built, 2026-12-09
 
 - **L144:** the plugin API is published as a Maven artifact on GitHub Pages, and released charts

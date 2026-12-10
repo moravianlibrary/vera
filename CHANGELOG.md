@@ -11,6 +11,7 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- Code comments cite reference rules by ID instead of the removed drafting documents.
 - The Helm repository is `https://moravianlibrary.github.io/vera/charts`.
 - The reference keeps the model's relationships and enumerations; the drafting material is removed.
 
