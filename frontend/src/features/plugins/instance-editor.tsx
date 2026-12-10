@@ -618,7 +618,7 @@ export function InstanceEditorDialog({
                             id={`${id}-config-${field.key}`}
                             aria-label={textIn(field.label, interfaceLanguage())}
                           >
-                            <SelectValue placeholder={t("instanceEditor.chooseReference")} />
+                            <SelectValue placeholder={t("instanceEditor.chooseOption")} />
                           </SelectTrigger>
                           <SelectContent>
                             {(field.options ?? []).map((option) => (

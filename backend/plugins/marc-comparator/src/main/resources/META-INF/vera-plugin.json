@@ -16,7 +16,7 @@
         }
       },
       {
-        "code": "validator:kramerius_links",
+        "code": "validator:kramerius-links",
         "label": {
           "en": "Kramerius links are valid",
           "cs": "Odkazy Krameria jsou platné"
@@ -91,10 +91,51 @@
         "cs": "Práh slabé shody"
       },
       "help": {
-        "en": "Scores below this value are poor matches, for example 0.7.",
-        "cs": "Skóre pod touto hodnotou jsou slabé shody, například 0.7."
+        "en": "Choose which quality bands to flag: Poor flags only Poor matches; Moderate flags Poor and Moderate matches.",
+        "cs": "Zvolte, které úrovně kvality označit: Jen slabá označí pouze slabé shody; Slabá a střední označí slabé i střední shody."
       },
-      "type": "number"
+      "type": "choice",
+      "options": [
+        { "value": "Poor", "label": { "en": "Only poor", "cs": "Jen slabá shoda" } },
+        { "value": "Moderate", "label": { "en": "Poor and moderate", "cs": "Slabá a střední" } }
+      ]
+    },
+    {
+      "key": "client_url",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Application URL",
+        "cs": "URL aplikace"
+      },
+      "help": {
+        "en": "Comparator web application address, for example https://marc-comparator.osdd.mzk.cz.",
+        "cs": "Adresa webové aplikace porovnávače, například https://marc-comparator.osdd.mzk.cz."
+      }
+    },
+    {
+      "key": "validators",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Validators",
+        "cs": "Validátory"
+      },
+      "help": {
+        "en": "Choose validator names to include, one per row. Leave empty to include all validators.",
+        "cs": "Zadejte názvy validátorů, které zahrnout, po jednom na řádek. Prázdné znamená všechny validátory."
+      },
+      "type": "table",
+      "columns": [
+        {
+          "key": "validator",
+          "label": {
+            "en": "Validator name",
+            "cs": "Název validátoru"
+          },
+          "type": "text"
+        }
+      ]
     },
     {
       "key": "wait",

@@ -44,6 +44,7 @@
   "decision.pageError": "Enter the pages counted, a whole number",
   "defect.found": "found {{date}}",
   "defect.askersRead": "Askers read:",
+  "defect.openIn": "Open in {{instance}} ↗",
   "decision.scanConflict": "It has been scanned meanwhile; the scan counts the pages.",
   "decision.pagePlaceholder": "e.g. 1 412",
   "decision.cancelled": "Cancelled",

@@ -362,6 +362,7 @@ export const defectSchema = z.object({
   subject: z.string(),
   publicText: languageTextSchema,
   internalText: languageTextSchema.nullable(),
+  link: z.url().nullable().optional(),
   firstSeenAt: timestamp,
 });
 export type Defect = z.infer<typeof defectSchema>;

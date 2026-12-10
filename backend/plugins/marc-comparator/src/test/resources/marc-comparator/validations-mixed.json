@@ -1,0 +1,56 @@
+[
+  {
+    "id": "invalid",
+    "validator": "kramerius-links",
+    "result": {
+      "target": { "tag": "856", "codes": ["u"] },
+      "status": "Invalid",
+      "reason": "link_missing"
+    }
+  },
+  {
+    "id": "review",
+    "validator": "kramerius-links",
+    "result": {
+      "target": { "tag": "856", "codes": ["y"] },
+      "status": "ForReview",
+      "reason": "needs_review"
+    }
+  },
+  {
+    "id": "info",
+    "validator": "kramerius-links",
+    "result": {
+      "target": { "tag": "856", "codes": ["z"] },
+      "status": "AdditionalInfo",
+      "reason": "extra_information"
+    }
+  },
+  {
+    "id": "valid",
+    "validator": "kramerius-links",
+    "result": {
+      "target": { "tag": "856", "codes": ["a"] },
+      "status": "Valid",
+      "reason": null
+    }
+  },
+  {
+    "id": "unknown-validator",
+    "validator": "new-check",
+    "result": {
+      "target": { "tag": "999", "codes": ["x"] },
+      "status": "Invalid",
+      "reason": "new_check_failed"
+    }
+  },
+  {
+    "id": "unknown-status",
+    "validator": "future-check",
+    "result": {
+      "target": { "tag": "999", "codes": ["y"] },
+      "status": "FutureStatus",
+      "reason": "future_check_failed"
+    }
+  }
+]

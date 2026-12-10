@@ -47,6 +47,16 @@ export function DefectRow({ defect, aside, children }: DefectRowProps) {
       <p className="mt-1 text-xs text-muted-foreground">
         {t("defect.askersRead")} “{textForViewer(defect.publicText)}”
       </p>
+      {defect.link && (
+        <a
+          className="mt-1 inline-flex text-xs text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          href={defect.link}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("defect.openIn", { instance: references.pluginInstances(defect.instanceId) })}
+        </a>
+      )}
       {children}
     </div>
   );

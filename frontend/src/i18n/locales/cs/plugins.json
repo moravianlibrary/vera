@@ -420,6 +420,7 @@
   "pluginActs.nothing": "nic",
   "pluginTable.type": "Typ",
   "instanceEditor.chooseReference": "Vyberte záznam",
+  "instanceEditor.chooseOption": "Vyberte možnost",
   "instanceEditor.refusalConfigInvalid": "Hodnota nastavení není platná.",
   "instanceEditor.addRow": "Přidat řádek",
   "instanceEditor.removeRow": "Odebrat",

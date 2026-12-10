@@ -44,6 +44,7 @@
   "decision.pageError": "Zadejte spočítané strany jako celé číslo",
   "defect.found": "nalezeno {{date}}",
   "defect.askersRead": "Žadatelé čtou:",
+  "defect.openIn": "Otevřít v {{instance}} ↗",
   "decision.scanConflict": "Mezitím byl naskenován; strany spočítá sken.",
   "decision.pagePlaceholder": "např. 1 412",
   "decision.cancelled": "Pozastaveno",

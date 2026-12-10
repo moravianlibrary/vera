@@ -345,6 +345,18 @@ public class ValidationQueries {
             if (iteration == null) {
                 continue;
             }
+            Map<String, String> defectLinks = new HashMap<>();
+            dsl.select(ITERATION_DEFECTS.KEY, ITERATION_DEFECTS.LINK)
+                    .from(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.eq(id)).fetch()
+                    .forEach(defect -> defectLinks.put(defect.value1(), defect.value2()));
+            @SuppressWarnings("unchecked")
+            List<Map<String, Object>> defects = (List<Map<String, Object>>) iteration.get("defects");
+            defects.forEach(defect -> {
+                String link = defectLinks.get((String) defect.get("key"));
+                if (link != null) {
+                    defect.put("link", link);
+                }
+            });
             @SuppressWarnings("unchecked")
             Map<String, Object> document = (Map<String, Object>) record.get("document");
             Map<String, Object> row = new LinkedHashMap<>();

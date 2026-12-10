@@ -117,7 +117,7 @@ matches; otherwise it answers nothing. It has no refusal codes, and no MZK prefi
 
 | Implementation | Notes |
 |---|---|
-| `MarcComparator` | a client of the separate MARC comparator application: asks its API to validate a record against SKC and ČNB and maps the answer to defects. The application keeps its own catalog data; VERA keeps none for it. Most differences in prod: 300, 260, 264, 008, 020, 250, 015 |
+| `MarcComparator` | a client of the separate MARC comparator application: asks its API to validate a record against SKC and ČNB and maps the answer to defects. The application keeps its own catalog data; VERA keeps none for it. `poor_below` chooses the lowest match-quality band to flag: `Poor` flags Poor only; `Moderate` flags Poor and Moderate. A legacy numeric value behaves as `Poor` until an administrator chooses a band. `client_url` adds a link from each validator defect to the comparator record. `validators` selects which validator names to include, one per row; empty means all. Comparisons are unaffected by this filter. Invalid and ForReview validations become defects; Valid and AdditionalInfo do not. Unknown validators and future statuses remain defects. Most differences in prod: 300, 260, 264, 008, 020, 250, 015 |
 | `FieldsCompleteness` | required fields per issuance type; a periodical volume needs its year (235 failures in the old VERA) |
 
 ## Restriction

@@ -44,6 +44,10 @@ portal's button linking to `/ask`.
   record links, maps its three known states as existing-copy evidence, and is enabled in MZK's
   installation seed.
 
+- **L158:** MarcComparator thresholds use quality bands, service validator codes match the
+  descriptor, AdditionalInfo stays informational, and validator defects can link to the
+  comparator while administrators select which validator results to include.
+
 ### Built, 2026-12-10
 
 - **L155a:** run titles store their kind and bilingual names, sources store navigation entry ids

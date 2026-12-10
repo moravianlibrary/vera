@@ -389,6 +389,7 @@
   "pluginActs.nothing": "nothing",
   "pluginTable.type": "Type",
   "instanceEditor.chooseReference": "Choose a record",
+  "instanceEditor.chooseOption": "Choose an option",
   "instanceEditor.refusalConfigInvalid": "A configuration value is invalid.",
   "instanceEditor.addRow": "Add row",
   "instanceEditor.removeRow": "Remove",

@@ -9,6 +9,13 @@ All notable changes to this project are documented here.
 - An RDCZ registry plugin: VERA checks the Czech digitization registry (Registr digitalizace) by
   ČNB, ISBN/ISSN and barcode, and MZK's installation enables it.
 
+### Fixed
+
+- MarcComparator's poor-match setting uses the service's Poor and Moderate quality bands, its
+  validator rule code matches the service, and informational AdditionalInfo results no longer
+  hold documents in Validations. Validator defects can link to the comparator record, and
+  administrators can choose which validators to include.
+
 ## [1.0.0-rc8] - 2026-12-10
 
 ### Added

@@ -46,7 +46,10 @@ public final class MarcComparator implements Validation {
             JsonNode validations = get(context, "/catalog-records/" + path(key.base()) + "/"
                     + path(key.systemNumber()) + "/validations", token);
             List<ValidationCheckAnswer.Defect> defects = new ArrayList<>();
+            String clientLink = clientLink(context, recordId);
+            List<String> validators = selectedValidators(context.configuration().get("validators"));
             String poorBelow = context.configuration().getOrDefault("poor_below", "Poor");
+            if (qualityRank(poorBelow) < 0) poorBelow = "Poor";
             if (comparisons.isArray()) for (JsonNode comparison : comparisons) {
                 JsonNode result = comparison.path("result");
                 if (atOrBelowPoorBand(result.path("quality").asText(), poorBelow)) {
@@ -54,19 +57,22 @@ public final class MarcComparator implements Validation {
                     String detail = comparisonDetail(result);
                     defects.add(new ValidationCheckAnswer.Defect("match-poor", base,
                             Map.of("en", "Poor match with catalog " + base, "cs", "Slabá shoda s katalogem " + base),
-                            Map.of("en", detail, "cs", detail)));
+                            Map.of("en", detail, "cs", detail), clientLink));
                 }
             }
             if (validations.isArray()) for (JsonNode validation : validations) {
                 JsonNode result = validation.path("result");
-                if (!"Valid".equals(result.path("status").asText())) {
-                    String name = validation.path("validator").asText();
+                String name = validation.path("validator").asText();
+                if (!validators.isEmpty() && !validators.contains(name)) continue;
+                String status = result.path("status").asText();
+                // PLG-api-call: unknown service statuses stay visible as defects; AdditionalInfo is informational.
+                if (!List.of("Valid", "AdditionalInfo").contains(status)) {
                     // Unknown service validators still map to defects; the service can add validators independently of VERA releases.
                     String detail = validationDetail(result);
                     defects.add(new ValidationCheckAnswer.Defect("validator:" + name,
-                            target(result.path("target")), Map.of("en", "Catalog validation failed: " + name,
-                                    "cs", "Kontrola katalogu selhala: " + name),
-                            Map.of("en", detail, "cs", detail)));
+                            target(result.path("target")), Map.of("en", "Catalog check: " + name,
+                                    "cs", "Kontrola katalogu: " + name),
+                            Map.of("en", detail, "cs", detail), clientLink));
                 }
             }
             return new ValidationCheckAnswer(List.copyOf(defects));
@@ -215,6 +221,17 @@ public final class MarcComparator implements Validation {
         JsonNode params = result.path("params");
         if (params.isObject() && params.size() > 0) detail.append(" ").append(params);
         return detail.toString();
+    }
+
+    private List<String> selectedValidators(String value) {
+        if (value == null || value.isBlank()) return List.of();
+        return value.lines().map(String::trim).filter(name -> !name.isEmpty()).toList();
+    }
+
+    private String clientLink(PluginContext context, String recordId) {
+        String clientUrl = context.configuration().get("client_url");
+        return clientUrl == null || clientUrl.isBlank() ? null
+                : clientUrl.trim().replaceAll("/+$", "") + "/?recordId=" + path(recordId);
     }
 
     private String path(String value) { return java.net.URLEncoder.encode(value, StandardCharsets.UTF_8); }

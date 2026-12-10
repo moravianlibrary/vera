@@ -14,6 +14,7 @@ export const validationCheckAnswerSchema = z.object({
       field: z.string(),
       publicText: languageTextSchema,
       internalText: languageTextSchema,
+      link: z.url().nullable().optional(),
     }),
   ),
 });

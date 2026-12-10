@@ -171,7 +171,7 @@ public class IngestJob implements JobKind<IngestJob.Result> {
         for (IterationCheckRun.ValidationAnswer answer : checked.validations()) {
             for (ValidationCheckAnswer.Defect defect : answer.answer().defects()) {
                 defects.add(new DefectAnswer(answer.instance().id(), defect.rule(), defect.field(),
-                        defect.publicText(), defect.internalText()));
+                        defect.publicText(), defect.internalText(), defect.link()));
             }
         }
         for (IterationCheckRun.RestrictionAnswer answer : checked.restrictions()) {
@@ -218,7 +218,8 @@ public class IngestJob implements JobKind<IngestJob.Result> {
             List<ValidationCheckAnswer.Defect> defects = result.defects().stream()
                     .filter(defect -> defect.instanceId().equals(instance.id()))
                     .map(defect -> new ValidationCheckAnswer.Defect(
-                            defect.rule(), defect.field(), defect.publicText(), defect.internalText())).toList();
+                            defect.rule(), defect.field(), defect.publicText(), defect.internalText(),
+                            defect.link())).toList();
             answerWrites.defects(tx, result.iterationId(), instance.id(), defects);
         }
     }
@@ -310,6 +311,6 @@ public class IngestJob implements JobKind<IngestJob.Result> {
     public record RegistryAnswer(PluginInstances.Instance instance, String registry, LookupAnswer answer) {}
     public record PropertyAnswer(PluginInstances.Instance instance, ValuesAnswer answer) {}
     public record DefectAnswer(String instanceId, String rule, String field,
-            java.util.Map<String, String> publicText, java.util.Map<String, String> internalText) {}
+            java.util.Map<String, String> publicText, java.util.Map<String, String> internalText, String link) {}
     public record RestrictionAnswer(PluginInstances.Instance instance, RestrictionCheckAnswer answer) {}
 }

@@ -80,12 +80,52 @@ class MarcComparatorTests {
         assertTrue(defects.getFirst().internalText().get("en").contains("260"));
     }
 
-    @Test void invalidValidatorResultBecomesDefectAndValidOneDoesNot() {
+    @Test void poorMatchDefectUsesTheConfiguredComparatorRecordLink() {
+        var defects = check(new FakeHttp("poor.json", "empty.json"), "1m",
+                Map.of("client_url", "https://compare.example")).defects();
+        assertEquals("https://compare.example/?recordId=MZK01-000067431", defects.getFirst().link());
+    }
+
+    @Test void poorThresholdFlagsOnlyPoorAndLegacyNumberUsesPoorDefault() {
+        assertEquals(1, check(new FakeHttp("poor.json", "empty.json"), "1m", "Poor").defects().size());
+        assertEquals(1, check(new FakeHttp("poor.json", "empty.json"), "1m", "0.7").defects().size());
+        assertTrue(check(new FakeHttp("moderate.json", "empty.json"), "1m", "Poor").defects().isEmpty());
+    }
+
+    @Test void moderateThresholdFlagsPoorAndModerate() {
+        assertEquals(1, check(new FakeHttp("poor.json", "empty.json"), "1m", "Moderate").defects().size());
+        assertEquals(1, check(new FakeHttp("moderate.json", "empty.json"), "1m", "Moderate").defects().size());
+    }
+
+    @Test void invalidValidatorResultUsesServiceRuleCodeAndValidOneDoesNot() {
         var invalid = check(new FakeHttp("empty.json", "validations-failed.json"), "1m").defects();
-        assertEquals("validator:kramerius_links", invalid.getFirst().rule());
+        assertEquals("validator:kramerius-links", invalid.getFirst().rule());
         assertEquals("856$u", invalid.getFirst().field());
         assertTrue(invalid.getFirst().internalText().get("en").contains("link_missing"));
+        assertNull(invalid.getFirst().link());
         assertTrue(check(new FakeHttp("empty.json", "validations-valid.json"), "1m").defects().isEmpty());
+    }
+
+    @Test void validationDefectLinksToComparatorRecordWhenConfigured() {
+        var defects = check(new FakeHttp("empty.json", "validations-failed.json"), "1m",
+                Map.of("client_url", "https://compare.example/" )).defects();
+        assertEquals("https://compare.example/?recordId=MZK01-000067431", defects.getFirst().link());
+    }
+
+    @Test void informationalStatusesAreOmittedAndUnknownValidatorAndStatusRemainDefects() {
+        var defects = check(new FakeHttp("empty.json", "validations-mixed.json"), "1m").defects();
+        assertEquals(4, defects.size());
+        assertEquals(List.of("validator:kramerius-links", "validator:kramerius-links",
+                        "validator:new-check", "validator:future-check"),
+                defects.stream().map(ValidationCheckAnswer.Defect::rule).toList());
+        assertTrue(defects.get(2).publicText().get("en").contains("new-check"));
+    }
+
+    @Test void configuredValidatorsFilterOnlyValidationResultsAndAcceptUnknownNames() {
+        var defects = check(new FakeHttp("poor.json", "validations-mixed.json"), "1m",
+                Map.of("validators", "new-check\nfuture-check")).defects();
+        assertEquals(List.of("match-poor", "validator:new-check", "validator:future-check"),
+                defects.stream().map(ValidationCheckAnswer.Defect::rule).toList());
     }
 
     @Test void failedFetchTaskIsUnavailable() {
@@ -106,12 +146,22 @@ class MarcComparatorTests {
     }
 
     private ValidationCheckAnswer check(FakeHttp http, String wait) {
+        return check(http, wait, Map.of());
+    }
+
+    private ValidationCheckAnswer check(FakeHttp http, String wait, String poorBelow) {
+        return check(http, wait, poorBelow == null ? Map.of() : Map.of("poor_below", poorBelow));
+    }
+
+    private ValidationCheckAnswer check(FakeHttp http, String wait, Map<String, String> overrides) {
         Map<String, String> config = Map.of("api_url", "https://comparator.example", "email", "service@example.org",
                 "wait", wait, "poll", "1ms");
+        Map<String, String> configured = new HashMap<>(config);
+        configured.putAll(overrides);
         Clock clock = new AdvancingClock();
         PluginContext context = new PluginContext() {
             public String instanceId() { return "marc-check"; }
-            public Map<String, String> configuration() { return config; }
+            public Map<String, String> configuration() { return Map.copyOf(configured); }
             public Map<String, String> secrets() { return Map.of("password", "secret"); }
             public PluginHttp http() { return http; }
             public System.Logger logger() { return System.getLogger("test"); }

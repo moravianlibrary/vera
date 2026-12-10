@@ -185,6 +185,7 @@ public class PluginAnswerWrites {
                     .set(ITERATION_DEFECTS.POSITION, position++).set(ITERATION_DEFECTS.KEY, key)
                     .set(ITERATION_DEFECTS.INSTANCE_ID, instanceId).set(ITERATION_DEFECTS.RULE_CODE, defect.rule())
                     .set(ITERATION_DEFECTS.SUBJECT, defect.field())
+                    .set(ITERATION_DEFECTS.LINK, defect.link())
                     .set(ITERATION_DEFECTS.PUBLIC_TEXT, JSONB.valueOf(json.writeValueAsString(defect.publicText())))
                     .set(ITERATION_DEFECTS.INTERNAL_TEXT, JSONB.valueOf(json.writeValueAsString(defect.internalText())))
                     .set(ITERATION_DEFECTS.FIRST_SEEN_AT, first)

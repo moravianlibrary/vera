@@ -94,7 +94,11 @@ required. Inputs and answers are named here; their fields are in `domain/src/plu
 | | `sync` *(optional)* | its cursor | a page of records to keep, ids to drop and ids replaced by another (old, new), the next cursor, and whether more follow | — |
 | Property source | `values` | the record and its iteration | values for the properties it declares, each with its tier | — |
 | Registry | `lookup` | the record's identifiers | the raw state and its link, per record found | — |
-| Validation | `check` | the record and its properties | defects: rule, field, public and internal text per language | — |
+| Validation | `check` | the record and its properties | defects: rule, field, public and internal text per language, optional link | — |
+
+A validation defect may include an optional absolute `link` for the system where staff can inspect
+or repair the finding. VERA stores it with the defect and returns it in the Validations API; an
+absent link remains `null` and requires no change from existing plugins.
 | Restriction | `check` | the record and its properties | a finding per rule: forbidden or not, until when, why for staff, and optionally what askers read, per language ([STAT-public](../model/status.md#stat-public)) | — |
 | Custody | `place` | the request and its document, and the request custody picked for this instance (nullable); the request includes `projectName` | the request custodies that take it | — |
 | Classifier | `suggest` | the request (including `projectName`) and its document | a category and why, or none | — |

@@ -1,6 +1,7 @@
 package cz.mzk.vera.validations;
 
 import static cz.mzk.vera.db.tables.Tables.CATEGORY_MEMBERS;
+import static cz.mzk.vera.db.tables.Tables.ITERATION_DEFECTS;
 import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
 import static cz.mzk.vera.db.tables.Tables.ROLES;
 import static cz.mzk.vera.db.tables.Tables.USER_HAND_ROLES;
@@ -146,6 +147,18 @@ class ValidationReadTests {
         JsonNode detail = get("/api/validations/00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000008"));
         assertThat(detail.path("row").path("iteration").path("id").asString()).isEqualTo("00000018-0000-7000-8000-000000000011");
         assertStatus("/api/validations/00000018-0000-7000-8000-000000000010", session("00000001-0000-7000-8000-000000000008"), 404);
+    }
+
+    @Test
+    void detailReturnsTheStoredPluginDefectLink() throws Exception {
+        String iterationId = "00000018-0000-7000-8000-000000000011";
+        dsl.update(ITERATION_DEFECTS).set(ITERATION_DEFECTS.LINK, "https://compare.example/?recordId=R-1")
+                .where(ITERATION_DEFECTS.ITERATION_ID.eq(iterationId)).execute();
+
+        JsonNode detail = get("/api/validations/" + iterationId,
+                session("00000001-0000-7000-8000-000000000008"));
+        assertThat(detail.path("row").path("iteration").path("defects").get(0).path("link").asString())
+                .isEqualTo("https://compare.example/?recordId=R-1");
     }
 
     @Test
