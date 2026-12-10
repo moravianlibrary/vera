@@ -59,52 +59,54 @@ export function AnnouncementPage() {
     <>
       <PageHeader title={t("announcement.title")} />
       <PageContent>
-        {query.data ? <AnnouncementStrip /> : <p>{t("announcement.none")}</p>}
-        <form className="grid max-w-3xl gap-4" onSubmit={publishForm}>
-          <NamesField
-            id="announcement-text"
-            label={t("announcement.text")}
-            names={texts}
-            onChange={setTexts}
-            valueKind="description"
-            multiline
-          />
-          <div className="grid gap-2">
-            <Label htmlFor="announcement-severity">{t("announcement.severity")}</Label>
-            <Select value={severity} onValueChange={setSeverity}>
-              <SelectTrigger id="announcement-severity">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="info">{t("announcement.info")}</SelectItem>
-                <SelectItem value="warning">{t("announcement.warning")}</SelectItem>
-                <SelectItem value="outage">{t("announcement.outage")}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="grid gap-2">
-            <Label htmlFor="announcement-until">{t("announcement.showUntil")}</Label>
-            <Input
-              id="announcement-until"
-              type="datetime-local"
-              value={showUntil}
-              onChange={(event) => setShowUntil(event.target.value)}
+        <div className="mx-auto grid max-w-3xl gap-4">
+          {query.data ? <AnnouncementStrip /> : <p>{t("announcement.none")}</p>}
+          <form className="grid gap-4" onSubmit={publishForm}>
+            <NamesField
+              id="announcement-text"
+              label={t("announcement.text")}
+              names={texts}
+              onChange={setTexts}
+              valueKind="description"
+              multiline
             />
-          </div>
-          <div className="flex gap-2">
-            <Button type="submit" disabled={publish.isPending}>
-              {t("announcement.publish")}
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              disabled={remove.isPending || !query.data}
-              onClick={() => remove.mutate()}
-            >
-              {t("announcement.remove")}
-            </Button>
-          </div>
-        </form>
+            <div className="grid gap-2">
+              <Label htmlFor="announcement-severity">{t("announcement.severity")}</Label>
+              <Select value={severity} onValueChange={setSeverity}>
+                <SelectTrigger id="announcement-severity">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="info">{t("announcement.info")}</SelectItem>
+                  <SelectItem value="warning">{t("announcement.warning")}</SelectItem>
+                  <SelectItem value="outage">{t("announcement.outage")}</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="announcement-until">{t("announcement.showUntil")}</Label>
+              <Input
+                id="announcement-until"
+                type="datetime-local"
+                value={showUntil}
+                onChange={(event) => setShowUntil(event.target.value)}
+              />
+            </div>
+            <div className="flex gap-2">
+              <Button type="submit" disabled={publish.isPending}>
+                {t("announcement.publish")}
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                disabled={remove.isPending || !query.data}
+                onClick={() => remove.mutate()}
+              >
+                {t("announcement.remove")}
+              </Button>
+            </div>
+          </form>
+        </div>
       </PageContent>
     </>
   );
