@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { percentOf, RunProgress } from "@/components/visualizations/run-progress";
 import { RunOverlayLink } from "@/features/tasks/run-overlay-link";
+import { runTitleText } from "@/features/tasks/task-words";
 import { useRunningRunsQuery } from "@/hooks/use-running-runs-query";
 
 interface RunningTasksPanelProps {
@@ -67,11 +68,11 @@ export function RunningTasksPanel({
               runId={run.id}
               onClick={onNavigate}
               className="group grid min-w-0 gap-1"
-              title={run.what}
+              title={runTitleText(run.what)}
             >
               <span className="flex min-w-0 items-center gap-2 text-xs">
                 <span className="min-w-0 flex-1 truncate group-hover:text-sidebar-accent-foreground">
-                  {run.what}
+                  {runTitleText(run.what)}
                 </span>
                 <span className="shrink-0 tabular-nums">
                   {percentOf(run.doneCount, run.itemCount)}%

@@ -314,7 +314,7 @@ describe("acts on a run", () => {
       secondsLeft: null,
       rerunOf: "00000013-0000-7000-8000-000000009897",
       startedBy: "00000001-0000-7000-8000-000000000003",
-      trigger: { kind: "manual", from: { label: "Tasks" } },
+      trigger: { kind: "manual", from: { entry: "tasks" } },
     });
     expect(again.id).toMatch(/^[\da-f-]{36}$/i);
     expect(again.number).toBe("T-9917");
@@ -393,9 +393,9 @@ describe("runs that start as real ones (PLG-run-items, L8)", () => {
     const { running } = await listRuns({});
 
     expect(running[0]).toMatchObject({
-      what: "Placing open proposals again",
+      what: { kind: "placing", names: {} },
       source: { kind: "core", name: "VERA" },
-      trigger: { kind: "manual", from: { label: "User management" } },
+      trigger: { kind: "manual", from: { entry: "access", path: expect.any(String) } },
       doneCount: 0,
     });
   });
@@ -406,10 +406,10 @@ describe("runs that start as real ones (PLG-run-items, L8)", () => {
     const { running } = await listRuns({});
 
     expect(running[0]).toMatchObject({
-      what: "Placing open proposals again",
+      what: { kind: "placing", names: {} },
       trigger: {
         kind: "manual",
-        from: { label: "Plugins", path: "/plugins?i=00000010-0000-7000-8000-000000000025" },
+        from: { entry: "plugins", path: "/plugins?i=00000010-0000-7000-8000-000000000025" },
       },
     });
   });

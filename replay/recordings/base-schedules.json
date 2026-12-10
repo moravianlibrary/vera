@@ -5511,7 +5511,13 @@
           "body": {
             "id": "<U1>",
             "number": "<T1>",
-            "what": "RDCZ — aktualizace registru",
+            "what": {
+              "kind": "schedule",
+              "names": {
+                "cs": "RDCZ — aktualizace registru",
+                "en": "RDCZ — registry refresh"
+              }
+            },
             "source": {
               "kind": "plugin",
               "instance": {
@@ -5529,7 +5535,7 @@
             "trigger": {
               "kind": "manual",
               "from": {
-                "label": "Schedules",
+                "entry": "schedules",
                 "path": "/schedules?s=00000012-0000-7000-8000-000000000003"
               }
             },
@@ -5561,7 +5567,13 @@
               {
                 "id": "<U1>",
                 "number": "<T1>",
-                "what": "RDCZ — aktualizace registru",
+                "what": {
+                  "kind": "schedule",
+                  "names": {
+                    "cs": "RDCZ — aktualizace registru",
+                    "en": "RDCZ — registry refresh"
+                  }
+                },
                 "source": {
                   "kind": "plugin",
                   "instance": {
@@ -5579,7 +5591,7 @@
                 "trigger": {
                   "kind": "manual",
                   "from": {
-                    "label": "Schedules",
+                    "entry": "schedules",
                     "path": "/schedules?s=00000012-0000-7000-8000-000000000003"
                   }
                 },

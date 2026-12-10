@@ -1,7 +1,8 @@
 // How Tasks reads a moment against the server's, and how it names a cadence.
 
 import { describe, expect, it } from "vitest";
-import { durationText, timeLeftText } from "@/features/tasks/task-words";
+import { durationText, runTitleText, timeLeftText } from "@/features/tasks/task-words";
+import { i18n } from "@/i18n";
 import { cadenceText } from "@/lib/format-cadence";
 import { agoText, aheadText } from "@/lib/format-moment";
 
@@ -35,6 +36,22 @@ describe("durationText and timeLeftText", () => {
     expect(durationText(3_900_000)).toBe("1 h 5 min");
     expect(timeLeftText(30)).toBe("under a minute left");
     expect(timeLeftText(125)).toBe("about 2 min left");
+  });
+});
+
+describe("runTitleText", () => {
+  it("translates structured and old hand-run titles in the viewer's language", async () => {
+    await i18n.changeLanguage("en");
+    expect(runTitleText({ kind: "manual", names: { en: "MZK Aleph", cs: "MZK Aleph" } })).toBe(
+      "MZK Aleph — run by hand",
+    );
+    expect(runTitleText("MZK Aleph — run by hand")).toBe("MZK Aleph — run by hand");
+    await i18n.changeLanguage("cs");
+    expect(runTitleText({ kind: "manual", names: { en: "MZK Aleph", cs: "MZK Aleph" } })).toBe(
+      "MZK Aleph — spuštěno ručně",
+    );
+    expect(runTitleText("MZK Aleph — run by hand")).toBe("MZK Aleph — spuštěno ručně");
+    await i18n.changeLanguage("en");
   });
 });
 

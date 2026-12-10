@@ -330,7 +330,7 @@ export function runScheduleNow(session: Session, scheduleId: string): Outcome<Ru
   }
 
   const started = startRun({
-    what: nameIn(stored.names, "cs"),
+    what: { kind: "schedule", names: stored.names },
     instanceId: stored.instanceId,
     trigger: { kind: "manual", from: { label: "Schedules", path: `/schedules?s=${scheduleId}` } },
     startedBy: session.user.id,

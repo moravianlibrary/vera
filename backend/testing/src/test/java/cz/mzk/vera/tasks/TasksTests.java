@@ -522,6 +522,8 @@ class TasksTests {
         // Runs.startPlacing is the small test-only path; the worker itself is reached over HTTP.
         String runId = runs.startPlacing("00000001-0000-7000-8000-000000000003", Map.of("label", "Custody", "path", "/access"));
         assertThat(jdbc.queryForObject("SELECT item_count FROM runs WHERE id=?", Integer.class, runId)).isEqualTo(open);
+        assertThat(jdbc.queryForObject("SELECT what FROM runs WHERE id=?", String.class, runId)).contains("\"kind\":\"placing\"");
+        assertThat(jdbc.queryForObject("SELECT trigger->'from'->>'entry' FROM runs WHERE id=?", String.class, runId)).isEqualTo("access");
         JsonNode done = finishRun(runId);
         assertThat(jdbc.queryForObject("SELECT core_name FROM runs WHERE id=?", String.class, runId))
                 .isEqualTo("VERA");

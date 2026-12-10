@@ -198,7 +198,7 @@ public class ScheduleCommands {
             return ActResult.unknown("schedule");
         }
         Map<String, Object> from = new LinkedHashMap<>();
-        from.put("label", "Schedules");
+        from.put("entry", "schedules");
         from.put("path", "/schedules?s=" + id);
         Map<String, Object> trigger = new LinkedHashMap<>();
         trigger.put("kind", "manual");

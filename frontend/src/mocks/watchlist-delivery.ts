@@ -4,6 +4,7 @@ import type { WatchlistSummary } from "@vera/contract/watchlists";
 import type { WatchlistView } from "@vera/domain/entities";
 import type { PushNotice } from "@vera/domain/watchlist-push";
 import { isPushDue, pushNoticeOf } from "@vera/domain/watchlist-push";
+import { runTitleText } from "@/features/tasks/task-words";
 import { database } from "@/mocks/database";
 import { issueNotificationToken } from "@/mocks/notification-tokens";
 import { pushAllowedSince } from "@/mocks/push";
@@ -189,8 +190,10 @@ function recordNameOf(view: WatchlistView, recordId: string): string {
       return database.categories.find((category) => category.id === recordId)?.name ?? recordId;
     case "mixes":
       return database.distributions.find((mix) => mix.id === recordId)?.name ?? recordId;
-    case "tasks":
-      return database.runs.find((run) => run.id === recordId)?.what ?? recordId;
+    case "tasks": {
+      const run = database.runs.find((candidate) => candidate.id === recordId);
+      return run === undefined ? recordId : runTitleText(run.what);
+    }
     default:
       return recordId;
   }

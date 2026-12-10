@@ -643,9 +643,9 @@ describe("running and deleting an instance", () => {
     const run = await runPluginInstance("00000010-0000-7000-8000-000000000009");
 
     expect(run).toMatchObject({
-      what: "Default ruleset — run by hand",
+      what: { kind: "manual", names: { en: "Default ruleset", cs: "Výchozí sada pravidel" } },
       state: "Running",
-      trigger: { kind: "manual", from: { label: "Plugins" } },
+      trigger: { kind: "manual", from: { entry: "plugins" } },
     });
     expect(
       await refusalOf(runPluginInstance("00000010-0000-7000-8000-000000000014")),

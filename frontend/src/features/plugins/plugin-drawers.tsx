@@ -46,6 +46,7 @@ import {
   triggerLabels,
 } from "@/features/plugins/plugin-words";
 import { RunOverlayLink } from "@/features/tasks/run-overlay-link";
+import { runTitleText } from "@/features/tasks/task-words";
 import { i18n } from "@/i18n";
 import { textForViewer } from "@/i18n/language";
 import { cadenceText } from "@/lib/format-cadence";
@@ -653,10 +654,10 @@ function RecentRunsCard({
           <DetailRow key={run.id} aside={<RunStateBadge run={run} />}>
             {reach.canSeeTasks ? (
               <RunOverlayLink runId={run.id} className={linkClass}>
-                {run.what}
+                {runTitleText(run.what)}
               </RunOverlayLink>
             ) : (
-              run.what
+              runTitleText(run.what)
             )}
             <div className="text-xs text-muted-foreground">
               {agoText(run.startedAt, asOf)}

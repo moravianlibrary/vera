@@ -1,6 +1,5 @@
 package cz.mzk.vera.tasks;
 
-import cz.mzk.vera.domain.Names;
 import java.util.Map;
 import org.jooq.JSONB;
 import tools.jackson.core.type.TypeReference;
@@ -12,6 +11,6 @@ final class RunLabels {
 
     static String ofSchedule(JSONB names, JsonMapper json) {
         Map<String, String> byLanguage = json.readValue(names.data(), new TypeReference<Map<String, String>>() { });
-        return Names.nameIn(byLanguage, "cs");
+        return RunTitles.of("schedule", byLanguage, json);
     }
 }

@@ -122,9 +122,33 @@ export function isSameRunQuery(first: RunQuery, second: RunQuery): boolean {
 // ---------------------------------------------------------------- one run
 
 // A page of the application: where a person started it from, or what it changed.
+export const navigationEntryIds = [
+  "my-documents",
+  "documents",
+  "requests",
+  "validations",
+  "lists",
+  "projects",
+  "categories",
+  "mixes",
+  "intentions",
+  "tasks",
+  "schedules",
+  "access",
+  "plugins",
+  "properties",
+  "hooks",
+  "watchlists",
+  "announcement",
+] as const;
 export const placeSchema = z.object({ label: z.string(), path: z.string().startsWith("/") });
 
 export type Place = z.infer<typeof placeSchema>;
+export const runFromSchema = z.union([
+  z.object({ entry: z.enum(navigationEntryIds), path: z.string().startsWith("/") }),
+  placeSchema,
+]);
+export type RunFrom = z.infer<typeof runFromSchema>;
 
 // What ran: a plugin instance, or a core job such as an intention repeat.
 export const runSourceSchema = z.discriminatedUnion("kind", [
@@ -133,6 +157,12 @@ export const runSourceSchema = z.discriminatedUnion("kind", [
 ]);
 
 export type RunSource = z.infer<typeof runSourceSchema>;
+
+export const runTitleSchema = z.object({
+  kind: z.enum(["manual", "schedule", "export", "placing", "other"]),
+  names: z.record(z.string(), z.string()),
+});
+export type RunTitle = z.infer<typeof runTitleSchema>;
 
 // What started it. A schedule's cadence is the one it had then, since a schedule changes or goes.
 export const runTriggerSchema = z.discriminatedUnion("kind", [
@@ -144,8 +174,8 @@ export const runTriggerSchema = z.discriminatedUnion("kind", [
     cadence: cadenceSchema,
   }),
   // Ingest, when an approval enqueued it: never started by hand (LC-ITER-ingest).
-  z.object({ kind: z.literal("approval"), from: placeSchema }),
-  z.object({ kind: z.literal("manual"), from: placeSchema }),
+  z.object({ kind: z.literal("approval"), from: runFromSchema }),
+  z.object({ kind: z.literal("manual"), from: runFromSchema }),
 ]);
 
 export type RunTrigger = z.infer<typeof runTriggerSchema>;
@@ -154,7 +184,7 @@ export const runSchema = z.object({
   id,
   number: z.string(),
   // "Kramerius — registry refresh".
-  what: z.string(),
+  what: z.union([z.string(), runTitleSchema]),
   source: runSourceSchema,
   trigger: runTriggerSchema,
   // Null: VERA itself, on a schedule or a repeat.

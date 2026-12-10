@@ -325,6 +325,10 @@ class PluginTests {
         assertThat(run.path("doneCount").asInt()).isZero();
         assertThat(run.path("trigger").path("kind").asString()).isEqualTo("manual");
         assertThat(run.path("trigger").path("from").path("path").asString()).isEqualTo("/plugins?i=00000010-0000-7000-8000-000000000005");
+        assertThat(run.path("trigger").path("from").path("entry").asString()).isEqualTo("plugins");
+        assertThat(run.path("what").path("kind").asString()).isEqualTo("manual");
+        assertThat(run.path("what").path("names").path("en").asString()).isNotBlank();
+        assertThat(run.path("what").path("names").path("cs").asString()).isNotBlank();
         assertThat(run.path("itemCount").asInt()).isPositive();
         assertThat(client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000012/run").header("Cookie", adminCookie)
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isEqualTo(422)
@@ -596,7 +600,7 @@ class PluginTests {
     }
 
     private int placementRunCount() {
-        return dsl.fetchCount(RUNS, RUNS.WHAT.eq("Placing open proposals again")
+        return dsl.fetchCount(RUNS, RUNS.WHAT.like("%\"kind\":\"placing\"%")
                 .and(RUNS.CORE_NAME.eq("VERA")));
     }
 

@@ -29,6 +29,7 @@ import cz.mzk.vera.pluginhost.PluginLoader;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import cz.mzk.vera.tasks.Runs;
+import cz.mzk.vera.tasks.RunTitles;
 import cz.mzk.vera.tasks.TasksQueries;
 import cz.mzk.vera.web.Instants;
 import cz.mzk.vera.web.RequestLanguage;
@@ -358,8 +359,11 @@ public class PluginCommands {
         if (!instance.get(PLUGIN_INSTANCES.IS_ENABLED)) {
             return ActResult.refused(409, "It is disabled", "plugin.disabled");
         }
-        String label = instance.get(PLUGIN_INSTANCES.NAME) + " — run by hand";
-        String runId = runs.start(label, id, null,
+        Map<String, String> runNames = new LinkedHashMap<>();
+        JsonNode names = json.readTree(instance.get(PLUGIN_INSTANCES.NAMES).data());
+        names.properties().forEach(entry -> runNames.put(entry.getKey(), entry.getValue().asString()));
+        String title = RunTitles.of("manual", runNames, json);
+        String runId = runs.start(title, id, null,
                 trigger("Plugins", "/plugins?i=" + id), caller.userId(), null);
         OffsetDateTime started = now();
         dsl.update(PLUGIN_INSTANCES).set(PLUGIN_INSTANCES.LAST_RUN_AT, started)

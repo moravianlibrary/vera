@@ -5142,7 +5142,13 @@
           "body": {
             "id": "<U1>",
             "number": "<T1>",
-            "what": "Overview",
+            "what": {
+              "kind": "export",
+              "names": {
+                "cs": "Přehled",
+                "en": "Overview"
+              }
+            },
             "source": {
               "kind": "plugin",
               "instance": {
@@ -5160,7 +5166,7 @@
             "trigger": {
               "kind": "manual",
               "from": {
-                "label": "Documents",
+                "entry": "documents",
                 "path": "/documents"
               }
             },
@@ -5197,7 +5203,13 @@
           "body": {
             "id": "<U2>",
             "number": "<T2>",
-            "what": "Overview",
+            "what": {
+              "kind": "export",
+              "names": {
+                "cs": "Přehled",
+                "en": "Overview"
+              }
+            },
             "source": {
               "kind": "plugin",
               "instance": {
@@ -5215,7 +5227,7 @@
             "trigger": {
               "kind": "manual",
               "from": {
-                "label": "Tasks",
+                "entry": "tasks",
                 "path": "/tasks"
               }
             },
@@ -14140,7 +14152,7 @@
             "trigger": {
               "kind": "manual",
               "from": {
-                "label": "Tasks",
+                "entry": "tasks",
                 "path": "/tasks?run=00000013-0000-7000-8000-000000009897"
               }
             },
@@ -14190,7 +14202,7 @@
                 "trigger": {
                   "kind": "manual",
                   "from": {
-                    "label": "Tasks",
+                    "entry": "tasks",
                     "path": "/tasks?run=00000013-0000-7000-8000-000000009897"
                   }
                 },

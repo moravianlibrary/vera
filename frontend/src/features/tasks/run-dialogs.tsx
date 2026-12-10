@@ -14,6 +14,7 @@ import { ConsequenceDialog } from "@/components/dialogs/consequence-dialog";
 import { FormDialog } from "@/components/dialogs/form-dialog";
 import { FieldError } from "@/components/iteration-dialogs";
 import { Input } from "@/components/ui/input";
+import { runTitleText } from "@/features/tasks/task-words";
 import { taskInvalidations } from "@/features/tasks/use-tasks-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { formatCount } from "@/lib/format-number";
@@ -58,11 +59,11 @@ export function CancelRunDialog({
       isOpen={isOpen}
       onClose={onClose}
       title={t("runDialogs.cancelTitle", { id: run.number })}
-      description={run.what}
+      description={runTitleText(run.what)}
       consequences={[
         {
           text: t("runDialogs.cancelProgress", {
-            what: run.what,
+            what: runTitleText(run.what),
             done: formatCount(run.doneCount),
             total: formatCount(run.itemCount),
           }),

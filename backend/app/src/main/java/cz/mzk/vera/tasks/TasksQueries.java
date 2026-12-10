@@ -186,7 +186,14 @@ public class TasksQueries {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", row.get(RUNS.ID));
         result.put("number", "T-%d".formatted(row.get(RUNS.NUMBER)));
-        result.put("what", row.get(RUNS.WHAT));
+        String what = row.get(RUNS.WHAT);
+        JsonNode storedTitle = what.startsWith("{") ? read(what) : null;
+        if (storedTitle != null && storedTitle.has("kind") && storedTitle.has("names")) {
+            JsonNode title = storedTitle;
+            result.put("what", json.convertValue(title, Map.class));
+        } else {
+            result.put("what", what);
+        }
         JsonNode trigger = read(row.get(RUNS.TRIGGER).data());
         String instanceId = row.get(RUNS.INSTANCE_ID);
         if (instanceId == null) {

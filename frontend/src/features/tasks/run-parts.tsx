@@ -12,7 +12,13 @@ import { RunStateBadge } from "@/components/run-state-badge";
 import { StatusNote } from "@/components/status-note";
 import { Button } from "@/components/ui/button";
 import { RunProgress } from "@/components/visualizations/run-progress";
-import { repeatNameOf, timeLeftText, tookText } from "@/features/tasks/task-words";
+import {
+  placeName,
+  repeatNameOf,
+  runTitleText,
+  timeLeftText,
+  tookText,
+} from "@/features/tasks/task-words";
 import type { PerTier } from "@/hooks/use-tier";
 import { i18n } from "@/i18n";
 import { cadenceText } from "@/lib/format-cadence";
@@ -45,7 +51,7 @@ export function triggerOf(run: Run, nameOf: NameOf): { title: string; detail: st
     case "manual":
       return {
         title: starterOf(run, nameOf),
-        detail: i18n.t("tasks:runParts.from", { name: trigger.from.label }),
+        detail: i18n.t("tasks:runParts.from", { name: placeName(trigger.from) }),
       };
   }
 }
@@ -158,7 +164,7 @@ export function RunTitle({ run, onOpen }: { run: Run; onOpen: (runId: string) =>
       className="text-left font-medium hover:underline focus-visible:underline focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       onClick={() => onOpen(run.id)}
     >
-      {run.what}
+      {runTitleText(run.what)}
     </button>
   );
 }

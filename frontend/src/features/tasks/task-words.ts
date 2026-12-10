@@ -2,6 +2,7 @@
 // an overlap, how long a run took. A run's state is components/run-state-badge.tsx's, a cadence
 // lib/format-cadence.ts's and a moment lib/format-moment.ts's.
 
+import type { Run, RunFrom } from "@vera/contract/tasks";
 import type { Overlap } from "@vera/domain/schedules";
 import type { TriggerKind } from "@vera/domain/tasks";
 import { i18n } from "@/i18n";
@@ -23,6 +24,55 @@ export const overlapNotes = {
   skip: "tasks:taskWords.skipsOverlap",
   wait: "tasks:taskWords.waitsPrevious",
 } as const satisfies Record<Overlap, string>;
+
+export function runTitleText(what: Run["what"]): string {
+  if (typeof what === "string") {
+    const manual = what.match(/^(.*) — run by hand$/);
+    return manual === null ? what : i18n.t("tasks:runParts.manualTitle", { name: manual[1] });
+  }
+  const language = i18n.language.split("-")[0] ?? "en";
+  const name = what.names[language] ?? Object.values(what.names)[0] ?? "";
+  switch (what.kind) {
+    case "manual":
+      return i18n.t("tasks:runParts.manualTitle", { name });
+    case "schedule":
+      return i18n.t("tasks:runParts.scheduleTitle", { name });
+    case "export":
+      return i18n.t("tasks:runParts.exportTitle", { name });
+    case "placing":
+      return i18n.t("tasks:runParts.placingTitle");
+    case "other":
+      return i18n.t("tasks:runParts.otherTitle", { name });
+  }
+}
+
+export function placeName(from: RunFrom): string {
+  if ("entry" in from) return i18n.t(`common:navigation.entry.${from.entry}`);
+  const root = from.path.split(/[/?]/)[1];
+  const entry = root === "review" ? "validations" : root;
+  const known = [
+    "my-documents",
+    "documents",
+    "requests",
+    "validations",
+    "lists",
+    "projects",
+    "categories",
+    "mixes",
+    "intentions",
+    "tasks",
+    "schedules",
+    "access",
+    "plugins",
+    "properties",
+    "hooks",
+    "watchlists",
+    "announcement",
+  ];
+  return entry !== undefined && known.includes(entry)
+    ? i18n.t(`common:navigation.entry.${entry}`)
+    : from.label;
+}
 
 // "Monthly output — {period}" as one of its occurrences is named.
 export function repeatNameOf(pattern: string): string {

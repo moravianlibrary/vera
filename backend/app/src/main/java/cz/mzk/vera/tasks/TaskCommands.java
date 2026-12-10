@@ -60,7 +60,7 @@ public class TaskCommands {
         }
         Map<String, Object> trigger = new LinkedHashMap<>();
         trigger.put("kind", "manual");
-        trigger.put("from", Map.of("label", "Tasks", "path", "/tasks?run=" + id));
+        trigger.put("from", Map.of("entry", "tasks", "path", "/tasks?run=" + id));
         String createdId = runs.start(row.get(RUNS.WHAT), row.get(RUNS.INSTANCE_ID), null, trigger,
                 caller.userId(), id);
         Record created = dsl.selectFrom(RUNS).where(RUNS.ID.eq(createdId)).fetchOne();

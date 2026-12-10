@@ -148,7 +148,7 @@ export function startExport(session: Session, request: ExportRequest): Outcome<R
     };
   }
   const started = startRun({
-    what: instance.name,
+    what: { kind: "export", names: instance.names },
     instanceId: instance.id,
     trigger: { kind: "manual", from: startedFrom(request.source) },
     startedBy: session.user.id,

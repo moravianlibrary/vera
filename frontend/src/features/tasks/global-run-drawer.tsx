@@ -12,6 +12,7 @@ import { CancelRunDialog } from "@/features/tasks/run-dialogs";
 import { RunDrawer } from "@/features/tasks/run-drawer";
 import { runOverlayParam, useOpenRunOverlay } from "@/features/tasks/run-overlay-link";
 import { sourceOf, starterOf } from "@/features/tasks/run-parts";
+import { runTitleText } from "@/features/tasks/task-words";
 import { taskInvalidations, useRunQuery } from "@/features/tasks/use-tasks-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
@@ -52,7 +53,7 @@ export function GlobalRunDrawer() {
       <DetailDrawer
         open={runId !== null}
         onClose={close}
-        title={run?.what ?? t("runDrawer.run")}
+        title={run === undefined ? t("runDrawer.run") : runTitleText(run.what)}
         subtitle={
           run ? (
             <>

@@ -34,6 +34,7 @@ import {
   sourceOf,
   starterOf,
 } from "@/features/tasks/run-parts";
+import { runTitleText } from "@/features/tasks/task-words";
 import { runFieldsFor, runParam, tasksView } from "@/features/tasks/tasks-view";
 import { taskInvalidations, useRunQuery, useRunsQuery } from "@/features/tasks/use-tasks-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
@@ -92,7 +93,7 @@ export function TasksPage() {
 
     show({
       title: t("tasksPage.runAgainStarted", { id: result.value.number }),
-      text: t("tasksPage.runAgainText", { what: run.what, id: run.number }),
+      text: t("tasksPage.runAgainText", { what: runTitleText(run.what), id: run.number }),
       runId: result.value.id,
     });
     select(result.value.id);
@@ -174,7 +175,9 @@ export function TasksPage() {
           <TableWithDrawer
             openId={openRunId}
             onClose={() => select(null)}
-            drawerTitle={openRun?.run.what ?? t("tasksPage.run")}
+            drawerTitle={
+              openRun === undefined ? t("tasksPage.run") : runTitleText(openRun.run.what)
+            }
             drawerSubtitle={
               openRun === undefined ? undefined : (
                 <>
@@ -259,7 +262,7 @@ export function TasksPage() {
             swipe={{
               items: index.finished.slice(0, visibleFinishedCount),
               idOf: (run) => run.id,
-              labelOf: (run) => run.what,
+              labelOf: (run) => runTitleText(run.what),
               currentId: openRunId,
               onSelect: select,
               onNearEnd: () =>

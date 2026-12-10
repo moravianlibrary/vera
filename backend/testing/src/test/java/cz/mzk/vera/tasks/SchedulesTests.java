@@ -104,7 +104,9 @@ class SchedulesTests {
         client.post().uri("/api/schedules/" + id + "/run").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isOk()
                 .expectBody().jsonPath("$.trigger.kind").isEqualTo("manual")
-                .jsonPath("$.trigger.from.label").isEqualTo("Schedules");
+                .jsonPath("$.trigger.from.entry").isEqualTo("schedules")
+                .jsonPath("$.what.kind").isEqualTo("schedule")
+                .jsonPath("$.what.names.en").isEqualTo("Daily refreshed");
         post("/api/schedules/" + id + "/resume", "{}");
         client.post().uri("/api/schedules/" + id + "/resume").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body("{}").exchange().expectStatus().isEqualTo(409)

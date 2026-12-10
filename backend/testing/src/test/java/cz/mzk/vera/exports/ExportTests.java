@@ -91,7 +91,9 @@ class ExportTests {
         List<String> ids = documentIds(adminCookie, 2);
         JsonNode run = start(adminCookie, Map.of("kind", "documents", "ids", ids));
         assertThat(run.path("state").asString()).isEqualTo("Running");
-        assertThat(run.path("what").asString()).isEqualTo("Test document export");
+        assertThat(run.path("what").path("kind").asString()).isEqualTo("export");
+        assertThat(run.path("what").path("names").path("cs").asString()).isEqualTo("Testovací export");
+        assertThat(run.path("trigger").path("from").path("entry").asString()).isEqualTo("documents");
         assertThat(run.path("itemCount").asInt()).isEqualTo(2);
 
         runner.runDue();

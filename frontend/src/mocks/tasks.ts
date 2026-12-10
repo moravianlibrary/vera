@@ -11,11 +11,13 @@ import type {
   Retention,
   Run,
   RunDetail,
+  RunFrom,
   RunIndex,
   RunItem,
   RunListField,
   RunningRuns,
   RunQuery,
+  RunTitle,
   RunTrigger,
 } from "@vera/contract/tasks";
 import { runIndexSchema } from "@vera/contract/tasks";
@@ -166,7 +168,9 @@ function predicatesOf(query: RunQuery, now: Date) {
     predicates.push({
       field: "search",
       matches: (run) =>
-        run.what.toLocaleLowerCase().includes(search) ||
+        (typeof run.what === "string" ? run.what : Object.values(run.what.names).join(" "))
+          .toLocaleLowerCase()
+          .includes(search) ||
         run.id.toLowerCase().includes(search) ||
         run.number.toLowerCase().includes(search),
     });
@@ -333,7 +337,7 @@ function triggerWords(trigger: RunTrigger, startedBy: string | null): string {
     case "approval":
       return `on approval by ${nameOf(startedBy)}`;
     case "manual":
-      return `by ${nameOf(startedBy)}, from ${trigger.from.label}`;
+      return `by ${nameOf(startedBy)}, from ${"entry" in trigger.from ? trigger.from.entry : trigger.from.label}`;
   }
 }
 
@@ -360,7 +364,7 @@ function logOf(stored: StoredRun, run: Run, now: Date) {
   const lines = [
     line(
       stored.startedAt,
-      `${run.number} started — ${run.what} (${triggerWords(run.trigger, run.startedBy)})`,
+      `${run.number} started — ${storedTitleText(run.what)} (${triggerWords(run.trigger, run.startedBy)})`,
     ),
   ];
   if (run.state === "Skipped") {
@@ -467,7 +471,7 @@ export function runAgain(session: Session, runId: string): Outcome<Run> {
 }
 
 interface RunStart {
-  readonly what: string;
+  readonly what: string | RunTitle;
   readonly instanceId: string | null;
   readonly coreName?: string | null;
   readonly trigger: RunTrigger;
@@ -482,8 +486,13 @@ export function startRun(start: RunStart): StoredRun {
     0,
     ...database.runs.map((run) => Number(run.number.replace(/^T-/, "")) || 0),
   );
+  const trigger =
+    "from" in start.trigger
+      ? { ...start.trigger, from: machinePlace(start.trigger.from) }
+      : start.trigger;
   const run: StoredRun = {
     ...start,
+    trigger,
     id: newId(),
     number: `T-${highest + 1}`,
     coreName: start.coreName ?? null,
@@ -500,6 +509,39 @@ export function startRun(start: RunStart): StoredRun {
   };
   database.runs.unshift(run);
   return run;
+}
+
+function machinePlace(from: RunFrom): RunFrom {
+  if ("entry" in from) return from;
+  const root = from.path.split(/[/?]/)[1];
+  const entry = root === "review" ? "validations" : root;
+  const ids = [
+    "my-documents",
+    "documents",
+    "requests",
+    "validations",
+    "lists",
+    "projects",
+    "categories",
+    "mixes",
+    "intentions",
+    "tasks",
+    "schedules",
+    "access",
+    "plugins",
+    "properties",
+    "hooks",
+    "watchlists",
+    "announcement",
+  ] as const;
+  return { entry: ids.find((id) => id === entry) ?? "documents", path: from.path };
+}
+
+function storedTitleText(what: string | RunTitle): string {
+  if (typeof what === "string") return what;
+  if (what.kind === "placing") return "Placing open proposals again";
+  const name = Object.values(what.names)[0] ?? "";
+  return what.kind === "manual" ? `${name} — run by hand` : name;
 }
 
 // Documents still in play: an open request, or an iteration not yet published (PLG-run-items).
@@ -561,7 +603,7 @@ export function itemCountForInstance(instanceId: string | null): number {
 // again (L8); it places nothing at once, as the server's job does the work.
 export function startPlacingRun(session: Session, from: Place): StoredRun {
   return startRun({
-    what: "Placing open proposals again",
+    what: { kind: "placing", names: {} },
     instanceId: null,
     coreName: "VERA",
     trigger: { kind: "manual", from },

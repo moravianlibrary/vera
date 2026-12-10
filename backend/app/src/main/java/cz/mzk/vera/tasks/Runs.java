@@ -39,17 +39,22 @@ public class Runs {
     @Transactional
     public String start(String what, String instanceId, String coreName,
             Map<String, Object> trigger, String startedBy, String rerunOf) {
+        if (trigger.get("from") != null) {
+            trigger = new LinkedHashMap<>(trigger);
+            trigger.put("from", RunSources.machine(trigger.get("from")));
+        }
         List<RunSets.Target> targets = sets.forInstance(dsl, instanceId);
         return start(what, instanceId, coreName, trigger, startedBy, rerunOf, targets, List.of());
     }
 
     @Transactional
     public String startPlacing(String startedBy, Map<String, Object> from) {
+        from = RunSources.machine(from);
         Map<String, Object> trigger = new LinkedHashMap<>();
         trigger.put("kind", "manual");
         trigger.put("from", from);
         List<RunSets.PlacementTarget> targets = sets.openProposals(dsl);
-        return start("Placing open proposals again", null, "VERA", trigger, startedBy, null,
+        return start(RunTitles.of("placing", Map.of(), json), null, "VERA", trigger, startedBy, null,
                 List.of(), targets);
     }
 
@@ -99,12 +104,13 @@ public class Runs {
             triggerWords = "intention repeat " + trigger.get("templateId");
         } else {
             JsonNode from = json.valueToTree(trigger.get("from"));
-            triggerWords = "by " + nameOf(startedBy) + ", from " + from.path("label").asString();
+            triggerWords = "by " + nameOf(startedBy) + ", from "
+                    + from.path("label").asString(from.path("entry").asString());
         }
         dsl.insertInto(RUN_LOG)
                 .set(RUN_LOG.RUN_ID, id)
                 .set(RUN_LOG.AT, now)
-                .set(RUN_LOG.TEXT, "T-%d started — %s (%s)".formatted(number, what, triggerWords))
+                .set(RUN_LOG.TEXT, "T-%d started — %s (%s)".formatted(number, RunTitles.logText(what, json), triggerWords))
                 .set(RUN_LOG.IS_ERROR, false)
                 .set(RUN_LOG.POSITION, 0)
                 .execute();

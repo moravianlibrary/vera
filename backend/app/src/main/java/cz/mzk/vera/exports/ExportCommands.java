@@ -14,9 +14,8 @@ import cz.mzk.vera.lists.ListsQueries;
 import cz.mzk.vera.jobs.Jobs;
 import cz.mzk.vera.pluginhost.ExportRecords;
 import cz.mzk.vera.session.Caller;
+import cz.mzk.vera.tasks.RunTitles;
 import cz.mzk.vera.tasks.TasksQueries;
-import cz.mzk.vera.web.RequestLanguage;
-import cz.mzk.vera.domain.Names;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -133,7 +132,7 @@ class ExportCommands {
         JsonNode names = json.readTree(profile.get(PLUGIN_INSTANCES.NAMES).data());
         Map<String, String> localized = new LinkedHashMap<>();
         names.properties().forEach(entry -> localized.put(entry.getKey(), entry.getValue().asString()));
-        String what = Names.nameIn(localized, RequestLanguage.current());
+        String what = RunTitles.of("export", localized, json);
         Map<String, Object> trigger = Map.of("kind", "manual", "from", startedFrom(request.source()));
         dsl.insertInto(RUNS).set(RUNS.ID, id).set(RUNS.NUMBER, number).set(RUNS.WHAT, what)
                 .set(RUNS.INSTANCE_ID, request.profileId().toString()).set(RUNS.CORE_NAME, (String) null)
@@ -169,11 +168,11 @@ class ExportCommands {
     // The page the export was started from, as other manual runs name theirs.
     private static Map<String, Object> startedFrom(Source source) {
         return switch (source.kind()) {
-            case "requests" -> Map.of("label", "Requests", "path", "/requests");
-            case "validations" -> Map.of("label", "Validations", "path", "/review/documents");
-            case "tasks" -> Map.of("label", "Tasks", "path", "/tasks");
-            case "list" -> Map.of("label", "Digitization Lists", "path", "/lists/" + source.listId());
-            default -> Map.of("label", "Documents", "path", "/documents");
+            case "requests" -> Map.of("entry", "requests", "path", "/requests");
+            case "validations" -> Map.of("entry", "validations", "path", "/review/documents");
+            case "tasks" -> Map.of("entry", "tasks", "path", "/tasks");
+            case "list" -> Map.of("entry", "lists", "path", "/lists/" + source.listId());
+            default -> Map.of("entry", "documents", "path", "/documents");
         };
     }
 

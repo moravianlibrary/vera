@@ -754,7 +754,7 @@ export function runInstanceNow(session: Session, instanceId: string): Outcome<Ru
   }
 
   const started = startRun({
-    what: `${instance.name} — run by hand`,
+    what: { kind: "manual", names: instance.names },
     instanceId,
     trigger: { kind: "manual", from: { label: "Plugins", path: `/plugins?i=${instanceId}` } },
     startedBy: session.user.id,

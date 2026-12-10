@@ -4,7 +4,7 @@
 // how far it is at any moment, and when it finishes. The curator's re-check (T-9915) is theirs
 // here, not Jana's as in the demo, so a curator sees one run of their own going.
 
-import type { Place, Retention, RunTrigger } from "@vera/contract/tasks";
+import type { Place, Retention, RunTitle, RunTrigger } from "@vera/contract/tasks";
 import type { Cadence, Overlap } from "@vera/domain/schedules";
 
 export interface StoredRunError {
@@ -24,7 +24,7 @@ export interface RunEnding {
 export interface StoredRun {
   readonly id: string;
   readonly number: string;
-  readonly what: string;
+  readonly what: string | RunTitle;
   readonly instanceId: string | null;
   // A core job's name, when no plugin ran.
   readonly coreName: string | null;

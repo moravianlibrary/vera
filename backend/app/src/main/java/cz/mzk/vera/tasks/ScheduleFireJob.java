@@ -119,7 +119,7 @@ public class ScheduleFireJob implements JobKind<Void> {
         tx.insertInto(RUN_LOG)
                 .set(RUN_LOG.RUN_ID, id)
                 .set(RUN_LOG.AT, at)
-                .set(RUN_LOG.TEXT, "T-%d started — %s (schedule %s)".formatted(number, name, scheduleId))
+                .set(RUN_LOG.TEXT, "T-%d started — %s (schedule %s)".formatted(number, RunTitles.logText(name, json), scheduleId))
                 .set(RUN_LOG.IS_ERROR, false)
                 .set(RUN_LOG.POSITION, 0)
                 .execute();

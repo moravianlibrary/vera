@@ -46270,7 +46270,13 @@
           "body": {
             "id": "<U1>",
             "number": "<T1>",
-            "what": "RDCZ production — run by hand",
+            "what": {
+              "kind": "manual",
+              "names": {
+                "cs": "Produkce RDCZ",
+                "en": "RDCZ production"
+              }
+            },
             "source": {
               "kind": "plugin",
               "instance": {
@@ -46288,7 +46294,7 @@
             "trigger": {
               "kind": "manual",
               "from": {
-                "label": "Plugins",
+                "entry": "plugins",
                 "path": "/plugins?i=00000010-0000-7000-8000-000000000005"
               }
             },
@@ -46320,7 +46326,13 @@
               {
                 "id": "<U1>",
                 "number": "<T1>",
-                "what": "RDCZ production — run by hand",
+                "what": {
+                  "kind": "manual",
+                  "names": {
+                    "cs": "Produkce RDCZ",
+                    "en": "RDCZ production"
+                  }
+                },
                 "source": {
                   "kind": "plugin",
                   "instance": {
@@ -46338,7 +46350,7 @@
                 "trigger": {
                   "kind": "manual",
                   "from": {
-                    "label": "Plugins",
+                    "entry": "plugins",
                     "path": "/plugins?i=00000010-0000-7000-8000-000000000005"
                   }
                 },
@@ -53957,7 +53969,13 @@
                 "recentRuns": [
                   {
                     "id": "<U1>",
-                    "what": "RDCZ production — run by hand",
+                    "what": {
+                      "kind": "manual",
+                      "names": {
+                        "cs": "Produkce RDCZ",
+                        "en": "RDCZ production"
+                      }
+                    },
                     "state": "Running",
                     "startedAt": "<time>",
                     "errorCount": 0,

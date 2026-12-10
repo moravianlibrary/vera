@@ -19,7 +19,7 @@ import { RunProgress } from "@/components/visualizations/run-progress";
 import { pluginInstanceHrefOf } from "@/features/plugins/plugins-view";
 import type { NameOf } from "@/features/tasks/run-parts";
 import { starterOf } from "@/features/tasks/run-parts";
-import { repeatNameOf, timeLeftText, tookText } from "@/features/tasks/task-words";
+import { placeName, repeatNameOf, timeLeftText, tookText } from "@/features/tasks/task-words";
 import { i18n } from "@/i18n";
 import { cadenceText } from "@/lib/format-cadence";
 import { agoText, clockTimeOf, dayAndTimeOf } from "@/lib/format-moment";
@@ -289,7 +289,7 @@ function TriggerFact({
         <>
           {i18n.t("tasks:runDrawer.approval", { name: starterOf(run, nameOf) })}{" "}
           <Link to={trigger.from.path} className={linkClass}>
-            {trigger.from.label}
+            {placeName(trigger.from)}
           </Link>
           {i18n.t("tasks:runDrawer.ingestManual")}
         </>
@@ -297,9 +297,9 @@ function TriggerFact({
     case "manual":
       return (
         <>
-          {starterOf(run, nameOf)}, from{" "}
+          {starterOf(run, nameOf)}{" "}
           <Link to={trigger.from.path} className={linkClass}>
-            {trigger.from.label}
+            {i18n.t("tasks:runParts.from", { name: placeName(trigger.from) })}
           </Link>
         </>
       );
