@@ -220,7 +220,7 @@ public class IterationReviewCommands {
             applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, null)),
-                    "The record was read from the catalog again.");
+                    null);
             states.recompute(dsl, documentId);
         }
     }
@@ -282,7 +282,7 @@ public class IterationReviewCommands {
         RecheckAnswer answer = applyRecheck(caller, current, result, EventCode.ITERATION_RECHECKED,
                 Map.of("by", "act", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, caller)),
-                "The record was read from the catalog again.");
+                null);
         states.recompute(dsl, documentId);
         return ActResult.ok(answer.body());
     }
@@ -304,7 +304,7 @@ public class IterationReviewCommands {
             applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, null)),
-                    "The record was read from the catalog again.");
+                    null);
             states.recompute(dsl, documentId);
         }
     }

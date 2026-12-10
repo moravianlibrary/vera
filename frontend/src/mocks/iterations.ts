@@ -330,7 +330,7 @@ export function recheckIteration(
     value: applyRecheck(session, iteration, repairedSubjects, {
       code: "iteration.rechecked",
       data: { by: "act", found: iteration.defects.length - gone, gone, changed: [] },
-      reason: { public: null, internal: "The record was read from the catalog again." },
+      reason: { public: null, internal: null },
     }),
   };
 }
