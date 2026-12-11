@@ -13,7 +13,7 @@ import {
 } from "@vera/contract/documents";
 import { setupServer } from "msw/node";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
-import { findDocument, listDocuments } from "@/api/documents";
+import { findDocument, listDocuments, startBulkRecheck } from "@/api/documents";
 import type { MockUserProfile } from "@/config/env";
 import { database } from "@/mocks/database";
 import { createHandlers } from "@/mocks/handlers";
@@ -532,5 +532,14 @@ describe("document search params", () => {
       ),
     ).toBe(true);
     expect(isSameDocumentQuery({ priorities: ["Urgent"] }, {})).toBe(false);
+  });
+});
+
+describe("startBulkRecheck", () => {
+  it("posts to the bulk recheck route under the API base, once", async () => {
+    // The mock answers only the exact route, so a doubled /api prefix fails here.
+    signInAs("admin");
+    const result = await startBulkRecheck([], "");
+    expect(result).toBeDefined();
   });
 });

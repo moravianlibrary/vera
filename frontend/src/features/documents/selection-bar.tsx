@@ -28,6 +28,7 @@ import { ListIntakeItems } from "@/features/documents/list-intake-actions";
 import { ExportActions, ExportSubmenu } from "@/features/exports/export-actions";
 import type { BulkPropertyEntryState } from "@/features/properties/bulk-property-entry";
 import { propertyNameOf } from "@/features/properties/property-names";
+import { useOpenRunOverlay } from "@/features/tasks/run-overlay-link";
 import { taskInvalidations } from "@/features/tasks/use-tasks-query";
 import type { Refusal } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
@@ -53,6 +54,7 @@ export function SelectionBar({
   const [recheckRefusal, setRecheckRefusal] = useState<Refusal | null>(null);
   const { pickedIds } = bulk;
   const filter = toDocumentSearchParams(query).toString();
+  const openRun = useOpenRunOverlay();
   const recheck = useActionMutation({
     call: () => startBulkRecheck(allMatching ? [] : [...(pickedIds ?? [])], filter),
     invalidates: taskInvalidations,
@@ -176,6 +178,8 @@ export function SelectionBar({
                 setRecheckOpen(false);
                 setRecheckRefusal(null);
                 bulk.stop();
+                // The run is the feedback: it opens over the page, showing its progress.
+                openRun(result.value.runId);
               } else {
                 setRecheckRefusal(result.refusal);
               }
@@ -184,7 +188,7 @@ export function SelectionBar({
         }}
         refusal={recheckRefusal}
       >
-        <p>{t("selection.recheckDescription", { count })}</p>
+        {null}
       </DialogShell>
     </div>
   );

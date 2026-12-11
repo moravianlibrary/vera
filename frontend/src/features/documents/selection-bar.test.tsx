@@ -61,7 +61,7 @@ describe("Documents selection recheck", () => {
       pointerType: "mouse",
     });
     fireEvent.click(await screen.findByRole("menuitem", { name: "Recheck…" }));
-    expect(await screen.findAllByText(/1 documents.*task/i)).toHaveLength(2);
+    expect(await screen.findAllByText(/1 documents.*task/i)).toHaveLength(1);
   });
 
   it("uses all matching count in its confirmation", async () => {
@@ -72,7 +72,7 @@ describe("Documents selection recheck", () => {
       pointerType: "mouse",
     });
     fireEvent.click(await screen.findByRole("menuitem", { name: "Recheck…" }));
-    expect(await screen.findAllByText(/9 documents.*task/i)).toHaveLength(2);
+    expect(await screen.findAllByText(/9 documents.*task/i)).toHaveLength(1);
   });
 
   it("hides recheck when the session lacks its permission", () => {

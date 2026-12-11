@@ -78,5 +78,5 @@ export async function startBulkRecheck(
   ids: readonly string[],
   query: string,
 ): Promise<BulkRecheckResult> {
-  return postJson(`/api${apiRoutes.documentRecheckRun}`, { ids, query }, bulkRecheckResultSchema);
+  return postJson(apiRoutes.documentRecheckRun, { ids, query }, bulkRecheckResultSchema);
 }
