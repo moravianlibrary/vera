@@ -22,13 +22,20 @@ import net.thisptr.jackson.jq.exception.JsonQueryException;
 public final class JqRestriction implements Restriction, ConfigurationCheck {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final Version JQ_VERSION = Version.valueOf("1.6");
+    private static final Scope ROOT_SCOPE = rootScope();
+    private static final int QUERY_CACHE_SIZE = 128;
+    private static final Map<String, JsonQuery> QUERIES = new LinkedHashMap<>(QUERY_CACHE_SIZE, 0.75f, true) {
+        @Override
+        protected boolean removeEldestEntry(Map.Entry<String, JsonQuery> eldest) {
+            return size() > QUERY_CACHE_SIZE;
+        }
+    };
 
     @Override
     public RestrictionCheckAnswer check(PluginContext context, RestrictionCheckInput input) {
         try {
-            Scope scope = Scope.newEmptyScope();
-            BuiltinFunctionLoader.getInstance().loadFunctions(JQ_VERSION, scope);
-            JsonQuery query = JsonQuery.compile(context.configuration().get("condition"), JQ_VERSION);
+            Scope scope = Scope.newChildScope(ROOT_SCOPE);
+            JsonQuery query = query(context.configuration().get("condition"));
             List<JsonNode> results = new ArrayList<>();
             query.apply(scope, jsonInput(input), results::add);
             if (results.stream().noneMatch(value -> value.isBoolean() && value.booleanValue())) {
@@ -45,12 +52,27 @@ public final class JqRestriction implements Restriction, ConfigurationCheck {
     @Override
     public List<ConfigurationError> check(Map<String, String> configuration) {
         try {
-            JsonQuery.compile(configuration.get("condition"), JQ_VERSION);
+            query(configuration.get("condition"));
             return List.of();
         } catch (JsonQueryException | IllegalArgumentException | NullPointerException exception) {
             return List.of(new ConfigurationError("condition", Map.of(
                     "en", "Not a jq expression VERA can read", "cs", "Tomuto výrazu jq VERA nerozumí")));
         }
+    }
+
+    private static synchronized JsonQuery query(String expression) throws JsonQueryException {
+        JsonQuery compiled = QUERIES.get(expression);
+        if (compiled == null) {
+            compiled = JsonQuery.compile(expression, JQ_VERSION);
+            QUERIES.put(expression, compiled);
+        }
+        return compiled;
+    }
+
+    private static Scope rootScope() {
+        Scope scope = Scope.newEmptyScope();
+        BuiltinFunctionLoader.getInstance().loadFunctions(JQ_VERSION, scope);
+        return scope;
     }
 
     private JsonNode jsonInput(RestrictionCheckInput input) {
