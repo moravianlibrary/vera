@@ -88,7 +88,9 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                             row.get(DOCUMENTS.TITLE), row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK)));
             RunKind.Context context = new RunKind.Context(runId, offset, null, null, "recheck", coreName,
                     null, targets, List.of());
-            return new Chunk(runId, offset, kind, context, kind.call(context), false, false);
+            return runBatch(job, runId, offset, "recheck", targets.size(),
+                    () -> new Chunk(runId, offset, kind, context, kind.call(context), false, false,
+                            null, null, null));
         }
         if (instanceId == null && "VERA".equals(coreName)) {
             RunKind kind = findKind("Custody", coreName);
