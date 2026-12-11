@@ -8,53 +8,45 @@ All notable changes to this project are documented here.
 
 - An RDCZ registry plugin: VERA checks the Czech digitization registry (Registr digitalizace) by
   ČNB, ISBN/ISSN and barcode, and MZK's installation enables it.
-
-### Fixed
-
-- MarcComparator's poor-match setting uses the service's Poor and Moderate quality bands, its
-  validator rule code matches the service, and informational AdditionalInfo results no longer
-  hold documents in Validations. Validator defects can link to the comparator record, and
-  administrators can choose which validators to include.
-
-- Documents can be rechecked in bulk as a cancellable task, using complete held catalog mirror records when available. Existing Aleph mirrors fill page counts as records change or after a reset.
-
-### Fixed
-
-- Record links from VuFind resolve with their source prefix; the proposal dialog opens the MZK
-  catalog home, and both shipped MZK Aleph instances link to VuFind records.
-- The catalog ID in a document opens its record in the catalog; links to the catalog follow the catalog's own address.
-
-### Fixed
-
-- Long plugin runs now record each item batch as its own trace, linked to the run span.
-
-- A document that was already in a watchlist is no longer announced as new when it changes.
-- Watchlist matching resolves recipients in bulk and writes membership transitions in batches.
-
-- Run items can be downloaded as a complete CSV in the selected tab, with document catalog IDs,
-  units, titles, outcomes and links.
-
-### Fixed
-
-- Run items name their document by catalog ID and unit, link to it, and keep the title beside it.
-
-- MZK's Aleph holdings expose 996 $p notes as the staff-only *Holding note* property, and the shipped jq restriction forbids records marked *nelze digi*.
-
+- A jq restriction plugin with a text for askers and one for staff; MZK's Aleph holdings expose
+  996 $p notes as the staff-only *Holding note* property, and MZK's installation forbids holdings
+  marked *nelze digi*.
 - Kramerius PID and viewer links, and a publication detector that adds links to digitized MZK
-  documents; MZK's installation includes both plugins and a paused nightly schedule.
-
-- Catalog mirrors retain source records; catalog adapters can re-read the mirror offline after
-  changing extraction logic.
-- Documents can be filtered by catalog record state, and gone or replaced records are validation defects.
-
-### Fixed
-
-- Records removed from a catalog without a trace are found by checking held records; an Aleph OAI
-  error no longer marks a document's record gone.
+  documents; MZK's installation includes both, with the nightly schedule paused.
+- Documents can be rechecked in bulk, as a cancellable task that reads complete mirror records when
+  it can.
+- The catalog mirror keeps each record's source (MARCXML for Aleph); *Re-read the mirror* applies a
+  changed extraction without fetching the catalog again.
+- A run's items can be downloaded as CSV, with catalog IDs, units, titles, outcomes and links.
+- Documents can be filtered by the state of their catalog record, and a record gone from the catalog
+  or replaced in it is a validation defect.
+- A document's catalog ID opens its record in the catalog, with a link to its MARC view beside it;
+  catalog adapters take record and MARC address templates.
+- MarcComparator defects link to the comparator's record, and administrators choose which of its
+  validators count.
 
 ### Changed
 
-- Successful live catalog reads refresh the matching mirror row without advancing its sync cursor.
+- A live catalog read (ingest, recheck, relink) refreshes the record's mirror row, source included,
+  without moving the sync's cursor; ingest no longer needs the record to be in the mirror.
+- Watchlist matching resolves recipients in bulk, once per access group rather than per user.
+- A long run's batches are their own traces, linked to the run's.
+
+### Fixed
+
+- A document already in a watchlist is no longer announced as new when it changes.
+- MarcComparator's poor-match setting uses the service's quality bands, its rule codes match the
+  service, and informational results no longer hold documents in Validations.
+- *Record link* reads today's VuFind addresses, and the proposal dialog opens the catalog's home.
+- Run items name their document by catalog ID and unit, and link to it.
+- Records removed from a catalog without a trace are found by the check of held records, and a
+  catalog error no longer marks a document's record as gone.
+- Sorting Documents or Requests without grouping no longer fails.
+- A registry badge names the state in the viewer's language; filter counts end at the menu's edge.
+- A request names its batch by number, not by its internal ID.
+- A recheck's history entry no longer carries an English reason.
+- The navigation's scrollbar, the narrow-screen navigation panel and the system announcement page
+  look as intended.
 
 ## [1.0.0-rc8] - 2026-12-10
 
