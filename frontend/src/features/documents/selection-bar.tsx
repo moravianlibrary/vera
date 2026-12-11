@@ -188,7 +188,8 @@ export function SelectionBar({
         }}
         refusal={recheckRefusal}
       >
-        {null}
+        {/* The description is for screen readers only; this is the text people see. */}
+        <p>{t("selection.recheckDescription", { count })}</p>
       </DialogShell>
     </div>
   );
