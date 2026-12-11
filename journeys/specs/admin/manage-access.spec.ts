@@ -36,7 +36,7 @@ journey("admin/manage-access", ({ step, as, api }) => {
     await dialog.getByRole("textbox", { name: "Name", exact: true }).fill("External expert");
     await dialog.getByLabel("Email").fill("expert@example.org");
     await dialog.getByLabel("Username").fill("external.expert");
-    await expect(dialog.getByRole("checkbox", { name: /^reader/ })).toBeChecked();
+    await expect(dialog.getByRole("checkbox", { name: /^Reader/ })).toBeChecked();
     await dialog.getByRole("button", { name: "Create account" }).click();
     await expect(page.getByRole("heading", { name: "External expert", exact: true })).toBeVisible();
   });

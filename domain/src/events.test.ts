@@ -25,10 +25,10 @@ const base = {
 describe("event catalogue and entries (EVENT-catalogue, EVENT-shape)", () => {
   test("has the catalogue destination counts", () => {
     const codes = Object.values(eventCatalogue);
-    expect(codes.filter((flags) => flags.history)).toHaveLength(48);
+    expect(codes.filter((flags) => flags.history)).toHaveLength(50);
     expect(codes.filter((flags) => flags.hook && !flags.history)).toHaveLength(3);
-    expect(codes.filter((flags) => flags.audit && !flags.history)).toHaveLength(58);
-    expect(codes).toHaveLength(109);
+    expect(codes.filter((flags) => flags.audit && !flags.history)).toHaveLength(59);
+    expect(codes).toHaveLength(112);
   });
 
   test("lists only list.started as derived and sends it only to hooks", () => {
