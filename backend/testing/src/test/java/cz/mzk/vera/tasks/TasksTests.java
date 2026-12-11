@@ -359,14 +359,14 @@ class TasksTests {
     }
 
     @Test
-    void syncingDetailShowsTheStoredMirrorTimeAndCountAndOtherKindsHaveNoMirror() throws Exception {
+    void syncingDetailShowsTheStoredMirrorTimeAndOtherKindsHaveNoMirror() throws Exception {
         declareOperation("00000010-0000-7000-8000-000000000001", "sync");
         startPluginRun("00000010-0000-7000-8000-000000000001", "Catalog freshness");
         runOneJob();
         JsonNode index = get("/api/plugins", "00000001-0000-7000-8000-000000000003");
         JsonNode catalog = pluginDetail(index, "00000010-0000-7000-8000-000000000001");
-        assertThat(catalog.path("mirror").path("records").asInt()).isEqualTo(jdbc.queryForObject(
-                "SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001'", Integer.class));
+        // The detail no longer counts the mirror (it read a whole catalog's mirror on every load).
+        assertThat(catalog.path("mirror").has("records")).isFalse();
         assertThat(catalog.path("mirror").path("syncedAt").asString()).isEqualTo("2026-06-25T08:40:00.000Z");
         assertThat(catalog.path("canReset").asBoolean()).isTrue();
         assertThat(pluginDetail(index, "00000010-0000-7000-8000-000000000008").path("mirror").isNull()).isTrue();
@@ -446,9 +446,6 @@ class TasksTests {
                 + "AND operation='sync:held'", Integer.class)).isZero();
         assertThat(jdbc.queryForObject("SELECT type FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
                 + "AND catalog_id='MZK01-001277001'", String.class)).isEqualTo("Periodical");
-        assertThat(pluginDetail(get("/api/plugins", "00000001-0000-7000-8000-000000000003"), "00000010-0000-7000-8000-000000000001").path("mirror").path("records").asInt())
-                .isEqualTo(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id='00000010-0000-7000-8000-000000000001' "
-                        + "AND dropped_at IS NULL", Integer.class));
     }
 
     @Test
