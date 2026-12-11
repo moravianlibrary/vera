@@ -2981,7 +2981,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -8425,7 +8427,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -17328,7 +17332,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -22705,7 +22711,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -28749,7 +28757,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -34272,7 +34282,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -39656,7 +39668,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -44997,7 +45011,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -54723,7 +54739,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -60816,7 +60834,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],
@@ -66269,7 +66289,9 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
+                  "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
                   "protocol": "REST",
+                  "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
                 },
                 "secretsSet": [],

@@ -20,6 +20,7 @@ import type { Audience, DocumentRecord } from "@vera/domain/documents";
 import type { Document, Session } from "@vera/domain/entities";
 import type { PropertyValues } from "@vera/domain/properties";
 import { mockStore } from "@/mocks/database";
+import { withCatalogUrls } from "@/mocks/fixtures/catalog";
 
 export function queryDocuments(
   session: Session,
@@ -29,7 +30,22 @@ export function queryDocuments(
   requestedAudience?: Audience,
   sort = requestedAudience === "public" ? "latest" : "urgent",
 ): DocumentPage {
-  return queryQueryDocuments(mockStore(), session, query, slice, grouping, requestedAudience, sort);
+  const page = queryQueryDocuments(
+    mockStore(),
+    session,
+    query,
+    slice,
+    grouping,
+    requestedAudience,
+    sort,
+  );
+  return {
+    ...page,
+    items: page.items.map((record) => ({
+      ...record,
+      document: withCatalogUrls(record.document),
+    })),
+  };
 }
 
 export function findDocumentDetail(
@@ -37,7 +53,16 @@ export function findDocumentDetail(
   documentId: string,
   requestedAudience?: Audience,
 ): DocumentDetail | null {
-  return queryFindDocumentDetail(mockStore(), session, documentId, requestedAudience);
+  const detail = queryFindDocumentDetail(mockStore(), session, documentId, requestedAudience);
+  return detail === null
+    ? null
+    : {
+        ...detail,
+        record: {
+          ...detail.record,
+          document: withCatalogUrls(detail.record.document),
+        },
+      };
 }
 
 export function audienceOf(session: Session): Audience {
@@ -45,7 +70,8 @@ export function audienceOf(session: Session): Audience {
 }
 
 export function recordOf(document: Document): DocumentRecord {
-  return queryRecordOf(mockStore(), document);
+  const record = queryRecordOf(mockStore(), document);
+  return { ...record, document: withCatalogUrls(record.document) };
 }
 
 export function publicPropertiesOf(properties: readonly PropertyValues[]): PropertyValues[] {

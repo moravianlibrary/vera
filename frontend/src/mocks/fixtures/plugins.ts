@@ -987,7 +987,14 @@ export const pluginInstances: readonly StoredPluginInstance[] = [
     id: "00000010-0000-7000-8000-000000000001",
     name: "MZK Aleph",
     implementationId: "cz.mzk.vera.aleph-catalog-adapter",
-    configuration: { base_url: "aleph.mzk.cz", protocol: "REST", timeout: "30s" },
+    configuration: {
+      base_url: "aleph.mzk.cz",
+      marc_url:
+        "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+      protocol: "REST",
+      record_url: "https://vufind.mzk.cz/Record/{catalogId}",
+      timeout: "30s",
+    },
     triggers: ["OnDemand"],
     createdAt: "2026-01-15",
     lastRunAt: null,

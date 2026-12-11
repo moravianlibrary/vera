@@ -2547,8 +2547,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -2618,7 +2616,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -2687,8 +2687,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -2752,7 +2750,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -2839,8 +2839,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -2890,7 +2888,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -2980,8 +2980,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3031,7 +3029,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -3117,8 +3117,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3168,7 +3166,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -3243,8 +3243,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3294,7 +3292,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -3370,8 +3370,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3421,7 +3419,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -3480,8 +3480,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3531,7 +3529,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -3590,8 +3590,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3641,7 +3639,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -3700,8 +3700,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3751,7 +3749,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -3810,8 +3810,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -3861,7 +3859,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null
@@ -5681,8 +5681,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -5752,7 +5750,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -5821,8 +5821,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5886,7 +5884,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -5973,8 +5973,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6024,7 +6022,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -6114,8 +6114,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6165,7 +6163,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -6251,8 +6251,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6302,7 +6300,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -6377,8 +6377,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6428,7 +6426,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -6504,8 +6504,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6555,7 +6553,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -6614,8 +6614,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6665,7 +6663,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -6724,8 +6724,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6775,7 +6773,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -6834,8 +6834,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6885,7 +6883,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -6944,8 +6944,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6995,7 +6993,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null
@@ -7478,8 +7478,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -7549,7 +7547,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -7618,8 +7618,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -7683,7 +7681,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -7770,8 +7770,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -7821,7 +7819,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -7911,8 +7911,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -7962,7 +7960,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -8048,8 +8048,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8099,7 +8097,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -8174,8 +8174,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8225,7 +8223,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -8301,8 +8301,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8352,7 +8350,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -8411,8 +8411,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8462,7 +8460,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -8521,8 +8521,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8572,7 +8570,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -8631,8 +8631,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8682,7 +8680,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -8741,8 +8741,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -8792,7 +8790,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null
@@ -9792,8 +9792,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -9863,7 +9861,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -9932,8 +9932,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -9997,7 +9995,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -10084,8 +10084,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10135,7 +10133,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -10225,8 +10225,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10276,7 +10274,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -10362,8 +10362,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10413,7 +10411,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -10488,8 +10488,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10539,7 +10537,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -10615,8 +10615,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10666,7 +10664,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -10725,8 +10725,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10776,7 +10774,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -10835,8 +10835,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10886,7 +10884,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -10945,8 +10945,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -10996,7 +10994,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -11055,8 +11055,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -11106,7 +11104,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null
@@ -11652,8 +11652,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -11723,7 +11721,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -11792,8 +11792,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -11857,7 +11855,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -11944,8 +11944,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -11995,7 +11993,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -12085,8 +12085,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12136,7 +12134,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -12222,8 +12222,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12273,7 +12271,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -12348,8 +12348,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12399,7 +12397,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -12475,8 +12475,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12526,7 +12524,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -12585,8 +12585,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12636,7 +12634,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -12695,8 +12695,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12746,7 +12744,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -12805,8 +12805,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12856,7 +12854,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -12915,8 +12915,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -12966,7 +12964,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null
@@ -13953,8 +13953,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -14024,7 +14022,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "pages": 2847,
                 "listName": "Moravica — June"
@@ -14093,8 +14093,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14158,7 +14156,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001198432",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001198432&local_base=MZK01&format=999"
                 },
                 "pages": 456,
                 "listName": "Regional weeklies"
@@ -14245,8 +14245,6 @@
                       "error": "gateway timeout"
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14296,7 +14294,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001452200",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001452200&local_base=MZK01&format=999"
                 },
                 "pages": 780,
                 "listName": "Periodika — summer run"
@@ -14386,8 +14386,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14437,7 +14435,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001388120",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001388120&local_base=MZK01&format=999"
                 },
                 "pages": 1980,
                 "listName": null
@@ -14523,8 +14523,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14574,7 +14572,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001290877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001290877&local_base=MZK01&format=999"
                 },
                 "pages": 3140,
                 "listName": null
@@ -14649,8 +14649,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14700,7 +14698,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001355400",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001355400&local_base=MZK01&format=999"
                 },
                 "pages": 1250,
                 "listName": null
@@ -14776,8 +14776,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14827,7 +14825,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001250008",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001250008&local_base=MZK01&format=999"
                 },
                 "pages": 1310,
                 "listName": "Periodika — summer run"
@@ -14886,8 +14886,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -14937,7 +14935,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001301550",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001301550&local_base=MZK01&format=999"
                 },
                 "pages": 960,
                 "listName": "Periodika — summer run"
@@ -14996,8 +14996,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -15047,7 +15045,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001420871",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001420871&local_base=MZK01&format=999"
                 },
                 "pages": 402,
                 "listName": "Periodika — summer run"
@@ -15106,8 +15106,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -15157,7 +15155,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001298430",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001298430&local_base=MZK01&format=999"
                 },
                 "pages": 1080,
                 "listName": null
@@ -15216,8 +15216,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -15267,7 +15265,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "pages": 1620,
                 "listName": null

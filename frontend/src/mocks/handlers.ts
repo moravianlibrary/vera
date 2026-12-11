@@ -184,6 +184,7 @@ import type { StoredWatchlist } from "@/mocks/database";
 import { database, mockStore } from "@/mocks/database";
 import { findDocumentDetail, queryDocuments } from "@/mocks/documents";
 import { fileOf, startExport } from "@/mocks/exports";
+import { withCatalogUrls } from "@/mocks/fixtures/catalog";
 import {
   canReadHooks,
   createHook,
@@ -922,7 +923,7 @@ export function createHandlers(profile: MockUserProfile) {
           .join(","),
         ...rows,
       ].join("\r\n");
-      return new HttpResponse(`\uFEFF${csv}`, {
+      return new HttpResponse(`\uFEFF${csv}\r\n`, {
         headers: {
           "Content-Type": "text/csv; charset=UTF-8",
           "Content-Disposition": `attachment; filename="${detail.run.number}-${language === "cs" ? "polozky" : "items"}.csv"`,
@@ -2056,17 +2057,25 @@ export function createHandlers(profile: MockUserProfile) {
       }
 
       const params = new URL(request.url).searchParams;
-      return HttpResponse.json(
-        queryRequests(
-          mockStore(),
-          mockRequestPlugins,
-          session,
-          parseRequestSearchParams(params),
-          parseRequestSliceParams(params),
-          parseRequestGrouping(params),
-          params.get("sort") ?? "oldest",
-        ),
+      const page = queryRequests(
+        mockStore(),
+        mockRequestPlugins,
+        session,
+        parseRequestSearchParams(params),
+        parseRequestSliceParams(params),
+        parseRequestGrouping(params),
+        params.get("sort") ?? "oldest",
       );
+      return HttpResponse.json({
+        ...page,
+        items: page.items.map((row) => ({
+          ...row,
+          record: {
+            ...row.record,
+            document: withCatalogUrls(row.record.document),
+          },
+        })),
+      });
     }),
 
     http.post(
@@ -2102,7 +2111,16 @@ export function createHandlers(profile: MockUserProfile) {
         return problemResponse({ status: 404, message: "Request not found" });
       }
 
-      return HttpResponse.json(detail);
+      return HttpResponse.json({
+        ...detail,
+        row: {
+          ...detail.row,
+          record: {
+            ...detail.row.record,
+            document: withCatalogUrls(detail.row.record.document),
+          },
+        },
+      });
     }),
 
     http.post(route(`${apiRoutes.requests}/:documentId/approve`), async ({ params, request }) => {

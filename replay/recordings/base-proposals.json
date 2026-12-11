@@ -2452,8 +2452,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -2503,7 +2501,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -2572,8 +2572,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -2623,7 +2621,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -2731,8 +2731,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556213",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556213&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -2782,7 +2780,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556213",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556213&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -2850,8 +2850,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -2901,7 +2899,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -2978,8 +2978,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3029,7 +3027,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3098,8 +3098,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3149,7 +3147,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3218,8 +3218,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3269,7 +3267,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3347,8 +3347,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3398,7 +3396,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3448,8 +3448,6 @@
                     "shelfMark": "MP1-0871",
                     "pageSources": [],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3499,7 +3497,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3581,7 +3581,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3649,8 +3651,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3700,7 +3700,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3768,8 +3770,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3819,7 +3819,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3868,8 +3870,6 @@
                     "shelfMark": "ST1-0789",
                     "pageSources": [],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -3919,7 +3919,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -3973,8 +3975,6 @@
                       }
                     ],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK05-000011204",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000011204&local_base=MZK05&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -4024,7 +4024,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK05-000011204",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000011204&local_base=MZK05&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -4088,8 +4090,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -4139,7 +4139,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -4390,7 +4392,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -4494,8 +4498,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -4529,7 +4531,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                 },
                 "iterations": [
                   {
@@ -4635,7 +4639,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -4687,8 +4693,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -4722,7 +4726,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -4779,8 +4785,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -4814,7 +4818,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -4856,8 +4862,6 @@
                   "shelfMark": "MP1-0871",
                   "pageSources": [],
                   "registryRecords": [],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -4891,7 +4895,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -4953,8 +4959,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -4988,7 +4992,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -5040,8 +5046,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5075,7 +5079,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -5144,8 +5150,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5193,7 +5197,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                 },
                 "iterations": [
                   {
@@ -5289,8 +5295,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000445012",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000445012&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5338,7 +5342,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000445012",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000445012&local_base=MZK03&format=999"
                 },
                 "iterations": [
                   {
@@ -5420,8 +5426,6 @@
                   "shelfMark": "MB3-0612",
                   "pageSources": [],
                   "registryRecords": [],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000601877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000601877&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5455,7 +5459,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000601877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000601877&local_base=MZK03&format=999"
                 },
                 "iterations": [
                   {
@@ -5518,8 +5524,6 @@
                   "shelfMark": "ST1-0789",
                   "pageSources": [],
                   "registryRecords": [],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5553,7 +5557,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                 },
                 "iterations": [],
                 "requests": [
@@ -5602,8 +5608,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000112877",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000112877&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5651,7 +5655,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000112877",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000112877&local_base=MZK03&format=999"
                 },
                 "iterations": [
                   {
@@ -5727,8 +5733,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000284560",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000284560&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5776,7 +5780,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000284560",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000284560&local_base=MZK03&format=999"
                 },
                 "iterations": [
                   {
@@ -5852,8 +5858,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000301144",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000301144&local_base=MZK03&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -5901,7 +5905,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000301144",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000301144&local_base=MZK03&format=999"
                 },
                 "iterations": [
                   {
@@ -5989,8 +5995,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999",
                   "properties": [
                     {
                       "key": "title",
@@ -6024,7 +6028,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001180225",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001180225&local_base=MZK01&format=999"
                 },
                 "iterations": [
                   {
@@ -6120,8 +6126,6 @@
                       "error": null
                     }
                   ],
-                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
-                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999",
                   "catalogState": {
                     "kind": "replaced",
                     "catalogId": "MZK01-001502234",
@@ -6175,7 +6179,9 @@
                         }
                       ]
                     }
-                  ]
+                  ],
+                  "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001284756",
+                  "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999"
                 },
                 "iterations": [
                   {
@@ -6454,7 +6460,9 @@
                       }
                     ]
                   }
-                ]
+                ],
+                "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
               },
               "iterations": [
                 {
@@ -6667,8 +6675,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -6718,7 +6724,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001640055",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001640055&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -6787,8 +6795,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -6838,7 +6844,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001622010",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001622010&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -6946,8 +6954,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556213",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556213&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -6997,7 +7003,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556213",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556213&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7065,8 +7073,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7116,7 +7122,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7193,8 +7201,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7244,7 +7250,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7313,8 +7321,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7364,7 +7370,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7433,8 +7441,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7484,7 +7490,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7562,8 +7570,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7613,7 +7619,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000998431",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000998431&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7663,8 +7671,6 @@
                     "shelfMark": "MP1-0871",
                     "pageSources": [],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7714,7 +7720,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000612045",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000612045&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7796,7 +7804,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7864,8 +7874,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -7915,7 +7923,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -7983,8 +7993,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -8034,7 +8042,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-000211870",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000211870&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -8083,8 +8093,6 @@
                     "shelfMark": "ST1-0789",
                     "pageSources": [],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -8134,7 +8142,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001277001",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001277001&local_base=MZK01&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -8188,8 +8198,6 @@
                       }
                     ],
                     "registryRecords": [],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK05-000011204",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000011204&local_base=MZK05&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -8239,7 +8247,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK05-000011204",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000011204&local_base=MZK05&format=999"
                   },
                   "iterations": [],
                   "requests": [
@@ -8303,8 +8313,6 @@
                         "error": null
                       }
                     ],
-                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
-                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999",
                     "properties": [
                       {
                         "key": "title",
@@ -8354,7 +8362,9 @@
                           }
                         ]
                       }
-                    ]
+                    ],
+                    "catalogUrl": "https://vufind.mzk.cz/Record/MZK03-000556300",
+                    "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=000556300&local_base=MZK03&format=999"
                   },
                   "iterations": [],
                   "requests": [

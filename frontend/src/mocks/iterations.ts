@@ -318,19 +318,56 @@ export function recheckIteration(
   }
 
   const { iteration, document } = found.value;
+  const catalogWasNotFound = document.id === "00000016-0000-7000-8000-000000000010";
   // DOC-property-predefined: the mock's catalog reads back what VERA holds, read now.
   replaceDocument({
     ...document,
+    ...(catalogWasNotFound
+      ? {
+          catalogState: {
+            kind: "gone" as const,
+            catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, document.catalogId),
+          },
+        }
+      : {}),
     properties: withCatalogReading(document, new Date().toISOString()),
   });
+  const refreshedIteration = catalogWasNotFound
+    ? {
+        ...iteration,
+        defects: [
+          ...iteration.defects,
+          {
+            key: `00000010-0000-7000-8000-000000000001:catalog-record-gone:${document.catalogId}`,
+            instanceId: "00000010-0000-7000-8000-000000000001",
+            ruleCode: "catalog-record-gone",
+            subject: document.catalogId,
+            publicText: {
+              en: "The catalog record is gone",
+              cs: "Záznam zmizel z katalogu",
+            },
+            internalText: {
+              en: "The catalog record is gone",
+              cs: "Záznam zmizel z katalogu",
+            },
+            firstSeenAt: new Date().toISOString(),
+          },
+        ],
+      }
+    : iteration;
   const repairedSubjects = repairedSubjectsOf(document.catalogId);
   const gone = iteration.defects.filter((defect) =>
     repairedSubjects.includes(defect.subject),
   ).length;
   return {
-    value: applyRecheck(session, iteration, repairedSubjects, {
+    value: applyRecheck(session, refreshedIteration, repairedSubjects, {
       code: "iteration.rechecked",
-      data: { by: "act", found: iteration.defects.length - gone, gone, changed: [] },
+      data: {
+        by: "act",
+        found: iteration.defects.length - gone,
+        gone,
+        changed: [],
+      },
       reason: { public: null, internal: null },
     }),
   };

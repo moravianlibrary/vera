@@ -6,6 +6,7 @@
 import type { RegistryAnswer } from "@vera/contract/queries/proposals";
 import type { CatalogBase } from "@vera/contract/queries/ways-in";
 import type { CatalogRecord } from "@vera/domain/catalog";
+import type { Document } from "@vera/domain/entities";
 
 // The catalog each Aleph the mock knows stands for: the base its record IDs start with, and where
 // a person finds a record in it.
@@ -181,4 +182,12 @@ export function catalogTemplateUrl(template: string, catalogId: string): string 
   return template.replace(/\{(catalogId|base|number)\}/g, (_match, key: keyof typeof values) =>
     encodeURIComponent(values[key]),
   );
+}
+
+export function withCatalogUrls(document: Document): Document {
+  return {
+    ...document,
+    catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, document.catalogId),
+    catalogMarcUrl: catalogTemplateUrl(catalogAdapter.marcUrl, document.catalogId),
+  };
 }
