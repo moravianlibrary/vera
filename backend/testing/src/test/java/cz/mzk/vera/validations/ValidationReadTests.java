@@ -29,6 +29,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
@@ -72,7 +73,13 @@ class ValidationReadTests {
             String path = call.path("path").asString();
             String userId = call.path("as").asString();
             String cookie = cookies.computeIfAbsent(userId, this::session);
-            var response = client.get().uri(URI.create(path)).header("Cookie", cookie).exchange();
+            // The reads scenario also holds refused acts (a bulk recheck without the permission).
+            var request = client.method(HttpMethod.valueOf(call.path("method").asString("GET")))
+                    .uri(URI.create(path)).header("Cookie", cookie);
+            if (call.has("requestBody")) {
+                request.contentType(MediaType.APPLICATION_JSON).body(call.path("requestBody").toString());
+            }
+            var response = request.exchange();
             var result = response.returnResult(String.class);
             assertThat(result.getStatus().value()).isEqualTo(call.path("status").asInt());
             String body = result.getResponseBody();

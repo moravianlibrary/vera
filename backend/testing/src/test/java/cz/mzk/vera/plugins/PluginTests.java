@@ -153,7 +153,6 @@ class PluginTests {
 
     @Test
     void triesRestrictionDraftAgainstDocumentAndReturnsBothTexts() throws Exception {
-        addRestrictionImplementationFixture();
         JsonNode match = tryRestriction(".document.type == \"Periodical\"", "00000016-0000-7000-8000-000000000001");
         assertThat(match.path("result").asString()).as(match.path("detail").asString()).isEqualTo("match");
         assertThat(match.path("publicText").path("en").asString()).isEqualTo("Ask the library");
@@ -213,18 +212,6 @@ class PluginTests {
                         "documentId", documentId))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
         return mapper.readTree(response);
-    }
-
-    private void addRestrictionImplementationFixture() {
-        dsl.insertInto(PLUGIN_IMPLEMENTATIONS)
-                .set(PLUGIN_IMPLEMENTATIONS.ID, "cz.mzk.vera.jq-restriction")
-                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, "cz.mzk.vera.jq-restriction")
-                .set(PLUGIN_IMPLEMENTATIONS.NAME, "JqRestriction")
-                .set(PLUGIN_IMPLEMENTATIONS.KIND, "Restriction")
-                .set(PLUGIN_IMPLEMENTATIONS.DESCRIPTION, "Evaluates a jq restriction condition.")
-                .set(PLUGIN_IMPLEMENTATIONS.VERSIONS, JSONB.valueOf("[]"))
-                .set(PLUGIN_IMPLEMENTATIONS.POSITION, 999)
-                .execute();
     }
 
     private void refusesConfiguration(String id, Map<String, String> configuration, Object settings) {

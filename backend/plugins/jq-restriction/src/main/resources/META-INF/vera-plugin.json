@@ -34,8 +34,8 @@
       "isRequired": false,
       "label": { "en": "Text for askers (Czech)", "cs": "Text pro žadatele (česky)" },
       "help": {
-        "en": "Shown to askers when this restriction matches.",
-        "cs": "Zobrazí se žadatelům při shodě omezení."
+        "en": "Shown in Czech to askers when this restriction matches.",
+        "cs": "Zobrazí se žadatelům česky, když omezení platí."
       }
     },
     {
@@ -45,8 +45,8 @@
       "isRequired": false,
       "label": { "en": "Text for askers (English)", "cs": "Text pro žadatele (anglicky)" },
       "help": {
-        "en": "Shown to askers when this restriction matches.",
-        "cs": "Zobrazí se žadatelům při shodě omezení."
+        "en": "Shown in English to askers when this restriction matches.",
+        "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
       }
     },
     {
@@ -55,7 +55,7 @@
       "isSecret": false,
       "isRequired": true,
       "label": { "en": "Text for curators (Czech)", "cs": "Text pro kurátory (česky)" },
-      "help": { "en": "Staff-only reason for this restriction.", "cs": "Interní důvod omezení." }
+      "help": { "en": "Staff-only reason for this restriction, in Czech.", "cs": "Důvod omezení jen pro pracovníky, česky." }
     },
     {
       "key": "internal_text_en",
@@ -63,7 +63,7 @@
       "isSecret": false,
       "isRequired": true,
       "label": { "en": "Text for curators (English)", "cs": "Text pro kurátory (anglicky)" },
-      "help": { "en": "Staff-only reason for this restriction.", "cs": "Interní důvod omezení." }
+      "help": { "en": "Staff-only reason for this restriction, in English.", "cs": "Důvod omezení jen pro pracovníky, anglicky." }
     },
     {
       "key": "rule",

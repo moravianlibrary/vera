@@ -1687,8 +1687,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -1701,8 +1701,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -1715,8 +1715,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -1729,8 +1729,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -7133,8 +7133,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -7147,8 +7147,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -7161,8 +7161,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -7175,8 +7175,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -16038,8 +16038,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -16052,8 +16052,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -16066,8 +16066,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -16080,8 +16080,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -21417,8 +21417,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -21431,8 +21431,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -21445,8 +21445,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -21459,8 +21459,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -27463,8 +27463,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -27477,8 +27477,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -27491,8 +27491,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -27505,8 +27505,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -32988,8 +32988,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -33002,8 +33002,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -33016,8 +33016,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -33030,8 +33030,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -38374,8 +38374,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -38388,8 +38388,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -38402,8 +38402,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -38416,8 +38416,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -43717,8 +43717,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -43731,8 +43731,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -43745,8 +43745,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -43759,8 +43759,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -53445,8 +53445,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -53459,8 +53459,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -53473,8 +53473,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -53487,8 +53487,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -59540,8 +59540,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -59554,8 +59554,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -59568,8 +59568,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -59582,8 +59582,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -64995,8 +64995,8 @@
                           "cs": "Text pro žadatele (česky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in Czech to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům česky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -65009,8 +65009,8 @@
                           "cs": "Text pro žadatele (anglicky)"
                         },
                         "help": {
-                          "en": "Shown to askers when this restriction matches.",
-                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                          "en": "Shown in English to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům anglicky, když omezení platí."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -65023,8 +65023,8 @@
                           "cs": "Text pro kurátory (česky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in Czech.",
+                          "cs": "Důvod omezení jen pro pracovníky, česky."
                         },
                         "type": "text",
                         "isSecret": false,
@@ -65037,8 +65037,8 @@
                           "cs": "Text pro kurátory (anglicky)"
                         },
                         "help": {
-                          "en": "Staff-only reason for this restriction.",
-                          "cs": "Interní důvod omezení."
+                          "en": "Staff-only reason for this restriction, in English.",
+                          "cs": "Důvod omezení jen pro pracovníky, anglicky."
                         },
                         "type": "text",
                         "isSecret": false,
