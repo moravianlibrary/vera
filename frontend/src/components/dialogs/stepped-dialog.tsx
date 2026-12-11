@@ -25,7 +25,7 @@ interface SteppedDialogProps<State> {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   width?: "regular" | "wide";
   steps: readonly DialogStep<State>[];
   initialState: State;

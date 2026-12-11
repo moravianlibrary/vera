@@ -372,7 +372,6 @@ export function PauseScheduleDialog({
       isOpen={isOpen}
       onClose={onClose}
       title={t("scheduleDialogs.pauseTitle", { name: schedule.name })}
-      description={t("scheduleDialogs.pauseDescription")}
       fields={<p className="text-sm">{t("scheduleDialogs.pauseConsequence")}</p>}
       internalNote={{
         label: t("scheduleDialogs.why"),

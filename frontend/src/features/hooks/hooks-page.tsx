@@ -383,7 +383,6 @@ export function HooksPage() {
           isOpen
           onClose={() => setPauseTarget(null)}
           title={t("hooksPage.pauseTitle", { name: pauseTarget.name })}
-          description={t("hooksPage.pauseDescription")}
           isDirty={pauseReason.trim() !== ""}
           refusal={pauseRefusal}
           primary={{

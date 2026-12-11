@@ -22,7 +22,7 @@ interface ConsequenceDialogProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   // From the server's dry run; undefined while it answers.
   consequences: readonly Consequence[] | undefined;
   // "Delete list".

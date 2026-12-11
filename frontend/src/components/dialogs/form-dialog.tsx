@@ -22,7 +22,7 @@ interface FormDialogProps<Values extends FieldValues> {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   schema: z.ZodType<Values, Values>;
   defaultValues: DefaultValues<Values>;
   render: (form: UseFormReturn<Values>) => ReactNode;

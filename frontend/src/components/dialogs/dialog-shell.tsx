@@ -58,8 +58,8 @@ export interface DialogShellProps {
   onClose: () => void;
   // "Delete Moravica 2026?", "Decline Národní listy".
   title: ReactNode;
-  // What it acts on, for assistive technology when the body does not say it first.
-  description: string;
+  // What it acts on, shown beneath the title.
+  description?: string;
   width?: "regular" | "wide";
   // While true, closing asks "Discard changes?" first.
   isDirty?: boolean;
@@ -73,7 +73,7 @@ export interface DialogShellProps {
   // Back to the step before.
   onBack?: () => void;
   refusal?: Refusal | null;
-  children: ReactNode;
+  children?: ReactNode;
 }
 
 const widthClasses = { regular: "sm:max-w-xl", wide: "sm:max-w-4xl" } as const;
@@ -122,10 +122,13 @@ export function DialogShell({
               : cn("top-[8vh] max-h-[84vh] translate-y-0 rounded-xl", widthClasses[width]),
           )}
           showCloseButton={isPhone}
+          {...(description === undefined ? { "aria-describedby": undefined } : {})}
         >
           <DialogHeader className="border-b px-6 py-4 text-left">
             <DialogTitle className="pr-8 leading-snug">{title}</DialogTitle>
-            <DialogDescription className="sr-only">{description}</DialogDescription>
+            {description !== undefined && (
+              <DialogDescription className="text-xs">{description}</DialogDescription>
+            )}
             {head}
           </DialogHeader>
 

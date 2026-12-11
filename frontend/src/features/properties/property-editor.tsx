@@ -173,7 +173,6 @@ export function PropertyEditor({
       isOpen
       onClose={onClose}
       title={isNew ? t("editor.new") : t("editor.edit", { name: propertyNameOf(definition) })}
-      description={t("editor.description")}
       width="wide"
       isDirty
       refusal={refusal}

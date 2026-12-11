@@ -22,7 +22,7 @@ export interface SetEditorDialogProps<Entry> {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   // Wide for a long set read in columns: the role editor's permissions.
   width?: "regular" | "wide";
   // As stored; the editor starts from them.

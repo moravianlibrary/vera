@@ -30,7 +30,7 @@ interface ReasonDialogProps {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   // Absent where nobody outside staff reads the result (pausing a schedule).
   publicText?: ReasonText;
   internalNote?: ReasonText;

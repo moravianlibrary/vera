@@ -95,7 +95,6 @@ export function RenameSharedWatchlistDialog({ onClose, watchlist, onDone }: Watc
       isOpen
       onClose={onClose}
       title={t("watchlist.renameTitle", { name: watchlist.name })}
-      description={t("watchlist.renameDescription")}
       schema={nameSchema}
       defaultValues={{ names: watchlist.names }}
       submitLabel={t("watchlist.rename")}

@@ -24,7 +24,7 @@ interface PickerDialogProps<Item> {
   isOpen: boolean;
   onClose: () => void;
   title: string;
-  description: string;
+  description?: string;
   sections: readonly PickerSection<Item>[];
   // Unique across the sections.
   itemId: (item: Item) => string;
