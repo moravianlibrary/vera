@@ -128,7 +128,13 @@ export function Sidebar({
         </button>
       )}
 
-      <nav className="sidebar-scroll flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2">
+      <nav
+        className={cn(
+          "sidebar-scroll flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2",
+          // The rail is too narrow to keep room for a scrollbar: it would push the items off centre.
+          !isExpanded && "[scrollbar-gutter:auto]",
+        )}
+      >
         {entries.map((entry) => {
           const badgeCount = changedByView.get(entry.id) ?? 0;
           return (
