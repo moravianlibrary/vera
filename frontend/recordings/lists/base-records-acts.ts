@@ -74,6 +74,13 @@ export default {
           path: "/api/documents/00000016-0000-7000-8000-000000009999",
           compare: "code",
         },
+        {
+          as: "no-access",
+          method: "POST",
+          path: "/api/documents/recheck-run",
+          requestBody: { ids: [], query: "" },
+          compare: "code",
+        },
       ],
     },
     {

@@ -764,6 +764,33 @@ export function runInstanceNow(session: Session, instanceId: string): Outcome<Ru
   return { value: publicRunOf(started, mockNow()) };
 }
 
+export function reparseInstanceMirror(session: Session, instanceId: string): Outcome<Run> {
+  if (!hasPermission(session, "plugin.run")) {
+    return { refusal: { status: 403, message: "You may not run plugins" } };
+  }
+
+  const instance = findLive(instanceId);
+  if (instance === undefined) {
+    return { refusal: noSuchInstance };
+  }
+
+  if (!(versionOf(instance)?.declares.operations ?? []).includes("reparse")) {
+    return {
+      refusal: {
+        status: 422,
+        message: "That catalog cannot re-read its mirror",
+        code: "plugin.not_runnable",
+      },
+    };
+  }
+
+  if (!instance.isEnabled) {
+    return { refusal: { status: 409, message: "It is disabled", code: "plugin.disabled" } };
+  }
+
+  return runInstanceNow(session, instanceId);
+}
+
 // ---------------------------------------------------------------- versions
 
 function newestRunnable(implementation: StoredPluginImplementation): PluginVersion | undefined {

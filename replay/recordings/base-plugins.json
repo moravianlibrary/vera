@@ -2107,8 +2107,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -5431,7 +5431,9 @@
           "status": 200,
           "body": {
             "result": "match",
-            "detail": "preview"
+            "detail": "preview",
+            "publicText": {},
+            "internalText": {}
           },
           "requestBody": {
             "implementationId": "cz.mzk.vera.jq-custody",
@@ -7549,8 +7551,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -14254,53 +14256,13 @@
         {
           "method": "POST",
           "path": "/api/plugin-instances/00000010-0000-7000-8000-000000000001/reparse-mirror",
-          "status": 200,
+          "status": 422,
           "body": {
-            "id": "<U1>",
-            "number": "<T1>",
-            "what": {
-              "kind": "manual",
-              "names": {
-                "cs": "MZK Aleph",
-                "en": "MZK Aleph"
-              }
-            },
-            "source": {
-              "kind": "plugin",
-              "instance": {
-                "id": "00000010-0000-7000-8000-000000000001",
-                "name": "MZK Aleph",
-                "names": {
-                  "cs": "MZK Aleph",
-                  "en": "MZK Aleph"
-                },
-                "plugin": "AlephOaiCatalogAdapter",
-                "kind": "CatalogAdapter",
-                "isEnabled": true
-              }
-            },
-            "trigger": {
-              "kind": "manual",
-              "from": {
-                "entry": "plugins",
-                "path": "/plugins?i=00000010-0000-7000-8000-000000000001"
-              }
-            },
-            "startedBy": "00000001-0000-7000-8000-000000000003",
-            "state": "Running",
-            "startedAt": "<time>",
-            "finishedAt": null,
-            "itemCount": 0,
-            "doneCount": 0,
-            "errorCount": 0,
-            "secondsLeft": null,
-            "changes": null,
-            "mirror": null,
-            "failure": null,
-            "note": null,
-            "cancelledBy": null,
-            "rerunOf": null,
-            "isRerunnable": true
+            "type": "https://vera.mzk.cz/problems/plugin.not_runnable",
+            "title": "Not accepted",
+            "status": 422,
+            "detail": "That catalog cannot re-read its mirror",
+            "code": "plugin.not_runnable"
           },
           "requestBody": {},
           "as": "00000001-0000-7000-8000-000000000003"
@@ -16492,8 +16454,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -21869,8 +21831,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -27913,8 +27875,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -33436,8 +33398,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -38820,8 +38782,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -44161,8 +44123,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -53887,8 +53849,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -59980,8 +59942,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -65433,8 +65395,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                          "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                          "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                         },
                         "isSecret": false,
                         "isRequired": true

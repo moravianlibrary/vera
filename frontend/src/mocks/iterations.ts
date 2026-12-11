@@ -45,6 +45,7 @@ import {
 import { knownCatalogRecords, repairedSubjectsOf } from "@/mocks/catalog";
 import { database } from "@/mocks/database";
 import { audienceOf } from "@/mocks/documents";
+import { catalogAdapter, catalogTemplateUrl } from "@/mocks/fixtures/catalog";
 import { withCatalogReading } from "@/mocks/fixtures/properties";
 import { recordHookEvent } from "@/mocks/hooks";
 import { addLink, canonicalLinkOf, makePrimary, removeLink, replaceLink } from "@/mocks/links";
@@ -397,7 +398,12 @@ export function relinkDocument(
   const at = new Date().toISOString();
   // DOC-relink: a relinked document has no catalog state left, so the read leaves the field out.
   const { catalogState: _cleared, ...unflagged } = document;
-  const relinked = { ...unflagged, catalogId: input.catalogId };
+  const relinked = {
+    ...unflagged,
+    catalogId: input.catalogId,
+    catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, input.catalogId),
+    catalogMarcUrl: catalogTemplateUrl(catalogAdapter.marcUrl, input.catalogId),
+  };
   replaceDocument(relinked);
   writeLog({
     subjectKind: "document",

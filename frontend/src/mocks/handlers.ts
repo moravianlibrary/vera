@@ -271,6 +271,7 @@ import {
   instanceUpgrade,
   pluginIndex,
   readUpload,
+  reparseInstanceMirror,
   resetInstance,
   runInstanceNow,
   saveInstance,
@@ -890,17 +891,41 @@ export function createHandlers(profile: MockUserProfile) {
       }
 
       const errorsOnly = new URL(request.url).searchParams.get("only") === "errors";
+      const language = languageOf(request);
+      const escapeCsv = (value: string | null) => `"${(value ?? "").replaceAll('"', '""')}"`;
       const rows = detail.items
         .filter((item) => !errorsOnly || item.error !== null)
-        .map((item) => [item.catalogId ?? "", item.unit ?? "", item.title, item.error ?? ""]);
+        .map((item) =>
+          [
+            item.catalogId,
+            item.unit,
+            item.title,
+            item.error === null
+              ? language === "cs"
+                ? "v pořádku"
+                : "ok"
+              : language === "cs"
+                ? "chyba"
+                : "error",
+            item.error,
+            item.documentPath,
+          ]
+            .map(escapeCsv)
+            .join(","),
+        );
       const csv = [
-        "Catalog ID,Unit,Title,Outcome,Error or note,Link",
-        ...rows.map((row) => row.join(",")),
+        (language === "cs"
+          ? ["Katalogové ID", "Jednotka", "Název", "Výsledek", "Chyba nebo poznámka", "Odkaz"]
+          : ["Catalog ID", "Unit", "Title", "Outcome", "Error or note", "Link"]
+        )
+          .map(escapeCsv)
+          .join(","),
+        ...rows,
       ].join("\r\n");
       return new HttpResponse(`\uFEFF${csv}`, {
         headers: {
           "Content-Type": "text/csv; charset=UTF-8",
-          "Content-Disposition": `attachment; filename="${detail.run.number}-items.csv"`,
+          "Content-Disposition": `attachment; filename="${detail.run.number}-${language === "cs" ? "polozky" : "items"}.csv"`,
         },
       });
     }),
@@ -1047,7 +1072,7 @@ export function createHandlers(profile: MockUserProfile) {
       if (body.implementationId === "cz.mzk.vera.jq-restriction") {
         return HttpResponse.json(
           expression.trim() === "false"
-            ? { result: "no_match", detail: "" }
+            ? { result: "no_match", detail: "", publicText: {}, internalText: {} }
             : {
                 result: "match",
                 detail: "",
@@ -1058,8 +1083,8 @@ export function createHandlers(profile: MockUserProfile) {
       }
       return HttpResponse.json(
         expression.trim() === "false"
-          ? { result: "no_match", detail: "" }
-          : { result: "match", detail: "preview" },
+          ? { result: "no_match", detail: "preview", publicText: {}, internalText: {} }
+          : { result: "match", detail: "preview", publicText: {}, internalText: {} },
       );
     }),
     http.get(route(apiRoutes.exportFields), () => {
@@ -1114,7 +1139,7 @@ export function createHandlers(profile: MockUserProfile) {
       outcomeResponse(resetInstance(currentSession(), String(params.id))),
     ),
     http.post(route(`${apiRoutes.pluginInstances}/:id/reparse-mirror`), ({ params }) =>
-      outcomeResponse(runInstanceNow(currentSession(), String(params.id))),
+      outcomeResponse(reparseInstanceMirror(currentSession(), String(params.id))),
     ),
     http.get(route(`${apiRoutes.pluginInstances}/:id/impact`), ({ params }) =>
       outcomeResponse(instanceImpact(currentSession(), String(params.id))),

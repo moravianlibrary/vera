@@ -24,8 +24,8 @@
         "cs": "Základní URL"
       },
       "help": {
-        "en": "Configure base url for this plugin.",
-        "cs": "Nastavte položku základní url pro tento zásuvný modul."
+        "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+        "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
       }
     },
     {

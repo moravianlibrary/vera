@@ -4,12 +4,26 @@
   "contractVersion": "1.0",
   "triggers": ["OnDemand"],
   "declares": {
-    "properties": [], "identifierTypes": [], "rawStates": [], "rules": [], "agent": null,
-    "generatorClass": null, "channelInterface": null, "operations": [], "loginEntry": null
+    "properties": [],
+    "identifierTypes": [],
+    "rawStates": [],
+    "rules": [],
+    "agent": null,
+    "generatorClass": null,
+    "channelInterface": null,
+    "operations": [],
+    "loginEntry": null
   },
   "configFields": [
-    { "key": "base_url", "isSecret": false, "isRequired": true,
+    {
+      "key": "base_url",
+      "isSecret": false,
+      "isRequired": true,
       "label": { "en": "Kramerius viewer address", "cs": "Adresa prohlížeče Krameria" },
-      "help": { "en": "Viewer base address.", "cs": "Základní adresa prohlížeče." } }
+      "help": {
+        "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+        "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
+      }
+    }
   ]
 }

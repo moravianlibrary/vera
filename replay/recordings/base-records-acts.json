@@ -31919,6 +31919,17 @@
           "status": 404,
           "code": "not_found",
           "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "POST",
+          "path": "/api/documents/recheck-run",
+          "status": 403,
+          "code": "forbidden",
+          "requestBody": {
+            "ids": [],
+            "query": ""
+          },
+          "as": "00000001-0000-7000-8000-000000000010"
         }
       ]
     },
@@ -32423,8 +32434,8 @@
                 "shelfMark": "ST3-0149",
                 "pageSources": [],
                 "registryRecords": [],
-                "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001502233",
-                "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001502233&local_base=MZK01&format=999",
+                "catalogUrl": "https://vufind.mzk.cz/Record/MZK01-001502234",
+                "catalogMarcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number=001502234&local_base=MZK01&format=999",
                 "properties": [
                   {
                     "key": "title",
