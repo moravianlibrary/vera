@@ -2982,6 +2982,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -3123,6 +3124,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -3198,6 +3200,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -8428,6 +8431,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -8569,6 +8573,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -8644,6 +8649,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -17333,6 +17339,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -17474,6 +17481,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -17549,6 +17557,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -22712,6 +22721,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -22853,6 +22863,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -22928,6 +22939,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -28758,6 +28770,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -28899,6 +28912,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -28974,6 +28988,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -34283,6 +34298,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -34424,6 +34440,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -34499,6 +34516,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -39669,6 +39687,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -39810,6 +39829,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -39885,6 +39905,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -45012,6 +45033,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -45153,6 +45175,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -45228,6 +45251,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -54740,6 +54764,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -54881,6 +54906,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -54956,6 +54982,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -60835,6 +60862,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -60976,6 +61004,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -61051,6 +61080,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },
@@ -66290,6 +66320,7 @@
                 "configuration": {
                   "base_url": "aleph.mzk.cz",
                   "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
+                  "opac_url": "https://vufind.mzk.cz",
                   "protocol": "REST",
                   "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
                   "timeout": "30s"
@@ -66431,6 +66462,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.nkp.cz",
+                  "opac_url": "https://aleph.nkp.cz",
                   "protocol": "Z39.50",
                   "timeout": "45s",
                   "search": "off"
@@ -66506,6 +66538,7 @@
                 "isEnabled": true,
                 "configuration": {
                   "base_url": "aleph.vkol.cz",
+                  "opac_url": "https://aleph.vkol.cz",
                   "protocol": "REST",
                   "timeout": "30s"
                 },

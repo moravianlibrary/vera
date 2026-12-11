@@ -163,7 +163,7 @@ function detailOf(
     runCount: runs.length,
     lastRunAt: lastRunAt ?? null,
     mirror: versionOf(instance)?.declares.operations?.includes("sync")
-      ? { syncedAt: "2026-06-25T08:00:00.000Z", records: 0 }
+      ? { syncedAt: "2026-06-25T08:00:00.000Z" }
       : null,
     canReset:
       kindOf(instance) === "Harvester" ||

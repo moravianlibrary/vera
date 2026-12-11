@@ -1,6 +1,5 @@
 package cz.mzk.vera.plugins;
 
-import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_SYNC;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
@@ -236,7 +235,7 @@ public class PluginQueries {
         List<String> secrets = new ArrayList<>();
         Map<String, String> publicConfiguration = new LinkedHashMap<>();
         for (Map.Entry<String, String> entry : stored.entrySet()) {
-            if (Set.of("catalog_base", "opac_url").contains(entry.getKey())) {
+            if ("catalog_base".equals(entry.getKey())) {
                 continue;
             }
             if (isSecret(version, entry.getKey())) {
@@ -319,9 +318,8 @@ public class PluginQueries {
         OffsetDateTime syncedAt = dsl.select(CATALOG_MIRROR_SYNC.SYNCED_AT).from(CATALOG_MIRROR_SYNC)
                 .where(CATALOG_MIRROR_SYNC.INSTANCE_ID.eq(id)).fetchOne(CATALOG_MIRROR_SYNC.SYNCED_AT);
         Map<String, Object> result = new LinkedHashMap<>();
+        // No record count: counting a whole catalog's mirror read it from disk on every page load.
         result.put("syncedAt", syncedAt == null ? null : Instants.format(syncedAt.toInstant()));
-        result.put("records", dsl.fetchCount(CATALOG_MIRROR, CATALOG_MIRROR.INSTANCE_ID.eq(id)
-                .and(CATALOG_MIRROR.DROPPED_AT.isNull())));
         return result;
     }
 

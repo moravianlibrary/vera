@@ -170,6 +170,8 @@ export function instanceActionsFor(
           {
             id: "reparse-mirror",
             label: i18n.t("plugins:pluginActs.reparseMirror"),
+            // Occasional upkeep: in the menu, so the drawer's header keeps its width.
+            isInMenu: true,
             onSelect: () => onReparse?.(),
           },
         ]

@@ -79,16 +79,16 @@ describe("InstanceDrawer mirror", () => {
     );
   }
 
-  it("shows mirror freshness and count, and omits the line without a mirror", () => {
-    const synced = instanceDrawer({ syncedAt: "2026-06-25T08:00:00.000Z", records: 2 });
-    expect(screen.getByText(/Mirror: 2 records, synced/)).toBeInTheDocument();
+  it("shows mirror freshness, and omits the line without a mirror", () => {
+    const synced = instanceDrawer({ syncedAt: "2026-06-25T08:00:00.000Z" });
+    expect(screen.getByText(/Mirror: synced/)).toBeInTheDocument();
     synced.unmount();
     instanceDrawer(null);
     expect(screen.queryByText(/Mirror:/)).not.toBeInTheDocument();
   });
 
   it("says when a mirror has not synced yet", () => {
-    instanceDrawer({ syncedAt: null, records: 0 });
+    instanceDrawer({ syncedAt: null });
     expect(screen.getByText("Mirror: not synced yet")).toBeInTheDocument();
   });
 });

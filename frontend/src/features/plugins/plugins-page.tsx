@@ -50,7 +50,7 @@ import {
   shownPluginsOf,
 } from "@/features/plugins/plugins-view";
 import { pluginInvalidations, usePluginsQuery } from "@/features/plugins/use-plugins-query";
-import { RunOverlayLink } from "@/features/tasks/run-overlay-link";
+import { RunOverlayLink, useOpenRunOverlay } from "@/features/tasks/run-overlay-link";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { useRequestCustodiesQuery, useRolesQuery } from "@/hooks/use-reference-query";
@@ -204,6 +204,7 @@ function PluginTable({
     invalidates: pluginInvalidations,
     refusalTexts: { "plugin.contract": t("pluginsPage.refusalContract") },
   });
+  const openRun = useOpenRunOverlay();
   const reparse = useActionMutation({
     call: reparsePluginMirror,
     invalidates: pluginInvalidations,
@@ -226,6 +227,7 @@ function PluginTable({
 
   const runNow = async (instance: PluginInstanceDetail) => {
     const result = await run.run(instance.id);
+    if (result.isDone) openRun(result.value.id);
     onNotice(
       result.isDone
         ? {
@@ -261,6 +263,8 @@ function PluginTable({
 
   const reparseNow = async (instance: PluginInstanceDetail) => {
     const result = await reparse.run(instance.id);
+    // The run is the feedback: it opens over the page, showing its progress.
+    if (result.isDone) openRun(result.value.id);
     onNotice(
       result.isDone
         ? {

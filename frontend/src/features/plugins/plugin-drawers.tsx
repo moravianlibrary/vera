@@ -443,7 +443,7 @@ export function InstanceDrawer({
       <DetailCard title={i18n.t("plugins:pluginDrawers.configuration")}>
         <pre
           data-swipe="off"
-          className="mb-3 overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-caption leading-relaxed whitespace-pre-wrap"
+          className="mb-3 overflow-x-auto rounded-md bg-muted px-3 py-2.5 font-mono text-caption leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]"
         >
           {configuration.length === 0
             ? "—"
@@ -638,7 +638,6 @@ function RecentRunsCard({
           {instance.mirror.syncedAt === null
             ? i18n.t("plugins:pluginDrawers.mirrorNotSynced")
             : i18n.t("plugins:pluginDrawers.mirrorSynced", {
-                count: instance.mirror.records,
                 date: dayAndTimeOf(instance.mirror.syncedAt),
               })}
         </DetailRow>

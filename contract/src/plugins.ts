@@ -194,7 +194,7 @@ export const pluginInstanceDetailSchema = z.object({
   // Its last run, or login, or send, even once the run has expired from Tasks.
   lastRunAt: timestamp.nullable(),
   // PLG-api-mirror: only versions declaring sync keep a mirror.
-  mirror: z.object({ syncedAt: timestamp.nullable(), records: count }).nullable(),
+  mirror: z.object({ syncedAt: timestamp.nullable() }).nullable(),
   canReset: z.boolean(),
 });
 
