@@ -3,7 +3,7 @@
 
 import { QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router";
+import { createBrowserRouter, Navigate, RouterProvider, useParams } from "react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import {
   canOpenNavigationEntry,
@@ -119,6 +119,29 @@ function Gate({ entryId, children }: { entryId: string; children: React.ReactNod
   );
 }
 
+export function detailHrefOf(listPath: string, id: string) {
+  return `${listPath}?id=${encodeURIComponent(id)}`;
+}
+
+export function documentListPathOf(
+  session: NonNullable<ReturnType<typeof useSessionQuery>["data"]>,
+) {
+  return canOpenNavigationEntry(session, "documents") ? "/documents" : "/my-documents";
+}
+
+function DetailRedirect({ listPath }: { listPath: string }) {
+  const { id = "" } = useParams();
+  return <Navigate to={detailHrefOf(listPath, id)} replace />;
+}
+
+function DocumentDetailRedirect() {
+  const { id = "" } = useParams();
+  const { data: session } = useSessionQuery();
+  if (session === undefined) return null;
+  const path = documentListPathOf(session);
+  return <Navigate to={detailHrefOf(path, id)} replace />;
+}
+
 export const router = createBrowserRouter([
   {
     path: "/login",
@@ -169,6 +192,20 @@ export const router = createBrowserRouter([
     errorElement: <CrashPage />,
     children: [
       { index: true, element: <Landing /> },
+      {
+        path: "documents/:id",
+        handle: { template: "/documents/:id" },
+        element: <DocumentDetailRedirect />,
+      },
+      ...(["requests", "lists", "tasks"] as const).map((entryId) => ({
+        path: `${entryId}/:id`,
+        handle: { template: `/${entryId}/:id` },
+        element: (
+          <Gate entryId={entryId}>
+            <DetailRedirect listPath={`/${entryId}`} />
+          </Gate>
+        ),
+      })),
       {
         path: "preferences",
         handle: { template: "/preferences" },
