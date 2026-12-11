@@ -46,6 +46,7 @@ enum DocumentField {
     PROJECT_IDS("project", "projectIds", Set.of(Audience.STAFF, Audience.PUBLIC)),
     PRIORITIES("priority", "priorities", Set.of(Audience.STAFF)),
     EXISTING_COPIES("copy", "existingCopies", Set.of(Audience.STAFF)),
+    CATALOG_RECORD("catalogRecord", "catalogRecord", Set.of(Audience.STAFF)),
     ASKER_IDS("asker", "askerIds", Set.of(Audience.STAFF)),
     SEARCH("q", null, Set.of(Audience.STAFF, Audience.PUBLIC)),
     MINE("mine", null, Set.of(Audience.STAFF)),
@@ -97,6 +98,14 @@ enum DocumentField {
             case PRIORITIES -> currentIterationValue(search.priorities(), ITERATIONS.PRIORITY);
             case EXISTING_COPIES -> currentDocumentValue(search.existingCopies(),
                 DOCUMENT_STATES.EXISTING_COPY_STATE);
+            case CATALOG_RECORD -> {
+                Field<String> catalogKind = DSL.field("{0}->>'kind'", String.class, DOCUMENTS.CATALOG_STATE);
+                Condition present = DOCUMENTS.CATALOG_STATE.isNull();
+                yield search.catalogRecord().isEmpty() ? DSL.noCondition() :
+                    (search.catalogRecord().contains("present") ? present : DSL.falseCondition())
+                        .or(search.catalogRecord().contains("gone") ? catalogKind.eq("gone") : DSL.falseCondition())
+                        .or(search.catalogRecord().contains("replaced") ? catalogKind.eq("replaced") : DSL.falseCondition());
+            }
             case ASKER_IDS -> currentRequestValue(search.askerIds(), REQUESTS.REQUESTER_ID);
             case SEARCH -> searchCondition(search.search());
             case MINE -> mineCondition(search.isMine(), callerId);
@@ -164,6 +173,9 @@ enum DocumentField {
                     .on(ITERATIONS.ID.eq(DOCUMENT_STATES.CURRENT_ITERATION_ID)));
             case EXISTING_COPIES -> dsl.select(DOCUMENT_STATES.DOCUMENT_ID,
                     DOCUMENT_STATES.EXISTING_COPY_STATE, inline(0)).from(DOCUMENT_STATES);
+            case CATALOG_RECORD -> dsl.select(DOCUMENTS.ID,
+                    DSL.coalesce(DSL.field("{0}->>'kind'", String.class, DOCUMENTS.CATALOG_STATE), "present"), inline(0))
+                .from(DOCUMENTS);
             case ASKER_IDS -> dsl.select(REQUESTS.DOCUMENT_ID, REQUESTS.REQUESTER_ID,
                     DSL.rowNumber().over(DSL.partitionBy(REQUESTS.DOCUMENT_ID)
                         .orderBy(DSL.min(REQUESTS.AT))).cast(Integer.class))

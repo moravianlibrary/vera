@@ -45,6 +45,8 @@
   "defect.found": "found {{date}}",
   "defect.askersRead": "Askers read:",
   "defect.openIn": "Open in {{instance}} ↗",
+  "defect.catalogGoneName": "Catalog record is gone",
+  "defect.catalogReplacedName": "Catalog record was replaced",
   "decision.scanConflict": "It has been scanned meanwhile; the scan counts the pages.",
   "decision.pagePlaceholder": "e.g. 1 412",
   "decision.cancelled": "Cancelled",

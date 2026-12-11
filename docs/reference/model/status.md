@@ -40,6 +40,11 @@ value. A defect is shown by its instance's name and the rule code (*Default rule
 the instance's id. A verdict on a key therefore still stands when the checks find the same defect again,
 and a defect the checks no longer find needs no verdict.
 
+VERA also raises two core defects for a document's current, uncancelled iteration: *catalog-record-gone*
+when its catalog record is gone, and *catalog-record-replaced* when the catalog reports a replacement
+that cannot be followed automatically. They carry no field. Their state follows the document's
+catalog state: rechecking alone does not clear them; a successful catalog read or a relink does.
+
 #### STAT-denial-lapses
 
 A denial lapses only when the defect it denied is gone: repaired in the catalog and not found by

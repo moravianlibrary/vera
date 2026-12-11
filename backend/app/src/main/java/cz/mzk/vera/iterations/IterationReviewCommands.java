@@ -169,7 +169,8 @@ public class IterationReviewCommands {
 
     // DOC-relink; PLG-api-record-change: a run either moves the identity or leaves a state for staff.
     @Transactional
-    public void catalogReplacement(String documentId, String catalogId, List<String> units, String runId) {
+    public void catalogReplacement(String documentId, String catalogId, List<String> units, String runId,
+            String instanceId) {
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
         if (document == null) {
             return;
@@ -187,11 +188,13 @@ public class IterationReviewCommands {
             state.put("documentId", other);
             dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_STATE, JSONB.valueOf(json.writeValueAsString(state)))
                     .where(DOCUMENTS.ID.eq(documentId)).execute();
+            catalogDefect(documentId, instanceId, "replaced");
             return;
         }
         dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_ID, catalogId)
                 .set(DOCUMENTS.CATALOG_STATE, (JSONB) null)
                 .where(DOCUMENTS.ID.eq(documentId)).execute();
+        clearCatalogDefect(documentId);
         Map<String, Object> data = Map.of("catalogId", Map.of("from", document.getCatalogId(), "to", catalogId));
         events.recordRun(new EventInput(EventCode.DOCUMENT_RELINKED, "document", documentId, null,
                 new EventInput.System(), Correlation.newId(), clock.instant(), json.valueToTree(data), null), runId);
@@ -199,9 +202,56 @@ public class IterationReviewCommands {
 
     // DOC-relink; PLG-api-record-change: a dropped catalog record remains on its document for staff to resolve.
     @Transactional
-    public void catalogGone(String documentId) {
+    public void catalogGone(String documentId, String instanceId) {
         dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_STATE, JSONB.valueOf("{\"kind\":\"gone\"}"))
                 .where(DOCUMENTS.ID.eq(documentId)).execute();
+        catalogDefect(documentId, instanceId, "gone");
+    }
+
+    @Transactional
+    public void catalogRestored(String documentId) {
+        dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_STATE, (JSONB) null)
+                .where(DOCUMENTS.ID.eq(documentId)).execute();
+        clearCatalogDefect(documentId);
+    }
+
+    private void catalogDefect(String documentId, String instanceId, String kind) {
+        String iteration = dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq(documentId))
+                .and(ITERATIONS.PROGRESS.ne("Cancelled")).orderBy(ITERATIONS.ATTEMPT.desc()).limit(1)
+                .fetchOne(ITERATIONS.ID);
+        if (iteration == null) return;
+        String subject = dsl.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
+                .where(DOCUMENTS.ID.eq(documentId)).fetchOne(DOCUMENTS.CATALOG_ID);
+        if (subject == null) return;
+        String rule = "catalog-record-" + kind;
+        String otherRule = kind.equals("gone") ? "catalog-record-replaced" : "catalog-record-gone";
+        dsl.deleteFrom(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.eq(iteration)
+                .and(ITERATION_DEFECTS.RULE_CODE.eq(otherRule))).execute();
+        String key = instanceId + ":" + rule + ":" + subject;
+        if (dsl.fetchExists(ITERATION_DEFECTS, ITERATION_DEFECTS.ITERATION_ID.eq(iteration)
+                .and(ITERATION_DEFECTS.KEY.eq(key)))) {
+            states.recompute(dsl, documentId);
+            return;
+        }
+        int position = dsl.selectCount().from(ITERATION_DEFECTS)
+                .where(ITERATION_DEFECTS.ITERATION_ID.eq(iteration)).fetchOne(0, int.class);
+        String cs = kind.equals("gone") ? "Záznam zmizel z katalogu" : "Záznam byl v katalogu nahrazen";
+        String en = kind.equals("gone") ? "The catalog record is gone" : "The catalog record was replaced";
+        dsl.insertInto(ITERATION_DEFECTS).set(ITERATION_DEFECTS.ITERATION_ID, iteration)
+                .set(ITERATION_DEFECTS.POSITION, position).set(ITERATION_DEFECTS.KEY, key)
+                .set(ITERATION_DEFECTS.INSTANCE_ID, instanceId).set(ITERATION_DEFECTS.RULE_CODE, rule)
+                .set(ITERATION_DEFECTS.SUBJECT, subject)
+                .set(ITERATION_DEFECTS.PUBLIC_TEXT, JSONB.valueOf(json.writeValueAsString(Map.of("cs", cs, "en", en))))
+                .set(ITERATION_DEFECTS.INTERNAL_TEXT, JSONB.valueOf(json.writeValueAsString(Map.of("cs", cs, "en", en))))
+                .set(ITERATION_DEFECTS.FIRST_SEEN_AT, now()).execute();
+        states.recompute(dsl, documentId);
+    }
+
+    private void clearCatalogDefect(String documentId) {
+        dsl.deleteFrom(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.in(
+                dsl.select(ITERATIONS.ID).from(ITERATIONS).where(ITERATIONS.DOCUMENT_ID.eq(documentId)))
+                .and(ITERATION_DEFECTS.RULE_CODE.in("catalog-record-gone", "catalog-record-replaced"))).execute();
+        states.recompute(dsl, documentId);
     }
 
     public List<CatalogIterationCheck> callCatalogChanged(String documentId) {
@@ -443,9 +493,23 @@ public class IterationReviewCommands {
     private RecheckAnswer applyRecheck(Caller caller, DocumentIteration current,
             IterationChecks.CheckResult result, EventCode code, Map<String, Object> data, String reason) {
         Iteration iteration = current.iteration();
+        String catalogKind = dsl.select(DOCUMENTS.CATALOG_STATE).from(DOCUMENTS)
+                .where(DOCUMENTS.ID.eq(iteration.documentId())).fetchOne(DOCUMENTS.CATALOG_STATE) == null ? null
+                : json.readTree(dsl.select(DOCUMENTS.CATALOG_STATE).from(DOCUMENTS)
+                        .where(DOCUMENTS.ID.eq(iteration.documentId())).fetchOne(DOCUMENTS.CATALOG_STATE).data())
+                        .path("kind").asString();
+        List<Defect> catalogDefects = catalogKind == null ? List.of()
+                : dsl.selectFrom(ITERATION_DEFECTS).where(ITERATION_DEFECTS.ITERATION_ID.eq(iteration.id()))
+                        .and(ITERATION_DEFECTS.RULE_CODE.eq("catalog-record-" + catalogKind))
+                        .fetch(row -> new Defect(row.getKey(), row.getInstanceId(), row.getRuleCode(),
+                                row.getSubject(), row.getFirstSeenAt().toString()));
+        List<Defect> currentDefects = new ArrayList<>(result.defects());
+        for (Defect defect : catalogDefects) {
+            if (currentDefects.stream().noneMatch(value -> value.key().equals(defect.key()))) currentDefects.add(defect);
+        }
         List<Defect> cleared = iteration.defects().stream()
                 .filter(defect -> result.goneSubjects().contains(defect.subject())).toList();
-        List<String> remainingKeys = result.defects().stream().map(Defect::key).toList();
+        List<String> remainingKeys = currentDefects.stream().map(Defect::key).toList();
         if (remainingKeys.isEmpty()) {
             dsl.deleteFrom(ITERATION_DEFECTS)
                     .where(ITERATION_DEFECTS.ITERATION_ID.eq(iteration.id())).execute();
@@ -454,7 +518,7 @@ public class IterationReviewCommands {
                     .and(ITERATION_DEFECTS.KEY.notIn(remainingKeys))).execute();
         }
         String progress = isFoundAfterScan(iteration) ? iteration.progress().name()
-                : progressAfterGates(withDefects(iteration, result.defects())).name();
+                : progressAfterGates(withDefects(iteration, currentDefects)).name();
         dsl.update(ITERATIONS).set(ITERATIONS.PROGRESS, progress)
                 .where(ITERATIONS.ID.eq(iteration.id())).execute();
         String internal = reason;
@@ -473,7 +537,7 @@ public class IterationReviewCommands {
         List<String> keys = cleared.stream().map(Defect::key).toList();
         Map<String, Object> body = new LinkedHashMap<>();
         body.put("clearedKeys", keys);
-        body.put("review", Validations.reviewStateOf(withDefects(iteration, result.defects())));
+        body.put("review", Validations.reviewStateOf(withDefects(iteration, currentDefects)));
         body.put("progress", progress);
         return new RecheckAnswer(body, data);
     }
@@ -528,7 +592,7 @@ public class IterationReviewCommands {
                                 : Map.of();
                         ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.get(CATALOG_MIRROR.TYPE),
                                 mirror.get(CATALOG_MIRROR.FETCHED_AT).toInstant(), properties, propertiesByUnit);
-                        return new CatalogReading(source, row.getTier(), answer);
+                        return new CatalogReading(source, row.getTier(), answer, false, instanceId);
                     }
                 }
             }
@@ -536,7 +600,11 @@ public class IterationReviewCommands {
                     instanceId, CatalogAdapter.class, "read",
                     (plugin, context) -> plugin.read(context, new ReadInput(catalogId))));
             if (outcome instanceof PluginOutcome.Answered<ReadAnswer> answer) {
-                return new CatalogReading(source, row.getTier(), answer.answer());
+                return new CatalogReading(source, row.getTier(), answer.answer(), false, instanceId);
+            }
+            if (outcome instanceof PluginOutcome.Refused<ReadAnswer> refused
+                    && "not_found".equals(refused.code())) {
+                return new CatalogReading(source, row.getTier(), null, true, instanceId);
             }
             // PLG-api-outcome: a failed read keeps the held reading; the checks still run.
             return null;
@@ -556,7 +624,16 @@ public class IterationReviewCommands {
         if (reading == null) {
             return;
         }
+        if (reading.notFound()) {
+            catalogGone(documentId, reading.instanceId());
+            return;
+        }
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
+        if (document.getCatalogState() != null) {
+            dsl.update(DOCUMENTS).set(DOCUMENTS.CATALOG_STATE, (JSONB) null)
+                    .where(DOCUMENTS.ID.eq(documentId)).execute();
+            clearCatalogDefect(documentId);
+        }
         ReadAnswer answer = reading.answer();
         String instanceId = reading.source().path("instanceId").asString();
         mirrorWriter.refresh(dsl, instanceId, answer, now());
@@ -675,7 +752,7 @@ public class IterationReviewCommands {
                 new EventInput.Reason(publicReason, internalReason)));
     }
 
-    public record CatalogReading(JsonNode source, int tier, ReadAnswer answer) {}
+    public record CatalogReading(JsonNode source, int tier, ReadAnswer answer, boolean notFound, String instanceId) {}
     public record PageCount(int pages) {}
     public record Relink(String catalogId) {}
     public record CatalogIterationCheck(String iterationId, CatalogReading reading) {}

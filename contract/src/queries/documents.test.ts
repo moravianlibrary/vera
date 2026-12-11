@@ -129,4 +129,11 @@ describe("Documents queries", () => {
     const detail = findDocumentDetail(store(), staff, "00000009-0000-7000-8000-000000000001");
     expect(detail?.record.iterations[0]?.ingestFailure).toEqual({ attempts: 1, error: null });
   });
+
+  test("staff can filter and count catalog record state", () => {
+    const data = { ...store(), documents: [{ ...document, catalogState: { kind: "gone" as const } }] };
+    const page = queryDocuments(data, staff, { catalogRecord: ["gone"] }, undefined, null, "staff");
+    expect(page.items).toHaveLength(1);
+    expect(page.facets.catalogRecord).toContainEqual({ value: "gone", count: 1 });
+  });
 });

@@ -295,6 +295,9 @@ export const documentCatalogStateSchema = z.discriminatedUnion("kind", [
   }),
 ]);
 export type DocumentCatalogState = z.infer<typeof documentCatalogStateSchema>;
+export const catalogRecordValues = ["present", "gone", "replaced"] as const;
+export const catalogRecordSchema = z.enum(catalogRecordValues);
+export type CatalogRecord = z.infer<typeof catalogRecordSchema>;
 
 // Identity is the catalog ID plus, for one part of a larger record, the unit
 // ([UI-pages]).

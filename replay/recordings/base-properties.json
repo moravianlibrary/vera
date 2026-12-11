@@ -9070,6 +9070,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",

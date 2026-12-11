@@ -59,7 +59,7 @@ The filter fields and groupings of each page, as the code declares them:
 <!-- generated:page-filters -->
 | Page | Watchlists | Filters | Groupings |
 |---|---|---|---|
-| Documents | `documents` | Status (on the bar) · Decision (on the bar) · Progress (on the bar) · Validation · Forbidden · Cancelled · Category · Project · Priority · Existing copy · Asked by · Pages (range) · Asked (range) · each property (by its type) | Group by batch · Group by project |
+| Documents | `documents` | Status (on the bar) · Decision (on the bar) · Progress (on the bar) · Validation · Forbidden · Cancelled · Category · Project · Priority · Existing copy · Catalog record · Asked by · Pages (range) · Asked (range) · each property (by its type) | Group by batch · Group by project |
 | My Documents | `my-documents` | Status (on the bar) · Project · each property (by its type) | — |
 | Requests | `requests` | Decision (on the bar) · Request custody (on the bar) · Material type · Project · Existing copy · Asked by · Batch · Askers · After the project's approval · Asked (range) · each property (by its type) | Group by batch · Group by requester |
 | Validations | `validations` | Review (on the bar) · Category (on the bar) · Forbidden · Defect · Priority · Project · Waiting since (range) · each property (by its type) | Group by category · Group by defect |

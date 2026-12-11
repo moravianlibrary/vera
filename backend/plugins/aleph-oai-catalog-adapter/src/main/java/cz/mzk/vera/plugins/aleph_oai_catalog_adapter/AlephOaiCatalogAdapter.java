@@ -64,13 +64,18 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
         URI uri = query(config(context, "oai_url"), Map.of("verb", "GetRecord", "metadataPrefix", "marc21", "identifier", identifier));
         Document document = parse(send(context, uri));
         Element error = first(document.root, OAI_NS, "error");
-        if (error != null && "idDoesNotExist".equals(error.getAttribute("code"))) {
-            throw refused(CatalogAdapterRefusal.NOT_FOUND);
+        if (error != null) {
+            String code = error.getAttribute("code");
+            if ("idDoesNotExist".equals(code) || "cannotDisseminateFormat".equals(code)) {
+                throw refused(CatalogAdapterRefusal.NOT_FOUND);
+            }
+            throw new PluginUnavailable("Aleph OAI answered " + code);
         }
         Element header = first(document.root, OAI_NS, "header");
-        if (header == null || "deleted".equals(header.getAttribute("status"))) {
+        if (header != null && "deleted".equals(header.getAttribute("status"))) {
             throw refused(CatalogAdapterRefusal.NOT_FOUND);
         }
+        if (header == null) throw refused(CatalogAdapterRefusal.MALFORMED);
         Element record = first(document.root, MARC_NS, "record");
         if (record == null) throw refused(CatalogAdapterRefusal.MALFORMED);
         return answer(context, catalogId, record);

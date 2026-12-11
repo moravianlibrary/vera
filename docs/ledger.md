@@ -75,6 +75,10 @@ portal's button linking to `/ask`.
   finds digitized unpublished documents by ČNB or barcode; MZK's enabled instances ship with a
   paused daily schedule.
 
+- **L170:** the held catalog check reads every held record, including gone records without a mirror
+  row; only genuine not-found outcomes mark a record gone. Documents have a *Catalog record* filter,
+  and gone or replaced records are validation defects until the catalog state clears.
+
 - **L166:** catalog mirrors retain source records; the Aleph adapter can reparse its stored MARCXML
   through a resumable Plugins run without contacting the catalog, and installations can measure
   the extra per-record storage.

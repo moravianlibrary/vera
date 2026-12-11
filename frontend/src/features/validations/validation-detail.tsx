@@ -36,6 +36,7 @@ import { CatalogCard, HistoryCard, RecordHeading } from "@/components/record-car
 import { PriorityBadge } from "@/components/status-badge";
 import { StatusNote } from "@/components/status-note";
 import { PropertiesCard } from "@/features/properties/properties-card";
+import { CatalogRelinkAction } from "@/features/documents/document-actions";
 import { DefectRow, PageCountEntry } from "@/features/validations/defect-card";
 import {
   ForbiddenCard,
@@ -178,6 +179,9 @@ export function ValidationDetailPane({ detail, session, onLeft }: ValidationDeta
           details={[categoryLabelOf(categories, iteration.categoryId)]}
         />
         <ActionBar actions={headingActions} menuLabel={t("detail.more")} className="mb-4" />
+        {iteration.defects.some((defect) => defect.ruleCode.startsWith("catalog-record-")) && (
+          <CatalogRelinkAction document={document} iteration={iteration} session={session} />
+        )}
       </div>
       <ReviewNote row={row} nameOf={nameOf} />
       <ReviewFacts row={row} nameOf={nameOf} />

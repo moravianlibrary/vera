@@ -15,7 +15,7 @@ public record DocumentSearch(String cursor, int limit, Grouping grouping, String
         List<String> statuses, boolean isMine, List<String> decisions, List<String> progress,
         List<String> validations, List<String> forbidden, List<String> cancelled,
         List<String> categoryIds, List<String> projectIds, List<String> priorities,
-        List<String> existingCopies, List<String> askerIds, Range<Long> pages, DayRange asked,
+        List<String> existingCopies, List<String> catalogRecord, List<String> askerIds, Range<Long> pages, DayRange asked,
         Map<String, PropertyCondition> properties) {
     public enum Grouping { BATCH, PROJECT }
 
@@ -73,6 +73,7 @@ public record DocumentSearch(String cursor, int limit, Grouping grouping, String
                     Set.of("Low", "Normal", "High", "Urgent")),
                 list(params.get(DocumentField.EXISTING_COPIES.queryName()), Set.of("CheckFailed", "Unmapped",
                     "Planned", "InProgress", "Digitized", "Published", "None")),
+                list(params.get(DocumentField.CATALOG_RECORD.queryName()), Set.of("present", "gone", "replaced")),
                 identifiers(params.get(DocumentField.ASKER_IDS.queryName())),
                 ValueRange.parseRange(params.get(DocumentField.PAGES.queryName()), ValueRange::parseCount),
                 ValueRange.parseDayRange(params.get(DocumentField.ASKED.queryName())),

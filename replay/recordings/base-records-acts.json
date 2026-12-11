@@ -6090,6 +6090,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -14633,6 +14647,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -22710,6 +22738,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -25352,6 +25394,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -27517,6 +27560,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -28054,6 +28098,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -30868,6 +30913,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -32066,6 +32112,12 @@
               "existingCopies": [
                 {
                   "value": "None",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],
@@ -34427,6 +34479,12 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000006",
@@ -35166,6 +35224,12 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000001",
@@ -35673,6 +35737,12 @@
               "existingCopies": [
                 {
                   "value": "Published",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],
@@ -36267,6 +36337,12 @@
               "existingCopies": [
                 {
                   "value": "Published",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
                   "count": 1
                 }
               ],
@@ -36980,6 +37056,12 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -37583,6 +37665,12 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000006",
@@ -38140,6 +38228,12 @@
               "existingCopies": [
                 {
                   "value": "None",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],
@@ -39041,6 +39135,12 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000002-0000-7000-8000-000000000002",
@@ -39546,6 +39646,12 @@
               "existingCopies": [
                 {
                   "value": "None",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],
@@ -40077,6 +40183,12 @@
               "existingCopies": [
                 {
                   "value": "InProgress",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],

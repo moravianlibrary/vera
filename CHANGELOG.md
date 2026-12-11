@@ -45,6 +45,12 @@ All notable changes to this project are documented here.
 
 - Catalog mirrors retain source records; catalog adapters can re-read the mirror offline after
   changing extraction logic.
+- Documents can be filtered by catalog record state, and gone or replaced records are validation defects.
+
+### Fixed
+
+- Records removed from a catalog without a trace are found by checking held records; an Aleph OAI
+  error no longer marks a document's record gone.
 
 ### Changed
 
@@ -68,7 +74,6 @@ All notable changes to this project are documented here.
   release-assets`.
 
 ### Fixed
-
 - The Access stream keeps every request again and has its own HyperDX source; traces no longer hold
   idle polls and probes, and a browser trace continues into the backend.
 - The deployment wizard turns sign-up on when asked, gives the OpenID Connect button its text in

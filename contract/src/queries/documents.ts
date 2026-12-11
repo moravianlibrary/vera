@@ -333,6 +333,7 @@ const audienceFields = {
     "projectIds",
     "priorities",
     "existingCopies",
+    "catalogRecord",
     "askerIds",
   ],
   // ACCESS-project-members: a requester filters by the projects they are on.
@@ -468,6 +469,7 @@ function fieldValuesOf(
     },
     priorities: ofCurrent((iteration) => iteration.priority),
     existingCopies: (record) => [existingCopyStateOf(record.document)],
+    catalogRecord: (record) => [record.document.catalogState?.kind ?? "present"],
     askerIds: (record) => [...new Set(askersOf(record).map((request) => request.requesterId))],
   };
 }
@@ -507,6 +509,7 @@ function facetsOf(
     projectIds: countOf("projectIds"),
     priorities: countOf("priorities"),
     existingCopies: countOf("existingCopies"),
+    catalogRecord: countOf("catalogRecord"),
     askerIds: countOf("askerIds"),
   });
 }

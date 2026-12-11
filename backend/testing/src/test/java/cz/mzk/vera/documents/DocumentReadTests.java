@@ -31,6 +31,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.testcontainers.junit.jupiter.Container;
@@ -56,6 +57,8 @@ class DocumentReadTests {
     private TemplateResetService reset;
     @Autowired
     private DSLContext dsl;
+    @Autowired
+    private JdbcTemplate jdbc;
     @Autowired
     private DocumentQueries documents;
     @Autowired
@@ -179,6 +182,32 @@ class DocumentReadTests {
     }
 
     @Test
+    void catalogRecordFilterReturnsRowsAndFacetCounts() throws Exception {
+        JsonNode page = get("/api/documents?catalogRecord=gone", "00000001-0000-7000-8000-000000000003");
+        assertThat(page.path("items").toString()).contains("00000016-0000-7000-8000-000000000035");
+        assertThat(page.path("facets").path("catalogRecord").toString()).contains("gone", "present", "replaced");
+        JsonNode replaced = get("/api/documents?catalogRecord=replaced", "00000001-0000-7000-8000-000000000003");
+        assertThat(replaced.path("items").toString()).contains("00000016-0000-7000-8000-000000000001");
+    }
+
+    @Test
+    void aNotFoundRecheckKeepsTheCatalogDefectAndDoesNotDuplicateIt() throws Exception {
+        String documentId = "00000016-0000-7000-8000-000000000035";
+        String iterationId = jdbc.queryForObject("SELECT id FROM iterations WHERE document_id=? "
+                + "ORDER BY attempt DESC LIMIT 1", String.class, documentId);
+        jdbc.update("UPDATE documents SET catalog_id='MZK01-999999997', catalog_state=NULL WHERE id=?", documentId);
+        for (int attempt = 0; attempt < 2; attempt++) {
+            client.post().uri("/api/iterations/" + iterationId + "/recheck")
+                    .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                    .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk();
+            assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id=?", String.class,
+                    documentId)).isEqualTo("gone");
+            assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects WHERE iteration_id=? "
+                    + "AND rule_code='catalog-record-gone'", Integer.class, iterationId)).isEqualTo(1);
+        }
+    }
+
+    @Test
     void relinkActWritesTheCatalogIdEventAndRechecksTheCurrentIteration() throws Exception {
         String cookie = session("00000001-0000-7000-8000-000000000003");
         client.post().uri("/api/documents/00000016-0000-7000-8000-000000000001/relink").header("Cookie", cookie)
@@ -204,6 +233,11 @@ class DocumentReadTests {
                 .jsonPath("$.clearedKeys.length()").isEqualTo(0)
                 .jsonPath("$.progress").isEqualTo("Enqueued")
                 .jsonPath("$.review").isEqualTo("Needed");
+        assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id='00000016-0000-7000-8000-000000000035'",
+                String.class)).isNull();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id='00000016-0000-7000-8000-000000000035' "
+                + "AND d.rule_code LIKE 'catalog-record-%'", Integer.class)).isZero();
     }
 
     @Test
@@ -510,6 +544,12 @@ class DocumentReadTests {
         return client.post().uri("/_engine/sessions").contentType(MediaType.APPLICATION_JSON)
             .body(Map.of("userId", userId)).exchange().expectStatus().isOk().expectBody()
             .returnResult().getResponseHeaders().getFirst("Set-Cookie").split(";", 2)[0];
+    }
+
+    private JsonNode get(String path, String userId) throws Exception {
+        String body = client.get().uri(path).header("Cookie", session(userId)).exchange()
+                .expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
+        return mapper.readTree(body);
     }
 
     private List<String> ids(JsonNode items) {

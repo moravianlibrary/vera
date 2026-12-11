@@ -134,7 +134,13 @@ export function iterationNoteOf(
         .map((defect) =>
           audience === "public"
             ? textForViewer(defect.publicText)
-            : `${instanceNameOf(defect.instanceId)} ${defect.ruleCode} — ${textFor(audience, defect)}`,
+            : `${
+                defect.ruleCode === "catalog-record-gone"
+                  ? i18n.t("defect.catalogGoneName", { ns: "validations" })
+                  : defect.ruleCode === "catalog-record-replaced"
+                    ? i18n.t("defect.catalogReplacedName", { ns: "validations" })
+                    : `${instanceNameOf(defect.instanceId)} ${defect.ruleCode}`
+              } — ${textFor(audience, defect)}`,
         )
         .join(" "),
       actedBy: null,

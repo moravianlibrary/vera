@@ -11,9 +11,10 @@ import {
   documentRecordSchema,
   existingCopyStateSchema,
 } from "@vera/domain/documents";
-import type { Priority, Progress } from "@vera/domain/entities";
+import type { CatalogRecord, Priority, Progress } from "@vera/domain/entities";
 import {
   batchSchema,
+  catalogRecordSchema,
   prioritySchema,
   progressSchema,
   projectSchema,
@@ -77,6 +78,7 @@ export interface DocumentQuery {
   readonly projectIds?: readonly string[];
   readonly priorities?: readonly Priority[];
   readonly existingCopies?: readonly ExistingCopyState[];
+  readonly catalogRecord?: readonly CatalogRecord[];
   readonly askerIds?: readonly string[];
   // Advanced, ranges rather than values (UI-filters): the page count in use, and the day
   // any current asker asked.
@@ -108,6 +110,7 @@ export const documentQueryParams = {
   projectIds: "project",
   priorities: "priority",
   existingCopies: "copy",
+  catalogRecord: "catalogRecord",
   askerIds: "asker",
   pages: "pages",
   asked: "asked",
@@ -132,6 +135,7 @@ const listFields = [
   "projectIds",
   "priorities",
   "existingCopies",
+  "catalogRecord",
   "askerIds",
 ] as const satisfies readonly DocumentListField[];
 
@@ -191,6 +195,7 @@ export function parseDocumentSearchParams(params: URLSearchParams): DocumentQuer
     projectIds: listOf("projectIds", idValueSchema),
     priorities: listOf("priorities", prioritySchema),
     existingCopies: listOf("existingCopies", existingCopyStateSchema),
+    catalogRecord: listOf("catalogRecord", catalogRecordSchema),
     askerIds: listOf("askerIds", idValueSchema),
     pages: parseRange(params.get(documentQueryParams.pages), parseCount),
     asked: parseDayRange(params.get(documentQueryParams.asked)),
@@ -340,6 +345,7 @@ export const documentPageSchema = z.object({
     projectIds: facetCountsOf(z.uuid()),
     priorities: facetCountsOf(prioritySchema),
     existingCopies: facetCountsOf(existingCopyStateSchema),
+    catalogRecord: facetCountsOf(catalogRecordSchema),
     askerIds: facetCountsOf(z.uuid()),
   } satisfies Record<DocumentListField, z.ZodType>),
   // DOC-property-filter: the enum and yes/no properties' values, by key.

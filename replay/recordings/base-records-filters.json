@@ -6090,6 +6090,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -6638,6 +6652,16 @@
                 },
                 {
                   "value": "None",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
                   "count": 1
                 }
               ],
@@ -12773,6 +12797,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -14922,6 +14960,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -21048,6 +21087,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -22656,6 +22709,16 @@
                 {
                   "value": "None",
                   "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 8
                 }
               ],
               "askerIds": [
@@ -24343,6 +24406,20 @@
                 },
                 {
                   "value": "InProgress",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 7
+                },
+                {
+                  "value": "gone",
                   "count": 1
                 }
               ],
@@ -30190,6 +30267,20 @@
                 },
                 {
                   "value": "CheckFailed",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 36
+                },
+                {
+                  "value": "gone",
                   "count": 1
                 }
               ],
@@ -36241,6 +36332,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 37
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -37419,6 +37524,16 @@
                 {
                   "value": "None",
                   "count": 3
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 5
                 }
               ],
               "askerIds": [
@@ -39312,6 +39427,16 @@
                 {
                   "value": "InProgress",
                   "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 10
                 }
               ],
               "askerIds": [
@@ -43098,6 +43223,12 @@
                   "count": 8
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 25
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000004",
@@ -46874,6 +47005,16 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 24
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -48407,6 +48548,16 @@
                 {
                   "value": "None",
                   "count": 6
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 7
                 }
               ],
               "askerIds": [
@@ -50309,6 +50460,16 @@
                 {
                   "value": "None",
                   "count": 6
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 9
                 }
               ],
               "askerIds": [
@@ -55493,6 +55654,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 31
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -56226,6 +56401,16 @@
                 {
                   "value": "None",
                   "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 2
                 }
               ],
               "askerIds": [
@@ -60705,6 +60890,16 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "present",
+                  "count": 29
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000002-0000-7000-8000-000000000001",
@@ -64243,6 +64438,16 @@
                   "count": 11
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 21
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -64682,6 +64887,12 @@
               "existingCopies": [
                 {
                   "value": "None",
+                  "count": 2
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "present",
                   "count": 2
                 }
               ],
@@ -70874,6 +71085,20 @@
                 },
                 {
                   "value": "InProgress",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
                   "count": 1
                 }
               ],
@@ -77213,6 +77438,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -77896,6 +78135,20 @@
                   "count": 1
                 }
               ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
+                  "count": 1
+                }
+              ],
               "askerIds": [
                 {
                   "value": "00000001-0000-7000-8000-000000000005",
@@ -78479,6 +78732,20 @@
                 },
                 {
                   "value": "InProgress",
+                  "count": 1
+                }
+              ],
+              "catalogRecord": [
+                {
+                  "value": "replaced",
+                  "count": 1
+                },
+                {
+                  "value": "present",
+                  "count": 38
+                },
+                {
+                  "value": "gone",
                   "count": 1
                 }
               ],
@@ -80243,6 +80510,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -80496,6 +80764,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -80887,6 +81156,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -82573,6 +82843,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -83566,6 +83837,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -84368,6 +84640,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -84779,6 +85052,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -85178,6 +85452,7 @@
               "projectIds": [],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -86864,6 +87139,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -87153,6 +87429,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {
@@ -87419,6 +87696,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {

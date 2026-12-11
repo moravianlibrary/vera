@@ -2,6 +2,17 @@
   "name": "bk4h-recheck",
   "extends": "base",
   "fakes": {
+    "catalogRecords": [
+      {
+        "catalogId": "MZK03-000445012",
+        "title": "Dějiny Velehradu",
+        "type": "Monograph",
+        "units": null,
+        "identifiers": [],
+        "shelfMarks": {},
+        "barcodes": {}
+      }
+    ],
     "catalogRepairs": {
       "MZK03-000445012": ["245$a", "041$a"]
     }

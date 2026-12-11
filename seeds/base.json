@@ -19703,6 +19703,15 @@
     },
     "catalogRecords": [
       {
+        "catalogId": "MZK04-000067120",
+        "title": "Mapa Moravy 1846",
+        "type": "Map",
+        "units": null,
+        "identifiers": [],
+        "shelfMarks": {},
+        "barcodes": {}
+      },
+      {
         "catalogId": "MZK01-001277001",
         "title": "Slovácké noviny",
         "type": "Periodical",

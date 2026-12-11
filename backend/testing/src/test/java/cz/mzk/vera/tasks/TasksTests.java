@@ -451,6 +451,70 @@ class TasksTests {
                         + "AND dropped_at IS NULL", Integer.class));
     }
 
+    @Test
+    void heldCheckFindsGoneDocumentsWithoutMirrorRowsAndDoesNotDuplicateTheirDefect() throws Exception {
+        String instance = "00000010-0000-7000-8000-000000000001";
+        String document = "00000016-0000-7000-8000-000000000035";
+        String missing = "MZK01-999999998";
+        declareOperation(instance, "sync");
+        jdbc.update("UPDATE documents SET catalog_id=?, catalog_state='{\"kind\":\"gone\"}'::jsonb WHERE id=?",
+                missing, document);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE catalog_id=?", Integer.class,
+                missing)).isZero();
+        finishRun(startPluginRun(instance, "Held missing catalog record"));
+        assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id=?", String.class,
+                document)).isEqualTo("gone");
+        String iteration = jdbc.queryForObject("SELECT id FROM iterations WHERE document_id=? "
+                + "ORDER BY attempt DESC LIMIT 1", String.class, document);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id=? AND d.rule_code='catalog-record-gone'", Integer.class, document))
+                .isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT d.subject FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id=? AND d.rule_code='catalog-record-gone'", String.class, document))
+                .isEqualTo(missing);
+        JsonNode validations = get("/api/validations?defect=" + instance,
+                "00000001-0000-7000-8000-000000000003");
+        assertThat(validations.path("items").toString()).contains(document);
+        assertThat(validations.path("facets").path("instances").toString()).contains(instance);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE catalog_id=?", Integer.class,
+                missing)).isZero();
+        int historyBefore = jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_id=?", Integer.class, iteration);
+        finishRun(startPluginRun(instance, "Held missing catalog record again"));
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id=? AND d.rule_code='catalog-record-gone'", Integer.class, document))
+                .isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM events WHERE subject_id=?", Integer.class, iteration))
+                .isEqualTo(historyBefore);
+    }
+
+    @Test
+    void heldCheckClearsGoneStateWhenTheRecordReadsAgain() throws Exception {
+        String instance = "00000010-0000-7000-8000-000000000001";
+        String document = jdbc.queryForObject("SELECT id FROM documents WHERE catalog_id='MZK01-001452200'", String.class);
+        declareOperation(instance, "sync");
+        jdbc.update("UPDATE documents SET catalog_state='{\"kind\":\"gone\"}'::jsonb WHERE id=?", document);
+        finishRun(startPluginRun(instance, "Held restored catalog record"));
+        assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id=?", String.class, document)).isNull();
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id=? AND d.rule_code LIKE 'catalog-record-%'", Integer.class, document)).isZero();
+    }
+
+    @Test
+    void unavailableHeldReadStopsBeforeMarkingTheDocumentGone() throws Exception {
+        String instance = "00000010-0000-7000-8000-000000000001";
+        String document = "00000016-0000-7000-8000-000000000035";
+        jdbc.update("UPDATE documents SET catalog_id='MZK01-999999996', catalog_state=NULL WHERE id=?", document);
+        jdbc.update("UPDATE plugin_instances SET configuration=jsonb_set(configuration, '{base_url}', "
+                + "'\"http://127.0.0.1:1/OAI\"'::jsonb) WHERE id=?", instance);
+        jdbc.update("INSERT INTO plugin_cursors(instance_id,operation,cursor) VALUES (?, 'sync:held', '') "
+                + "ON CONFLICT(instance_id,operation) DO UPDATE SET cursor=''", instance);
+        JsonNode failed = finishRun(startPluginRun(instance, "Unavailable held record"));
+        assertThat(failed.path("run").path("state").asString()).isEqualTo("Failed");
+        assertThat(jdbc.queryForObject("SELECT catalog_state FROM documents WHERE id=?", String.class, document)).isNull();
+        assertThat(jdbc.queryForObject("SELECT cursor FROM plugin_cursors WHERE instance_id=? "
+                + "AND operation='sync:held'", String.class, instance)).isEmpty();
+    }
+
     private JsonNode pluginDetail(JsonNode index, String id) {
         for (JsonNode instance : index.path("instances")) {
             if (id.equals(instance.path("id").asString())) {
@@ -501,6 +565,16 @@ class TasksTests {
                 String.class)).isEqualTo("00000016-0000-7000-8000-000000000035");
         assertThat(jdbc.queryForObject("SELECT catalog_state->>'kind' FROM documents WHERE id='00000016-0000-7000-8000-000000000003'", String.class))
                 .isEqualTo("gone");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id='00000016-0000-7000-8000-000000000002' AND d.rule_code='catalog-record-replaced'", Integer.class))
+                .isEqualTo(1);
+        assertThat(jdbc.queryForObject("SELECT d.subject FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id='00000016-0000-7000-8000-000000000002' AND d.rule_code='catalog-record-replaced'", String.class))
+                .isEqualTo(jdbc.queryForObject("SELECT catalog_id FROM documents WHERE id='00000016-0000-7000-8000-000000000002'",
+                        String.class));
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM iteration_defects d JOIN iterations i ON i.id=d.iteration_id "
+                + "WHERE i.document_id='00000016-0000-7000-8000-000000000003' AND d.rule_code='catalog-record-gone'", Integer.class))
+                .isEqualTo(1);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM requests WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class))
                 .isEqualTo(d1Requests);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM iterations WHERE document_id='00000016-0000-7000-8000-000000000001'", Integer.class))

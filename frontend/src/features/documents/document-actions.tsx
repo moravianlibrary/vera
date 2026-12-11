@@ -11,7 +11,7 @@
 import type { CancellationRequest, Overrule, Publication } from "@vera/contract/iterations";
 import type { DocumentRecord } from "@vera/domain/documents";
 import { currentIterationOf, followedIterationId } from "@vera/domain/documents";
-import type { Iteration, Session } from "@vera/domain/entities";
+import type { Document, Iteration, Session } from "@vera/domain/entities";
 import {
   isCancellable,
   isOverrulable,
@@ -34,6 +34,7 @@ import { ConsequenceDialog } from "@/components/dialogs/consequence-dialog";
 import { FormDialog } from "@/components/dialogs/form-dialog";
 import { ReasonDialog } from "@/components/dialogs/reason-dialog";
 import { FieldError, ReclassifyDialog } from "@/components/iteration-dialogs";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { documentsQueryKey } from "@/features/documents/use-documents-query";
 import { requestsQueryKey } from "@/features/requests/use-requests-query";
@@ -238,6 +239,42 @@ export function DocumentActions({
         onClose={close}
         title={title}
         iteration={iteration}
+      />
+    </>
+  );
+}
+
+// DOC-relink: Validation defects offer the same catalog repair action as the document pane.
+export function CatalogRelinkAction({
+  document,
+  iteration,
+  session,
+}: {
+  document: Document;
+  iteration: Iteration;
+  session: Session;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+  const { data: categories = [] } = useCategoriesQuery();
+  if (
+    document.catalogState == null ||
+    !can(session, "iteration.recheck", scopeOfIteration(categories, iteration.categoryId))
+  ) {
+    return null;
+  }
+  return (
+    <>
+      <Button size="sm" variant="outline" onClick={() => setIsOpen(true)}>
+        {i18n.t("actions.relink", { ns: "documents" })}
+      </Button>
+      <RelinkDialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title={document.title}
+        documentId={document.id}
+        replacingCatalogId={
+          document.catalogState.kind === "replaced" ? document.catalogState.catalogId : ""
+        }
       />
     </>
   );

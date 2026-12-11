@@ -45,6 +45,8 @@
   "defect.found": "nalezeno {{date}}",
   "defect.askersRead": "Žadatelé čtou:",
   "defect.openIn": "Otevřít v {{instance}} ↗",
+  "defect.catalogGoneName": "Záznam zmizel z katalogu",
+  "defect.catalogReplacedName": "Záznam byl v katalogu nahrazen",
   "decision.scanConflict": "Mezitím byl naskenován; strany spočítá sken.",
   "decision.pagePlaceholder": "např. 1 412",
   "decision.cancelled": "Pozastaveno",

@@ -10,6 +10,7 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.RUN_TARGETS;
 import static org.jooq.impl.DSL.coalesce;
+import static org.jooq.impl.DSL.noCondition;
 
 import cz.mzk.vera.iterations.IterationReviewCommands;
 import cz.mzk.vera.documents.CatalogMirrorWriter;
@@ -193,15 +194,23 @@ public class CatalogRunKind implements RunKind {
         OffsetDateTime now = clock.instant().atOffset(ZoneOffset.UTC);
         if (page.answer() instanceof HeldPage held) {
             for (String catalogId : held.gone()) {
+                if (held.decisions().contains(catalogId)) continue;
                 dropFromMirror(tx, page.instanceId(), catalogId, now);
+                tx.select(DOCUMENTS.ID).from(DOCUMENTS)
+                        .where(DOCUMENTS.CATALOG_ID.eq(catalogId)).fetch().forEach(record -> {
+                            reviewCommands.catalogGone(record.get(DOCUMENTS.ID), page.instanceId());
+                        });
+            }
+            for (String catalogId : held.restored()) {
+                if (held.decisions().contains(catalogId)) continue;
                 tx.select(DOCUMENTS.ID).from(DOCUMENTS).where(DOCUMENTS.CATALOG_ID.eq(catalogId))
-                        .fetch(DOCUMENTS.ID).forEach(reviewCommands::catalogGone);
+                        .fetch(DOCUMENTS.ID).forEach(reviewCommands::catalogRestored);
             }
             if (held.done()) {
                 tx.deleteFrom(PLUGIN_CURSORS).where(PLUGIN_CURSORS.INSTANCE_ID.eq(page.instanceId())
                         .and(PLUGIN_CURSORS.OPERATION.eq(HELD_CHECK))).execute();
             } else {
-                saveCursor(tx, page.instanceId(), HELD_CHECK, held.last());
+                saveCursor(tx, page.instanceId(), HELD_CHECK, held.cursor());
             }
             return new Applied(held.gone().size(), 0, 0, !held.done(), true, false, List.of(), "/documents");
         }
@@ -245,11 +254,19 @@ public class CatalogRunKind implements RunKind {
                     .set(CATALOG_MIRROR_SYNC.SYNCED_AT, now).execute();
             if (!more) {
                 droppedIds.addAll(finishRebuild(tx, context, now));
-                // The pass is read: the records VERA's documents name are read again before the run ends.
-                saveCursor(tx, page.instanceId(), HELD_CHECK, "");
             }
             replacements = answer.replaced();
             replacementUnits.putAll(result.units());
+            if (!more) {
+                Set<String> decisions = heldDecisions(page.instanceId());
+                decisions.addAll(droppedIds);
+                replacements.forEach(replacement -> {
+                    decisions.add(replacement.oldCatalogId());
+                    decisions.add(replacement.newCatalogId());
+                });
+                // Sync decisions are fresher than the held read in this same pass.
+                saveCursor(tx, page.instanceId(), HELD_CHECK, heldCursor("", decisions));
+            }
             tx.update(RUNS)
                     .set(RUNS.MIRROR_STORED, coalesce(RUNS.MIRROR_STORED, 0).add(answer.keep().size()))
                     .set(RUNS.MIRROR_DROPPED, coalesce(RUNS.MIRROR_DROPPED, 0).add(droppedIds.size()))
@@ -266,14 +283,14 @@ public class CatalogRunKind implements RunKind {
         for (String droppedId : droppedIds) {
             List<String> documents = tx.select(DOCUMENTS.ID).from(DOCUMENTS)
                     .where(DOCUMENTS.CATALOG_ID.eq(droppedId)).fetch(DOCUMENTS.ID);
-            documents.forEach(reviewCommands::catalogGone);
+            documents.forEach(documentId -> reviewCommands.catalogGone(documentId, page.instanceId()));
         }
         for (CatalogReplacement replacement : replacements) {
             List<String> documents = tx.select(DOCUMENTS.ID).from(DOCUMENTS)
                     .where(DOCUMENTS.CATALOG_ID.eq(replacement.oldCatalogId())).fetch(DOCUMENTS.ID);
             List<String> units = replacementUnits.getOrDefault(replacement.oldCatalogId(), List.of());
             for (String documentId : documents) {
-                reviewCommands.catalogReplacement(documentId, replacement.newCatalogId(), units, context.runId());
+                reviewCommands.catalogReplacement(documentId, replacement.newCatalogId(), units, context.runId(), page.instanceId());
                 if (replacement.newCatalogId().equals(tx.select(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
                         .where(DOCUMENTS.ID.eq(documentId)).fetchOne(DOCUMENTS.CATALOG_ID))) {
                     relinkedTargets.addAll(tx.select(DOCUMENTS.ID, ITERATIONS.ID).from(DOCUMENTS)
@@ -315,12 +332,19 @@ public class CatalogRunKind implements RunKind {
     // PLG-api-mirror: a catalog may not report every deletion, so after a pass each record a document
     // names is read again; one not found any more is dropped as the catalog would have dropped it.
     private Call heldCheck(String instanceId, String after) {
-        List<String> catalogIds = dsl.select(CATALOG_MIRROR.CATALOG_ID).from(CATALOG_MIRROR)
-                .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId)).and(CATALOG_MIRROR.DROPPED_AT.isNull())
-                .and(CATALOG_MIRROR.CATALOG_ID.gt(after))
-                .andExists(dsl.selectOne().from(DOCUMENTS).where(DOCUMENTS.CATALOG_ID.eq(CATALOG_MIRROR.CATALOG_ID)))
-                .orderBy(CATALOG_MIRROR.CATALOG_ID).limit(HELD_BATCH).fetch(CATALOG_MIRROR.CATALOG_ID);
+        HeldCursor cursor = parseHeldCursor(after);
+        after = cursor.after();
+        JsonNode storedBases = json.readTree(dsl.select(PLUGIN_INSTANCES.CATALOG_BASES).from(PLUGIN_INSTANCES)
+                .where(PLUGIN_INSTANCES.ID.eq(instanceId)).fetchOne(PLUGIN_INSTANCES.CATALOG_BASES).data());
+        List<String> bases = storedBases.valueStream().map(JsonNode::asString).toList();
+        var belongsToInstance = bases.isEmpty() ? noCondition()
+                : org.jooq.impl.DSL.or(bases.stream().map(base -> DOCUMENTS.CATALOG_ID.like(base + "-%")).toList());
+        List<String> catalogIds = dsl.selectDistinct(DOCUMENTS.CATALOG_ID).from(DOCUMENTS)
+                .where(belongsToInstance)
+                .and(DOCUMENTS.CATALOG_ID.gt(after))
+                .orderBy(DOCUMENTS.CATALOG_ID).limit(HELD_BATCH).fetch(DOCUMENTS.CATALOG_ID);
         List<String> gone = new ArrayList<>();
+        List<String> restored = new ArrayList<>();
         String last = after;
         boolean stopped = false;
         for (String catalogId : catalogIds) {
@@ -332,6 +356,8 @@ public class CatalogRunKind implements RunKind {
             }
             if (read instanceof PluginOutcome.Refused<ReadAnswer> refused && "not_found".equals(refused.code())) {
                 gone.add(catalogId);
+            } else if (read instanceof PluginOutcome.Answered<ReadAnswer>) {
+                restored.add(catalogId);
             }
             last = catalogId;
         }
@@ -339,7 +365,28 @@ public class CatalogRunKind implements RunKind {
         String failure = stopped && last.equals(after) ? "The source did not answer." : null;
         boolean done = !stopped && catalogIds.size() < HELD_BATCH;
         return new Call(List.of(), List.of(), 0, false, null,
-                new RunKind.Page(instanceId, HELD_CHECK, new HeldPage(gone, last, done), failure, null));
+                new RunKind.Page(instanceId, HELD_CHECK,
+                        new HeldPage(gone, restored, heldCursor(last, cursor.decisions()),
+                                cursor.decisions(), done), failure, null));
+    }
+
+    private Set<String> heldDecisions(String instanceId) {
+        String stored = dsl.select(PLUGIN_CURSORS.CURSOR).from(PLUGIN_CURSORS)
+                .where(PLUGIN_CURSORS.INSTANCE_ID.eq(instanceId))
+                .and(PLUGIN_CURSORS.OPERATION.eq(HELD_CHECK)).fetchOne(PLUGIN_CURSORS.CURSOR);
+        return new HashSet<>(parseHeldCursor(stored == null ? "" : stored).decisions());
+    }
+
+    private String heldCursor(String after, java.util.Collection<String> decisions) {
+        return after + "|" + String.join(",", decisions.stream().sorted().toList());
+    }
+
+    private HeldCursor parseHeldCursor(String cursor) {
+        int separator = cursor.indexOf('|');
+        if (separator < 0) return new HeldCursor(cursor, List.of());
+        String decisions = cursor.substring(separator + 1);
+        return new HeldCursor(cursor.substring(0, separator), decisions.isEmpty()
+                ? List.of() : List.of(decisions.split(",")));
     }
 
     // PLG-api-mirror: a dropped record a document names stays as last fetched, out of search and
@@ -432,5 +479,6 @@ public class CatalogRunKind implements RunKind {
     private record MirrorRow(String catalogId, String source, String sourceFormat) {}
     private record Reparsed(SyncAnswer.Keep keep) {}
     private record ReparsePage(List<Reparsed> records, int processed) {}
-    private record HeldPage(List<String> gone, String last, boolean done) {}
+    private record HeldPage(List<String> gone, List<String> restored, String cursor, List<String> decisions, boolean done) {}
+    private record HeldCursor(String after, List<String> decisions) {}
 }

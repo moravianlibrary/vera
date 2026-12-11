@@ -16,8 +16,8 @@ import {
 } from "@vera/contract/documents";
 import type { AskDecision } from "@vera/domain/documents";
 import { askDecisions, existingCopyStates } from "@vera/domain/documents";
-import type { Priority, Progress } from "@vera/domain/entities";
-import { priorities, progressValues } from "@vera/domain/entities";
+import type { CatalogRecord, Priority, Progress } from "@vera/domain/entities";
+import { catalogRecordValues, priorities, progressValues } from "@vera/domain/entities";
 import type { PublicStatus, Validation } from "@vera/domain/status";
 import { publicStatuses, validations } from "@vera/domain/status";
 import { answerLabels, existingCopyLabels } from "@/components/filters/value-labels";
@@ -67,6 +67,12 @@ const priorityLabels = {
   Normal: "documents:priority.Normal",
   Low: "documents:priority.Low",
 } as const satisfies Record<Priority, string>;
+
+const catalogRecordLabels = {
+  present: "documents:catalogRecord.present",
+  gone: "documents:catalogRecord.gone",
+  replaced: "documents:catalogRecord.replaced",
+} as const satisfies Record<CatalogRecord, string>;
 
 export const documentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = {
   view: "documents",
@@ -136,6 +142,12 @@ export const documentsView: ViewDefinition<DocumentQuery, DocumentGrouping> = {
       key: "existingCopies",
       label: "documents:field.existingCopy",
       field: vocabulary(existingCopyStates.toReversed(), existingCopyLabels),
+      audience: "staff",
+    },
+    {
+      key: "catalogRecord",
+      label: "documents:field.catalogRecord",
+      field: vocabulary(catalogRecordValues, catalogRecordLabels),
       audience: "staff",
     },
     {

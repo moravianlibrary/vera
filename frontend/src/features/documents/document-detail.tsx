@@ -380,9 +380,13 @@ function DefectsCard({ iteration, session }: { iteration: Iteration; session: Se
       {outstanding.map((defect) => (
         <DetailRow key={defect.key}>
           <b className="font-semibold">
-            {references.pluginInstances(defect.instanceId)} {defect.ruleCode}
+            {defect.ruleCode === "catalog-record-gone"
+              ? i18n.t("validations:defect.catalogGoneName")
+              : defect.ruleCode === "catalog-record-replaced"
+                ? i18n.t("validations:defect.catalogReplacedName")
+                : `${references.pluginInstances(defect.instanceId)} ${defect.ruleCode}`}
           </b>{" "}
-          <Muted>{defect.subject}</Muted>
+          {defect.subject !== null && <Muted>{defect.subject}</Muted>}
           <div className="text-muted-foreground">
             {textForViewer(defect.internalText ?? defect.publicText)}
           </div>

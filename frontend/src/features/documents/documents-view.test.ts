@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { myDocumentsView } from "@/features/documents/documents-view";
+import { documentsView, myDocumentsView } from "@/features/documents/documents-view";
 
 describe("My Documents project filter", () => {
   it("keeps the project in the URL query and exposes it as a public filter", () => {
@@ -11,5 +11,27 @@ describe("My Documents project filter", () => {
     expect(myDocumentsView.fields).toContainEqual(
       expect.objectContaining({ key: "projectIds", audience: "public" }),
     );
+  });
+});
+
+describe("Documents catalog record filter", () => {
+  it("offers the localized staff filter values in the filter menu declaration", () => {
+    const filter = documentsView.fields.find(({ key }) => key === "catalogRecord");
+    expect(filter).toMatchObject({
+      label: "documents:field.catalogRecord",
+      audience: "staff",
+      field: {
+        kind: "vocabulary",
+        values: ["present", "gone", "replaced"],
+        labels: {
+          present: "documents:catalogRecord.present",
+          gone: "documents:catalogRecord.gone",
+          replaced: "documents:catalogRecord.replaced",
+        },
+      },
+    });
+    const params = documentsView.toSearchParams({ catalogRecord: ["gone"] });
+    expect(params.get("catalogRecord")).toBe("gone");
+    expect(documentsView.parseSearchParams(params).catalogRecord).toEqual(["gone"]);
   });
 });

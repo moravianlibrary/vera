@@ -3514,6 +3514,7 @@
               ],
               "priorities": [],
               "existingCopies": [],
+              "catalogRecord": [],
               "askerIds": []
             },
             "propertyFacets": {

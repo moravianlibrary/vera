@@ -189,6 +189,34 @@ class AlephOaiCatalogAdapterTests {
     }
 
     @Test
+    void mapsOaiReadErrorsByTheirCode() throws Exception {
+        for (String fixture : List.of("id-does-not-exist.xml", "cannot-disseminate-format.xml")) {
+            byte[] body = readErrorFixture(fixture);
+            assertThatThrownBy(() -> adapter.read(context(new FakeHttp(recorded, null, body)),
+                    new ReadInput("MZK01-000001790"))).isInstanceOf(CatalogAdapterRefused.class)
+                    .hasMessage("not_found");
+        }
+        byte[] error = readErrorFixture("bad-argument.xml");
+        assertThatThrownBy(() -> adapter.read(context(new FakeHttp(recorded, null, error)),
+                new ReadInput("MZK01-000001790"))).isInstanceOf(PluginUnavailable.class)
+                .hasMessage("Aleph OAI answered badArgument");
+        byte[] noHeader = readErrorFixture("no-header.xml");
+        assertThatThrownBy(() -> adapter.read(context(new FakeHttp(recorded, null, noHeader)),
+                new ReadInput("MZK01-000001790"))).isInstanceOf(CatalogAdapterRefused.class)
+                .hasMessage("malformed");
+        byte[] deleted = readErrorFixture("deleted-header.xml");
+        assertThatThrownBy(() -> adapter.read(context(new FakeHttp(recorded, null, deleted)),
+                new ReadInput("MZK01-000001790"))).isInstanceOf(CatalogAdapterRefused.class)
+                .hasMessage("not_found");
+    }
+
+    private byte[] readErrorFixture(String name) throws Exception {
+        try (var input = getClass().getResourceAsStream("/oai-read-errors/" + name)) {
+            return input.readAllBytes();
+        }
+    }
+
+    @Test
     void recognizesPastedLinksAndBareIds() {
         TestContext context = context(new FakeHttp(recorded, null));
         assertThat(adapter.readLink(context, new ReadLinkInput("https://vufind.mzk.cz/Record/MZK01-000067431")).catalogId()).isEqualTo("MZK01-000067431");
