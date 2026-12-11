@@ -4,6 +4,19 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc10] - 2026-12-11
+
+### Fixed
+
+- Rechecking documents in bulk reaches the server; its confirmation states the count once and the
+  started run opens.
+- Starting a plugin run or re-reading a mirror opens the run, so its progress shows at once.
+- The Plugins page no longer counts a catalog's whole mirror on every load; the mirror line shows
+  when it was last synced.
+- *Re-read the mirror* is in the instance's menu, long settings wrap in the drawer, and a catalog's
+  web address (`opac_url`) shows among its settings.
+- The selected item of the collapsed navigation sits centred.
+
 ## [1.0.0-rc9] - 2026-12-11
 
 ### Added
