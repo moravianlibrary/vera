@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc9] - 2026-12-11
+
 ### Added
 
 - An RDCZ registry plugin: VERA checks the Czech digitization registry (Registr digitalizace) by
@@ -42,6 +44,10 @@ All notable changes to this project are documented here.
 - Records removed from a catalog without a trace are found by the check of held records, and a
   catalog error no longer marks a document's record as gone.
 - Sorting Documents or Requests without grouping no longer fails.
+- The API refuses texts, watchlist audiences, property types and list generations carrying keys
+  VERA does not know, and a name in no language, instead of storing them; a body it cannot read is
+  refused as a bad request, not a server error.
+- A start-up that cannot finish completing watchlist baselines no longer keeps VERA from starting.
 - A registry badge names the state in the viewer's language; filter counts end at the menu's edge.
 - A request names its batch by number, not by its internal ID.
 - A recheck's history entry no longer carries an English reason.
