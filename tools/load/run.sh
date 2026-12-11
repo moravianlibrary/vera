@@ -20,7 +20,8 @@ export LOAD_USERNAME LOAD_PASSWORD LOAD_VU_PASSWORD
 make images
 
 LOAD_DOCKER_CONTEXT="$(mktemp -d /tmp/vera-load-image.XXXXXX)"
-cp backend/testing/build/libs/testing-*.jar "$LOAD_DOCKER_CONTEXT/vera-testing.jar"
+# The jar just built: older versions' jars may still lie beside it.
+cp "$(ls -t backend/testing/build/libs/testing-*.jar | head -n 1)" "$LOAD_DOCKER_CONTEXT/vera-testing.jar"
 cp tools/load/Dockerfile "$LOAD_DOCKER_CONTEXT/Dockerfile"
 export LOAD_DOCKER_CONTEXT
 
