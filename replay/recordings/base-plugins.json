@@ -1636,6 +1636,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -1941,8 +2060,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -6959,6 +7078,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -7264,8 +7502,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -15783,6 +16021,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -16088,8 +16445,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -21041,6 +21398,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -21346,8 +21822,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -26966,6 +27442,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -27271,8 +27866,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -32370,6 +32965,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -32675,8 +33389,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -37635,6 +38349,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -37940,8 +38773,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -42857,6 +43690,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -43162,8 +44114,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -52464,6 +53416,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -52769,8 +53840,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -58438,6 +59509,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -58743,8 +59933,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true
@@ -63772,6 +64962,125 @@
                 ]
               },
               {
+                "id": "cz.mzk.vera.jq-restriction",
+                "descriptorId": "cz.mzk.vera.jq-restriction",
+                "name": "JqRestriction",
+                "kind": "Restriction",
+                "description": "Forbids digitizing when a jq condition matches a document and its properties.",
+                "versions": [
+                  {
+                    "version": "1.0.0",
+                    "contractVersion": "1.0",
+                    "maxInstances": null,
+                    "signer": "Moravská zemská knihovna v Brně",
+                    "installedAt": "2026-12-10",
+                    "installedBy": "00000001-0000-7000-8000-000000000003",
+                    "triggers": [
+                      "OnProposal",
+                      "OnRecordChange"
+                    ],
+                    "declares": {
+                      "properties": [],
+                      "identifierTypes": [],
+                      "rawStates": [],
+                      "rules": [],
+                      "agent": null,
+                      "generatorClass": null,
+                      "channelInterface": null,
+                      "operations": [],
+                      "loginEntry": null
+                    },
+                    "configFields": [
+                      {
+                        "key": "condition",
+                        "label": {
+                          "en": "Restriction condition",
+                          "cs": "Podmínka omezení"
+                        },
+                        "help": {
+                          "en": "A jq condition over the document and its properties. An exact true forbids digitization.",
+                          "cs": "Podmínka jq nad dokumentem a jeho vlastnostmi. Výsledek true zakazuje digitalizaci."
+                        },
+                        "type": "jq",
+                        "input": "document",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "public_text_cs",
+                        "label": {
+                          "en": "Text for askers (Czech)",
+                          "cs": "Text pro žadatele (česky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "public_text_en",
+                        "label": {
+                          "en": "Text for askers (English)",
+                          "cs": "Text pro žadatele (anglicky)"
+                        },
+                        "help": {
+                          "en": "Shown to askers when this restriction matches.",
+                          "cs": "Zobrazí se žadatelům při shodě omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      },
+                      {
+                        "key": "internal_text_cs",
+                        "label": {
+                          "en": "Text for curators (Czech)",
+                          "cs": "Text pro kurátory (česky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "internal_text_en",
+                        "label": {
+                          "en": "Text for curators (English)",
+                          "cs": "Text pro kurátory (anglicky)"
+                        },
+                        "help": {
+                          "en": "Staff-only reason for this restriction.",
+                          "cs": "Interní důvod omezení."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": true
+                      },
+                      {
+                        "key": "rule",
+                        "label": {
+                          "en": "Rule code",
+                          "cs": "Kód pravidla"
+                        },
+                        "help": {
+                          "en": "Shown with the finding; defaults to jq.",
+                          "cs": "Zobrazuje se u nálezu; výchozí hodnota je jq."
+                        },
+                        "type": "text",
+                        "isSecret": false,
+                        "isRequired": false
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
                 "id": "cz.mzk.vera.jq-custody",
                 "descriptorId": "cz.mzk.vera.jq-custody",
                 "name": "JqCustody",
@@ -64077,8 +65386,8 @@
                           "cs": "Základní URL"
                         },
                         "help": {
-                          "en": "Configure base url for this plugin.",
-                          "cs": "Nastavte položku base url pro tento zásuvný modul."
+                          "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                          "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                         },
                         "isSecret": false,
                         "isRequired": true

@@ -95,6 +95,7 @@ describe("getPluginIndex", () => {
       "FieldsCompleteness",
       "ForbiddenByRecordValue",
       "JqCustody",
+      "JqRestriction",
       "MaterialType",
       "PlaceOfPublication",
       "PriorityThenMix",
