@@ -1,0 +1,10 @@
+{
+  "response": {
+    "numFound": 2,
+    "start": 0,
+    "docs": [
+      { "id": "880001", "carkod": "volume-one-barcode", "cast": "1", "stav": "dokončeno" },
+      { "id": "880002", "carkod": "volume-two-barcode", "cast": "2", "stav": "zpracování" }
+    ]
+  }
+}

@@ -106,18 +106,57 @@ public final class RdczRegistry implements Registry, ConfigurationCheck {
 
     private JsonNode select(Document record, List<JsonNode> docs) {
         Document.Unit unit = record.unit();
-        if (unit == null) return docs.size() == 1 ? docs.getFirst() : null;
+        if (unit == null) return periodicalOrMultiVolume(record) || docs.size() != 1
+                ? null : docs.getFirst();
+        if (unit.type().equalsIgnoreCase("barcode")) {
+            for (JsonNode doc : docs) {
+                if (unit.value().equals(text(doc, "carkod"))) return doc;
+            }
+            if (periodicalOrMultiVolume(record) || describesVolumes(docs)) return null;
+            return docs.stream().min(java.util.Comparator.comparingInt(this::statePreference)).orElse(null);
+        }
         for (JsonNode doc : docs) {
             // A unit is a barcode, or a volume's name or number (volume-name, volume-number), which
             // RDCZ keeps as the year (rozsah), the part (cast) or the issue (cisloper).
-            if (unit.type().equalsIgnoreCase("barcode")) {
-                if (unit.value().equals(text(doc, "carkod"))) return doc;
-            } else if (unit.value().equals(text(doc, "rozsah")) || unit.value().equals(text(doc, "cast"))
+            if (unit.value().equals(text(doc, "rozsah")) || unit.value().equals(text(doc, "cast"))
                     || unit.value().equals(text(doc, "cisloper"))) {
                 return doc;
             }
         }
         return null;
+    }
+
+    private boolean periodicalOrMultiVolume(Document record) {
+        String type = record.type();
+        if (type == null) return false;
+        String normalized = type.toLowerCase(java.util.Locale.ROOT);
+        return normalized.contains("periodical") || normalized.contains("multi-volume")
+                || normalized.contains("multivolume");
+    }
+
+    private boolean describesVolumes(List<JsonNode> docs) {
+        List<String> ranges = new ArrayList<>();
+        for (JsonNode doc : docs) {
+            if (nonEmpty(text(doc, "cast")) || nonEmpty(text(doc, "cisloper"))) return true;
+            String range = text(doc, "rozsah");
+            if (nonEmpty(range) && !ranges.contains(range)) ranges.add(range);
+        }
+        return ranges.size() > 1;
+    }
+
+    private boolean nonEmpty(String value) {
+        return value != null && !value.isBlank();
+    }
+
+    private int statePreference(JsonNode doc) {
+        String state = text(doc, "stav");
+        if (state == null) return 3;
+        return switch (state) {
+            case "dokončeno" -> 0;
+            case "zpracování" -> 1;
+            case "plánováno" -> 2;
+            default -> 3;
+        };
     }
 
     private LookupAnswer answer(PluginContext context, JsonNode doc, String matchedBy) {

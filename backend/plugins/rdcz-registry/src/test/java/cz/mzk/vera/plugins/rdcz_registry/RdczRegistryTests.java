@@ -66,6 +66,40 @@ class RdczRegistryTests {
     }
 
     @Test
+    void barcodeSelectsExactCopyThenBestAvailableMonographCopy() throws IOException {
+        RdczRegistry registry = new RdczRegistry();
+        FixtureHttp exactHttp = new FixtureHttp();
+        LookupAnswer exact = registry.lookup(context(exactHttp), new LookupInput(
+                new Document("doc", null, new Document.Unit("barcode", "2619450994"), null, null, null),
+                List.of("cnb000519428")));
+        assertEquals("plánováno", exact.records().getFirst().rawState());
+        assertTrue(exact.records().getFirst().link().contains("473428"));
+
+        FixtureHttp otherCopyHttp = new FixtureHttp();
+        LookupAnswer otherCopy = registry.lookup(context(otherCopyHttp), new LookupInput(
+                new Document("doc", null, new Document.Unit("barcode", "2619450995"), null, null, null),
+                List.of("cnb000519428")));
+        assertEquals("dokončeno", otherCopy.records().getFirst().rawState());
+        assertTrue(otherCopy.records().getFirst().link().contains("473427"));
+    }
+
+    @Test
+    void barcodeDoesNotFallBackAcrossMonographVolumes() throws IOException {
+        LookupAnswer answer = new RdczRegistry().lookup(context(new FixtureHttp()), new LookupInput(
+                new Document("doc", null, new Document.Unit("barcode", "not-among-the-volumes"), null,
+                        "Monograph", null), List.of("cnb000765432")));
+        assertEquals("(absent)", answer.records().getFirst().rawState());
+    }
+
+    @Test
+    void periodicalBarcodeMustMatchAndVolumeUnitsStayStrict() throws IOException {
+        LookupAnswer answer = new RdczRegistry().lookup(context(new FixtureHttp()), new LookupInput(
+                new Document("doc", null, new Document.Unit("barcode", "unmatched"), null, "Periodical", null),
+                List.of("issn 0009-0549")));
+        assertEquals("(absent)", answer.records().getFirst().rawState());
+    }
+
+    @Test
     void notFoundAndTimeoutRemainDistinct() throws IOException {
         FixtureHttp notFound = new FixtureHttp();
         LookupAnswer answer = new RdczRegistry().lookup(context(notFound), new LookupInput(
@@ -129,6 +163,12 @@ class RdczRegistryTests {
             try {
                 if (query.contains("000341581")) {
                     return new Response(200, Map.of(), Files.readAllBytes(RECORDED.resolve("monograph-cnb.json")));
+                }
+                if (query.contains("000519428")) {
+                    return new Response(200, Map.of(), Files.readAllBytes(RECORDED.resolve("monograph-other-copies.json")));
+                }
+                if (query.contains("000765432")) {
+                    return new Response(200, Map.of(), Files.readAllBytes(RECORDED.resolve("monograph-volumes.json")));
                 }
                 if (query.contains("000000017")) {
                     return new Response(200, Map.of(), Files.readAllBytes(RECORDED.resolve("nothing-found.json")));

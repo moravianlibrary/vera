@@ -1,0 +1,11 @@
+{
+  "response": {
+    "numFound": 3,
+    "start": 0,
+    "docs": [
+      { "id": "473427", "carkod": "1002824650", "stav": "dokončeno" },
+      { "id": "473428", "carkod": "2619450994", "stav": "plánováno" },
+      { "id": "473429", "carkod": "2619450994", "stav": "dokončeno" }
+    ]
+  }
+}
