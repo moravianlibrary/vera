@@ -6,6 +6,8 @@ import cz.mzk.vera.plugin.catalog.CatalogReplacement;
 import cz.mzk.vera.plugin.catalog.CatalogAdapterRefusal;
 import cz.mzk.vera.plugin.catalog.CatalogAdapterRefused;
 import cz.mzk.vera.plugin.catalog.MirroredCatalog;
+import cz.mzk.vera.plugin.catalog.MirrorReparser;
+import cz.mzk.vera.plugin.catalog.ReparseInput;
 import cz.mzk.vera.plugin.catalog.SyncInput;
 import cz.mzk.vera.plugin.catalog.SyncAnswer;
 import cz.mzk.vera.plugin.catalog.ChangeFeed;
@@ -27,7 +29,13 @@ import java.util.Map;
 
 // BK3d; PLG-api-kinds: Catalog adapter.
 public final class AlephCatalogAdapter implements CatalogAdapter, LinkReader, SearchableCatalog,
-        MirroredCatalog, ChangeFeed {
+        MirroredCatalog, ChangeFeed, MirrorReparser {
+    @Override
+    public SyncAnswer.Keep reparse(PluginContext context, ReparseInput input) {
+        return new SyncAnswer.Keep(input.catalogId(), "Title", List.of(), List.of(), null,
+                Map.of("type", "Monograph", "title", "Title"), input.source(), input.sourceFormat());
+    }
+
     @Override
     public SyncAnswer sync(PluginContext context, SyncInput input) {
         Map<String, List<String>> fields = Wire.fields();

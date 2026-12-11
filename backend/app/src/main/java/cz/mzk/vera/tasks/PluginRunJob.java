@@ -41,6 +41,7 @@ import tools.jackson.databind.json.JsonMapper;
 @Component
 public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
     private static final int CHUNK_SIZE = 25;
+    private static final int RECHECK_CHUNK_SIZE = 200;
     private static final int LISTED_ITEMS = 6;
     private final DSLContext dsl;
     private final Clock clock;
@@ -82,7 +83,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                             DOCUMENTS.TYPE, DOCUMENTS.SHELF_MARK)
                     .from(RUN_TARGETS).join(DOCUMENTS).on(DOCUMENTS.ID.eq(RUN_TARGETS.DOCUMENT_ID))
                     .where(RUN_TARGETS.RUN_ID.eq(runId)).and(RUN_TARGETS.POSITION.ge(offset))
-                    .orderBy(RUN_TARGETS.POSITION).limit(CHUNK_SIZE)
+                    .orderBy(RUN_TARGETS.POSITION).limit(RECHECK_CHUNK_SIZE)
                     .fetch(row -> new RunKind.Target(row.get(RUN_TARGETS.POSITION), row.get(RUN_TARGETS.DOCUMENT_ID),
                             null, row.get(RUN_TARGETS.ITERATION_ID), row.get(DOCUMENTS.CATALOG_ID),
                             row.get(DOCUMENTS.TITLE), row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK)));
@@ -245,10 +246,20 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
             enqueueNext(tx, chunk.runId(), done, chunk.runTraceParent());
             return;
         }
-        List<Map<String, Object>> changes = applied.itemCountDelta() == 0 ? List.of()
-                : List.of(Map.of("label", applied.itemCountDelta()
-                        + ("/requests".equals(applied.changePath()) ? " proposals" : " catalog records"),
-                        "path", applied.changePath()));
+        List<Map<String, Object>> changes;
+        if ("reparse".equals(chunk.context().coreName())) {
+            JsonNode state = json.readTree(tx.select(RUNS.CHANGES).from(RUNS)
+                    .where(RUNS.ID.eq(chunk.runId())).fetchOne(RUNS.CHANGES).data());
+            JsonNode counts = state.path(0);
+            changes = List.of(Map.of("label", counts.path("withSource").asInt() + " records reread; "
+                    + counts.path("withoutSource").asInt() + " without source — fetched next time",
+                    "path", "/plugins"));
+        } else {
+            changes = applied.itemCountDelta() == 0 ? List.of()
+                    : List.of(Map.of("label", applied.itemCountDelta()
+                            + ("/requests".equals(applied.changePath()) ? " proposals" : " catalog records"),
+                            "path", applied.changePath()));
+        }
         tx.update(RUNS).set(RUNS.STATE, errors == 0 ? "Done" : "DoneWithErrors")
                 .set(RUNS.FINISHED_AT, now).set(RUNS.CHANGES, JSONB.valueOf(json.writeValueAsString(changes)))
                 .where(RUNS.ID.eq(chunk.runId())).execute();

@@ -217,6 +217,14 @@ class TasksTests {
         assertThat(log).contains("cancelled by Kateřina Novotná");
         assertThat(log).contains("7 of 12 processed", "finished — cancelled");
         assertThat(log.split("7 of 12 processed", -1)).hasSize(2);
+        int done = jdbc.queryForObject("SELECT done_count FROM runs WHERE id=?",
+                Integer.class, "00000013-0000-7000-8000-000000009915");
+        int items = jdbc.queryForObject("SELECT item_count FROM runs WHERE id=?",
+                Integer.class, "00000013-0000-7000-8000-000000009915");
+        String note = jdbc.queryForObject("SELECT note FROM runs WHERE id=?",
+                String.class, "00000013-0000-7000-8000-000000009915");
+        assertThat(note).isEqualTo("Stopped after " + done + " of " + items
+                + "; what it had already done stays.");
         client.post().uri("/api/tasks/T-missing/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isNotFound();
         client.post().uri("/api/tasks/00000013-0000-7000-8000-000000009905/cancel").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
@@ -356,6 +364,79 @@ class TasksTests {
         JsonNode done = finishRun(runId);
         assertThat(done.path("run").path("mirror").path("stored").asInt()).isEqualTo(3);
         assertThat(done.path("run").path("mirror").path("dropped").asInt()).isZero();
+    }
+
+    @Test
+    void catalogMirrorRereadAndCountsUseSourceIndexes() {
+        jdbc.execute((org.springframework.jdbc.core.ConnectionCallback<Void>) connection -> {
+            try (var statement = connection.createStatement()) {
+                statement.execute("SET enable_seqscan = off");
+                assertThat(explain(statement, "SELECT catalog_id FROM catalog_mirror "
+                        + "WHERE instance_id='00000010-0000-7000-8000-000000000001' AND source IS NOT NULL "
+                        + "AND catalog_id > '' ORDER BY catalog_id LIMIT 200"))
+                        .contains("catalog_mirror_with_source");
+                assertThat(explain(statement, "SELECT count(*) FROM catalog_mirror "
+                        + "WHERE instance_id='00000010-0000-7000-8000-000000000001' AND source IS NOT NULL"))
+                        .contains("catalog_mirror_with_source");
+                assertThat(explain(statement, "SELECT count(*) FROM catalog_mirror "
+                        + "WHERE instance_id='00000010-0000-7000-8000-000000000001' AND source IS NULL"))
+                        .contains("catalog_mirror_without_source");
+            } finally {
+                try (var statement = connection.createStatement()) {
+                    statement.execute("RESET enable_seqscan");
+                }
+            }
+            return null;
+        });
+    }
+
+    @Test
+    void catalogMirrorRereadCountsSourceRowsAcrossBatches() throws Exception {
+        String instanceId = "00000010-0000-7000-8000-000000000001";
+        String source = "<record xmlns=\"http://www.loc.gov/MARC21/slim\"><leader>00000nam a2200000 i 4500</leader>"
+                + "<controlfield tag=\"001\">L173</controlfield><datafield tag=\"245\"><subfield code=\"a\">Title</subfield>"
+                + "</datafield></record>";
+        jdbc.update("UPDATE catalog_mirror SET source=?, source_format='marcxml' WHERE instance_id=?",
+                source, instanceId);
+        jdbc.update("INSERT INTO catalog_mirror(instance_id,catalog_id,title,type,record,fetched_at,position,source,source_format) "
+                        + "SELECT ?, 'L173-' || lpad(n::text,4,'0'), 'Title', 'Monograph', '{}'::jsonb, "
+                        + "'2026-06-25T08:40:00Z'::timestamptz, 10000+n, "
+                        + "CASE WHEN n <= 201 THEN ? ELSE NULL END, "
+                        + "CASE WHEN n <= 201 THEN 'marcxml' ELSE NULL END FROM generate_series(1,204) n",
+                instanceId, source);
+        declareOperation(instanceId, "reparse");
+        int sourceRows = jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id=? AND source IS NOT NULL",
+                Integer.class, instanceId);
+        int noSourceRows = jdbc.queryForObject("SELECT count(*) FROM catalog_mirror WHERE instance_id=? AND source IS NULL",
+                Integer.class, instanceId);
+        assertThat(sourceRows).isGreaterThan(200);
+        assertThat(noSourceRows).isEqualTo(3);
+
+        String body = client.post().uri("/api/plugin-instances/" + instanceId + "/reparse-mirror")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of()).exchange().expectStatus().isOk()
+                .expectBody(String.class).returnResult().getResponseBody();
+        String runId = mapper.readTree(body).path("id").asString();
+        assertThat(runId).isNotBlank();
+        JsonNode done = finishRun(runId);
+        assertThat(done.path("run").path("state").asString())
+                .as("run failure: " + done.path("run").path("failure").asString()).isEqualTo("Done");
+        assertThat(done.path("run").path("itemCount").asInt()).isEqualTo(sourceRows);
+        assertThat(done.path("run").path("doneCount").asInt()).isEqualTo(sourceRows);
+        assertThat(jdbc.queryForObject("SELECT item_count FROM runs WHERE id=?", Integer.class, runId))
+                .isEqualTo(sourceRows);
+        assertThat(jdbc.queryForObject("SELECT done_count FROM runs WHERE id=?", Integer.class, runId))
+                .isEqualTo(sourceRows);
+        assertThat(jdbc.queryForObject("SELECT changes->0->>'label' FROM runs WHERE id=?", String.class, runId))
+                .isEqualTo(sourceRows + " records reread; 3 without source — fetched next time");
+    }
+
+    private String explain(java.sql.Statement statement, String query) throws java.sql.SQLException {
+        List<String> plan = new java.util.ArrayList<>();
+        try (var result = statement.executeQuery("EXPLAIN " + query)) {
+            while (result.next()) plan.add(result.getString(1));
+        }
+        return String.join("\n", plan);
     }
 
     @Test

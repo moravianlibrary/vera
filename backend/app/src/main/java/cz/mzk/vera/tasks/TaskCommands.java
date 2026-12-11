@@ -84,15 +84,13 @@ public class TaskCommands {
             return ActResult.refused(403, "You may not cancel another person's run", null);
         }
         Instant now = clock.instant();
-        int done = row.get(RUNS.DONE_COUNT);
-        int items = row.get(RUNS.ITEM_COUNT);
-        String note = "Stopped after " + done + " of " + items
-                + "; what it had already done stays.";
         dsl.update(RUNS)
                 .set(RUNS.STATE, "Cancelled")
                 .set(RUNS.FINISHED_AT, now.atOffset(ZoneOffset.UTC))
                 .set(RUNS.ITEMS_PER_MINUTE, (Double) null)
-                .set(RUNS.NOTE, note)
+                .set(RUNS.NOTE, org.jooq.impl.DSL.field(
+                        "format('Stopped after %s of %s; what it had already done stays.', {0}, {1})",
+                        String.class, RUNS.DONE_COUNT, RUNS.ITEM_COUNT))
                 .set(RUNS.CANCELLED_BY, caller.userId())
                 .where(RUNS.ID.eq(id))
                 .execute();

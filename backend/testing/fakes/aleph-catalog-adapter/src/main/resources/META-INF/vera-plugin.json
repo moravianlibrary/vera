@@ -11,7 +11,7 @@
     "agent": null,
     "generatorClass": null,
     "channelInterface": null,
-    "operations": ["readLink", "search", "sync", "changes"],
+    "operations": ["readLink", "search", "sync", "changes", "reparse"],
     "loginEntry": null
   },
   "configFields": [

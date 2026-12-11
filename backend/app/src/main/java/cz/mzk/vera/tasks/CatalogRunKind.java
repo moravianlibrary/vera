@@ -39,6 +39,7 @@ import java.util.Map;
 import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
+import org.jooq.Record;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -49,6 +50,7 @@ public class CatalogRunKind implements RunKind {
     // PLG-api-mirror: VERA's own cursor for reading held records again after a pass, so many a call.
     private static final String HELD_CHECK = "sync:held";
     private static final int HELD_BATCH = 30;
+    private static final int REPARSE_BATCH = 200;
 
     private final DSLContext dsl;
     private final PluginCalls calls;
@@ -137,10 +139,30 @@ public class CatalogRunKind implements RunKind {
     private Call reparse(Context context) {
         var source = CATALOG_MIRROR.field("source", String.class);
         var sourceFormat = CATALOG_MIRROR.field("source_format", String.class);
+        Record run = dsl.select(RUNS.CHANGES).from(RUNS).where(RUNS.ID.eq(context.runId())).fetchOne();
+        JsonNode counts;
+        if (context.offset() == 0) {
+            int withSource = dsl.selectCount().from(CATALOG_MIRROR)
+                    .where(CATALOG_MIRROR.INSTANCE_ID.eq(context.instanceId())).and(source.isNotNull())
+                    .fetchOne(0, int.class);
+            int withoutSource = dsl.selectCount().from(CATALOG_MIRROR)
+                    .where(CATALOG_MIRROR.INSTANCE_ID.eq(context.instanceId())).and(source.isNull())
+                    .fetchOne(0, int.class);
+            counts = json.createObjectNode().put("withSource", withSource).put("withoutSource", withoutSource);
+        } else {
+            JsonNode stored = json.readTree(run.get(RUNS.CHANGES).data());
+            counts = stored.path(0);
+        }
+        int total = counts.path("withSource").asInt();
+        int skipped = counts.path("withoutSource").asInt();
+        var after = context.offset() == 0 ? noCondition()
+                : CATALOG_MIRROR.CATALOG_ID.gt(json.readTree(run.get(RUNS.CHANGES).data())
+                        .path(1).path("after").asString());
         List<MirrorRow> rows = dsl.select(CATALOG_MIRROR.CATALOG_ID, source, sourceFormat)
                 .from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(context.instanceId()))
-                .and(source.isNotNull()).orderBy(CATALOG_MIRROR.POSITION).limit(25)
-                .offset(context.offset()).fetch(row -> new MirrorRow(row.get(CATALOG_MIRROR.CATALOG_ID),
+                .and(source.isNotNull()).and(after)
+                .orderBy(CATALOG_MIRROR.CATALOG_ID).limit(REPARSE_BATCH)
+                .fetch(row -> new MirrorRow(row.get(CATALOG_MIRROR.CATALOG_ID),
                         row.get(source), row.get(sourceFormat)));
         List<Reparsed> records = new ArrayList<>();
         for (MirrorRow row : rows) {
@@ -156,7 +178,9 @@ public class CatalogRunKind implements RunKind {
             }
         }
         return new Call(List.of(), List.of(), rows.size(), false, null,
-                new RunKind.Page(context.instanceId(), "reparse", new ReparsePage(records, rows.size()), null, null));
+                new RunKind.Page(context.instanceId(), "reparse",
+                        new ReparsePage(records, rows.size(), total, skipped,
+                                rows.isEmpty() ? "" : rows.get(rows.size() - 1).catalogId()), null, null));
     }
 
     @Override
@@ -216,17 +240,12 @@ public class CatalogRunKind implements RunKind {
         }
         if (page.answer() instanceof ReparsePage result) {
             for (Reparsed reparsed : result.records()) mirrorWriter.write(tx, page.instanceId(), reparsed.keep(), now);
-            int total = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
-                    .and(CATALOG_MIRROR.field("source", String.class).isNotNull()).fetchOne(0, int.class);
-            int skipped = tx.selectCount().from(CATALOG_MIRROR).where(CATALOG_MIRROR.INSTANCE_ID.eq(page.instanceId()))
-                    .and(CATALOG_MIRROR.field("source", String.class).isNull()).fetchOne(0, int.class);
-            boolean more = context.offset() + result.processed() < total;
-            if (!more) {
-                tx.update(RUNS).set(RUNS.CHANGES, JSONB.valueOf(json.writeValueAsString(List.of(
-                        Map.of("label", total + " records reread; " + skipped
-                                + " without source — fetched next time", "path", "/plugins")))))
-                        .where(RUNS.ID.eq(context.runId())).execute();
-            }
+            boolean more = context.offset() + result.processed() < result.total();
+            List<Object> runState = List.of(
+                    Map.of("withSource", result.total(), "withoutSource", result.skipped()),
+                    Map.of("after", result.after()));
+            tx.update(RUNS).set(RUNS.CHANGES, JSONB.valueOf(json.writeValueAsString(runState)))
+                    .where(RUNS.ID.eq(context.runId())).execute();
             return new Applied(result.processed(), 0, result.processed(), more, true, false, List.of(), "/plugins");
         }
         List<String> catalogIds = new ArrayList<>();
@@ -478,7 +497,7 @@ public class CatalogRunKind implements RunKind {
     private record SyncPage(SyncAnswer answer, Map<String, List<String>> units) {}
     private record MirrorRow(String catalogId, String source, String sourceFormat) {}
     private record Reparsed(SyncAnswer.Keep keep) {}
-    private record ReparsePage(List<Reparsed> records, int processed) {}
+    private record ReparsePage(List<Reparsed> records, int processed, int total, int skipped, String after) {}
     private record HeldPage(List<String> gone, List<String> restored, String cursor, List<String> decisions, boolean done) {}
     private record HeldCursor(String after, List<String> decisions) {}
 }
