@@ -13,7 +13,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import type { PhotoReading, ProposalSettings } from "@vera/contract/proposals";
 import type { ProposalLine } from "@vera/domain/proposals";
 import { readIdentifier } from "@vera/domain/proposals";
-import { Camera, ExternalLink, ScanBarcode } from "lucide-react";
+import { Camera, ExternalLink, Loader2, ScanBarcode } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/api/http";
@@ -61,7 +61,12 @@ export function CatalogSearchWay({
   const [query, setQuery] = useState("");
   const [catalogId, setCatalogId] = useState(allCatalogs);
   const picked = catalogId === allCatalogs ? null : catalogId;
-  const { data: hits, isFetching } = useQuery({
+  const {
+    data: hits,
+    isFetching,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["proposals", "catalog-search", query, picked],
     queryFn: () => searchCatalogs(query, picked),
     enabled: text.trim().length >= 3 && query.trim().length >= 3,
@@ -107,13 +112,32 @@ export function CatalogSearchWay({
                 </SelectContent>
               </Select>
             )}
-            <Button type="submit" size="sm" variant="outline" disabled={text.trim() === ""}>
+            <Button
+              type="submit"
+              size="sm"
+              variant="outline"
+              disabled={text.trim() === "" || isFetching}
+            >
+              {isFetching && <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />}
               {i18n.t("proposeWays.search", { ns: "documents" })}
             </Button>
           </form>
           {text.trim().length > 0 && text.trim().length < 3 && (
             <p className="text-xs text-muted-foreground">
               {i18n.t("proposeWays.minimumSearch", { ns: "documents" })}
+            </p>
+          )}
+          {isFetching && (
+            <p aria-live="polite" className="text-xs text-muted-foreground">
+              {i18n.t("proposeWays.searching", { ns: "documents" })}
+            </p>
+          )}
+          {isError && (
+            <p className="flex flex-wrap items-center gap-2 text-xs text-destructive">
+              {i18n.t("proposeWays.searchFailed", { ns: "documents" })}
+              <Button type="button" size="sm" variant="outline" onClick={() => void refetch()}>
+                {i18n.t("proposeWays.tryAgain", { ns: "documents" })}
+              </Button>
             </p>
           )}
           {query !== "" && hits !== undefined && hits.hits.length === 0 && !isFetching && (

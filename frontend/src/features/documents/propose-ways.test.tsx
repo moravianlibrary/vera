@@ -102,6 +102,71 @@ describe("catalog search", () => {
       await screen.findByText("Showing the first 50 results — narrow the search."),
     ).toBeInTheDocument();
   });
+
+  it("shows a running state and disables search while results are loading", async () => {
+    let finish!: () => void;
+    server.use(
+      http.get(`*/api${apiRoutes.proposalCatalogSearch}`, async () => {
+        await new Promise<void>((resolve) => {
+          finish = resolve;
+        });
+        return HttpResponse.json({ hits: [], more: false });
+      }),
+    );
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CatalogSearchWay
+          searchCatalogs={[{ id: "catalog", name: "Catalog" }]}
+          linkCatalogs={[]}
+          onAdd={vi.fn()}
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Search the catalog" }), {
+      target: { value: "abc" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("Searching the catalog…")).toHaveAttribute(
+      "aria-live",
+      "polite",
+    );
+    expect(screen.getByRole("button", { name: "Search" })).toBeDisabled();
+    finish();
+    await waitFor(() => expect(screen.queryByText("Searching the catalog…")).toBeNull());
+  });
+
+  it("shows an error and retries a failed catalog search", async () => {
+    let requests = 0;
+    server.use(
+      http.get(`*/api${apiRoutes.proposalCatalogSearch}`, () => {
+        requests += 1;
+        return requests === 1
+          ? new HttpResponse(null, { status: 500 })
+          : HttpResponse.json({ hits: [], more: false });
+      }),
+    );
+    render(
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+      >
+        <CatalogSearchWay
+          searchCatalogs={[{ id: "catalog", name: "Catalog" }]}
+          linkCatalogs={[]}
+          onAdd={vi.fn()}
+        />
+      </QueryClientProvider>,
+    );
+    fireEvent.change(screen.getByRole("textbox", { name: "Search the catalog" }), {
+      target: { value: "abc" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Search" }));
+
+    expect(await screen.findByText("The search failed.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    await waitFor(() => expect(requests).toBe(2));
+    await waitFor(() => expect(screen.queryByText("The search failed.")).toBeNull());
+  });
 });
 
 // ACT-ways-in: with several photo readers the person picks one; the first reads until they do.

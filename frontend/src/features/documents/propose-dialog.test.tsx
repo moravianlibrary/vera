@@ -311,6 +311,128 @@ describe("ProposeDialog", () => {
     expect(screen.queryByText("Which type?")).not.toBeInTheDocument();
   });
 
+  it("switches an earlier added item when one paste contains its value with another type", async () => {
+    openPropose(
+      {
+        ...proposalSettingsOf(mockStore(), mockProposalPlugins, resolveSession("reader")),
+        canDetectTypes: true,
+        identifierTypes: [
+          {
+            type: "catalogId",
+            labels: { en: "Catalog ID", cs: "Systémové číslo" },
+            recogniser: { pattern: "abc", normalisation: [], checksum: null },
+          },
+          {
+            type: "shelfMark",
+            labels: { en: "Shelf mark", cs: "Signatura" },
+            recogniser: { pattern: "ABC", normalisation: [], checksum: null },
+          },
+        ],
+      },
+      false,
+    );
+    await screen.findByRole("tab", { name: "Photo capture" });
+    const pasteTab = await screen.findByRole("tab", { name: "Paste list" });
+    fireEvent.focus(pasteTab);
+    fireEvent.keyDown(pasteTab, { key: "Enter" });
+    fireEvent.change(await screen.findByRole("textbox", { name: "Items, one per line" }), {
+      target: { value: "abc\nABC" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Add these" }));
+
+    expect(
+      await screen.findByText("ABC: type changed from Catalog ID to Shelf mark"),
+    ).toBeVisible();
+    expect(screen.getByText("1 item")).toBeInTheDocument();
+  });
+
+  it("rechecks an item when its identifier type changes after a miss", async () => {
+    const checkedTypes: string[] = [];
+    openPropose(
+      {
+        ...proposalSettingsOf(mockStore(), mockProposalPlugins, resolveSession("reader")),
+        identifierTypes: [
+          {
+            type: "catalogId",
+            labels: { en: "Catalog ID", cs: "Katalogové ID" },
+            recogniser: null,
+          },
+          { type: "isbn", labels: { en: "ISBN", cs: "ISBN" }, recogniser: null },
+        ],
+      },
+      false,
+    );
+    server.use(
+      http.post(`*${apiRoutes.proposalLookup}`, async ({ request }) => {
+        const body = (await request.json()) as { items: { type: string }[] };
+        checkedTypes.push(body.items[0]?.type ?? "");
+        return HttpResponse.json({ items: [{ kind: "notInCatalog" }] });
+      }),
+    );
+    await screen.findByRole("tab", { name: "Photo capture" });
+    const typeInput = await screen.findByRole("textbox", { name: "Identifier" });
+    fireEvent.change(typeInput, { target: { value: "9780306406157" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByText("1 item")).toBeInTheDocument();
+    await waitFor(() => expect(checkedTypes).toEqual(["catalogId"]));
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Identifier type" }));
+    fireEvent.click(await screen.findByRole("option", { name: "ISBN" }));
+    fireEvent.change(typeInput, { target: { value: "9780306406157" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+
+    expect(
+      await screen.findByText("9780306406157: type changed from Catalog ID to ISBN"),
+    ).toBeVisible();
+    await waitFor(() => expect(checkedTypes).toEqual(["catalogId", "isbn"]));
+  });
+
+  it("rechecks an item when its identifier type changes after a failed check", async () => {
+    const checkedTypes: string[] = [];
+    openPropose(
+      {
+        ...proposalSettingsOf(mockStore(), mockProposalPlugins, resolveSession("reader")),
+        identifierTypes: [
+          {
+            type: "catalogId",
+            labels: { en: "Catalog ID", cs: "Katalogové ID" },
+            recogniser: null,
+          },
+          { type: "isbn", labels: { en: "ISBN", cs: "ISBN" }, recogniser: null },
+        ],
+      },
+      false,
+    );
+    let first = true;
+    server.use(
+      http.post(`*${apiRoutes.proposalLookup}`, async ({ request }) => {
+        const body = (await request.json()) as { items: { type: string }[] };
+        checkedTypes.push(body.items[0]?.type ?? "");
+        if (first) {
+          first = false;
+          return new HttpResponse(null, { status: 500 });
+        }
+        return HttpResponse.json({ items: [{ kind: "notInCatalog" }] });
+      }),
+    );
+    await screen.findByRole("tab", { name: "Photo capture" });
+    const typeInput = await screen.findByRole("textbox", { name: "Identifier" });
+    fireEvent.change(typeInput, { target: { value: "9780306406157" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+    expect(await screen.findByText("Could not be checked")).toBeInTheDocument();
+    await waitFor(() => expect(checkedTypes).toEqual(["catalogId"]));
+
+    fireEvent.click(screen.getByRole("combobox", { name: "Identifier type" }));
+    fireEvent.click(await screen.findByRole("option", { name: "ISBN" }));
+    fireEvent.change(typeInput, { target: { value: "9780306406157" } });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
+
+    expect(
+      await screen.findByText("9780306406157: type changed from Catalog ID to ISBN"),
+    ).toBeVisible();
+    await waitFor(() => expect(checkedTypes).toEqual(["catalogId", "isbn"]));
+  });
+
   it("asks before closing with an item and keeps it when editing continues", async () => {
     openPropose();
     expect(await screen.findByText("1 item")).toBeInTheDocument();

@@ -222,10 +222,42 @@ function ProposeFlow({ session, viewTitle, onClose, ask }: ProposeFlowProps) {
       first.value.toLowerCase() === second.value.toLowerCase() && first.unit === second.unit;
     let duplicates = 0;
     let overLimit = 0;
+    const switched: { value: string; from: string; to: string; item: DraftItem }[] = [];
+    const alreadyFound: { value: string; kind: string }[] = [];
     const added: DraftItem[] = [];
     for (const line of lines) {
-      if ([...kept, ...added].some((item) => isSame(item, line))) {
-        duplicates += 1;
+      const sameIdentifier = [...kept, ...added].find((item) => isSame(item, line));
+      if (sameIdentifier !== undefined) {
+        if (sameIdentifier.type !== line.type && line.type !== null) {
+          if (
+            sameIdentifier.check === null ||
+            sameIdentifier.isCheckFailed ||
+            sameIdentifier.check.kind === "notInCatalog"
+          ) {
+            const replacement = { ...sameIdentifier, ...line, check: null, isCheckFailed: false };
+            const addedIndex = added.findIndex((item) => item.key === sameIdentifier.key);
+            if (addedIndex >= 0) added[addedIndex] = replacement;
+            switched.push({
+              value: line.value,
+              from:
+                sameIdentifier.type === null
+                  ? "?"
+                  : identifierLabelOf(rules, sameIdentifier.type, interfaceLanguage()),
+              to: identifierLabelOf(rules, line.type, interfaceLanguage()),
+              item: replacement,
+            });
+          } else {
+            alreadyFound.push({
+              value: line.value,
+              kind:
+                sameIdentifier.type === null
+                  ? "?"
+                  : identifierLabelOf(rules, sameIdentifier.type, interfaceLanguage()),
+            });
+          }
+        } else {
+          duplicates += 1;
+        }
         continue;
       }
 
@@ -243,8 +275,23 @@ function ProposeFlow({ session, viewTitle, onClose, ask }: ProposeFlowProps) {
       });
     }
 
+    if (switched.length > 0) {
+      const replacements = new Map(switched.map(({ item }) => [item.key, item]));
+      setItems((current) => current.map((item) => replacements.get(item.key) ?? item));
+      void check(
+        switched
+          .map(({ item }) => item)
+          .filter((item) => !added.some((addedItem) => addedItem.key === item.key)),
+      );
+    }
     setNotice(
       [
+        ...switched.map(({ value, from, to }) =>
+          i18n.t("proposal.typeChanged", { ns: "documents", value, from, to }),
+        ),
+        ...alreadyFound.map(({ value, kind }) =>
+          i18n.t("proposal.alreadyInListAs", { ns: "documents", value, kind }),
+        ),
         overLimit > 0 && i18n.t("proposal.overLimit", { ns: "documents", count: overLimit, limit }),
         duplicates > 0 && i18n.t("proposal.duplicates", { ns: "documents", count: duplicates }),
       ]
