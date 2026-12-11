@@ -59,9 +59,9 @@ journey("admin/manage-access", ({ step, as, api }) => {
     await page.goto("/access?view=roles");
     await page
       .getByRole("row")
-      .filter({ hasText: /^curator/ })
+      .filter({ hasText: /^curator/i })
       .click();
-    const role = page.getByRole("complementary", { name: "curator" });
+    const role = page.getByRole("complementary", { name: /^curator$/i });
     await role.getByRole("button", { name: "Edit grants…" }).click();
     const dialog = page.getByRole("dialog");
     const decisionScope = dialog.getByRole("combobox", { name: /request\.decide/ });
@@ -76,10 +76,10 @@ journey("admin/manage-access", ({ step, as, api }) => {
     await page.goto("/access?view=roles");
     await page
       .getByRole("row")
-      .filter({ hasText: /^admin/ })
+      .filter({ hasText: /^admin/i })
       .click();
     await page
-      .getByRole("complementary", { name: "admin" })
+      .getByRole("complementary", { name: /^admin/i })
       .getByRole("button", { name: "Edit grants…" })
       .click();
     const dialog = page.getByRole("dialog");
