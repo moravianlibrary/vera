@@ -40,6 +40,20 @@ public final class Problems {
         return ResponseEntity.status(status).header("Content-Type", "application/problem+json").body(body);
     }
 
+    // A problem Spring produced itself (an unreadable body, an unsupported method) gets the type and
+    // code VERA's own refusals carry for its status, so every answer fits the Problem shape.
+    static void shape(ProblemDetail problem) {
+        URI type = problem.getType();
+        if (type != null && !"about:blank".equals(type.toString())) return;
+        ProblemKind kind = KINDS.get(problem.getStatus());
+        if (kind == null) return;
+        problem.setType(URI.create("https://vera.mzk.cz/problems/" + kind.code()));
+        if (problem.getProperties() == null || !problem.getProperties().containsKey("code")) {
+            problem.setProperty("code", kind.code());
+        }
+        if (problem.getTitle() == null) problem.setTitle(kind.title());
+    }
+
     public record FieldError(String pointer, String code) {}
 
     private record ProblemKind(String code, String title) {}

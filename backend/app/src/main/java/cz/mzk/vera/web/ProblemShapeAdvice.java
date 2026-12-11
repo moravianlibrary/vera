@@ -11,7 +11,7 @@ import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
 
-// The API problem shape omits instance.
+// The API problem shape omits instance and always names its type.
 @ControllerAdvice
 @Order(Ordered.HIGHEST_PRECEDENCE)
 public final class ProblemShapeAdvice implements ResponseBodyAdvice<Object> {
@@ -30,6 +30,7 @@ public final class ProblemShapeAdvice implements ResponseBodyAdvice<Object> {
             ServerHttpResponse response) {
         if (body instanceof ProblemDetail problem) {
             problem.setInstance(null);
+            Problems.shape(problem);
         }
         return body;
     }

@@ -92,6 +92,18 @@ class ApiBoundaryTests {
     }
 
     @Test
+    void aBodyTheContractAcceptsButJavaCannotReadIsRefusedWithAProblemType() {
+        // Found by fuzzing: a text map keyed by a lone surrogate passed the request contract and then
+        // failed to bind, and Spring's own problem had no type, so the answer check made it a 500.
+        String admin = sessionCookie("00000001-0000-7000-8000-000000000003");
+        client.post().uri("/api/access/roles").header("Cookie", admin).contentType(MediaType.APPLICATION_JSON)
+                .body("{\"names\":{\"\\uda26`\":[]},\"descriptions\":{},\"grants\":[]}")
+                .exchange().expectStatus().isBadRequest().expectBody()
+                .jsonPath("$.type").isEqualTo("https://vera.mzk.cz/problems/bad_request")
+                .jsonPath("$.code").isEqualTo("bad_request");
+    }
+
+    @Test
     void announcementIsPublicToReadAndRequiresSignInToChange() {
         client.get().uri("/api/announcement").exchange().expectStatus().isOk()
                 .expectBody(String.class).isEqualTo("null");
@@ -257,7 +269,7 @@ class ApiBoundaryTests {
                 + "\"categoryImpact\",\"categoryIndex\",\"categoryRefine\",\"categorySave\",\"confirmEmail\","
                 + "\"custodyCreate\",\"custodyDelete\",\"custodyImpact\",\"custodyMembers\",\"custodySave\","
                 + "\"digitizationListCreate\",\"digitizationListIntake\",\"digitizationListPool\",\"digitizationLists\",\"documentDetail\","
-                + "\"documentRelink\",\"documents\",\"exportFields\",\"exportStart\",\"groupCreate\",\"groupMembers\",\"groupSave\",\"groups\","
+                + "\"documentRecheckRun\",\"documentRelink\",\"documents\",\"exportFields\",\"exportStart\",\"groupCreate\",\"groupMembers\",\"groupSave\",\"groups\","
                 + "\"hookCreate\",\"hookDelete\",\"hookDeliveryDiscard\","
                 + "\"hookDeliveryRetry\",\"hookPause\",\"hookPreview\",\"hookResume\","
                 + "\"hookRetry\",\"hookSave\",\"hookSendNow\",\"hookTest\",\"hooks\","
@@ -280,7 +292,7 @@ class ApiBoundaryTests {
                 + "\"notificationHooks\",\"notificationPreferenceGet\",\"notificationPreferencePatch\",\"notificationPreferenceStopWatchlist\","
                 + "\"pluginCustodyInputs\",\"pluginDocumentTypeSuggestions\","
                 + "\"pluginInstanceCreate\",\"pluginInstanceDelete\",\"pluginInstanceDisable\","
-                + "\"pluginInstanceEnable\",\"pluginInstanceImpact\",\"pluginInstanceReset\",\"pluginInstanceRun\","
+                + "\"pluginInstanceEnable\",\"pluginInstanceImpact\",\"pluginInstanceReparseMirror\",\"pluginInstanceReset\",\"pluginInstanceRun\","
                 + "\"pluginInstanceSave\",\"pluginInstanceTry\",\"pluginInstanceUpgrade\",\"pluginInstanceUpgradeRead\","
                 + "\"pluginInstances\",\"pluginUpload\",\"pluginUploadInstall\",\"plugins\","
                 + "\"projectApprove\",\"projectCreate\",\"projectDecision\",\"projectDelete\","
@@ -296,7 +308,7 @@ class ApiBoundaryTests {
                 + "\"roleImpact\",\"roleSave\",\"roles\",\"runningTasks\",\"scheduleCreate\",\"scheduleDelete\",\"schedulePause\","
                 + "\"scheduleResume\",\"scheduleRun\",\"scheduleSave\",\"schedules\","
                 + "\"sendVerificationAgain\",\"session\",\"settingsGet\","
-                + "\"settingsPatch\",\"signUp\",\"taskCancel\",\"taskDetail\",\"taskFile\",\"taskLog\",\"taskRerun\","
+                + "\"settingsPatch\",\"signUp\",\"taskCancel\",\"taskDetail\",\"taskFile\",\"taskItemsCsv\",\"taskLog\",\"taskRerun\","
                 + "\"taskRetention\",\"tasks\",\"userGroups\",\"userRestore\",\"userRoles\","
                 + "\"userSuspend\",\"users\",\"validationAccept\",\"validationDeny\",\"validationDetail\","
                 + "\"validationRevoke\",\"validations\",\"watchlistChannels\",\"watchlistCreate\","
