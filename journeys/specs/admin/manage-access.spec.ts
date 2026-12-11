@@ -6,7 +6,7 @@ journey("admin/manage-access", ({ step, as, api }) => {
   step(1, "find Adam with no access", async () => {
     page = await as("admin");
     await page.goto("/access");
-    await expect(page.getByRole("heading", { name: "Users management" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "User management" })).toBeVisible();
     await page.getByRole("row").filter({ hasText: "Adam Kolář" }).click();
     await expect(
       page.getByText(/No access yet: They logged in through Local accounts/),

@@ -8,6 +8,6 @@ journey("smoke", ({ step, as }) => {
 
   step(2, "the admin sees Users & Groups", async () => {
     const page = await as("admin");
-    await expect(page.getByRole("link", { name: "Users management" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "User management" })).toBeVisible();
   });
 });
