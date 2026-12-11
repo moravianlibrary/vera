@@ -43,8 +43,12 @@ USERS='reader 00000001-0000-7000-8000-000000000005
 curator 00000001-0000-7000-8000-000000000001
 admin 00000001-0000-7000-8000-000000000003'
 FUZZ_STATUS=0
+# FUZZ_ROLES (e.g. "curator admin") and FUZZ_PATHS (a path regex) narrow a run to what failed before.
+INCLUDE=()
+if [ "${FUZZ_PATHS:-}" ]; then INCLUDE=(--include-path-regex "$FUZZ_PATHS"); fi
 while read -r ROLE USER_ID; do
   [ "$ROLE" ] || continue
+  if [ "${FUZZ_ROLES:-}" ] && ! printf ' %s ' $FUZZ_ROLES | grep -q " $ROLE "; then continue; fi
   ROLE_OUT="$OUT/$ROLE"
   mkdir -p "$ROLE_OUT"
   curl -fsS -X POST -H 'Content-Type: application/json' \
@@ -64,7 +68,7 @@ while read -r ROLE USER_ID; do
     "$IMAGE" run contract/openapi.json --url "$API_URL" \
     --header "Cookie: $COOKIE" \
     --checks not_a_server_error,response_schema_conformance,status_code_conformance,content_type_conformance \
-    --exclude-path-regex '^/(_engine(/|$)|session/logout$)' \
+    --exclude-path-regex '^/(_engine(/|$)|session/logout$)' "${INCLUDE[@]}" \
     --phases fuzzing --max-examples "$MAX_EXAMPLES" --report html,junit \
     --report-dir /results/report --report-junit-path /results/junit.xml \
     2>&1 | tee "$ROLE_OUT/schemathesis.log"
