@@ -32,3 +32,8 @@ backend/.gradle/
 backend/**/build/
 .deploy-local.env
 /dist/
+
+# jqwik keeps the cases that failed last time here, per test run; not source.
+.jqwik-database
+# Scratch output at the repository root (e.g. a migration's before-and-after snapshot).
+/build/
