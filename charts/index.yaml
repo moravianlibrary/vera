@@ -2,8 +2,19 @@ apiVersion: v1
 entries:
   vera:
   - apiVersion: v2
+    appVersion: 1.0.0-rc9
+    created: "2026-12-11T10:57:09.119280736+01:00"
+    description: VERA, the Moravian Library's digitization planner, with its database
+      and optional observability stack.
+    digest: 7edc87ed1a308a2536c977277d15cf5cc3852889ef40fa2bf9c1adb475c67a46
+    name: vera
+    type: application
+    urls:
+    - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc9.tgz
+    version: 1.0.0-rc9
+  - apiVersion: v2
     appVersion: 1.0.0-rc8
-    created: "2026-12-10T11:34:53.5634646+01:00"
+    created: "2026-12-11T10:57:09.116880062+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: 4f555a0af874f2d398f3b1d7adb1c19b4d5765b39bf9f223e543797bcdac15e0
@@ -14,7 +25,7 @@ entries:
     version: 1.0.0-rc8
   - apiVersion: v2
     appVersion: 1.0.0-rc7
-    created: "2026-12-10T11:34:53.5625751+01:00"
+    created: "2026-12-11T10:57:09.114013544+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: 7211dbcfbf099561f68d1520a632d4a5c80891b0f0c62ed2908fa229f5d59ad6
@@ -25,7 +36,7 @@ entries:
     version: 1.0.0-rc7
   - apiVersion: v2
     appVersion: 1.0.0-rc6
-    created: "2026-12-10T11:34:53.56122751+01:00"
+    created: "2026-12-11T10:57:09.111359834+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a58c08b424ca8b6f266e78e6a815732b0d27104471f971816af1726feaa714c7
@@ -36,7 +47,7 @@ entries:
     version: 1.0.0-rc6
   - apiVersion: v2
     appVersion: 1.0.0-rc5
-    created: "2026-12-10T11:34:53.55984032+01:00"
+    created: "2026-12-11T10:57:09.109825758+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a6037740c38401ee96aaa6b7c1a16070ecc09d2d37316932bef9a452d0bad2dc
@@ -47,7 +58,7 @@ entries:
     version: 1.0.0-rc5
   - apiVersion: v2
     appVersion: 1.0.0-rc4
-    created: "2026-12-10T11:34:53.558616768+01:00"
+    created: "2026-12-11T10:57:09.106422296+01:00"
     description: VERA, the Moravian Library's digitization planner, with its database
       and optional observability stack.
     digest: a9e8db7de61d4ac3232dd067b89ebec0f90a8b842b66e32409a2d9a12ec35abf
@@ -58,7 +69,7 @@ entries:
     version: 1.0.0-rc4
   - apiVersion: v2
     appVersion: 1.0.0-rc3
-    created: "2026-12-10T11:34:53.557319953+01:00"
+    created: "2026-12-11T10:57:09.103633372+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -74,7 +85,7 @@ entries:
     version: 1.0.0-rc3
   - apiVersion: v2
     appVersion: 1.0.0-rc2
-    created: "2026-12-10T11:34:53.550322822+01:00"
+    created: "2026-12-11T10:57:09.096171541+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -90,7 +101,7 @@ entries:
     version: 1.0.0-rc2
   - apiVersion: v2
     appVersion: 1.0.0-rc1
-    created: "2026-12-10T11:34:53.543795794+01:00"
+    created: "2026-12-11T10:57:09.089883611+01:00"
     dependencies:
     - condition: observability.enabled
       name: clickstack
@@ -104,4 +115,4 @@ entries:
     urls:
     - https://moravianlibrary.github.io/vera/charts/vera-1.0.0-rc1.tgz
     version: 1.0.0-rc1
-generated: "2026-12-10T11:34:53.536321506+01:00"
+generated: "2026-12-11T10:57:09.084656648+01:00"
