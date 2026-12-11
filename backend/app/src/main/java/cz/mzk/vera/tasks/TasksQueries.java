@@ -5,9 +5,10 @@ import static cz.mzk.vera.db.tables.Tables.INTENTION_TEMPLATES;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
-import static cz.mzk.vera.db.tables.Tables.RUN_ERRORS;
 import static cz.mzk.vera.db.tables.Tables.RUN_FILES;
 import static cz.mzk.vera.db.tables.Tables.RUN_ITEMS;
+import static cz.mzk.vera.db.tables.Tables.RUN_TARGETS;
+import static cz.mzk.vera.db.tables.Tables.RUN_ERRORS;
 import static cz.mzk.vera.db.tables.Tables.RUN_LOG;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
@@ -153,7 +154,14 @@ public class TasksQueries {
                         r.get(RUN_ITEMS.ITERATION_ID), r.get(DOCUMENTS.TITLE), r.get(RUN_ITEMS.ERROR),
                         r.get(DOCUMENTS.CATALOG_ID), r.get(DOCUMENTS.UNIT_VALUE),
                         r.get(DOCUMENTS.ID)));
-        List<Map<String, Object>> errors = items.stream().filter(item -> item.get("error") != null).toList();
+        List<Map<String, Object>> errors = dsl.select(RUN_ERRORS.ITERATION_ID, RUN_ERRORS.MESSAGE, DOCUMENTS.TITLE,
+                        DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE, DOCUMENTS.ID)
+                .from(RUN_ERRORS).leftJoin(ITERATIONS).on(ITERATIONS.ID.eq(RUN_ERRORS.ITERATION_ID))
+                .leftJoin(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
+                .where(RUN_ERRORS.RUN_ID.eq(id)).orderBy(RUN_ERRORS.POSITION).limit(LISTED_ITEMS)
+                .fetch(r -> item(r.get(RUN_ERRORS.ITERATION_ID), r.get(DOCUMENTS.TITLE),
+                        r.get(RUN_ERRORS.MESSAGE), r.get(DOCUMENTS.CATALOG_ID),
+                        r.get(DOCUMENTS.UNIT_VALUE), r.get(DOCUMENTS.ID)));
         result.put("errors", errors);
         result.put("items", items);
         result.put("log", log(row, now));
@@ -199,14 +207,29 @@ public class TasksQueries {
         writeCsvRow(writer, language.equals("cs")
                 ? List.of("Katalogové ID", "Jednotka", "Název", "Výsledek", "Chyba nebo poznámka", "Odkaz")
                 : List.of("Catalog ID", "Unit", "Title", "Outcome", "Error or note", "Link"));
-        try (Cursor<? extends Record> rows = dsl.select(DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE,
-                        DOCUMENTS.TITLE, RUN_ITEMS.ERROR, DOCUMENTS.ID)
-                .from(RUN_ITEMS).join(ITERATIONS).on(ITERATIONS.ID.eq(RUN_ITEMS.ITERATION_ID))
-                .join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
-                .where(RUN_ITEMS.RUN_ID.eq(id)).and(errorsOnly ? RUN_ITEMS.ERROR.isNotNull() : trueCondition())
-                .orderBy(RUN_ITEMS.POSITION).fetchLazy()) {
+        Record run = visibleRun(userId, id, clock.instant());
+        int done = run.get(RUNS.DONE_COUNT);
+        boolean targetless = dsl.fetchCount(dsl.selectFrom(RUN_TARGETS).where(RUN_TARGETS.RUN_ID.eq(id))) == 0;
+        var select = errorsOnly || targetless
+                ? dsl.select(DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE, DOCUMENTS.TITLE,
+                        RUN_ERRORS.MESSAGE, DOCUMENTS.ID)
+                    .from(RUN_ERRORS)
+                    .leftJoin(ITERATIONS).on(ITERATIONS.ID.eq(RUN_ERRORS.ITERATION_ID))
+                    .leftJoin(RUN_TARGETS).on(RUN_TARGETS.RUN_ID.eq(RUN_ERRORS.RUN_ID)
+                            .and(RUN_TARGETS.ITERATION_ID.eq(RUN_ERRORS.ITERATION_ID)))
+                    .leftJoin(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID)
+                            .or(DOCUMENTS.ID.eq(RUN_TARGETS.DOCUMENT_ID)))
+                    .where(RUN_ERRORS.RUN_ID.eq(id)).orderBy(RUN_ERRORS.POSITION)
+                : dsl.select(DOCUMENTS.CATALOG_ID, DOCUMENTS.UNIT_VALUE, DOCUMENTS.TITLE,
+                        RUN_ERRORS.MESSAGE, DOCUMENTS.ID)
+                    .from(RUN_TARGETS).join(DOCUMENTS).on(DOCUMENTS.ID.eq(RUN_TARGETS.DOCUMENT_ID))
+                    .leftJoin(RUN_ERRORS).on(RUN_ERRORS.RUN_ID.eq(RUN_TARGETS.RUN_ID)
+                            .and(RUN_ERRORS.ITERATION_ID.eq(RUN_TARGETS.ITERATION_ID)))
+                    .where(RUN_TARGETS.RUN_ID.eq(id)).and(RUN_TARGETS.POSITION.lt(done))
+                    .orderBy(RUN_TARGETS.POSITION);
+        try (Cursor<? extends Record> rows = select.fetchLazy()) {
             for (Record row : rows) {
-                String error = row.get(RUN_ITEMS.ERROR);
+                String error = row.get(RUN_ERRORS.MESSAGE);
                 String unit = row.get(DOCUMENTS.UNIT_VALUE);
                 writeCsvRow(writer, java.util.Arrays.asList(row.get(DOCUMENTS.CATALOG_ID), unit,
                         row.get(DOCUMENTS.TITLE), error == null ? (language.equals("cs") ? "v pořádku" : "ok")
