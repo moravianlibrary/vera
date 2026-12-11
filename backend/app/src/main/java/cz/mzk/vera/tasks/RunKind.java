@@ -31,7 +31,12 @@ public interface RunKind {
     record PlacementAnswer(int position, String requestId, RequestPlacements.Placement placement) { }
 
     record Call(List<TargetAnswer> answers, List<PlacementAnswer> placements, int processed,
-            boolean allUnavailable, String failure, Page page) { }
+            boolean allUnavailable, String failure, Page page, List<String> notes) {
+        public Call(List<TargetAnswer> answers, List<PlacementAnswer> placements, int processed,
+                boolean allUnavailable, String failure, Page page) {
+            this(answers, placements, processed, allUnavailable, failure, page, List.of());
+        }
+    }
 
     record Page(String instanceId, String operation, Object answer, String failure, JsonNode agent) {
         static Page sync(String instanceId, String operation, PluginOutcome<SyncAnswer> outcome, JsonNode agent) {

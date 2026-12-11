@@ -12378,7 +12378,8 @@
                               "search",
                               "changes",
                               "sync",
-                              "reparse"
+                              "reparse",
+                              "prepare"
                             ]
                           }
                         },
@@ -13442,7 +13443,8 @@
                             "search",
                             "changes",
                             "sync",
-                            "reparse"
+                            "reparse",
+                            "prepare"
                           ]
                         }
                       },

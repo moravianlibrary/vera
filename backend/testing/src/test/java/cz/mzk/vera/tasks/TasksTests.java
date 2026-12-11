@@ -149,12 +149,21 @@ class TasksTests {
     void itemsCsvStreamsAllItemsOrOnlyErrorsAndUsesTaskReadPermission() throws Exception {
         String runId = "00000013-0000-7000-8000-000000009905";
         jdbc.update("DELETE FROM run_items WHERE run_id=?", runId);
-        List<String> iterations = jdbc.queryForList("SELECT id FROM iterations ORDER BY id LIMIT 3", String.class);
-        assertThat(iterations).hasSize(3);
-        for (int i = 0; i < iterations.size(); i++) {
-            jdbc.update("INSERT INTO run_items(run_id, position, iteration_id, error) VALUES (?, ?, ?, ?)",
-                    runId, i, iterations.get(i), i == 0 ? "Test error" : null);
+        jdbc.update("DELETE FROM run_targets WHERE run_id=?", runId);
+        jdbc.update("DELETE FROM run_errors WHERE run_id=?", runId);
+        List<String> documents = jdbc.queryForList("SELECT id FROM documents ORDER BY id LIMIT 10", String.class);
+        assertThat(documents).hasSize(10);
+        for (int i = 0; i < documents.size(); i++) {
+            String iteration = jdbc.query("SELECT id FROM iterations WHERE document_id=? ORDER BY attempt DESC LIMIT 1",
+                    rs -> rs.next() ? rs.getString(1) : null, documents.get(i));
+            jdbc.update("INSERT INTO run_targets(run_id, position, document_id, iteration_id) VALUES (?, ?, ?, ?)",
+                    runId, i, documents.get(i), iteration);
+            if (i < 10) {
+                jdbc.update("INSERT INTO run_errors(run_id, iteration_id, message, at_item, position) VALUES (?, ?, ?, ?, ?)",
+                        runId, iteration, "Test error " + i, i == 8 ? 1 : i + 1, i);
+            }
         }
+        jdbc.update("UPDATE runs SET done_count=10 WHERE id=?", runId);
         byte[] all = client.get().uri("/api/tasks/" + runId + "/items.csv")
                 .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .header("Accept-Language", "en")
@@ -163,15 +172,19 @@ class TasksTests {
                 .expectBody(byte[].class).returnResult().getResponseBody();
         String csv = new String(all, java.nio.charset.StandardCharsets.UTF_8);
         assertThat(all).startsWith((byte) 0xef, (byte) 0xbb, (byte) 0xbf);
-        assertThat(csv.lines()).hasSize(4);
+        assertThat(csv.lines()).hasSize(11);
         assertThat(csv).contains("Catalog ID", "Outcome", "/documents/");
 
         String errors = client.get().uri("/api/tasks/" + runId + "/items.csv?only=errors")
                 .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody();
-        int errorCount = jdbc.queryForObject("SELECT count(*) FROM run_items WHERE run_id=? AND error IS NOT NULL",
+        int errorCount = jdbc.queryForObject("SELECT count(*) FROM run_errors WHERE run_id=?",
                 Integer.class, runId);
         assertThat(errors.lines()).hasSize(errorCount + 1);
+        JsonNode detail = get("/api/tasks/" + runId, "00000001-0000-7000-8000-000000000003");
+        assertThat(detail.path("errors").size()).isEqualTo(6);
+        assertThat(detail.path("errors").toString()).contains("Test error 5").doesNotContain("Test error 6");
+        assertThat(errors).contains("Test error 8");
         client.get().uri("/api/tasks/" + runId + "/items.csv")
                 .header("Cookie", session("00000001-0000-7000-8000-000000000008"))
                 .exchange().expectStatus().isNotFound();

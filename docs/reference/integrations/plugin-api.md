@@ -94,6 +94,7 @@ required. Inputs and answers are named here; their fields are in `domain/src/plu
 | | `sync` *(optional)* | its cursor | a page of records to keep, ids to drop and ids replaced by another (old, new), the next cursor, and whether more follow | — |
 | | `reparse` *(optional; MirrorReparser)* | a catalog id, stored source and its format | the same kept record as `sync`, extracted offline | — |
 | Property source | `values` | the record and its iteration | values for the properties it declares, each with its tier | — |
+| Validation | `prepare` *(optional)* | the records in one run chunk | nothing; prepares shared outside-service state before checks | — |
 | Registry | `lookup` | the record's identifiers | the raw state and its link, per record found | — |
 | Validation | `check` | the record and its properties | defects: rule, field, public and internal text per language, optional link | — |
 

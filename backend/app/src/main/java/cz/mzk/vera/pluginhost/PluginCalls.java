@@ -24,6 +24,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import org.jooq.DSLContext;
 import org.jooq.Record;
 import org.slf4j.Logger;
@@ -86,6 +87,28 @@ public class PluginCalls {
         return call(dsl, instanceId, kind, operation, body);
     }
 
+    public <K, A> PluginOutcome<A> callCancellable(String instanceId, Class<K> kind, String operation,
+            BooleanSupplier cancelled, BiFunction<K, PluginContext, A> body) {
+        return call(dsl, instanceId, kind, operation, null, cancelled, body);
+    }
+
+    public boolean declaresOperation(String instanceId, Class<?> kind, String operation) {
+        Record row = dsl.select(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID, PLUGIN_IMPLEMENTATIONS.VERSIONS)
+                .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
+                .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
+                .where(PLUGIN_INSTANCES.ID.eq(instanceId).and(PLUGIN_INSTANCES.IS_ENABLED.isTrue())
+                        .and(PLUGIN_INSTANCES.IS_DELETED.isFalse())).fetchOne();
+        if (row == null) return false;
+        JsonNode versions = mapper.readTree(row.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data());
+        String version = versions.isArray() && !versions.isEmpty() ? versions.get(0).path("version").asString() : "";
+        PluginLoader.LoadedPlugin plugin = installed.find(row.get(PLUGIN_IMPLEMENTATIONS.DESCRIPTOR_ID), version);
+        if (plugin == null || plugin.kind() != kind) return false;
+        for (JsonNode value : plugin.declaration().path("declares").path("operations")) {
+            if (operation.equals(value.asString())) return true;
+        }
+        return false;
+    }
+
     public <K, A> PluginOutcome<A> call(DSLContext source, String instanceId, Class<K> kind,
             String operation, BiFunction<K, PluginContext, A> body) {
         return call(source, instanceId, kind, operation, null, body);
@@ -101,7 +124,7 @@ public class PluginCalls {
         if (plugin == null || plugin.kind() != Custody.class) throw new IllegalArgumentException("Custody version is unavailable.");
         PluginHttp http = request -> { throw new cz.mzk.vera.plugin.PluginUnavailable("This preview does not use HTTP."); };
         PluginContext context = new CallContext(implementationId, Map.copyOf(configuration), Map.of(), http, clock,
-                localPasswords.forInstance(implementationId));
+                localPasswords.forInstance(implementationId), () -> false);
         return invoke(plugin, Custody.class.cast(plugin.implementation()), context, timeout, new AtomicLong(),
                 (custody, callContext) -> custody.place(callContext, input));
     }
@@ -115,13 +138,19 @@ public class PluginCalls {
         if (plugin == null || plugin.kind() != Restriction.class) throw new IllegalArgumentException("Restriction version is unavailable.");
         PluginHttp http = request -> { throw new PluginUnavailable("This preview does not use HTTP."); };
         PluginContext context = new CallContext(implementationId, Map.copyOf(configuration), Map.of(), http, clock,
-                localPasswords.forInstance(implementationId));
+                localPasswords.forInstance(implementationId), () -> false);
         return invoke(plugin, Restriction.class.cast(plugin.implementation()), context, timeout, new AtomicLong(),
                 (restriction, callContext) -> restriction.check(callContext, input));
     }
 
     public <K, A> PluginOutcome<A> call(DSLContext source, String instanceId, Class<K> kind,
             String operation, Duration callTimeout, BiFunction<K, PluginContext, A> body) {
+        return call(source, instanceId, kind, operation, callTimeout, () -> false, body);
+    }
+
+    private <K, A> PluginOutcome<A> call(DSLContext source, String instanceId, Class<K> kind,
+            String operation, Duration callTimeout, BooleanSupplier cancelled,
+            BiFunction<K, PluginContext, A> body) {
         String kindName = kind.getSimpleName();
         Observation observation = Observation.createNotStarted("vera.plugin.call", observations)
                 .lowCardinalityKeyValue("kind", kindName)
@@ -179,10 +208,13 @@ public class PluginCalls {
             PluginHttp http = sessions.http(instanceId, RequestLimit.of(limit), instanceTimeout, waited);
             PluginContext context = new CallContext(
                     instanceId, Map.copyOf(configuration), Map.copyOf(secrets), http, clock,
-                    localPasswords.forInstance(instanceId));
+                    localPasswords.forInstance(instanceId), cancelled);
             K implementation = kind.cast(plugin.implementation());
-            A answer = invoke(plugin, implementation, context,
-                    callTimeout == null ? instanceTimeout : callTimeout, waited, body);
+            Duration effectiveTimeout = callTimeout == null ? instanceTimeout : callTimeout;
+            if ("prepare".equals(operation) && "Validation".equals(kindName)) {
+                effectiveTimeout = preparationTimeout(configuration.get("wait"), effectiveTimeout);
+            }
+            A answer = invoke(plugin, implementation, context, effectiveTimeout, waited, body);
             if (answer == null) {
                 LOGGER.error("Plugin fault instance={} kind={} operation={} returned a null answer",
                         instanceId, kindName, operation);
@@ -261,6 +293,32 @@ public class PluginCalls {
         };
     }
 
+    static Duration preparationTimeout(String configuredWait, Duration fallback) {
+        Duration wait = Duration.ofMinutes(10);
+        if (configuredWait != null) {
+            Matcher matcher = TIMEOUT.matcher(configuredWait);
+            if (matcher.matches()) {
+                try {
+                    long amount = Long.parseLong(matcher.group(1));
+                    wait = switch (matcher.group(2)) {
+                        case "ms" -> Duration.ofMillis(amount);
+                        case "s" -> Duration.ofSeconds(amount);
+                        case "m" -> Duration.ofMinutes(amount);
+                        default -> wait;
+                    };
+                } catch (ArithmeticException | NumberFormatException ignored) {
+                    // The plugin reports invalid or excessive wait values through its normal failure path.
+                }
+            }
+        }
+        try {
+            Duration required = wait.multipliedBy(2).plusMinutes(2);
+            return required.compareTo(fallback) > 0 ? required : fallback;
+        } catch (ArithmeticException tooLong) {
+            return fallback;
+        }
+    }
+
     private <K, A> A invoke(PluginLoader.LoadedPlugin plugin, K implementation,
             PluginContext context, Duration callTimeout, AtomicLong waited, BiFunction<K, PluginContext, A> body)
             throws InterruptedException, TimeoutException, PluginUnavailable {
@@ -320,7 +378,7 @@ public class PluginCalls {
 
     private record CallContext(String instanceId, Map<String, String> configuration,
             Map<String, String> secrets, PluginHttp http, Clock clock,
-            LocalPasswords localPasswords) implements PluginContext {
+            LocalPasswords localPasswords, BooleanSupplier cancelled) implements PluginContext {
         @Override
         public System.Logger logger() {
             return System.getLogger("vera.plugin." + instanceId);
@@ -329,6 +387,11 @@ public class PluginCalls {
         @Override
         public LocalPasswords localPasswords() {
             return localPasswords;
+        }
+
+        @Override
+        public boolean isCancelled() {
+            return cancelled.getAsBoolean() || Thread.currentThread().isInterrupted();
         }
     }
 }

@@ -41,7 +41,7 @@ export const optionalOperationsByKind = {
   CatalogAdapter: ["readLink", "search", "changes", "sync", "reparse"],
   PropertySource: [],
   Registry: [],
-  Validation: [],
+  Validation: ["prepare"],
   Restriction: [],
   Custody: [],
   Classifier: [],
@@ -124,6 +124,7 @@ export const declarationsSchema = z.object({
         "changes",
         "sync",
         "reparse",
+        "prepare",
       ]),
     )
     .optional(),

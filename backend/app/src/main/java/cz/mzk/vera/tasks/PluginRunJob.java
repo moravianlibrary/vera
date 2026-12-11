@@ -16,6 +16,7 @@ import cz.mzk.vera.events.EventRecorder;
 import cz.mzk.vera.jobs.Job;
 import cz.mzk.vera.jobs.JobKind;
 import cz.mzk.vera.jobs.Jobs;
+import cz.mzk.vera.plugin.records.Document;
 import cz.mzk.vera.telemetry.Telemetry;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.trace.Span;
@@ -29,6 +30,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Supplier;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
@@ -49,15 +53,17 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
     private final Jobs jobs;
     private final List<RunKind> runKinds;
     private final EventRecorder events;
+    private final ValidationBatchPreparation preparation;
 
     public PluginRunJob(DSLContext dsl, Clock clock, JsonMapper json,
-            Jobs jobs, List<RunKind> runKinds, EventRecorder events) {
+            Jobs jobs, List<RunKind> runKinds, EventRecorder events, ValidationBatchPreparation preparation) {
         this.dsl = dsl;
         this.clock = clock;
         this.json = json;
         this.jobs = jobs;
         this.runKinds = runKinds;
         this.events = events;
+        this.preparation = preparation;
     }
 
     @Override
@@ -90,8 +96,11 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
             RunKind.Context context = new RunKind.Context(runId, offset, null, null, "recheck", coreName,
                     null, targets, List.of());
             return runBatch(job, runId, offset, "recheck", targets.size(),
-                    () -> new Chunk(runId, offset, kind, context, kind.call(context), false, false,
-                            null, null, null));
+                    () -> { prepareRun(job, offset, "recheck", coreName, null);
+                        if (isCancelled(runId)) return Chunk.stale(runId, offset);
+                        return new Chunk(runId, offset, kind, context, kind.call(context), false, false,
+                            null, null, null);
+                    });
         }
         if (instanceId == null && "VERA".equals(coreName)) {
             RunKind kind = findKind("Custody", coreName);
@@ -132,8 +141,46 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                 instance.get(PLUGIN_INSTANCES.NAME), kindName, coreName,
                 instance.get(PLUGIN_IMPLEMENTATIONS.VERSIONS), targets, List.of());
         return runBatch(job, runId, offset, kindName, targets.size(),
-                () -> new Chunk(runId, offset, kind, context, kind.call(context), false, false,
-                        null, null, null));
+                () -> { prepareRun(job, offset, kindName, coreName, instanceId);
+                    if (isCancelled(runId)) return Chunk.stale(runId, offset);
+                    return new Chunk(runId, offset, kind, context, kind.call(context), false, false,
+                            null, null, null); });
+    }
+
+    private boolean isCancelled(String runId) {
+        return dsl.fetchExists(dsl.selectFrom(RUNS).where(RUNS.ID.eq(runId)).and(RUNS.STATE.eq("Cancelled")));
+    }
+
+    private void prepareRun(Job job, int offset, String kind, String coreName, String instanceId) {
+        if (!startsPreparation(kind, coreName, offset)) return;
+        String runId = job.payload().path("runId").asString();
+        List<Document> documents = dsl.select(DOCUMENTS.ID, DOCUMENTS.CATALOG_ID, DOCUMENTS.TITLE,
+                        DOCUMENTS.TYPE, DOCUMENTS.SHELF_MARK)
+                .from(RUN_TARGETS).join(DOCUMENTS).on(DOCUMENTS.ID.eq(RUN_TARGETS.DOCUMENT_ID))
+                .where(RUN_TARGETS.RUN_ID.eq(runId)).orderBy(RUN_TARGETS.POSITION)
+                .fetch(row -> new Document(row.get(DOCUMENTS.ID), row.get(DOCUMENTS.CATALOG_ID), null,
+                        row.get(DOCUMENTS.TITLE), row.get(DOCUMENTS.TYPE), row.get(DOCUMENTS.SHELF_MARK)));
+        AtomicBoolean stopped = new AtomicBoolean();
+        var heartbeat = Executors.newSingleThreadScheduledExecutor(Thread.ofVirtual().factory());
+        heartbeat.scheduleAtFixedRate(() -> {
+            // A throwing tick would end the schedule and let the lease lapse; the next tick tries again.
+            try {
+                if (!stopped.get() && (isCancelled(runId) || !jobs.extendLease(dsl, job, clock.instant()))) {
+                    stopped.set(true);
+                }
+            } catch (RuntimeException ignored) {
+                // A database hiccup; the lease still has minutes left.
+            }
+        }, 30, 30, TimeUnit.SECONDS);
+        try {
+            preparation.prepare(runId, documents, instanceId, stopped::get);
+        } finally {
+            heartbeat.shutdownNow();
+        }
+    }
+
+    static boolean startsPreparation(String kind, String coreName, int offset) {
+        return offset == 0 && ("Validation".equals(kind) || "recheck".equals(coreName));
     }
 
     private Chunk runBatch(Job job, String runId, int offset, String kind, int size, Supplier<Chunk> work) {
@@ -282,7 +329,7 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
                         .set(RUN_ERRORS.MESSAGE, message).set(RUN_ERRORS.AT_ITEM, done)
                         .set(RUN_ERRORS.POSITION, errors - 1).execute();
                 tx.insertInto(RUN_LOG).set(RUN_LOG.RUN_ID, chunk.runId()).set(RUN_LOG.AT, now)
-                        .set(RUN_LOG.TEXT, answer.target().iterationId() + " " + message)
+                        .set(RUN_LOG.TEXT, errorLabel(tx, answer.target()) + " " + message)
                         .set(RUN_LOG.IS_ERROR, true).set(RUN_LOG.POSITION, nextLogPosition(tx, chunk.runId()))
                         .execute();
             }
@@ -310,6 +357,16 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
         } else {
             enqueueNext(tx, chunk.runId(), done, chunk.runTraceParent());
         }
+    }
+
+    private String errorLabel(DSLContext tx, RunKind.Target target) {
+        String unit = tx.select(DOCUMENTS.UNIT_VALUE).from(DOCUMENTS)
+                .where(DOCUMENTS.ID.eq(target.documentId())).fetchOne(DOCUMENTS.UNIT_VALUE);
+        return errorLabel(target.catalogId(), unit);
+    }
+
+    static String errorLabel(String catalogId, String unit) {
+        return unit == null || unit.isBlank() ? catalogId : catalogId + " · " + unit;
     }
 
     private void enqueueNext(DSLContext tx, String runId, int offset, String runTraceParent) {

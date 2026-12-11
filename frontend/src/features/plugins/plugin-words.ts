@@ -109,6 +109,7 @@ const operationLabels = {
   changes: "plugins:pluginWords.operation.changes",
   sync: "plugins:pluginWords.operation.sync",
   reparse: "plugins:pluginWords.operation.reparse",
+  prepare: "plugins:pluginWords.operation.prepare",
 } as const;
 
 export function operationText(operation: keyof typeof operationLabels): string {

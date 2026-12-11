@@ -71,7 +71,8 @@
               "search",
               "changes",
               "sync",
-              "reparse"
+              "reparse",
+              "prepare"
             ]
           }
         },

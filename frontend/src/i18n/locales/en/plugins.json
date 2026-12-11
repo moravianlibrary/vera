@@ -69,6 +69,7 @@
   "pluginWords.operation.changes": "Changes",
   "pluginWords.operation.sync": "Mirror",
   "pluginWords.operation.reparse": "Re-read mirror",
+  "pluginWords.operation.prepare": "Prepare validation batch",
   "pluginWords.loginForm": "login form",
   "pluginWords.loginButton": "login button",
   "pluginWords.loss.catalogAdapter": "{{name}} can no longer be searched when proposing, and its records stop resyncing.",

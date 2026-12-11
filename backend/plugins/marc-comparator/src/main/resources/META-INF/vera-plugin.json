@@ -26,7 +26,7 @@
     "agent": null,
     "generatorClass": null,
     "channelInterface": null,
-    "operations": [],
+    "operations": ["prepare"],
     "loginEntry": null
   },
   "configFields": [
@@ -142,12 +142,12 @@
       "isSecret": false,
       "isRequired": false,
       "label": {
-        "en": "Wait between requests",
-        "cs": "Čekání mezi požadavky"
+        "en": "Longest wait for a task",
+        "cs": "Nejdelší čekání na úlohu"
       },
       "help": {
-        "en": "Delay between requests, for example 1s.",
-        "cs": "Prodleva mezi požadavky, například 1s."
+        "en": "How long to wait for one comparator task, for example 10m.",
+        "cs": "Jak dlouho čekat na jednu úlohu porovnávače, například 10m."
       }
     },
     {

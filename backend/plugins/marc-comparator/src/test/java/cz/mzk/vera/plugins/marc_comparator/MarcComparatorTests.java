@@ -11,6 +11,7 @@ import cz.mzk.vera.plugin.PluginUnavailable;
 import cz.mzk.vera.plugin.records.Document;
 import cz.mzk.vera.plugin.validation.ValidationCheckAnswer;
 import cz.mzk.vera.plugin.validation.ValidationCheckInput;
+import cz.mzk.vera.plugin.validation.BatchPreparation;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -145,6 +146,70 @@ class MarcComparatorTests {
         assertTrue(check(new FakeHttp("empty.json", "empty.json"), "1m").defects().isEmpty());
     }
 
+    @Test void processedRecordIsOnlyReadAfterSearch() {
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "processed");
+        check(http, "1m");
+        assertEquals(1, http.count("/auth/login"));
+        assertEquals(1, http.count("/catalog-records/search"));
+        assertEquals(0, http.count("/catalog-records/fetch"));
+        assertEquals(0, http.count("/catalog-records/process"));
+    }
+
+    @Test void fetchedRecordIsProcessedAfterItsFetchCompletes() {
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unknown");
+        check(http, "1m");
+        assertEquals(1, http.count("/catalog-records/fetch"));
+        assertEquals(1, http.count("/catalog-records/process"));
+    }
+
+    @Test void knownUnprocessedRecordOnlyNeedsProcessing() {
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unprocessed");
+        check(http, "1m");
+        assertEquals(0, http.count("/catalog-records/fetch"));
+        assertEquals(1, http.count("/catalog-records/process"));
+    }
+
+    @Test void batchPreparationFetchesUnknownAndProcessesUnprocessedTogether() {
+        FakeHttp http = new FakeHttp("empty.json", "empty.json", "batch");
+        MarcComparator plugin = new MarcComparator();
+        plugin.prepare(context(http, Map.of("api_url", "https://comparator.example", "email", "service@example.org",
+                "wait", "1m", "poll", "1ms")), new BatchPreparation.PrepareInput(List.of(
+                new Document("one", "MZK01-000000001", null, "one", null, null),
+                new Document("two", "MZK01-000000002", null, "two", null, null),
+                new Document("three", "MZK01-000000003", null, "three", null, null))));
+        assertEquals(1, http.count("/catalog-records/search"));
+        assertEquals(1, http.count("/catalog-records/fetch-batch"));
+        assertEquals(1, http.count("/catalog-records/process"));
+        String processBody = new String(http.bodies.get("/catalog-records/process"), StandardCharsets.UTF_8);
+        assertTrue(processBody.contains("MZK01-000000002"));
+        assertTrue(processBody.contains("MZK01-000000003"));
+    }
+
+    @Test void batchSearchPagesRecordIdsAtTheApiLimit() throws IOException {
+        FakeHttp http = new FakeHttp("empty.json", "empty.json", "unknown");
+        List<Document> records = java.util.stream.IntStream.range(0, 101)
+                .mapToObj(index -> new Document("doc-" + index, "MZK01-" + String.format("%09d", index),
+                        null, "title", null, null)).toList();
+        new MarcComparator().prepare(context(http, Map.of("api_url", "https://comparator.example",
+                "email", "service@example.org", "wait", "1m", "poll", "1ms")),
+                new BatchPreparation.PrepareInput(records));
+        assertEquals(2, http.count("/catalog-records/search"));
+        assertEquals(100, JSON.readTree(http.searchBodies.get(0)).path("page_size").asInt());
+        assertEquals(100, JSON.readTree(http.searchBodies.get(0)).path("filters").path("record_ids").size());
+        assertEquals(1, JSON.readTree(http.searchBodies.get(1)).path("filters").path("record_ids").size());
+    }
+
+    @Test void separatePluginCallsLogInWithTheirOwnConfigurations() {
+        FakeHttp http = new FakeHttp("empty.json", "empty.json", "processed");
+        MarcComparator plugin = new MarcComparator();
+        Document record = new Document("record", "MZK01-000067431", null, "title", null, null);
+        plugin.check(context(http, Map.of("api_url", "https://one.example", "email", "one@example.org")),
+                new ValidationCheckInput(record, List.of()));
+        plugin.check(context(http, Map.of("api_url", "https://two.example", "email", "two@example.org")),
+                new ValidationCheckInput(record, List.of()));
+        assertEquals(2, http.count("/auth/login"));
+    }
+
     private ValidationCheckAnswer check(FakeHttp http, String wait) {
         return check(http, wait, Map.of());
     }
@@ -158,8 +223,14 @@ class MarcComparatorTests {
                 "wait", wait, "poll", "1ms");
         Map<String, String> configured = new HashMap<>(config);
         configured.putAll(overrides);
+        PluginContext context = context(http, configured);
+        Document record = new Document("record", "MZK01-000067431", null, "title", null, null);
+        return new MarcComparator().check(context, new ValidationCheckInput(record, List.of()));
+    }
+
+    private PluginContext context(FakeHttp http, Map<String, String> configured) {
         Clock clock = new AdvancingClock();
-        PluginContext context = new PluginContext() {
+        return new PluginContext() {
             public String instanceId() { return "marc-check"; }
             public Map<String, String> configuration() { return Map.copyOf(configured); }
             public Map<String, String> secrets() { return Map.of("password", "secret"); }
@@ -168,8 +239,6 @@ class MarcComparatorTests {
             public Clock clock() { return clock; }
             public LocalPasswords localPasswords() { return null; }
         };
-        Document record = new Document("record", "MZK01-000067431", null, "title", null, null);
-        return new MarcComparator().check(context, new ValidationCheckInput(record, List.of()));
     }
 
     private static final class FakeHttp implements PluginHttp {
@@ -179,12 +248,17 @@ class MarcComparatorTests {
         private final boolean refuseLogin;
         private final boolean stayRunning;
         private final byte[] responseOverride;
+        private final String searchState;
+        private final List<String> paths = new ArrayList<>();
+        private final Map<String, byte[]> bodies = new HashMap<>();
+        private final List<byte[]> searchBodies = new ArrayList<>();
         private int searchPolls;
         private int fetchPolls;
         private int taskCount;
         private boolean processing;
 
-        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false, null); }
+        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false, null, "unknown"); }
+        FakeHttp(String comparison, String validation, String searchState) { this(comparison, validation, false, false, false, null, searchState); }
         FakeHttp(String comparison, String validation, byte[] responseOverride) { this(comparison, validation, false, false, false, responseOverride); }
         FakeHttp(String comparison, String validation, boolean failFetch) { this(comparison, validation, failFetch, false, false, null); }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin) {
@@ -195,20 +269,39 @@ class MarcComparatorTests {
         }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning,
                 byte[] responseOverride) {
+            this(comparison, validation, failFetch, refuseLogin, stayRunning, responseOverride, "unknown");
+        }
+        FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning,
+                byte[] responseOverride, String searchState) {
             comparisonFixture = comparison; validationFixture = validation; this.failFetch = failFetch;
             this.refuseLogin = refuseLogin; this.stayRunning = stayRunning; this.responseOverride = responseOverride;
+            this.searchState = searchState;
         }
 
         public Response send(Request request) {
             String path = request.uri().getPath();
+            paths.add(path);
             if (responseOverride != null) {
                 return new Response(200, path.equals("/auth/login")
                         ? Map.of("set-cookie", List.of("access_token=test-token; HttpOnly")) : Map.of(), responseOverride);
             }
             if (path.equals("/auth/login")) return new Response(refuseLogin ? 401 : 200,
                     refuseLogin ? Map.of() : Map.of("set-cookie", List.of("access_token=test-token; HttpOnly")), fixture("login.json"));
-            if (path.equals("/catalog-records/fetch")) return new Response(200, Map.of(), fixture("task.json"));
-            if (path.equals("/catalog-records/process")) { processing = true; return new Response(200, Map.of(), fixture("task.json")); }
+            if (path.equals("/catalog-records/search")) {
+                searchBodies.add(request.body());
+                String fixture = switch (searchState) {
+                    case "processed" -> "search-processed.json";
+                    case "unprocessed" -> "search-unprocessed.json";
+                    case "batch" -> "search-batch.json";
+                    default -> "search-unknown.json";
+                };
+                return new Response(200, Map.of(), fixture(fixture));
+            }
+            if (path.equals("/catalog-records/fetch") || path.equals("/catalog-records/fetch-batch")) {
+                bodies.put(path, request.body());
+                return new Response(200, Map.of(), fixture("task.json"));
+            }
+            if (path.equals("/catalog-records/process")) { bodies.put(path, request.body()); processing = true; return new Response(200, Map.of(), fixture("task.json")); }
             if (path.equals("/tasks/search-own")) {
                 searchPolls++;
                 if (!processing) fetchPolls++;
@@ -222,6 +315,8 @@ class MarcComparatorTests {
             if (path.endsWith("/validations")) return new Response(200, Map.of(), fixture(validationFixture));
             return new Response(404, Map.of(), new byte[0]);
         }
+
+        int count(String path) { return (int) paths.stream().filter(path::equals).count(); }
 
         private byte[] fixture(String name) {
             try (var stream = getClass().getResourceAsStream("/marc-comparator/" + name)) {

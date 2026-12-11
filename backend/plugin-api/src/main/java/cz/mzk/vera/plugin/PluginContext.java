@@ -18,4 +18,8 @@ public interface PluginContext {
     Clock clock();
 
     LocalPasswords localPasswords();
+
+    default boolean isCancelled() {
+        return Thread.currentThread().isInterrupted();
+    }
 }

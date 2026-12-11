@@ -9,6 +9,7 @@ import cz.mzk.vera.plugin.records.Document;
 import cz.mzk.vera.plugin.validation.Validation;
 import cz.mzk.vera.plugin.validation.ValidationCheckAnswer;
 import cz.mzk.vera.plugin.validation.ValidationCheckInput;
+import cz.mzk.vera.plugin.validation.BatchPreparation;
 import java.io.IOException;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
@@ -22,7 +23,7 @@ import java.util.Map;
 import java.util.UUID;
 
 // PLG-api-kinds: Validation.
-public final class MarcComparator implements Validation {
+public final class MarcComparator implements Validation, BatchPreparation {
     private static final ObjectMapper JSON = new ObjectMapper();
     private static final String DEFAULT_CATALOG_ID = "MZK01-000067431";
     private static final String DEFAULT_BASE = "MZK01";
@@ -32,15 +33,18 @@ public final class MarcComparator implements Validation {
     @Override
     public ValidationCheckAnswer check(PluginContext context, ValidationCheckInput input) {
         try {
-            String token = login(context);
+            String token = token(context);
             CatalogKey key = catalogKey(input.record(), context);
-            JsonNode fetched = post(context, "/catalog-records/fetch",
-                    Map.of("base", key.base(), "system_number", key.systemNumber()), token);
-            await(context, taskId(fetched), token);
             String recordId = key.base() + "-" + key.systemNumber();
-            JsonNode processed = post(context, "/catalog-records/process",
-                    Map.of("record_ids", List.of(recordId)), token);
-            await(context, taskId(processed), token);
+            JsonNode found = search(context, List.of(recordId), token).path("items");
+            if (found.isEmpty()) {
+                JsonNode fetched = post(context, "/catalog-records/fetch",
+                        Map.of("base", key.base(), "system_number", key.systemNumber()), token);
+                await(context, taskId(fetched), token);
+            }
+            if (found.isEmpty() || !found.get(0).hasNonNull("processed_at")) {
+                process(context, List.of(recordId), token);
+            }
             JsonNode comparisons = get(context, "/catalog-records/" + path(key.base()) + "/"
                     + path(key.systemNumber()) + "/comparisons", token);
             JsonNode validations = get(context, "/catalog-records/" + path(key.base()) + "/"
@@ -80,7 +84,75 @@ public final class MarcComparator implements Validation {
             throw unavailable;
         } catch (RuntimeException failure) {
             throw new PluginUnavailable("marc-comparator request failed.", failure);
+        } finally {
+            loginCookie.remove();
         }
+    }
+
+    @Override
+    public void prepare(PluginContext context, PrepareInput input) {
+        try {
+            String token = token(context);
+            Map<String, List<String>> idsByBase = new java.util.LinkedHashMap<>();
+            Map<String, CatalogKey> keysById = new java.util.LinkedHashMap<>();
+            for (Document document : input.records()) {
+                CatalogKey key = catalogKey(document, context);
+                String id = key.base() + "-" + key.systemNumber();
+                idsByBase.computeIfAbsent(key.base(), ignored -> new ArrayList<>()).add(key.systemNumber());
+                keysById.put(id, key);
+            }
+            List<String> ids = List.copyOf(keysById.keySet());
+            JsonNode found = search(context, ids, token).path("items");
+            Map<String, JsonNode> records = new HashMap<>();
+            if (found.isArray()) for (JsonNode record : found) records.put(record.path("id").asText(), record);
+            List<String> unknown = ids.stream().filter(id -> !records.containsKey(id)).toList();
+            if (!unknown.isEmpty()) {
+                List<Map<String, Object>> perBase = new ArrayList<>();
+                for (Map.Entry<String, List<String>> entry : idsByBase.entrySet()) {
+                    List<String> missing = entry.getValue().stream()
+                            .filter(number -> unknown.contains(entry.getKey() + "-" + number)).toList();
+                    if (!missing.isEmpty()) perBase.add(Map.of("base", entry.getKey(), "system_numbers", missing));
+                }
+                JsonNode fetched = post(context, "/catalog-records/fetch-batch", Map.of("per_base", perBase), token);
+                await(context, taskId(fetched), token);
+            }
+            List<String> unprocessed = ids.stream().filter(id -> !records.containsKey(id)
+                    || !records.get(id).hasNonNull("processed_at")).toList();
+            if (!unprocessed.isEmpty()) process(context, unprocessed, token);
+        } catch (PluginUnavailable unavailable) {
+            throw unavailable;
+        } catch (RuntimeException failure) {
+            throw new PluginUnavailable("marc-comparator request failed.", failure);
+        } finally {
+            loginCookie.remove();
+        }
+    }
+
+    private String token(PluginContext context) {
+        String cached = loginCookie.get();
+        if (cached != null) return cached;
+        login(context);
+        String token = loginCookie.get();
+        if (token == null) throw new PluginUnavailable("marc-comparator login did not return an access cookie.");
+        return token.split(";", 2)[0];
+    }
+
+    private JsonNode search(PluginContext context, List<String> recordIds, String token) {
+        List<JsonNode> items = new ArrayList<>();
+        for (int start = 0; start < recordIds.size(); start += 100) {
+            List<String> page = recordIds.subList(start, Math.min(start + 100, recordIds.size()));
+            JsonNode result = post(context, "/catalog-records/search",
+                    Map.of("filters", Map.of("record_ids", page), "page_size", 100), token);
+            if (result.path("items").isArray()) result.path("items").forEach(items::add);
+        }
+        var result = JSON.createObjectNode();
+        result.set("items", JSON.valueToTree(items));
+        return result;
+    }
+
+    private void process(PluginContext context, List<String> recordIds, String token) {
+        JsonNode processed = post(context, "/catalog-records/process", Map.of("record_ids", recordIds), token);
+        await(context, taskId(processed), token);
     }
 
     private String login(PluginContext context) {
@@ -88,7 +160,6 @@ public final class MarcComparator implements Validation {
                 "email", required(context.configuration().get("email"), "email"),
                 "password", required(context.secrets().get("password"), "password")), null);
         String token = responseHeader(response, "set-cookie");
-        loginCookie.remove();
         // Login's access_token is an HttpOnly cookie; no bearer token appears in its JSON body.
         if (token == null) throw new PluginUnavailable("marc-comparator login did not return an access cookie.");
         String access = token.split(";", 2)[0];
@@ -105,6 +176,7 @@ public final class MarcComparator implements Validation {
         Duration poll = duration(context.configuration().getOrDefault("poll", "5s"));
         Instant deadline = context.clock().instant().plus(wait);
         while (context.clock().instant().isBefore(deadline)) {
+            if (context.isCancelled()) throw new PluginUnavailable("marc-comparator task wait cancelled.");
             JsonNode result = post(context, "/tasks/search-own", Map.of("filters", Map.of("task_id", List.of(id))), token);
             JsonNode items = result.path("items");
             if (items.isArray() && !items.isEmpty()) {

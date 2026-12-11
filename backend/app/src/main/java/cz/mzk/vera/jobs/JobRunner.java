@@ -3,7 +3,6 @@ package cz.mzk.vera.jobs;
 import static cz.mzk.vera.db.tables.Tables.JOBS;
 
 import java.time.Clock;
-import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -24,7 +23,6 @@ import tools.jackson.databind.json.JsonMapper;
 @Service
 public class JobRunner {
     private static final int MAX_RUNS_AT_ONCE = 10_000;
-    private static final Duration LEASE = Duration.ofMinutes(5);
 
     private final DSLContext dsl;
     private final Clock clock;
@@ -122,7 +120,7 @@ public class JobRunner {
             tx.update(JOBS)
                     .set(JOBS.STATE, "running")
                     .set(JOBS.ATTEMPT, row.getAttempt() + 1)
-                    .set(JOBS.LEASE_UNTIL, now.plus(LEASE).atOffset(ZoneOffset.UTC))
+                    .set(JOBS.LEASE_UNTIL, now.plus(Jobs.LEASE).atOffset(ZoneOffset.UTC))
                     .set(JOBS.CLAIMED_BY, claimedBy)
                     .where(JOBS.ID.eq(row.getId()))
                     .execute();

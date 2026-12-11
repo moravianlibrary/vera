@@ -24,6 +24,16 @@ class PluginCallsTimeoutTests {
     }
 
     @Test
+    void preparationTimeoutAllowsBothConfiguredTaskWaits() {
+        assertThat(PluginCalls.preparationTimeout("10m", Duration.ofSeconds(10)))
+                .isEqualTo(Duration.ofMinutes(22));
+        assertThat(PluginCalls.preparationTimeout("2m", Duration.ofMinutes(30)))
+                .isEqualTo(Duration.ofMinutes(30));
+        assertThat(PluginCalls.preparationTimeout(null, Duration.ofSeconds(10)))
+                .isEqualTo(Duration.ofMinutes(22));
+    }
+
+    @Test
     void twoSecondInstanceIsCutOffAndTenSecondInstanceCanFinishAfterTwoSeconds() throws Exception {
         try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
             var shortCall = executor.submit(() -> {

@@ -157,6 +157,27 @@ class JobRunnerTests {
     }
 
     @Test
+    void extendingALongCallLeasePreventsASecondRunnerFromReclaimingIt() throws Exception {
+        probe.blockCall = true;
+        jobs.enqueue(dsl, "probe", clock.instant(), null);
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var first = executor.submit(runner::runDue);
+            assertThat(probe.callStarted.await(10, TimeUnit.SECONDS)).isTrue();
+            client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"advance\":{\"minutes\":4}} ").exchange().expectStatus().isOk();
+            assertThat(jobs.extendLease(dsl, probe.runningJob, clock.instant())).isTrue();
+            client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"advance\":{\"minutes\":2}} ").exchange().expectStatus().isOk();
+            assertThat(runner.runDue().ran()).isZero();
+            assertThat(probe.callCount.get()).isEqualTo(1);
+            probe.releaseCall.countDown();
+            assertThat(first.get(10, TimeUnit.SECONDS).ran()).isEqualTo(1);
+        }
+        assertThat(probe.claimedIds).hasSize(1);
+        assertThat(probe.applied.get()).isEqualTo(1);
+    }
+
+    @Test
     void callFailureMarksTheJobFailed() {
         probe.failCall = true;
         long id = jobs.enqueue(dsl, "probe", clock.instant(), null);
@@ -204,10 +225,15 @@ class JobRunnerTests {
 
     static final class ProbeKind implements JobKind<Void> {
         final AtomicInteger applied = new AtomicInteger();
+        final AtomicInteger callCount = new AtomicInteger();
         final Set<Long> claimedIds = ConcurrentHashMap.newKeySet();
         volatile boolean failCall;
         volatile boolean failApply;
         volatile boolean awaitTwoCalls;
+        volatile boolean blockCall;
+        volatile Job runningJob;
+        volatile CountDownLatch callStarted = new CountDownLatch(1);
+        volatile CountDownLatch releaseCall = new CountDownLatch(1);
         volatile CountDownLatch twoCalls = new CountDownLatch(2);
         volatile CountDownLatch releaseCalls = new CountDownLatch(1);
 
@@ -218,7 +244,15 @@ class JobRunnerTests {
 
         @Override
         public Void call(Job job) throws Exception {
+            int calls = callCount.incrementAndGet();
             claimedIds.add(job.id());
+            runningJob = job;
+            if (blockCall && calls == 1) {
+                callStarted.countDown();
+                if (!releaseCall.await(10, TimeUnit.SECONDS)) {
+                    throw new IllegalStateException("Timed out waiting to release the long call");
+                }
+            }
             if (awaitTwoCalls) {
                 twoCalls.countDown();
                 if (!releaseCalls.await(10, TimeUnit.SECONDS)) {
@@ -242,10 +276,15 @@ class JobRunnerTests {
 
         void reset() {
             applied.set(0);
+            callCount.set(0);
             claimedIds.clear();
             failCall = false;
             failApply = false;
             awaitTwoCalls = false;
+            blockCall = false;
+            runningJob = null;
+            callStarted = new CountDownLatch(1);
+            releaseCall = new CountDownLatch(1);
             twoCalls = new CountDownLatch(2);
             releaseCalls = new CountDownLatch(1);
         }
