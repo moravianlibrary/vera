@@ -251,7 +251,7 @@ public class IngestJob implements JobKind<IngestJob.Result> {
 
     private void applyRegistry(DSLContext tx, Result result) {
         for (RegistryAnswer answer : result.registryAnswers()) {
-            answerWrites.registry(tx, result.documentId(), answer.registry(), answer.answer());
+            answerWrites.registry(tx, result.documentId(), answer.instance().id(), answer.registry(), answer.answer());
         }
     }
 

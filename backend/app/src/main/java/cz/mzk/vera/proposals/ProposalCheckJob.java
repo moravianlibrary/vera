@@ -120,7 +120,7 @@ public class ProposalCheckJob implements JobKind<ProposalCheckJob.Result> {
             return;
         }
         for (ProposalPluginRuns.RegistryAnswer answer : result.registries()) {
-            writes.registry(tx, result.documentId(), answer.registry(), answer.answer());
+            writes.registry(tx, result.documentId(), answer.instance().id(), answer.registry(), answer.answer());
         }
         Instant now = clock.instant();
         List<ProposalSubmit.Copy> copies = submit.existingCopies(result.documentId(), now);

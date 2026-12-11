@@ -2,6 +2,8 @@ package cz.mzk.vera.proposals;
 
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR_KEYS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
+import static cz.mzk.vera.db.tables.Tables.DOCUMENT_REGISTRY_RECORDS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 import static cz.mzk.vera.db.tables.Tables.ROLE_GRANTS;
@@ -247,6 +249,7 @@ class ProposalReadTests {
 
     @Test
     void lookupPreviewShowsLiveCopiesToReadersAndRestrictionsOnlyToStaff() {
+        useInstanceNameForStoredKrameriusCopy();
         Map<String, Object> body = Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1939")));
         String readerAnswer = client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000005"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
@@ -255,18 +258,19 @@ class ProposalReadTests {
         assertThat(readerAnswer).doesNotContain("restrictions");
         client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
-                .expectBody().jsonPath("$[0].preview.copies[0].source").isEqualTo("Kramerius")
+                .expectBody().jsonPath("$[0].preview.copies[0].source").isEqualTo("MZK Kramerius")
                 .jsonPath("$[0].preview.restrictions").isArray();
     }
 
     @Test
     void lookupPreviewKeepsStoredRegistryAndVeraCopiesInOrder() {
+        useInstanceNameForStoredKrameriusCopy();
         client.post().uri("/api/proposals/lookup").header("Cookie", session("00000001-0000-7000-8000-000000000003"))
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(Map.of("items", List.of(item("catalogId", "MZK01-001277001", "1936–1938"))))
                 .exchange().expectStatus().isOk().expectBody()
                 .jsonPath("$[0].preview.copies.length()").isEqualTo(2)
-                .jsonPath("$[0].preview.copies[0].source").isEqualTo("Kramerius")
+                .jsonPath("$[0].preview.copies[0].source").isEqualTo("MZK Kramerius")
                 .jsonPath("$[0].preview.copies[0].state").isEqualTo("Published")
                 .jsonPath("$[0].preview.copies[0].link")
                 .isEqualTo("https://kramerius.mzk.cz/view/uuid:demo8")
@@ -274,6 +278,14 @@ class ProposalReadTests {
                 .jsonPath("$[0].preview.copies[1].state").isEqualTo("Published")
                 .jsonPath("$[0].preview.copies[1].link")
                 .isEqualTo("https://kramerius.mzk.cz/view/uuid:demo8");
+    }
+
+    private void useInstanceNameForStoredKrameriusCopy() {
+        List<String> documentIds = dsl.select(DOCUMENTS.ID).from(DOCUMENTS)
+                .where(DOCUMENTS.CATALOG_ID.eq("MZK01-001277001")).fetch(DOCUMENTS.ID);
+        dsl.update(DOCUMENT_REGISTRY_RECORDS).set(DOCUMENT_REGISTRY_RECORDS.REGISTRY, "MZK Kramerius")
+                .where(DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.in(documentIds))
+                .and(DOCUMENT_REGISTRY_RECORDS.REGISTRY.eq("Kramerius")).execute();
     }
 
     @Test

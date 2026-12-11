@@ -556,59 +556,73 @@ public class IterationReviewCommands {
 
     private CatalogReading readCatalog(String documentId, boolean preferMirror) {
         DocumentsRecord document = dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId)).fetchOne();
-        for (DocumentPropertySourcesRecord row : dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
+        List<DocumentPropertySourcesRecord> sources = dsl.selectFrom(DOCUMENT_PROPERTY_SOURCES)
                 .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId))
-                .orderBy(DOCUMENT_PROPERTY_SOURCES.KEY_POSITION, DOCUMENT_PROPERTY_SOURCES.POSITION).fetch()) {
+                .orderBy(DOCUMENT_PROPERTY_SOURCES.KEY_POSITION, DOCUMENT_PROPERTY_SOURCES.POSITION).fetch();
+        DocumentPropertySourcesRecord catalogSource = sources.stream().filter(row -> {
             JsonNode source = json.readTree(row.getSource().data());
             String instanceId = source.path("instanceId").asString();
-            if (!"plugin".equals(source.path("kind").asString())
-                    || pluginInstances.enabled(dsl, "CatalogAdapter").stream()
-                            .noneMatch(instance -> instance.id().equals(instanceId))) {
-                continue;
-            }
-            String catalogId = document.getCatalogId();
-            if (preferMirror) {
-                // The extracted record only: the stored source is read by the re-read run alone.
-                var mirror = dsl.select(CATALOG_MIRROR.RECORD, CATALOG_MIRROR.UNITS, CATALOG_MIRROR.TYPE,
-                                CATALOG_MIRROR.FETCHED_AT).from(CATALOG_MIRROR)
-                        .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId))
-                        .and(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).fetchOne();
-                if (mirror != null) {
-                    JsonNode record = json.readTree(mirror.get(CATALOG_MIRROR.RECORD).data());
-                    // Older Aleph mirrors predate pageCount; never apply an incomplete reading.
-                    if (record.has("pageCount")) {
-                        Map<String, Object> fields = json.convertValue(record,
-                                json.getTypeFactory().constructMapType(Map.class, String.class, Object.class));
-                        JsonNode rawUnits = mirror.get(CATALOG_MIRROR.UNITS) == null ? null
-                                : json.readTree(mirror.get(CATALOG_MIRROR.UNITS).data());
-                        List<String> units = rawUnits == null || rawUnits.isNull() ? null
-                                : json.convertValue(rawUnits, json.getTypeFactory().constructCollectionType(List.class, String.class));
-                        // The adapter's property maps travel in the record, so a mirror reading keeps them.
-                        Map<String, Object> properties = record.path("properties").isObject()
-                                ? json.convertValue(record.path("properties"), json.getTypeFactory()
-                                        .constructMapType(Map.class, String.class, Object.class)) : Map.of();
-                        Map<String, Map<String, Object>> propertiesByUnit = record.path("propertiesByUnit").isObject()
-                                ? json.convertValue(record.path("propertiesByUnit"), new tools.jackson.core.type.TypeReference<Map<String, Map<String, Object>>>() {})
-                                : Map.of();
-                        ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.get(CATALOG_MIRROR.TYPE),
-                                mirror.get(CATALOG_MIRROR.FETCHED_AT).toInstant(), properties, propertiesByUnit);
-                        return new CatalogReading(source, row.getTier(), answer, false, instanceId);
-                    }
+            return "plugin".equals(source.path("kind").asString())
+                    && pluginInstances.enabled(dsl, "CatalogAdapter").stream()
+                            .anyMatch(instance -> instance.id().equals(instanceId));
+        }).findFirst().orElse(null);
+        JsonNode source;
+        int tier;
+        String instanceId;
+        if (catalogSource != null) {
+            source = json.readTree(catalogSource.getSource().data());
+            tier = catalogSource.getTier();
+            instanceId = source.path("instanceId").asString();
+        } else {
+            PluginInstances.Instance instance = pluginInstances.enabled(dsl, "CatalogAdapter").stream()
+                    .filter(adapter -> adapter.reads(document.getCatalogId())).findFirst().orElse(null);
+            if (instance == null) return null;
+            source = json.valueToTree(Map.of("kind", "plugin", "instanceId", instance.id(),
+                    "instanceName", instance.name()));
+            tier = 50;
+            instanceId = instance.id();
+        }
+        String catalogId = document.getCatalogId();
+        if (preferMirror) {
+            // The extracted record only: the stored source is read by the re-read run alone.
+            var mirror = dsl.select(CATALOG_MIRROR.RECORD, CATALOG_MIRROR.UNITS, CATALOG_MIRROR.TYPE,
+                            CATALOG_MIRROR.FETCHED_AT).from(CATALOG_MIRROR)
+                    .where(CATALOG_MIRROR.INSTANCE_ID.eq(instanceId))
+                    .and(CATALOG_MIRROR.CATALOG_ID.eq(catalogId)).fetchOne();
+            if (mirror != null) {
+                JsonNode record = json.readTree(mirror.get(CATALOG_MIRROR.RECORD).data());
+                // Older Aleph mirrors predate pageCount; never apply an incomplete reading.
+                if (record.has("pageCount")) {
+                    Map<String, Object> fields = json.convertValue(record,
+                            json.getTypeFactory().constructMapType(Map.class, String.class, Object.class));
+                    JsonNode rawUnits = mirror.get(CATALOG_MIRROR.UNITS) == null ? null
+                            : json.readTree(mirror.get(CATALOG_MIRROR.UNITS).data());
+                    List<String> units = rawUnits == null || rawUnits.isNull() ? null
+                            : json.convertValue(rawUnits, json.getTypeFactory().constructCollectionType(List.class, String.class));
+                    // The adapter's property maps travel in the record, so a mirror reading keeps them.
+                    Map<String, Object> properties = record.path("properties").isObject()
+                            ? json.convertValue(record.path("properties"), json.getTypeFactory()
+                                    .constructMapType(Map.class, String.class, Object.class)) : Map.of();
+                    Map<String, Map<String, Object>> propertiesByUnit = record.path("propertiesByUnit").isObject()
+                            ? json.convertValue(record.path("propertiesByUnit"), new tools.jackson.core.type.TypeReference<Map<String, Map<String, Object>>>() {})
+                            : Map.of();
+                    ReadAnswer answer = new ReadAnswer(catalogId, fields, units, mirror.get(CATALOG_MIRROR.TYPE),
+                            mirror.get(CATALOG_MIRROR.FETCHED_AT).toInstant(), properties, propertiesByUnit);
+                    return new CatalogReading(source, tier, answer, false, instanceId);
                 }
             }
-            PluginOutcome<ReadAnswer> outcome = outsideTransaction.execute(status -> pluginCalls.call(
-                    instanceId, CatalogAdapter.class, "read",
-                    (plugin, context) -> plugin.read(context, new ReadInput(catalogId))));
-            if (outcome instanceof PluginOutcome.Answered<ReadAnswer> answer) {
-                return new CatalogReading(source, row.getTier(), answer.answer(), false, instanceId);
-            }
-            if (outcome instanceof PluginOutcome.Refused<ReadAnswer> refused
-                    && "not_found".equals(refused.code())) {
-                return new CatalogReading(source, row.getTier(), null, true, instanceId);
-            }
-            // PLG-api-outcome: a failed read keeps the held reading; the checks still run.
-            return null;
         }
+        PluginOutcome<ReadAnswer> outcome = outsideTransaction.execute(status -> pluginCalls.call(
+                instanceId, CatalogAdapter.class, "read",
+                (plugin, context) -> plugin.read(context, new ReadInput(catalogId))));
+        if (outcome instanceof PluginOutcome.Answered<ReadAnswer> answer) {
+            return new CatalogReading(source, tier, answer.answer(), false, instanceId);
+        }
+        if (outcome instanceof PluginOutcome.Refused<ReadAnswer> refused
+                && "not_found".equals(refused.code())) {
+            return new CatalogReading(source, tier, null, true, instanceId);
+        }
+        // PLG-api-outcome: a failed read keeps the held reading; the checks still run.
         return null;
     }
 

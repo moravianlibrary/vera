@@ -22,6 +22,7 @@ import cz.mzk.vera.plugin.records.Iteration;
 import cz.mzk.vera.plugin.registry.LookupAnswer;
 import cz.mzk.vera.plugin.restriction.RestrictionCheckAnswer;
 import cz.mzk.vera.plugin.validation.ValidationCheckAnswer;
+import cz.mzk.vera.pluginhost.PluginInstances;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -43,14 +44,16 @@ public class PluginAnswerWrites {
     private final Clock clock;
     private final JsonMapper json;
     private final EventRecorder events;
+    private final PluginInstances instances;
 
-    public PluginAnswerWrites(Clock clock, JsonMapper json, EventRecorder events) {
+    public PluginAnswerWrites(Clock clock, JsonMapper json, EventRecorder events, PluginInstances instances) {
         this.clock = clock;
         this.json = json;
         this.events = events;
+        this.instances = instances;
     }
 
-    public int registry(DSLContext tx, String documentId, String registry, LookupAnswer answer) {
+    public int registry(DSLContext tx, String documentId, String instanceId, String registry, LookupAnswer answer) {
         String oldState = tx.select(DOCUMENT_REGISTRY_RECORDS.STATE).from(DOCUMENT_REGISTRY_RECORDS)
                 .where(DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq(documentId))
                 .and(DOCUMENT_REGISTRY_RECORDS.REGISTRY.eq(registry))
@@ -62,9 +65,10 @@ public class PluginAnswerWrites {
                 .from(DOCUMENT_REGISTRY_RECORDS)
                 .where(DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq(documentId)).fetchOne(0, int.class);
         String newState = null;
+        Map<String, String> declaredStates = instances.rawStates(tx, instanceId);
         OffsetDateTime now = now();
         for (LookupAnswer.RegistryRecord record : answer.records()) {
-            String state = registryState(record.rawState());
+            String state = declaredStates.getOrDefault(record.rawState(), registryState(record.rawState()));
             if (newState == null) {
                 newState = state;
             }

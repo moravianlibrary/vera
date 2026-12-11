@@ -158,7 +158,8 @@ public class CheckRunKind implements RunKind {
         String instanceName = tx.select(PLUGIN_INSTANCES.NAME).from(PLUGIN_INSTANCES)
                 .where(PLUGIN_INSTANCES.ID.eq(context.instanceId())).fetchOne(PLUGIN_INSTANCES.NAME);
         if ("Registry".equals(context.kind())) {
-            return answerWrites.registry(tx, target.documentId(), instanceName, (LookupAnswer) answer.answer());
+            return answerWrites.registry(tx, target.documentId(), context.instanceId(), instanceName,
+                    (LookupAnswer) answer.answer());
         }
         if (target.iterationId() == null) {
             return 0;

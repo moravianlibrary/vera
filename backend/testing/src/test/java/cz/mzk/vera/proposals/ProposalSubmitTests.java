@@ -296,7 +296,7 @@ class ProposalSubmitTests {
                 .fetchOne(REQUESTS.CHECKED_AT)).isNotNull();
         assertThat(dsl.select(REQUEST_EXISTING_COPIES.SOURCE).from(REQUEST_EXISTING_COPIES)
                 .where(REQUEST_EXISTING_COPIES.REQUEST_ID.eq(requestId))
-                .fetch(REQUEST_EXISTING_COPIES.SOURCE)).contains("Kramerius");
+                .fetch(REQUEST_EXISTING_COPIES.SOURCE)).contains("MZK Kramerius");
         assertThat(dsl.select(REQUEST_EXISTING_COPIES.LINK).from(REQUEST_EXISTING_COPIES)
                 .where(REQUEST_EXISTING_COPIES.REQUEST_ID.eq(requestId))
                 .fetch(REQUEST_EXISTING_COPIES.LINK))

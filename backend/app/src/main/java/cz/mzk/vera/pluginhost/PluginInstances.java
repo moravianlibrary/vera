@@ -5,7 +5,9 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
 import tools.jackson.databind.JsonNode;
@@ -45,6 +47,32 @@ public class PluginInstances {
                 .orderBy(PLUGIN_INSTANCES.POSITION)
                 .fetch(row -> new Instance(row.get(PLUGIN_INSTANCES.ID), row.get(PLUGIN_INSTANCES.NAME),
                         bases(row.get(PLUGIN_INSTANCES.CATALOG_BASES).data())));
+    }
+
+    public Map<String, String> rawStates(DSLContext dsl, String instanceId) {
+        var installed = dsl.select(PLUGIN_INSTANCES.VERSION, PLUGIN_IMPLEMENTATIONS.VERSIONS)
+                .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
+                .on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
+                .where(PLUGIN_INSTANCES.ID.eq(instanceId)).fetchOne();
+        if (installed == null) return Map.of();
+        JsonNode versions = json.readTree(installed.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data());
+        String instanceVersion = installed.get(PLUGIN_INSTANCES.VERSION);
+        JsonNode version = versions.isArray() && !versions.isEmpty() ? versions.get(0) : null;
+        if (versions.isArray()) {
+            for (JsonNode candidate : versions) {
+                if (instanceVersion != null && instanceVersion.equals(candidate.path("version").asString())) {
+                    version = candidate;
+                    break;
+                }
+            }
+        }
+        Map<String, String> states = new LinkedHashMap<>();
+        if (version != null) {
+            for (JsonNode state : version.path("declares").path("rawStates")) {
+                states.put(state.path("raw").asString(), state.path("state").asString());
+            }
+        }
+        return Map.copyOf(states);
     }
 
     public List<CatalogLinks> catalogLinks(DSLContext dsl) {

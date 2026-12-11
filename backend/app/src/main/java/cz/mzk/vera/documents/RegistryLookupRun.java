@@ -47,22 +47,16 @@ public class RegistryLookupRun {
     }
 
     public List<RegistryInstance> enabled() {
-        return dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME, PLUGIN_IMPLEMENTATIONS.NAME)
+        return dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME)
                 .from(PLUGIN_INSTANCES).join(PLUGIN_IMPLEMENTATIONS)
                 .on(PLUGIN_INSTANCES.IMPLEMENTATION_ID.eq(PLUGIN_IMPLEMENTATIONS.ID))
                 .where(PLUGIN_IMPLEMENTATIONS.KIND.eq("Registry"))
                 .and(PLUGIN_INSTANCES.IS_ENABLED.isTrue()).and(PLUGIN_INSTANCES.IS_DELETED.isFalse())
                 .orderBy(PLUGIN_INSTANCES.POSITION)
                 .fetch(row -> {
-                    String implementation = row.get(PLUGIN_IMPLEMENTATIONS.NAME);
-                    String registry = implementation.endsWith("Registry")
-                            ? implementation.substring(0, implementation.length() - "Registry".length())
-                            : implementation;
-                    if (registry.equals("Rdcz")) {
-                        registry = "RDCZ";
-                    }
-                    return new RegistryInstance(new PluginInstances.Instance(row.get(PLUGIN_INSTANCES.ID),
-                            row.get(PLUGIN_INSTANCES.NAME)), registry);
+                    PluginInstances.Instance instance = new PluginInstances.Instance(
+                            row.get(PLUGIN_INSTANCES.ID), row.get(PLUGIN_INSTANCES.NAME));
+                    return new RegistryInstance(instance, instance.name());
                 });
     }
 

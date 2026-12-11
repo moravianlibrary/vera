@@ -93,6 +93,13 @@ public final class AlephCatalogAdapter implements CatalogAdapter, LinkReader, Se
         recordFields.put("identifiers", Wire.all(answer, "identifiers"));
         recordFields.put("shelfMarks", pairs(Wire.all(answer, "shelfMark")));
         recordFields.put("barcodes", pairs(Wire.all(answer, "barcode")));
+        Map<String, Object> properties = new HashMap<>();
+        Map<String, Map<String, Object>> propertiesByUnit = new HashMap<>();
+        for (String property : Wire.all(answer, "catalogPropertyByUnit")) {
+            String[] parts = property.split("\\u001f", 3);
+            if (parts.length == 3) propertiesByUnit.computeIfAbsent(parts[0], ignored -> new HashMap<>())
+                    .put(parts[1], parts[2]);
+        }
         List<String> units = "true".equals(Wire.first(answer, "unitsNull"))
                 ? null : Wire.all(answer, "units");
         if (units != null) recordFields.put("units", units);
@@ -102,10 +109,13 @@ public final class AlephCatalogAdapter implements CatalogAdapter, LinkReader, Se
         Map<String, Object> mirrorRecord = new HashMap<>();
         mirrorRecord.put("type", type);
         mirrorRecord.put("title", title);
+        mirrorRecord.put("properties", properties);
+        mirrorRecord.put("propertiesByUnit", propertiesByUnit);
         SyncAnswer.Keep mirror = new SyncAnswer.Keep(input.catalogId(), title, split(Wire.first(answer, "units")),
                 identifiers, null, mirrorRecord, "fake:" + input.catalogId(), "fake");
         return new ReadAnswer(input.catalogId(), Map.copyOf(recordFields), units,
-                type, context.clock().instant(), Map.of(), Map.of(), mirror.source(), mirror.sourceFormat(), mirror);
+                type, context.clock().instant(), properties, propertiesByUnit,
+                mirror.source(), mirror.sourceFormat(), mirror);
     }
 
     @Override

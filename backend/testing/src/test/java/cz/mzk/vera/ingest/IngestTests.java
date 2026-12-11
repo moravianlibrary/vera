@@ -13,15 +13,19 @@ import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.JOBS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
+import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import cz.mzk.vera.testing.VeraTestingApplication;
+import cz.mzk.vera.documents.PluginAnswerWrites;
+import cz.mzk.vera.plugin.registry.LookupAnswer;
 import cz.mzk.vera.testing.fakes.FakeIngest;
 import cz.mzk.vera.testing.fakes.FakeRecords;
 import cz.mzk.vera.testing.seeds.SeedReader;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.net.URI;
 import java.time.OffsetDateTime;
+import java.util.List;
 import java.util.Map;
 import org.jooq.DSLContext;
 import org.junit.jupiter.api.BeforeEach;
@@ -69,6 +73,7 @@ class IngestTests {
     private SeedReader seeds;
     @Autowired
     private JsonMapper json;
+    @Autowired private PluginAnswerWrites answerWrites;
 
     @BeforeEach
     void loadBase() {
@@ -96,6 +101,50 @@ class IngestTests {
                 DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000020"))).isGreaterThan(0);
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS).where(EVENTS.SUBJECT_ID.eq(iterationId)
                 .and(EVENTS.CODE.eq("iteration.ingested"))))).isTrue();
+    }
+
+    @Test
+    void registryAnswersUseDeclaredRawStatesAndTheInstanceName() {
+        reset.reset("l67-unchanged", true);
+        var registry = dsl.select(PLUGIN_INSTANCES.ID, PLUGIN_INSTANCES.NAME,
+                        PLUGIN_INSTANCES.IMPLEMENTATION_ID, PLUGIN_INSTANCES.VERSION,
+                        PLUGIN_IMPLEMENTATIONS.VERSIONS)
+                .from(PLUGIN_INSTANCES)
+                .join(PLUGIN_IMPLEMENTATIONS).on(PLUGIN_IMPLEMENTATIONS.ID.eq(PLUGIN_INSTANCES.IMPLEMENTATION_ID))
+                .where(PLUGIN_IMPLEMENTATIONS.KIND.eq("Registry"))
+                .and(PLUGIN_INSTANCES.IS_ENABLED.isTrue()).fetch().getFirst();
+        JsonNode versions = json.readTree(registry.get(PLUGIN_IMPLEMENTATIONS.VERSIONS).data());
+        var declarations = (tools.jackson.databind.node.ObjectNode) versions.get(0).path("declares");
+        ArrayNode rawStates = json.createArrayNode();
+        for (String[] state : List.of(new String[] {"plánováno", "Planned"},
+                new String[] {"zpracování", "InProgress"}, new String[] {"dokončeno", "Digitized"},
+                new String[] {"(absent)", "NotFound"})) {
+            rawStates.addObject().put("raw", state[0]).put("state", state[1]).put("isExistingCopy", true);
+        }
+        declarations.set("rawStates", rawStates);
+        dsl.update(PLUGIN_IMPLEMENTATIONS).set(PLUGIN_IMPLEMENTATIONS.VERSIONS,
+                        org.jooq.JSONB.valueOf(versions.toString()))
+                .where(PLUGIN_IMPLEMENTATIONS.ID.eq(registry.get(PLUGIN_INSTANCES.IMPLEMENTATION_ID))).execute();
+        String documentId = "00000016-0000-7000-8000-000000000001";
+        String instanceId = registry.get(PLUGIN_INSTANCES.ID);
+        String instanceName = registry.get(PLUGIN_INSTANCES.NAME);
+        dsl.transaction(configuration -> answerWrites.registry(org.jooq.impl.DSL.using(configuration),
+                documentId, instanceId, instanceName, new LookupAnswer(List.of(
+                new LookupAnswer.RegistryRecord("plánováno", null),
+                new LookupAnswer.RegistryRecord("zpracování", null),
+                new LookupAnswer.RegistryRecord("dokončeno", "https://example.test/done"),
+                new LookupAnswer.RegistryRecord("(absent)", null),
+                new LookupAnswer.RegistryRecord("future-state", null)))));
+
+        var records = dsl.select(DOCUMENT_REGISTRY_RECORDS.REGISTRY, DOCUMENT_REGISTRY_RECORDS.STATE,
+                        DOCUMENT_REGISTRY_RECORDS.RAW_STATE)
+                .from(DOCUMENT_REGISTRY_RECORDS).where(DOCUMENT_REGISTRY_RECORDS.DOCUMENT_ID.eq(documentId))
+                .and(DOCUMENT_REGISTRY_RECORDS.REGISTRY.eq(instanceName))
+                .orderBy(DOCUMENT_REGISTRY_RECORDS.POSITION).fetch();
+        assertThat(records).extracting(row -> row.get(DOCUMENT_REGISTRY_RECORDS.STATE))
+                .containsExactly("Planned", "InProgress", "Digitized", "NotFound", "Unmapped");
+        assertThat(records).extracting(row -> row.get(DOCUMENT_REGISTRY_RECORDS.REGISTRY))
+                .containsOnly(instanceName);
     }
 
     @Test

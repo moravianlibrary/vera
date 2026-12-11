@@ -25,6 +25,7 @@ public class FakeRecords {
     private final JsonMapper json;
     private volatile List<JsonNode> catalogRecords = List.of();
     private volatile Map<String, String> livePageCounts = Map.of();
+    private volatile Map<String, String> liveCatalogProperties = Map.of();
     private volatile Map<String, String> catalogReplacements = Map.of();
     private volatile List<String> catalogDrops = List.of();
     private volatile Map<String, String> catalogHosts = Map.of();
@@ -55,6 +56,7 @@ public class FakeRecords {
         JsonNode fakes = seed.path("fakes");
         catalogRecords = copies(fakes.path("catalogRecords"));
         livePageCounts = Map.of();
+        liveCatalogProperties = Map.of();
         Map<String, String> replacements = new HashMap<>();
         fakes.path("catalogReplacements").properties().forEach(entry ->
                 replacements.put(entry.getKey(), entry.getValue().asString()));
@@ -161,6 +163,12 @@ public class FakeRecords {
         Map<String, String> next = new HashMap<>(livePageCounts);
         next.put(catalogId, pages);
         livePageCounts = Map.copyOf(next);
+    }
+
+    public synchronized void liveCatalogProperty(String catalogId, String unit, String key, String value) {
+        Map<String, String> next = new HashMap<>(liveCatalogProperties);
+        next.put(catalogId + "\u001f" + unit + "\u001f" + key, value);
+        liveCatalogProperties = Map.copyOf(next);
     }
 
     public synchronized void clearCatalogFailure(String instanceId) {
@@ -341,6 +349,12 @@ public class FakeRecords {
                 entry.getKey() + "\u001f" + nullableText(entry.getValue())));
         record.path("barcodes").properties().forEach(entry -> add(result, "barcode",
                 entry.getKey() + "\u001f" + nullableText(entry.getValue())));
+        liveCatalogProperties.forEach((property, value) -> {
+            String[] parts = property.split("\u001f", 3);
+            if (parts.length == 3 && parts[0].equals(catalogId)) {
+                add(result, "catalogPropertyByUnit", parts[1] + "\u001f" + parts[2] + "\u001f" + value);
+            }
+        });
         addAll(result, "units", strings(record.path("units")));
         add(result, "unitsNull", Boolean.toString(record.path("units").isNull()));
         add(result, "issuanceType", record.path("type").asString());

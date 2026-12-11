@@ -261,8 +261,9 @@ public class ProposalPluginRuns {
                         });
             }
             for (RegistryAnswer answer : registries) {
+                Map<String, String> declaredStates = instances.rawStates(dsl, answer.instance().id());
                 for (LookupAnswer.RegistryRecord record : answer.answer().records()) {
-                    String state = normalizedState(record.rawState());
+                    String state = declaredStates.getOrDefault(record.rawState(), normalizedState(record.rawState()));
                     if ("Digitized".equals(state) || "Published".equals(state)) {
                         Map<String, Object> liveCopy = copy(answer.registry(), state, record.link());
                         if (!copies.contains(liveCopy)) {

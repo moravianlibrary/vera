@@ -19,6 +19,7 @@ import cz.mzk.vera.iterations.IterationAccess;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.testing.VeraTestingApplication;
 import cz.mzk.vera.testing.fakes.FakeRecords;
+import cz.mzk.vera.pluginhost.PluginInstances;
 import cz.mzk.vera.testing.seeds.TemplateResetService;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
@@ -60,6 +61,7 @@ class IterationRecheckTests {
     @Autowired private JsonMapper json;
     @Autowired private IterationAccess access;
     @Autowired private FakeRecords fakeRecords;
+    @Autowired private PluginInstances pluginInstances;
 
     @Test
     void recheckReadsTheSourceAdapterAndNamesTheEarlierTitle() {
@@ -104,6 +106,33 @@ class IterationRecheckTests {
         assertThat(data.path("key").asString()).isEqualTo("title");
         assertThat(data.path("value").path("from").asString()).isEqualTo("Lidové noviny");
         assertThat(data.path("value").path("to").asString()).isEqualTo("Rechecked title");
+    }
+
+    @Test
+    void singleRecheckFindsCatalogAdapterWhenDocumentHasNoPropertySources() {
+        reset.reset("l67-recheck", true);
+        dsl.deleteFrom(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")).execute();
+        fakeRecords.livePageCount("MZK01-001284756", "444");
+        fakeRecords.liveCatalogProperty("MZK01-001284756", "1918–1925", "holding_note", "MZK holdings");
+
+        recheck();
+
+        assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS)
+                .where(DOCUMENTS.ID.eq("00000016-0000-7000-8000-000000000001"))
+                .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Rechecked title");
+        assertThat(dsl.select(DOCUMENT_PAGE_SOURCES.VALUE).from(DOCUMENT_PAGE_SOURCES)
+                .where(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")
+                        .and(DOCUMENT_PAGE_SOURCES.SOURCE.eq("catalog")))
+                .fetchOne(DOCUMENT_PAGE_SOURCES.VALUE)).isEqualTo(444);
+        assertThat(dsl.select(DOCUMENT_PROPERTY_SOURCES.TIER).from(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")
+                        .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("title")))
+                .fetchOne(DOCUMENT_PROPERTY_SOURCES.TIER)).isEqualTo(50);
+        assertThat(dsl.select(DOCUMENT_PROPERTY_SOURCES.VALUE).from(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001")
+                        .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("holding_note")))
+                .fetchOne(DOCUMENT_PROPERTY_SOURCES.VALUE).data()).isEqualTo("\"MZK holdings\"");
     }
 
     @Test
@@ -254,6 +283,40 @@ class IterationRecheckTests {
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS)
                 .where(EVENTS.SUBJECT_ID.eq(outOfReach.iterationId()))
                 .and(EVENTS.CODE.eq("iteration.rechecked")))).isFalse();
+    }
+
+    @Test
+    void bulkRecheckFindsMirrorWhenDocumentHasNoPropertySources() {
+        reset.reset("l67-recheck", true);
+        String documentId = "00000016-0000-7000-8000-000000000001";
+        String iterationId = "00000018-0000-7000-8000-000000000001";
+        String instanceId = pluginInstances.enabled(dsl, "CatalogAdapter").stream()
+                .filter(instance -> instance.reads("MZK01-001284756")).findFirst().orElseThrow().id();
+        dsl.deleteFrom(DOCUMENT_PROPERTY_SOURCES).where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId)).execute();
+        var target = new MirrorTarget(documentId, iterationId, instanceId,
+                JSONB.valueOf("{\"catalogId\":\"MZK01-001284756\",\"title\":\"Mirror only title\",\"type\":\"Periodical\",\"units\":[],\"shelfMarks\":{},\"propertiesByUnit\":{\"1918–1925\":{\"holding_note\":\"MZK holdings\"}}}"));
+        insertMirror(target, "888");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+
+        var started = client.post().uri("/api/documents/recheck-run").header("Cookie", cookie)
+                .contentType(MediaType.APPLICATION_JSON).body(Map.of("ids", List.of(documentId), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        String runId = started.path("runId").asString();
+        client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
+        var run = client.get().uri("/api/tasks/" + runId).header("Cookie", cookie)
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+
+        assertThat(run.path("errors")).isEmpty();
+        assertThat(dsl.select(DOCUMENTS.TITLE).from(DOCUMENTS).where(DOCUMENTS.ID.eq(documentId))
+                .fetchOne(DOCUMENTS.TITLE)).isEqualTo("Mirror only title");
+        assertThat(dsl.select(DOCUMENT_PAGE_SOURCES.VALUE).from(DOCUMENT_PAGE_SOURCES)
+                .where(DOCUMENT_PAGE_SOURCES.DOCUMENT_ID.eq(documentId)
+                        .and(DOCUMENT_PAGE_SOURCES.SOURCE.eq("catalog")))
+                .fetchOne(DOCUMENT_PAGE_SOURCES.VALUE)).isEqualTo(888);
+        assertThat(dsl.select(DOCUMENT_PROPERTY_SOURCES.VALUE).from(DOCUMENT_PROPERTY_SOURCES)
+                .where(DOCUMENT_PROPERTY_SOURCES.DOCUMENT_ID.eq(documentId)
+                        .and(DOCUMENT_PROPERTY_SOURCES.KEY.eq("holding_note")))
+                .fetchOne(DOCUMENT_PROPERTY_SOURCES.VALUE).data()).isEqualTo("\"MZK holdings\"");
     }
 
     @Test
