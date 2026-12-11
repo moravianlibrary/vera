@@ -4,6 +4,7 @@
 // values became 09:00 UTC.
 
 import type { Document } from "@vera/domain/entities";
+import { catalogAdapter, catalogTemplateUrl } from "@/mocks/fixtures/catalog";
 import { catalogPropertyValuesOf, documentPropertyValues } from "@/mocks/fixtures/properties";
 
 const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[] = [
@@ -1635,7 +1636,23 @@ export const documents: readonly Document[] = catalogDocuments.map((document) =>
         : undefined;
   return {
     ...document,
-    ...(catalogState === undefined ? {} : { catalogState }),
+    catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, document.catalogId),
+    catalogMarcUrl: catalogTemplateUrl(catalogAdapter.marcUrl, document.catalogId),
+    ...(catalogState?.kind === "replaced"
+      ? {
+          catalogState: {
+            ...catalogState,
+            catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, catalogState.catalogId),
+          },
+        }
+      : catalogState?.kind === "gone"
+        ? {
+            catalogState: {
+              ...catalogState,
+              catalogUrl: catalogTemplateUrl(catalogAdapter.recordUrl, document.catalogId),
+            },
+          }
+        : {}),
     properties: [
       ...catalogPropertyValuesOf(document, catalogReadAt(document)),
       ...(documentPropertyValues[document.id] ?? []),

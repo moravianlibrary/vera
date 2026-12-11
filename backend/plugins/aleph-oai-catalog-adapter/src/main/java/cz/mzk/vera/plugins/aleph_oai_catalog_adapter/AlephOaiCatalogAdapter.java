@@ -142,13 +142,15 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     public ReadLinkAnswer readLink(PluginContext context, ReadLinkInput input) {
         String text = input.pasted() == null ? "" : input.pasted().trim();
         String base = config(context, "base");
-        String opacBase = context.configuration().getOrDefault("opac_url", "https://vufind.mzk.cz/Record/");
+        String recordUrl = context.configuration().getOrDefault("record_url", "https://vufind.mzk.cz/Record/");
         String id = null;
         try {
             URI pasted = URI.create(text);
-            if (pasted.getHost() != null && pasted.getPath() != null
-                    && pasted.getPath().startsWith(URI.create(opacBase).getPath())) {
-                String tail = pasted.getPath().substring(URI.create(opacBase).getPath().length());
+            String recordPrefix = recordUrl.split("\\{", 2)[0];
+            URI configured = URI.create(recordPrefix);
+            if (pasted.getHost() != null && pasted.getPath() != null && configured.getPath() != null
+                    && pasted.getPath().startsWith(configured.getPath())) {
+                String tail = pasted.getPath().substring(configured.getPath().length());
                 id = tail.split("/", 2)[0];
                 int source = id.lastIndexOf('.');
                 if (source >= 0 && id.substring(source + 1).matches(Pattern.quote(base) + "-\\d{9}")) {
@@ -511,15 +513,26 @@ public final class AlephOaiCatalogAdapter implements CatalogAdapter, LinkReader,
     @Override
     public List<ConfigurationError> check(Map<String, String> configuration) {
         List<ConfigurationError> errors = new ArrayList<>();
-        for (String key : List.of("oai_url", "opac_url")) {
+        for (String key : List.of("oai_url", "opac_url", "marc_url")) {
             String value = configuration.get(key);
-            if (value != null && !value.isBlank() && !isWebAddress(value)) {
+            if (value != null && !value.isBlank() && !isWebAddress(value.split("\\{", 2)[0])) {
                 errors.add(new ConfigurationError(key, Map.of(
                         "en", "Enter a full address starting with https:// or http://",
                         "cs", "Zadejte celou adresu začínající https:// nebo http://")));
             }
         }
+        String recordUrl = configuration.get("record_url");
+        if (recordUrl != null && !recordUrl.isBlank()
+                && (!hasRecordPlaceholder(recordUrl) || !isWebAddress(recordUrl.split("\\{", 2)[0]))) {
+            errors.add(new ConfigurationError("record_url", Map.of(
+                    "en", "Enter a full http(s) URL template containing {catalogId}, {base} or {number}",
+                    "cs", "Zadejte úplnou šablonu URL začínající http(s) se značkou {catalogId}, {base} nebo {number}")));
+        }
         return errors;
+    }
+
+    private static boolean hasRecordPlaceholder(String value) {
+        return value.contains("{catalogId}") || value.contains("{base}") || value.contains("{number}");
     }
 
     private static boolean isWebAddress(String value) {

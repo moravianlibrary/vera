@@ -96,6 +96,12 @@ public class SeedLoader {
                     configuration.path("base_url").asString());
             if (!catalog.isMissingNode()) {
                 configuration.put("opac_url", catalog.path("opacUrl").asString());
+                if (catalog.hasNonNull("recordUrl")) {
+                    configuration.put("record_url", catalog.path("recordUrl").asString());
+                }
+                if (catalog.hasNonNull("marcUrl")) {
+                    configuration.put("marc_url", catalog.path("marcUrl").asString());
+                }
                 configuration.put("catalog_base", catalog.path("base").asString());
             }
             transaction.insertInto(PLUGIN_INSTANCES)

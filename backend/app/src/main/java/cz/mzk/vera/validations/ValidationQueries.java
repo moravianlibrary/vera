@@ -34,8 +34,6 @@ import cz.mzk.vera.web.Instants;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -152,9 +150,9 @@ public class ValidationQueries {
         Map<String, Object> row = rows.getFirst();
         Map<String, Object> detail = new LinkedHashMap<>();
         detail.put("row", row);
-        String catalogId = (String) ((Map<?, ?>) row.get("document")).get("catalogId");
-        detail.put("catalogLink", "https://vufind.mzk.cz/Record/"
-                + URLEncoder.encode(catalogId, StandardCharsets.UTF_8).replace("+", "%20"));
+        Map<?, ?> document = (Map<?, ?>) row.get("document");
+        String catalogMarcUrl = (String) document.get("catalogMarcUrl");
+        detail.put("catalogLink", catalogMarcUrl == null ? document.get("catalogUrl") : catalogMarcUrl);
         detail.put("log", history.logOf(Set.of(iterationId), held,
                 Audience.STAFF, false));
         return detail;

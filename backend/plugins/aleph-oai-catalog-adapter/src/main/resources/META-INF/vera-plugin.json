@@ -75,8 +75,34 @@
         "cs": "URL veřejného katalogu"
       },
       "help": {
-        "en": "The record viewer base, for example https://catalog.example.org/record/.",
-        "cs": "Základ prohlížeče záznamů, například https://katalog.example.cz/zaznam/."
+        "en": "The catalog home page, for example https://catalog.example.org.",
+        "cs": "Úvodní stránka katalogu, například https://katalog.example.cz."
+      }
+    },
+    {
+      "key": "record_url",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "Catalog record URL",
+        "cs": "URL katalogového záznamu"
+      },
+      "help": {
+        "en": "A full http(s) URL template containing {catalogId}, {base} or {number}, for example https://catalog.example.org/record/{catalogId}. An address without a placeholder is invalid.",
+        "cs": "Úplná šablona URL začínající http(s) se značkou {catalogId}, {base} nebo {number}, například https://katalog.example.cz/zaznam/{catalogId}. Adresa bez značky není platná."
+      }
+    },
+    {
+      "key": "marc_url",
+      "isSecret": false,
+      "isRequired": false,
+      "label": {
+        "en": "MARC record URL",
+        "cs": "URL záznamu MARC"
+      },
+      "help": {
+        "en": "MARC URL template. Placeholders: {catalogId}, {base} and {number}; base and number split the catalog ID at its last hyphen, for example https://aleph.example.org/F?doc={number}&base={base}.",
+        "cs": "Šablona URL MARC. Zástupné značky: {catalogId}, {base} a {number}; základ a číslo se rozdělí v poslední pomlčce ID katalogu, například https://aleph.example.cz/F?doc={number}&base={base}."
       }
     },
     {

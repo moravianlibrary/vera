@@ -84,7 +84,9 @@
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK01",
             "set": "MZK01-VDK",
-            "opac_url": "https://vufind.mzk.cz/Record/"
+            "opac_url": "https://vufind.mzk.cz",
+            "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
+            "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999"
           },
           "settings": null,
           "triggers": ["OnProposal", "OnIngest", "OnSchedule", "OnDemand"],
@@ -115,7 +117,9 @@
             "oai_url": "https://aleph.mzk.cz/OAI",
             "base": "MZK03",
             "set": "MZK03-VDK",
-            "opac_url": "https://vufind.mzk.cz/Record/"
+            "opac_url": "https://vufind.mzk.cz",
+            "record_url": "https://vufind.mzk.cz/Record/{catalogId}",
+            "marc_url": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999"
           },
           "settings": null,
           "triggers": ["OnProposal", "OnIngest", "OnSchedule", "OnDemand"],

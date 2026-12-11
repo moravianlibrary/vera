@@ -20088,7 +20088,9 @@
     "catalogBases": {
       "aleph.mzk.cz": {
         "base": "MZK",
-        "opacUrl": "https://vufind.mzk.cz"
+        "opacUrl": "https://vufind.mzk.cz",
+        "recordUrl": "https://vufind.mzk.cz/Record/{catalogId}",
+        "marcUrl": "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999"
       },
       "aleph.vkol.cz": {
         "base": "VKOL",

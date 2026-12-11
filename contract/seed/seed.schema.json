@@ -3601,6 +3601,28 @@
               "catalogId": {
                 "type": "string"
               },
+              "catalogUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "catalogMarcUrl": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
               "catalogState": {
                 "anyOf": [
                   {
@@ -3611,6 +3633,17 @@
                           "kind": {
                             "type": "string",
                             "const": "gone"
+                          },
+                          "catalogUrl": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           }
                         },
                         "required": ["kind"]
@@ -3624,6 +3657,17 @@
                           },
                           "catalogId": {
                             "type": "string"
+                          },
+                          "catalogUrl": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uri"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
                           },
                           "documentId": {
                             "anyOf": [
@@ -14788,6 +14832,14 @@
                 "type": "string"
               },
               "opacUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "recordUrl": {
+                "type": "string",
+                "format": "uri"
+              },
+              "marcUrl": {
                 "type": "string",
                 "format": "uri"
               }

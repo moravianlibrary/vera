@@ -286,10 +286,11 @@ export const documentTypeSchema = z.enum(["Periodical", "Monograph", "Manuscript
 export type DocumentType = z.infer<typeof documentTypeSchema>;
 
 export const documentCatalogStateSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("gone") }),
+  z.object({ kind: z.literal("gone"), catalogUrl: z.url().nullable().optional() }),
   z.object({
     kind: z.literal("replaced"),
     catalogId: z.string(),
+    catalogUrl: z.url().nullable().optional(),
     documentId: id.nullable(),
   }),
 ]);
@@ -300,6 +301,8 @@ export type DocumentCatalogState = z.infer<typeof documentCatalogStateSchema>;
 export const documentSchema = z.object({
   id,
   catalogId: z.string(),
+  catalogUrl: z.url().nullable().optional(),
+  catalogMarcUrl: z.url().nullable().optional(),
   catalogState: documentCatalogStateSchema.nullable().optional(),
   unit: z
     .object({

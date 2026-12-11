@@ -144,8 +144,26 @@ class ValidationReadTests {
 
     @Test
     void detailRequiresReachAndAnswersTheMockNotWaitingRefusal() throws Exception {
-        JsonNode detail = get("/api/validations/00000018-0000-7000-8000-000000000011", session("00000001-0000-7000-8000-000000000008"));
+        String path = "/api/validations/00000018-0000-7000-8000-000000000011";
+        String cookie = session("00000001-0000-7000-8000-000000000008");
+        JsonNode detail = get(path, cookie);
         assertThat(detail.path("row").path("iteration").path("id").asString()).isEqualTo("00000018-0000-7000-8000-000000000011");
+        String catalogId = detail.path("row").path("document").path("catalogId").asString();
+        assertThat(detail.path("catalogLink").asString())
+                .isEqualTo("https://aleph.mzk.cz/F?func=direct&doc_number="
+                        + catalogId.substring(catalogId.lastIndexOf('-') + 1)
+                        + "&local_base=" + catalogId.substring(0, catalogId.lastIndexOf('-'))
+                        + "&format=999");
+        dsl.execute("UPDATE plugin_instances pi SET configuration = jsonb_set(pi.configuration, '{marc_url}', "
+                + "to_jsonb('https://aleph.example/F?doc={number}&base={base}'::text)) "
+                + "FROM plugin_implementations i WHERE i.id = pi.implementation_id AND i.kind = 'CatalogAdapter'");
+        assertThat(get(path, cookie).path("catalogLink").asString())
+                .isEqualTo("https://aleph.example/F?doc=" + catalogId.substring(catalogId.lastIndexOf('-') + 1)
+                        + "&base=" + catalogId.substring(0, catalogId.lastIndexOf('-')));
+        dsl.execute("UPDATE plugin_instances pi SET configuration = pi.configuration - 'opac_url' "
+                + "- 'record_url' - 'marc_url' "
+                + "FROM plugin_implementations i WHERE i.id = pi.implementation_id AND i.kind = 'CatalogAdapter'");
+        assertThat(get(path, cookie).path("catalogLink").isNull()).isTrue();
         assertStatus("/api/validations/00000018-0000-7000-8000-000000000010", session("00000001-0000-7000-8000-000000000008"), 404);
     }
 

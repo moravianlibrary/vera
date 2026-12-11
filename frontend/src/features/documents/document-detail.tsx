@@ -124,28 +124,26 @@ function CatalogStateNote({ document }: { document: DocumentRecord["document"] }
   if (state == null) return null;
   const title = t(state.kind === "gone" ? "detail.catalogGone" : "detail.catalogReplaced");
   const catalogId = state.kind === "gone" ? document.catalogId : state.catalogId;
-  const catalogUrl = `https://vufind.mzk.cz/Record/${encodeURIComponent(catalogId)}`;
+  const catalogUrl = state.catalogUrl;
+  const catalogLink = catalogUrl ? (
+    <a
+      href={catalogUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+    >
+      {catalogId}
+    </a>
+  ) : (
+    catalogId
+  );
   return (
     <StatusNote tone="amber" title={title} className="mb-4">
       {state.kind === "gone" ? (
-        <a
-          href={catalogUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="underline underline-offset-4"
-        >
-          {catalogId}
-        </a>
+        catalogLink
       ) : (
         <>
-          <a
-            href={catalogUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-4"
-          >
-            {catalogId}
-          </a>
+          {catalogLink}
           {state.documentId !== null && (
             <>
               {" "}

@@ -203,6 +203,22 @@ class AlephOaiCatalogAdapterTests {
     }
 
     @Test
+    void recognizesPastedLinkWithARecordTemplateAndTheBuiltInDefault() {
+        TestContext template = new TestContext(new FakeHttp(recorded, null), Map.of(
+                "oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01",
+                "opac_url", "https://vufind.mzk.cz", "record_url", "https://vufind.mzk.cz/Record/{catalogId}"));
+        assertThat(adapter.readLink(template, new ReadLinkInput(
+                "https://vufind.mzk.cz/Record/mzk.MZK01-000067431")).catalogId())
+                .isEqualTo("MZK01-000067431");
+        TestContext fallback = new TestContext(new FakeHttp(recorded, null), Map.of(
+                "oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01",
+                "opac_url", "https://vufind.mzk.cz"));
+        assertThat(adapter.readLink(fallback, new ReadLinkInput(
+                "https://vufind.mzk.cz/Record/mzk.MZK01-000067431")).catalogId())
+                .isEqualTo("MZK01-000067431");
+    }
+
+    @Test
     void followsResumptionTokenAndReturnsNewestDatestamp() {
         FakeHttp http = new FakeHttp(recorded, null);
         http.pages = List.of(oaiPage("<header><identifier>oai:aleph.mzk.cz:MZK01-000000001</identifier><datestamp>2026-01-01</datestamp></header>", "next"),
@@ -382,7 +398,9 @@ class AlephOaiCatalogAdapterTests {
         private final PluginHttp http;
         private final Map<String, String> configuration;
         TestContext(PluginHttp http) {
-            this(http, Map.of("oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01", "opac_url", "https://vufind.mzk.cz/Record/"));
+            this(http, Map.of("oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01",
+                    "opac_url", "https://vufind.mzk.cz",
+                    "record_url", "https://vufind.mzk.cz/Record/{catalogId}"));
         }
         TestContext(PluginHttp http, Map<String, String> configuration) { this.http = http; this.configuration = configuration; }
         public String instanceId() { return "test"; }
@@ -439,9 +457,14 @@ class AlephOaiCatalogAdapterTests {
     void checkRefusesAddressesThatAreNotWebAddresses() {
         var adapter = new AlephOaiCatalogAdapter();
         org.junit.jupiter.api.Assertions.assertTrue(adapter.check(java.util.Map.of(
-                "oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01")).isEmpty());
+                "oai_url", "https://aleph.mzk.cz/OAI", "base", "MZK01",
+                "record_url", "https://vufind.mzk.cz/Record/{catalogId}")).isEmpty());
         org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of("oai_url"), adapter.check(java.util.Map.of(
-                "oai_url", "aleph.mzk.cz/OAI", "opac_url", "https://vufind.mzk.cz/Record/")).stream()
+                "oai_url", "aleph.mzk.cz/OAI", "opac_url", "https://vufind.mzk.cz",
+                "record_url", "https://vufind.mzk.cz/Record/{catalogId}")).stream()
+                .map(cz.mzk.vera.plugin.ConfigurationError::key).toList());
+        org.junit.jupiter.api.Assertions.assertEquals(java.util.List.of("record_url"), adapter.check(java.util.Map.of(
+                "oai_url", "https://aleph.mzk.cz/OAI", "record_url", "https://vufind.mzk.cz/Record/")).stream()
                 .map(cz.mzk.vera.plugin.ConfigurationError::key).toList());
     }
 }

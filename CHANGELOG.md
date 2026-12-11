@@ -22,6 +22,7 @@ All notable changes to this project are documented here.
 
 - Record links from VuFind resolve with their source prefix; the proposal dialog opens the MZK
   catalog home, and both shipped MZK Aleph instances link to VuFind records.
+- The catalog ID in a document opens its record in the catalog; links to the catalog follow the catalog's own address.
 
 ### Fixed
 

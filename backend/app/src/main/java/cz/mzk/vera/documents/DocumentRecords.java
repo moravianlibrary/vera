@@ -13,6 +13,7 @@ import static cz.mzk.vera.db.tables.Tables.REQUEST_EXISTING_COPIES;
 import static cz.mzk.vera.db.tables.Tables.REQUESTS;
 
 import cz.mzk.vera.web.Instants;
+import cz.mzk.vera.pluginhost.PluginInstances;
 import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -29,10 +30,12 @@ import org.springframework.stereotype.Repository;
 public class DocumentRecords {
     private final DSLContext dsl;
     private final DocumentJson json;
+    private final PluginInstances instances;
 
-    public DocumentRecords(DSLContext dsl, DocumentJson json) {
+    public DocumentRecords(DSLContext dsl, DocumentJson json, PluginInstances instances) {
         this.dsl = dsl;
         this.json = json;
+        this.instances = instances;
     }
 
     public Map<String, Map<String, Object>> recordsOf(Collection<String> documentIds) {
@@ -44,9 +47,12 @@ public class DocumentRecords {
         if (documentIds.isEmpty()) {
             return Map.of();
         }
+        List<PluginInstances.CatalogLinks> catalogAdapters = instances.catalogLinks(dsl);
         Map<String, Map<String, Object>> documents = new LinkedHashMap<>();
         dsl.selectFrom(DOCUMENTS).where(DOCUMENTS.ID.in(documentIds)).fetch().forEach(row -> {
             Map<String, Object> document = map("id", row.getId(), "catalogId", row.getCatalogId(),
+                "catalogUrl", instances.catalogUrl(catalogAdapters, row.getCatalogId()),
+                "catalogMarcUrl", instances.catalogMarcUrl(catalogAdapters, row.getCatalogId()),
                 "unit", row.getUnitType() == null ? null
                     : map("type", row.getUnitType(), "value", row.getUnitValue()),
                 "title", row.getTitle(), "type", row.getType(), "shelfMark", row.getShelfMark(),
@@ -54,7 +60,14 @@ public class DocumentRecords {
                 "properties", new ArrayList<>(), "iterations", new ArrayList<>(),
                 "requests", new ArrayList<>());
             if (row.getCatalogState() != null) {
-                document.put("catalogState", json.read(row.getCatalogState().data()));
+                var storedState = json.read(row.getCatalogState().data());
+                Map<String, Object> state = new LinkedHashMap<>();
+                storedState.properties().forEach(entry -> state.put(entry.getKey(),
+                        entry.getValue().isNull() ? null : entry.getValue().asString()));
+                String stateCatalogId = "replaced".equals(state.get("kind"))
+                        ? (String) state.get("catalogId") : row.getCatalogId();
+                state.put("catalogUrl", instances.catalogUrl(catalogAdapters, stateCatalogId));
+                document.put("catalogState", state);
             }
             documents.put(row.getId(), document);
         });

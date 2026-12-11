@@ -50,6 +50,8 @@ portal's button linking to `/ask`.
 
 - **L159:** Documents can be rechecked in bulk as a task; each item uses the single recheck path and reads a held catalog mirror record when available.
 
+- **L169:** the catalog ID in a document opens its record in the catalog; links to the catalog
+  follow the catalog's own address.
 - **L161:** the proposal dialog opens the MZK catalog home; the Aleph adapter reads VuFind record
   links with their source prefix, and the MZK seed configures each catalog's record base.
 

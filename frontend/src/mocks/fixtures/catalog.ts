@@ -159,10 +159,26 @@ export const catalogRepairs: Readonly<Record<string, readonly string[]>> = {
 // it: where a record opens, for a curator to repair it ([UI-pages], [UI-record-links]).
 export interface CatalogAdapterFixture {
   readonly name: string;
-  readonly toLink?: (catalogId: string) => string;
+  readonly opacUrl: string;
+  readonly recordUrl: string;
+  readonly marcUrl: string;
 }
 
 export const catalogAdapter: CatalogAdapterFixture = {
   name: "MZK Aleph",
-  toLink: (catalogId) => `https://vufind.mzk.cz/Record/${encodeURIComponent(catalogId)}`,
+  opacUrl: "https://vufind.mzk.cz",
+  recordUrl: "https://vufind.mzk.cz/Record/{catalogId}",
+  marcUrl: "https://aleph.mzk.cz/F?func=direct&doc_number={number}&local_base={base}&format=999",
 };
+
+export function catalogTemplateUrl(template: string, catalogId: string): string {
+  const separator = catalogId.lastIndexOf("-");
+  const values = {
+    catalogId,
+    base: separator < 0 ? catalogId : catalogId.slice(0, separator),
+    number: separator < 0 ? "" : catalogId.slice(separator + 1),
+  };
+  return template.replace(/\{(catalogId|base|number)\}/g, (_match, key: keyof typeof values) =>
+    encodeURIComponent(values[key]),
+  );
+}

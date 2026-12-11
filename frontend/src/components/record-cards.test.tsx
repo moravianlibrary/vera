@@ -1,7 +1,66 @@
 import { render, screen } from "@testing-library/react";
 import type { EventEntry } from "@vera/domain/events";
 import { describe, expect, it } from "vitest";
-import { HistoryCard } from "@/components/record-cards";
+import { CatalogCard, HistoryCard } from "@/components/record-cards";
+import { documents } from "@/mocks/fixtures/documents";
+
+describe("CatalogCard", () => {
+  it("chooses OPAC and MARC links from the available catalog URLs", () => {
+    const document = documents[0];
+    if (!document) throw new Error("Expected a document fixture");
+    const { rerender } = render(
+      <CatalogCard
+        document={{
+          ...document,
+          catalogUrl: "https://catalog.test/record",
+          catalogMarcUrl: "https://catalog.test/marc",
+        }}
+        nameOf={() => "Ada"}
+      />,
+    );
+    expect(screen.getByRole("link", { name: new RegExp(document.catalogId) })).toHaveAttribute(
+      "href",
+      "https://catalog.test/record",
+    );
+    expect(screen.getByRole("link", { name: /MARC/ })).toHaveAttribute(
+      "href",
+      "https://catalog.test/marc",
+    );
+
+    rerender(
+      <CatalogCard
+        document={{ ...document, catalogUrl: "https://catalog.test/record", catalogMarcUrl: null }}
+        nameOf={() => "Ada"}
+      />,
+    );
+    expect(screen.getByRole("link", { name: new RegExp(document.catalogId) })).toHaveAttribute(
+      "href",
+      "https://catalog.test/record",
+    );
+    expect(screen.queryByRole("link", { name: /MARC/ })).toBeNull();
+
+    rerender(
+      <CatalogCard
+        document={{ ...document, catalogUrl: null, catalogMarcUrl: "https://catalog.test/marc" }}
+        nameOf={() => "Ada"}
+      />,
+    );
+    expect(screen.getByRole("link", { name: new RegExp(document.catalogId) })).toHaveAttribute(
+      "href",
+      "https://catalog.test/marc",
+    );
+    expect(screen.queryByRole("link", { name: /MARC/ })).toBeNull();
+
+    rerender(
+      <CatalogCard
+        document={{ ...document, catalogUrl: null, catalogMarcUrl: null }}
+        nameOf={() => "Ada"}
+      />,
+    );
+    expect(screen.queryByRole("link", { name: new RegExp(document.catalogId) })).toBeNull();
+    expect(screen.getByText(document.catalogId)).toBeInTheDocument();
+  });
+});
 
 const event: EventEntry = {
   id: "e1",

@@ -402,7 +402,14 @@ const fakesSchema = z.strictObject({
     z.array(z.strictObject({ registry: id, state: registryStateSchema, link: z.url().nullable() })),
   ).optional(),
   // The backend's fakes read catalog record prefixes and OPAC links.
-  catalogBases: objectMap(z.strictObject({ base: z.string(), opacUrl: z.url() })).optional(),
+  catalogBases: objectMap(
+    z.strictObject({
+      base: z.string(),
+      opacUrl: z.url(),
+      recordUrl: z.url().optional(),
+      marcUrl: z.url().optional(),
+    }),
+  ).optional(),
   // Aleph's changes and sync answers name replaced catalog records.
   catalogReplacements: objectMap(id).optional(),
   // Aleph sync answers can drop catalog records.

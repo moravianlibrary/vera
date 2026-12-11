@@ -149,8 +149,33 @@ class DocumentReadTests {
                 .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
         assertThat(drawerD1.path("record").path("document").path("catalogState").path("kind").asString())
                 .isEqualTo("replaced");
+        assertThat(drawerD1.path("record").path("document").path("catalogUrl").asString())
+                .isEqualTo("https://vufind.mzk.cz/Record/MZK01-001284756");
+        assertThat(drawerD1.path("record").path("document").path("catalogMarcUrl").asString())
+                .isEqualTo("https://aleph.mzk.cz/F?func=direct&doc_number=001284756&local_base=MZK01&format=999");
+        assertThat(drawerD1.path("record").path("document").path("catalogState").path("catalogUrl").asString())
+                .isEqualTo("https://vufind.mzk.cz/Record/MZK01-001502234");
         assertThat(drawerD35.path("record").path("document").path("catalogState").path("kind").asString())
                 .isEqualTo("gone");
+    }
+
+    @Test
+    void catalogLinksUseConfiguredOpacAndMarcTemplates() throws Exception {
+        dsl.execute("UPDATE documents SET catalog_id = 'MZK01-001/284756' "
+                + "WHERE id = '00000016-0000-7000-8000-000000000001'");
+        dsl.execute("UPDATE plugin_instances pi SET configuration = jsonb_set(jsonb_set(pi.configuration, "
+                + "'{record_url}', to_jsonb('https://catalog.example/Record/{catalogId}?base={base}'::text)), "
+                + "'{marc_url}', to_jsonb('https://catalog.example/{base}/{number}/{catalogId}'::text)) "
+                + "FROM plugin_implementations i WHERE i.id = pi.implementation_id AND i.kind = 'CatalogAdapter'");
+        String cookie = session("00000001-0000-7000-8000-000000000003");
+        JsonNode detail = mapper.readTree(client.get().uri("/api/documents/00000016-0000-7000-8000-000000000001")
+                .header("Cookie", cookie).exchange().expectStatus().isOk().expectBody(String.class)
+                .returnResult().getResponseBody());
+        JsonNode document = detail.path("record").path("document");
+        assertThat(document.path("catalogUrl").asString())
+                .isEqualTo("https://catalog.example/Record/MZK01-001%2F284756?base=MZK01");
+        assertThat(document.path("catalogMarcUrl").asString())
+                .isEqualTo("https://catalog.example/MZK01/001%2F284756/MZK01-001%2F284756");
     }
 
     @Test

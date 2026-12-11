@@ -190,6 +190,7 @@ describe("catalog state in the document drawer", () => {
                 catalogState: {
                   kind: "replaced" as const,
                   catalogId: "MZK01-001502234",
+                  catalogUrl: "https://vufind.mzk.cz/Record/MZK01-001502234",
                   documentId: "00000016-0000-7000-8000-000000000035",
                 },
               },
@@ -205,10 +206,13 @@ describe("catalog state in the document drawer", () => {
       </QueryClientProvider>,
     );
     expect(await screen.findByText(/No longer in the catalog/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "MZK01-001502233" })).toHaveAttribute(
-      "href",
-      "https://vufind.mzk.cz/Record/MZK01-001502233",
-    );
+    expect(
+      screen
+        .getAllByRole("link", { name: "MZK01-001502233" })
+        .some(
+          (link) => link.getAttribute("href") === "https://vufind.mzk.cz/Record/MZK01-001502233",
+        ),
+    ).toBe(true);
     fireEvent.click(screen.getByRole("button", { name: "Relink…" }));
     expect(await screen.findByRole("dialog")).toBeInTheDocument();
     expect(screen.getByLabelText("Catalog ID")).toHaveValue("");

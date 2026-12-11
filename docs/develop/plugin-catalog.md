@@ -86,6 +86,12 @@ an entry link instead.
 | `AlephOaiCatalogAdapter` | MZK Aleph through OAI-PMH; reads records and change headers, and resolves VuFind/Aleph links. No search of its own; it keeps a mirror through `sync`, which VERA searches ([PLG-api-mirror](../reference/integrations/plugin-api.md#plg-api-mirror)). It stores each MARCXML record and can re-read the mirror offline after extraction changes. One instance per base; it mirrors its `set`, by default the base's full set, which ends in `-VDK` (`MZK01-VDK`, `MZK03-VDK`). The first pass reads the whole set, later ones what changed since the newest datestamp read. Aleph's OAI pages hold 30 records, its tokens carry their own position, and it reports deletions only *transient*ly. It never says which record replaced a merged one, so a merge shows as a dropped record. |
 | `XmlDumpCatalogAdapter` | a downloaded catalog dump, refreshed on schedule; the reading's date is the dump's |
 
+For `AlephOaiCatalogAdapter`, `opac_url` is the catalog home page used by ways-in links. `record_url`
+is an optional absolute HTTP(S) template for a record page and must contain `{catalogId}`, `{base}` or
+`{number}`; without one of these placeholders the setting is invalid. `marc_url` is an optional
+template for the record's full MARC view. `{base}` and `{number}` split the catalog ID at its last
+hyphen. The MZK record template is `https://vufind.mzk.cz/Record/{catalogId}`.
+
 For `300 $a`, the page count adds numbered or bracketed `s.`, `p.` and `stran` parts, counts each leaf (`l.`, `list.` or `listů`) as two pages, counts each map as one leaf, and includes page ranges and Roman preliminaries. It ignores volumes without pages, dimensions, and text after `:` or `;`.
 
 ## Property source

@@ -3,6 +3,8 @@ package cz.mzk.vera.pluginhost;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Repository;
@@ -45,6 +47,59 @@ public class PluginInstances {
                         bases(row.get(PLUGIN_INSTANCES.CATALOG_BASES).data())));
     }
 
+    public List<CatalogLinks> catalogLinks(DSLContext dsl) {
+        return dsl.select(PLUGIN_INSTANCES.CATALOG_BASES, PLUGIN_INSTANCES.CONFIGURATION)
+                .from(PLUGIN_INSTANCES)
+                .join(PLUGIN_IMPLEMENTATIONS)
+                .on(PLUGIN_INSTANCES.IMPLEMENTATION_ID.eq(PLUGIN_IMPLEMENTATIONS.ID))
+                .where(PLUGIN_IMPLEMENTATIONS.KIND.eq("CatalogAdapter"))
+                .and(PLUGIN_INSTANCES.IS_ENABLED.isTrue())
+                .and(PLUGIN_INSTANCES.IS_DELETED.isFalse())
+                .orderBy(PLUGIN_INSTANCES.POSITION)
+                .fetch(row -> {
+                    JsonNode configuration = json.readTree(row.get(PLUGIN_INSTANCES.CONFIGURATION).data());
+                    return new CatalogLinks(bases(row.get(PLUGIN_INSTANCES.CATALOG_BASES).data()),
+                            setting(configuration, "opac_url"), setting(configuration, "record_url"),
+                            setting(configuration, "marc_url"));
+                });
+    }
+
+    public String catalogUrl(List<CatalogLinks> adapters, String catalogId) {
+        return catalogLink(adapters, catalogId, false);
+    }
+
+    public String catalogMarcUrl(List<CatalogLinks> adapters, String catalogId) {
+        return catalogLink(adapters, catalogId, true);
+    }
+
+    private String catalogLink(List<CatalogLinks> adapters, String catalogId, boolean marc) {
+        if (catalogId == null) return null;
+        return adapters.stream().filter(adapter -> adapter.reads(catalogId))
+                .map(adapter -> buildLink(marc ? adapter.marcUrl() : adapter.recordUrl(), catalogId))
+                .filter(url -> url != null).findFirst().orElse(null);
+    }
+
+    private String buildLink(String configured, String catalogId) {
+        if (configured == null || configured.isBlank()) return null;
+        if (!configured.contains("{catalogId}") && !configured.contains("{base}")
+                && !configured.contains("{number}")) return null;
+        String encodedId = encode(catalogId);
+        int separator = catalogId.lastIndexOf('-');
+        String base = separator < 0 ? catalogId : catalogId.substring(0, separator);
+        String number = separator < 0 ? "" : catalogId.substring(separator + 1);
+        return configured.replace("{catalogId}", encodedId)
+                .replace("{base}", encode(base)).replace("{number}", encode(number));
+    }
+
+    private String encode(String value) {
+        return URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20");
+    }
+
+    private String setting(JsonNode configuration, String key) {
+        JsonNode value = configuration.path(key);
+        return value.isMissingNode() || value.isNull() || value.asString().isBlank() ? null : value.asString();
+    }
+
     private List<String> bases(String stored) {
         return json.readTree(stored).valueStream().map(JsonNode::asString).toList();
     }
@@ -56,6 +111,13 @@ public class PluginInstances {
             this(id, name, List.of());
         }
 
+        public boolean reads(String catalogId) {
+            return catalogBases.isEmpty() || catalogId != null
+                    && catalogBases.contains(catalogId.split("-", 2)[0]);
+        }
+    }
+
+    public record CatalogLinks(List<String> catalogBases, String opacUrl, String recordUrl, String marcUrl) {
         public boolean reads(String catalogId) {
             return catalogBases.isEmpty() || catalogId != null
                     && catalogBases.contains(catalogId.split("-", 2)[0]);

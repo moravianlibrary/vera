@@ -307,7 +307,7 @@ export function CatalogCard({
           <a
             href={link}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="text-xs font-medium underline-offset-4 hover:underline"
           >
             {t("recordCards.openCatalog")}
@@ -333,7 +333,36 @@ export function CatalogCard({
           { label: t("recordCards.shelfMark"), value: document.shelfMark ?? "—" },
           {
             label: t("recordCards.catalogId"),
-            value: <span className="font-mono">{document.catalogId}</span>,
+            value: (
+              <span className="font-mono">
+                {document.catalogUrl || document.catalogMarcUrl ? (
+                  <a
+                    href={document.catalogUrl ?? document.catalogMarcUrl ?? undefined}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {document.catalogId}{" "}
+                    <ArrowUpRight aria-hidden="true" className="inline size-3.5" />
+                  </a>
+                ) : (
+                  document.catalogId
+                )}
+                {document.catalogUrl && document.catalogMarcUrl && (
+                  <>
+                    {" "}
+                    <a
+                      href={document.catalogMarcUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-muted-foreground underline underline-offset-4"
+                    >
+                      MARC <ArrowUpRight aria-hidden="true" className="inline size-3" />
+                    </a>
+                  </>
+                )}
+              </span>
+            ),
           },
         ]}
       />
