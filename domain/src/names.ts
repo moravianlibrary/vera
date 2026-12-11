@@ -1,14 +1,18 @@
 import { z } from "zod";
 
-export const textSchema = z.object({
+// Strict: the API takes Czech and English texts and nothing else, so no other key is ever stored.
+export const textSchema = z.strictObject({
   cs: z.string().trim().min(1).optional(),
   en: z.string().trim().min(1).optional(),
 });
 
-export const namesSchema = textSchema.refine(
-  (names) => names.cs !== undefined || names.en !== undefined,
-  "Give it a name in at least one language",
-);
+// minProperties carries the refinement into the contract, where the request check enforces it.
+export const namesSchema = textSchema
+  .refine(
+    (names) => names.cs !== undefined || names.en !== undefined,
+    "Give it a name in at least one language",
+  )
+  .meta({ minProperties: 1 });
 
 export type Names = z.infer<typeof namesSchema>;
 

@@ -198,7 +198,7 @@ export const intentionTemplateSchema = z.object({
 export type IntentionTemplate = z.infer<typeof intentionTemplateSchema>;
 
 // What a list was generated with: provenance, never what it counts towards ([PLAN-generate-provenance]).
-export const listGenerationSchema = z.object({
+export const listGenerationSchema = z.strictObject({
   intentionId: id,
   mixId: id.nullable().optional(),
   // The revision of the mix it read, since a shared mix changes after ([PLAN-mix-revision]).
@@ -537,10 +537,19 @@ export type WatchlistView = z.infer<typeof watchlistViewSchema>;
 // opens the view, or the members of some groups and the holders of some roles (by hand or
 // mapped) as one union. Every audience stops at who may open the view. Only those who manage
 // shared watchlists set any audience but personal.
+// Strict: an audience is stored as given, so nothing else may ride along.
 export const watchlistAudienceSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("personal") }),
-  z.object({ kind: z.literal("everyone") }),
-  z.object({ kind: z.literal("some"), groupIds: z.array(id), roleIds: z.array(z.string()) }),
+  z.strictObject({ kind: z.literal("personal") }),
+  z.strictObject({ kind: z.literal("everyone") }),
+  z
+    .strictObject({ kind: z.literal("some"), groupIds: z.array(id), roleIds: z.array(z.string()) })
+    // "Some" names a group or a role; the anyOf carries that into the request check.
+    .meta({
+      anyOf: [
+        { properties: { groupIds: { minItems: 1 } } },
+        { properties: { roleIds: { minItems: 1 } } },
+      ],
+    }),
 ]);
 export type WatchlistAudience = z.infer<typeof watchlistAudienceSchema>;
 

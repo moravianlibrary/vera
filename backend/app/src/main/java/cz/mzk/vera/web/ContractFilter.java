@@ -379,6 +379,7 @@ public final class ContractFilter extends OncePerRequestFilter {
         if (response.isMissingNode()) response = operation.path("responses").path("default");
         JsonNode content = response.path("content");
         JsonNode schema = content.path("application/json").path("schema");
+        if (schema.isMissingNode()) schema = content.path("text/plain").path("schema");
         if (schema.isMissingNode()) schema = content.path("application/problem+json").path("schema");
         return schema.isMissingNode() ? null : schema;
     }

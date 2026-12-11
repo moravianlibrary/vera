@@ -13,7 +13,7 @@ const timestamp = z.iso.datetime();
 // ---------------------------------------------------------------- definitions
 
 // A name in each UI language.
-export const localizedNameSchema = z.object({
+export const localizedNameSchema = z.strictObject({
   en: z.string().trim().min(1),
   cs: z.string().trim().min(1),
 });
@@ -25,19 +25,19 @@ export const propertyKeySchema = z
   .regex(/^[a-z][a-z0-9_]*$/, "Lower-case letters, digits and _, starting with a letter");
 export type PropertyKey = z.infer<typeof propertyKeySchema>;
 
-export const enumValueSchema = z.object({
+export const enumValueSchema = z.strictObject({
   value: z.string().trim().min(1),
   names: localizedNameSchema,
 });
 export type EnumValue = z.infer<typeof enumValueSchema>;
 
-// DOC-property-types; a list is any of these, with `isList`.
+// DOC-property-types; a list is any of these, with `isList`. Strict: a type is stored as given.
 export const propertyTypeSchema = z.discriminatedUnion("kind", [
-  z.object({ kind: z.literal("text") }),
-  z.object({ kind: z.literal("number"), unit: z.string().trim() }),
-  z.object({ kind: z.literal("yesNo") }),
-  z.object({ kind: z.literal("date") }),
-  z.object({ kind: z.literal("enum"), values: z.array(enumValueSchema).min(1) }),
+  z.strictObject({ kind: z.literal("text") }),
+  z.strictObject({ kind: z.literal("number"), unit: z.string().trim() }),
+  z.strictObject({ kind: z.literal("yesNo") }),
+  z.strictObject({ kind: z.literal("date") }),
+  z.strictObject({ kind: z.literal("enum"), values: z.array(enumValueSchema).min(1) }),
 ]);
 export type PropertyType = z.infer<typeof propertyTypeSchema>;
 export type PropertyTypeKind = PropertyType["kind"];
@@ -66,7 +66,7 @@ export const propertyDraftSchema = z.object({
   isList: z.boolean(),
   about: propertySubjectSchema,
   // The tier a hand value gets, or null when it may not be entered by hand (DOC-property-hand).
-  handTier: z.number().int().nonnegative().nullable(),
+  handTier: z.int32().nonnegative().nullable(),
 });
 export type PropertyDraft = z.infer<typeof propertyDraftSchema>;
 

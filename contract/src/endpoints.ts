@@ -1979,6 +1979,7 @@ export const endpoints = {
     summary: "Read a task run log.",
     params: z.object({ runId: z.uuid() }),
     response: z.string(),
+    contentType: "text/plain",
     codes: [],
   }),
   taskItemsCsv: spec({

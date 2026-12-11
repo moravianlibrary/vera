@@ -290,7 +290,9 @@ export function openApiOf(table: Record<string, OpenApiEndpoint>) {
           ? {
               description: "Success",
               content: {
-                "application/json": { schema: inlineSchema(endpoint.response, "output") },
+                [endpoint.contentType ?? "application/json"]: {
+                  schema: inlineSchema(endpoint.response, "output"),
+                },
               },
             }
           : { description: "No content" };
