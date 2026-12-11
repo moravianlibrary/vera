@@ -242,7 +242,10 @@ class PluginTests {
     void everySeedPluginConfigurationPassesEditorValidation() throws Exception {
         List<String> seeds;
         try (var files = Files.list(Path.of(seedsDirectory))) {
+            // The generated volume seeds (make seed-volume, gitignored) carry no plugin instances and
+            // are tens of megabytes: reading them would only fill the heap.
             seeds = files.filter(path -> path.toString().endsWith(".json"))
+                    .filter(path -> !path.getFileName().toString().startsWith("volume"))
                     .map(path -> path.getFileName().toString().replaceFirst("\\.json$", ""))
                     .sorted().toList();
         }

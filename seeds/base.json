@@ -13485,8 +13485,8 @@
                   "cs": "Základní URL"
                 },
                 "help": {
-                  "en": "Configure base url for this plugin.",
-                  "cs": "Nastavte položku base url pro tento zásuvný modul."
+                  "en": "Digital library web address the links point to, for example https://digitalniknihovna.cz/mzk.",
+                  "cs": "Webová adresa digitální knihovny, kam odkazy vedou, například https://digitalniknihovna.cz/mzk."
                 }
               }
             ]
@@ -13528,8 +13528,8 @@
                   "cs": "Základní URL"
                 },
                 "help": {
-                  "en": "Configure base url for this plugin.",
-                  "cs": "Nastavte položku základní url pro tento zásuvný modul."
+                  "en": "Kramerius API address to look publications up in, for example https://api.kramerius.mzk.cz.",
+                  "cs": "Adresa API Krameria, kde se hledají zveřejnění, například https://api.kramerius.mzk.cz."
                 }
               },
               {
