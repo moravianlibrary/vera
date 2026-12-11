@@ -236,8 +236,18 @@ public final class WatchlistMatchJob implements JobKind<WatchlistMatchJob.Match>
         return membershipsAdded;
     }
 
+    // A baseline the backfill leaves incomplete is completed by the next start or by its next match,
+    // so a failure here is logged and never keeps VERA from starting.
     @EventListener(ApplicationReadyEvent.class)
     public void backfillIncompleteBaselines() {
+        try {
+            completeBaselines();
+        } catch (RuntimeException failure) {
+            LOG.warn("Watchlist baselines were not completed at start-up; the next start retries", failure);
+        }
+    }
+
+    private void completeBaselines() {
         Field<Boolean> complete = WATCHLIST_BASELINES.BASELINE_COMPLETE;
         var old = dsl.select(WATCHLIST_BASELINES.USER_ID, WATCHLIST_BASELINES.WATCHLIST_ID,
                 WATCHLIST_BASELINES.FILTER_VERSION, WATCHLISTS.VIEW, WATCHLISTS.FILTER)
