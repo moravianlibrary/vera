@@ -78,8 +78,8 @@
         "cs": "Mapování základu katalogu"
       },
       "help": {
-        "en": "Map service codes to catalog bases, for example MZK01=BOA001.",
-        "cs": "Mapujte kódy služeb na základy katalogů, například MZK01=BOA001."
+        "en": "Rarely needed. Override the catalog record used for one record, for example MZK01-001234567=BASE:SYSNO.",
+        "cs": "Obvykle není potřeba. Přepište katalogový záznam pro jeden záznam, například MZK01-001234567=BASE:SYSNO."
       }
     },
     {
