@@ -7,7 +7,7 @@ export const announcementTextsSchema = z
   })
   .refine((texts) => texts.cs !== undefined || texts.en !== undefined);
 
-export const announcementDraftTextsSchema = z.object({
+const announcementDraftTextsSchema = z.object({
   cs: z.string().trim().optional(),
   en: z.string().trim().optional(),
 });

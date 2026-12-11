@@ -12,7 +12,8 @@ describe("the endpoint table", () => {
 
   it("holds paths under the API's base, with a schema for every path segment it names", () => {
     for (const [name, entry] of entries) {
-      expect(entry.path, name).toMatch(/^\/[a-z0-9\-/:]*$/i);
+      // A path may end in a file extension (`/tasks/:runId/items.csv`).
+      expect(entry.path, name).toMatch(/^\/[a-z0-9\-/:]*(\.[a-z]+)?$/i);
       const named = [...entry.path.matchAll(/:([a-zA-Z]+)/g)].map((match) => match[1]).sort();
       const params = entry.params;
       const declared =

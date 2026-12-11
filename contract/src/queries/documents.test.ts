@@ -131,7 +131,12 @@ describe("Documents queries", () => {
   });
 
   test("staff can filter and count catalog record state", () => {
-    const data = { ...store(), documents: [{ ...document, catalogState: { kind: "gone" as const } }] };
+    // Without requests: the fixture's askers are named, not UUIDs, and the asker facet checks them.
+    const data = {
+      ...store(),
+      documents: [{ ...document, catalogState: { kind: "gone" as const } }],
+      requests: [],
+    };
     const page = queryDocuments(data, staff, { catalogRecord: ["gone"] }, undefined, null, "staff");
     expect(page.items).toHaveLength(1);
     expect(page.facets.catalogRecord).toContainEqual({ value: "gone", count: 1 });
