@@ -81,9 +81,11 @@ export function MasterDetail<Item>({
 
       <Sheet open={detailOpen && !isSplit} onOpenChange={onDetailOpenChange}>
         <SheetContent side="right" className="w-full max-w-none gap-0 p-0 md:hidden sm:max-w-none">
-          <SheetHeader {...closeGesture} className="border-b px-5 py-4 text-left">
-            <SheetTitle>{detailTitle}</SheetTitle>
-            {detailDescription ? <SheetDescription>{detailDescription}</SheetDescription> : null}
+          <SheetHeader {...closeGesture} className="min-h-16 border-b px-5 py-4 text-left">
+            <SheetTitle className="sr-only">{detailTitle}</SheetTitle>
+            {detailDescription ? (
+              <SheetDescription className="sr-only">{detailDescription}</SheetDescription>
+            ) : null}
           </SheetHeader>
           <div className="relative flex min-h-0 flex-1 flex-col">
             <SwipePeekPill peek={sheetBody.peek} />

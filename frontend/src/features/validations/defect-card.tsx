@@ -20,6 +20,7 @@ import { validationInvalidations } from "@/features/validations/use-validations-
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { textForViewer } from "@/i18n/language";
+import { defectLabelOf } from "@/lib/defect-label";
 import { formatLongDay } from "@/lib/format-date";
 
 interface DefectRowProps {
@@ -35,13 +36,7 @@ export function DefectRow({ defect, aside, children }: DefectRowProps) {
   return (
     <div className="border-b py-3 first:pt-0 last:border-b-0 last:pb-0">
       <div className="flex flex-wrap items-baseline gap-x-2">
-        <b className="font-semibold">
-          {defect.ruleCode === "catalog-record-gone"
-            ? t("defect.catalogGoneName")
-            : defect.ruleCode === "catalog-record-replaced"
-              ? t("defect.catalogReplacedName")
-              : `${references.pluginInstances(defect.instanceId)} ${defect.ruleCode}`}
-        </b>
+        <b className="font-semibold">{defectLabelOf(defect, references.pluginInstances)}</b>
         <span className="font-mono text-xs text-muted-foreground">{defect.subject}</span>
         <span className="ml-auto text-xs text-muted-foreground">
           {aside ?? t("defect.found", { date: formatLongDay(defect.firstSeenAt) })}

@@ -58,7 +58,11 @@ export function typeTextOf(definition: PropertyDefinition): string {
     type.kind === "enum"
       ? `${i18n.t(typeLabels.enum)} · ${type.values.length}`
       : type.kind === "number" && type.unit !== ""
-        ? `${i18n.t(typeLabels.number)} in ${type.unit}`
+        ? i18n.t("properties:propertiesPage.numberWithUnit", {
+            unit: i18n.t(`properties:propertiesPage.unit.${type.unit}`, {
+              defaultValue: type.unit,
+            }),
+          })
         : i18n.t(typeLabels[type.kind]);
   return definition.isList
     ? i18n.t("properties:propertiesPage.listType", { type: base.toLowerCase() })
@@ -201,7 +205,7 @@ export function PropertiesPage() {
               ),
             }}
             whyOf={(definition) =>
-              definition.isPredefined ? "properties:propertiesPage.predefined" : null
+              definition.isPredefined ? t("propertiesPage.predefined") : null
             }
             paging={localPaging}
             isLoading={isLoading}

@@ -10,6 +10,7 @@ import {
 import { failureOf, QueryError } from "@/components/query-state";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { hookEventLabelOf } from "@/features/hooks/hooks-view";
 import { useSessionQuery } from "@/hooks/use-session-query";
 
 // A limited email link: it can change only notification choices for its recipient.
@@ -176,7 +177,7 @@ export function EmailNotificationsPage() {
             <div>
               <p className="font-medium">{hook.label}</p>
               <p className="text-xs text-muted-foreground">
-                {hook.events.join(" · ")} ·{" "}
+                {hook.events.map(hookEventLabelOf).join(" · ")} ·{" "}
                 {t(hook.defaultEnabled ? "emailLink.on" : "emailLink.off")}{" "}
                 {t("emailLink.byDefault")}
               </p>

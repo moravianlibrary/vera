@@ -50,6 +50,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { documentsView } from "@/features/documents/documents-view";
+import { hookEventLabelOf } from "@/features/hooks/hooks-view";
 import { listsView } from "@/features/lists/lists-view";
 import { requestsView } from "@/features/requests/requests-view";
 import { tasksView } from "@/features/tasks/tasks-view";
@@ -293,9 +294,9 @@ export function HookEditor({
                     className="flex min-h-9 w-full items-center rounded-md border px-3 text-left text-xs focus-visible:ring-[3px] focus-visible:ring-ring/50"
                   >
                     {field.value.length <= 2
-                      ? field.value.join(" · ")
+                      ? field.value.map(hookEventLabelOf).join(" · ")
                       : t("hookEditor.moreEvents", {
-                          events: field.value.slice(0, 2).join(" · "),
+                          events: field.value.slice(0, 2).map(hookEventLabelOf).join(" · "),
                           count: field.value.length - 2,
                         })}
                   </DropdownMenuTrigger>

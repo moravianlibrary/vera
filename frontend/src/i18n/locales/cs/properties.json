@@ -57,6 +57,8 @@
   "propertiesPage.count_many": "{{count}} vlastností",
   "propertiesPage.count_other": "{{count}} vlastností",
   "propertiesPage.predefined": "Předdefinovaná",
+  "propertiesPage.numberWithUnit": "Číslo ({{unit}})",
+  "propertiesPage.unit.pages": "strany",
   "propertiesPage.loading": "Načítám vlastnosti…",
   "propertiesPage.empty": "Nejsou definovány žádné vlastnosti.",
   "propertiesPage.loadError": "Vlastnosti se nepodařilo načíst.",

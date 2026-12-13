@@ -49,6 +49,7 @@ import {
   useInstanceUpgradeQuery,
   usePluginImpactQuery,
 } from "@/features/plugins/use-plugins-query";
+import { usePropertiesQuery } from "@/features/properties/use-properties-query";
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { i18n } from "@/i18n";
 
@@ -665,8 +666,12 @@ function UploadDialog({
 
 function ReadingView({ reading }: { reading: UploadReading }) {
   const { t } = useTranslation("plugins");
+  const { data: propertyIndex } = usePropertiesQuery();
   const { difference } = reading;
-  const supplies = suppliesOf({ ...reading.version, installedAt: "", installedBy: "" });
+  const supplies = suppliesOf(
+    { ...reading.version, installedAt: "", installedBy: "" },
+    propertyIndex?.definitions,
+  );
   return (
     <div className="grid gap-3 text-sm">
       <div>

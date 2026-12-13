@@ -6,7 +6,7 @@
 
 import type { ListRow } from "@vera/contract/lists";
 import type { DigitizationList } from "@vera/domain/entities";
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
 import { Muted } from "@/components/detail-card";
@@ -37,6 +37,7 @@ interface ListRowsProps {
   paging: PagedList;
   selectedId: string | null;
   onSelect: (listId: string) => void;
+  emptyText?: ReactNode;
 }
 
 export function ListRows({
@@ -48,6 +49,7 @@ export function ListRows({
   paging,
   selectedId,
   onSelect,
+  emptyText,
 }: ListRowsProps) {
   const { t } = useTranslation("lists");
   return (
@@ -76,7 +78,7 @@ export function ListRows({
       selectedId={selectedId}
       onSelect={onSelect}
       loadingText={t("listRows.loading")}
-      emptyText={t("listRows.empty")}
+      emptyText={emptyText ?? t("listRows.empty")}
       loadingMoreText={t("listRows.loadingMore")}
     />
   );

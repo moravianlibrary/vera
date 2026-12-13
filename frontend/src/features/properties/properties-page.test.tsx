@@ -8,8 +8,10 @@ import { setupServer } from "msw/node";
 import { MemoryRouter, Route, Routes } from "react-router";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { PropertiesCard } from "@/features/properties/properties-card";
-import { PropertiesPage } from "@/features/properties/properties-page";
+import { PropertiesPage, typeTextOf } from "@/features/properties/properties-page";
+import { i18n } from "@/i18n";
 import { database } from "@/mocks/database";
+import { propertyDefinitions } from "@/mocks/fixtures/properties";
 import { createHandlers } from "@/mocks/handlers";
 
 const server = setupServer();
@@ -45,6 +47,15 @@ function wrap(children: React.ReactNode, url = "/properties") {
 }
 
 describe("Properties page", () => {
+  it("translates a number property's unit in Czech and English", async () => {
+    const definition = { ...propertyDefinitions[0], isCatalogFact: false };
+    if (definition === undefined) throw new Error("The page count property is missing");
+    await i18n.changeLanguage("cs");
+    expect(typeTextOf(definition)).toBe("Číslo (strany)");
+    await i18n.changeLanguage("en");
+    expect(typeTextOf(definition)).toBe("Number (pages)");
+  });
+
   it("lists the definitions and offers no delete for a predefined one", async () => {
     wrap(<PropertiesPage />, "/properties?property=title");
     expect((await screen.findAllByText("Machines")).length).toBeGreaterThan(0);

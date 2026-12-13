@@ -4,6 +4,7 @@ import type { IntentionRow } from "@vera/contract/intentions";
 import type { Intention } from "@vera/domain/entities";
 import { describe, expect, it } from "vitest";
 import { mixLabelOf, verdictBadgeOf } from "@/features/intentions/intentions-view";
+import { formatCount } from "@/lib/format-number";
 
 const intention = (id: string, overrides: Partial<Intention> = {}): Intention => ({
   id,
@@ -70,6 +71,18 @@ describe("verdictBadgeOf", () => {
     expect(
       verdictBadgeOf(row(intention("x"), { state: "Ended", verdict: "targetMet" }))?.text,
     ).toBe("Ended — target met");
+  });
+
+  it("groups page counts in the ended shortfall", () => {
+    expect(
+      verdictBadgeOf(
+        row(intention("short"), {
+          state: "Ended",
+          verdict: "short",
+          deliveredPages: 0,
+        }),
+      )?.text,
+    ).toBe(`Ended — ${formatCount(1000)} pp short`);
   });
 });
 

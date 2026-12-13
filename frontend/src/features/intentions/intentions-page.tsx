@@ -279,7 +279,11 @@ export function IntentionsPage() {
       <PageContent>
         {indexFailure !== undefined ? (
           <QueryError failure={indexFailure} />
-        ) : index === undefined ? null : (
+        ) : index === undefined ? (
+          <p role="status" className="p-4 text-sm text-muted-foreground">
+            {i18n.t("common:query.loading")}
+          </p>
+        ) : (
           <>
             {note !== null && (
               <StatusNote tone={note.tone} title={note.title} className="mb-4">

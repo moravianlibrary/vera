@@ -3,8 +3,13 @@
 import type { Hook, HookIndex } from "@vera/contract/hooks";
 import { hookGroupOfEvent, hookGroups, hookInterfaceSchema } from "@vera/contract/hooks";
 import type { Facets } from "@/components/filters/filter-bar";
+import { i18n } from "@/i18n";
 import type { ViewDefinition } from "@/lib/view-definition";
 import { vocabulary } from "@/lib/view-definition";
+
+export function hookEventLabelOf(event: string): string {
+  return i18n.t(event, { ns: "history", defaultValue: event });
+}
 
 const interfaces = hookInterfaceSchema.options;
 const states = ["active", "paused", "gave_up"] as const;

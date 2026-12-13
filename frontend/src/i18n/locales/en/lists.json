@@ -39,6 +39,7 @@
   "listRows.item_other": "{{count}} items",
   "listRows.loading": "Loading lists…",
   "listRows.empty": "No lists here.",
+  "listRows.emptyMatches": "No lists match these filters.",
   "listRows.loadingMore": "Loading more…",
   "listRows.list": "List",
   "listRows.state": "State",

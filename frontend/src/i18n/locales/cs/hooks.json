@@ -21,6 +21,7 @@
   "hooksPage.searchPlaceholder": "Hledat hooky, události a příjemce…",
   "hooksPage.loading": "Načítám hooky…",
   "hooksPage.empty": "Těmto filtrům neodpovídá žádný hook.",
+  "hooksPage.emptyUnfiltered": "Zatím tu není žádný hook.",
   "hooksPage.failure": "Hooky se nepodařilo načíst.",
   "hooksPage.loadingMore": "Načítám další hooky…",
   "hookDetail.previewUnavailable": "Náhled nedostupný",

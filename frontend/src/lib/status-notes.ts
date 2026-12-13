@@ -22,6 +22,7 @@ import {
 } from "@vera/domain/status";
 import { i18n } from "@/i18n";
 import { interfaceLanguage, textForViewer } from "@/i18n/language";
+import { defectLabelOf } from "@/lib/defect-label";
 import { formatLongDay } from "@/lib/format-date";
 
 const message = (key: string, options?: Record<string, unknown>) =>
@@ -134,13 +135,7 @@ export function iterationNoteOf(
         .map((defect) =>
           audience === "public"
             ? textForViewer(defect.publicText)
-            : `${
-                defect.ruleCode === "catalog-record-gone"
-                  ? i18n.t("defect.catalogGoneName", { ns: "validations" })
-                  : defect.ruleCode === "catalog-record-replaced"
-                    ? i18n.t("defect.catalogReplacedName", { ns: "validations" })
-                    : `${instanceNameOf(defect.instanceId)} ${defect.ruleCode}`
-              } — ${textFor(audience, defect)}`,
+            : `${defectLabelOf(defect, instanceNameOf)} — ${textFor(audience, defect)}`,
         )
         .join(" "),
       actedBy: null,

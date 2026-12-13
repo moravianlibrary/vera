@@ -34,6 +34,7 @@
   "page.decided": "Decided",
   "list.loading": "Loading requests…",
   "list.empty": "Nothing is waiting for a decision.",
+  "list.emptyMatches": "No requests match these filters.",
   "list.loadingMore": "Loading more requests…",
   "decision.decide": "Decide",
   "decision.category": "Category",

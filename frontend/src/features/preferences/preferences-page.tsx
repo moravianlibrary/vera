@@ -31,6 +31,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { hookEventLabelOf } from "@/features/hooks/hooks-view";
 import {
   pushChannelName,
   unreachableTextOf,
@@ -167,7 +168,7 @@ function NotificationsPreferences() {
             <div>
               <p className="font-medium">{hook.label}</p>
               <p className="text-xs text-muted-foreground">
-                {hook.events.join(" · ")}
+                {hook.events.map(hookEventLabelOf).join(" · ")}
                 {!hook.isActive && ` · ${t("notifications.hookPaused")}`} ·{" "}
                 {t(hook.defaultEnabled ? "emailLink.onByDefault" : "emailLink.offByDefault")}
               </p>

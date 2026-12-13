@@ -824,7 +824,9 @@ export function AccessPage() {
         facets={facets}
         onQueryChange={setQuery}
         searchLabel={message("management.searchLabel", { view: viewName(view) })}
-        searchPlaceholder={message("management.searchPlaceholder", { view: viewName(view) })}
+        searchPlaceholder={message(
+          `management.searchPlaceholder.${view === "custodies" ? type : view}`,
+        )}
       />
       <MasterDetail
         key={listKey}
@@ -854,7 +856,6 @@ export function AccessPage() {
               <>
                 <div className="flex items-center justify-between border-b px-4 py-2 text-xs text-muted-foreground sm:px-6">
                   <span>
-                    {visible.length}{" "}
                     {message("management.countLabel", {
                       count: visible.length,
                       item:

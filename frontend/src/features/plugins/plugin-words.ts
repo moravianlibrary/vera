@@ -12,7 +12,9 @@ import type {
   PluginKind,
   PluginTrigger,
 } from "@vera/domain/plugins";
+import type { PropertyDefinition } from "@vera/domain/properties";
 import type { Tone } from "@/components/status-badge";
+import { propertyNameOf } from "@/features/properties/property-names";
 import { i18n } from "@/i18n";
 
 export const pluginKindLabels = {
@@ -124,20 +126,42 @@ export function generatorClassText(generatorClass: keyof typeof generatorClassLa
   return i18n.t(generatorClassLabels[generatorClass]);
 }
 
+const identifierTypeLabels: Readonly<Record<string, string>> = {
+  "Shelf mark": "common:recordCards.shelfMark",
+  shelfMark: "common:recordCards.shelfMark",
+  Barcode: "common:recordCards.unitBarcode",
+  barcode: "common:recordCards.unitBarcode",
+  "Catalog ID": "common:recordCards.catalogId",
+};
+
+export function identifierTypeText(name: string): string {
+  const key = identifierTypeLabels[name];
+  return key === undefined ? name : i18n.t(key);
+}
+
 // "page_count tier 50", "4 registry states", "3 rules", "ISSN · ISBN", "agent Periodical gaps".
-export function suppliesOf(version: PluginVersion): string[] {
+export function suppliesOf(
+  version: PluginVersion,
+  properties: readonly Pick<PropertyDefinition, "key" | "names">[] = [],
+): string[] {
   const { declares } = version;
   return [
-    ...declares.properties.map((property) =>
-      i18n.t("plugins:pluginWords.supplyProperty", { key: property.key, tier: property.tier }),
-    ),
+    ...declares.properties.map((property) => {
+      const definition = properties.find((candidate) => candidate.key === property.key);
+      return i18n.t("plugins:pluginWords.supplyProperty", {
+        key: definition === undefined ? property.key : propertyNameOf(definition),
+        tier: property.tier,
+      });
+    }),
     ...(declares.rawStates.length > 0
       ? [i18n.t("plugins:pluginWords.supplyRegistryStates", { count: declares.rawStates.length })]
       : []),
     ...(declares.rules.length > 0
       ? [i18n.t("plugins:pluginWords.supplyRules", { count: declares.rules.length })]
       : []),
-    ...(declares.identifierTypes.length > 0 ? [declares.identifierTypes.join(" · ")] : []),
+    ...(declares.identifierTypes.length > 0
+      ? [declares.identifierTypes.map(identifierTypeText).join(" · ")]
+      : []),
     ...(declares.agent === null
       ? []
       : [

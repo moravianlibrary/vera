@@ -85,6 +85,7 @@ import {
 } from "@/hooks/use-reference-query";
 import { i18n } from "@/i18n";
 import { textForViewer } from "@/i18n/language";
+import { defectLabelOf } from "@/lib/defect-label";
 import { formatCalendarDay, formatLongDay } from "@/lib/format-date";
 import { formatCount } from "@/lib/format-number";
 import { joinDetails } from "@/lib/join-details";
@@ -179,7 +180,7 @@ function StaffRecord({ detail, session }: DocumentDetailPaneProps) {
         <RecordHeading
           title={document.title}
           identifier={documentIdentifierOf(document)}
-          details={[document.type, document.shelfMark]}
+          details={[i18n.t(`requests:material.${document.type.toLowerCase()}`), document.shelfMark]}
         />
         <DocumentActions record={record} session={session} className="mb-4" />
       </div>
@@ -379,13 +380,7 @@ function DefectsCard({ iteration, session }: { iteration: Iteration; session: Se
     >
       {outstanding.map((defect) => (
         <DetailRow key={defect.key}>
-          <b className="font-semibold">
-            {defect.ruleCode === "catalog-record-gone"
-              ? i18n.t("validations:defect.catalogGoneName")
-              : defect.ruleCode === "catalog-record-replaced"
-                ? i18n.t("validations:defect.catalogReplacedName")
-                : `${references.pluginInstances(defect.instanceId)} ${defect.ruleCode}`}
-          </b>{" "}
+          <b className="font-semibold">{defectLabelOf(defect, references.pluginInstances)}</b>{" "}
           {defect.subject !== null && <Muted>{defect.subject}</Muted>}
           <div className="text-muted-foreground">
             {textForViewer(defect.internalText ?? defect.publicText)}

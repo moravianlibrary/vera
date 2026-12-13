@@ -1,5 +1,6 @@
 // What the implementation drawer says an Input and a Catalog adapter can do.
 
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
@@ -65,17 +66,21 @@ describe("InstanceDrawer mirror", () => {
 
   function instanceDrawer(mirror: typeof resettable.mirror) {
     return render(
-      <MemoryRouter>
-        <InstanceDrawer
-          instance={{ ...resettable, mirror }}
-          implementation={implementation}
-          asOf="2026-06-25T09:00:00.000Z"
-          names={names}
-          reach={reach}
-          onOpenImplementation={() => {}}
-          actions={[]}
-        />
-      </MemoryRouter>,
+      <QueryClientProvider
+        client={new QueryClient({ defaultOptions: { queries: { enabled: false } } })}
+      >
+        <MemoryRouter>
+          <InstanceDrawer
+            instance={{ ...resettable, mirror }}
+            implementation={implementation}
+            asOf="2026-06-25T09:00:00.000Z"
+            names={names}
+            reach={reach}
+            onOpenImplementation={() => {}}
+            actions={[]}
+          />
+        </MemoryRouter>
+      </QueryClientProvider>,
     );
   }
 

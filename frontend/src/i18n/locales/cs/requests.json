@@ -34,6 +34,7 @@
   "page.decided": "Rozhodnuto",
   "list.loading": "Načítám žádosti…",
   "list.empty": "Nic nečeká na rozhodnutí.",
+  "list.emptyMatches": "Žádosti neodpovídají nastaveným filtrům.",
   "list.loadingMore": "Načítám další žádosti…",
   "decision.decide": "Rozhodnout",
   "decision.category": "Kategorie",

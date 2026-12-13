@@ -21,6 +21,7 @@
   "hooksPage.searchPlaceholder": "Search hooks, events and recipients…",
   "hooksPage.loading": "Loading hooks…",
   "hooksPage.empty": "No hooks match these filters.",
+  "hooksPage.emptyUnfiltered": "There are no hooks yet.",
   "hooksPage.failure": "Could not load hooks.",
   "hooksPage.loadingMore": "Loading more hooks…",
   "hookDetail.previewUnavailable": "Preview unavailable",

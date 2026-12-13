@@ -55,6 +55,8 @@
   "propertiesPage.count_one": "{{count}} property",
   "propertiesPage.count_other": "{{count}} properties",
   "propertiesPage.predefined": "Predefined",
+  "propertiesPage.numberWithUnit": "Number ({{unit}})",
+  "propertiesPage.unit.pages": "pages",
   "propertiesPage.loading": "Loading properties…",
   "propertiesPage.empty": "No properties are defined.",
   "propertiesPage.loadError": "Could not load properties.",

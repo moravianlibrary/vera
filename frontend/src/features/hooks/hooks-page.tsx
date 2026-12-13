@@ -40,6 +40,7 @@ import { Input } from "@/components/ui/input";
 import { HookEditor } from "@/features/hooks/hook-editor";
 import {
   activityOf,
+  hookEventLabelOf,
   hookFacetsOf,
   hookGroupOf,
   hooksView,
@@ -52,6 +53,7 @@ import { useSessionQuery } from "@/hooks/use-session-query";
 import { useViewUrlState } from "@/hooks/use-view-url-state";
 import { i18n } from "@/i18n";
 import { agoText, aheadText } from "@/lib/format-moment";
+import { hasViewFilters } from "@/lib/view-definition";
 
 interface HookGroup {
   key: string;
@@ -87,7 +89,7 @@ export function hookColumns(index: HookIndex | undefined): ColumnDefinition<Hook
       track: "minmax(8rem,1fr)",
       cell: (hook) => (
         <>
-          <span className="font-mono text-xs">{hook.events.join(" · ")}</span>
+          <span className="text-xs">{hook.events.map(hookEventLabelOf).join(" · ")}</span>
           {Object.keys(hook.conditions).length > 0 && (
             <span className="block text-xs text-muted-foreground">
               {JSON.stringify(hook.conditions)}
@@ -224,8 +226,8 @@ export function HooksPage() {
             card={{
               eyebrow: (hook) =>
                 hook.events.length > 1
-                  ? `${hook.events[0]} +${hook.events.length - 1}`
-                  : hook.events[0],
+                  ? `${hookEventLabelOf(hook.events[0] ?? "")} +${hook.events.length - 1}`
+                  : hookEventLabelOf(hook.events[0] ?? ""),
               title: (hook) => hook.name,
               meta: (hook) => (
                 <>
@@ -253,7 +255,29 @@ export function HooksPage() {
             selectedId={view.selectedId}
             onSelect={view.select}
             loadingText={t("hooksPage.loading")}
-            emptyText={t("hooksPage.empty")}
+            emptyText={
+              hasViewFilters(view.query) ? (
+                t("hooksPage.empty")
+              ) : (
+                <span>
+                  {t("hooksPage.emptyUnfiltered")}
+                  {canConfigure && (
+                    <>
+                      {" "}
+                      <Button
+                        type="button"
+                        variant="link"
+                        size="sm"
+                        className="h-auto p-0"
+                        onClick={() => setEditor({ hook: null, startWithTest: false })}
+                      >
+                        {t("hooksPage.newHook")}
+                      </Button>
+                    </>
+                  )}
+                </span>
+              )
+            }
             failure={failureOf({ isError, refetch }, t("hooksPage.failure"))}
             loadingMoreText={t("hooksPage.loadingMore")}
           />
@@ -625,7 +649,9 @@ function HookDetail({
           facts={[
             {
               label: t("hooksPage.firesOn"),
-              value: <span className="font-mono text-xs">{hook.events.join(" · ")}</span>,
+              value: (
+                <span className="text-xs">{hook.events.map(hookEventLabelOf).join(" · ")}</span>
+              ),
             },
             {
               label: t("hookDetail.onlyWhen"),

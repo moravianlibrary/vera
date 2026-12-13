@@ -134,14 +134,15 @@ export function DialogShell({
 
           <div className="min-h-0 overflow-y-auto px-6 py-5 text-sm">{children}</div>
 
-          <div className="border-t px-6 py-4">
+          <div>
             {refusal !== null && (
-              <p role="alert" className="mb-3 text-xs text-destructive">
+              <p role="alert" className="px-6 pb-3 text-xs text-destructive">
                 {refusal.message}
               </p>
             )}
 
-            <DialogFooter className={cn(isPhone && "flex-col")}>
+            {/* The footer's own band runs edge to edge; the dialog has no padding of its own here. */}
+            <DialogFooter className={cn("mx-0 mb-0 px-6", isPhone && "flex-col rounded-none")}>
               {secondary !== undefined && (
                 <Button
                   variant="outline"

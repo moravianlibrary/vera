@@ -4,7 +4,9 @@
 import type { PluginImpact } from "@vera/contract/plugins";
 import { describe, expect, it } from "vitest";
 import { newerVersionOf } from "@/features/plugins/plugin-acts";
-import { lossText } from "@/features/plugins/plugin-words";
+import { lossText, suppliesOf } from "@/features/plugins/plugin-words";
+import { i18n } from "@/i18n";
+import { propertyDefinitions } from "@/mocks/fixtures/properties";
 import { pluginIndex } from "@/mocks/plugins";
 
 const impact = (patch: Partial<PluginImpact>): PluginImpact => ({
@@ -75,4 +77,14 @@ describe("newerVersionOf", () => {
     };
     expect(newerVersionOf(instance, withNewer)).toBe("3.2.0");
   });
+});
+
+it("uses a property's localized name in adapter supply text", async () => {
+  const version = pluginIndex()
+    .implementations.flatMap((implementation) => implementation.versions)
+    .find((candidate) => candidate.declares.properties.some(({ key }) => key === "page_count"));
+  if (version === undefined) throw new Error("An adapter declaring page_count is missing");
+  await i18n.changeLanguage("cs");
+  expect(suppliesOf(version, propertyDefinitions)).toContain("Počet stran · úroveň 50");
+  await i18n.changeLanguage("en");
 });

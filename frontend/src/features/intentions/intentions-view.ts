@@ -56,7 +56,7 @@ export function verdictBadgeOf(row: IntentionRow): { text: string; tone: Tone } 
     targetMet: i18n.t(
       isEnded ? "intentions:verdict.endedTargetMet" : "intentions:verdict.targetMet",
     ),
-    short: i18n.t("intentions:verdict.short", { count: shortBy }),
+    short: i18n.t("intentions:verdict.short", { count: formatCount(shortBy) }),
     fullyPlanned: i18n.t("intentions:verdict.fullyPlanned"),
   } satisfies Record<TargetVerdict, string>;
   return { text: labels[row.verdict], tone: verdictTones[row.verdict] };

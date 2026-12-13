@@ -13,6 +13,14 @@ export interface FilterableQuery {
   readonly search?: string;
 }
 
+export function hasViewFilters<Query extends object>(query: Query): boolean {
+  return Object.entries(query).some(([key, value]) => {
+    if (key === "search") return typeof value === "string" && value.trim().length > 0;
+    if (Array.isArray(value)) return value.length > 0;
+    return typeof value === "object" && value !== null && Object.keys(value).length > 0;
+  });
+}
+
 // The query's fields that hold a list of values.
 export type ListFieldOf<Query> = {
   [Key in keyof Query]-?: NonNullable<Query[Key]> extends readonly string[] ? Key : never;

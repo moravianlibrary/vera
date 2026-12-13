@@ -40,11 +40,13 @@ import {
 import {
   entryPointText,
   generatorClassText,
+  identifierTypeText,
   operationText,
   personReachText,
   suppliesOf,
   triggerLabels,
 } from "@/features/plugins/plugin-words";
+import { usePropertiesQuery } from "@/features/properties/use-properties-query";
 import { RunOverlayLink } from "@/features/tasks/run-overlay-link";
 import { runTitleText } from "@/features/tasks/task-words";
 import { i18n } from "@/i18n";
@@ -319,7 +321,7 @@ function declaredFacts(version: PluginVersion, kind: PluginImplementation["kind"
       ? [
           {
             label: i18n.t("plugins:pluginDrawers.identifiersResolved"),
-            value: declares.identifierTypes.join(" · "),
+            value: declares.identifierTypes.map(identifierTypeText).join(" · "),
           },
         ]
       : []),
@@ -423,6 +425,7 @@ export function InstanceDrawer({
   actions,
   notice,
 }: InstanceDrawerProps) {
+  const { data: propertyIndex } = usePropertiesQuery();
   const version = implementation.versions.find(
     (candidate) => candidate.version === instance.version,
   );
@@ -590,10 +593,10 @@ export function InstanceDrawer({
       )}
 
       <DetailCard title={i18n.t("plugins:pluginDrawers.whatSupplies")}>
-        {version === undefined || suppliesOf(version).length === 0 ? (
+        {version === undefined || suppliesOf(version, propertyIndex?.definitions).length === 0 ? (
           <Muted>{i18n.t("plugins:pluginDrawers.noDeclarations")}</Muted>
         ) : (
-          <SupplyChips items={suppliesOf(version)} />
+          <SupplyChips items={suppliesOf(version, propertyIndex?.definitions)} />
         )}
         <FinePrint>
           {i18n.t("plugins:pluginDrawers.declaredByImplementation")}{" "}

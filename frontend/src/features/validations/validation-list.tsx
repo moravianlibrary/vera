@@ -10,12 +10,7 @@ import { documentIdentifierOf } from "@vera/domain/documents";
 import type { Category } from "@vera/domain/entities";
 import { iterationStatusOf, outstandingDefects, statusFootnoteOf } from "@vera/domain/status";
 import type { ReviewedState, ValidationRow } from "@vera/domain/validations";
-import {
-  acceptedDefectsOf,
-  defectNameOf,
-  deniedDefectsOf,
-  isFoundAfterScan,
-} from "@vera/domain/validations";
+import { acceptedDefectsOf, deniedDefectsOf, isFoundAfterScan } from "@vera/domain/validations";
 import type { ReactElement, ReactNode } from "react";
 import { Fragment } from "react";
 import { useTranslation } from "react-i18next";
@@ -31,6 +26,7 @@ import type { PagedList } from "@/hooks/use-paged-list";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { i18n } from "@/i18n";
 import { textForViewer } from "@/i18n/language";
+import { defectLabelOf } from "@/lib/defect-label";
 import { formatDay } from "@/lib/format-date";
 import { restrictionTextForAskers } from "@/lib/status-notes";
 
@@ -287,7 +283,7 @@ function WhyLine({
         {denial?.note || denial?.publicText || t("list.ruledSubstantial")}
         {" · "}
         {deniedDefectsOf(iteration)
-          .map((defect) => defectNameOf(defect, instanceNameOf))
+          .map((defect) => defectLabelOf(defect, instanceNameOf))
           .join(", ")}
       </>
     );
@@ -318,11 +314,11 @@ function WhyLine({
     outstanding.length > 1 || onlyDefect === undefined ? (
       <span key="defects">
         <b className="font-semibold">{t("count.defect", { count: outstanding.length })}</b> —{" "}
-        {outstanding.map((defect) => defectNameOf(defect, instanceNameOf)).join(", ")}
+        {outstanding.map((defect) => defectLabelOf(defect, instanceNameOf)).join(", ")}
       </span>
     ) : (
       <span key="defects">
-        <b className="font-semibold">{defectNameOf(onlyDefect, instanceNameOf)}</b> ·{" "}
+        <b className="font-semibold">{defectLabelOf(onlyDefect, instanceNameOf)}</b> ·{" "}
         {textForViewer(onlyDefect.internalText ?? onlyDefect.publicText)}
       </span>
     ),

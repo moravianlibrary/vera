@@ -43,6 +43,7 @@
   "listRows.item_other": "{{count}} položek",
   "listRows.loading": "Načítám seznamy…",
   "listRows.empty": "Žádné seznamy.",
+  "listRows.emptyMatches": "Žádné seznamy neodpovídají nastaveným filtrům.",
   "listRows.loadingMore": "Načítám další…",
   "listRows.list": "Seznam",
   "listRows.state": "Stav",

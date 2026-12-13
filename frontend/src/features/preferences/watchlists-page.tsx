@@ -29,6 +29,10 @@ import { failureOf, QueryError } from "@/components/query-state";
 import { ToneBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
+import { documentsView } from "@/features/documents/documents-view";
+import { hooksView } from "@/features/hooks/hooks-view";
+import { listsView } from "@/features/lists/lists-view";
+import { pluginsView } from "@/features/plugins/plugins-view";
 import {
   isOffForAll,
   isPushOffForAll,
@@ -36,8 +40,12 @@ import {
   unreachableTextOf,
   useWatchlistChannelsQuery,
 } from "@/features/preferences/watchlist-channels";
+import { projectsView } from "@/features/projects/projects-view";
+import { requestsView } from "@/features/requests/requests-view";
+import { validationsView } from "@/features/validations/validations-view";
 import type { ActionResult } from "@/hooks/use-action-mutation";
 import { useActionMutation } from "@/hooks/use-action-mutation";
+import { referenceKinds, useReferenceLabels } from "@/hooks/use-reference-labels";
 import { useUsersQuery } from "@/hooks/use-reference-query";
 import { useSessionQuery } from "@/hooks/use-session-query";
 import { useUserSettingsQuery } from "@/hooks/use-user-settings-query";
@@ -49,6 +57,55 @@ import { allowPush, pushPermission, registerThisBrowser } from "@/lib/push";
 function viewLabel(view: WatchlistView): string {
   const key = navigationEntries.find((entry) => entry.id === view)?.label;
   return key === undefined ? view : i18n.t(key);
+}
+
+const watchlistViewDefinitions = [
+  documentsView,
+  requestsView,
+  validationsView,
+  listsView,
+  hooksView,
+  pluginsView,
+  projectsView,
+];
+
+type WatchlistField = {
+  key: string;
+  label: string;
+  field: {
+    kind: string;
+    labels?: Readonly<Record<string, string>>;
+    reference?: (typeof referenceKinds)[number];
+  };
+};
+
+function watchlistFilterTextOf(
+  watchlist: WatchlistSummary,
+  references: ReturnType<typeof useReferenceLabels>,
+): string {
+  const definition = watchlistViewDefinitions.find(
+    (candidate) => candidate.view === watchlist.view,
+  );
+  const fields = (definition?.fields ?? []) as readonly WatchlistField[];
+  const parsed = definition?.parseSearchParams(new URLSearchParams(watchlist.filter)) as
+    | Record<string, unknown>
+    | undefined;
+  return Object.entries(parsed ?? watchlist.filter)
+    .filter(([, value]) => value !== undefined && value !== null && value !== "")
+    .map(([key, rawValue]) => {
+      const field = fields.find((candidate) => candidate.key === key);
+      const value = Array.isArray(rawValue) ? rawValue.map(String) : [String(rawValue)];
+      if (field === undefined) return `${key}: ${value.join(", ")}`;
+      const values = value.map((item) => {
+        if (field.field.kind === "reference" && field.field.reference !== undefined) {
+          return references[field.field.reference](item);
+        }
+        const label = field.field.labels?.[item];
+        return label === undefined ? item : i18n.t(label);
+      });
+      return `${i18n.t(field.label)}: ${values.join(", ")}`;
+    })
+    .join(" · ");
 }
 
 function watchlistHref(watchlist: WatchlistSummary): string {
@@ -96,6 +153,7 @@ function WatchlistDirectory({
   const { data: channels = [] } = useWatchlistChannelsQuery();
   const canShare = session !== undefined && hasPermission(session, "watchlist.manage_system");
   const { data: users = [] } = useUsersQuery({ isEnabled: canShare && isSystem });
+  const referenceLabels = useReferenceLabels(referenceKinds);
   const queryClient = useQueryClient();
   const visibleQuery = useQuery({
     queryKey: [...watchlistsQueryKey, "visible"],
@@ -241,9 +299,7 @@ function WatchlistDirectory({
                 )}
               </div>
               <p className="text-xs text-muted-foreground">
-                {Object.entries(watchlist.filter)
-                  .map(([key, value]) => `${key}: ${value}`)
-                  .join(" · ") || t("watchlists.noFilter")}
+                {watchlistFilterTextOf(watchlist, referenceLabels) || t("watchlists.noFilter")}
                 {" · "}
                 {t("watchlists.items", { count: watchlist.itemCount })}
                 {watchlist.newCount > 0

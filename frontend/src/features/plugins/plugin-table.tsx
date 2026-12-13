@@ -24,6 +24,7 @@ import {
 } from "@/features/plugins/plugin-words";
 import type { ShownPlugins } from "@/features/plugins/plugins-view";
 import { configurationText } from "@/features/plugins/plugins-view";
+import { usePropertiesQuery } from "@/features/properties/use-properties-query";
 import type { PerTier } from "@/hooks/use-tier";
 import { useTier } from "@/hooks/use-tier";
 import { i18n } from "@/i18n";
@@ -319,6 +320,7 @@ function ImplementationHeader({
   atLimit: number | null;
   action?: ReactNode;
 }) {
+  const { data: propertyIndex } = usePropertiesQuery();
   const [newest] = implementation.versions;
   return (
     <div className={cn("flex items-start gap-3", isPhone ? "pl-1" : "pl-5")}>
@@ -333,7 +335,9 @@ function ImplementationHeader({
             <span className="text-xs text-muted-foreground">{implementation.description}</span>
           )}
         </div>
-        {!isPhone && newest !== undefined && <SupplyChips items={suppliesOf(newest)} />}
+        {!isPhone && newest !== undefined && (
+          <SupplyChips items={suppliesOf(newest, propertyIndex?.definitions)} />
+        )}
         {atLimit !== null && (
           <div className="mt-1 text-xs text-muted-foreground">
             {i18n.t("plugins:pluginTable.instanceLimit", { max: atLimit, count: atLimit })}

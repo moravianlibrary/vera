@@ -38,7 +38,7 @@ import {
 } from "@/hooks/use-reference-query";
 import { useSessionQuery } from "@/hooks/use-session-query";
 import { useViewUrlState } from "@/hooks/use-view-url-state";
-import { vocabulary } from "@/lib/view-definition";
+import { hasViewFilters, vocabulary } from "@/lib/view-definition";
 
 type BatchGroup = Extract<RequestGroup, { kind: "batch" }>;
 
@@ -170,6 +170,7 @@ export function RequestsPage() {
             sorts={requestsView.sorts ?? []}
             onSortChange={view.setSort}
             references={{ users, projects, custodies }}
+            hasFilters={hasViewFilters(query)}
             toolbarActions={
               <ExportActions
                 session={session}

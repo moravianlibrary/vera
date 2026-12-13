@@ -17,7 +17,6 @@ import { outstandingDefects } from "@vera/domain/status";
 import type { ValidationRow } from "@vera/domain/validations";
 import {
   acceptedDefectsOf,
-  defectNameOf,
   deniedDefectsOf,
   isFoundAfterScan,
   pagesSubject,
@@ -35,8 +34,8 @@ import type { Outcome } from "@/components/pane-state";
 import { CatalogCard, HistoryCard, RecordHeading } from "@/components/record-cards";
 import { PriorityBadge } from "@/components/status-badge";
 import { StatusNote } from "@/components/status-note";
-import { PropertiesCard } from "@/features/properties/properties-card";
 import { CatalogRelinkAction } from "@/features/documents/document-actions";
+import { PropertiesCard } from "@/features/properties/properties-card";
 import { DefectRow, PageCountEntry } from "@/features/validations/defect-card";
 import {
   ForbiddenCard,
@@ -49,6 +48,7 @@ import { IterationStatus } from "@/features/validations/validation-list";
 import { useMessageChannelsQuery } from "@/hooks/use-message-query";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { useCategoriesQuery, useUsersQuery } from "@/hooks/use-reference-query";
+import { defectLabelOf } from "@/lib/defect-label";
 import { formatLongDay } from "@/lib/format-date";
 import { joinDetails } from "@/lib/join-details";
 import { restrictionTextForAskers } from "@/lib/status-notes";
@@ -277,7 +277,7 @@ function RecheckNote({ defects, result }: LastRecheck) {
   return (
     <StatusNote tone="green" className="mb-3" title={t("decision.rechecked")}>
       {t("detail.checksNoLongerFind")}{" "}
-      {cleared.map((defect) => defectNameOf(defect, references.pluginInstances)).join(", ")}; the
+      {cleared.map((defect) => defectLabelOf(defect, references.pluginInstances)).join(", ")}; the
       {t("detail.restRemain")}
     </StatusNote>
   );
@@ -354,7 +354,7 @@ function ReviewNote({ row, nameOf }: RowProps) {
         {denial?.publicText && `${t("detail.theyWereTold")}: “${denial.publicText}” `}
         {t("detail.over")}{" "}
         {deniedDefectsOf(iteration)
-          .map((defect) => defectNameOf(defect, references.pluginInstances))
+          .map((defect) => defectLabelOf(defect, references.pluginInstances))
           .join(", ")}
         . {t("detail.denialLapses")}
       </StatusNote>

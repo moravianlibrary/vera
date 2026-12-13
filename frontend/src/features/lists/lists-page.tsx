@@ -7,6 +7,7 @@
 import { hasPermission } from "@vera/domain/permissions";
 import { ListChecks } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router";
 import { FilterBar } from "@/components/filters/filter-bar";
 import { WatchlistTabs } from "@/components/filters/watchlist-tabs";
 import { MasterDetail } from "@/components/layout/master-detail";
@@ -14,6 +15,7 @@ import { visibleNavigation } from "@/components/layout/navigation";
 import { PageHeader } from "@/components/layout/page-header";
 import { Pane, paneStateOf } from "@/components/pane-state";
 import { failureOf } from "@/components/query-state";
+import { Button } from "@/components/ui/button";
 import { ListDetailPane } from "@/features/lists/list-detail";
 import { ListRows } from "@/features/lists/list-rows";
 import { listsView } from "@/features/lists/lists-view";
@@ -21,6 +23,7 @@ import { useListQuery, useListsQuery, usePoolSizeQuery } from "@/features/lists/
 import { useSessionQuery } from "@/hooks/use-session-query";
 import { useViewUrlState } from "@/hooks/use-view-url-state";
 import { formatCount } from "@/lib/format-number";
+import { hasViewFilters } from "@/lib/view-definition";
 
 export function ListsPage() {
   const { t } = useTranslation("lists");
@@ -98,6 +101,23 @@ export function ListsPage() {
             paging={lists.paging}
             selectedId={selectedId}
             onSelect={select}
+            emptyText={
+              hasViewFilters(query) ? (
+                t("listRows.emptyMatches")
+              ) : (
+                <span>
+                  {t("listRows.empty")}
+                  {hasPermission(session, "list.create") && (
+                    <>
+                      {" "}
+                      <Button asChild size="sm" variant="link" className="h-auto p-0">
+                        <Link to="/lists/new">{t("listsPage.newList")}</Link>
+                      </Button>
+                    </>
+                  )}
+                </span>
+              )
+            }
           />
         }
         detail={

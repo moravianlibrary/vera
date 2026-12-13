@@ -19,7 +19,7 @@ import type { ScopedRecord } from "@vera/domain/permissions";
 import { can } from "@vera/domain/permissions";
 import { outstandingDefects } from "@vera/domain/status";
 import type { ValidationRow } from "@vera/domain/validations";
-import { acceptedDefectsOf, defectNameOf, isFoundAfterScan } from "@vera/domain/validations";
+import { acceptedDefectsOf, isFoundAfterScan } from "@vera/domain/validations";
 import type { ReactNode } from "react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -39,6 +39,7 @@ import { validationInvalidations } from "@/features/validations/use-validations-
 import { useActionMutation } from "@/hooks/use-action-mutation";
 import { useReferenceLabels } from "@/hooks/use-reference-labels";
 import { i18n } from "@/i18n";
+import { defectLabelOf } from "@/lib/defect-label";
 
 const verdictRefusals = () => ({
   403: i18n.t("validations:action.noVerdict"),
@@ -245,7 +246,7 @@ function DefectPick({
               }
             />
             <Label htmlFor={`${id}-${defect.key}`} className="font-normal">
-              {defectNameOf(defect, references.pluginInstances)}{" "}
+              {defectLabelOf(defect, references.pluginInstances)}{" "}
               <span className="font-mono text-xs text-muted-foreground">{defect.subject}</span>
             </Label>
           </div>

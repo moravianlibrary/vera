@@ -63,6 +63,7 @@ import { allowedReturn, type EntryAsk, entryReasonLimit } from "@/features/docum
 import { IdentifierRulesContext, useIdentifierRules } from "@/features/documents/identifier-rules";
 import { BarcodeWay, CatalogSearchWay, PhotoWay } from "@/features/documents/propose-ways";
 import { documentsQueryKey } from "@/features/documents/use-documents-query";
+import { identifierTypeText } from "@/features/plugins/plugin-words";
 import { requestsQueryKey } from "@/features/requests/use-requests-query";
 import { referenceQueryKey, useProjectsQuery } from "@/hooks/use-reference-query";
 import { watchlistsQueryKey } from "@/hooks/use-watchlists-query";
@@ -394,7 +395,7 @@ function ProposeFlow({ session, viewTitle, onClose, ask }: ProposeFlowProps) {
       i18n.t("proposal.pickedSource", {
         ns: "documents",
         source: picked.source,
-        type: identifierLabelOf(rules, picked.type, interfaceLanguage()),
+        type: identifierTypeText(identifierLabelOf(rules, picked.type, interfaceLanguage())),
         value: picked.value,
       }),
     );
@@ -907,7 +908,7 @@ function IdentifierTypeSelect({
         )}
         {rules.map(({ type }) => (
           <SelectItem key={type} value={type}>
-            {identifierLabelOf(rules, type, interfaceLanguage())}
+            {identifierTypeText(identifierLabelOf(rules, type, interfaceLanguage()))}
           </SelectItem>
         ))}
       </SelectContent>
@@ -938,8 +939,10 @@ function ItemRow({ item, number, onChange, onPickRecords, onRemove }: ItemRowPro
       <span className="pt-0.5 text-xs text-muted-foreground tabular-nums">{number}</span>
       <span className="min-w-0">
         <span className="font-mono text-xs break-words">
-          {item.type === null ? "?" : identifierLabelOf(rules, item.type, interfaceLanguage())} ·{" "}
-          {item.value}
+          {item.type === null
+            ? "?"
+            : identifierTypeText(identifierLabelOf(rules, item.type, interfaceLanguage()))}{" "}
+          · {item.value}
           {item.unit !== null && ` · ${item.unit}`}
         </span>{" "}
         <span className="text-xs text-muted-foreground">{item.source}</span>
@@ -1196,7 +1199,7 @@ function TypeFix({
       <SelectContent>
         {fitting.map((type) => (
           <SelectItem key={type} value={type}>
-            {identifierLabelOf(rules, type, interfaceLanguage())}
+            {identifierTypeText(identifierLabelOf(rules, type, interfaceLanguage()))}
           </SelectItem>
         ))}
       </SelectContent>

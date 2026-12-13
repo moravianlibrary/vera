@@ -62,6 +62,7 @@ interface RequestListProps {
   onBulkApprove?: (group: Extract<RequestGroup, { kind: "batch" }>) => void;
   selectedId: string | null;
   onSelect: (documentId: string) => void;
+  hasFilters: boolean;
 }
 
 export function RequestList({
@@ -82,6 +83,7 @@ export function RequestList({
   onBulkApprove,
   selectedId,
   onSelect,
+  hasFilters,
 }: RequestListProps) {
   const { t } = useTranslation("requests");
   const count =
@@ -147,7 +149,7 @@ export function RequestList({
       selectedId={selectedId}
       onSelect={onSelect}
       loadingText={t("list.loading")}
-      emptyText={t("list.empty")}
+      emptyText={t(hasFilters ? "list.emptyMatches" : "list.empty")}
       loadingMoreText={t("list.loadingMore")}
     />
   );
