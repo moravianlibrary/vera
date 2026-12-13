@@ -101,6 +101,15 @@ final class WatchlistsController {
         return ResponseEntity.ok(rows);
     }
 
+    @GetMapping("/changes")
+    ResponseEntity<?> changes(HttpServletRequest request) {
+        Caller caller = caller(request);
+        if (caller == null) {
+            return Problems.response(401, "Nobody is signed in.");
+        }
+        return ResponseEntity.ok(queries.changes(caller.userId()));
+    }
+
     @PostMapping
     ResponseEntity<?> create(HttpServletRequest request, @RequestBody JsonNode body) {
         Caller caller = caller(request);

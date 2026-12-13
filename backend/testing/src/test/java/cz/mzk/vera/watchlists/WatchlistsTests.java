@@ -89,6 +89,63 @@ class WatchlistsTests {
     }
 
     @Test
+    void changeReadMatchesFullListAndBatchesBaselineLookup() {
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String personal = "ff000026-0000-7000-8000-10322b9e2b33";
+        String system = "ff000026-0000-7000-8000-b4c877cae7f2";
+        watchlists.list(userId, "documents", false);
+        OffsetDateTime now = currentTime();
+        jdbc.update("DELETE FROM watchlist_baselines WHERE user_id=? AND watchlist_id IN (?,?)", userId, personal, system);
+        jdbc.update("UPDATE watchlists SET filter_version=2 WHERE id=?", personal);
+        jdbc.update("INSERT INTO watchlist_baselines (user_id,watchlist_id,filter_version) VALUES (?,?,1)", userId, system);
+        jdbc.update("UPDATE watchlist_viewers SET seen_at=? WHERE user_id=? AND watchlist_id IN (?,?)",
+                now, userId, personal, system);
+        insertEntry(userId, personal, "l176-no-baseline", now.plusSeconds(1));
+        insertEntry(userId, system, "l176-already-seen", now.minusSeconds(1));
+        insertEntry(userId, system, "l176-unseen", now.plusSeconds(1));
+
+        List<Map<String, Object>> full = watchlists.list(userId, "documents", false);
+        Map<String, Integer> expected = new java.util.HashMap<>();
+        full.forEach(row -> expected.put((String) row.get("id"), ((Number) row.get("newCount")).intValue()));
+        AtomicInteger baselineQueries = new AtomicInteger();
+        ExecuteListener listener = new ExecuteListener() {
+            @Override
+            public void executeStart(ExecuteContext context) {
+                if (context.sql() != null && context.sql().toLowerCase().contains("watchlist_baselines")) {
+                    baselineQueries.incrementAndGet();
+                }
+            }
+        };
+        ExecuteListenerProvider[] original = dsl.configuration().executeListenerProviders();
+        ExecuteListenerProvider[] instrumented = Arrays.copyOf(original, original.length + 1);
+        instrumented[original.length] = new DefaultExecuteListenerProvider(listener);
+        dsl.configuration().set(instrumented);
+        List<Map<String, Object>> changes;
+        try {
+            changes = watchlists.changes(userId);
+        } finally {
+            dsl.configuration().set(original);
+        }
+        Map<String, Integer> actual = new java.util.HashMap<>();
+        changes.forEach(row -> actual.put((String) row.get("id"), ((Number) row.get("newCount")).intValue()));
+        assertThat(actual).containsAllEntriesOf(expected);
+        assertThat(actual.get(personal)).isZero();
+        assertThat(actual.get(system)).isEqualTo(1);
+        assertThat(baselineQueries).hasValue(1);
+
+        JsonNode response = json.readTree(client.get().uri("/api/watchlists/changes")
+                .header(HttpHeaders.COOKIE, session(userId)).exchange().expectStatus().isOk()
+                .expectBody(String.class).returnResult().getResponseBody());
+        Map<String, Integer> wireCounts = new java.util.HashMap<>();
+        for (JsonNode row : response) {
+            wireCounts.put(row.path("id").asString(), row.path("newCount").asInt());
+        }
+        assertThat(wireCounts).containsAllEntriesOf(expected);
+        assertThat(wireCounts.get(personal)).isZero();
+        assertThat(wireCounts.get(system)).isEqualTo(1);
+    }
+
+    @Test
     void fingerprintGroupsPreservePerUserMatchingForSeededWatchlists() {
         Map<String, String> fingerprints = audiences.accessFingerprints();
         Map<String, WatchlistAudiences.Audience> byWatchlist = audiences.byWatchlist();
@@ -729,6 +786,103 @@ class WatchlistsTests {
                 .containsEntry("ff000026-0000-7000-8000-ffce0e384d10", 0)
                 .containsEntry(primary, 1)
                 .containsEntry(archived, 0);
+    }
+
+    @Test
+    void requestWatchlistCountsMatchPageFiltersAndCustodyReach() {
+        String admin = "00000001-0000-7000-8000-000000000003";
+        assertCountMatchesPage(admin, "requests", "{}", "/api/requests");
+        assertCountMatchesPage(admin, "requests", "{\"decision\":\"Pending\"}", "/api/requests?decision=Pending");
+        assertCountMatchesPage(admin, "requests", "{\"q\":\"00000017-0000-7000-8000-000000000021\"}",
+                "/api/requests?q=00000017-0000-7000-8000-000000000021");
+        assertCountMatchesPage(admin, "requests", "{\"type\":\"Periodical\"}", "/api/requests?type=Periodical");
+        assertCountMatchesPage(admin, "requests", "{\"p.size\":\"folio\"}", "/api/requests?p.size=folio");
+
+        String limited = "00000001-0000-7000-8000-000000000010";
+        grantPermission(limited, "l176-request-read", "request.read", "custody");
+        grantPermission(limited, "l176-watch-request", "watch", "any");
+        jdbc.update("INSERT INTO request_custody_members(custody_id,user_id,position) VALUES (?,?,?)",
+                "00000004-0000-7000-8000-000000000001", limited, 100);
+        assertCountMatchesPage(limited, "requests",
+                "{\"custody\":\"00000004-0000-7000-8000-000000000001\"}",
+                "/api/requests?custody=00000004-0000-7000-8000-000000000001");
+    }
+
+    @Test
+    void validationWatchlistCountsMatchPageFiltersAndCategoryReach() {
+        String admin = "00000001-0000-7000-8000-000000000003";
+        assertCountMatchesPage(admin, "validations", "{}", "/api/validations");
+        assertCountMatchesPage(admin, "validations", "{\"review\":\"Needed\"}", "/api/validations?review=Needed");
+        assertCountMatchesPage(admin, "validations", "{\"q\":\"00000018-0000-7000-8000-000000000011\"}",
+                "/api/validations?q=00000018-0000-7000-8000-000000000011");
+        assertCountMatchesPage(admin, "validations", "{\"category\":\"00000005-0000-7000-8000-000000000002\"}",
+                "/api/validations?category=00000005-0000-7000-8000-000000000002");
+        assertCountMatchesPage(admin, "validations", "{\"p.size\":\"folio\"}", "/api/validations?p.size=folio");
+
+        String limited = "00000001-0000-7000-8000-000000000010";
+        grantPermission(limited, "l176-validation-approve", "validation.approve", "custody");
+        grantPermission(limited, "l176-validation-deny", "validation.deny", "custody");
+        grantPermission(limited, "l176-validation-revoke", "validation.revoke", "custody");
+        grantPermission(limited, "l176-watch-validation", "watch", "any");
+        String category = jdbc.queryForObject("SELECT category_id FROM iterations WHERE category_id IS NOT NULL "
+                + "ORDER BY id LIMIT 1", String.class);
+        jdbc.update("INSERT INTO category_members(category_id,user_id,position) VALUES (?,?,?)",
+                category, limited, 100);
+        assertCountMatchesPage(limited, "validations", "{}", "/api/validations");
+    }
+
+    @Test
+    void listWatchlistCountsMatchPageFiltersAndCategoryReach() {
+        String admin = "00000001-0000-7000-8000-000000000003";
+        assertCountMatchesPage(admin, "lists", "{}", "/api/digitization-lists");
+        assertCountMatchesPage(admin, "lists", "{\"state\":\"InProgress\"}",
+                "/api/digitization-lists?state=InProgress");
+        String listId = jdbc.queryForObject("SELECT id FROM digitization_lists ORDER BY id LIMIT 1", String.class);
+        assertCountMatchesPage(admin, "lists", "{\"q\":\"" + listId + "\"}",
+                "/api/digitization-lists?q=" + listId);
+        assertCountMatchesPage(admin, "lists", "{\"attention\":\"ReviewNeeded\"}",
+                "/api/digitization-lists?attention=ReviewNeeded");
+
+        String limited = "00000001-0000-7000-8000-000000000010";
+        grantPermission(limited, "l176-list-read", "list.read", "custody");
+        grantPermission(limited, "l176-watch-list", "watch", "any");
+        String category = jdbc.queryForObject("SELECT i.category_id FROM iterations i "
+                + "JOIN digitization_lists l ON l.id=i.list_id WHERE i.category_id IS NOT NULL "
+                + "ORDER BY i.id LIMIT 1", String.class);
+        jdbc.update("INSERT INTO category_members(category_id,user_id,position) VALUES (?,?,?)",
+                category, limited, 100);
+        assertCountMatchesPage(limited, "lists", "{}", "/api/digitization-lists");
+    }
+
+    private void assertCountMatchesPage(String userId, String view, String filter, String pagePath) {
+        String cookie = session(userId);
+        String watchlistId = jdbc.queryForObject("SELECT id FROM watchlists WHERE view=? ORDER BY position LIMIT 1",
+                String.class, view);
+        jdbc.update("UPDATE watchlists SET owner_id=?, filter=?::jsonb, audience='{" +
+                "\"kind\":\"personal\"}'::jsonb WHERE id=?", userId, filter, watchlistId);
+        JsonNode rows = client.get().uri("/api/watchlists?view=" + view).header(HttpHeaders.COOKIE, cookie)
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        int itemCount = -1;
+        for (JsonNode row : rows) {
+            if (watchlistId.equals(row.path("id").asString())) {
+                itemCount = row.path("itemCount").asInt();
+                break;
+            }
+        }
+        JsonNode page = client.get().uri(pagePath).header(HttpHeaders.COOKIE, cookie).exchange()
+                .expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(itemCount).as("%s watchlist filter %s", view, filter).isEqualTo(page.path("total").asInt());
+    }
+
+    private void grantPermission(String userId, String roleId, String permission, String scope) {
+        jdbc.update("INSERT INTO roles(id,name,names,descriptions,is_shipped,position) "
+                + "VALUES (?,?,?::jsonb,'{}'::jsonb,false,100)", roleId, roleId, "{\"en\":\"" + roleId + "\"}");
+        jdbc.update("INSERT INTO role_grants(role_id,position,permission,scope) VALUES (?,?,?,?)",
+                roleId, 0, permission, scope);
+        Integer position = jdbc.queryForObject("SELECT coalesce(max(position)+1,0) FROM user_hand_roles WHERE user_id=?",
+                Integer.class, userId);
+        jdbc.update("INSERT INTO user_hand_roles(user_id,role_id,position) VALUES (?,?,?)",
+                userId, roleId, position);
     }
 
     @Test

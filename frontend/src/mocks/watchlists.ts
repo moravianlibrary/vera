@@ -81,6 +81,16 @@ export function visibleWatchlists(
     }));
 }
 
+export function visibleWatchlistChanges(session: Session) {
+  return database.watchlists
+    .filter((watchlist) => isVisible(session, watchlist))
+    .map((watchlist) => ({
+      id: watchlist.id,
+      view: watchlist.view,
+      newCount: newCountOf(session, watchlist, viewerOf(session.user.id, watchlist).seenAt),
+    }));
+}
+
 export function findVisibleWatchlist(
   session: Session,
   watchlistId: string,

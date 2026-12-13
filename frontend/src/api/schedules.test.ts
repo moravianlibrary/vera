@@ -268,6 +268,7 @@ describe("changing a schedule", () => {
       secondsLeft: null,
       trigger: {
         kind: "manual",
+        scheduleId: "00000012-0000-7000-8000-000000000003",
         from: { entry: "schedules", path: "/schedules?s=00000012-0000-7000-8000-000000000003" },
       },
     });

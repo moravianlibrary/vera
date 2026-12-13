@@ -311,7 +311,7 @@ class ApiBoundaryTests {
                 + "\"settingsPatch\",\"signUp\",\"taskCancel\",\"taskDetail\",\"taskFile\",\"taskItemsCsv\",\"taskLog\",\"taskRerun\","
                 + "\"taskRetention\",\"tasks\",\"userGroups\",\"userRestore\",\"userRoles\","
                 + "\"userSuspend\",\"users\",\"validationAccept\",\"validationDeny\",\"validationDetail\","
-                + "\"validationRevoke\",\"validations\",\"watchlistChannels\",\"watchlistCreate\","
+                + "\"validationRevoke\",\"validations\",\"watchlistChanges\",\"watchlistChannels\",\"watchlistCreate\","
                 + "\"watchlistDelete\",\"watchlistReach\",\"watchlistSave\",\"watchlistSeen\","
                 + "\"watchlistViewer\",\"watchlists\"]";
         assertThat(endpoints.toString()).isEqualTo(expectedEndpoints);

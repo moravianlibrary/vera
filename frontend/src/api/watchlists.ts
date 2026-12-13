@@ -8,6 +8,7 @@ import {
 } from "@vera/contract/routes";
 import type {
   WatchlistChange,
+  WatchlistChangeCount,
   WatchlistChannel,
   WatchlistDraft,
   WatchlistReach,
@@ -17,6 +18,7 @@ import type {
   WatchlistViewerChange,
 } from "@vera/contract/watchlists";
 import {
+  watchlistChangeCountSchema,
   watchlistChannelSchema,
   watchlistModeParam,
   watchlistReachRequestSchema,
@@ -32,6 +34,10 @@ import { deleteResource, getJson, patchJson, postJson } from "@/api/http";
 
 export async function listWatchlistChannels(): Promise<WatchlistChannel[]> {
   return getJson(apiRoutes.watchlistChannels, z.array(watchlistChannelSchema));
+}
+
+export async function listWatchlistChanges(): Promise<WatchlistChangeCount[]> {
+  return getJson(apiRoutes.watchlistChanges, z.array(watchlistChangeCountSchema));
 }
 
 // Shared first, then the caller's own, each oldest first. Every view's when no view is named.

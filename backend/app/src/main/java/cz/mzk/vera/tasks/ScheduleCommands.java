@@ -202,6 +202,7 @@ public class ScheduleCommands {
         from.put("path", "/schedules?s=" + id);
         Map<String, Object> trigger = new LinkedHashMap<>();
         trigger.put("kind", "manual");
+        trigger.put("scheduleId", id);
         trigger.put("from", from);
         String runId = runs.start(RunLabels.ofSchedule(row.get(SCHEDULES.NAMES), json),
                 row.get(SCHEDULES.INSTANCE_ID), null,

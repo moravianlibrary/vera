@@ -2,11 +2,11 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { listWatchlists } from "@/api/watchlists";
+import { listWatchlistChanges } from "@/api/watchlists";
 import { Sidebar } from "@/components/layout/sidebar";
 import { resolveSession } from "@/mocks/session";
 
-vi.mock("@/api/watchlists", () => ({ listWatchlists: vi.fn() }));
+vi.mock("@/api/watchlists", () => ({ listWatchlistChanges: vi.fn() }));
 vi.mock("@/hooks/use-appearance", () => ({
   useAppearance: () => ({ appearance: "system", setAppearance: vi.fn() }),
 }));
@@ -16,9 +16,9 @@ vi.mock("@/components/layout/running-tasks-panel", () => ({
 
 describe("Sidebar watchlist counts", () => {
   beforeEach(() => {
-    vi.mocked(listWatchlists).mockResolvedValue([{ view: "my-documents", newCount: 1 }] as Awaited<
-      ReturnType<typeof listWatchlists>
-    >);
+    vi.mocked(listWatchlistChanges).mockResolvedValue([
+      { id: "00000000-0000-7000-8000-000000000001", view: "my-documents", newCount: 1 },
+    ] as Awaited<ReturnType<typeof listWatchlistChanges>>);
   });
 
   it("shows a reader's new My Documents watchlist on that entry", async () => {

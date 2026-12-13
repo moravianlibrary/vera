@@ -22,6 +22,7 @@ import {
   createWatchlist,
   deleteWatchlist,
   getWatchlistReach,
+  listWatchlistChanges,
   listWatchlists,
   markWatchlistSeen,
   updateWatchlist,
@@ -66,6 +67,13 @@ async function statusOf(call: Promise<unknown>): Promise<number | null> {
 }
 
 describe("listWatchlists", () => {
+  it("returns only the visible watchlist change counts", async () => {
+    signInAs("reader");
+    const changes = await listWatchlistChanges();
+    const full = await listWatchlists();
+    expect(changes).toEqual(full.map(({ id, view, newCount }) => ({ id, view, newCount })));
+  });
+
   it("answers the Czech name for a Czech request", async () => {
     signInAs("admin");
     await i18n.changeLanguage("cs");

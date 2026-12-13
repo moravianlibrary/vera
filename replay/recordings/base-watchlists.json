@@ -166,6 +166,134 @@
         },
         {
           "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-b4c877cae7f2",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c831c8e53d5c",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-3180294a9e15",
+              "view": "requests",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-97239db3d73b",
+              "view": "requests",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-9ed1130ef088",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-e0cc5d9a13f9",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-74be0e49f9c9",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-6b3e3957d937",
+              "view": "lists",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-47c7438d9f5d",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-f04fefd67757",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ad502550c0ef",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7b165fcf9aa9",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c1091ab07c45",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-b05c107c588e",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7fafcee03e31",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7a36fd520327",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-781d0fe2ae7a",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-0e55d2be4945",
+              "view": "categories",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ffce0e384d10",
+              "view": "categories",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-10322b9e2b33",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-49dcd7a68e21",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-60a7923cec99",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-bd6328b3446e",
+              "view": "requests",
+              "newCount": 0
+            }
+          ],
+          "as": "00000001-0000-7000-8000-000000000003"
+        },
+        {
+          "method": "GET",
           "path": "/api/session/watchlist-channels",
           "status": 200,
           "body": [
@@ -362,6 +490,109 @@
                 "channels": {},
                 "confirmedFilter": null
               }
+            }
+          ],
+          "as": "00000001-0000-7000-8000-000000000008"
+        },
+        {
+          "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-b4c877cae7f2",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c831c8e53d5c",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-3180294a9e15",
+              "view": "requests",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-97239db3d73b",
+              "view": "requests",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-9ed1130ef088",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-e0cc5d9a13f9",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-74be0e49f9c9",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-47c7438d9f5d",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-f04fefd67757",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ad502550c0ef",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7b165fcf9aa9",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7a36fd520327",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-781d0fe2ae7a",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-0e55d2be4945",
+              "view": "categories",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-150c755ab27b",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-6b8a10d5ac73",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-a91148308f84",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-6ae4efb5167f",
+              "view": "requests",
+              "newCount": 0
             }
           ],
           "as": "00000001-0000-7000-8000-000000000008"
@@ -570,6 +801,119 @@
         },
         {
           "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-b4c877cae7f2",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c831c8e53d5c",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-3180294a9e15",
+              "view": "requests",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-9ed1130ef088",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-74be0e49f9c9",
+              "view": "validations",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-6b3e3957d937",
+              "view": "lists",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-47c7438d9f5d",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-f04fefd67757",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ad502550c0ef",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7b165fcf9aa9",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c1091ab07c45",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-b05c107c588e",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7fafcee03e31",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7a36fd520327",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-781d0fe2ae7a",
+              "view": "tasks",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-0e55d2be4945",
+              "view": "categories",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ffce0e384d10",
+              "view": "categories",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-752894b9f98c",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-66e0c10aea37",
+              "view": "documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-6128db68f247",
+              "view": "documents",
+              "newCount": 0
+            }
+          ],
+          "as": "00000001-0000-7000-8000-000000000002"
+        },
+        {
+          "method": "GET",
           "path": "/api/session/watchlist-channels",
           "status": 200,
           "body": [
@@ -620,6 +964,24 @@
         },
         {
           "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-bcf1f75c1668",
+              "view": "my-documents",
+              "newCount": 0
+            }
+          ],
+          "as": "00000001-0000-7000-8000-000000000004"
+        },
+        {
+          "method": "GET",
           "path": "/api/session/watchlist-channels",
           "status": 200,
           "body": [
@@ -666,6 +1028,24 @@
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
+          "as": "00000001-0000-7000-8000-000000000005"
+        },
+        {
+          "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-d6dbba1a293e",
+              "view": "my-documents",
+              "newCount": 0
+            }
+          ],
           "as": "00000001-0000-7000-8000-000000000005"
         },
         {
@@ -720,6 +1100,13 @@
         },
         {
           "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [],
+          "as": "00000001-0000-7000-8000-000000000010"
+        },
+        {
+          "method": "GET",
           "path": "/api/session/watchlist-channels",
           "status": 200,
           "body": [
@@ -766,6 +1153,59 @@
           "path": "/api/watchlists?view=documents",
           "status": 200,
           "body": [],
+          "as": "00000001-0000-7000-8000-000000000009"
+        },
+        {
+          "method": "GET",
+          "path": "/api/watchlists/changes",
+          "status": 200,
+          "body": [
+            {
+              "id": "ff000026-0000-7000-8000-47c7438d9f5d",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-f04fefd67757",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-ad502550c0ef",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7b165fcf9aa9",
+              "view": "projects",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-c1091ab07c45",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-b05c107c588e",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-7fafcee03e31",
+              "view": "intentions",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-dd85dcc78655",
+              "view": "my-documents",
+              "newCount": 0
+            },
+            {
+              "id": "ff000026-0000-7000-8000-9647151505ff",
+              "view": "my-documents",
+              "newCount": 0
+            }
+          ],
           "as": "00000001-0000-7000-8000-000000000009"
         },
         {

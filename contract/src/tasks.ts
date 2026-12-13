@@ -175,7 +175,7 @@ export const runTriggerSchema = z.discriminatedUnion("kind", [
   }),
   // Ingest, when an approval enqueued it: never started by hand (LC-ITER-ingest).
   z.object({ kind: z.literal("approval"), from: runFromSchema }),
-  z.object({ kind: z.literal("manual"), from: runFromSchema }),
+  z.object({ kind: z.literal("manual"), from: runFromSchema, scheduleId: id.optional() }),
 ]);
 
 export type RunTrigger = z.infer<typeof runTriggerSchema>;

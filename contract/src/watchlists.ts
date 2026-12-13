@@ -113,6 +113,12 @@ export const watchlistSummarySchema = watchlistSchema.extend({
 
 export type WatchlistSummary = z.infer<typeof watchlistSummarySchema>;
 
+export const watchlistChangeCountSchema = watchlistSchema
+  .pick({ id: true, view: true })
+  .extend({ newCount: z.int32().nonnegative() });
+
+export type WatchlistChangeCount = z.infer<typeof watchlistChangeCountSchema>;
+
 export const watchlistViewParam = "view";
 
 export const watchlistModeParam = "mode";

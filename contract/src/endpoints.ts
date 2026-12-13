@@ -81,10 +81,10 @@ import {
   intentionTemplateRowSchema,
 } from "./intentions";
 import {
-  cancellationRequestSchema,
-  cancellationResultSchema,
   bulkRecheckResultSchema,
   bulkRecheckSchema,
+  cancellationRequestSchema,
+  cancellationResultSchema,
   overruleSchema,
   pageCountSchema,
   publicationResultSchema,
@@ -239,6 +239,7 @@ import {
   verdictResultSchema,
 } from "./validations";
 import {
+  watchlistChangeCountSchema,
   watchlistChangeResponseSchema,
   watchlistChangeSchema,
   watchlistChannelSchema,
@@ -2227,6 +2228,13 @@ export const endpoints = {
     }),
     response: z.array(watchlistSummarySchema),
     codes: ["watchlist.manager_required"],
+  }),
+  watchlistChanges: spec({
+    method: "GET",
+    path: apiRoutes.watchlistChanges,
+    summary: "Read watchlist change counts.",
+    response: z.array(watchlistChangeCountSchema),
+    codes: [],
   }),
   watchlistCreate: spec({
     method: "POST",

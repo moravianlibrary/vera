@@ -95,6 +95,18 @@ public class WatchlistQueries {
         return list(userId, view, manageSystem, true);
     }
 
+    public List<Map<String, Object>> changes(String userId) {
+        HeldScopes access = held.scopesHeldBy(userId);
+        boolean manager = access.hasPermission("watchlist.manage_system");
+        List<WatchlistsRecord> rows = visibleRows(userId, null, false, access, manager);
+        SummaryDetails details = summaryDetails(userId, rows);
+        return rows.stream().map(row -> Map.<String, Object>of(
+                "id", row.getId(),
+                "view", row.getView(),
+                "newCount", details.unseenCounts().getOrDefault(row.getId(), 0)))
+                .toList();
+    }
+
     public List<Map<String, Object>> list(String userId, String view, boolean manageSystem,
             boolean materializeViewers) {
         HeldScopes access = held.scopesHeldBy(userId);
@@ -594,19 +606,14 @@ public class WatchlistQueries {
             }
         }
 
-        Map<String, String> baselineByWatchlist = new HashMap<>();
-        for (WatchlistsRecord row : rows) {
-            baselineByWatchlist.put(row.getId(), userId + ":" + row.getId() + ":" + row.getFilterVersion());
-        }
         Set<String> existingBaselines = new HashSet<>();
-        for (WatchlistsRecord row : rows) {
-            if (dsl.fetchExists(dsl.selectOne().from(WATCHLIST_BASELINES)
-                    .where(WATCHLIST_BASELINES.USER_ID.eq(userId))
-                    .and(WATCHLIST_BASELINES.WATCHLIST_ID.eq(row.getId()))
-                    .and(WATCHLIST_BASELINES.FILTER_VERSION.eq(row.getFilterVersion())))) {
-                existingBaselines.add(baselineByWatchlist.get(row.getId()));
-            }
-        }
+        Map<String, Integer> filterVersions = new HashMap<>();
+        rows.forEach(row -> filterVersions.put(row.getId(), row.getFilterVersion()));
+        dsl.select(WATCHLIST_BASELINES.WATCHLIST_ID, WATCHLIST_BASELINES.FILTER_VERSION)
+                .from(WATCHLIST_BASELINES).where(WATCHLIST_BASELINES.USER_ID.eq(userId))
+                .and(WATCHLIST_BASELINES.WATCHLIST_ID.in(ids)).fetch()
+                .forEach(baseline -> existingBaselines.add(baseline.get(WATCHLIST_BASELINES.WATCHLIST_ID)
+                        + ":" + baseline.get(WATCHLIST_BASELINES.FILTER_VERSION)));
         Map<String, OffsetDateTime> seenAtByWatchlist = new HashMap<>();
         viewerRows.stream().filter(row -> row.getUserId().equals(userId))
                 .forEach(row -> seenAtByWatchlist.put(row.getWatchlistId(), row.getSeenAt()));
@@ -619,7 +626,7 @@ public class WatchlistQueries {
                     OffsetDateTime seenAt = seenAtByWatchlist.get(id);
                     boolean unseen = seenAt == null
                             || entry.get(WATCHLIST_ENTRIES.ENTERED_AT).isAfter(seenAt);
-                    if (unseen && existingBaselines.contains(baselineByWatchlist.get(id))) {
+                    if (unseen && existingBaselines.contains(id + ":" + filterVersions.get(id))) {
                         unseenCounts.merge(id, 1, Integer::sum);
                     }
                 });
@@ -646,6 +653,9 @@ public class WatchlistQueries {
         Map<String, Object> page = switch (view) {
             case "documents" -> Map.of("total", documents.count(parameters, userId, false));
             case "my-documents" -> Map.of("total", documents.count(parameters, userId, true));
+            case "requests" -> Map.of("total", requests.matchingCount(parameters, userId));
+            case "validations" -> Map.of("total", validations.matchingCount(parameters, userId));
+            case "lists" -> Map.of("total", lists.count(parameters, userId));
             default -> page(view, parameters, userId, reads);
         };
         if (page.get("total") instanceof Number total) {

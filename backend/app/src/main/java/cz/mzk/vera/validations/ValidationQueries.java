@@ -84,7 +84,7 @@ public class ValidationQueries {
         HeldScopes held = access.scopesHeldBy(callerId);
         ValidationSearch search = ValidationSearch.parse(parameters, documents.validationPropertyKeys(held));
         Condition reach = reachCondition(held);
-        Condition filters = filters(search, null, held);
+        Condition matching = matchingCondition(search, held);
         Field<String> id = ITERATIONS.ID;
         Field<String> group = groupingField(search.grouping());
         List<SortField<?>> order = order(search, group);
@@ -92,19 +92,26 @@ public class ValidationQueries {
                 .join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
                 .join(DOCUMENT_STATES).on(DOCUMENT_STATES.CURRENT_ITERATION_ID.eq(ITERATIONS.ID))
                 .join(ITERATION_STATES).on(ITERATION_STATES.ITERATION_ID.eq(ITERATIONS.ID)))
-                .where(reach.and(filters)).orderBy(order).fetch(id);
+                .where(matching).orderBy(order).fetch(id);
         Listing.Slice slice = Listing.sliceOf(ids, search.cursor(), search.limit());
         List<Map<String, Object>> items = rowsOf(slice.items());
         Map<String, Object> result = new LinkedHashMap<>();
-        int outstanding = outstandingTotal(reach.and(filters));
+        int outstanding = outstandingTotal(matching);
         result.put("items", items);
         result.put("total", ids.size());
         result.put("outstandingTotal", outstanding);
         result.put("nextCursor", slice.nextCursor());
-        result.put("groups", headers(search, slice.items(), reach.and(filters)));
+        result.put("groups", headers(search, slice.items(), matching));
         result.put("facets", facets(search, reach, held));
         result.put("propertyFacets", propertyFacets(search, reach, held));
         return result;
+    }
+
+    public int matchingCount(Map<String, String> parameters, String callerId) {
+        HeldScopes held = access.scopesHeldBy(callerId);
+        ValidationSearch search = ValidationSearch.parse(parameters, documents.validationPropertyKeys(held));
+        return dsl.selectCount().from(base()).where(matchingCondition(search, held))
+                .fetchOne(0, int.class);
     }
 
     public List<String> exportIds(List<String> requested, Map<String, String> parameters, String callerId) {
@@ -184,6 +191,10 @@ public class ValidationQueries {
             }
         }
         return ITERATION_STATES.REVIEW_STATE.isNotNull().and(reached);
+    }
+
+    private Condition matchingCondition(ValidationSearch search, HeldScopes held) {
+        return reachCondition(held).and(filters(search, null, held));
     }
 
     private Condition filters(ValidationSearch search, String omit, HeldScopes held) {

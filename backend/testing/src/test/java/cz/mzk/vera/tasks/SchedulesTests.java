@@ -119,6 +119,29 @@ class SchedulesTests {
     }
 
     @Test
+    void manualRunFromScheduleBecomesLastRunButOtherManualRunDoesNot() throws Exception {
+        String scheduleId = "00000012-0000-7000-8000-000000000003";
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String runBody = post("/api/schedules/" + scheduleId + "/run", "{}");
+        JsonNode run = mapper.readTree(runBody);
+        String runId = run.path("id").asString();
+        assertThat(run.path("trigger").path("scheduleId").asString()).isEqualTo(scheduleId);
+        assertThat(run.path("state").asString()).isEqualTo("Running");
+        assertThat(scheduleRow(scheduleId).path("lastRun").path("id").asString()).isEqualTo(runId);
+        assertThat(scheduleRow(scheduleId).path("lastRun").path("state").asString()).isEqualTo("Running");
+
+        jdbc.update("UPDATE runs SET trigger=jsonb_build_object('kind','manual','from',"
+                + "jsonb_build_object('entry','schedules','path',?::text)) WHERE id=?",
+                "/schedules?s=" + scheduleId, runId);
+        assertThat(scheduleRow(scheduleId).path("lastRun").path("id").asString()).isEqualTo(runId);
+
+        client.post().uri("/api/plugin-instances/00000010-0000-7000-8000-000000000004/run")
+                .header("Cookie", session(userId)).contentType(MediaType.APPLICATION_JSON).body("{}")
+                .exchange().expectStatus().isOk();
+        assertThat(scheduleRow(scheduleId).path("lastRun").path("id").asString()).isEqualTo(runId);
+    }
+
+    @Test
     void refusesInvalidCadencesAndUnSchedulablePlugins() {
         String prefix = "{\"instanceId\":\"%s\",\"names\":{\"cs\":\"Pokus\",\"en\":\"Attempt\"},\"cadence\":%s,"
                 + "\"overlap\":\"skip\"}";
@@ -260,6 +283,16 @@ class SchedulesTests {
         return client.put().uri(path).header("Cookie", session("00000001-0000-7000-8000-000000000003")).header("Accept-Language", "en")
                 .contentType(MediaType.APPLICATION_JSON).body(body).exchange().expectStatus().isOk()
                 .expectBody(String.class).returnResult().getResponseBody();
+    }
+
+    private JsonNode scheduleRow(String id) throws Exception {
+        JsonNode index = mapper.readTree(client.get().uri("/api/schedules?range=day")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .exchange().expectStatus().isOk().expectBody(String.class).returnResult().getResponseBody());
+        for (JsonNode row : index.path("schedules")) {
+            if (id.equals(row.path("id").asString())) return row;
+        }
+        throw new AssertionError("Schedule was missing from the index: " + id);
     }
 
     private String session(String userId) {

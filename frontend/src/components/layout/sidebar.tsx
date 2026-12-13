@@ -25,7 +25,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { NavLink, useNavigate } from "react-router";
 import { logout } from "@/api/session";
-import { listWatchlists } from "@/api/watchlists";
+import { listWatchlistChanges } from "@/api/watchlists";
 import { visibleNavigation } from "@/components/layout/navigation";
 import { RunningTasksPanel } from "@/components/layout/running-tasks-panel";
 import { Logo } from "@/components/logo";
@@ -76,7 +76,7 @@ export function Sidebar({
   const entries = session === undefined ? [] : visibleNavigation(session);
   const { data: watchlists = [] } = useQuery({
     queryKey: [...watchlistsQueryKey, "visible"],
-    queryFn: () => listWatchlists(),
+    queryFn: listWatchlistChanges,
     enabled:
       session !== undefined && hasAnyPermission(session, ["watch", "watchlist.manage_system"]),
     refetchInterval: 60_000,

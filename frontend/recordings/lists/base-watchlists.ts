@@ -13,6 +13,12 @@ const watchlistRead = (as: (typeof profiles)[number]) => ({
   path: "/api/watchlists?view=documents",
   compare: "body",
 });
+const watchlistChangesRead = (as: (typeof profiles)[number]) => ({
+  as,
+  method: "GET",
+  path: "/api/watchlists/changes",
+  compare: "body",
+});
 const subscription = {
   endpoint: "https://push.example/recording-browser",
   keys: { p256dh: "recording-key", auth: "recording-secret" },
@@ -43,6 +49,7 @@ export default {
       calls: [
         ...profiles.flatMap((as) => [
           watchlistRead(as),
+          watchlistChangesRead(as),
           { as, method: "GET", path: "/api/session/watchlist-channels", compare: "body" },
           { as, method: "GET", path: "/api/session/push-devices", compare: "body" },
         ]),

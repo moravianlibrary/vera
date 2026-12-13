@@ -378,6 +378,7 @@ import {
   isValidWatchlistFilter,
   publicWatchlistOf,
   viewerOf,
+  visibleWatchlistChanges,
   visibleWatchlists,
   watchlistReachOf,
 } from "@/mocks/watchlists";
@@ -2245,6 +2246,10 @@ export function createHandlers(profile: MockUserProfile) {
           body.data.text ?? "",
         ),
       );
+    }),
+
+    http.get(route(apiRoutes.watchlistChanges), () => {
+      return HttpResponse.json(visibleWatchlistChanges(currentSession()));
     }),
 
     http.get(route(apiRoutes.watchlists), ({ request }) => {

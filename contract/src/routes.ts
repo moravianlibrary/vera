@@ -49,6 +49,7 @@ export const apiRoutes = {
   documentRecheckRun: "/documents/recheck-run",
   iterations: "/iterations",
   watchlists: "/watchlists",
+  watchlistChanges: "/watchlists/changes",
   // Who an audience would reach, before a watchlist is shared with it.
   watchlistReach: "/watchlists/reach",
   // Roles by name, for choosing who a watchlist is shared with.

@@ -99,15 +99,14 @@ class ListIndexQueries {
         HeldScopes held = access.scopesHeldBy(userId);
         List<Category> categories = categories();
         LocalDate today = LocalDate.now(clock);
-        Condition base = reachCondition(held, categories).and(searchCondition(parameters.get("q")))
-                .and(runsCondition(parameters.get("runs"), today));
+        Condition base = baseCondition(parameters, held, categories, today);
         List<String> states = allowedValues(parameters.get("state"),
                 List.of("Planned", "InProgress", "Done"));
         List<String> attentions = allowedValues(parameters.get("attention"),
                 List.of("Overdue", "Blocked", "ReviewNeeded", "LateCopy", "Empty"));
         Condition stateFilter = stateCondition(states, today);
         Condition attentionFilter = attentionCondition(attentions, today);
-        Condition matching = base.and(stateFilter).and(attentionFilter);
+        Condition matching = matchingCondition(parameters, held, categories, today);
         List<String> matchingIds = listIds(matching);
         Slice slice = slice(parameters, matchingIds);
         List<Map<String, Object>> loaded = detail.rowsFor(slice.ids(), today);
@@ -121,6 +120,29 @@ class ListIndexQueries {
         return ListQuerySupport.map("items", items, "total", matchingIds.size(),
                 "nextCursor", slice.nextCursor(),
                 "facets", ListQuerySupport.map("states", stateFacets, "attention", attentionFacets));
+    }
+
+    int matchingCount(Map<String, String> parameters, String userId) {
+        HeldScopes held = access.scopesHeldBy(userId);
+        List<Category> categories = categories();
+        LocalDate today = LocalDate.now(clock);
+        Condition matching = matchingCondition(parameters, held, categories, today);
+        return dsl.selectCount().from(DIGITIZATION_LISTS).where(matching).fetchOne(0, int.class);
+    }
+
+    private Condition matchingCondition(Map<String, String> parameters, HeldScopes held,
+            List<Category> categories, LocalDate today) {
+        return baseCondition(parameters, held, categories, today)
+                .and(stateCondition(allowedValues(parameters.get("state"),
+                        List.of("Planned", "InProgress", "Done")), today))
+                .and(attentionCondition(allowedValues(parameters.get("attention"),
+                        List.of("Overdue", "Blocked", "ReviewNeeded", "LateCopy", "Empty")), today));
+    }
+
+    private Condition baseCondition(Map<String, String> parameters, HeldScopes held,
+            List<Category> categories, LocalDate today) {
+        return reachCondition(held, categories).and(searchCondition(parameters.get("q")))
+                .and(runsCondition(parameters.get("runs"), today));
     }
 
     boolean matchesForHook(Map<String, String> parameters, String listId) {

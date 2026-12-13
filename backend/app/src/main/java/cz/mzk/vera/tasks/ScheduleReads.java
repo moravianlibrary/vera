@@ -22,7 +22,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import org.jooq.DSLContext;
+import org.jooq.Condition;
 import org.jooq.Record;
+import org.jooq.impl.DSL;
 import org.springframework.stereotype.Repository;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
@@ -145,9 +147,10 @@ public class ScheduleReads {
     private Map<String, Object> row(String id, String name, Map<String, Object> source,
             Map<String, Object> cadence, String overlap, Map<String, Object> pause,
             String createdBy, String since, boolean paused, Instant now, Instant end) {
-        List<? extends Record> runs = dsl.selectFrom(RUNS).orderBy(RUNS.STARTED_AT.desc()).fetch()
-                .stream().filter(run -> belongs(run, source, id)).toList();
-        Record last = runs.isEmpty() ? null : runs.getFirst();
+        Condition runCondition = runCondition(source, id);
+        int runCount = dsl.fetchCount(RUNS, runCondition);
+        Record last = dsl.selectFrom(RUNS).where(runCondition)
+                .orderBy(RUNS.STARTED_AT.desc()).limit(1).fetchOne();
         List<Instant> window = occurrences(cadence, now, end);
         Map<String, Object> lastRun = null;
         if (last != null) {
@@ -172,7 +175,7 @@ public class ScheduleReads {
         result.put("since", since);
         result.put("lastRun", lastRun);
         result.put("nextAt", paused ? null : scheduleNextAt(id, source));
-        result.put("runCount", runs.size());
+        result.put("runCount", runCount);
         result.put("window", timeline);
         return result;
     }
@@ -189,12 +192,17 @@ public class ScheduleReads {
         return Instants.format(schedule.get(SCHEDULES.NEXT_AT).toInstant());
     }
 
-    private boolean belongs(Record run, Map<String, Object> source, String id) {
-        JsonNode trigger = json.readTree(run.get(RUNS.TRIGGER).data());
-        String kind = trigger.path("kind").asString();
-        return "plugin".equals(source.get("kind"))
-                ? "schedule".equals(kind) && id.equals(trigger.path("scheduleId").asString())
-                : "repeat".equals(kind) && id.equals(trigger.path("templateId").asString());
+    private Condition runCondition(Map<String, Object> source, String id) {
+        var kind = DSL.field("{0} ->> 'kind'", String.class, RUNS.TRIGGER);
+        var scheduleId = DSL.field("{0} ->> 'scheduleId'", String.class, RUNS.TRIGGER);
+        if ("plugin".equals(source.get("kind"))) {
+            var path = DSL.field("{0} -> 'from' ->> 'path'", String.class, RUNS.TRIGGER);
+            return kind.eq("schedule").and(scheduleId.eq(id))
+                    .or(kind.eq("manual").and(scheduleId.eq(id)))
+                    .or(kind.eq("manual").and(path.eq("/schedules?s=" + id)));
+        }
+        var templateId = DSL.field("{0} ->> 'templateId'", String.class, RUNS.TRIGGER);
+        return kind.eq("repeat").and(templateId.eq(id));
     }
 
     private List<Instant> occurrences(Map<String, Object> cadence, Instant from, Instant to) {

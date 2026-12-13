@@ -66,11 +66,10 @@ public class RequestQueries {
         HeldScopes held = heldAccess.scopesHeldBy(callerId);
         RequestSearch search = RequestSearch.parse(parameters, documentQueries.requestPropertyKeys(held));
         Condition reachCondition = reach.condition(held, callerId, DocumentCodes.REQUEST_READ, DOCUMENTS.ID);
-        Condition filters = filters(search, null, held);
         var rows = this.readerRows();
         Field<String> rowId = rows.field("document_id", String.class);
         Field<String> rowDecision = rows.field("decision", String.class);
-        Condition matching = reachCondition.and(filters);
+        Condition matching = matchingCondition(search, held, callerId);
         RequestGrouping.Arrangement arrangement = grouping.arrange(search.grouping(),
                 search.grouping() == null ? List.of() : listQuery.ids(orderedQuery(rowId, rowDecision, matching, null, search.sort())),
                 rows, matching, reach.condition(held, callerId, DocumentCodes.REQUEST_DECIDE, DOCUMENTS.ID));
@@ -91,6 +90,16 @@ public class RequestQueries {
         result.put("facets", facetResult);
         result.put("propertyFacets", propertyFacetResult);
         return result;
+    }
+
+    public int matchingCount(Map<String, String> parameters, String callerId) {
+        HeldScopes held = heldAccess.scopesHeldBy(callerId);
+        RequestSearch search = RequestSearch.parse(parameters, documentQueries.requestPropertyKeys(held));
+        Condition matching = matchingCondition(search, held, callerId);
+        Table<?> rows = readerRows();
+        Field<String> rowId = rows.field("document_id", String.class);
+        return dsl.select(DSL.countDistinct(rowId)).from(rows.join(DOCUMENTS).on(DOCUMENTS.ID.eq(rowId)))
+                .where(matching).fetchOne(0, int.class);
     }
 
     public List<String> exportDocumentIds(List<String> requested, Map<String, String> parameters, String callerId) {
@@ -131,6 +140,11 @@ public class RequestQueries {
     private org.jooq.Select<Record1<String>> orderedQuery(Field<String> rowId, Field<String> rowDecision,
             Condition matching) {
         return orderedQuery(rowId, rowDecision, matching, null, "oldest");
+    }
+
+    private Condition matchingCondition(RequestSearch search, HeldScopes held, String callerId) {
+        return reach.condition(held, callerId, DocumentCodes.REQUEST_READ, DOCUMENTS.ID)
+                .and(filters(search, null, held));
     }
 
     private org.jooq.Select<Record1<String>> orderedQuery(Field<String> rowId, Field<String> rowDecision,
