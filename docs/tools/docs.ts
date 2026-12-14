@@ -840,11 +840,22 @@ function anchorOf(heading: string): string {
     .replace(/ /g, "-");
 }
 
+// MkDocs' anchor, for the user guide it builds: accents and other non-ASCII dropped, runs of
+// spaces and hyphens as one hyphen (Python-Markdown's slugify).
+function siteAnchorOf(heading: string): string {
+  return heading
+    .normalize("NFKD")
+    .replace(/[^\x00-\x7f]/g, "")
+    .replace(/[^\w\s-]/g, "")
+    .trim()
+    .toLowerCase()
+    .replace(/[-\s]+/g, "-");
+}
+
 function anchorsIn(file: string): Set<string> {
   const text = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "");
-  return new Set(
-    [...text.matchAll(/^#{1,6} (.+)$/gm)].map(([, heading]) => anchorOf(heading ?? "")),
-  );
+  const anchor = relative(root, file).startsWith("docs/guide/") ? siteAnchorOf : anchorOf;
+  return new Set([...text.matchAll(/^#{1,6} (.+)$/gm)].map(([, heading]) => anchor(heading ?? "")));
 }
 
 const linkPattern = /\]\(([^)\s#]*)(?:#([^)\s]*))?\)/g;
