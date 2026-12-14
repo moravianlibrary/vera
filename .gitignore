@@ -37,3 +37,4 @@ backend/**/build/
 .jqwik-database
 # Scratch output at the repository root (e.g. a migration's before-and-after snapshot).
 /build/
+/site/

@@ -29,7 +29,7 @@ ROLES_BASE_PORT := 5200
 OPEN := $(shell command -v xdg-open 2>/dev/null || echo open)
 
 .DEFAULT_GOAL := help
-.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env release-signed release-assets images-push maven-pages chart-pages plugin-api-publish-check
+.PHONY: help up backend backend-bg backend-stop backend-build backend-test backend-db backend-db-stop backend-replay plugins replay record frontend-env frontend-install frontend-users frontend-user frontend-fault dev-frontend dev-frontend-bg dev-frontend-stop dev-roles dev-roles-stop dev-roles-status dev-roles-open build-frontend format format-check lint ui-check typecheck check test version-check set-version open-client docs docs-check openapi openapi-check seed-schema seed-schema-check plugin-schema plugin-schema-check obs-cluster obs-up obs-status obs-down obs-cluster-delete seed-volume journeys-up journeys-down journeys images images-import deploy-local deploy-local-down compose-up compose-down compose-delete fuzz mutation load compose-env release-signed release-assets images-push maven-pages chart-pages plugin-api-publish-check guide guide-serve guide-pages
 
 help: ## Show available tasks
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z0-9_-]+:.*##/ {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -543,3 +543,20 @@ images-push: ## Push tagged VERA images to REGISTRY
 	docker tag vera-frontend:$(IMAGE_TAG) $(REGISTRY)/vera-frontend:$(IMAGE_TAG)
 	docker push $(REGISTRY)/vera-backend:$(IMAGE_TAG)
 	docker push $(REGISTRY)/vera-frontend:$(IMAGE_TAG)
+
+guide: ## Build the user guide with MkDocs in an isolated virtual environment
+	python3 -m venv build/guide-venv
+	build/guide-venv/bin/pip install -r docs/guide/requirements.txt
+	build/guide-venv/bin/mkdocs build --strict --site-dir build/guide
+
+guide-serve: ## Preview the user guide with MkDocs
+	python3 -m venv build/guide-venv
+	build/guide-venv/bin/pip install -r docs/guide/requirements.txt
+	build/guide-venv/bin/mkdocs serve
+
+guide-pages: guide ## Publish the user guide to a gh-pages checkout (PAGES=path), keeping charts/ and maven/
+	@test -n "$(PAGES)" || { echo "Usage: make guide-pages PAGES=/path/to/gh-pages"; exit 1; }
+	@test -d "$(PAGES)" || { echo "No gh-pages checkout at $(PAGES)"; exit 1; }
+	find "$(PAGES)" -mindepth 1 -maxdepth 1 ! -name .git ! -name charts ! -name maven ! -name .nojekyll -exec rm -rf {} +
+	cp -r build/guide/. "$(PAGES)/"
+	touch "$(PAGES)/.nojekyll"
