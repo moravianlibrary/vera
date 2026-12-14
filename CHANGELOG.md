@@ -4,6 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc14] - 2026-12-14
+
+### Fixed
+
+- MarcComparator processes only records the comparator holds and has not processed yet, and says
+  which record it could not fetch, instead of queuing empty processing.
+- Validations' *Defect* filter offers only validations and catalogs, not logins or mail.
+
 ## [1.0.0-rc13] - 2026-12-14
 
 ### Fixed
