@@ -909,7 +909,7 @@ of its own: VERA searches a **mirror** of the catalog that a schedule keeps up t
    a [system announcement](#75-system-announcement).
 
 **How long it takes and how much room it needs.** Aleph sets the pace, not VERA: OAI-PMH hands out
-records one page after another. On MZK's test, MZK01 (about 1.7 million records) loaded at 40–50
+records one page after another. At MZK, MZK01 (about 1.7 million records) loaded at 40–50
 records a second, **about 10 hours**; MZK03 follows. The mirror takes about 2.3 kB of database per
 record, **about 4 GB** for MZK01; size the database's storage for it. Later hourly runs take
 minutes.

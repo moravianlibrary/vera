@@ -910,7 +910,7 @@ hledá v **zrcadle** katalogu, které aktualizuje plán spouštění.
    [systémovým oznámením](#75-systemove-oznameni).
 
 **Kolik to trvá a kolik místa zabere.** Rychlost určuje Aleph, ne VERA: OAI-PMH vydává záznamy po
-stránkách jednu za druhou. Na testu MZK se MZK01 (asi 1,7 milionu záznamů) načítal rychlostí 40–50
+stránkách jednu za druhou. V MZK se MZK01 (asi 1,7 milionu záznamů) načítal rychlostí 40–50
 záznamů za sekundu, tedy **asi 10 hodin**; MZK03 následuje. Zrcadlo zabere v databázi asi 2,3 kB na
 záznam, pro MZK01 **asi 4 GB**; s tím počítejte při volbě velikosti úložiště databáze. Další běhy
 každou hodinu trvají minuty.

@@ -150,7 +150,7 @@ and point it at the API jar:
 ```sh
 cd backend
 ./gradlew -p /tmp/vera-webhook-example assemble \
-  -PpluginApiJar="$PWD/plugin-api/build/libs/plugin-api-1.0.0-rc7.jar"
+  -PpluginApiJar="$PWD/plugin-api/build/libs/plugin-api-$(cat ../VERSION).jar"
 ```
 
 The produced `build/libs/webhook-delivery.jar` contains the descriptor, service file and

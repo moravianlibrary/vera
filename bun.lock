@@ -11,7 +11,7 @@
     },
     "contract": {
       "name": "@vera/contract",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "dependencies": {
         "@vera/domain": "workspace:*",
         "zod": "^4.1.8",
@@ -23,7 +23,7 @@
     },
     "domain": {
       "name": "@vera/domain",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "dependencies": {
         "zod": "^4.1.8",
       },
@@ -96,7 +96,7 @@
     },
     "replay": {
       "name": "@vera/replay",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "dependencies": {
         "@vera/contract": "workspace:*",
       },
@@ -108,7 +108,7 @@
     },
     "seeds/tools": {
       "name": "@vera/seed-tools",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "dependencies": {
         "@vera/domain": "workspace:*",
         "zod": "^4.1.8",

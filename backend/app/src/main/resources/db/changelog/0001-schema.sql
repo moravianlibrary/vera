@@ -1,11 +1,11 @@
 --liquibase formatted sql
 
 -- This single changeset is the VERA 1.0.0 database baseline.
--- A release candidate's database stops it. The precondition raises its message from SQL: Liquibase
+-- A database that already holds its tables stops it. The precondition raises its message from SQL: Liquibase
 -- does not print a formatted-SQL onFailMessage, and a bare "Preconditions Failed" says nothing.
 --changeset vera:0001-schema
---preconditions onFail:HALT onError:HALT onFailMessage:"This database was made by a VERA release candidate. VERA 1.0.0 starts from a new database: install afresh and load your data again."
---precondition-sql-check expectedResult:0 SELECT CASE WHEN count(*) = 0 THEN 0 ELSE CAST('This database was made by a VERA release candidate. VERA 1.0.0 starts from a new database: install afresh and load your data again.' || repeat('', count(*)::int) AS integer) END FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users'
+--preconditions onFail:HALT onError:HALT onFailMessage:"This database already holds VERA tables that Liquibase has no record of. VERA installs into an empty database."
+--precondition-sql-check expectedResult:0 SELECT CASE WHEN count(*) = 0 THEN 0 ELSE CAST('This database already holds VERA tables that Liquibase has no record of. VERA installs into an empty database.' || repeat('', count(*)::int) AS integer) END FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'users'
 
 CREATE EXTENSION IF NOT EXISTS pg_trgm WITH SCHEMA public;
 
