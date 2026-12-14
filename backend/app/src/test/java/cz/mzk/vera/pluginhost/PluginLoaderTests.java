@@ -161,6 +161,23 @@ class PluginLoaderTests {
     }
 
     @Test
+    void findsAVersionAnotherProcessStoredAfterThisOneStarted() throws Exception {
+        byte[] jar = jar(standardDeclaration(), "test.IdentityImpl",
+                Map.of("test.IdentityImpl", source("one", false)));
+        org.springframework.jdbc.core.JdbcTemplate jdbc = org.mockito.Mockito.mock(
+                org.springframework.jdbc.core.JdbcTemplate.class);
+        org.mockito.Mockito.when(jdbc.query(org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.<org.springframework.jdbc.core.RowMapper<byte[]>>any(),
+                org.mockito.ArgumentMatchers.eq("test.identity"), org.mockito.ArgumentMatchers.eq("1.0.0")))
+                .thenReturn(List.of(jar));
+        InstalledPlugins installed = new InstalledPlugins(
+                new PluginLoader(new PluginDeclarations(System.getenv("VERA_CONTRACT_DIR"))), jdbc);
+        assertThat(installed.find("test.identity", "1.0.0")).isNotNull();
+        assertThat(installed.find("test.identity", "2.0.0")).isNull();
+        installed.close();
+    }
+
+    @Test
     void cachesAPluginJarByContentAndClearsTheCacheWhenTheLoaderStarts() throws Exception {
         Path cache = Files.createDirectories(tempDir.resolve("plugin-cache"));
         Files.writeString(cache.resolve("old.jar"), "stale");
