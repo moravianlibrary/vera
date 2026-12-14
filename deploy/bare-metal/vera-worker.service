@@ -11,6 +11,8 @@ Group=vera
 WorkingDirectory=/opt/vera
 EnvironmentFile=/etc/vera/vera.env
 Environment=VERA_ROLE=worker
+# The API listens on 8081 on the same host; the worker serves only its health check.
+Environment=VERA_PORT=8082
 ExecStart=/opt/vera/bin/vera
 Restart=on-failure
 RestartSec=5

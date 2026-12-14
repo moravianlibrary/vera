@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
+# Exported, so java sees them also when this runs by hand rather than from the systemd units.
+set -a
 . /etc/vera/vera.env
+set +a
 export VERA_ROLE="${VERA_ROLE:-all}"
 set --
 if [ -n "${VERA_OTEL_ENDPOINT:-}" ]; then
