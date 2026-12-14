@@ -136,7 +136,7 @@
                 "interval": 1
               },
               "overlap": "skip",
-              "pauseReason": "Vypnuto při instalaci: první běh načte celý katalog, MZK01 asi 10 hodin. Obnovte, až budete připraveni."
+              "pauseReason": "Vypnuto při instalaci: první běh načte celý katalog MZK03. Obnovte, až budete připraveni."
             }
           ]
         }
