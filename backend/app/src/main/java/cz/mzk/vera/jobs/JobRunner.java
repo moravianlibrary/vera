@@ -3,6 +3,7 @@ package cz.mzk.vera.jobs;
 import static cz.mzk.vera.db.tables.Tables.JOBS;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.OffsetDateTime;
 import java.time.ZoneOffset;
@@ -10,12 +11,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 import cz.mzk.vera.telemetry.Telemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.context.Scope;
 import org.slf4j.MDC;
 import org.jooq.DSLContext;
 import org.jooq.impl.DSL;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -28,9 +32,14 @@ public class JobRunner {
     private final Clock clock;
     private final JsonMapper json;
     private final Map<String, JobKind<?>> kinds;
+    private final Jobs jobs;
+    private final Duration leaseRenewal;
     private final String claimedBy = UUID.randomUUID().toString();
 
-    public JobRunner(DSLContext dsl, Clock clock, JsonMapper json, List<JobKind<?>> kinds) {
+    public JobRunner(DSLContext dsl, Clock clock, JsonMapper json, Jobs jobs, List<JobKind<?>> kinds,
+            @Value("${vera.jobs.lease-renewal:PT30S}") Duration leaseRenewal) {
+        this.jobs = jobs;
+        this.leaseRenewal = leaseRenewal;
         this.dsl = dsl;
         this.clock = clock;
         this.json = json;
@@ -69,7 +78,7 @@ public class JobRunner {
         String previousJobKind = MDC.get("vera.job.kind");
         MDC.put("vera.job.kind", job.kind());
         try {
-            T found = kind.call(job);
+            T found = callLeased(kind, job);
             dsl.transaction(configuration -> {
                 kind.apply(DSL.using(configuration), job, found);
                 DSL.using(configuration).update(JOBS)
@@ -127,6 +136,24 @@ public class JobRunner {
             return new Job(row.getId(), row.getKind(), row.getDueAt().toInstant(),
                     json.readTree(row.getPayload().data()), row.getAttempt() + 1, row.getTraceParent());
         });
+    }
+
+    // A call can outlast the lease (a recheck of 200 documents takes minutes). The lease is renewed
+    // while it runs, so another worker does not claim the same job and repeat its work.
+    private <T> T callLeased(JobKind<T> kind, Job job) throws Exception {
+        var heartbeat = Executors.newSingleThreadScheduledExecutor(Thread.ofVirtual().factory());
+        heartbeat.scheduleAtFixedRate(() -> {
+            try {
+                jobs.extendLease(dsl, job, clock.instant());
+            } catch (RuntimeException ignored) {
+                // A database hiccup; the lease still has minutes left and the next tick tries again.
+            }
+        }, leaseRenewal.toMillis(), leaseRenewal.toMillis(), TimeUnit.MILLISECONDS);
+        try {
+            return kind.call(job);
+        } finally {
+            heartbeat.shutdownNow();
+        }
     }
 
     private void markFailed(JobKind<?> kind, Job job, String error) {

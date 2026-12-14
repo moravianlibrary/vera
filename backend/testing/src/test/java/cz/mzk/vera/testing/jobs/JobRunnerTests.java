@@ -46,7 +46,8 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 // B5. Claims are leased and isolated; call is outside the apply transaction.
-@SpringBootTest(classes = VeraTestingApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(classes = VeraTestingApplication.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "vera.jobs.lease-renewal=PT0.1S")
 @AutoConfigureRestTestClient
 @ActiveProfiles("test")
 @Testcontainers
@@ -175,6 +176,26 @@ class JobRunnerTests {
         }
         assertThat(probe.claimedIds).hasSize(1);
         assertThat(probe.applied.get()).isEqualTo(1);
+    }
+
+    @Test
+    void theRunnerRenewsTheLeaseOfALongCallItself() throws Exception {
+        probe.blockCall = true;
+        jobs.enqueue(dsl, "probe", clock.instant(), null);
+        try (var executor = Executors.newSingleThreadExecutor()) {
+            var first = executor.submit(runner::runDue);
+            assertThat(probe.callStarted.await(10, TimeUnit.SECONDS)).isTrue();
+            client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"advance\":{\"minutes\":4}} ").exchange().expectStatus().isOk();
+            Thread.sleep(500);
+            client.post().uri("/_engine/clock").contentType(MediaType.APPLICATION_JSON)
+                    .body("{\"advance\":{\"minutes\":2}} ").exchange().expectStatus().isOk();
+            assertThat(runner.runDue().ran()).isZero();
+            assertThat(probe.callCount.get()).isEqualTo(1);
+            probe.releaseCall.countDown();
+            assertThat(first.get(10, TimeUnit.SECONDS).ran()).isEqualTo(1);
+        }
+        assertThat(probe.claimedIds).hasSize(1);
     }
 
     @Test
