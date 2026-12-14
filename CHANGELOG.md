@@ -4,6 +4,22 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc12] - 2026-12-14
+
+### Added
+
+- A user guide in Czech and English (using VERA, administering it, VERA in a digitization line),
+  built with MkDocs for GitHub Pages (`make guide`, `make guide-pages`).
+- A NOTICE file; the README leads with what VERA does and links the guide.
+
+### Fixed
+
+- Starting a recheck of many documents takes about a second instead of a minute.
+- A cancelled recheck stops before its next document, not after the batch of 200.
+- A run whose work fails (a plugin unavailable, say) ends as failed with the reason, instead of
+  showing *Running* forever and keeping its schedule from starting again.
+- MZK03's catalog mirror schedule says what its first run reads.
+
 ## [1.0.0-rc11] - 2026-12-14
 
 ### Fixed

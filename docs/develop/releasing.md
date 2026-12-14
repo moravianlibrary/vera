@@ -33,9 +33,9 @@ Keep a second recipient or vault copy of the credentials. Never commit the `.p12
 5. Run `make release-signed`, then `make release-assets`.
 6. Log in to the MZK-internal registry with `docker login`, then run
    `make images-push REGISTRY=registry.gitlab.mzk.cz/osdd/vera`.
-7. In a checkout of the `gh-pages` branch, run `make chart-pages PAGES=<path>` and
-   `make maven-pages PAGES=<path>`, then review and sign a commit containing the chart, index and
-   Maven repository files. Helm users add `https://moravianlibrary.github.io/vera/charts` as the
+7. In a checkout of the `gh-pages` branch, run `make chart-pages PAGES=<path>`,
+   `make maven-pages PAGES=<path>` and `make guide-pages PAGES=<path>`, then review and sign a
+   commit containing the chart, index, Maven repository and user guide files. Helm users add `https://moravianlibrary.github.io/vera/charts` as the
    repository.
 8. Create the signed tag with `git tag -s vx.y.z -m "VERA x.y.z"`.
 9. Only then push the release branch, tag and `gh-pages`, and create the release with
