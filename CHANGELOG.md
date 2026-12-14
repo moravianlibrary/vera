@@ -7,8 +7,7 @@ All notable changes to this project are documented here.
 ## [1.0.0] - 2026-12-14
 
 The first release of the rewritten VERA. It replaces the earlier system (0.x, now on the `legacy`
-branch) with a new backend, a new client and a versioned plugin API; 0.x data is moved over by a
-one-time migration.
+branch) with a new backend, a new client and a versioned plugin API.
 
 ### Added
 
