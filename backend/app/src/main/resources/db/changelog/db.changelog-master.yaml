@@ -2,21 +2,3 @@ databaseChangeLog:
   - include:
       file: 0001-schema.sql
       relativeToChangelogFile: true
-  - include:
-      file: 0002-system-announcement.sql
-      relativeToChangelogFile: true
-  - include:
-      file: 0003-run-mirror-counts.sql
-      relativeToChangelogFile: true
-  - include:
-      file: 0004-iteration-defect-link.sql
-      relativeToChangelogFile: true
-  - include:
-      file: 0005-catalog-mirror-source.sql
-      relativeToChangelogFile: true
-  - include:
-      file: 0006-watchlist-baseline-complete.sql
-      relativeToChangelogFile: true
-  - include:
-      file: 0007-catalog-mirror-source-indexes.sql
-      relativeToChangelogFile: true

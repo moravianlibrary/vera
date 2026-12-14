@@ -437,6 +437,21 @@ CREATE TABLE user_settings (
 );
 COMMENT ON TABLE user_settings IS 'Account and settings follow the signed-in person across devices.';
 
+-- One system announcement at most, shown to everyone above every page and on the login page.
+CREATE TABLE system_announcement (
+  id integer NOT NULL,
+  texts jsonb NOT NULL,
+  severity text NOT NULL,
+  show_until timestamp with time zone,
+  set_by uuid NOT NULL,
+  set_at timestamp with time zone NOT NULL,
+  CONSTRAINT system_announcement_id_check CHECK ((id = 1)),
+  CONSTRAINT system_announcement_pkey PRIMARY KEY (id),
+  CONSTRAINT system_announcement_set_by_fkey FOREIGN KEY (set_by) REFERENCES users(id) DEFERRABLE INITIALLY DEFERRED,
+  CONSTRAINT system_announcement_severity_check CHECK ((severity = ANY (ARRAY['info'::text, 'warning'::text, 'outage'::text]))),
+  CONSTRAINT system_announcement_texts_check CHECK ((texts <> '{}'::jsonb))
+);
+
 -- plugins
 
 CREATE TABLE plugin_instances (
@@ -718,6 +733,8 @@ CREATE TABLE catalog_mirror (
   fetched_at timestamp with time zone NOT NULL,
   "position" integer NOT NULL,
   dropped_at timestamp with time zone,
+  source text COMPRESSION lz4,
+  source_format text,
   CONSTRAINT catalog_mirror_instance_id_fkey FOREIGN KEY (instance_id) REFERENCES plugin_instances(id) DEFERRABLE INITIALLY DEFERRED,
   CONSTRAINT catalog_mirror_pkey PRIMARY KEY (instance_id, catalog_id)
 );
@@ -873,6 +890,7 @@ CREATE TABLE watchlist_baselines (
   user_id uuid NOT NULL,
   watchlist_id uuid NOT NULL,
   filter_version integer NOT NULL,
+  baseline_complete boolean DEFAULT false NOT NULL,
   CONSTRAINT watchlist_baselines_pkey PRIMARY KEY (user_id, watchlist_id, filter_version),
   CONSTRAINT watchlist_baselines_user_id_fkey FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
   CONSTRAINT watchlist_baselines_watchlist_id_fkey FOREIGN KEY (watchlist_id) REFERENCES watchlists(id) ON DELETE CASCADE
@@ -950,6 +968,10 @@ CREATE TABLE runs (
   cancelled_by uuid,
   rerun_of uuid,
   number bigint DEFAULT nextval('public.run_numbers'::regclass) NOT NULL,
+  mirror_stored integer,
+  mirror_dropped integer,
+  CONSTRAINT runs_mirror_dropped_check CHECK ((mirror_dropped >= 0)),
+  CONSTRAINT runs_mirror_stored_check CHECK ((mirror_stored >= 0)),
   CONSTRAINT runs_done_count_check CHECK ((done_count >= 0)),
   CONSTRAINT runs_item_count_check CHECK ((item_count >= 0)),
   CONSTRAINT runs_state_check CHECK ((state = ANY (ARRAY['Running'::text, 'Done'::text, 'DoneWithErrors'::text, 'Failed'::text, 'Cancelled'::text, 'Skipped'::text]))),
@@ -1207,6 +1229,7 @@ CREATE TABLE iteration_defects (
   public_text jsonb NOT NULL,
   internal_text jsonb NOT NULL,
   first_seen_at timestamp with time zone NOT NULL,
+  link text,
   CONSTRAINT iteration_defects_iteration_id_fkey FOREIGN KEY (iteration_id) REFERENCES iterations(id) DEFERRABLE INITIALLY DEFERRED,
   CONSTRAINT iteration_defects_iteration_id_key_key UNIQUE (iteration_id, key),
   CONSTRAINT iteration_defects_pkey PRIMARY KEY (iteration_id, "position")
@@ -1333,6 +1356,8 @@ CREATE INDEX catalog_mirror_catalog_id_trgm ON catalog_mirror USING gin (catalog
 CREATE INDEX catalog_mirror_keys_lookup ON catalog_mirror_keys (kind, normalized);
 CREATE INDEX catalog_mirror_position ON catalog_mirror (instance_id, "position");
 CREATE INDEX catalog_mirror_title_trgm ON catalog_mirror USING gin (title gin_trgm_ops);
+CREATE INDEX catalog_mirror_with_source ON catalog_mirror (instance_id, catalog_id) WHERE source IS NOT NULL;
+CREATE INDEX catalog_mirror_without_source ON catalog_mirror (instance_id) WHERE source IS NULL;
 CREATE INDEX document_property_values_key_text ON document_property_values (key, text_value);
 CREATE INDEX documents_catalog_id_trgm ON documents USING gin (catalog_id gin_trgm_ops);
 CREATE UNIQUE INDEX documents_catalog_unit_key ON documents (catalog_id, unit_value) NULLS NOT DISTINCT;
@@ -1414,6 +1439,7 @@ CREATE INDEX watchlists_owner ON watchlists (owner_id, "position");
 --rollback DROP TABLE plugin_packages;
 --rollback DROP TABLE plugin_instances;
 --rollback DROP TABLE user_settings;
+--rollback DROP TABLE system_announcement;
 --rollback DROP TABLE user_mapped_roles;
 --rollback DROP TABLE user_identities;
 --rollback DROP TABLE user_hand_roles;
