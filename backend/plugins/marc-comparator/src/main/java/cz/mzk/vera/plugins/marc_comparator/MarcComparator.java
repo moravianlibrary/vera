@@ -36,13 +36,19 @@ public final class MarcComparator implements Validation, BatchPreparation {
             String token = token(context);
             CatalogKey key = catalogKey(input.record(), context);
             String recordId = key.base() + "-" + key.systemNumber();
-            JsonNode found = search(context, List.of(recordId), token).path("items");
-            if (found.isEmpty()) {
+            JsonNode record = recordIn(search(context, List.of(recordId), token), recordId);
+            if (record == null) {
                 JsonNode fetched = post(context, "/catalog-records/fetch",
                         Map.of("base", key.base(), "system_number", key.systemNumber()), token);
                 await(context, taskId(fetched), token);
+                // A fetch can finish without storing anything (a record the catalog no longer
+                // serves); there is then nothing to process or read.
+                record = recordIn(search(context, List.of(recordId), token), recordId);
+                if (record == null) {
+                    throw new PluginUnavailable("marc-comparator could not fetch " + recordId + " from the catalog.");
+                }
             }
-            if (found.isEmpty() || !found.get(0).hasNonNull("processed_at")) {
+            if (!record.hasNonNull("processed_at")) {
                 process(context, List.of(recordId), token);
             }
             JsonNode comparisons = get(context, "/catalog-records/" + path(key.base()) + "/"
@@ -115,9 +121,13 @@ public final class MarcComparator implements Validation, BatchPreparation {
                 }
                 JsonNode fetched = post(context, "/catalog-records/fetch-batch", Map.of("per_base", perBase), token);
                 await(context, taskId(fetched), token);
+                // Only what the fetch stored can be processed; a record it could not fetch is
+                // reported when its document is checked.
+                JsonNode stored = search(context, unknown, token).path("items");
+                if (stored.isArray()) for (JsonNode record : stored) records.put(record.path("id").asText(), record);
             }
-            List<String> unprocessed = ids.stream().filter(id -> !records.containsKey(id)
-                    || !records.get(id).hasNonNull("processed_at")).toList();
+            List<String> unprocessed = ids.stream().filter(id -> records.containsKey(id)
+                    && !records.get(id).hasNonNull("processed_at")).toList();
             if (!unprocessed.isEmpty()) process(context, unprocessed, token);
         } catch (PluginUnavailable unavailable) {
             throw unavailable;
@@ -126,6 +136,14 @@ public final class MarcComparator implements Validation, BatchPreparation {
         } finally {
             loginCookie.remove();
         }
+    }
+
+    private static JsonNode recordIn(JsonNode found, String recordId) {
+        JsonNode items = found.path("items");
+        if (items.isArray()) for (JsonNode item : items) {
+            if (recordId.equals(item.path("id").asText())) return item;
+        }
+        return null;
     }
 
     private String token(PluginContext context) {

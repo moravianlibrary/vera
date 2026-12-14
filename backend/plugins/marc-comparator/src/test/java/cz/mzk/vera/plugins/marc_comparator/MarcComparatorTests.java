@@ -156,10 +156,33 @@ class MarcComparatorTests {
     }
 
     @Test void fetchedRecordIsProcessedAfterItsFetchCompletes() {
-        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unknown");
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unknown>unprocessed");
         check(http, "1m");
         assertEquals(1, http.count("/catalog-records/fetch"));
         assertEquals(1, http.count("/catalog-records/process"));
+    }
+
+    @Test void aRecordTheFetchCouldNotStoreIsUnavailableAndNotProcessed() {
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unknown");
+        assertThrows(PluginUnavailable.class, () -> check(http, "1m"));
+        assertEquals(1, http.count("/catalog-records/fetch"));
+        assertEquals(0, http.count("/catalog-records/process"));
+    }
+
+    @Test void aFetchThatAlsoProcessedNeedsNoProcessing() {
+        FakeHttp http = new FakeHttp("good.json", "validations-valid.json", "unknown>processed");
+        check(http, "1m");
+        assertEquals(1, http.count("/catalog-records/fetch"));
+        assertEquals(0, http.count("/catalog-records/process"));
+    }
+
+    @Test void batchPreparationProcessesNothingWhenTheFetchStoredNothing() {
+        FakeHttp http = new FakeHttp("empty.json", "empty.json", "unknown");
+        new MarcComparator().prepare(context(http, Map.of("api_url", "https://comparator.example",
+                "email", "service@example.org", "wait", "1m", "poll", "1ms")),
+                new BatchPreparation.PrepareInput(List.of(new Document("one", "MZK01-000000001", null, "one", null, null))));
+        assertEquals(1, http.count("/catalog-records/fetch-batch"));
+        assertEquals(0, http.count("/catalog-records/process"));
     }
 
     @Test void knownUnprocessedRecordOnlyNeedsProcessing() {
@@ -170,14 +193,14 @@ class MarcComparatorTests {
     }
 
     @Test void batchPreparationFetchesUnknownAndProcessesUnprocessedTogether() {
-        FakeHttp http = new FakeHttp("empty.json", "empty.json", "batch");
+        FakeHttp http = new FakeHttp("empty.json", "empty.json", "batch>batch-fetched");
         MarcComparator plugin = new MarcComparator();
         plugin.prepare(context(http, Map.of("api_url", "https://comparator.example", "email", "service@example.org",
                 "wait", "1m", "poll", "1ms")), new BatchPreparation.PrepareInput(List.of(
                 new Document("one", "MZK01-000000001", null, "one", null, null),
                 new Document("two", "MZK01-000000002", null, "two", null, null),
                 new Document("three", "MZK01-000000003", null, "three", null, null))));
-        assertEquals(1, http.count("/catalog-records/search"));
+        assertEquals(2, http.count("/catalog-records/search"));
         assertEquals(1, http.count("/catalog-records/fetch-batch"));
         assertEquals(1, http.count("/catalog-records/process"));
         String processBody = new String(http.bodies.get("/catalog-records/process"), StandardCharsets.UTF_8);
@@ -193,7 +216,8 @@ class MarcComparatorTests {
         new MarcComparator().prepare(context(http, Map.of("api_url", "https://comparator.example",
                 "email", "service@example.org", "wait", "1m", "poll", "1ms")),
                 new BatchPreparation.PrepareInput(records));
-        assertEquals(2, http.count("/catalog-records/search"));
+        // Two pages before the fetch, and the same two again for what it stored.
+        assertEquals(4, http.count("/catalog-records/search"));
         assertEquals(100, JSON.readTree(http.searchBodies.get(0)).path("page_size").asInt());
         assertEquals(100, JSON.readTree(http.searchBodies.get(0)).path("filters").path("record_ids").size());
         assertEquals(1, JSON.readTree(http.searchBodies.get(1)).path("filters").path("record_ids").size());
@@ -256,8 +280,9 @@ class MarcComparatorTests {
         private int fetchPolls;
         private int taskCount;
         private boolean processing;
+        private boolean fetched;
 
-        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false, null, "unknown"); }
+        FakeHttp(String comparison, String validation) { this(comparison, validation, false, false, false, null, "unknown>unprocessed"); }
         FakeHttp(String comparison, String validation, String searchState) { this(comparison, validation, false, false, false, null, searchState); }
         FakeHttp(String comparison, String validation, byte[] responseOverride) { this(comparison, validation, false, false, false, responseOverride); }
         FakeHttp(String comparison, String validation, boolean failFetch) { this(comparison, validation, failFetch, false, false, null); }
@@ -269,7 +294,7 @@ class MarcComparatorTests {
         }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning,
                 byte[] responseOverride) {
-            this(comparison, validation, failFetch, refuseLogin, stayRunning, responseOverride, "unknown");
+            this(comparison, validation, failFetch, refuseLogin, stayRunning, responseOverride, "unknown>unprocessed");
         }
         FakeHttp(String comparison, String validation, boolean failFetch, boolean refuseLogin, boolean stayRunning,
                 byte[] responseOverride, String searchState) {
@@ -289,16 +314,21 @@ class MarcComparatorTests {
                     refuseLogin ? Map.of() : Map.of("set-cookie", List.of("access_token=test-token; HttpOnly")), fixture("login.json"));
             if (path.equals("/catalog-records/search")) {
                 searchBodies.add(request.body());
-                String fixture = switch (searchState) {
+                // "before>after": what a search answers before and after a fetch.
+                String state = searchState.contains(">")
+                        ? searchState.split(">", 2)[fetched ? 1 : 0] : searchState;
+                String fixture = switch (state) {
                     case "processed" -> "search-processed.json";
                     case "unprocessed" -> "search-unprocessed.json";
                     case "batch" -> "search-batch.json";
+                    case "batch-fetched" -> "search-batch-fetched.json";
                     default -> "search-unknown.json";
                 };
                 return new Response(200, Map.of(), fixture(fixture));
             }
             if (path.equals("/catalog-records/fetch") || path.equals("/catalog-records/fetch-batch")) {
                 bodies.put(path, request.body());
+                fetched = true;
                 return new Response(200, Map.of(), fixture("task.json"));
             }
             if (path.equals("/catalog-records/process")) { bodies.put(path, request.body()); processing = true; return new Response(200, Map.of(), fixture("task.json")); }
