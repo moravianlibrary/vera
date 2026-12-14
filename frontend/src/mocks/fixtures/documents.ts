@@ -5,6 +5,10 @@
 
 import type { Document } from "@vera/domain/entities";
 import { catalogAdapter, catalogTemplateUrl, withCatalogUrls } from "@/mocks/fixtures/catalog";
+import {
+  KRAMERIUS_REGISTRY_INSTANCE_NAME,
+  RDCZ_REGISTRY_INSTANCE_NAME,
+} from "@/mocks/fixtures/plugins";
 import { catalogPropertyValuesOf, documentPropertyValues } from "@/mocks/fixtures/properties";
 
 const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[] = [
@@ -36,7 +40,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -46,7 +50,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         error: null,
       },
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "Digitized",
         rawState: "Digitized",
         linkKind: "record",
@@ -78,7 +82,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -88,7 +92,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         error: null,
       },
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "Planned",
         rawState: "Planned",
         linkKind: "record",
@@ -127,7 +131,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -137,7 +141,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         error: null,
       },
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "Unmapped",
         rawState: "Revision",
         linkKind: "record",
@@ -166,7 +170,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -198,7 +202,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -208,7 +212,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         error: null,
       },
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "CheckFailed",
         rawState: null,
         linkKind: null,
@@ -237,7 +241,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -269,7 +273,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -301,7 +305,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -348,7 +352,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -411,7 +415,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -443,7 +447,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "InProgress",
         rawState: "InProgress",
         linkKind: "record",
@@ -475,7 +479,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -507,7 +511,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -539,7 +543,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -581,7 +585,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -613,7 +617,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -645,7 +649,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -677,7 +681,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -709,7 +713,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -741,7 +745,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -773,7 +777,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -805,7 +809,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -837,7 +841,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -869,7 +873,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -898,7 +902,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -927,7 +931,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -956,7 +960,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -985,7 +989,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1017,7 +1021,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1046,7 +1050,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1078,7 +1082,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1107,7 +1111,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1136,7 +1140,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1165,7 +1169,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1194,7 +1198,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1236,7 +1240,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1246,7 +1250,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
         error: null,
       },
       {
-        registry: "RDCZ",
+        registry: RDCZ_REGISTRY_INSTANCE_NAME,
         state: "Planned",
         rawState: "Planned",
         linkKind: "record",
@@ -1278,7 +1282,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1307,7 +1311,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1370,7 +1374,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1402,7 +1406,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1434,7 +1438,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         rawState: "published",
         linkKind: "content",
@@ -1466,7 +1470,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1498,7 +1502,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1530,7 +1534,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1575,7 +1579,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,
@@ -1607,7 +1611,7 @@ const catalogDocuments: readonly Omit<Document, "properties" | "catalogState">[]
     ],
     registryRecords: [
       {
-        registry: "Kramerius",
+        registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "NotFound",
         rawState: null,
         linkKind: null,

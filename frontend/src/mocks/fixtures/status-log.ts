@@ -1,5 +1,7 @@
 // The demo’s log converted to event codes; data is retained with each cause.
+
 import type { EventEntry } from "@vera/domain/events";
+import { KRAMERIUS_REGISTRY_INSTANCE_NAME } from "@/mocks/fixtures/plugins";
 
 const statusLogFixtures: readonly EventEntry[] = [
   {
@@ -261,7 +263,7 @@ const statusLogFixtures: readonly EventEntry[] = [
     },
     code: "iteration.copy_found",
     data: {
-      registry: "Kramerius",
+      registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
       state: "Published",
     },
   },

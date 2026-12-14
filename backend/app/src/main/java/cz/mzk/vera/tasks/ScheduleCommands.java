@@ -220,9 +220,22 @@ public class ScheduleCommands {
     }
 
     private Map<String, Object> cadence(JsonNode node) {
+        String every = node.path("every").asString();
+        List<String> fields = switch (every) {
+            case "minutes", "hours" -> List.of("every", "interval");
+            case "day" -> List.of("every", "at");
+            case "week" -> List.of("every", "weekday", "at");
+            case "month" -> List.of("every", "day", "at");
+            case "quarter" -> List.of("every", "at");
+            default -> List.of("every");
+        };
         Map<String, Object> result = new LinkedHashMap<>();
-        node.properties().forEach(entry -> result.put(
-                entry.getKey(), json.convertValue(entry.getValue(), Object.class)));
+        for (String field : fields) {
+            JsonNode value = node.get(field);
+            if (value != null) {
+                result.put(field, json.convertValue(value, Object.class));
+            }
+        }
         return result;
     }
 

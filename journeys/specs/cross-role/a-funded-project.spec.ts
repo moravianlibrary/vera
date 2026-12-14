@@ -267,7 +267,7 @@ journey("cross-role/a-funded-project (alternative)", ({ step, as, api, runJobs }
     const copy = staff.getByRole("button", {
       name: new RegExp(`${copyItem.value}.*${copyItem.unit}`),
     });
-    await expect(copy).toContainText("Read it in Kramerius");
+    await expect(copy).toContainText("Read it in MZK Kramerius");
   });
 
   step("4b", "reject with a reason", async () => {

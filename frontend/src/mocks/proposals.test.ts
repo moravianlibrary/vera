@@ -56,11 +56,11 @@ describe("proposal checks", () => {
     runProposalChecks();
     const checked = database.requests.find(({ id }) => id === request?.id);
     expect(checked?.existingCopies).toContainEqual(
-      expect.objectContaining({ source: "Kramerius", state: "Published" }),
+      expect.objectContaining({ source: "MZK Kramerius", state: "Published" }),
     );
     const document = database.documents.find(({ id }) => id === request?.documentId);
     expect(document?.registryRecords).toContainEqual(
-      expect.objectContaining({ registry: "Kramerius", state: "Published" }),
+      expect.objectContaining({ registry: "MZK Kramerius", state: "Published" }),
     );
   });
 
@@ -105,7 +105,7 @@ describe("proposal checks", () => {
     expect(reader.kind).toBe("new");
     if (reader.kind === "new") {
       expect(reader.preview.copies).toContainEqual(
-        expect.objectContaining({ source: "Kramerius" }),
+        expect.objectContaining({ source: "MZK Kramerius" }),
       );
       expect(reader.preview).not.toHaveProperty("restrictions");
     }

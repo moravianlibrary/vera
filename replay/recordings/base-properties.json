@@ -2664,7 +2664,7 @@
                 ],
                 "registryRecords": [
                   {
-                    "registry": "Kramerius",
+                    "registry": "MZK Kramerius",
                     "state": "Published",
                     "rawState": "published",
                     "linkKind": "content",
@@ -2674,7 +2674,7 @@
                     "error": null
                   },
                   {
-                    "registry": "RDCZ",
+                    "registry": "RDCZ production",
                     "state": "Digitized",
                     "rawState": "Digitized",
                     "linkKind": "record",
@@ -3014,7 +3014,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -3182,7 +3182,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -3192,7 +3192,7 @@
                       "error": null
                     },
                     {
-                      "registry": "RDCZ",
+                      "registry": "RDCZ production",
                       "state": "Unmapped",
                       "rawState": "Revision",
                       "linkKind": "record",
@@ -3671,7 +3671,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -3786,7 +3786,7 @@
                     "projectId": "00000006-0000-7000-8000-000000000001",
                     "existingCopies": [
                       {
-                        "source": "Kramerius",
+                        "source": "MZK Kramerius",
                         "state": "Published",
                         "link": "https://kramerius.mzk.cz/view/uuid:demo16",
                         "iterationId": null,
@@ -3837,7 +3837,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -3847,7 +3847,7 @@
                       "error": null
                     },
                     {
-                      "registry": "RDCZ",
+                      "registry": "RDCZ production",
                       "state": "Digitized",
                       "rawState": "Digitized",
                       "linkKind": "record",
@@ -4061,7 +4061,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4188,7 +4188,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4329,7 +4329,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4459,7 +4459,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4589,7 +4589,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4719,7 +4719,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -4863,7 +4863,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -5018,7 +5018,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -5117,7 +5117,7 @@
                     "projectId": null,
                     "existingCopies": [
                       {
-                        "source": "Kramerius",
+                        "source": "MZK Kramerius",
                         "state": "Published",
                         "link": "https://kramerius.mzk.cz/view/uuid:demo15",
                         "iterationId": null,
@@ -5157,7 +5157,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -5167,7 +5167,7 @@
                       "error": null
                     },
                     {
-                      "registry": "RDCZ",
+                      "registry": "RDCZ production",
                       "state": "CheckFailed",
                       "rawState": null,
                       "linkKind": null,
@@ -5453,7 +5453,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "RDCZ",
+                      "registry": "RDCZ production",
                       "state": "InProgress",
                       "rawState": "InProgress",
                       "linkKind": "record",
@@ -5607,7 +5607,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -5893,7 +5893,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6065,7 +6065,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6195,7 +6195,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6339,7 +6339,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6466,7 +6466,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6596,7 +6596,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6723,7 +6723,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6867,7 +6867,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -6994,7 +6994,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -7164,7 +7164,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -7294,7 +7294,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -7304,7 +7304,7 @@
                       "error": null
                     },
                     {
-                      "registry": "RDCZ",
+                      "registry": "RDCZ production",
                       "state": "Planned",
                       "rawState": "Planned",
                       "linkKind": "record",
@@ -7448,7 +7448,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "NotFound",
                       "rawState": null,
                       "linkKind": null,
@@ -7594,7 +7594,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -7730,7 +7730,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -7869,7 +7869,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8005,7 +8005,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8141,7 +8141,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8277,7 +8277,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8413,7 +8413,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8688,7 +8688,7 @@
                   ],
                   "registryRecords": [
                     {
-                      "registry": "Kramerius",
+                      "registry": "MZK Kramerius",
                       "state": "Published",
                       "rawState": "published",
                       "linkKind": "content",
@@ -8852,7 +8852,7 @@
                         "foundAfterApproval": false
                       },
                       {
-                        "source": "Kramerius",
+                        "source": "MZK Kramerius",
                         "state": "Published",
                         "link": "https://kramerius.mzk.cz/view/uuid:demo8",
                         "iterationId": null,

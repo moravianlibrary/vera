@@ -74,7 +74,9 @@ class IntentionCommands {
         if (draft.endsOn() != null && draft.endsOn().compareTo(draft.countsFrom()) < 0) {
             return ActResult.refused(422, "It cannot end before it starts counting", "invalid");
         }
-        ActResult refused = scopeRefusal(caller, draft);
+        ActResult refused = fundingRefusal(draft);
+        if (refused != null) return refused;
+        refused = scopeRefusal(caller, draft);
         if (refused != null) return refused;
         refused = nameRefusal(draft.name(), null);
         if (refused != null) return refused;
@@ -140,7 +142,9 @@ class IntentionCommands {
                     "Overall counts everything, with no target or end",
                     "intention.overall_has_no_target");
         }
-        ActResult refused = scopeRefusal(caller, draft);
+        ActResult refused = fundingRefusal(draft);
+        if (refused != null) return refused;
+        refused = scopeRefusal(caller, draft);
         if (refused != null) return refused;
         refused = nameRefusal(draft.name(), id);
         if (refused != null) return refused;
@@ -463,6 +467,16 @@ class IntentionCommands {
             result.put("mix", Map.of("id", mix.getId(), "name", mix.getName()));
         }
         return result;
+    }
+
+    private ActResult fundingRefusal(Draft draft) {
+        if ("project".equals(draft.fundingKind()) != (draft.projectId() != null)) {
+            return ActResult.refused(
+                    422,
+                    "Choose a project only when funding is project-based",
+                    "intention.funding");
+        }
+        return null;
     }
 
     private ActResult scopeRefusal(Caller caller, Draft draft) {

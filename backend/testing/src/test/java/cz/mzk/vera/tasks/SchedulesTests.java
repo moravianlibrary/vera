@@ -129,6 +129,12 @@ class SchedulesTests {
         assertThat(run.path("state").asString()).isEqualTo("Running");
         assertThat(scheduleRow(scheduleId).path("lastRun").path("id").asString()).isEqualTo(runId);
         assertThat(scheduleRow(scheduleId).path("lastRun").path("state").asString()).isEqualTo("Running");
+        String saved = put("/api/schedules/" + scheduleId,
+                "{\"names\":{\"cs\":\"RDCZ — aktualizace registru\",\"en\":\"RDCZ — registry refresh\"},"
+                        + "\"cadence\":{\"every\":\"hours\",\"interval\":6,\"ignored\":true},\"overlap\":\"skip\"}");
+        JsonNode savedSchedule = mapper.readTree(saved);
+        assertThat(savedSchedule.path("lastRun").path("id").asString()).isEqualTo(runId);
+        assertThat(savedSchedule.path("cadence").has("ignored")).isFalse();
 
         jdbc.update("UPDATE runs SET trigger=jsonb_build_object('kind','manual','from',"
                 + "jsonb_build_object('entry','schedules','path',?::text)) WHERE id=?",

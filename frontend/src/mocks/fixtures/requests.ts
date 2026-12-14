@@ -4,6 +4,7 @@
 // values became 09:00 UTC.
 
 import type { Request } from "@vera/domain/entities";
+import { KRAMERIUS_REGISTRY_INSTANCE_NAME } from "@/mocks/fixtures/plugins";
 
 export const requests: readonly Request[] = [
   {
@@ -169,7 +170,7 @@ export const requests: readonly Request[] = [
         foundAfterApproval: false,
       },
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo8",
         iterationId: null,
@@ -308,7 +309,7 @@ export const requests: readonly Request[] = [
     projectId: null,
     existingCopies: [
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo15",
         iterationId: null,
@@ -335,7 +336,7 @@ export const requests: readonly Request[] = [
     projectId: "00000006-0000-7000-8000-000000000001",
     existingCopies: [
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo16",
         iterationId: null,
@@ -896,7 +897,7 @@ export const requests: readonly Request[] = [
     projectId: "00000006-0000-7000-8000-000000000003",
     existingCopies: [
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo22",
         iterationId: null,
@@ -980,7 +981,7 @@ export const requests: readonly Request[] = [
     projectId: "00000006-0000-7000-8000-000000000001",
     existingCopies: [
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo27",
         iterationId: null,
@@ -1050,7 +1051,7 @@ export const requests: readonly Request[] = [
     projectId: "00000006-0000-7000-8000-000000000008",
     existingCopies: [
       {
-        source: "Kramerius",
+        source: KRAMERIUS_REGISTRY_INSTANCE_NAME,
         state: "Published",
         link: "https://kramerius.mzk.cz/view/uuid:demo30",
         iterationId: null,

@@ -19,6 +19,7 @@ public class FakeIngest {
     private volatile Map<String, JsonNode> ingest = Map.of();
     private volatile Map<String, List<String>> repairs = Map.of();
     private volatile Map<String, String> registryImplementations = Map.of();
+    private volatile Map<String, String> registryInstanceNames = Map.of();
     private volatile Map<String, JsonNode> registryAnswers = Map.of();
     private volatile Map<String, Long> instanceTimeouts = Map.of();
 
@@ -43,13 +44,17 @@ public class FakeIngest {
             }
         }
         Map<String, String> nextRegistries = new LinkedHashMap<>();
+        Map<String, String> nextRegistryInstanceNames = new LinkedHashMap<>();
         for (JsonNode instance : seed.path("collections").path("pluginInstances")) {
             String implementationName = nextRegistryImplementations.get(instance.path("implementationId").asString());
             if (implementationName != null) {
-                nextRegistries.put(instance.path("id").asString(), implementationName);
+                String instanceId = instance.path("id").asString();
+                nextRegistries.put(instanceId, implementationName);
+                nextRegistryInstanceNames.put(instanceId, instance.path("name").asString());
             }
         }
         registryImplementations = Map.copyOf(nextRegistries);
+        registryInstanceNames = Map.copyOf(nextRegistryInstanceNames);
         Map<String, JsonNode> nextRegistryAnswers = new LinkedHashMap<>();
         seed.path("fakes").path("registryAnswers").properties().forEach(entry ->
                 nextRegistryAnswers.put(entry.getKey(), entry.getValue().deepCopy()));
@@ -247,7 +252,8 @@ public class FakeIngest {
         }
         String name = implementation.endsWith("Registry")
                 ? implementation.substring(0, implementation.length() - "Registry".length()) : implementation;
-        return name.equalsIgnoreCase(registry);
+        return name.equalsIgnoreCase(registry)
+                || registry.equalsIgnoreCase(registryInstanceNames.get(instanceId));
     }
 
     // A held document and a seeded registry answer are keyed by the record and its unit, if any.

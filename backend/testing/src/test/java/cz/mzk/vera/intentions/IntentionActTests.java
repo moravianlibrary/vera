@@ -152,6 +152,19 @@ class IntentionActTests {
     }
 
     @Test
+    void rejectsFundingProjectIdsThatDoNotMatchTheFundingKind() {
+        String draft = "{\"name\":\"Invalid funding\",\"description\":\"\","
+                + "\"funding\":{\"kind\":\"none\",\"projectId\":\"00000006-0000-7000-8000-000000000001\"},"
+                + "\"scopeCategoryId\":null,\"countsFrom\":\"2026-06-25\",\"endsOn\":null,"
+                + "\"targetPages\":null,\"mix\":{\"kind\":\"none\"}}";
+        client.post().uri("/api/intentions")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000002"))
+                .contentType(MediaType.APPLICATION_JSON).body(draft)
+                .exchange().expectStatus().isEqualTo(422).expectBody()
+                .jsonPath("$.code").isEqualTo("intention.funding");
+    }
+
+    @Test
     void everyIntentionActAndRepeatActNeedsASession() {
         String draft =
                 "{\"name\":\"No session\",\"description\":\"\",\"funding\":{\"kind\":\"any\"},"

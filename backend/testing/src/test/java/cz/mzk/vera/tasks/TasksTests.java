@@ -132,6 +132,8 @@ class TasksTests {
         JsonNode runningLog = running.path("log");
         assertThat(runningLog.get(runningLog.size() - 1).path("text").asString()).isEqualTo("… running");
         JsonNode finished = get("/api/tasks/00000013-0000-7000-8000-000000009905", "00000001-0000-7000-8000-000000000003");
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM run_targets WHERE run_id='00000013-0000-7000-8000-000000009905'", Integer.class))
+                .isEqualTo(9);
         assertThat(finished.path("errors").size()).isEqualTo(3);
         JsonNode finishedLog = finished.path("log");
         assertThat(finishedLog.get(finishedLog.size() - 1).path("text").asString())

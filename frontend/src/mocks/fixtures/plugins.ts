@@ -18,6 +18,9 @@ import seedBase from "../../../../seeds/base.json";
 
 export type { StoredPluginImplementation, StoredPluginInstance } from "@vera/domain/plugin-store";
 
+export const KRAMERIUS_REGISTRY_INSTANCE_NAME = "MZK Kramerius";
+export const RDCZ_REGISTRY_INSTANCE_NAME = "RDCZ production";
+
 import pluginAlephOaiCatalogAdapter from "../../../../backend/plugins/aleph-oai-catalog-adapter/src/main/resources/META-INF/vera-plugin.json";
 import pluginCsvExport from "../../../../backend/plugins/csv-export/src/main/resources/META-INF/vera-plugin.json";
 import pluginEntryLink from "../../../../backend/plugins/entry-link/src/main/resources/META-INF/vera-plugin.json";

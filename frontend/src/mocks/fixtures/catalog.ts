@@ -7,6 +7,7 @@ import type { RegistryAnswer } from "@vera/contract/queries/proposals";
 import type { CatalogBase } from "@vera/contract/queries/ways-in";
 import type { CatalogRecord } from "@vera/domain/catalog";
 import type { Document } from "@vera/domain/entities";
+import { KRAMERIUS_REGISTRY_INSTANCE_NAME } from "@/mocks/fixtures/plugins";
 
 // The catalog each Aleph the mock knows stands for: the base its record IDs start with, and where
 // a person finds a record in it.
@@ -139,7 +140,7 @@ export const catalogRecords: readonly CatalogRecord[] = [
 export const registryAnswers: Readonly<Record<string, readonly RegistryAnswer[]>> = {
   "MZK01-001277001|1939": [
     {
-      registry: "Kramerius",
+      registry: KRAMERIUS_REGISTRY_INSTANCE_NAME,
       state: "Published",
       link: "https://kramerius.mzk.cz/view/uuid:demo-new-volume",
     },

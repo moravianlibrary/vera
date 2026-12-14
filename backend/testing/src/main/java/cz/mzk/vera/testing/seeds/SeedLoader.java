@@ -11,6 +11,8 @@ import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 import static cz.mzk.vera.db.tables.Tables.RUNS;
 import static cz.mzk.vera.db.tables.Tables.RUN_ERRORS;
 import static cz.mzk.vera.db.tables.Tables.RUN_ITEMS;
+import static cz.mzk.vera.db.tables.Tables.RUN_TARGETS;
+import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 import static cz.mzk.vera.db.tables.Tables.RUN_LOG;
 import static cz.mzk.vera.db.tables.Tables.SCHEDULES;
 import static cz.mzk.vera.db.tables.Tables.HOOKS;
@@ -400,6 +402,21 @@ public class SeedLoader {
         }
         if (added != remaining) {
             throw new IllegalStateException("Seeded run item list is incomplete for " + string(run, "id"));
+        }
+        // A seeded run's items are also its targets, so the items CSV (read from the targets) lists them.
+        int targetPosition = 0;
+        for (var item : target.select(RUN_ITEMS.ITERATION_ID).from(RUN_ITEMS)
+                .where(RUN_ITEMS.RUN_ID.eq(string(run, "id")))
+                .orderBy(RUN_ITEMS.POSITION).fetch()) {
+            String iterationId = item.get(RUN_ITEMS.ITERATION_ID);
+            String documentId = target.select(ITERATIONS.DOCUMENT_ID).from(ITERATIONS)
+                    .where(ITERATIONS.ID.eq(iterationId)).fetchOne(ITERATIONS.DOCUMENT_ID);
+            target.insertInto(RUN_TARGETS)
+                    .set(RUN_TARGETS.RUN_ID, string(run, "id"))
+                    .set(RUN_TARGETS.POSITION, targetPosition++)
+                    .set(RUN_TARGETS.DOCUMENT_ID, documentId)
+                    .set(RUN_TARGETS.ITERATION_ID, iterationId)
+                    .execute();
         }
         Instant started = Instant.parse(string(run, "startedAt"));
         Instant ended = run.path("ending").isNull() ? seedAt
