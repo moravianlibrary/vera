@@ -54,6 +54,8 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
 import org.jooq.Result;
@@ -274,7 +276,7 @@ public class IterationReviewCommands {
             applyCatalogReading(documentId, item.reading());
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
-            int gone = current.iteration().defects().size() - result.defects().size();
+            int gone = goneCount(current.iteration().defects(), result.defects());
             applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, null)),
@@ -348,7 +350,7 @@ public class IterationReviewCommands {
         refreshCatalogReading(documentId, preferMirror);
         IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                 IterationChecks.Run.RECHECK);
-        int gone = current.iteration().defects().size() - result.defects().size();
+        int gone = goneCount(current.iteration().defects(), result.defects());
         RecheckAnswer answer = applyRecheck(caller, current, result, EventCode.ITERATION_RECHECKED,
                 Map.of("by", caller == null ? "run" : "act", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, caller)),
@@ -370,7 +372,7 @@ public class IterationReviewCommands {
             refreshCatalogReading(documentId);
             IterationChecks.CheckResult result = checks.run(current.iteration(), current.document(),
                     IterationChecks.Run.RECHECK);
-            int gone = current.iteration().defects().size() - result.defects().size();
+            int gone = goneCount(current.iteration().defects(), result.defects());
             applyRecheck(null, current, result, EventCode.ITERATION_RECHECKED,
                     Map.of("by", "catalog_change", "found", result.defects().size(), "gone", gone,
                             "changed", catalogChanges(before, null)),
@@ -712,6 +714,13 @@ public class IterationReviewCommands {
                 value.categoryId(), value.projectId(), Progress.valueOf(progress), value.restriction(),
                 value.restrictionOverride(),
                 value.cancellation(), value.defects(), value.verdicts(), value.links());
+    }
+
+    // The defects a recheck no longer finds. Not the difference in counts: a recheck can find new
+    // defects as well as lose old ones, and a negative count is refused by the event's schema.
+    public static int goneCount(List<Defect> before, List<Defect> after) {
+        Set<String> still = after.stream().map(Defect::key).collect(Collectors.toSet());
+        return (int) before.stream().filter(defect -> !still.contains(defect.key())).count();
     }
 
     private Iteration withDefects(Iteration value, List<Defect> defects) {
