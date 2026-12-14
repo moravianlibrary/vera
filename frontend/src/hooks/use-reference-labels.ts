@@ -9,6 +9,7 @@ import {
   noProjectFundingFilterValue,
 } from "@vera/domain/intentions";
 import { can } from "@vera/domain/permissions";
+import type { PluginKind } from "@vera/domain/plugins";
 import { useTranslation } from "react-i18next";
 import { listMixes } from "@/api/mix-catalog";
 import { categoryLabelOf } from "@/components/classification-fields";
@@ -30,8 +31,12 @@ export const referenceKinds = [
   "batches",
   "requestCustodies",
   "pluginInstances",
+  // The instances a defect can name: validations, and catalogs for a record gone or replaced.
+  "defectInstances",
 ] as const;
 export type ReferenceKind = (typeof referenceKinds)[number];
+
+const defectKinds: readonly PluginKind[] = ["Validation", "CatalogAdapter"];
 
 export type LabelOf = (id: string) => string;
 
@@ -51,7 +56,9 @@ export function useReferenceLabels(
   const { data: categories = [] } = useCategoriesQuery(isNeeded("categories"));
   const { data: batches = [] } = useBatchesQuery(isNeeded("batches"));
   const { data: custodies = [] } = useRequestCustodiesQuery(isNeeded("requestCustodies"));
-  const { data: instances = [] } = usePluginInstancesQuery(isNeeded("pluginInstances"));
+  const { data: instances = [] } = usePluginInstancesQuery({
+    isEnabled: kinds.includes("pluginInstances") || kinds.includes("defectInstances"),
+  });
 
   const nameOf =
     (records: readonly { id: string; name: string }[]): LabelOf =>
@@ -74,6 +81,7 @@ export function useReferenceLabels(
     },
     requestCustodies: nameOf(custodies),
     pluginInstances: nameOf(instances),
+    defectInstances: nameOf(instances),
   };
 }
 
@@ -95,7 +103,9 @@ export function useReferenceValues(
   const { data: categories = [] } = useCategoriesQuery(isNeeded("categories"));
   const { data: batches = [] } = useBatchesQuery(isNeeded("batches"));
   const { data: custodies = [] } = useRequestCustodiesQuery(isNeeded("requestCustodies"));
-  const { data: instances = [] } = usePluginInstancesQuery(isNeeded("pluginInstances"));
+  const { data: instances = [] } = usePluginInstancesQuery({
+    isEnabled: kinds.includes("pluginInstances") || kinds.includes("defectInstances"),
+  });
   const idsOf = (records: readonly { id: string }[]) => records.map((record) => record.id);
 
   return {
@@ -106,5 +116,6 @@ export function useReferenceValues(
     batches: idsOf(batches),
     requestCustodies: idsOf(custodies),
     pluginInstances: idsOf(instances),
+    defectInstances: idsOf(instances.filter((instance) => defectKinds.includes(instance.kind))),
   };
 }

@@ -59,7 +59,7 @@ export const validationsView: ViewDefinition<ValidationQuery, ValidationGrouping
     {
       key: "instances",
       label: "validations:filter.defect",
-      field: { kind: "reference", reference: "pluginInstances" },
+      field: { kind: "reference", reference: "defectInstances" },
     },
     {
       key: "priorities",
