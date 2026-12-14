@@ -294,6 +294,20 @@ class TasksTests {
     }
 
     @Test
+    void registryRunUpdatesTheStateTheListsFilterOn() throws Exception {
+        String runId = startAgain("Registry");
+        jdbc.update("UPDATE document_states SET existing_copy_state='CheckFailed' WHERE document_id IN "
+                + "(SELECT document_id FROM run_targets WHERE run_id=?)", runId);
+        client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
+        finishRun(runId);
+        Integer stale = jdbc.queryForObject("SELECT count(*) FROM document_states WHERE existing_copy_state='CheckFailed' "
+                + "AND document_id IN (SELECT document_id FROM run_targets WHERE run_id=?)", Integer.class, runId);
+        Integer targets = jdbc.queryForObject("SELECT count(DISTINCT document_id) FROM run_targets WHERE run_id=?",
+                Integer.class, runId);
+        assertThat(stale).isLessThan(targets);
+    }
+
+    @Test
     void validationRunStoresDefects() throws Exception {
         String runId = startAgain("Validation");
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();

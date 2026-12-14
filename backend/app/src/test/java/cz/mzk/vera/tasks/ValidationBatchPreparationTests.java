@@ -81,7 +81,8 @@ class ValidationBatchPreparationTests {
         PluginAnswerWrites writes = mock(PluginAnswerWrites.class);
         when(calls.call(anyString(), eq(Validation.class), eq("check"), any()))
                 .thenReturn(new PluginOutcome.Answered<>(new ValidationCheckAnswer(List.of())));
-        CheckRunKind kind = new CheckRunKind(dsl, calls, writes, mock(tools.jackson.databind.json.JsonMapper.class));
+        CheckRunKind kind = new CheckRunKind(dsl, calls, writes, mock(tools.jackson.databind.json.JsonMapper.class),
+                mock(cz.mzk.vera.documents.DocumentStates.class));
         List<RunKind.Target> targets = List.of(
                 new RunKind.Target(0, "one", null, null, "MZK01-1", "One", null, null),
                 new RunKind.Target(1, "two", null, null, "MZK01-2", "Two", null, null));

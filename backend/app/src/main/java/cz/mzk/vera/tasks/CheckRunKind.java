@@ -7,6 +7,7 @@ import static cz.mzk.vera.db.tables.Tables.ITERATION_LINKS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_INSTANCES;
 
+import cz.mzk.vera.documents.DocumentStates;
 import cz.mzk.vera.documents.PluginAnswerWrites;
 import cz.mzk.vera.plugin.propertysource.PropertySource;
 import cz.mzk.vera.plugin.propertysource.ValuesAnswer;
@@ -38,9 +39,12 @@ public class CheckRunKind implements RunKind {
     private final DSLContext dsl;
     private final PluginCalls calls;
     private final PluginAnswerWrites answerWrites;
+    private final DocumentStates states;
     private final JsonMapper json;
 
-    public CheckRunKind(DSLContext dsl, PluginCalls calls, PluginAnswerWrites answerWrites, JsonMapper json) {
+    public CheckRunKind(DSLContext dsl, PluginCalls calls, PluginAnswerWrites answerWrites, JsonMapper json,
+            DocumentStates states) {
+        this.states = states;
         this.dsl = dsl;
         this.calls = calls;
         this.answerWrites = answerWrites;
@@ -69,6 +73,9 @@ public class CheckRunKind implements RunKind {
         for (TargetAnswer answer : call.answers()) {
             if (!answer.unavailable() && answer.error() == null) {
                 changes += writeAnswer(tx, context, answer);
+                // The lists filter on each document's derived state (existing copy, review, forbidden),
+                // and an answer can change it even when it writes nothing (a copy or a defect gone).
+                states.recompute(tx, answer.target().documentId());
             }
         }
         return new Applied(changes, 0, 0, false, false, false, List.of(), "/documents");
