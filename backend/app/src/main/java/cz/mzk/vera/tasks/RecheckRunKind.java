@@ -10,9 +10,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class RecheckRunKind implements RunKind {
     private final IterationReviewCommands review;
+    private final Runs runs;
 
-    public RecheckRunKind(IterationReviewCommands review) {
+    public RecheckRunKind(IterationReviewCommands review, Runs runs) {
         this.review = review;
+        this.runs = runs;
     }
 
     @Override
@@ -24,6 +26,8 @@ public class RecheckRunKind implements RunKind {
     public Call call(Context context) {
         List<TargetAnswer> answers = new ArrayList<>();
         for (Target target : context.targets()) {
+            // A cancelled run stops between documents, not only between chunks of 200.
+            if (runs.isCancelled(context.runId())) break;
             try {
                 review.recheckFromRun(target.iterationId());
                 answers.add(new TargetAnswer(target, null, null, false));

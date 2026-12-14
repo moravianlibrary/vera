@@ -186,6 +186,7 @@ class JobRunnerTests {
                 .extracting(record -> record.get(JOBS.STATE), record -> record.get(JOBS.ERROR))
                 .containsExactly("failed", "call broke");
         assertThat(probe.applied.get()).isZero();
+        assertThat(probe.failedWith).isEqualTo("call broke");
     }
 
     @Test
@@ -232,6 +233,7 @@ class JobRunnerTests {
         volatile boolean awaitTwoCalls;
         volatile boolean blockCall;
         volatile Job runningJob;
+        volatile String failedWith;
         volatile CountDownLatch callStarted = new CountDownLatch(1);
         volatile CountDownLatch releaseCall = new CountDownLatch(1);
         volatile CountDownLatch twoCalls = new CountDownLatch(2);
@@ -266,6 +268,11 @@ class JobRunnerTests {
         }
 
         @Override
+        public void failed(DSLContext dsl, Job job, String error) {
+            failedWith = error;
+        }
+
+        @Override
         public void apply(DSLContext tx, Job job, Void found) {
             tx.update(USERS).set(USERS.NAME, "changed").where(USERS.ID.eq("00000001-0000-7000-8000-000000000001")).execute();
             applied.incrementAndGet();
@@ -275,6 +282,7 @@ class JobRunnerTests {
         }
 
         void reset() {
+            failedWith = null;
             applied.set(0);
             callCount.set(0);
             claimedIds.clear();

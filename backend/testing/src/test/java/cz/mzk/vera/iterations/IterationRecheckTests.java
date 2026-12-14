@@ -8,6 +8,7 @@ import static cz.mzk.vera.db.tables.Tables.DOCUMENT_PROPERTY_SOURCES;
 import static cz.mzk.vera.db.tables.Tables.EVENTS;
 import static cz.mzk.vera.db.tables.Tables.CATALOG_MIRROR;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
+import static cz.mzk.vera.db.tables.Tables.RUN_TARGETS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_CURSORS;
 import static cz.mzk.vera.db.tables.Tables.PLUGIN_IMPLEMENTATIONS;
 import static cz.mzk.vera.db.tables.Tables.ITERATION_PROPERTY_SOURCES;
@@ -29,6 +30,7 @@ import java.util.Map;
 import java.util.Set;
 import org.jooq.DSLContext;
 import org.jooq.JSONB;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
@@ -58,8 +60,11 @@ class IterationRecheckTests {
     @Autowired private RestTestClient client;
     @Autowired private TemplateResetService reset;
     @Autowired private DSLContext dsl;
+    @Autowired private JdbcTemplate jdbc;
     @Autowired private JsonMapper json;
     @Autowired private IterationAccess access;
+    @Autowired private cz.mzk.vera.tasks.RecheckRunKind recheckRunKind;
+    @Autowired private cz.mzk.vera.tasks.PluginRunJob pluginRunJob;
     @Autowired private FakeRecords fakeRecords;
     @Autowired private PluginInstances pluginInstances;
 
@@ -203,6 +208,44 @@ class IterationRecheckTests {
     }
 
     @Test
+    void bulkRecheckStartsTenThousandTargetsInSeconds() {
+        reset.reset("l67-recheck", true);
+        String userId = "00000001-0000-7000-8000-000000000003";
+        String categoryId = dsl.select(ITERATIONS.CATEGORY_ID).from(ITERATIONS)
+                .where(ITERATIONS.DOCUMENT_ID.eq("00000016-0000-7000-8000-000000000001"))
+                .orderBy(ITERATIONS.ATTEMPT.desc()).fetchAny(ITERATIONS.CATEGORY_ID);
+        String requestId = dsl.select(cz.mzk.vera.db.tables.Tables.REQUESTS.ID)
+                .from(cz.mzk.vera.db.tables.Tables.REQUESTS).fetchAnyInto(String.class);
+        jdbc.update("INSERT INTO documents (id, catalog_id, title, type) "
+                + "SELECT ('40000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "'L179-' || n, 'L179 document ' || n, 'Monograph' FROM generate_series(1, 10000) n");
+        jdbc.update("INSERT INTO iterations (id, document_id, attempt, request_id, category_id, priority, progress) "
+                + "SELECT ('50000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('40000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, 1, ?::uuid, ?::uuid, "
+                + "'Normal', 'Ready' FROM generate_series(1, 10000) n", requestId, categoryId);
+        jdbc.update("INSERT INTO document_states (document_id, current_iteration_id, existing_copy_state) "
+                + "SELECT ('40000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, "
+                + "('50000000-0000-7000-8000-' || lpad(n::text, 12, '0'))::uuid, 'None' "
+                + "FROM generate_series(1, 10000) n");
+        List<String> ids = jdbc.queryForList("SELECT id::text FROM documents WHERE catalog_id LIKE 'L179-%' ORDER BY id", String.class);
+        long start = System.nanoTime();
+        var started = client.post().uri("/api/documents/recheck-run").header("Cookie", session(userId))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", ids, "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        long elapsedMillis = (System.nanoTime() - start) / 1_000_000;
+        System.out.println("L179 bulk recheck start: 10000 documents in " + elapsedMillis + " ms");
+        assertThat(started.path("count").asInt()).isEqualTo(10000);
+        assertThat(started.path("skipped").asInt()).isZero();
+        String runId = started.path("runId").asString();
+        assertThat(dsl.selectCount().from(RUN_TARGETS).where(RUN_TARGETS.RUN_ID.eq(runId)).fetchOne(0, int.class))
+                .isEqualTo(10000);
+        assertThat(dsl.select(RUN_TARGETS.POSITION).from(RUN_TARGETS).where(RUN_TARGETS.RUN_ID.eq(runId))
+                .orderBy(RUN_TARGETS.POSITION).fetch(RUN_TARGETS.POSITION))
+                .containsExactlyElementsOf(java.util.stream.IntStream.range(0, 10000).boxed().toList());
+    }
+
+    @Test
     void bulkRecheckUsesCompleteMirrorsFallsBackForPartialMirrorsAndSkipsOutOfReach() {
         reset.reset("l67-recheck", true);
         Caller caller = new Caller("00000001-0000-7000-8000-000000000008", null, null);
@@ -267,6 +310,17 @@ class IterationRecheckTests {
         assertThat(started.path("count").asInt()).isEqualTo(2);
         assertThat(started.path("skipped").asInt()).isEqualTo(1);
         String runId = started.path("runId").asString();
+        var targetRows = dsl.select(RUN_TARGETS.DOCUMENT_ID, RUN_TARGETS.ITERATION_ID, RUN_TARGETS.POSITION)
+                .from(RUN_TARGETS).where(RUN_TARGETS.RUN_ID.eq(runId)).orderBy(RUN_TARGETS.POSITION).fetch();
+        assertThat(targetRows).extracting(row -> row.get(RUN_TARGETS.DOCUMENT_ID))
+                .containsExactlyElementsOf(List.of(full, partial).stream()
+                        .sorted(java.util.Comparator.comparing(MirrorTarget::documentId))
+                        .map(MirrorTarget::documentId).toList());
+        assertThat(targetRows).extracting(row -> row.get(RUN_TARGETS.ITERATION_ID))
+                .containsExactlyElementsOf(List.of(full, partial).stream()
+                        .sorted(java.util.Comparator.comparing(MirrorTarget::documentId))
+                        .map(MirrorTarget::iterationId).toList());
+        assertThat(targetRows).extracting(row -> row.get(RUN_TARGETS.POSITION)).containsExactly(0, 1);
         client.post().uri("/_engine/jobs/run").exchange().expectStatus().isOk();
         var run = client.get().uri("/api/tasks/" + runId).header("Cookie", cookie)
                 .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
@@ -283,6 +337,77 @@ class IterationRecheckTests {
         assertThat(dsl.fetchExists(dsl.selectOne().from(EVENTS)
                 .where(EVENTS.SUBJECT_ID.eq(outOfReach.iterationId()))
                 .and(EVENTS.CODE.eq("iteration.rechecked")))).isFalse();
+    }
+
+    @Test
+    void aRunWhoseJobFailsFailsWithTheError() {
+        reset.reset("l67-recheck", true);
+        var started = client.post().uri("/api/documents/recheck-run")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", List.of("00000016-0000-7000-8000-000000000001"), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        String runId = started.path("runId").asString();
+
+        pluginRunJob.failed(dsl, new cz.mzk.vera.jobs.Job(1, "plugin.run", java.time.Instant.now(),
+                json.createObjectNode().put("runId", runId).put("offset", 0), 1, null),
+                "Validation MarcComparator is unavailable");
+
+        var run = dsl.selectFrom(cz.mzk.vera.db.tables.Tables.RUNS)
+                .where(cz.mzk.vera.db.tables.Tables.RUNS.ID.eq(runId)).fetchOne();
+        assertThat(run.getState()).isEqualTo("Failed");
+        assertThat(run.getFailure()).isEqualTo("Validation MarcComparator is unavailable");
+    }
+
+    @Test
+    void aCancelledRecheckRunStopsBeforeTheNextDocument() {
+        reset.reset("l67-recheck", true);
+        String documentId = "00000016-0000-7000-8000-000000000001";
+        var started = client.post().uri("/api/documents/recheck-run")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", List.of(documentId), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        String runId = started.path("runId").asString();
+        String iterationId = dsl.select(RUN_TARGETS.ITERATION_ID).from(RUN_TARGETS)
+                .where(RUN_TARGETS.RUN_ID.eq(runId)).fetchOne(RUN_TARGETS.ITERATION_ID);
+        dsl.update(cz.mzk.vera.db.tables.Tables.RUNS).set(cz.mzk.vera.db.tables.Tables.RUNS.STATE, "Cancelled")
+                .where(cz.mzk.vera.db.tables.Tables.RUNS.ID.eq(runId)).execute();
+
+        var target = new cz.mzk.vera.tasks.RunKind.Target(0, documentId, null, iterationId, null, null, null, null);
+        var call = recheckRunKind.call(new cz.mzk.vera.tasks.RunKind.Context(runId, 0, null, null, "recheck",
+                "recheck", null, List.of(target), List.of()));
+
+        assertThat(call.answers()).isEmpty();
+        assertThat(dsl.fetchExists(dsl.selectFrom(EVENTS).where(EVENTS.SUBJECT_ID.eq(iterationId))
+                .and(EVENTS.CODE.eq("iteration.rechecked")))).isFalse();
+    }
+
+    @Test
+    void bulkRecheckTargetsOnlyTheLatestAttempt() {
+        reset.reset("l67-recheck", true);
+        String documentId = "00000016-0000-7000-8000-000000000001";
+        String oldIterationId = dsl.select(ITERATIONS.ID).from(ITERATIONS)
+                .where(ITERATIONS.DOCUMENT_ID.eq(documentId)).orderBy(ITERATIONS.ATTEMPT.desc())
+                .fetchAny(ITERATIONS.ID);
+        String latestIterationId = "60000000-0000-7000-8000-000000000001";
+        jdbc.update("INSERT INTO iterations (id, document_id, attempt, request_id, category_id, priority, progress) "
+                + "SELECT ?::uuid, document_id, attempt + 1, request_id, category_id, priority, progress "
+                + "FROM iterations WHERE id=?::uuid", latestIterationId, oldIterationId);
+        dsl.update(cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES)
+                .set(cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES.CURRENT_ITERATION_ID, latestIterationId)
+                .where(cz.mzk.vera.db.tables.Tables.DOCUMENT_STATES.DOCUMENT_ID.eq(documentId)).execute();
+
+        var started = client.post().uri("/api/documents/recheck-run")
+                .header("Cookie", session("00000001-0000-7000-8000-000000000003"))
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("ids", List.of(documentId), "query", ""))
+                .exchange().expectStatus().isOk().expectBody(JsonNode.class).returnResult().getResponseBody();
+        assertThat(started.path("count").asInt()).isEqualTo(1);
+        String runId = started.path("runId").asString();
+        assertThat(dsl.select(RUN_TARGETS.ITERATION_ID).from(RUN_TARGETS)
+                .where(RUN_TARGETS.RUN_ID.eq(runId)).fetch(RUN_TARGETS.ITERATION_ID))
+                .containsExactly(latestIterationId);
     }
 
     @Test

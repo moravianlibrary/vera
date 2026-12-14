@@ -89,24 +89,8 @@ public class Runs {
                 .set(RUNS.CHANGES, JSONB.valueOf("[]"))
                 .set(RUNS.RERUN_OF, rerunOf)
                 .execute();
-        int position = 0;
-        for (RunSets.Target target : targets) {
-            dsl.insertInto(RUN_TARGETS)
-                    .set(RUN_TARGETS.RUN_ID, id)
-                    .set(RUN_TARGETS.POSITION, position++)
-                    .set(RUN_TARGETS.DOCUMENT_ID, target.documentId())
-                    .set(RUN_TARGETS.ITERATION_ID, target.iterationId())
-                    .execute();
-        }
-        position = 0;
-        for (RunSets.PlacementTarget target : placementTargets) {
-            dsl.insertInto(RUN_TARGETS)
-                    .set(RUN_TARGETS.RUN_ID, id)
-                    .set(RUN_TARGETS.POSITION, position++)
-                    .set(RUN_TARGETS.DOCUMENT_ID, target.documentId())
-                    .set(RUN_TARGETS.REQUEST_ID, target.requestId())
-                    .execute();
-        }
+        insertTargets(id, targets);
+        insertPlacementTargets(id, placementTargets);
         String triggerWords;
         if ("schedule".equals(trigger.get("kind"))) {
             triggerWords = "schedule " + trigger.get("scheduleId");
@@ -129,6 +113,32 @@ public class Runs {
         payload.put("offset", 0);
         jobs.enqueue(dsl, "plugin.run", clock.instant(), payload);
         return id;
+    }
+
+    private void insertTargets(String runId, List<RunSets.Target> targets) {
+        for (int start = 0; start < targets.size(); start += 1000) {
+            int end = Math.min(start + 1000, targets.size());
+            var insert = dsl.insertInto(RUN_TARGETS, RUN_TARGETS.RUN_ID, RUN_TARGETS.POSITION,
+                    RUN_TARGETS.DOCUMENT_ID, RUN_TARGETS.ITERATION_ID);
+            for (int index = start; index < end; index++) {
+                RunSets.Target target = targets.get(index);
+                insert = insert.values(runId, index, target.documentId(), target.iterationId());
+            }
+            insert.execute();
+        }
+    }
+
+    private void insertPlacementTargets(String runId, List<RunSets.PlacementTarget> targets) {
+        for (int start = 0; start < targets.size(); start += 1000) {
+            int end = Math.min(start + 1000, targets.size());
+            var insert = dsl.insertInto(RUN_TARGETS, RUN_TARGETS.RUN_ID, RUN_TARGETS.POSITION,
+                    RUN_TARGETS.DOCUMENT_ID, RUN_TARGETS.REQUEST_ID);
+            for (int index = start; index < end; index++) {
+                RunSets.PlacementTarget target = targets.get(index);
+                insert = insert.values(runId, index, target.documentId(), target.requestId());
+            }
+            insert.execute();
+        }
     }
 
     public boolean isCancelled(String runId) {

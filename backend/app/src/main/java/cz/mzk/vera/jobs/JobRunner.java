@@ -48,15 +48,15 @@ public class JobRunner {
             if (job == null) {
                 return new RunReport(ran, failed);
             }
+            JobKind<?> kind = kinds.get(job.kind());
             try {
-                JobKind<?> kind = kinds.get(job.kind());
                 if (kind == null) {
                     throw new IllegalStateException("No handler for jobs of kind " + job.kind());
                 }
                 runOne(kind, job);
                 ran++;
             } catch (Exception exception) {
-                markFailed(job.id(), messageOf(exception));
+                markFailed(kind, job, messageOf(exception));
                 failed++;
             }
         }
@@ -129,7 +129,14 @@ public class JobRunner {
         });
     }
 
-    private void markFailed(long id, String error) {
+    private void markFailed(JobKind<?> kind, Job job, String error) {
+        dsl.transaction(configuration -> {
+            markFailed(DSL.using(configuration), job.id(), error);
+            if (kind != null) kind.failed(DSL.using(configuration), job, error);
+        });
+    }
+
+    private void markFailed(DSLContext dsl, long id, String error) {
         dsl.update(JOBS)
                 .set(JOBS.STATE, "failed")
                 .set(JOBS.RAN_AT, clock.instant().atOffset(ZoneOffset.UTC))

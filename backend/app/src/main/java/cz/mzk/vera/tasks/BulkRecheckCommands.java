@@ -1,9 +1,9 @@
 package cz.mzk.vera.tasks;
 
-import static cz.mzk.vera.db.tables.Tables.DOCUMENTS;
 import static cz.mzk.vera.db.tables.Tables.ITERATIONS;
 
 import cz.mzk.vera.access.ActResult;
+import cz.mzk.vera.db.tables.tables.records.IterationsRecord;
 import cz.mzk.vera.documents.DocumentQueries;
 import cz.mzk.vera.iterations.IterationAccess;
 import cz.mzk.vera.iterations.IterationCodes;
@@ -12,6 +12,8 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -34,7 +36,8 @@ public class BulkRecheckCommands {
 
     @Transactional
     public ActResult start(Caller caller, JsonNode body) {
-        if (!access.mayActAnywhere(caller, IterationCodes.RECHECK)) {
+        IterationAccess.Context accessContext = access.context(caller);
+        if (!accessContext.mayActAnywhere(IterationCodes.RECHECK)) {
             return ActResult.refused(403, "You may not recheck iterations", null);
         }
         List<String> requested = new ArrayList<>();
@@ -52,17 +55,22 @@ public class BulkRecheckCommands {
             var selected = new LinkedHashSet<>(requested);
             matches = matches.stream().filter(selected::contains).toList();
         }
-        var rows = dsl.select(ITERATIONS.ID, ITERATIONS.DOCUMENT_ID).from(ITERATIONS)
-                .join(DOCUMENTS).on(DOCUMENTS.ID.eq(ITERATIONS.DOCUMENT_ID))
-                .where(DOCUMENTS.ID.in(matches)).orderBy(DOCUMENTS.ID, ITERATIONS.ATTEMPT.desc()).fetch();
+        // The latest attempt of each document is its current one; only that one can be rechecked.
+        List<IterationsRecord> iterations = matches.isEmpty() ? List.of()
+                : dsl.select(ITERATIONS.fields()).distinctOn(ITERATIONS.DOCUMENT_ID).from(ITERATIONS)
+                        .where(ITERATIONS.DOCUMENT_ID.in(matches))
+                        .orderBy(ITERATIONS.DOCUMENT_ID, ITERATIONS.ATTEMPT.desc()).fetchInto(ITERATIONS);
+        Set<String> currentIds = iterations.stream().map(IterationsRecord::getId).collect(Collectors.toSet());
+        var accessResults = access.actionableIterations(accessContext, iterations,
+                IterationCodes.RECHECK, currentIds);
         List<RunSets.Target> targets = new ArrayList<>();
         var seen = new LinkedHashSet<String>();
         int skipped = 0;
-        for (var row : rows) {
+        for (var row : iterations) {
             String documentId = row.get(ITERATIONS.DOCUMENT_ID);
             if (!seen.add(documentId)) continue;
             String iterationId = row.get(ITERATIONS.ID);
-            IterationAccess.Result allowed = access.actionableIteration(caller, iterationId, IterationCodes.RECHECK);
+            IterationAccess.Result allowed = accessResults.get(iterationId);
             if (allowed.refusal() != null) {
                 skipped++;
             } else {

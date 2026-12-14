@@ -12,6 +12,9 @@ import cz.mzk.vera.documents.DocumentQueries;
 import cz.mzk.vera.session.Caller;
 import cz.mzk.vera.session.HeldAccessQueries;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 import org.jooq.DSLContext;
 import org.springframework.stereotype.Component;
 
@@ -29,34 +32,64 @@ public class IterationAccess {
     }
 
     public Result actionableIteration(Caller caller, String iterationId, String permission) {
-        if (documents.audienceOf(caller.userId()) != Audience.STAFF) {
-            return Result.refused(ActResult.refused(404, "No such iteration", null));
-        }
         var iteration = dsl.selectFrom(ITERATIONS).where(ITERATIONS.ID.eq(iterationId)).fetchOne();
         if (iteration == null) {
             return Result.refused(ActResult.refused(404, "No such iteration", null));
         }
-        List<Category> categories = dsl.select(CATEGORIES.ID, CATEGORIES.PARENT_ID).from(CATEGORIES)
-                .fetch(row -> new Category(row.get(CATEGORIES.ID), row.get(CATEGORIES.PARENT_ID)));
-        var scope = Iterations.scopeOfIteration(categories, iteration.getCategoryId());
-        var held = heldAccess.scopesHeldBy(caller.userId());
         boolean current = !dsl.fetchExists(dsl.selectOne().from(ITERATIONS)
                 .where(ITERATIONS.DOCUMENT_ID.eq(iteration.getDocumentId())
                         .and(ITERATIONS.ATTEMPT.gt(iteration.getAttempt()))));
-        if (!current) {
-            return Result.refused(ActResult.refused(409,
-                    "A later attempt has replaced this one", IterationCodes.NOT_CURRENT));
+        return actionableIterations(context(caller), List.of(iteration), permission,
+                current ? Set.of(iterationId) : Set.of()).get(iterationId);
+    }
+
+    public Map<String, Result> actionableIterations(Caller caller, List<IterationsRecord> iterations,
+            String permission, Set<String> currentIterationIds) {
+        return actionableIterations(context(caller), iterations, permission, currentIterationIds);
+    }
+
+    public Map<String, Result> actionableIterations(Context context, List<IterationsRecord> iterations,
+            String permission, Set<String> currentIterationIds) {
+        Map<String, Result> results = new LinkedHashMap<>();
+        if (context.audience() != Audience.STAFF) {
+            iterations.forEach(iteration -> results.put(iteration.getId(),
+                    Result.refused(ActResult.refused(404, "No such iteration", null))));
+            return results;
         }
-        if (!held.reachesIteration(permission, scope.categoryPathIds())) {
-            return Result.refused(ActResult.refused(403,
-                    "This is outside what you may change", IterationCodes.OUTSIDE_CUSTODY));
+        for (var iteration : iterations) {
+            var scope = Iterations.scopeOfIteration(context.categories(), iteration.getCategoryId());
+            boolean current = currentIterationIds.contains(iteration.getId());
+            if (!current) {
+                results.put(iteration.getId(), Result.refused(ActResult.refused(409,
+                        "A later attempt has replaced this one", IterationCodes.NOT_CURRENT)));
+            } else if (!context.held().reachesIteration(permission, scope.categoryPathIds())) {
+                results.put(iteration.getId(), Result.refused(ActResult.refused(403,
+                        "This is outside what you may change", IterationCodes.OUTSIDE_CUSTODY)));
+            } else {
+                results.put(iteration.getId(), Result.found(new Actionable(iteration, context.categories())));
+            }
         }
-        return Result.found(new Actionable(iteration, categories));
+        return results;
     }
 
     public boolean mayActAnywhere(Caller caller, String permission) {
-        return documents.audienceOf(caller.userId()) == Audience.STAFF
-                && heldAccess.scopesHeldBy(caller.userId()).hasPermission(permission);
+        return context(caller).mayActAnywhere(permission);
+    }
+
+    public Context context(Caller caller) {
+        Audience audience = documents.audienceOf(caller.userId());
+        if (audience != Audience.STAFF) return new Context(audience, null, List.of());
+        var held = heldAccess.scopesHeldBy(caller.userId());
+        List<Category> categories = dsl.select(CATEGORIES.ID, CATEGORIES.PARENT_ID).from(CATEGORIES)
+                .fetch(row -> new Category(row.get(CATEGORIES.ID), row.get(CATEGORIES.PARENT_ID)));
+        return new Context(audience, held, categories);
+    }
+
+    public record Context(Audience audience, HeldAccessQueries.HeldScopes held,
+            List<Category> categories) {
+        public boolean mayActAnywhere(String permission) {
+            return audience == Audience.STAFF && held.hasPermission(permission);
+        }
     }
 
     public record Actionable(IterationsRecord iteration, List<Category> categories) {}

@@ -9,4 +9,7 @@ public interface JobKind<T> {
     T call(Job job) throws Exception;
 
     void apply(DSLContext dsl, Job job, T found) throws Exception;
+
+    // A job that threw is marked failed; a kind that owns more state than the job (a run) closes it here.
+    default void failed(DSLContext dsl, Job job, String error) { }
 }

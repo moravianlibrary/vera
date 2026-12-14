@@ -217,6 +217,15 @@ public class PluginRunJob implements JobKind<PluginRunJob.Chunk> {
         }
     }
 
+    // A chunk that threw leaves no job to carry the run on: the run fails with the error, rather than
+    // staying Running (and keeping its schedule from firing again).
+    @Override
+    public void failed(DSLContext tx, Job job, String error) {
+        String runId = job.payload().path("runId").asString();
+        boolean running = tx.fetchExists(tx.selectFrom(RUNS).where(RUNS.ID.eq(runId)).and(RUNS.STATE.eq("Running")));
+        if (running) finishFailed(tx, runId, clock.instant().atOffset(ZoneOffset.UTC), error);
+    }
+
     private void applyChunk(DSLContext tx, Job job, Chunk chunk) {
         Record run = tx.selectFrom(RUNS).where(RUNS.ID.eq(chunk.runId())).fetchOne();
         if (run == null || !"Running".equals(run.get(RUNS.STATE)) || chunk.stale()) {
