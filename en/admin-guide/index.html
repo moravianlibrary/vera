@@ -1,0 +1,4351 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User and operations guide for VERA">
+      
+      
+        <meta name="author" content="Moravian Library in Brno">
+      
+      
+        <link rel="canonical" href="https://moravianlibrary.github.io/vera/en/admin-guide/">
+      
+      
+        <link rel="prev" href="../user-guide/">
+      
+      
+        <link rel="next" href="../digitization-line/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Administration - VERA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vera-100-administrator-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="VERA" class="md-header__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VERA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Administration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na tmavý režim"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Přepnout na tmavý režim" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na světlý režim"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Přepnout na světlý režim" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../admin-guide/" hreflang="cs" class="md-select__link">
+              Česky
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="VERA" class="md-nav__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VERA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    User guide
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Administration
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Administration
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Before you start
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Before you start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 The first login
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-a-new-vera-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 What a new VERA contains
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-your-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Your pages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 The language
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-setting-vera-up-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Setting VERA up, in order
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-access-users-roles-groups-and-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Access: users, roles, groups and custody
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Access: users, roles, groups and custody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-user-management-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 The User management page
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Roles
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-shipped-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      The shipped roles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Scopes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-shipped-role-grants" class="md-nav__link">
+    <span class="md-ellipsis">
+      What each shipped role grants
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-or-editing-a-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating or editing a role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-a-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deleting a role
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Users
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Users">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-people-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      How people appear
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-role-is-held" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a role is held
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#giving-roles-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      Giving roles and groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-local-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating a local account
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linking-a-second-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      Linking a second login
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suspending-and-restoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suspending and restoring
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-request-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Request custody
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-category-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Category custody
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-logins" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Logins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Logins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-local-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Local accounts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-openid-connect-keycloak-google-azure-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 OpenID Connect (Keycloak, Google, Azure AD…)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-default-role-and-mappings" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Default role and mappings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-disabling-a-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Disabling a login
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Plugins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kinds-implementations-and-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Kinds, implementations and instances
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-plugins-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 The Plugins page
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-creating-and-configuring-an-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Creating and configuring an instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-enabling-disabling-deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Enabling, disabling, deleting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-running-an-instance-and-resetting-a-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Running an instance and resetting a mirror
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-new-plugin-versions-and-signed-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 New plugin versions and signed packages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-the-shipped-plugins-and-their-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 The shipped plugins and their configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 The shipped plugins and their configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alephoaicatalogadapter-catalog-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      AlephOaiCatalogAdapter — Catalog adapter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriusregistry-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusRegistry — Registry
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rdcz-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      RDCZ — Registry
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marccomparator-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      MarcComparator — Validation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqrestriction-restriction" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqRestriction — Restriction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqcustody-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqCustody — Custody
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuslink-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusLink — Link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuspublicationdetector-publication-detector" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusPublicationDetector — Publication detector
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materialtype-classifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      MaterialType — Classifier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shelfmarktosize-property-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      ShelfMarkToSize — Property source
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prioritythenmix-list-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      PriorityThenMix — List generator
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smtpmailer-delivery-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      SmtpMailer — Delivery channel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mailtomessage-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      MailtoMessage — Message
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entrylink-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      EntryLink — Input
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#csvexport-xlsxexport-export-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      CsvExport, XlsxExport — Export profile
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-catalog-categories-and-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Catalog, categories and properties
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Catalog, categories and properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 The catalog
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Categories
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Properties
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validations-and-their-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validations and their rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-hooks-and-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Hooks and notifications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Hooks and notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-what-a-hook-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 What a hook is
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-creating-a-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Creating a hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-looking-after-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Looking after hooks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-notification-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Notification settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-system-announcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 System announcement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tasks-and-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Tasks and schedules
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Tasks and schedules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Tasks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Schedules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-audit-trail-and-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Audit trail and observability
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digitization-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Digitization line
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-before-you-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Before you start
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Before you start">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-the-first-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 The first login
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-what-a-new-vera-contains" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 What a new VERA contains
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-your-pages" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Your pages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 The language
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-setting-vera-up-in-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Setting VERA up, in order
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-access-users-roles-groups-and-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Access: users, roles, groups and custody
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Access: users, roles, groups and custody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-user-management-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 The User management page
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Roles
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Roles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-shipped-roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      The shipped roles
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Scopes
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-shipped-role-grants" class="md-nav__link">
+    <span class="md-ellipsis">
+      What each shipped role grants
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-or-editing-a-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating or editing a role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-a-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deleting a role
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Users
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Users">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-people-appear" class="md-nav__link">
+    <span class="md-ellipsis">
+      How people appear
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-a-role-is-held" class="md-nav__link">
+    <span class="md-ellipsis">
+      How a role is held
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#giving-roles-and-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      Giving roles and groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-a-local-account" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating a local account
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#linking-a-second-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      Linking a second login
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#suspending-and-restoring" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suspending and restoring
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Groups
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-request-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Request custody
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-category-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Category custody
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-logins" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Logins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Logins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-local-accounts" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Local accounts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-openid-connect-keycloak-google-azure-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 OpenID Connect (Keycloak, Google, Azure AD…)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-default-role-and-mappings" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Default role and mappings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-disabling-a-login" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Disabling a login
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Plugins
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Plugins">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-kinds-implementations-and-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Kinds, implementations and instances
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-the-plugins-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 The Plugins page
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-creating-and-configuring-an-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Creating and configuring an instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-enabling-disabling-deleting" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Enabling, disabling, deleting
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-running-an-instance-and-resetting-a-mirror" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Running an instance and resetting a mirror
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-new-plugin-versions-and-signed-packages" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 New plugin versions and signed packages
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-the-shipped-plugins-and-their-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 The shipped plugins and their configuration
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 The shipped plugins and their configuration">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alephoaicatalogadapter-catalog-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      AlephOaiCatalogAdapter — Catalog adapter
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriusregistry-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusRegistry — Registry
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rdcz-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      RDCZ — Registry
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marccomparator-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      MarcComparator — Validation
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqrestriction-restriction" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqRestriction — Restriction
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqcustody-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqCustody — Custody
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuslink-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusLink — Link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuspublicationdetector-publication-detector" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusPublicationDetector — Publication detector
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materialtype-classifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      MaterialType — Classifier
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shelfmarktosize-property-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      ShelfMarkToSize — Property source
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prioritythenmix-list-generator" class="md-nav__link">
+    <span class="md-ellipsis">
+      PriorityThenMix — List generator
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smtpmailer-delivery-channel" class="md-nav__link">
+    <span class="md-ellipsis">
+      SmtpMailer — Delivery channel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mailtomessage-message" class="md-nav__link">
+    <span class="md-ellipsis">
+      MailtoMessage — Message
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entrylink-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      EntryLink — Input
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#csvexport-xlsxexport-export-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      CsvExport, XlsxExport — Export profile
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-catalog-categories-and-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Catalog, categories and properties
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Catalog, categories and properties">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-the-catalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 The catalog
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-categories" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Categories
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-properties" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Properties
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validations-and-their-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validations and their rules
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-hooks-and-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Hooks and notifications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Hooks and notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-what-a-hook-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 What a hook is
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-creating-a-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Creating a hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-looking-after-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Looking after hooks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-notification-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Notification settings
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-system-announcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 System announcement
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-tasks-and-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Tasks and schedules
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Tasks and schedules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Tasks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-schedules" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Schedules
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-audit-trail-and-observability" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Audit trail and observability
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Troubleshooting
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vera-100-administrator-guide">VERA 1.0.0 — Administrator guide<a class="headerlink" href="#vera-100-administrator-guide" title="Permanent link">&para;</a></h1>
+<p>VERA decides what the Moravian Library digitizes next and keeps track of why. Readers, staff and
+projects propose documents from the catalog, curators decide on the proposals, planners turn the
+approved work into digitization lists for the scanners, and VERA follows each document until it is
+published in Kramerius.</p>
+<p>This guide is for the person who runs and configures VERA <strong>inside the application</strong>: the holder
+of the <em>admin</em> role. It goes task by task: who may do what, how people log in, which plugins
+connect VERA to the catalog, the registries and the mail server, how notifications are sent, and
+what runs in the background.</p>
+<p>Installing VERA on servers (Helm, Docker Compose, bare metal), backups, upgrades and the
+deployment secrets are not covered here. They are in
+<a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md">INSTALLATION.md</a> and in the
+separate installation manual.</p>
+<p>Labels in <em>italics</em> are the labels VERA shows on screen in English. If you use VERA in Czech, see
+the Czech version of this guide.</p>
+<hr />
+<h2 id="1-before-you-start">1. Before you start<a class="headerlink" href="#1-before-you-start" title="Permanent link">&para;</a></h2>
+<h3 id="11-the-first-login">1.1 The first login<a class="headerlink" href="#11-the-first-login" title="Permanent link">&para;</a></h3>
+<p>The first administrator is created when VERA is installed on an empty database, from the email and
+password given at installation (see <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#7-the-first-login">INSTALLATION.md, chapter 7</a>). The account is a local account
+and holds the role <em>admin</em>.</p>
+<ol>
+<li>Open VERA's address. The login page <em>Log in to VERA</em> appears.</li>
+<li>Under <em>Log in with a VERA account</em>, enter the first administrator's email as <em>Username</em> and the
+   password, and choose <em>Log in</em>.</li>
+<li>VERA opens your first page in the sidebar.</li>
+</ol>
+<p><img alt="The login page with the language choice and the local account form" src="../images/login-page.png" />
+<em>The login page: one entry per enabled login, and the Language choice.</em></p>
+<p>If you see <em>No access yet</em>, the account holds no role; if the login is refused with <em>This account
+is suspended</em>, somebody suspended it (see <a href="#10-troubleshooting">Troubleshooting</a>).</p>
+<p>Somebody must always be able to manage access: VERA refuses any change that would leave nobody
+holding the permission <code>access.manage</code> (by editing or deleting a role, or by changing someone's
+roles). Give a second person the <em>admin</em> role early, so the library does not depend on one account.</p>
+<h3 id="12-what-a-new-vera-contains">1.2 What a new VERA contains<a class="headerlink" href="#12-what-a-new-vera-contains" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Plugins</em></td>
+<td>every shipped plugin implementation, and these instances: <em>Local accounts</em> (enabled, sign-up off), <em>Mail server</em> (disabled), <em>Mail</em> (disabled), and two export profiles, <em>For scanning</em> (CSV) and <em>Overview</em> (XLSX), both enabled</td>
+</tr>
+<tr>
+<td><em>User management</em></td>
+<td>you, the six shipped roles and the <em>Fallback</em> request custody</td>
+</tr>
+<tr>
+<td><em>Tasks</em></td>
+<td>run retention of 90 days, failed and cancelled runs 365 days</td>
+</tr>
+<tr>
+<td><em>System watchlists</em></td>
+<td>13 watchlists for the roles, such as <em>Awaiting a decision</em> (Requests), <em>Current</em> (Digitization Lists), <em>My finished tasks</em> and <em>Failed in the last 7 days</em> (Tasks); the user guide lists them all in section 14</td>
+</tr>
+<tr>
+<td><em>Intentions</em></td>
+<td>the <em>Overall</em> intention (<em>Celkový výstup</em>): counts all work, with no target and no end</td>
+</tr>
+<tr>
+<td><em>Properties</em></td>
+<td>the predefined <em>Page count</em>, <em>Material type</em>, <em>Shelf mark</em> and <em>Title</em></td>
+</tr>
+<tr>
+<td>elsewhere</td>
+<td>no categories, projects, documents or schedules</td>
+</tr>
+</tbody>
+</table>
+<p>The MZK installation seed adds catalog instances with their mirror schedules paused; the generic
+installation seed does not add catalogs.</p>
+<h3 id="13-your-pages">1.3 Your pages<a class="headerlink" href="#13-your-pages" title="Permanent link">&para;</a></h3>
+<p>The sidebar is one flat list. With the <em>admin</em> role you see every entry. The pages this guide uses
+are in bold.</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>My Documents</em></td>
+<td>what you asked for yourself</td>
+</tr>
+<tr>
+<td><em>Documents</em></td>
+<td>approved work, in staff detail; also failed additions, grouped by batch</td>
+</tr>
+<tr>
+<td><em>Requests</em></td>
+<td>proposals waiting for a decision, and declined ones</td>
+</tr>
+<tr>
+<td><em>Validations</em></td>
+<td>documents held by defects or restrictions</td>
+</tr>
+<tr>
+<td><em>Digitization Lists</em>, <em>Projects</em>, <em>Intentions</em>, <em>Category mixes</em></td>
+<td>planning</td>
+</tr>
+<tr>
+<td><strong>Categories</strong></td>
+<td>the category tree and category custody</td>
+</tr>
+<tr>
+<td><strong>Tasks</strong></td>
+<td>every background run</td>
+</tr>
+<tr>
+<td><strong>Schedules</strong></td>
+<td>what runs by itself</td>
+</tr>
+<tr>
+<td><strong>User management</strong></td>
+<td>users, roles, groups, request custody, ways in</td>
+</tr>
+<tr>
+<td><strong>Plugins</strong></td>
+<td>plugin implementations and instances</td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td>the properties of documents and attempts</td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>messages sent out when something happens</td>
+</tr>
+<tr>
+<td><strong>System watchlists</strong></td>
+<td>shared saved filters and who sees them</td>
+</tr>
+<tr>
+<td><strong>System announcement</strong></td>
+<td>a strip for everyone above every page and on the login page</td>
+</tr>
+</tbody>
+</table>
+<p>The user menu at the foot of the sidebar holds your name, <em>Preferences</em> (<em>Watchlists</em>,
+<em>Notifications</em>, <em>Display</em>, <em>Account</em>), the appearance choice and <em>Sign out</em>. While one of your
+runs is going, the sidebar foot shows it (<em>Tasks running</em>); selecting it opens the run.</p>
+<p>A person who opens a page their roles do not include sees <em>You cannot open …</em>. Actions a person may
+not use are not shown at all, rather than shown disabled. When you check what someone sees, look at
+their roles, not at your own screen.</p>
+<h3 id="14-the-language">1.4 The language<a class="headerlink" href="#14-the-language" title="Permanent link">&para;</a></h3>
+<p>VERA speaks Czech and English.
+- On the login page, <em>Language</em> switches the language before logging in. The choice replaces the
+  one the person had.
+- After logging in, each person changes it in <em>Preferences → Display → Language</em>. The language
+  belongs to the person and follows them to any browser.
+- Names that people give records are kept in both languages: roles, request custodies, plugin
+  instances, categories, properties, schedules, watchlists. An editor shows the name in the language
+  in use; <em>Add Czech name</em> / <em>Add English name</em> adds the other. A record shows its name in the
+  viewer's language, otherwise in English.</p>
+<p>Fill both languages when you name something that other people see, such as a role description or
+the login button text.</p>
+<h3 id="15-setting-vera-up-in-order">1.5 Setting VERA up, in order<a class="headerlink" href="#15-setting-vera-up-in-order" title="Permanent link">&para;</a></h3>
+<p>Each step needs the one before it. The detail is in the chapters that follow.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Where</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Mail server</td>
+<td><em>Plugins</em> → <em>Mail server</em></td>
+<td><a href="#smtpmailer-delivery-channel">4.7</a></td>
+</tr>
+<tr>
+<td>2. Logins: local accounts, your library's OpenID Connect</td>
+<td><em>Plugins</em></td>
+<td><a href="#3-logins">3</a></td>
+</tr>
+<tr>
+<td>3. Catalog adapters and their mirror schedules</td>
+<td><em>Plugins</em>, <em>Schedules</em></td>
+<td><a href="#51-the-catalog">5.1</a></td>
+</tr>
+<tr>
+<td>4. Registries (Kramerius) and validation (MARC comparator)</td>
+<td><em>Plugins</em>, <em>Schedules</em></td>
+<td><a href="#6-validations-and-their-rules">6</a></td>
+</tr>
+<tr>
+<td>5. Category tree and category custody</td>
+<td><em>Categories</em></td>
+<td><a href="#52-categories">5.2</a></td>
+</tr>
+<tr>
+<td>6. Groups, request custodies, Custody rules, Fallback members</td>
+<td><em>User management</em>, <em>Plugins</em></td>
+<td><a href="#24-groups">2.4</a>, <a href="#25-request-custody">2.5</a></td>
+</tr>
+<tr>
+<td>7. Classifier and properties</td>
+<td><em>Plugins</em>, <em>Properties</em></td>
+<td><a href="#53-properties">5.3</a></td>
+</tr>
+<tr>
+<td>8. List generator</td>
+<td><em>Plugins</em></td>
+<td><a href="#prioritythenmix-list-generator">4.7</a></td>
+</tr>
+<tr>
+<td>9. Message, hooks, entry links</td>
+<td><em>Plugins</em>, <em>Hooks</em></td>
+<td><a href="#7-hooks-and-notifications">7</a></td>
+</tr>
+<tr>
+<td>10. People and their roles</td>
+<td><em>User management</em></td>
+<td><a href="#23-users">2.3</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-access-users-roles-groups-and-custody">2. Access: users, roles, groups and custody<a class="headerlink" href="#2-access-users-roles-groups-and-custody" title="Permanent link">&para;</a></h2>
+<p>VERA separates two questions:
+- <strong>what a person may do</strong> comes from their <strong>roles</strong>. A role is a set of grants; a grant is a
+  permission at a scope;
+- <strong>what they may do it to</strong> comes from <strong>custody</strong> and <strong>project membership</strong>: request custody
+  (which proposals they decide), category custody (which approved work is theirs) and the projects
+  they are on.</p>
+<p>A <strong>group</strong> carries responsibility (custody, project membership), never a role. A person gets
+capability only through a role given to them.</p>
+<h3 id="21-the-user-management-page">2.1 The User management page<a class="headerlink" href="#21-the-user-management-page" title="Permanent link">&para;</a></h3>
+<p><em>User management</em> has five views:</p>
+<table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it lists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Users</em></td>
+<td>people and agents (plugins that propose like a person), their roles, groups and access</td>
+</tr>
+<tr>
+<td><em>Roles</em></td>
+<td>the roles, their grants and holders</td>
+</tr>
+<tr>
+<td><em>Groups</em></td>
+<td>the groups, their members, and what joining gives</td>
+</tr>
+<tr>
+<td><em>Custody</em></td>
+<td>request custody sets and category custody</td>
+</tr>
+<tr>
+<td><em>Ways in</em></td>
+<td>the enabled logins, how many people use each, and their default role</td>
+</tr>
+</tbody>
+</table>
+<p>Select a record to see its detail: what a person may do and <strong>how they came to it</strong> (<em>by hand</em>,
+<em>mapped by …</em>, <em>via</em> a group). <em>Explore relationships</em> shows the record's links to the others.</p>
+<p><img alt="User management, a user's record with roles and how they are held" src="../images/access-user-record.png" />
+<em>A user's record: roles with their source, groups, request custody, category custody, projects.</em></p>
+<p>Viewing this page needs <code>access.read</code>; changing anything on it needs <code>access.manage</code>.</p>
+<h3 id="22-roles">2.2 Roles<a class="headerlink" href="#22-roles" title="Permanent link">&para;</a></h3>
+<h4 id="the-shipped-roles">The shipped roles<a class="headerlink" href="#the-shipped-roles" title="Permanent link">&para;</a></h4>
+<p>VERA installs six roles. They are ordinary roles: you can edit or delete them like any other. A
+role's identifier is its name in lower case with hyphens (<code>dig-curator</code>); its display names and
+description are kept in each language.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Czech name</th>
+<th>For</th>
+<th>Items per submission</th>
+<th>Proposals per day</th>
+<th>Items per digitization list</th>
+<th>Rows per export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reader</code></td>
+<td>Čtenář</td>
+<td>readers and researchers: propose and follow their own requests; only <em>My Documents</em></td>
+<td>10</td>
+<td>100</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>Zaměstnanec</td>
+<td>library staff: the reader's grants with a higher daily limit</td>
+<td>10</td>
+<td>300</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>project-user</code></td>
+<td>Projektový pracovník</td>
+<td>starts projects and runs those they manage; follows the documents and intentions of their projects</td>
+<td>10</td>
+<td>300</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>curator</code></td>
+<td>Kurátor</td>
+<td>decides proposals in their request custody; validates, classifies, cancels, publishes and retries failed additions in their category custody; decides projects</td>
+<td>unlimited</td>
+<td>unlimited</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>dig-curator</code></td>
+<td>Digitalizační kurátor</td>
+<td>plans the work: lists, intentions, mixes and every project; in their custody also the curator's acts; cancels and resumes anywhere</td>
+<td>unlimited</td>
+<td>unlimited</td>
+<td>500</td>
+<td>5 000</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>Správce</td>
+<td>everything, at every scope</td>
+<td>unlimited</td>
+<td>unlimited</td>
+<td>unlimited</td>
+<td>unlimited</td>
+</tr>
+</tbody>
+</table>
+<p>"—" means the role does not grant the permission the limit applies to, so the limit does not count.</p>
+<h4 id="scopes">Scopes<a class="headerlink" href="#scopes" title="Permanent link">&para;</a></h4>
+<p>A grant's scope says which records the permission reaches. The role editor offers each permission
+only the scopes it accepts.</p>
+<table>
+<thead>
+<tr>
+<th>Scope (on screen)</th>
+<th>Reaches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>own</em></td>
+<td>the holder's own records (what they asked, runs they started); no scope to choose</td>
+</tr>
+<tr>
+<td><em>in custody</em></td>
+<td>records in the holder's custody: a proposal in one of their request custodies, or a document or category in their category custody (or below it)</td>
+</tr>
+<tr>
+<td><em>in projects</em></td>
+<td>records of projects the holder manages, is a member of, or is in through a group</td>
+</tr>
+<tr>
+<td><em>managed projects</em></td>
+<td>projects the holder manages</td>
+</tr>
+<tr>
+<td><em>all</em></td>
+<td>every record</td>
+</tr>
+</tbody>
+</table>
+<p>A person's grants are the union of their roles: each permission at the widest scope any of their
+roles gives. There is no "deny".</p>
+<h4 id="what-each-shipped-role-grants">What each shipped role grants<a class="headerlink" href="#what-each-shipped-role-grants" title="Permanent link">&para;</a></h4>
+<p>The permissions are grouped as in the role editor. Codes are shown because the role editor and
+refusal messages use them.</p>
+<table>
+<thead>
+<tr>
+<th>Permission</th>
+<th>What it lets you do</th>
+<th>reader</th>
+<th>staff</th>
+<th>project-user</th>
+<th>curator</th>
+<th>dig-curator</th>
+<th>admin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Requests</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>request.create</code></td>
+<td>raise a proposal</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>request.read_mine</code></td>
+<td>My Documents</td>
+<td>own</td>
+<td>own</td>
+<td>in projects</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>request.withdraw_own</code></td>
+<td>take back my own ask</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>request.read</code></td>
+<td>other people's requests</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>request.decide</code></td>
+<td>approve or decline a proposal</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>request.read_ingest</code></td>
+<td>ingest detail: batch, failure text</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>request.retry</code></td>
+<td>ingest again</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>request.read_payload</code></td>
+<td>raw responses</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.read</code></td>
+<td>see projects</td>
+<td></td>
+<td></td>
+<td>in projects</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.create</code></td>
+<td>start a project</td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.edit</code></td>
+<td>edit a project</td>
+<td></td>
+<td></td>
+<td>managed</td>
+<td>managed</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.manage_members</code></td>
+<td>who is on a project, and its manager</td>
+<td></td>
+<td></td>
+<td>managed</td>
+<td>managed</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.delete</code></td>
+<td>delete a project with no proposals</td>
+<td></td>
+<td></td>
+<td>managed</td>
+<td>managed</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>project.decide</code></td>
+<td>approve or reject a project</td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><strong>Iterations</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>iteration.read</code></td>
+<td>other people's documents</td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>iteration.recheck</code></td>
+<td>read the record again and rerun the checks</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>iteration.classify</code></td>
+<td>category and priority, after approval</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>validation.approve</code></td>
+<td>accept the outstanding defects</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>validation.deny</code></td>
+<td>refuse, with a reason</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>validation.revoke</code></td>
+<td>take an approval back</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>restriction.overrule</code></td>
+<td>lift a restriction</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>iteration.cancel</code></td>
+<td>stop work, with a reason</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>iteration.resume</code></td>
+<td>restart stopped work</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>iteration.publish</code></td>
+<td>set the link where the scan is available</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><strong>Planning</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>list.read</code></td>
+<td>see digitization lists</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>list.create</code></td>
+<td>build a list, generators included</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>list.edit</code></td>
+<td>membership and dates</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>list.delete</code></td>
+<td>return a list's members to the pool</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>intention.read</code></td>
+<td>see intentions</td>
+<td></td>
+<td></td>
+<td>in projects</td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>intention.edit</code></td>
+<td>create and edit intentions</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>intention.repeat</code></td>
+<td>repeating intentions</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>mix.read</code></td>
+<td>see mixes</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>mix.edit</code></td>
+<td>create mixes and edit proportions</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>mix.manage</code></td>
+<td>archive mixes, choose the Primary mix</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><strong>Categories</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>category.read</code></td>
+<td>see the tree</td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+<td>all</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>category.edit</code></td>
+<td>rename, move, refine</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>category.grant_custody</code></td>
+<td>bring somebody onto a branch</td>
+<td></td>
+<td></td>
+<td></td>
+<td>in custody</td>
+<td>in custody</td>
+<td>all</td>
+</tr>
+<tr>
+<td><strong>Watchlists</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>save watchlists</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>watchlist.manage_system</code></td>
+<td>system watchlists and who sees them</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><strong>Properties</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>property.&lt;key&gt;.edit</code></td>
+<td>enter a property by hand, one per property</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Administration</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>task.read_own</code></td>
+<td>the tasks I started, and cancelling them</td>
+<td></td>
+<td></td>
+<td></td>
+<td>own</td>
+<td>own</td>
+<td>own</td>
+</tr>
+<tr>
+<td><code>task.read</code></td>
+<td>everybody's tasks, and Schedules</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>task.cancel</code></td>
+<td>cancel somebody else's run</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>task.schedule</code></td>
+<td>edit schedules and retention</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>plugin.read</code></td>
+<td>see plugins</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>plugin.configure</code></td>
+<td>configure instances</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>plugin.upload_code</code></td>
+<td>install plugin code</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>plugin.run</code></td>
+<td>run a plugin now</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>hook.read</code></td>
+<td>see hooks</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>hook.configure</code></td>
+<td>edit hooks</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>announcement.manage</code></td>
+<td>set or remove the system announcement</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>property.define</code></td>
+<td>define properties</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>access.read</code></td>
+<td>see users, groups and roles</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+<tr>
+<td><code>access.manage</code></td>
+<td>change them, roles included</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>all</td>
+</tr>
+</tbody>
+</table>
+<p><code>property.&lt;key&gt;.edit</code> is created with each property you define (see <a href="#53-properties">5.3</a>); no
+shipped role holds one until you give it.</p>
+<p>Some permissions need another one in the same role (for example <code>request.decide</code> needs
+<code>request.read</code>, <code>plugin.configure</code> needs <code>plugin.read</code>). The role editor ticks what is needed when
+you tick a permission, and refuses a role that misses one.</p>
+<h4 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Limit (role editor)</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Items per submission</em></td>
+<td>the most items in one proposal submission</td>
+</tr>
+<tr>
+<td><em>Proposals per day</em></td>
+<td>accepted items per person per calendar day of the library (Europe/Prague)</td>
+</tr>
+<tr>
+<td><em>Items per digitization list</em></td>
+<td>the most items on one digitization list</td>
+</tr>
+<tr>
+<td><em>Rows per export</em></td>
+<td>the most rows in one export</td>
+</tr>
+</tbody>
+</table>
+<p>Each limit has a "no limit" choice (<em>No per-submission limit</em>, <em>No daily limit</em>, <em>No list size
+limit</em>, <em>No export row limit</em>). When a person holds several roles, the highest limit applies, or no
+limit if one of the roles has none. For the proposal limits only roles that grant <code>request.create</code>
+count; for the list limit only roles that grant <code>list.create</code>.</p>
+<h4 id="creating-or-editing-a-role">Creating or editing a role<a class="headerlink" href="#creating-or-editing-a-role" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Open <em>User management</em> → <em>Roles</em>.</li>
+<li>Choose <em>New role</em>, or select a role and choose <em>Edit grants…</em> (or <em>Duplicate</em> to start from a
+   copy).</li>
+<li>Fill <em>Name</em> (for example <code>maps-curator</code>; VERA lower-cases it and turns spaces into hyphens) and
+   <em>What it is for</em>. Add the other language with <em>Add Czech name</em> and <em>Add Czech description</em>.</li>
+<li>Tick the permissions and pick each one's scope.</li>
+<li>Set the limits.</li>
+<li>Before saving, VERA lists the change and <strong>whom it reaches at once</strong>: who gains and who loses
+   which permissions. Choose <em>Create role</em> or <em>Save role</em>.</li>
+</ol>
+<p><img alt="The role editor with permissions, scopes and limits" src="../images/role-editor.png" />
+<em>The role editor: grants grouped by area, a scope per permission, limits at the bottom.</em></p>
+<p>A new role does nothing until you give it to somebody, or an OpenID Connect mapping names it.</p>
+<h4 id="deleting-a-role">Deleting a role<a class="headerlink" href="#deleting-a-role" title="Permanent link">&para;</a></h4>
+<p>Select the role and choose <em>Delete…</em>. VERA first shows who holds it and what each keeps, and which
+login mappings name it. Holders lose what only this role gave them; a mapping that names it gives
+nothing until you change it on <em>Plugins</em> (the instance shows a warning). Deleting is refused if
+nobody could then manage access.</p>
+<h3 id="23-users">2.3 Users<a class="headerlink" href="#23-users" title="Permanent link">&para;</a></h3>
+<h4 id="how-people-appear">How people appear<a class="headerlink" href="#how-people-appear" title="Permanent link">&para;</a></h4>
+<ul>
+<li>People with a library account appear by themselves at their <strong>first login</strong> through an OpenID
+  Connect login. They get that login's default role and whatever its mappings give.</li>
+<li>People without one get a <strong>local account</strong>: created by you, or by themselves when sign-up is on.</li>
+<li><strong>Agents</strong> are plugins that propose like a person (shown under <em>Agents</em>). They are created with
+  their plugin and never log in.</li>
+</ul>
+<p>A person who holds no role sees only <em>No access yet</em> and is listed on <em>Users</em> as <em>No role yet</em>.
+Give them a role (at least <em>reader</em>).</p>
+<h4 id="how-a-role-is-held">How a role is held<a class="headerlink" href="#how-a-role-is-held" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>On screen</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>by hand</em></td>
+<td>you gave it on <em>User management</em></td>
+</tr>
+<tr>
+<td><em>mapped by …</em></td>
+<td>a login gave it, as its default role or from a provider group</td>
+</tr>
+<tr>
+<td><em>by hand and mapped</em></td>
+<td>both; not a conflict: removing the hand-set role leaves the mapped one</td>
+</tr>
+</tbody>
+</table>
+<p>Mapped roles follow the identity provider and are checked again at <strong>every login</strong>. You cannot
+change them on <em>User management</em>: change them at the provider, or change the mapping on <em>Plugins</em>.
+To cut someone's access at once, suspend them (below); a mapped role removed at the provider is only
+removed at their next login.</p>
+<h4 id="giving-roles-and-groups">Giving roles and groups<a class="headerlink" href="#giving-roles-and-groups" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Open <em>User management</em> → <em>Users</em> and select the person.</li>
+<li>Choose <em>Roles…</em>, tick the roles they hold by hand, and <em>Save roles</em>.</li>
+<li>Choose <em>Groups…</em>, tick their groups, and <em>Save groups</em>. The dialog says what each group gives
+   (custody, projects).</li>
+</ol>
+<h4 id="creating-a-local-account">Creating a local account<a class="headerlink" href="#creating-a-local-account" title="Permanent link">&para;</a></h4>
+<p>Possible only while the <em>Local accounts</em> login is enabled.</p>
+<ol>
+<li>On <em>User management</em> choose <em>New local account</em>.</li>
+<li>Fill <em>Name</em>, <em>Username</em> (unique among local accounts), <em>Email</em> and the <em>Roles</em> given by hand.</li>
+<li>Choose <em>Create account</em>.</li>
+</ol>
+<p>The account is created without a password, and VERA at once mails a link to set one to the
+account's email, in the person's language. The link is valid <strong>1 hour</strong>; whoever misses it uses
+<em>Forgot your password?</em> on the login form and gets a new one. Both need an email on the account and
+a mail channel enabled for <em>Local accounts</em>; when the mail cannot go out, VERA says so after
+creating the account.</p>
+<h4 id="linking-a-second-login">Linking a second login<a class="headerlink" href="#linking-a-second-login" title="Permanent link">&para;</a></h4>
+<p>One person can log in several ways and keep one record, one set of roles and one history.</p>
+<ol>
+<li>Select the person and choose <em>Link identity…</em>.</li>
+<li>Pick the <em>Provider</em> (the login) and enter <em>Their id there</em> (the value of that login's user id
+   claim).</li>
+<li>Choose <em>Link</em>.</li>
+</ol>
+<p>The identity must not belong to anybody else. <em>Unlink</em> on an identity removes it, but never a
+person's last one: suspend them instead.</p>
+<h4 id="suspending-and-restoring">Suspending and restoring<a class="headerlink" href="#suspending-and-restoring" title="Permanent link">&para;</a></h4>
+<p><em>Suspend…</em> on a person stops them logging in at once. Their roles are kept but give nothing; their
+groups, history and open requests stay. <em>Restore</em> gives back what they held. An agent cannot be
+suspended.</p>
+<h3 id="24-groups">2.4 Groups<a class="headerlink" href="#24-groups" title="Permanent link">&para;</a></h3>
+<p>A group is a named set of people, such as <em>Periodicals Curators</em>. Joining a group can give:
+- category custody (granted on <em>Categories</em>);
+- request custody (membership of a request custody set);
+- project membership (on <em>Projects</em>).</p>
+<p>It never gives a role.</p>
+<ol>
+<li><em>User management</em> → <em>Groups</em> → <em>New group</em>. Fill the name and <em>What it is for</em>, then <em>Create
+   group</em>.</li>
+<li>Select it and choose <em>Members…</em>, then <em>Save members</em>. The dialog shows what each person added
+   gets.</li>
+<li>Grant it category custody on <em>Categories</em>, add it to request custody sets here, and to projects
+   on <em>Projects</em>.</li>
+</ol>
+<h3 id="25-request-custody">2.5 Request custody<a class="headerlink" href="#25-request-custody" title="Permanent link">&para;</a></h3>
+<p>A <strong>request custody</strong> is a named set of people and groups who look after proposals <strong>before</strong> they
+are approved. Which proposals are in a custody is never set by hand: it is the answer of the
+<strong>Custody rules</strong>, which are plugin instances (<em>JqCustody</em>). Each rule is a condition over the
+proposal plus the one custody it places matching proposals into. A proposal is in every custody
+whose rule matches it.</p>
+<p>Membership alone gives nothing: a member decides only with <code>request.decide</code> <em>in custody</em> and sees
+only with <code>request.read</code> <em>in custody</em> (the <em>curator</em> and <em>dig-curator</em> roles hold both). The
+custody record says so when a member's roles do not reach proposals.</p>
+<p><strong>The Fallback custody</strong> (Czech name <em>Výchozí</em>, marked <em>fallback</em>) is created at installation. It
+holds every proposal no rule placed. It cannot be deleted or renamed. With no members, only
+holders of <code>request.decide</code> at <em>all</em> (admins) see those proposals, so give it members.</p>
+<p>To set up request custody:
+1. <em>User management</em> → <em>Custody</em> → <em>New request custody set</em>. Fill the name and <em>What it covers</em>;
+   <em>Create custody</em>.
+2. Choose <em>Members…</em> and add people and groups; <em>Save members</em>. The dialog says whether each member
+   <em>would decide</em> or <em>would see only</em>.
+3. On <em>Plugins</em>, create a <em>JqCustody</em> instance whose <em>Places into</em> is this custody (see
+   <a href="#jqcustody-custody">4.7</a>). Until a rule names it, the custody holds nothing.
+4. Give the <em>Fallback</em> members.</p>
+<p>When a rule or a custody changes, VERA places every open proposal again, in a run on <em>Tasks</em>.
+Decided proposals are never moved. Renaming a custody changes nothing about what is placed in it.</p>
+<p><strong>Deleting a custody</strong> (<em>Delete…</em>): VERA first shows how many open proposals it holds, how many go
+to the Fallback and which rules name it. Its proposals are placed again; a rule that named it
+places nothing until you pick another custody (<em>Plugins</em> shows a warning).</p>
+<p>After approval request custody is over: from then on the document's category decides who looks
+after it.</p>
+<h3 id="26-category-custody">2.6 Category custody<a class="headerlink" href="#26-category-custody" title="Permanent link">&para;</a></h3>
+<p>Category custody says which approved work is whose. It is granted on <em>Categories</em>, not on <em>Users
+management</em>:</p>
+<ol>
+<li>Open <em>Categories</em> and select a category.</li>
+<li>Choose <em>Grant custody…</em>, add people (<em>Add a person…</em>) or groups (<em>Add a group…</em>), and <em>Save
+   custody</em>.</li>
+</ol>
+<p>Custody of a category covers every category below it. Custody over the whole tree is not a grant:
+it is a role whose permissions are at <em>all</em>.</p>
+<hr />
+<h2 id="3-logins">3. Logins<a class="headerlink" href="#3-logins" title="Permanent link">&para;</a></h2>
+<p>Each enabled <strong>Identity</strong> plugin instance is one way to log in; the login page shows one entry per
+enabled instance, in their order. A form login (local accounts) shows a username and password
+form; any other shows a button that redirects to the provider. With only one redirecting login,
+there is no login page at all.</p>
+<p><em>User management</em> → <em>Ways in</em> lists the enabled logins, how many people log in through each, and
+their default role. <em>Default role…</em> changes it there; <em>Edit in Plugins</em> opens the instance.</p>
+<p>Every Identity instance has these settings, beside its configuration:</p>
+<table>
+<thead>
+<tr>
+<th>Setting (instance editor)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Button on the login page</em></td>
+<td>the text of its entry, in each language, such as <em>Log in with library account</em></td>
+</tr>
+<tr>
+<td><em>Order on the login page</em></td>
+<td>its place among the logins</td>
+</tr>
+<tr>
+<td><em>User id claim</em></td>
+<td>the claim that identifies a person; <strong>fixed once anybody has logged in through it</strong></td>
+</tr>
+<tr>
+<td><em>A new user gets</em></td>
+<td>the default role for a first login, or <em>No role: they see "no access yet"</em></td>
+</tr>
+<tr>
+<td><em>Claims it maps to roles</em></td>
+<td>mappings, one a line, <code>claim -&gt; role</code></td>
+</tr>
+<tr>
+<td><em>Match by email</em></td>
+<td>a first login whose verified email belongs to an existing user is joined to that user</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-local-accounts">3.1 Local accounts<a class="headerlink" href="#31-local-accounts" title="Permanent link">&para;</a></h3>
+<p>The <em>Local accounts</em> instance (implementation <em>LocalAccounts</em>) is the form login for people without
+a library account, and the first administrator's way in. Only one instance of it can exist.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Allow sign-up</em></td>
+<td>off</td>
+<td>a switch; on: anyone may create an account on the login page (<em>Create an account</em>), verified by email</td>
+</tr>
+<tr>
+<td><em>Minimum password length</em></td>
+<td>12</td>
+<td>the shortest password accepted at sign-up and reset</td>
+</tr>
+<tr>
+<td><em>Mail channel</em></td>
+<td><em>Mail server</em></td>
+<td>the Delivery channel instance that sends verification and password mails</td>
+</tr>
+</tbody>
+</table>
+<p>The shipped instance has the button text <em>Log in with a VERA account</em>, user id claim <code>username</code>,
+default role <em>reader</em> and match by email off.</p>
+<p>With sign-up on:
+- the person gives a name, email, username and password; the account is created unverified with
+  the default role, and cannot log in until the link in the email is opened (valid 24 hours);
+- an unverified account is deleted after 7 days;
+- VERA limits sign-ups to 5 an hour from one address and 3 a day for one email;
+- the answers never reveal whether an email already has an account.</p>
+<p>Sign-up cannot be on without a mail channel, and the mail channel must be enabled for mails to go
+out (see <a href="#smtpmailer-delivery-channel">SmtpMailer</a>).</p>
+<h3 id="32-openid-connect-keycloak-google-azure-ad">3.2 OpenID Connect (Keycloak, Google, Azure AD…)<a class="headerlink" href="#32-openid-connect-keycloak-google-azure-ad" title="Permanent link">&para;</a></h3>
+<p>The <em>OidcIdentity</em> implementation logs people in through any OpenID Connect provider. Create one
+instance per provider.</p>
+<ol>
+<li><strong>At the provider</strong>, create a confidential client with the authorization code flow. You give it
+   its redirect URI in step 6: the instance's drawer shows it as <em>Redirect URI</em>
+   (<code>&lt;VERA address&gt;/api/login/&lt;instance id&gt;/callback</code>) with a <em>Copy</em> button.</li>
+<li><strong>In VERA</strong>, open <em>Plugins</em>, find <em>OidcIdentity</em> and choose <em>New instance…</em>.</li>
+<li>Fill the configuration:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Example</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Identity provider issuer</em></td>
+<td><code>https://sso.library.example/realms/library</code></td>
+<td>the issuer URL</td>
+</tr>
+<tr>
+<td><em>Client id</em></td>
+<td><code>vera</code></td>
+<td></td>
+</tr>
+<tr>
+<td><em>Client secret</em></td>
+<td></td>
+<td>secret: never shown again once saved</td>
+</tr>
+<tr>
+<td><em>Requested scopes</em></td>
+<td><code>openid email profile</code></td>
+<td>default <code>openid email profile</code></td>
+</tr>
+<tr>
+<td><em>Groups claim</em></td>
+<td><code>groups</code></td>
+<td>default <code>groups</code>; the claim that lists the person's groups</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Fill the login settings: <em>Button on the login page</em> (both languages), <em>Order on the login page</em>,
+   <em>User id claim</em>, <em>A new user gets</em>, <em>Claims it maps to roles</em>, <em>Match by email</em> (see below).</li>
+<li>Choose <em>Create instance</em>. A new instance is <strong>enabled at once</strong> and appears on the login page.</li>
+<li>Copy the <em>Redirect URI</em> from the instance's drawer and enter it at the provider.</li>
+<li>Log in through it in a private browser window to check it.</li>
+</ol>
+<p>At every login through the provider VERA takes the person's name and email from it, so a change at
+the provider shows at their next login.</p>
+<p><strong>Choosing the user id claim.</strong> Use a claim that never changes for a person: <code>sub</code>, or
+<code>preferred_username</code> only when usernames are never reused. It cannot be changed once anyone has
+logged in through the instance, because every existing user would turn into a new one.</p>
+<p><strong>Match by email.</strong> Turn it on only if the provider verifies email addresses. It lets a person who
+already has a record (for example a local account) keep it when they first log in through the
+provider.</p>
+<h3 id="33-default-role-and-mappings">3.3 Default role and mappings<a class="headerlink" href="#33-default-role-and-mappings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Default role</strong> (<em>A new user gets</em>): the role a person receives at their first login through
+  this instance. A change applies to first logins from then on; people already in keep their roles.
+  With <em>No role</em>, new people see <em>No access yet</em> until you give them a role.</li>
+<li><strong>Mappings</strong> (<em>Claims it maps to roles</em>): one per line, written <code>group &lt;provider group&gt; -&gt; &lt;role&gt;</code>,
+  for example:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>group library-staff -&gt; staff
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>group library-curators -&gt; curator
+</code></pre></div>
+<p>Mappings are applied at <strong>every login</strong>: a mapped role holds while the group does, and goes when
+  the person leaves the group at the provider. Between logins nothing changes. Mappings never touch
+  roles given by hand.</p>
+<h3 id="34-disabling-a-login">3.4 Disabling a login<a class="headerlink" href="#34-disabling-a-login" title="Permanent link">&para;</a></h3>
+<p><em>Disable…</em> on an Identity instance first says how many people log in through it. Once disabled, it
+leaves the login page; its people keep their records but cannot log in this way, and the roles it
+mapped stay until their next login elsewhere.</p>
+<p>The <strong>last enabled login cannot be disabled or deleted</strong>, so nobody is locked out. Enable another
+first.</p>
+<hr />
+<h2 id="4-plugins">4. Plugins<a class="headerlink" href="#4-plugins" title="Permanent link">&para;</a></h2>
+<p>Everything VERA asks of the outside world is a plugin: reading the catalog, checking Kramerius,
+logging in, sending mail, placing proposals, suggesting categories, drafting lists.</p>
+<h3 id="41-kinds-implementations-and-instances">4.1 Kinds, implementations and instances<a class="headerlink" href="#41-kinds-implementations-and-instances" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>kind</strong> is the job (for example <em>Catalog adapter</em>).</li>
+<li>An <strong>implementation</strong> is the code that does it, in versions (for example <em>AlephOaiCatalogAdapter</em>).</li>
+<li>An <strong>instance</strong> is one configured use of an implementation (for example <em>MZK Aleph MZK01</em>), with
+  its configuration, secrets, triggers and VERA's own settings. Several instances of one
+  implementation can run side by side, one per catalog base.</li>
+</ul>
+<p>Nothing runs until an instance exists and is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Its job</th>
+<th>Shipped implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Identity</em></td>
+<td>a way to log in</td>
+<td><em>LocalAccounts</em>, <em>OidcIdentity</em></td>
+</tr>
+<tr>
+<td><em>Input</em></td>
+<td>a way of entering items in the propose dialog</td>
+<td><em>EntryLink</em> (link from a portal)</td>
+</tr>
+<tr>
+<td><em>Identifier</em></td>
+<td>one identifier type</td>
+<td>—</td>
+</tr>
+<tr>
+<td><em>Harvester</em></td>
+<td>finds new documents and proposes them</td>
+<td>—</td>
+</tr>
+<tr>
+<td><em>Catalog adapter</em></td>
+<td>reads catalog records: page counts, material type, units</td>
+<td><em>AlephOaiCatalogAdapter</em></td>
+</tr>
+<tr>
+<td><em>Property source</em></td>
+<td>supplies a value the catalog lacks</td>
+<td><em>ShelfMarkToSize</em></td>
+</tr>
+<tr>
+<td><em>Registry</em></td>
+<td>says whether a digitized copy already exists</td>
+<td><em>KrameriusRegistry</em>, <em>RDCZ</em></td>
+</tr>
+<tr>
+<td><em>Validation</em></td>
+<td>checks a record is complete enough to digitize</td>
+<td><em>MarcComparator</em></td>
+</tr>
+<tr>
+<td><em>Restriction</em></td>
+<td>forbids digitizing (copyright, embargo)</td>
+<td><em>JqRestriction</em></td>
+</tr>
+<tr>
+<td><em>Custody</em></td>
+<td>places proposals into request custodies</td>
+<td><em>JqCustody</em></td>
+</tr>
+<tr>
+<td><em>Classifier</em></td>
+<td>suggests the category a proposal is approved into</td>
+<td><em>MaterialType</em></td>
+</tr>
+<tr>
+<td><em>List generator</em></td>
+<td>drafts a digitization list for an intention</td>
+<td><em>PriorityThenMix</em></td>
+</tr>
+<tr>
+<td><em>Link</em></td>
+<td>turns a pasted PID or viewer address into the canonical link</td>
+<td><em>KrameriusLink</em></td>
+</tr>
+<tr>
+<td><em>Publication detector</em></td>
+<td>finds where a digitized item was published</td>
+<td><em>KrameriusPublicationDetector</em></td>
+</tr>
+<tr>
+<td><em>Message</em></td>
+<td>where <em>Message…</em> hands a conversation to</td>
+<td><em>MailtoMessage</em></td>
+</tr>
+<tr>
+<td><em>Delivery channel</em></td>
+<td>where hooks send: email, chat, webhook, file</td>
+<td><em>SmtpMailer</em></td>
+</tr>
+<tr>
+<td><em>Export profile</em></td>
+<td>a named set of export fields and format options</td>
+<td><em>CsvExport</em>, <em>XlsxExport</em></td>
+</tr>
+</tbody>
+</table>
+<p>Kinds marked "—" have no implementation among the shipped plugins.</p>
+<p>An instance runs on <strong>triggers</strong>: <em>on proposal</em>, <em>on ingest</em>, <em>on record change</em>, <em>on schedule</em>,
+<em>on demand</em>, <em>on login</em>, <em>on event</em>. A new instance gets every trigger its version accepts except
+the schedule, which you add on <em>Schedules</em>.</p>
+<h3 id="42-the-plugins-page">4.2 The Plugins page<a class="headerlink" href="#42-the-plugins-page" title="Permanent link">&para;</a></h3>
+<p><em>Plugins</em> lists the implementations by kind, in the order a document meets them, each with its
+instances. Filters: <em>Type</em>, <em>State</em> (<em>Enabled</em>, <em>Disabled</em>). Selecting an implementation opens its
+drawer (installed versions, contract, signer, what it declares); selecting an instance opens the
+instance drawer: configuration (secrets shown only as set), <em>When it runs</em>, schedules, <em>Recent
+runs</em>, and the instance's actions.</p>
+<p><img alt="The Plugins page with an instance drawer open" src="../images/plugins-page.png" />
+<em>Plugins: implementations grouped by kind; the drawer of an Aleph instance with its mirror state.</em></p>
+<h3 id="43-creating-and-configuring-an-instance">4.3 Creating and configuring an instance<a class="headerlink" href="#43-creating-and-configuring-an-instance" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On <em>Plugins</em>, find the implementation and choose <em>New instance…</em>.</li>
+<li>Fill <em>Name</em> (in both languages); it is what the instance's runs are listed under.</li>
+<li>Fill the <em>Configuration</em> fields. Required ones are marked; optional ones say <em>optional</em>. Help
+   text under each field gives an example.</li>
+<li>Depending on the kind, fill VERA's settings:</li>
+<li><em>Catalog bases</em> (Property source, Validation, Restriction, Classifier, Custody): the bases
+     the instance applies to, separated by spaces (<code>MZK01 MZK03</code>). Empty reads every record. With
+     bases set, VERA does not call the instance for records of other bases, so an expression
+     written for one base's cataloguing is not applied to another's;</li>
+<li><em>Request limit</em>: how often it may call the outside system; empty keeps VERA's default of
+     300 requests per 5 minutes;</li>
+<li><em>Order</em> (Identity, Message, Classifier): the order on the login page, in the <em>Message…</em>
+     dialog, or among classifiers (the first suggestion wins);</li>
+<li><em>Tiers of what it supplies</em> (Property source, Catalog adapter): the priority of its values; the
+     highest tier with a value wins, and a hand-entered value (tier 100) outranks every plugin;</li>
+<li><em>Counts as an existing copy</em> (Registry): which registry states count as a digitized copy;</li>
+<li><em>Places into</em> (Custody): the request custody it places into;</li>
+<li><em>Offered on</em> (Export profile): the pages whose <em>Export…</em> menu offers it;</li>
+<li>the login settings (Identity), see <a href="#3-logins">3</a>.</li>
+<li>Choose <em>Create instance</em>. The new instance is enabled and runs from its next trigger.</li>
+</ol>
+<p>To change an instance, open it and choose <em>Edit configuration…</em>, then <em>Save</em>. A change applies from
+the instance's next run.</p>
+<p><strong>Secrets</strong> (passwords, client secrets) are never sent back to the browser. On a later edit the
+field shows <em>••• set: leave blank to keep it</em>; leave it blank to keep the stored value.</p>
+<p>The editor offers each field by its kind: a yes/no switch, a choice of fixed values (TLS on
+<em>SmtpMailer</em>), a choice of instance (<em>Mail channel</em>), a table (an export's <em>Columns</em>, mapping
+tables) with a picker of export fields, and for a jq expression the list of request and document
+fields it can read. <em>JqCustody</em> also has <em>Try</em>: enter a <em>Document id to try</em> and VERA says whether
+the rule would place the request (<em>Matches: the request would go into …</em>) or <em>Does not match</em>.</p>
+<p>On a catalog adapter, <em>Re-read the mirror…</em> rereads source records into the mirror in batches; it can also run while the catalog is unavailable. The mirror retains the original source record. A live catalog read also refreshes the mirror.</p>
+<p>VERA checks the configuration <strong>on save</strong> and refuses when a required field is empty (the message
+names its label), a value is invalid (a number, a choice, a jq expression), the name is already
+used by another instance of the same implementation, or the implementation allows no more
+instances.</p>
+<h3 id="44-enabling-disabling-deleting">4.4 Enabling, disabling, deleting<a class="headerlink" href="#44-enabling-disabling-deleting" title="Permanent link">&para;</a></h3>
+<ul>
+<li><em>Disable…</em> first lists what stops, by kind. For example: a catalog adapter can no longer be
+  searched when proposing; a Custody rule's proposals are placed again; the last classifier removes
+  the category suggestion; the last <em>Message</em> instance removes <em>Message…</em> everywhere; a delivery
+  channel stops its hooks, whose deliveries wait until it is enabled again. The instance keeps its
+  configuration and history, and its schedules are skipped, not deleted.</li>
+<li><em>Enable</em> turns it back on. An instance whose version was built for another contract cannot be
+  enabled (VERA 1.0.0 runs contract 1.x).</li>
+<li><em>Delete…</em> stops the instance for good. Its runs stay on <em>Tasks</em> until retention removes them, and
+  what it wrote stays in each record's history; its schedules are deleted. To stop it for a while,
+  disable it instead.</li>
+</ul>
+<p>The last enabled login can be neither disabled nor deleted.</p>
+<h3 id="45-running-an-instance-and-resetting-a-mirror">4.5 Running an instance and resetting a mirror<a class="headerlink" href="#45-running-an-instance-and-resetting-a-mirror" title="Permanent link">&para;</a></h3>
+<ul>
+<li><em>Run now</em> starts a run at once, if the instance is enabled and accepts <em>on demand</em>. Follow it on
+  <em>Tasks</em>. Instances that run only while somebody uses them (inputs, list generators, messages)
+  cannot be run this way.</li>
+<li><em>Reset…</em> (catalog adapters) clears the instance's cursors, so the next run reads the catalog from
+  the start and rebuilds the mirror. Nothing in VERA's documents changes. Use it when the mirror is
+  suspect or the catalog was reloaded.</li>
+</ul>
+<h3 id="46-new-plugin-versions-and-signed-packages">4.6 New plugin versions and signed packages<a class="headerlink" href="#46-new-plugin-versions-and-signed-packages" title="Permanent link">&para;</a></h3>
+<p>A plugin comes as a signed <code>.jar</code> package.</p>
+<p><strong>Installing a new implementation</strong>
+1. On <em>Plugins</em> choose <em>Upload plugin code…</em>.
+2. Choose the package and <em>Read it</em>. VERA reads its descriptor before installing anything and shows
+   its kind, what it supplies and what it is <em>Configured with</em>.
+3. Choose <em>Install</em>. Nothing runs until you create an instance.</p>
+<p><strong>Installing a new version of an implementation</strong>
+1. Open the implementation's drawer and choose <em>Upload a new version…</em>.
+2. <em>Read it</em>: VERA compares the new version with the one in use: rules, properties and fields it
+   adds or retires.
+3. Choose <em>Install v…</em>. <strong>No instance moves with it.</strong>
+4. For each instance, open it and choose <em>Move to v…</em>. VERA lists what changes first (<em>Adds the
+   field …</em>, <em>Drops the field … and the value it had</em>, <em>Retires …</em>). Choose <em>Move</em>. The instance
+   runs the new version from its next run.</p>
+<p>Retiring a validation rule matters: defects under that rule are no longer reported, so approvals
+made against it cover nothing. Read the list before moving.</p>
+<p><strong>Signatures and trust.</strong> VERA installs only packages in which every entry is signed by one
+<strong>trusted</strong> signer. The images trust the certificate of the key that signed the shipped plugins
+(MZK's). Further signers are added at deployment (<code>VERA_PLUGIN_TRUSTED_CERTIFICATES</code>, Helm
+<code>trustedCertificates</code>), not in the application: see <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#plugin-signing">INSTALLATION.md, Plugin signing</a>. An
+implementation's drawer shows <em>signed by …</em>. The repository's test key is refused unless the
+deployment explicitly allows it, which is only for trying VERA out.</p>
+<p>Upload is refused when the file is not a <code>.jar</code>, has no VERA plugin descriptor, belongs to another
+plugin, is a version already installed, or is not signed by a trusted signer.</p>
+<h3 id="47-the-shipped-plugins-and-their-configuration">4.7 The shipped plugins and their configuration<a class="headerlink" href="#47-the-shipped-plugins-and-their-configuration" title="Permanent link">&para;</a></h3>
+<p>Field labels are as the instance editor shows them. <em>Secret</em> fields are never shown after saving.</p>
+<h4 id="alephoaicatalogadapter-catalog-adapter">AlephOaiCatalogAdapter — Catalog adapter<a class="headerlink" href="#alephoaicatalogadapter-catalog-adapter" title="Permanent link">&para;</a></h4>
+<p>Reads records from an Aleph base over OAI-PMH and keeps a <strong>mirror</strong> that VERA searches. Supplies
+page count, material type, shelf mark, title and unit; resolves NBN, ISSN, ISBN and shelf marks;
+reads links pasted from the catalog. Triggers: on proposal, on ingest, on schedule, on demand.
+One instance per base.</p>
+<p>The <strong>page count</strong> is read from <code>300 $a</code> as it is catalogued: <code>245 s.</code>, <code>245 stran</code>, <code>[16] s.</code>
+(unnumbered) as the number given; leaves (<code>24 l.</code>, <code>24 list.</code>, <code>24 listů</code>) and maps (<code>1 mapa</code>) as
+two pages per leaf; a range <code>s. 51-58</code> as 8; parts add up (<code>114 s., [8] s. obr. příl.</code> = 122;
+<code>XII, 245 s.</code> = 257). Whatever follows <code>:</code> or <code>;</code> (illustrations, size) is not counted. Volumes
+(<code>3 sv.</code>) and unpaginated items get no page count; a curator enters it on <em>Validations</em>.</p>
+<p><strong>Search</strong> in the mirror (the propose dialog) needs at least 3 characters and returns at most 50
+results, an exact record ID always first.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>OAI-PMH endpoint URL</em></td>
+<td>yes</td>
+<td>for example <code>https://aleph.library.example/OAI</code></td>
+</tr>
+<tr>
+<td><em>Catalog base</em></td>
+<td>yes</td>
+<td>the identifier prefix, for example <code>MZK01</code></td>
+</tr>
+<tr>
+<td><em>OAI set</em></td>
+<td>no</td>
+<td>the set to mirror; for MZK <code>MZK01-VDK</code></td>
+</tr>
+<tr>
+<td><em>Public catalog URL</em></td>
+<td>no</td>
+<td>the record viewer base, to resolve links people paste from the catalog</td>
+</tr>
+<tr>
+<td><em>Request timeout</em></td>
+<td>no</td>
+<td>for example <code>30s</code></td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="#51-the-catalog">5.1</a> for the mirror schedule.</p>
+<h4 id="krameriusregistry-registry">KrameriusRegistry — Registry<a class="headerlink" href="#krameriusregistry-registry" title="Permanent link">&para;</a></h4>
+<p>Checks whether a document is digitized in a Kramerius already. Triggers: on proposal, on ingest,
+on schedule. One instance per Kramerius.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>API URL</em></td>
+<td>yes</td>
+<td>the Kramerius API</td>
+</tr>
+<tr>
+<td><em>Viewer URL</em></td>
+<td>yes</td>
+<td>the public viewer, for links</td>
+</tr>
+<tr>
+<td><em>Request timeout</em></td>
+<td>no</td>
+<td>for example <code>30s</code></td>
+</tr>
+</tbody>
+</table>
+<p>Its <em>Registry mapping</em> says which reported states count as an existing copy: by default
+<em>published</em> counts, <em>(absent)</em> does not. A copy blocks nothing; it is information for whoever
+decides.</p>
+<h4 id="rdcz-registry">RDCZ — Registry<a class="headerlink" href="#rdcz-registry" title="Permanent link">&para;</a></h4>
+<p>Searches the Czech Register of Digitization for an existing digitized copy. It runs on proposal,
+ingest and schedule. The registry result is named by its instance; states are mapped from the
+states the registry returns.</p>
+<h4 id="marccomparator-validation">MarcComparator — Validation<a class="headerlink" href="#marccomparator-validation" title="Permanent link">&para;</a></h4>
+<p>A client of the separate MARC comparator application, which compares records with other catalogs
+(SKC, ČNB). Declares the rules <em>Poor match with another catalog</em> and <em>Kramerius links are valid</em>.
+Triggers: on ingest, on schedule, on demand.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>API URL</em></td>
+<td>yes</td>
+<td>the comparator service</td>
+</tr>
+<tr>
+<td><em>Account email</em></td>
+<td>yes</td>
+<td>the service account</td>
+</tr>
+<tr>
+<td><em>Account password</em></td>
+<td>yes, secret</td>
+<td></td>
+</tr>
+<tr>
+<td><em>Catalog base mapping</em></td>
+<td>no</td>
+<td>service codes to catalog bases, for example <code>MZK01=BOA001</code></td>
+</tr>
+<tr>
+<td><em>Poor match threshold</em></td>
+<td>no</td>
+<td>scores below it are poor matches, for example <code>0.7</code></td>
+</tr>
+<tr>
+<td><em>Wait between requests</em></td>
+<td>no</td>
+<td>for example <code>1s</code></td>
+</tr>
+<tr>
+<td><em>Poll interval</em></td>
+<td>no</td>
+<td>for example <code>5s</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="jqrestriction-restriction">JqRestriction — Restriction<a class="headerlink" href="#jqrestriction-restriction" title="Permanent link">&para;</a></h4>
+<p>A jq rule over a document can forbid digitization. When the condition returns <code>true</code>, VERA shows
+text to askers and an internal reason to curators. One example is a record marked “nelze digi”.</p>
+<h4 id="jqcustody-custody">JqCustody — Custody<a class="headerlink" href="#jqcustody-custody" title="Permanent link">&para;</a></h4>
+<p>One instance is one rule: a jq condition over the proposal, and the request custody it places
+matching proposals into (<em>Places into</em>, picked from the custodies on <em>User management</em>). Triggers:
+on proposal, on record change. Try the rule on a real document with <em>Try</em> (see
+<a href="#43-creating-and-configuring-an-instance">4.3</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Placement expression</em></td>
+<td>yes</td>
+<td>a jq expression; the proposal matches when it returns <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>The expression reads <code>.request</code> (<code>projectName</code>, <code>reason</code>, <code>batchId</code>, <code>requesterId</code>, …) and
+<code>.document</code> (<code>catalogId</code>, <code>title</code>, <code>type</code>, <code>shelfMark</code>, <code>unit</code>, <code>properties</code>, <code>registryRecords</code>,
+…). Examples:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.request.projectName == "Kramerius for schools"
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>.document.type == "periodical"
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>.document.catalogId | startswith("MZK03")
+</code></pre></div>
+<p>Use <em>Catalog bases</em> to limit a rule to the bases it was written for.</p>
+<h4 id="krameriuslink-link">KrameriusLink — Link<a class="headerlink" href="#krameriuslink-link" title="Permanent link">&para;</a></h4>
+<p>Turns a Kramerius viewer page address or identifier into its canonical link. Its setting is
+<em>Kramerius viewer address</em>.</p>
+<h4 id="krameriuspublicationdetector-publication-detector">KrameriusPublicationDetector — Publication detector<a class="headerlink" href="#krameriuspublicationdetector-publication-detector" title="Permanent link">&para;</a></h4>
+<p>On a scheduled run, looks for published documents in Kramerius and sets their link. Its settings
+are <em>API URL</em>, <em>Viewer URL</em> and optional <em>Request timeout</em>.</p>
+<h4 id="materialtype-classifier">MaterialType — Classifier<a class="headerlink" href="#materialtype-classifier" title="Permanent link">&para;</a></h4>
+<p>Suggests a category from the document's material type. Trigger: on proposal.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Mapping table</em></td>
+<td>yes</td>
+<td>rows of <em>Material type</em> → <em>Category</em> (a leaf picked from the tree); VERA offers the types documents already have, such as <code>BK</code></td>
+</tr>
+</tbody>
+</table>
+<p>Create categories first. With several classifiers, <em>Order</em> decides; the first suggestion wins.</p>
+<h4 id="shelfmarktosize-property-source">ShelfMarkToSize — Property source<a class="headerlink" href="#shelfmarktosize-property-source" title="Permanent link">&para;</a></h4>
+<p>Fills the <code>size</code> property from the shelf mark. Define the <code>size</code> property on <em>Properties</em> first, as
+<em>One of a set of values</em> (for example <code>A5, A4, A3, A2, folio</code>). Triggers: on ingest, on record
+change, on schedule.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Mapping table</em></td>
+<td>no</td>
+<td><code>prefix -&gt; size</code> entries separated by commas, for example <code>II -&gt; A3, III -&gt; A4</code>; the longest matching prefix wins</td>
+</tr>
+<tr>
+<td><em>Property tier</em></td>
+<td>no</td>
+<td>the tier of its values, default 50</td>
+</tr>
+</tbody>
+</table>
+<h4 id="prioritythenmix-list-generator">PriorityThenMix — List generator<a class="headerlink" href="#prioritythenmix-list-generator" title="Permanent link">&para;</a></h4>
+<p>Fills a digitization list for an intention: by priority, then by the age of the request, within
+the intention's category mix. One instance is enough. Trigger: on demand (the <em>Generate</em> button on
+<em>Digitization Lists</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Overfill</em></td>
+<td>no</td>
+<td>how many pages over a share's goal weigh as much as one page short: <code>1</code> takes whatever comes closest, <code>0</code> never goes over, <code>100</code> fills up rather than stop short</td>
+</tr>
+</tbody>
+</table>
+<p>If no list generator is enabled, the <em>Generate</em> button disappears.</p>
+<h4 id="smtpmailer-delivery-channel">SmtpMailer — Delivery channel<a class="headerlink" href="#smtpmailer-delivery-channel" title="Permanent link">&para;</a></h4>
+<p>Sends email: verification and password mails, hooks, watchlist mail. The shipped instance is
+<em>Mail server</em>, disabled until configured. Trigger: on event.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>SMTP host</em></td>
+<td>yes</td>
+<td>for example <code>mail.library.example</code></td>
+</tr>
+<tr>
+<td><em>SMTP port</em></td>
+<td>no</td>
+<td>default <code>587</code></td>
+</tr>
+<tr>
+<td><em>Sender address</em></td>
+<td>yes</td>
+<td>the <em>From</em> address</td>
+</tr>
+<tr>
+<td><em>Use TLS</em></td>
+<td>no</td>
+<td>a choice: <code>starttls</code> (default, port 587), <code>tls</code> (port 465) or <code>none</code></td>
+</tr>
+<tr>
+<td><em>SMTP username</em></td>
+<td>no</td>
+<td>when the server asks for a login</td>
+</tr>
+<tr>
+<td><em>Account password</em></td>
+<td>no, secret</td>
+<td></td>
+</tr>
+<tr>
+<td><em>Request timeout</em></td>
+<td>no</td>
+<td>default <code>30s</code></td>
+</tr>
+<tr>
+<td><em>Reply-to address</em></td>
+<td>no</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Open <em>Mail server</em>, <em>Edit configuration…</em>, fill the fields, <em>Save</em>.</li>
+<li><em>Enable</em>.</li>
+<li>Test it: create a hook with <em>Test…</em> (see <a href="#7-hooks-and-notifications">7</a>), or use <em>Forgot your
+   password?</em> on a local account with an email.</li>
+</ol>
+<p>The instance drawer lists the hooks that send through it. <em>SmtpMailer</em> takes files: a hook with an
+export profile attached sends the export as an attachment (see <a href="#72-creating-a-hook">7.2</a>).</p>
+<h4 id="mailtomessage-message">MailtoMessage — Message<a class="headerlink" href="#mailtomessage-message" title="Permanent link">&para;</a></h4>
+<p><em>Message…</em> on a record opens the person's own mail program with a prepared message to the askers,
+the manager or the list author. VERA keeps nothing of the conversation. The shipped instance is
+<em>Mail</em>, disabled. Trigger: on demand.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Copy sender</em></td>
+<td>yes</td>
+<td>a switch; on copies the writer</td>
+</tr>
+</tbody>
+</table>
+<p>Enable it to make <em>Message…</em> appear.</p>
+<h4 id="entrylink-input">EntryLink — Input<a class="headerlink" href="#entrylink-input" title="Permanent link">&para;</a></h4>
+<p>Lets an outside portal (such as the online catalog) link into VERA to propose a document. One
+instance per portal.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Allowed origins</em></td>
+<td>yes</td>
+<td>one origin per line, for example <code>https://portal.library.example</code></td>
+</tr>
+<tr>
+<td><em>Record parameter</em></td>
+<td>no</td>
+<td>the portal's query parameter, for example <code>recordId</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="csvexport-xlsxexport-export-profile">CsvExport, XlsxExport — Export profile<a class="headerlink" href="#csvexport-xlsxexport-export-profile" title="Permanent link">&para;</a></h4>
+<p>An export profile is a named set of fields offered under <em>Export…</em>. Shipped: <em>For scanning</em> (CSV,
+offered on <em>Digitization Lists</em>: shelf mark, barcode, title, volume, pages, sorted by
+shelf mark) and
+<em>Overview</em> (XLSX: title, category, priority, project, status, pages, list). Trigger: on demand.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Columns</em></td>
+<td>yes</td>
+<td>a table: on each row a <em>Field</em> (picked from the export fields, such as <code>document.title</code>) and an optional <em>Heading</em></td>
+</tr>
+<tr>
+<td><em>Sort by</em></td>
+<td>no</td>
+<td>the export field the rows are sorted by, such as <code>iteration.shelfMark</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Offered on</em> chooses the pages: <em>Documents</em>, <em>Requests</em>, <em>Validations</em>, <em>Tasks</em>,
+<em>Digitization Lists</em>. A scanning export belongs on <em>Digitization Lists</em>, so curators build a list
+first. The number of rows is capped by the person's <em>Rows per export</em> limit.</p>
+<hr />
+<h2 id="5-catalog-categories-and-properties">5. Catalog, categories and properties<a class="headerlink" href="#5-catalog-categories-and-properties" title="Permanent link">&para;</a></h2>
+<h3 id="51-the-catalog">5.1 The catalog<a class="headerlink" href="#51-the-catalog" title="Permanent link">&para;</a></h3>
+<p>VERA reads documents from the library catalog through a Catalog adapter. The adapter has no search
+of its own: VERA searches a <strong>mirror</strong> of the catalog that a schedule keeps up to date.</p>
+<ol>
+<li>Create one <em>AlephOaiCatalogAdapter</em> instance per Aleph base (see <a href="#alephoaicatalogadapter-catalog-adapter">4.7</a>).</li>
+<li>On <em>Schedules</em>, choose <em>New schedule</em>: the instance, a name such as <em>MZK01 — catalog mirror</em>,
+   every 1 hour, and <em>If the previous run is still going</em>: <em>Skip this run</em>.</li>
+<li>Watch the first run on <em>Tasks</em>. It reads the whole set; later runs read only what changed. Until
+   it finishes, search finds only what has been read so far, which is worth telling everyone with
+   a <a href="#75-system-announcement">system announcement</a>.</li>
+</ol>
+<p><strong>How long it takes and how much room it needs.</strong> Aleph sets the pace, not VERA: OAI-PMH hands out
+records one page after another. At MZK, MZK01 (about 1.7 million records) loaded at 40–50
+records a second, <strong>about 10 hours</strong>; MZK03 follows. The mirror takes about 2.3 kB of database per
+record, <strong>about 4 GB</strong> for MZK01; size the database's storage for it. Later hourly runs take
+minutes.</p>
+<p>The instance drawer shows <em>Mirror: N records, synced …</em> or <em>Mirror: not synced yet</em>.</p>
+<p>An MZK installation seed can add catalog instances with paused schedules. The pause reason is
+shown on the schedule row; check whether the first run has finished before resuming a schedule.</p>
+<p>Another library system needs its own catalog adapter plugin; the plugin API in the repository
+(<a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/plugin-api.md">plugin API</a>) describes how to write one.</p>
+<h3 id="52-categories">5.2 Categories<a class="headerlink" href="#52-categories" title="Permanent link">&para;</a></h3>
+<p>Categories are the lines of work: the tree all approved work is sorted into, and what mixes and
+plans divide.</p>
+<ul>
+<li><em>+ Top-level category</em> creates one at the top level; <em>+ Child category</em> creates one under the
+  selected category.</li>
+<li>Documents sit only on <strong>leaves</strong>. A leaf that holds documents cannot take a child; use <em>Refine…</em>,
+  which creates a child and moves the documents into it.</li>
+<li><em>Edit…</em> renames or moves a category, with everything under it. A moved category starts with no
+  share in any mix; where it was, its share becomes unallocated.</li>
+<li><em>Delete…</em> removes an empty leaf with no intention scoped to it.</li>
+<li><em>Grant custody…</em> gives category custody (see <a href="#26-category-custody">2.6</a>).</li>
+</ul>
+<p>Category names are kept in both languages. Category ids, needed in some plugin configuration, are
+those of the categories you pick in the <em>MaterialType</em> table.</p>
+<h3 id="53-properties">5.3 Properties<a class="headerlink" href="#53-properties" title="Permanent link">&para;</a></h3>
+<p><em>Properties</em> lists the facts kept about documents and attempts. Page count, material type, shelf
+mark and title are <strong>predefined</strong>: they can be edited but never deleted. Catalog facts are repaired
+in the catalog and read again with <em>Recheck</em>; they are never entered by hand (the page count is the
+exception).</p>
+<p>To define a property:
+1. <em>Properties</em> → <em>New property…</em>.
+2. Fill:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Key</em></td>
+<td>lower-case letters, digits and <code>_</code>, starting with a letter; never changes and is never reused</td>
+</tr>
+<tr>
+<td><em>Name in English</em>, <em>Name in Czech</em></td>
+<td></td>
+</tr>
+<tr>
+<td><em>About</em></td>
+<td><em>The document</em> (true whatever attempt is made, such as its size) or <em>One attempt</em> (such as the scanner used)</td>
+</tr>
+<tr>
+<td><em>Type</em></td>
+<td><em>Text</em>, <em>Number</em> (with a <em>Unit</em>), <em>Yes / no</em>, <em>Date</em>, or <em>One of a set of values</em> (with <em>Values</em> in both languages)</td>
+</tr>
+<tr>
+<td><em>A list</em></td>
+<td>a record may hold several values</td>
+</tr>
+<tr>
+<td><em>Visibility</em></td>
+<td><em>Public</em> (read wherever its record is, <em>My Documents</em> included) or <em>Staff</em></td>
+</tr>
+<tr>
+<td><em>May be entered by hand</em></td>
+<td>and the <em>Tier of a hand value</em></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><em>Create property</em>. VERA creates the permission <code>property.&lt;key&gt;.edit</code>.</li>
+<li>On <em>User management</em>, add that permission to the roles of the people who will enter it.</li>
+</ol>
+<p>Deleting a property removes its values, its permission from every role, and any watchlist or
+intention condition on it; VERA lists these first. Its key is never used again.</p>
+<hr />
+<h2 id="6-validations-and-their-rules">6. Validations and their rules<a class="headerlink" href="#6-validations-and-their-rules" title="Permanent link">&para;</a></h2>
+<p>Before a document goes to scanning, VERA checks it. The checks are plugins:</p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>What it does</th>
+<th>Shipped</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Validation</em></td>
+<td>finds <strong>defects</strong>: a record not complete enough to digitize. Curators accept (<em>approve</em>) or deny them on <em>Validations</em>.</td>
+<td><em>MarcComparator</em></td>
+</tr>
+<tr>
+<td><em>Restriction</em></td>
+<td><strong>forbids</strong> digitizing when a rule matches. Only an administrator can overrule it.</td>
+<td><em>JqRestriction</em></td>
+</tr>
+<tr>
+<td><em>Registry</em></td>
+<td>reports an existing digitized copy; blocks nothing</td>
+<td><em>KrameriusRegistry</em>, <em>RDCZ</em></td>
+</tr>
+</tbody>
+</table>
+<p>Validation and restriction plugins find; they never fix. A defect points to the catalog record,
+which is repaired in the catalog and read again with <em>Recheck</em> on the document.</p>
+<p>As administrator you:
+- <strong>configure the instances</strong> (see <a href="#marccomparator-validation">4.7</a>), and limit each to the
+  <em>Catalog bases</em> its rules were written for;
+- <strong>read the rules</strong> an implementation declares in its drawer, under <em>Rules</em>. A rule's code stays
+  the same between versions, so approvals made against it stay valid;
+- <strong>schedule rechecks</strong>: a <em>Validation</em> or <em>Registry</em> instance on a schedule rechecks the documents
+  still in play (with an open request or an iteration not yet published);
+- <strong>move instances to new versions</strong> carefully: a retired rule's defects are no longer reported and
+  the approvals made against it cover nothing (see <a href="#46-new-plugin-versions-and-signed-packages">4.6</a>);
+- <strong>overrule a restriction</strong> when it is wrong for a document: on <em>Documents</em>, open the document,
+  <em>More</em> → <em>Overrule restriction…</em>, give the reason, <em>Overrule</em>. A recheck that no longer finds the
+  restriction clears it by itself.</p>
+<p>Disabling a validation stops its rules on ingest; defects it already found stay. Disabling a
+restriction stops new prohibitions; what it already forbade stays forbidden until a recheck clears
+it or you overrule it.</p>
+<hr />
+<h2 id="7-hooks-and-notifications">7. Hooks and notifications<a class="headerlink" href="#7-hooks-and-notifications" title="Permanent link">&para;</a></h2>
+<h3 id="71-what-a-hook-is">7.1 What a hook is<a class="headerlink" href="#71-what-a-hook-is" title="Permanent link">&para;</a></h3>
+<p>A <strong>hook</strong> sends a message to a fixed destination when something happens in VERA: it subscribes to
+one or more <strong>events</strong>, optionally narrowed by a condition, and sends through one <strong>delivery
+channel</strong> (a <em>Delivery channel</em> plugin instance; in 1.0.0 <em>SmtpMailer</em>, email) to a recipient,
+with its own batching and retries.</p>
+<p>Events you can subscribe to:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Requests</em></td>
+<td><code>request.created</code>, <code>request.approved</code>, <code>request.declined</code>, <code>request.held</code></td>
+</tr>
+<tr>
+<td><em>Documents</em></td>
+<td><code>iteration.ingested</code>, <code>iteration.ingest_failed</code>, <code>iteration.verdict_accepted</code>, <code>iteration.verdict_denied</code>, <code>iteration.verdict_revoked</code>, <code>iteration.restricted</code>, <code>iteration.reclassified</code>, <code>iteration.cancelled</code>, <code>iteration.not_digitizable</code>, <code>iteration.listed</code>, <code>iteration.digitized</code>, <code>iteration.published</code>, <code>iteration.link_added</code>, <code>iteration.link_changed</code>, <code>iteration.link_made_primary</code>, <code>iteration.link_removed</code></td>
+</tr>
+<tr>
+<td><em>Records</em></td>
+<td><code>document.relinked</code>, <code>document.property_changed</code>, <code>iteration.property_changed</code>, <code>document.registry_changed</code></td>
+</tr>
+<tr>
+<td><em>Lists</em></td>
+<td><code>list.created</code>, <code>list.dates_moved</code>, <code>list.started_early</code>, <code>list.started</code>, <code>list.marked_done</code>, <code>list.deleted</code></td>
+</tr>
+<tr>
+<td><em>Tasks</em></td>
+<td><code>run.finished</code>, <code>run.failed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Configuration changes made by administrators are not hook events; they go to the audit trail
+(see <a href="#9-audit-trail-and-observability">9</a>).</p>
+<h3 id="72-creating-a-hook">7.2 Creating a hook<a class="headerlink" href="#72-creating-a-hook" title="Permanent link">&para;</a></h3>
+<p>You need an enabled delivery channel first (<em>Mail server</em>).</p>
+<ol>
+<li><em>Hooks</em> → <em>New hook…</em>.</li>
+<li><em>Name</em>.</li>
+<li><em>When</em>: pick the events.</li>
+<li><em>Only when</em> (optional): a condition with the filter chips of the page that lists the event's
+   subject, for example <em>category under Periodicals</em> for document events.</li>
+<li><em>Send through</em>: the delivery channel. When the channel takes files (<em>SmtpMailer</em> does), you can
+   <em>Attach an export profile</em>: the hook then attaches the export of the event's subject, for
+   example on <code>list.started</code> the <em>For scanning</em> CSV with every document of the list.</li>
+<li><em>Email address or recipient</em>: the fixed address the hook sends to, such as a team mailbox.
+   Alternatively, tick <em>Recipient is a VERA user who can turn this email off</em> (<em>Recipient
+   preference</em>, email channels only): the hook then mails the person who asked for the request the
+   event concerns, and you fill <em>Name in user preferences</em> (such as <em>Tell me when my request is
+   decided</em>) and <em>Enabled by default for recipients</em>. Each recipient can switch the hook off in
+   their preferences. For request events it mails that request's asker, for document events
+   everyone who asked for the document; each gets their own email in their language.</li>
+<li><em>Message</em>: the text, with public placeholders such as <code>{title}</code>, <code>{decision}</code>, <code>{public_text}</code>
+   and <code>{link}</code>.</li>
+<li><em>Timing</em>: <em>Send each event at once</em>, or <em>Wait for more</em> with <em>Quiet wait · min</em>, <em>Maximum wait ·
+   min</em> and <em>Combine by</em> (<em>recipient</em> or <em>all events</em>).</li>
+<li><em>If delivery fails</em>: <em>Attempts</em> (1–10) and <em>Wait between attempts</em>: <em>Fixed · 5 min</em> or
+   <em>Growing · 1, 2, 4… min</em>.</li>
+<li><em>Preview and send a test…</em> shows the <em>Public preview</em> and <em>Send test</em> sends a sample; a test
+    does not save the hook or add delivery history.</li>
+<li><em>Create hook</em>.</li>
+</ol>
+<p><img alt="The hook editor with events, recipient, message and retries" src="../images/hook-editor.png" />
+<em>The hook editor: events, condition, channel, recipient preference, timing and retries.</em></p>
+<p>A hook sends public wording only: internal reasons and channel secrets are not included.</p>
+<p><strong>The message's data.</strong> Every delivery carries a JSON document (<code>schema: vera.hook/1</code>) with its
+events; a webhook or a file receives it whole, an email fills its template from it. For a list
+event it holds the list and <strong>every document on it</strong> (catalog ID, unit, title, type, shelf mark,
+identifiers, pages, properties, category, priority, project), so the receiver need not call VERA
+back. See <a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/hooks.md">the hook description in the repository</a>.</p>
+<p><strong>Delivery channels.</strong> VERA 1.0.0 ships one channel, <em>SmtpMailer</em> (email, attachments included).
+The <em>Delivery channel</em> plugin kind is ready for a webhook too (VERA then requires an <code>https://</code>
+address), SFTP, a shared folder or chat; such a channel is its own plugin on the plugin API
+(<a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/plugin-api.md">plugin API</a>). How this connects VERA to a digitization line is
+described in <em>VERA in a digitization line</em>.</p>
+<h3 id="73-looking-after-hooks">7.3 Looking after hooks<a class="headerlink" href="#73-looking-after-hooks" title="Permanent link">&para;</a></h3>
+<p><em>Hooks</em> lists every hook with <em>Fires on</em>, the channel and the state; filter by <em>Channel</em> and <em>State</em>
+(<em>Active</em>, <em>Paused</em>, <em>Needs attention</em>). A hook's detail shows its subscription, recipient, timing,
+retries, a public preview and <em>Deliveries</em> with the attempts of the last 7 days.</p>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a delivery <strong>gave up</strong> (ran out of attempts)</td>
+<td>fix the cause (the endpoint, the mail server), then <em>Retry</em> or <em>Retry all</em>; or <em>Discard…</em> it</td>
+</tr>
+<tr>
+<td>deliveries are <strong>waiting</strong> for a batch</td>
+<td><em>Send now</em> sends them at once</td>
+</tr>
+<tr>
+<td>a hook is noisy or wrong</td>
+<td><em>Pause…</em> with a reason; events while paused are never sent later. <em>Resume</em> starts with the next event</td>
+</tr>
+<tr>
+<td>a hook is no longer wanted</td>
+<td><em>Delete…</em>; its delivery history stays for the retention period</td>
+</tr>
+<tr>
+<td>the channel is disabled</td>
+<td>the deliveries wait; they resume when the channel is enabled again</td>
+</tr>
+</tbody>
+</table>
+<p>Delivery history is kept for 30 days. A delivery that gave up stays until it is retried or
+discarded.</p>
+<h3 id="74-notification-settings">7.4 Notification settings<a class="headerlink" href="#74-notification-settings" title="Permanent link">&para;</a></h3>
+<p>What people receive is partly theirs to choose:
+- <strong>Hook emails</strong>: in <em>Preferences → Notifications</em> each person switches user-addressed hooks on or
+  off, or all at once (<em>No Hook email</em>); <em>Do not send notifications</em> suppresses everything. Every
+  hook email carries a link to these choices.
+- <strong>Watchlists</strong>: people save filters as watchlists and choose, per watchlist, whether they are told
+  by browser push or by a delivery channel. As administrator you manage <strong>system watchlists</strong> on
+  <em>System watchlists</em>: shared filters and their audience, created from a page's filter bar.
+- <strong>Browser push</strong> works only if the deployment has VAPID keys (<a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#secrets">INSTALLATION.md, Secrets</a>).
+  Anyone checks it on <em>Preferences → Watchlists</em> with <em>Send a test notification</em>. When the VAPID
+  keys change, the browser registers again the next time VERA is opened.
+- <strong>Finished tasks</strong>: the system watchlist <em>My finished tasks</em> tells everyone when a task they
+  started (an export, say) ends, and the notification offers its file for download. <em>Failed in the
+  last 7 days</em> and <em>Finished, started by hand</em> are for administrators.</p>
+<h3 id="75-system-announcement">7.5 System announcement<a class="headerlink" href="#75-system-announcement" title="Permanent link">&para;</a></h3>
+<p><em>System announcement</em> (a sidebar entry; the permission <code>announcement.manage</code>, which the <em>Admin</em>
+role has) is one announcement for everyone: a strip above every page and on the login page. Use it
+for a planned outage, a fault, or while the catalog is still loading.</p>
+<ol>
+<li>Open <em>System announcement</em>.</li>
+<li>Fill <em>Announcement text</em> in Czech and add English; when only one language is filled, everyone
+   sees that one.</li>
+<li>Choose its <em>Severity</em>: <em>Information</em>, <em>Warning</em> or <em>Outage</em>.</li>
+<li>Optionally <em>Show until</em> (date and time); after it the announcement goes by itself. Empty: until
+   removed.</li>
+<li><em>Publish</em>. The page shows how it looks; others see it within a few minutes.</li>
+</ol>
+<p>Publishing again replaces the announcement; <em>Remove</em> ends it at once. People cannot close it.
+Publishing and removing are recorded in the audit trail.</p>
+<hr />
+<h2 id="8-tasks-and-schedules">8. Tasks and schedules<a class="headerlink" href="#8-tasks-and-schedules" title="Permanent link">&para;</a></h2>
+<h3 id="81-tasks">8.1 Tasks<a class="headerlink" href="#81-tasks" title="Permanent link">&para;</a></h3>
+<p><em>Tasks</em> lists every background run: catalog mirrors, rechecks, generated lists, ingests, custody
+placement, plugin runs. <em>Running</em> runs are at the top, <em>Finished</em> below; filter by <em>State</em>,
+<em>Trigger</em>, <em>Plugin</em>, <em>Started by</em> (<em>Me</em> included) and <em>Started</em>. People without <code>task.read</code> see only their own runs
+under <em>My Tasks</em>.</p>
+<p>A run opens in a drawer: <em>Plugin</em>, <em>Trigger</em>, <em>Started</em>, <em>Took</em>, <em>Items</em> with <em>Errors</em>, <em>What it
+changed</em>, the <em>Log</em> (<em>Download log</em>) and <em>Result files</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Cancel…</em></td>
+<td>a running run; it stops after the current item, and what it changed stays</td>
+</tr>
+<tr>
+<td><em>Run again</em></td>
+<td>a failed or cancelled plugin run; a new run, linked to the old one</td>
+</tr>
+</tbody>
+</table>
+<p>Run states: <em>Running</em>, <em>Done</em>, <em>Done with errors</em>, <em>Failed</em>, <em>Cancelled</em>, <em>Skipped</em>.</p>
+<p><strong>Retention.</strong> Runs are kept 90 days, failed and cancelled ones 365 days by default. To change it,
+choose <em>Change…</em> under the list (<em>Keep runs for</em>: <em>Runs, days</em> and <em>Failed and cancelled, days</em>);
+failed runs must be kept at least as long as the others. Nobody deletes runs by hand. When a run
+expires, what it changed stays in each record's history; only the account of the run goes.</p>
+<h3 id="82-schedules">8.2 Schedules<a class="headerlink" href="#82-schedules" title="Permanent link">&para;</a></h3>
+<p>A schedule is set on <em>Schedules</em> and only there; an instance's drawer shows its schedules and
+links back. Intention repeats are listed here too, but are edited on <em>Intentions</em>.</p>
+<ol>
+<li><em>Schedules</em> → <em>New schedule</em>.</li>
+<li><em>Plugin instance</em>: the instance it runs (only instances that accept <em>on schedule</em>).</li>
+<li><em>Name</em>, in both languages.</li>
+<li><em>Repeat</em>: <em>Every N minutes</em>, <em>Every N hours</em>, <em>Daily</em>, <em>Weekly</em>, <em>Monthly</em>, with the time. Every
+   5 minutes is the shortest; anything faster is an event, and events are hooks.</li>
+<li><em>If the previous run is still going</em>: <em>Skip this run</em> (the next one catches up; right for
+   refreshes such as a mirror) or <em>Wait, then run</em> (never misses one; right for sweeps).</li>
+<li><em>Next runs</em> previews the times. <em>Create schedule</em>.</li>
+</ol>
+<p>On a schedule's row, <em>Last run</em> shows the latest run. <em>Run now</em> starts a run by hand and shows it
+as the latest run; the schedule is unchanged;
+- <em>Pause…</em> with a reason (<em>Why</em>), shown on the schedule so nobody resumes it too early; a run in
+  progress finishes. <em>Resume</em> lets it run by itself again;
+- <em>Edit</em>, and in the editor <em>Delete schedule…</em>; the instance can still be run by hand, and its
+  runs stay.</p>
+<p>The timeline at the top shows the next 24 hours, 7 days or month: one dot per run.</p>
+<p><img alt="Schedules with a paused mirror schedule and its reason" src="../images/schedules.png" />
+<em>Schedules: the timeline and a paused schedule with who paused it and why.</em></p>
+<hr />
+<h2 id="9-audit-trail-and-observability">9. Audit trail and observability<a class="headerlink" href="#9-audit-trail-and-observability" title="Permanent link">&para;</a></h2>
+<p>VERA has no audit page of its own. Every change an administrator makes (roles, users, groups,
+custodies, plugin instances, schedules, hooks…) is recorded in the <strong>audit trail</strong> with who made
+it, when, and what changed field by field (a plugin secret only as <em>changed</em>, never its value).
+The audit trail is kept for ever.</p>
+<p>The audit trail, VERA's logs, traces and the browser's errors are read in <strong>HyperDX</strong>, which the
+deployment runs when observability is on. Its sources:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Audit</em></td>
+<td>every configuration change and every event of the event catalogue; kept for ever</td>
+</tr>
+<tr>
+<td><em>Access</em></td>
+<td>every request through the web server: method, route (the template, never the filled path), status, duration, size; not sampled</td>
+</tr>
+<tr>
+<td><em>Logs</em></td>
+<td>the application's and the workers' logs</td>
+</tr>
+<tr>
+<td><em>Traces</em></td>
+<td>traces of requests, jobs and plugin calls; <strong>10 %</strong> kept by default (<code>observability.traceSampleRatio</code>), the browser's errors, page views and acts always</td>
+</tr>
+<tr>
+<td><em>Client usage</em></td>
+<td>page views and acts chosen, for an overview of use</td>
+</tr>
+<tr>
+<td><em>Metrics</em>, <em>Sessions</em></td>
+<td>metrics and browser sessions</td>
+</tr>
+<tr>
+<td>changes, plugin instances, projects with their requests) that are imported into HyperDX. Setting</td>
+<td></td>
+</tr>
+<tr>
+<td>up HyperDX, its first user and its ingestion key is a deployment task: see <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#10-observability">INSTALLATION.md, chapter 10</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Useful for you:
+- when a page shows <em>Something went wrong</em>, <em>Copy details</em> gives a <em>Reference</em>; searching for it in
+  HyperDX finds the error and the request behind it;
+- the <em>Audit</em> source answers "who changed this role" or "who disabled this instance";
+- people are recorded only by user id, and readers not at all; names, emails, reasons and message
+  texts are never recorded.</p>
+<hr />
+<h2 id="10-troubleshooting">10. Troubleshooting<a class="headerlink" href="#10-troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A person sees <em>No access yet</em></td>
+<td>they hold no role: their login's default role is none, or a mapping did not match</td>
+<td><em>User management</em> → <em>Users</em>, select them, <em>Roles…</em>; or set a default role on <em>Ways in</em></td>
+</tr>
+<tr>
+<td>A person sees <em>You cannot open …</em></td>
+<td>their roles do not include the page</td>
+<td>check their roles; compare with <a href="#what-each-shipped-role-grants">the grants table</a></td>
+</tr>
+<tr>
+<td>Login refused: <em>This account is suspended</em></td>
+<td>the person is suspended</td>
+<td><em>Restore</em> on their record</td>
+</tr>
+<tr>
+<td>Login refused: <em>The login was cancelled or refused at the provider</em></td>
+<td>client, secret or redirect URI wrong at the provider, or the person refused</td>
+<td>check the provider's client and the redirect URI <code>&lt;VERA address&gt;/api/login/&lt;instance id&gt;/callback</code></td>
+</tr>
+<tr>
+<td>A person logs in as a second, new user</td>
+<td>first login through another provider without <em>Match by email</em>, or the user id claim changed at the provider</td>
+<td><em>Link identity…</em> on the original record for future logins; consider <em>Match by email</em></td>
+</tr>
+<tr>
+<td>A role from the provider does not appear</td>
+<td>mappings apply only at login; the group name or <em>Groups claim</em> is wrong</td>
+<td>check <em>Claims it maps to roles</em> and <em>Groups claim</em>; ask the person to log in again</td>
+</tr>
+<tr>
+<td>A role cannot be saved</td>
+<td>a permission misses one it needs, or nobody could manage access</td>
+<td>follow the editor's message: grant the needed permission, or keep <code>access.manage</code></td>
+</tr>
+<tr>
+<td>A login cannot be disabled</td>
+<td>it is the last enabled login</td>
+<td>enable another first</td>
+</tr>
+<tr>
+<td>No verification or password mail</td>
+<td><em>Mail server</em> disabled or misconfigured; <em>Local accounts</em> names another <em>Mail channel</em></td>
+<td>check and enable <em>Mail server</em>; check <em>Tasks</em> for failed mail runs</td>
+</tr>
+<tr>
+<td>An admin-created local account cannot log in</td>
+<td>no password set yet, or its link expired after an hour</td>
+<td>the person uses <em>Forgot your password?</em> (needs an email on the account)</td>
+</tr>
+<tr>
+<td>Searching the catalog finds nothing or little</td>
+<td>the mirror is not synced: schedule paused, first run still going, or failed</td>
+<td><em>Schedules</em>: resume; <em>Tasks</em>: follow or <em>Run again</em>; the instance drawer shows the mirror state; during the first load, publish a <em>System announcement</em></td>
+</tr>
+<tr>
+<td>Catalog search searches nothing</td>
+<td>the text has fewer than 3 characters</td>
+<td>type at least 3 characters</td>
+</tr>
+<tr>
+<td>Browser notifications do not arrive</td>
+<td>the browser or the system blocks them, or the deployment has no VAPID keys</td>
+<td><em>Preferences → Watchlists</em> → <em>Send a test notification</em>; its message says where it fails</td>
+</tr>
+<tr>
+<td>The mirror looks wrong after catalog changes</td>
+<td>stale cursors</td>
+<td><em>Reset…</em> on the catalog adapter, then <em>Run now</em></td>
+</tr>
+<tr>
+<td>A curator does not see a proposal</td>
+<td>no Custody rule places it in their custody, or their role lacks <code>request.read</code>/<code>request.decide</code> <em>in custody</em></td>
+<td>check the custody's record and the rule's <em>Places into</em>; check the <em>Fallback</em></td>
+</tr>
+<tr>
+<td>Proposals pile up in the <em>Fallback</em> with nobody seeing them</td>
+<td>the Fallback has no members</td>
+<td>add members to the Fallback</td>
+</tr>
+<tr>
+<td>A Custody rule shows a warning on <em>Plugins</em></td>
+<td>its custody was deleted</td>
+<td>edit the rule and pick another custody</td>
+</tr>
+<tr>
+<td>Failed additions (<em>Could not be added</em>)</td>
+<td>the ingest failed for some items of a batch</td>
+<td><em>Documents</em> → <em>Group by batch</em> → <em>Retry failed</em></td>
+</tr>
+<tr>
+<td>A document is <em>forbidden</em> by a restriction that does not apply</td>
+<td>the rule misreads the record</td>
+<td>repair the catalog and <em>Recheck</em>, or <em>Overrule restriction…</em></td>
+</tr>
+<tr>
+<td>A hook delivery <em>gave up</em></td>
+<td>the channel or the endpoint failed</td>
+<td>fix it, then <em>Retry</em> / <em>Retry all</em> on <em>Hooks</em></td>
+</tr>
+<tr>
+<td>Hook deliveries are <em>waiting</em></td>
+<td>the channel is disabled, or batching</td>
+<td>enable the channel; <em>Send now</em></td>
+</tr>
+<tr>
+<td>A run failed</td>
+<td>the outside system was unavailable, or the configuration is wrong</td>
+<td>open the run, read the <em>Log</em>; fix; <em>Run again</em></td>
+</tr>
+<tr>
+<td><em>Run now</em> is refused</td>
+<td>the instance is disabled, or it does not run on demand</td>
+<td>enable it; for registries use a schedule</td>
+</tr>
+<tr>
+<td>An instance cannot be enabled</td>
+<td>its version was built for another contract</td>
+<td>upload a version built for contract 1.x</td>
+</tr>
+<tr>
+<td>Plugin upload refused</td>
+<td>not a <code>.jar</code>, no descriptor, version already installed, or an untrusted signer</td>
+<td>check the package; trust a new signer at deployment</td>
+</tr>
+<tr>
+<td><em>Generate</em> or <em>Message…</em> has disappeared</td>
+<td>the last list generator or Message instance is disabled</td>
+<td>enable one</td>
+</tr>
+<tr>
+<td><em>Something went wrong</em> on a page</td>
+<td>an error in the client</td>
+<td><em>Copy details</em>; find the <em>Reference</em> in HyperDX</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4352 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User and operations guide for VERA">
+      
+      
+        <meta name="author" content="Moravian Library in Brno">
+      
+      
+        <link rel="canonical" href="https://moravianlibrary.github.io/vera/admin-guide/">
+      
+      
+        <link rel="prev" href="../user-guide/">
+      
+      
+        <link rel="next" href="../digitization-line/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Příručka správce - VERA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vera-100-prirucka-spravce" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href=".." title="VERA" class="md-header__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VERA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Příručka správce
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na tmavý režim"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Přepnout na tmavý režim" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na světlý režim"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Přepnout na světlý režim" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Zvolte jazyk">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="cs" class="md-select__link">
+              Česky
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/admin-guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="VERA" class="md-nav__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VERA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Úvod
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uživatelská příručka
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Příručka správce
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Příručka správce
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nez-zacnete" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Než začnete
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Než začnete">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-prvni-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 První přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-co-obsahuje-nova-vera" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Co obsahuje nová VERA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-vase-stranky" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Vaše stránky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-jazyk" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Jazyk
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-nastaveni-vera-krok-za-krokem" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Nastavení VERA krok za krokem
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pristup-uzivatele-role-skupiny-a-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Přístup: uživatelé, role, skupiny a správa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Přístup: uživatelé, role, skupiny a správa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-stranka-sprava-uzivatelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Stránka Správa uživatelů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Role
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dodavane-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dodávané role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozsahy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozsahy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#co-davaji-dodavane-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co dávají dodávané role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-nebo-uprava-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření nebo úprava role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smazani-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smazání role
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-uzivatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Uživatelé
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Uživatelé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jak-se-lide-objevuji" class="md-nav__link">
+    <span class="md-ellipsis">
+      Jak se lidé objevují
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jak-se-role-drzi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Jak se role drží
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prideleni-roli-a-skupin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Přidělení rolí a skupin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-mistniho-uctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření místního účtu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propojeni-dalsiho-zpusobu-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Propojení dalšího způsobu přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozastaveni-a-obnoveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pozastavení a obnovení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-skupiny" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Skupiny
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-sprava-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Správa žádostí
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-sprava-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Správa kategorií
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-prihlasovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Přihlašování
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Přihlašování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-mistni-ucty" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Místní účty
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-openid-connect-keycloak-google-azure-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 OpenID Connect (Keycloak, Google, Azure AD…)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-vychozi-role-a-mapovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Výchozí role a mapování
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-vypnuti-zpusobu-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Vypnutí způsobu přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pluginy" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Pluginy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Pluginy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-druhy-implementace-a-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Druhy, implementace a instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-stranka-pluginy" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Stránka Pluginy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-vytvoreni-a-nastaveni-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Vytvoření a nastavení instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-zapnuti-vypnuti-smazani" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Zapnutí, vypnutí, smazání
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-spusteni-instance-a-reset-zrcadla" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Spuštění instance a reset zrcadla
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-nove-verze-pluginu-a-podepsane-balicky" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Nové verze pluginů a podepsané balíčky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-dodavane-pluginy-a-jejich-nastaveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Dodávané pluginy a jejich nastavení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 Dodávané pluginy a jejich nastavení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alephoaicatalogadapter-katalogovy-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      AlephOaiCatalogAdapter — Katalogový adaptér
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriusregistry-registr" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusRegistry — Registr
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rdcz-registr" class="md-nav__link">
+    <span class="md-ellipsis">
+      RDCZ — Registr
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marccomparator-validace" class="md-nav__link">
+    <span class="md-ellipsis">
+      MarcComparator — Validace
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqrestriction-omezeni" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqRestriction — Omezení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqcustody-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqCustody — Správa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuslink-odkaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusLink — Odkaz
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuspublicationdetector-detektor-zverejneni" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusPublicationDetector — Detektor zveřejnění
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materialtype-klasifikator" class="md-nav__link">
+    <span class="md-ellipsis">
+      MaterialType — Klasifikátor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shelfmarktosize-zdroj-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      ShelfMarkToSize — Zdroj vlastností
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prioritythenmix-generator-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      PriorityThenMix — Generátor seznamů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smtpmailer-dorucovaci-kanal" class="md-nav__link">
+    <span class="md-ellipsis">
+      SmtpMailer — Doručovací kanál
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mailtomessage-zprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      MailtoMessage — Zpráva
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entrylink-vstup" class="md-nav__link">
+    <span class="md-ellipsis">
+      EntryLink — Vstup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#csvexport-xlsxexport-exportni-profil" class="md-nav__link">
+    <span class="md-ellipsis">
+      CsvExport, XlsxExport — Exportní profil
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-katalog-kategorie-a-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Katalog, kategorie a vlastnosti
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Katalog, kategorie a vlastnosti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-katalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Katalog
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-kategorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Kategorie
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Vlastnosti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validace-a-jejich-pravidla" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validace a jejich pravidla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-hooky-a-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Hooky a oznámení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Hooky a oznámení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-co-je-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Co je hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-vytvoreni-hooku" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Vytvoření hooku
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-pece-o-hooky" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Péče o hooky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-nastaveni-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Nastavení oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-systemove-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Systémové oznámení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ulohy-a-plany-spousteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Úlohy a plány spouštění
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Úlohy a plány spouštění">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-ulohy" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Úlohy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-plany-spousteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Plány spouštění
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-auditni-stopa-a-pozorovatelnost" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Auditní stopa a pozorovatelnost
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reseni-potizi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Řešení potíží
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digitization-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VERA v digitalizační lince
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalace
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-nez-zacnete" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Než začnete
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Než začnete">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-prvni-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.1 První přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-co-obsahuje-nova-vera" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.2 Co obsahuje nová VERA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-vase-stranky" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.3 Vaše stránky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-jazyk" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.4 Jazyk
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#15-nastaveni-vera-krok-za-krokem" class="md-nav__link">
+    <span class="md-ellipsis">
+      1.5 Nastavení VERA krok za krokem
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-pristup-uzivatele-role-skupiny-a-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Přístup: uživatelé, role, skupiny a správa
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Přístup: uživatelé, role, skupiny a správa">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-stranka-sprava-uzivatelu" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 Stránka Správa uživatelů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 Role
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.2 Role">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#dodavane-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dodávané role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozsahy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozsahy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#co-davaji-dodavane-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co dávají dodávané role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-nebo-uprava-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření nebo úprava role
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smazani-role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smazání role
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-uzivatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.3 Uživatelé
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2.3 Uživatelé">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#jak-se-lide-objevuji" class="md-nav__link">
+    <span class="md-ellipsis">
+      Jak se lidé objevují
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jak-se-role-drzi" class="md-nav__link">
+    <span class="md-ellipsis">
+      Jak se role drží
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prideleni-roli-a-skupin" class="md-nav__link">
+    <span class="md-ellipsis">
+      Přidělení rolí a skupin
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-mistniho-uctu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření místního účtu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#propojeni-dalsiho-zpusobu-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Propojení dalšího způsobu přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozastaveni-a-obnoveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pozastavení a obnovení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-skupiny" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.4 Skupiny
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-sprava-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.5 Správa žádostí
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-sprava-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.6 Správa kategorií
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-prihlasovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Přihlašování
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Přihlašování">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-mistni-ucty" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 Místní účty
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-openid-connect-keycloak-google-azure-ad" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 OpenID Connect (Keycloak, Google, Azure AD…)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-vychozi-role-a-mapovani" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 Výchozí role a mapování
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-vypnuti-zpusobu-prihlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.4 Vypnutí způsobu přihlášení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-pluginy" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Pluginy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Pluginy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-druhy-implementace-a-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 Druhy, implementace a instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-stranka-pluginy" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 Stránka Pluginy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-vytvoreni-a-nastaveni-instance" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 Vytvoření a nastavení instance
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-zapnuti-vypnuti-smazani" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.4 Zapnutí, vypnutí, smazání
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-spusteni-instance-a-reset-zrcadla" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.5 Spuštění instance a reset zrcadla
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-nove-verze-pluginu-a-podepsane-balicky" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.6 Nové verze pluginů a podepsané balíčky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-dodavane-pluginy-a-jejich-nastaveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.7 Dodávané pluginy a jejich nastavení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4.7 Dodávané pluginy a jejich nastavení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#alephoaicatalogadapter-katalogovy-adapter" class="md-nav__link">
+    <span class="md-ellipsis">
+      AlephOaiCatalogAdapter — Katalogový adaptér
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriusregistry-registr" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusRegistry — Registr
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rdcz-registr" class="md-nav__link">
+    <span class="md-ellipsis">
+      RDCZ — Registr
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marccomparator-validace" class="md-nav__link">
+    <span class="md-ellipsis">
+      MarcComparator — Validace
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqrestriction-omezeni" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqRestriction — Omezení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#jqcustody-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      JqCustody — Správa
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuslink-odkaz" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusLink — Odkaz
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krameriuspublicationdetector-detektor-zverejneni" class="md-nav__link">
+    <span class="md-ellipsis">
+      KrameriusPublicationDetector — Detektor zveřejnění
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materialtype-klasifikator" class="md-nav__link">
+    <span class="md-ellipsis">
+      MaterialType — Klasifikátor
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shelfmarktosize-zdroj-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      ShelfMarkToSize — Zdroj vlastností
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prioritythenmix-generator-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      PriorityThenMix — Generátor seznamů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smtpmailer-dorucovaci-kanal" class="md-nav__link">
+    <span class="md-ellipsis">
+      SmtpMailer — Doručovací kanál
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mailtomessage-zprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      MailtoMessage — Zpráva
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entrylink-vstup" class="md-nav__link">
+    <span class="md-ellipsis">
+      EntryLink — Vstup
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#csvexport-xlsxexport-exportni-profil" class="md-nav__link">
+    <span class="md-ellipsis">
+      CsvExport, XlsxExport — Exportní profil
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-katalog-kategorie-a-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Katalog, kategorie a vlastnosti
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Katalog, kategorie a vlastnosti">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-katalog" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 Katalog
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-kategorie" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 Kategorie
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-vlastnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 Vlastnosti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-validace-a-jejich-pravidla" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Validace a jejich pravidla
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-hooky-a-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Hooky a oznámení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Hooky a oznámení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-co-je-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.1 Co je hook
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-vytvoreni-hooku" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.2 Vytvoření hooku
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-pece-o-hooky" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.3 Péče o hooky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-nastaveni-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.4 Nastavení oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#75-systemove-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      7.5 Systémové oznámení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-ulohy-a-plany-spousteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Úlohy a plány spouštění
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Úlohy a plány spouštění">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-ulohy" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.1 Úlohy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-plany-spousteni" class="md-nav__link">
+    <span class="md-ellipsis">
+      8.2 Plány spouštění
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-auditni-stopa-a-pozorovatelnost" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Auditní stopa a pozorovatelnost
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-reseni-potizi" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Řešení potíží
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vera-100-prirucka-spravce">VERA 1.0.0 — Příručka správce<a class="headerlink" href="#vera-100-prirucka-spravce" title="Permanent link">&para;</a></h1>
+<p>VERA rozhoduje, co Moravská zemská knihovna digitalizuje příště, a uchovává, proč. Čtenáři,
+zaměstnanci a projekty navrhují dokumenty z katalogu, kurátoři o návrzích rozhodují, plánovači ze
+schválené práce sestavují digitalizační seznamy pro skenování a VERA sleduje každý dokument, dokud
+není zveřejněn v Krameriovi.</p>
+<p>Tato příručka je určena tomu, kdo VERA provozuje a nastavuje <strong>přímo v aplikaci</strong>: držiteli role
+<em>Správce</em> (<code>admin</code>). Postupuje podle úkolů: kdo smí co dělat, jak se lidé přihlašují, které pluginy
+propojují VERA s katalogem, registry a poštovním serverem, jak se posílají oznámení a co běží na
+pozadí.</p>
+<p>Instalací VERA na servery (Helm, Docker Compose, přímo na server), zálohováním, aktualizacemi a
+tajnými údaji nasazení se příručka nezabývá. Najdete je v
+<a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md">INSTALLATION.md</a> a v
+samostatné instalační příručce.</p>
+<p>Texty <em>kurzivou</em> jsou popisky, které VERA zobrazuje v češtině. Pokud VERA používáte v angličtině,
+použijte anglickou verzi příručky.</p>
+<hr />
+<h2 id="1-nez-zacnete">1. Než začnete<a class="headerlink" href="#1-nez-zacnete" title="Permanent link">&para;</a></h2>
+<h3 id="11-prvni-prihlaseni">1.1 První přihlášení<a class="headerlink" href="#11-prvni-prihlaseni" title="Permanent link">&para;</a></h3>
+<p>První správce vznikne při instalaci VERA do prázdné databáze, z e-mailu a hesla zadaných při
+instalaci (viz <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#7-the-first-login">INSTALLATION.md, kapitola 7</a>). Je to místní účet s rolí <em>Správce</em>.</p>
+<ol>
+<li>Otevřete adresu VERA. Zobrazí se stránka <em>Přihlášení do systému VERA</em>.</li>
+<li>V části <em>Přihlásit se účtem VERA</em> zadejte do pole <em>Uživatelské jméno</em> e-mail prvního správce,
+   vyplňte <em>Heslo</em> a zvolte <em>Přihlásit se</em>.</li>
+<li>VERA otevře první stránku z vašeho bočního panelu.</li>
+</ol>
+<p><img alt="Přihlašovací stránka s volbou jazyka a formulářem místního účtu" src="../images/login-page.png" />
+<em>Přihlašovací stránka: jedna položka za každý zapnutý způsob přihlášení a volba Jazyk.</em></p>
+<p>Pokud uvidíte <em>Zatím nemáte přístup</em>, účet nemá žádnou roli; pokud přihlášení skončí hláškou
+<em>Tento účet je pozastavený</em>, někdo ho pozastavil (viz <a href="#10-reseni-potizi">Řešení potíží</a>).</p>
+<p>Vždy musí existovat někdo, kdo smí spravovat přístup: VERA odmítne každou změnu, po které by
+oprávnění <code>access.manage</code> nedržel nikdo (úpravou či smazáním role nebo změnou něčích rolí). Dejte
+roli <em>Správce</em> brzy i druhému člověku, aby knihovna nezávisela na jediném účtu.</p>
+<h3 id="12-co-obsahuje-nova-vera">1.2 Co obsahuje nová VERA<a class="headerlink" href="#12-co-obsahuje-nova-vera" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Kde</th>
+<th>Co tam je</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Pluginy</em></td>
+<td>všechny dodávané implementace pluginů a tyto instance: <em>Místní účty</em> (zapnuto, registrace vypnutá), <em>Poštovní server</em> (vypnuto), <em>Pošta</em> (vypnuto) a dva exportní profily, <em>Pro skenování</em> (CSV) a <em>Přehled</em> (XLSX), oba zapnuté</td>
+</tr>
+<tr>
+<td><em>Správa uživatelů</em></td>
+<td>vy, šest dodaných rolí a správa žádostí <em>Výchozí</em> (záložní)</td>
+</tr>
+<tr>
+<td><em>Úlohy</em></td>
+<td>doba uchování běhů 90 dní, neúspěšných a zrušených 365 dní</td>
+</tr>
+<tr>
+<td><em>Systémové pohledy</em></td>
+<td>13 pohledů pro jednotlivé role, například <em>Čeká na rozhodnutí</em> (Žádosti), <em>Aktuální</em> (Digitalizační seznamy), <em>Moje dokončené úlohy</em> a <em>Selhalo za 7 dní</em> (Úlohy); úplný seznam je v uživatelské příručce, kapitola 14</td>
+</tr>
+<tr>
+<td><em>Záměry</em></td>
+<td>záměr <em>Celkový výstup</em>: počítá veškerou práci, bez cíle a bez konce</td>
+</tr>
+<tr>
+<td><em>Vlastnosti</em></td>
+<td>předdefinované <em>Počet stran</em>, <em>Typ dokumentu</em>, <em>Signatura</em> a <em>Název</em></td>
+</tr>
+<tr>
+<td>jinde</td>
+<td>žádné kategorie, projekty, dokumenty ani plány spouštění</td>
+</tr>
+</tbody>
+</table>
+<p>Instalační data MZK navíc přidávají katalogové instance s pozastavenými plány zrcadlení;
+obecná instalační data katalogy nepřidávají.</p>
+<h3 id="13-vase-stranky">1.3 Vaše stránky<a class="headerlink" href="#13-vase-stranky" title="Permanent link">&para;</a></h3>
+<p>Boční panel je jeden plochý seznam. S rolí <em>Správce</em> vidíte všechny položky. Stránky, se kterými
+pracuje tato příručka, jsou tučně.</p>
+<table>
+<thead>
+<tr>
+<th>Položka</th>
+<th>K čemu slouží</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Moje dokumenty</em></td>
+<td>co jste sami navrhli</td>
+</tr>
+<tr>
+<td><em>Digitalizace</em></td>
+<td>schválená práce v podrobnostech pro zaměstnance; také nepřijaté přírůstky seskupené podle dávky</td>
+</tr>
+<tr>
+<td><em>Žádosti</em></td>
+<td>návrhy čekající na rozhodnutí a zamítnuté návrhy</td>
+</tr>
+<tr>
+<td><em>Validace</em></td>
+<td>dokumenty zadržené vadami nebo omezeními</td>
+</tr>
+<tr>
+<td><em>Digitalizační seznamy</em>, <em>Projekty</em>, <em>Záměry</em>, <em>Rozložení kategorií</em></td>
+<td>plánování</td>
+</tr>
+<tr>
+<td><strong>Kategorie</strong></td>
+<td>strom kategorií a správa kategorií</td>
+</tr>
+<tr>
+<td><strong>Úlohy</strong></td>
+<td>všechny běhy na pozadí</td>
+</tr>
+<tr>
+<td><strong>Plány spouštění</strong></td>
+<td>co běží samo</td>
+</tr>
+<tr>
+<td><strong>Správa uživatelů</strong></td>
+<td>uživatelé, role, skupiny, správa žádostí, cesty dovnitř</td>
+</tr>
+<tr>
+<td><strong>Pluginy</strong></td>
+<td>implementace a instance pluginů</td>
+</tr>
+<tr>
+<td><strong>Vlastnosti</strong></td>
+<td>vlastnosti dokumentů a pokusů o digitalizaci</td>
+</tr>
+<tr>
+<td><strong>Hooky</strong></td>
+<td>zprávy odesílané, když se něco stane</td>
+</tr>
+<tr>
+<td><strong>Systémové pohledy</strong></td>
+<td>sdílené uložené filtry a kdo je vidí</td>
+</tr>
+<tr>
+<td><strong>Systémové oznámení</strong></td>
+<td>pruh s oznámením pro všechny nad každou stránkou a na přihlašovací stránce</td>
+</tr>
+</tbody>
+</table>
+<p>Nabídka uživatele v patě bočního panelu obsahuje vaše jméno, <em>Předvolby</em> (<em>Uložené pohledy</em>,
+<em>Oznámení</em>, <em>Zobrazení</em>, <em>Účet</em>), volbu vzhledu a <em>Odhlásit se</em>. Když běží nějaká vaše úloha, pata
+panelu ji ukazuje (<em>Běžící úlohy</em>); kliknutím ji otevřete.</p>
+<p>Kdo otevře stránku, kterou jeho role nezahrnují, uvidí <em>Stránku … nemůžete otevřít</em>. Akce, které
+člověk nesmí použít, se vůbec nezobrazují (nejsou jen zašedlé). Když zjišťujete, co kdo vidí,
+dívejte se na jeho role, ne na vlastní obrazovku.</p>
+<h3 id="14-jazyk">1.4 Jazyk<a class="headerlink" href="#14-jazyk" title="Permanent link">&para;</a></h3>
+<p>VERA mluví česky a anglicky.
+- Na přihlašovací stránce přepnete jazyk volbou <em>Jazyk</em> ještě před přihlášením. Volba nahradí
+  jazyk, který měl člověk nastavený.
+- Po přihlášení si jazyk každý změní v <em>Předvolby → Zobrazení → Jazyk</em>. Jazyk patří člověku a
+  platí v kterémkoli prohlížeči.
+- Názvy, které lidé dávají záznamům, se ukládají v obou jazycích: role, správy žádostí, instance
+  pluginů, kategorie, vlastnosti, plány spouštění, pohledy. Editor ukazuje název v jazyce, který
+  právě používáte; <em>Přidat anglický název</em> / <em>Přidat anglický popis</em> doplní druhý. Záznam se
+  zobrazí v jazyce čtenáře, jinak anglicky.</p>
+<p>Vyplňte oba jazyky u všeho, co uvidí ostatní, například u popisu role nebo textu přihlašovacího
+tlačítka.</p>
+<h3 id="15-nastaveni-vera-krok-za-krokem">1.5 Nastavení VERA krok za krokem<a class="headerlink" href="#15-nastaveni-vera-krok-za-krokem" title="Permanent link">&para;</a></h3>
+<p>Každý krok potřebuje ten předchozí. Podrobnosti jsou v dalších kapitolách.</p>
+<table>
+<thead>
+<tr>
+<th>Krok</th>
+<th>Kde</th>
+<th>Oddíl</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Poštovní server</td>
+<td><em>Pluginy</em> → <em>Poštovní server</em></td>
+<td><a href="#smtpmailer-dorucovaci-kanal">4.7</a></td>
+</tr>
+<tr>
+<td>2. Přihlašování: místní účty, OpenID Connect knihovny</td>
+<td><em>Pluginy</em></td>
+<td><a href="#3-prihlasovani">3</a></td>
+</tr>
+<tr>
+<td>3. Katalogové adaptéry a plány zrcadlení</td>
+<td><em>Pluginy</em>, <em>Plány spouštění</em></td>
+<td><a href="#51-katalog">5.1</a></td>
+</tr>
+<tr>
+<td>4. Registry (Kramerius) a validace (MARC comparator)</td>
+<td><em>Pluginy</em>, <em>Plány spouštění</em></td>
+<td><a href="#6-validace-a-jejich-pravidla">6</a></td>
+</tr>
+<tr>
+<td>5. Strom kategorií a správa kategorií</td>
+<td><em>Kategorie</em></td>
+<td><a href="#52-kategorie">5.2</a></td>
+</tr>
+<tr>
+<td>6. Skupiny, správy žádostí, pravidla správy, členové záložní správy</td>
+<td><em>Správa uživatelů</em>, <em>Pluginy</em></td>
+<td><a href="#24-skupiny">2.4</a>, <a href="#25-sprava-zadosti">2.5</a></td>
+</tr>
+<tr>
+<td>7. Klasifikátor a vlastnosti</td>
+<td><em>Pluginy</em>, <em>Vlastnosti</em></td>
+<td><a href="#53-vlastnosti">5.3</a></td>
+</tr>
+<tr>
+<td>8. Generátor seznamů</td>
+<td><em>Pluginy</em></td>
+<td><a href="#prioritythenmix-generator-seznamu">4.7</a></td>
+</tr>
+<tr>
+<td>9. Zprávy, hooky, vstupní odkazy</td>
+<td><em>Pluginy</em>, <em>Hooky</em></td>
+<td><a href="#7-hooky-a-oznameni">7</a></td>
+</tr>
+<tr>
+<td>10. Lidé a jejich role</td>
+<td><em>Správa uživatelů</em></td>
+<td><a href="#23-uzivatele">2.3</a></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-pristup-uzivatele-role-skupiny-a-sprava">2. Přístup: uživatelé, role, skupiny a správa<a class="headerlink" href="#2-pristup-uzivatele-role-skupiny-a-sprava" title="Permanent link">&para;</a></h2>
+<p>VERA odděluje dvě otázky:
+- <strong>co člověk smí dělat</strong>, určují jeho <strong>role</strong>. Role je sada oprávnění; každé oprávnění má
+  <strong>rozsah</strong>;
+- <strong>na čem to smí dělat</strong>, určuje <strong>správa</strong> a <strong>členství v projektech</strong>: správa žádostí (o kterých
+  návrzích rozhoduje), správa kategorií (která schválená práce je jeho) a projekty, jichž je členem.</p>
+<p><strong>Skupina</strong> nese odpovědnost (správu, členství v projektech), nikdy roli. Schopnosti člověk získá
+jen rolí, kterou dostane přímo on.</p>
+<h3 id="21-stranka-sprava-uzivatelu">2.1 Stránka Správa uživatelů<a class="headerlink" href="#21-stranka-sprava-uzivatelu" title="Permanent link">&para;</a></h3>
+<p><em>Správa uživatelů</em> má pět pohledů:</p>
+<table>
+<thead>
+<tr>
+<th>Pohled</th>
+<th>Co ukazuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Uživatelé</em></td>
+<td>lidé a agenti (pluginy, které navrhují jako člověk), jejich role, skupiny a přístup</td>
+</tr>
+<tr>
+<td><em>Role</em></td>
+<td>role, jejich oprávnění a držitelé</td>
+</tr>
+<tr>
+<td><em>Skupiny</em></td>
+<td>skupiny, jejich členové a co členství dává</td>
+</tr>
+<tr>
+<td><em>Správa</em></td>
+<td>sady správy žádostí a správa kategorií</td>
+</tr>
+<tr>
+<td><em>Cesty dovnitř</em></td>
+<td>zapnuté způsoby přihlášení, kolik lidí se přes ně přihlašuje, a jejich výchozí role</td>
+</tr>
+</tbody>
+</table>
+<p>Po výběru záznamu vidíte podrobnosti: co člověk smí dělat a <strong>jak k tomu přišel</strong> (<em>ručně</em>,
+<em>namapováno z …</em>, <em>přes</em> skupinu). <em>Prozkoumat vztahy</em> ukáže vazby záznamu na ostatní.</p>
+<p><img alt="Správa uživatelů, záznam uživatele s rolemi a jejich původem" src="../images/access-user-record.png" />
+<em>Záznam uživatele: role s původem, skupiny, správa žádostí, správa kategorií, projekty.</em></p>
+<p>Zobrazení stránky vyžaduje <code>access.read</code>, jakákoli změna <code>access.manage</code>.</p>
+<h3 id="22-role">2.2 Role<a class="headerlink" href="#22-role" title="Permanent link">&para;</a></h3>
+<h4 id="dodavane-role">Dodávané role<a class="headerlink" href="#dodavane-role" title="Permanent link">&para;</a></h4>
+<p>VERA instaluje šest rolí. Jsou to běžné role: můžete je upravit i smazat jako kterékoli jiné.
+Identifikátorem role je její název malými písmeny se spojovníky (<code>dig-curator</code>); zobrazované názvy
+a popis se ukládají v každém jazyce.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Český název</th>
+<th>Pro koho</th>
+<th>Položek na podání</th>
+<th>Návrhů za den</th>
+<th>Položek v digitalizačním seznamu</th>
+<th>Řádků v exportu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reader</code></td>
+<td>Čtenář</td>
+<td>čtenáři a badatelé: podávají návrhy a sledují své žádosti; jen <em>Moje dokumenty</em></td>
+<td>10</td>
+<td>100</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>staff</code></td>
+<td>Zaměstnanec</td>
+<td>zaměstnanci knihovny: oprávnění čtenáře s vyšším denním limitem</td>
+<td>10</td>
+<td>300</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>project-user</code></td>
+<td>Projektový pracovník</td>
+<td>zakládá projekty a vede ty, které spravuje; sleduje dokumenty a záměry svých projektů</td>
+<td>10</td>
+<td>300</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>curator</code></td>
+<td>Kurátor</td>
+<td>rozhoduje o návrzích ve své správě žádostí; ve své správě kategorií validuje, třídí, pozastavuje, zveřejňuje a opakuje nepřijaté přírůstky; rozhoduje o projektech</td>
+<td>neomezeně</td>
+<td>neomezeně</td>
+<td>—</td>
+<td>1 000</td>
+</tr>
+<tr>
+<td><code>dig-curator</code></td>
+<td>Digitalizační kurátor</td>
+<td>plánuje práci: seznamy, záměry, rozložení a všechny projekty; ve své správě má i úkony kurátora; pozastavuje a obnovuje kdekoli</td>
+<td>neomezeně</td>
+<td>neomezeně</td>
+<td>500</td>
+<td>5 000</td>
+</tr>
+<tr>
+<td><code>admin</code></td>
+<td>Správce</td>
+<td>všechna oprávnění v každém rozsahu</td>
+<td>neomezeně</td>
+<td>neomezeně</td>
+<td>neomezeně</td>
+<td>neomezeně</td>
+</tr>
+</tbody>
+</table>
+<p>„—“ znamená, že role nedává oprávnění, na které se limit vztahuje, takže se limit nepočítá.</p>
+<h4 id="rozsahy">Rozsahy<a class="headerlink" href="#rozsahy" title="Permanent link">&para;</a></h4>
+<p>Rozsah oprávnění říká, na které záznamy oprávnění sahá. Editor rolí nabízí u každého oprávnění jen
+rozsahy, které přijímá.</p>
+<table>
+<thead>
+<tr>
+<th>Rozsah (na obrazovce)</th>
+<th>Sahá na</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>vlastní</em></td>
+<td>vlastní záznamy držitele (co sám navrhl, běhy, které spustil); rozsah se nevolí</td>
+</tr>
+<tr>
+<td><em>ve správě</em></td>
+<td>záznamy ve správě držitele: návrh v některé z jeho správ žádostí, nebo dokument či kategorii v jeho správě kategorií (i pod ní)</td>
+</tr>
+<tr>
+<td><em>v projektech</em></td>
+<td>záznamy projektů, které držitel vede, jichž je členem nebo do nichž patří přes skupinu</td>
+</tr>
+<tr>
+<td><em>vedené projekty</em></td>
+<td>projekty, které držitel vede</td>
+</tr>
+<tr>
+<td><em>vše</em></td>
+<td>všechny záznamy</td>
+</tr>
+</tbody>
+</table>
+<p>Oprávnění člověka jsou sjednocením jeho rolí: každé oprávnění v nejširším rozsahu, jaký mu
+kterákoli role dává. Zákaz („deny“) neexistuje.</p>
+<h4 id="co-davaji-dodavane-role">Co dávají dodávané role<a class="headerlink" href="#co-davaji-dodavane-role" title="Permanent link">&para;</a></h4>
+<p>Oprávnění jsou seskupena jako v editoru rolí. Kódy uvádíme, protože je používá editor rolí i
+hlášky o odmítnutí.</p>
+<table>
+<thead>
+<tr>
+<th>Oprávnění</th>
+<th>Co umožňuje</th>
+<th>Čtenář</th>
+<th>Zaměstnanec</th>
+<th>Projektový pracovník</th>
+<th>Kurátor</th>
+<th>Digitalizační kurátor</th>
+<th>Správce</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Žádosti</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>request.create</code></td>
+<td>podat návrh</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+</tr>
+<tr>
+<td><code>request.read_mine</code></td>
+<td>Moje dokumenty</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>v projektech</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+</tr>
+<tr>
+<td><code>request.withdraw_own</code></td>
+<td>stáhnout vlastní žádost</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+</tr>
+<tr>
+<td><code>request.read</code></td>
+<td>žádosti ostatních</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>request.decide</code></td>
+<td>schválit nebo zamítnout návrh</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>request.read_ingest</code></td>
+<td>podrobnosti příjmu: dávka, text chyby</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>request.retry</code></td>
+<td>spustit příjem znovu</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>request.read_payload</code></td>
+<td>surové odpovědi</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.read</code></td>
+<td>vidět projekty</td>
+<td></td>
+<td></td>
+<td>v projektech</td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.create</code></td>
+<td>založit projekt</td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.edit</code></td>
+<td>upravit projekt</td>
+<td></td>
+<td></td>
+<td>vedené projekty</td>
+<td>vedené projekty</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.manage_members</code></td>
+<td>kdo je v projektu a kdo ho vede</td>
+<td></td>
+<td></td>
+<td>vedené projekty</td>
+<td>vedené projekty</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.delete</code></td>
+<td>smazat projekt bez návrhů</td>
+<td></td>
+<td></td>
+<td>vedené projekty</td>
+<td>vedené projekty</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>project.decide</code></td>
+<td>schválit nebo zamítnout projekt</td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><strong>Pokusy o digitalizaci</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>iteration.read</code></td>
+<td>dokumenty ostatních</td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>iteration.recheck</code></td>
+<td>znovu načíst záznam a spustit kontroly</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>iteration.classify</code></td>
+<td>kategorie a priorita po schválení</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>validation.approve</code></td>
+<td>přijmout nevyřešené vady</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>validation.deny</code></td>
+<td>odmítnout, s důvodem</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>validation.revoke</code></td>
+<td>vzít schválení zpět</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>restriction.overrule</code></td>
+<td>zrušit omezení</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>iteration.cancel</code></td>
+<td>pozastavit práci, s důvodem</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>iteration.resume</code></td>
+<td>obnovit pozastavenou práci</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>iteration.publish</code></td>
+<td>zadat odkaz, kde je digitalizát dostupný</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><strong>Plánování</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>list.read</code></td>
+<td>vidět digitalizační seznamy</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>list.create</code></td>
+<td>sestavit seznam, i generátorem</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>list.edit</code></td>
+<td>členy a termíny</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>list.delete</code></td>
+<td>vrátit členy seznamu do zásobníku</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>intention.read</code></td>
+<td>vidět záměry</td>
+<td></td>
+<td></td>
+<td>v projektech</td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>intention.edit</code></td>
+<td>vytvářet a upravovat záměry</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>intention.repeat</code></td>
+<td>opakované záměry</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>mix.read</code></td>
+<td>vidět rozložení</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>mix.edit</code></td>
+<td>vytvářet rozložení a upravovat podíly</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>mix.manage</code></td>
+<td>archivovat rozložení, volit hlavní rozložení</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><strong>Kategorie</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>category.read</code></td>
+<td>vidět strom</td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+<td>vše</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>category.edit</code></td>
+<td>přejmenovat, přesunout, rozčlenit</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>category.grant_custody</code></td>
+<td>přizvat někoho ke správě větve</td>
+<td></td>
+<td></td>
+<td></td>
+<td>ve správě</td>
+<td>ve správě</td>
+<td>vše</td>
+</tr>
+<tr>
+<td><strong>Uložené pohledy</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>watch</code></td>
+<td>ukládat pohledy</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+</tr>
+<tr>
+<td><code>watchlist.manage_system</code></td>
+<td>systémové pohledy a kdo je vidí</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><strong>Vlastnosti</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>property.&lt;klíč&gt;.edit</code></td>
+<td>zadat vlastnost ručně, jedno za každou vlastnost</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Správa</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>task.read_own</code></td>
+<td>úlohy, které jsem spustil(a), a jejich zrušení</td>
+<td></td>
+<td></td>
+<td></td>
+<td>vlastní</td>
+<td>vlastní</td>
+<td>vlastní</td>
+</tr>
+<tr>
+<td><code>task.read</code></td>
+<td>úlohy všech a plány spouštění</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>task.cancel</code></td>
+<td>zrušit běh někoho jiného</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>task.schedule</code></td>
+<td>upravovat plány spouštění a dobu uchování</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>plugin.read</code></td>
+<td>vidět pluginy</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>plugin.configure</code></td>
+<td>nastavovat instance</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>plugin.upload_code</code></td>
+<td>instalovat kód pluginů</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>plugin.run</code></td>
+<td>spustit plugin hned</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>hook.read</code></td>
+<td>vidět hooky</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>hook.configure</code></td>
+<td>upravovat hooky</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>announcement.manage</code></td>
+<td>nastavit nebo odebrat systémové oznámení</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>property.define</code></td>
+<td>definovat vlastnosti</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>access.read</code></td>
+<td>vidět uživatele, skupiny a role</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+<tr>
+<td><code>access.manage</code></td>
+<td>měnit je, včetně rolí</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>vše</td>
+</tr>
+</tbody>
+</table>
+<p>Oprávnění <code>property.&lt;klíč&gt;.edit</code> vzniká s každou vlastností, kterou definujete (viz
+<a href="#53-vlastnosti">5.3</a>); žádná dodávaná role ho nemá, dokud ho nepřidělíte.</p>
+<p>Některá oprávnění potřebují ve stejné roli jiné (například <code>request.decide</code> potřebuje
+<code>request.read</code>, <code>plugin.configure</code> potřebuje <code>plugin.read</code>). Editor rolí potřebné oprávnění
+zaškrtne sám a roli, které nějaké chybí, odmítne uložit.</p>
+<h4 id="limity">Limity<a class="headerlink" href="#limity" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Limit (editor rolí)</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Položek na podání</em></td>
+<td>nejvyšší počet položek v jednom podání návrhů</td>
+</tr>
+<tr>
+<td><em>Návrhů za den</em></td>
+<td>přijaté položky na osobu za kalendářní den knihovny (Europe/Prague)</td>
+</tr>
+<tr>
+<td><em>Položek v digitalizačním seznamu</em></td>
+<td>nejvyšší počet položek v jednom digitalizačním seznamu</td>
+</tr>
+<tr>
+<td><em>Řádků v exportu</em></td>
+<td>nejvyšší počet řádků v jednom exportu</td>
+</tr>
+</tbody>
+</table>
+<p>Každý limit lze vypnout (<em>Bez limitu podání</em>, <em>Bez denního limitu</em>, <em>Bez limitu velikosti
+seznamu</em>, <em>Bez limitu řádků exportu</em>). Má-li člověk více rolí, platí nejvyšší limit, nebo žádný,
+pokud ho některá role nemá. U limitů návrhů se počítají jen role, které dávají <code>request.create</code>;
+u limitu seznamu jen role, které dávají <code>list.create</code>.</p>
+<h4 id="vytvoreni-nebo-uprava-role">Vytvoření nebo úprava role<a class="headerlink" href="#vytvoreni-nebo-uprava-role" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Otevřete <em>Správa uživatelů</em> → <em>Role</em>.</li>
+<li>Zvolte <em>Nová role</em>, nebo vyberte roli a zvolte <em>Upravit oprávnění…</em> (případně <em>Duplikovat</em>,
+   chcete-li začít z kopie).</li>
+<li>Vyplňte <em>Název</em> (například <code>kurator-map</code>; VERA převede písmena na malá a mezery na spojovníky)
+   a <em>K čemu je</em>. Druhý jazyk doplníte volbami <em>Přidat anglický název</em> a <em>Přidat anglický popis</em>.</li>
+<li>Zaškrtněte oprávnění a u každého vyberte rozsah.</li>
+<li>Nastavte limity.</li>
+<li>Před uložením VERA vypíše změnu a <strong>koho zasáhne hned</strong>: kdo jaká oprávnění získá a ztratí.
+   Zvolte <em>Vytvořit roli</em> nebo <em>Uložit roli</em>.</li>
+</ol>
+<p><img alt="Editor rolí s oprávněními, rozsahy a limity" src="../images/role-editor.png" />
+<em>Editor rolí: oprávnění seskupená podle oblastí, rozsah u každého oprávnění, limity dole.</em></p>
+<p>Nová role nic nedělá, dokud ji někomu nedáte nebo ji neuvede mapování přihlášení OpenID Connect.</p>
+<h4 id="smazani-role">Smazání role<a class="headerlink" href="#smazani-role" title="Permanent link">&para;</a></h4>
+<p>Vyberte roli a zvolte <em>Smazat…</em>. VERA nejdřív ukáže, kdo ji drží a co si každý ponechá, a která
+mapování přihlášení ji uvádějí. Držitelé ztratí, co jim dávala jen tato role; mapování, které ji
+uvádí, přestane cokoli dávat, dokud ho v <em>Pluginech</em> nezměníte (instance zobrazí varování). Smazání
+se odmítne, pokud by pak nikdo nemohl spravovat přístup.</p>
+<h3 id="23-uzivatele">2.3 Uživatelé<a class="headerlink" href="#23-uzivatele" title="Permanent link">&para;</a></h3>
+<h4 id="jak-se-lide-objevuji">Jak se lidé objevují<a class="headerlink" href="#jak-se-lide-objevuji" title="Permanent link">&para;</a></h4>
+<ul>
+<li>Lidé s knihovním účtem se objeví sami při <strong>prvním přihlášení</strong> přes OpenID Connect. Dostanou
+  výchozí roli tohoto způsobu přihlášení a to, co dají jeho mapování.</li>
+<li>Lidé bez něj dostanou <strong>místní účet</strong>: vytvoříte ho vy, nebo si ho vytvoří sami, je-li zapnutá
+  registrace.</li>
+<li><strong>Agenti</strong> jsou pluginy, které navrhují jako člověk (pod <em>Agenti</em>). Vznikají se svým pluginem a
+  nikdy se nepřihlašují.</li>
+</ul>
+<p>Kdo nemá žádnou roli, vidí jen <em>Zatím nemáte přístup</em> a v pohledu <em>Uživatelé</em> je uveden jako
+<em>Zatím bez role</em>. Dejte mu roli (alespoň <em>Čtenář</em>).</p>
+<h4 id="jak-se-role-drzi">Jak se role drží<a class="headerlink" href="#jak-se-role-drzi" title="Permanent link">&para;</a></h4>
+<table>
+<thead>
+<tr>
+<th>Na obrazovce</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>ručně</em></td>
+<td>dali jste ji v <em>Správě uživatelů</em></td>
+</tr>
+<tr>
+<td><em>namapováno z …</em></td>
+<td>dal ji způsob přihlášení, jako výchozí roli nebo podle skupiny u poskytovatele</td>
+</tr>
+<tr>
+<td><em>ručně i namapováno</em></td>
+<td>obojí; není to konflikt: po odebrání ruční role platí namapovaná dál</td>
+</tr>
+</tbody>
+</table>
+<p>Namapované role se řídí poskytovatelem identity a ověřují se při <strong>každém přihlášení</strong>. V <em>Správě
+uživatelů</em> je měnit nelze: změňte je u poskytovatele, nebo změňte mapování v <em>Pluginech</em>. Chcete-li
+někomu přístup odebrat hned, pozastavte ho (viz níže); role odebraná u poskytovatele zmizí až při
+jeho příštím přihlášení.</p>
+<h4 id="prideleni-roli-a-skupin">Přidělení rolí a skupin<a class="headerlink" href="#prideleni-roli-a-skupin" title="Permanent link">&para;</a></h4>
+<ol>
+<li>Otevřete <em>Správa uživatelů</em> → <em>Uživatelé</em> a vyberte člověka.</li>
+<li>Zvolte <em>Role…</em>, zaškrtněte role, které drží ručně, a <em>Uložit role</em>.</li>
+<li>Zvolte <em>Skupiny…</em>, zaškrtněte jeho skupiny a <em>Uložit skupiny</em>. Dialog ukáže, co která skupina
+   dává (správu, projekty).</li>
+</ol>
+<h4 id="vytvoreni-mistniho-uctu">Vytvoření místního účtu<a class="headerlink" href="#vytvoreni-mistniho-uctu" title="Permanent link">&para;</a></h4>
+<p>Jde to jen tehdy, je-li zapnutý způsob přihlášení <em>Místní účty</em>.</p>
+<ol>
+<li>V <em>Správě uživatelů</em> zvolte <em>Nový místní účet</em>.</li>
+<li>Vyplňte <em>Jméno</em>, <em>Uživatelské jméno</em> (jedinečné mezi místními účty), <em>E-mail</em> a ručně
+   přidělené <em>Role</em>.</li>
+<li>Zvolte <em>Vytvořit účet</em>.</li>
+</ol>
+<p>Účet vznikne bez hesla a VERA hned pošle na jeho e-mail odkaz pro nastavení hesla (v jazyce
+člověka). Odkaz platí <strong>1 hodinu</strong>; kdo ho nestihne, použije na přihlašovacím formuláři <em>Zapomněli
+jste heslo?</em> a dostane nový. K obojímu musí mít účet e-mail a <em>Místní účty</em> zapnutý poštovní kanál;
+když e-mail odejít nemůže, VERA to po vytvoření účtu řekne.</p>
+<h4 id="propojeni-dalsiho-zpusobu-prihlaseni">Propojení dalšího způsobu přihlášení<a class="headerlink" href="#propojeni-dalsiho-zpusobu-prihlaseni" title="Permanent link">&para;</a></h4>
+<p>Jeden člověk se může přihlašovat více způsoby a mít přitom jeden záznam, jednu sadu rolí a jednu
+historii.</p>
+<ol>
+<li>Vyberte člověka a zvolte <em>Propojit identitu…</em>.</li>
+<li>Vyberte <em>Poskytovatele</em> (způsob přihlášení) a zadejte <em>Jeho ID tam</em> (hodnotu nároku s ID
+   uživatele u tohoto přihlášení).</li>
+<li>Zvolte <em>Propojit</em>.</li>
+</ol>
+<p>Identita nesmí patřit nikomu jinému. <em>Odpojit</em> u identity ji odebere, nikdy však poslední identitu
+člověka: toho místo toho pozastavte.</p>
+<h4 id="pozastaveni-a-obnoveni">Pozastavení a obnovení<a class="headerlink" href="#pozastaveni-a-obnoveni" title="Permanent link">&para;</a></h4>
+<p><em>Pozastavit…</em> u člověka mu okamžitě znemožní přihlášení. Role mu zůstávají, ale nic nedávají;
+jeho skupiny, historie i otevřené žádosti zůstávají. <em>Obnovit</em> mu vrátí, co měl. Agenta pozastavit
+nelze.</p>
+<h3 id="24-skupiny">2.4 Skupiny<a class="headerlink" href="#24-skupiny" title="Permanent link">&para;</a></h3>
+<p>Skupina je pojmenovaná množina lidí, například <em>Kurátoři periodik</em>. Členství ve skupině může dát:
+- správu kategorie (přiděluje se v <em>Kategoriích</em>);
+- správu žádostí (členství v sadě správy žádostí);
+- členství v projektu (v <em>Projektech</em>).</p>
+<p>Roli nedává nikdy.</p>
+<ol>
+<li><em>Správa uživatelů</em> → <em>Skupiny</em> → <em>Nová skupina</em>. Vyplňte název a <em>K čemu je</em>, pak <em>Vytvořit
+   skupinu</em>.</li>
+<li>Vyberte ji, zvolte <em>Členové…</em> a <em>Uložit členy</em>. Dialog ukáže, co každý přidaný dostane.</li>
+<li>Přidělte jí správu kategorií v <em>Kategoriích</em>, přidejte ji do sad správy žádostí tady a do
+   projektů v <em>Projektech</em>.</li>
+</ol>
+<h3 id="25-sprava-zadosti">2.5 Správa žádostí<a class="headerlink" href="#25-sprava-zadosti" title="Permanent link">&para;</a></h3>
+<p><strong>Správa žádostí</strong> je pojmenovaná množina lidí a skupin, kteří se starají o návrhy <strong>před</strong>
+schválením. Které návrhy do ní patří, se nikdy nezadává ručně: odpovídají na to <strong>pravidla správy</strong>,
+což jsou instance pluginu (<em>JqCustody</em>). Každé pravidlo je podmínka nad návrhem a jedna správa
+žádostí, do které vyhovující návrhy zařazuje. Návrh je v každé správě, jejíž pravidlo mu odpovídá.</p>
+<p>Samotné členství nic nedává: člen rozhoduje jen s <code>request.decide</code> v rozsahu <em>ve správě</em> a vidí jen
+s <code>request.read</code> v rozsahu <em>ve správě</em> (obojí mají role <em>Kurátor</em> a <em>Digitalizační kurátor</em>).
+Záznam správy upozorní, když role člena na návrhy nesahají.</p>
+<p><strong>Záložní správa</strong> (český název <em>Výchozí</em>, označená jako <em>záložní</em>) vzniká při instalaci. Patří do ní
+každý návrh, který nezařadilo žádné pravidlo. Nelze ji smazat ani přejmenovat. Bez členů vidí její
+návrhy jen držitelé <code>request.decide</code> v rozsahu <em>vše</em> (správci), proto jí dejte členy.</p>
+<p>Nastavení správy žádostí:
+1. <em>Správa uživatelů</em> → <em>Správa</em> → <em>Nová sada správy žádostí</em>. Vyplňte název a <em>Co pokrývá</em>;
+   <em>Vytvořit správu</em>.
+2. Zvolte <em>Členové…</em> a přidejte lidi a skupiny; <em>Uložit členy</em>. Dialog u každého člena uvede, zda
+   <em>by rozhodoval(a)</em>, nebo <em>by jen viděl(a)</em>.
+3. V <em>Pluginech</em> vytvořte instanci <em>JqCustody</em>, jejíž <em>Zařazuje do</em> je tato správa (viz
+   <a href="#jqcustody-sprava">4.7</a>). Dokud ji žádné pravidlo neuvádí, nic neobsahuje.
+4. Dejte členy záložní správě.</p>
+<p>Když se změní pravidlo nebo správa, VERA znovu zařadí všechny otevřené návrhy v běhu, který uvidíte
+v <em>Úlohách</em>. Rozhodnuté návrhy se nikdy nepřesouvají. Přejmenování správy na zařazení nic nemění.</p>
+<p><strong>Smazání správy</strong> (<em>Smazat…</em>): VERA nejdřív ukáže, kolik otevřených návrhů obsahuje, kolik z nich
+padne do záložní a která pravidla ji uvádějí. Její návrhy se zařadí znovu; pravidlo, které ji
+uvádělo, nic nezařazuje, dokud nevyberete jinou správu (<em>Pluginy</em> zobrazí varování).</p>
+<p>Po schválení správa žádostí končí: odtud o tom, kdo se o dokument stará, rozhoduje jeho kategorie.</p>
+<h3 id="26-sprava-kategorii">2.6 Správa kategorií<a class="headerlink" href="#26-sprava-kategorii" title="Permanent link">&para;</a></h3>
+<p>Správa kategorií určuje, čí je která schválená práce. Přiděluje se v <em>Kategoriích</em>, ne ve <em>Správě
+uživatelů</em>:</p>
+<ol>
+<li>Otevřete <em>Kategorie</em> a vyberte kategorii.</li>
+<li>Zvolte <em>Přidělit správu…</em>, přidejte lidi (<em>Přidat člověka…</em>) nebo skupiny (<em>Přidat skupinu…</em>)
+   a <em>Uložit správu</em>.</li>
+</ol>
+<p>Správa kategorie sahá na všechny kategorie pod ní. Správa celého stromu se nepřiděluje: je to role,
+jejíž oprávnění mají rozsah <em>vše</em>.</p>
+<hr />
+<h2 id="3-prihlasovani">3. Přihlašování<a class="headerlink" href="#3-prihlasovani" title="Permanent link">&para;</a></h2>
+<p>Každá zapnutá instance pluginu druhu <strong>Identita</strong> je jeden způsob přihlášení; přihlašovací stránka
+ukazuje jednu položku za každou zapnutou instanci, v jejich pořadí. Přihlášení formulářem (místní
+účty) ukáže formulář s uživatelským jménem a heslem; každé jiné tlačítko, které přesměruje k
+poskytovateli. Je-li zapnutý jen jeden přesměrovávající způsob, přihlašovací stránka se vůbec
+nezobrazí.</p>
+<p><em>Správa uživatelů</em> → <em>Cesty dovnitř</em> ukazuje zapnuté způsoby přihlášení, kolik lidí se přes ně
+přihlašuje, a jejich výchozí roli. <em>Výchozí role…</em> ji tam změní; <em>Upravit v Pluginech</em> otevře
+instanci.</p>
+<p>Každá instance identity má kromě nastavení tato pole:</p>
+<table>
+<thead>
+<tr>
+<th>Pole (editor instance)</th>
+<th>Co dělá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Tlačítko na přihlašovací stránce</em></td>
+<td>text položky v každém jazyce, například <em>Přihlásit se knihovním účtem</em></td>
+</tr>
+<tr>
+<td><em>Pořadí na přihlašovací stránce</em></td>
+<td>její místo mezi způsoby přihlášení</td>
+</tr>
+<tr>
+<td><em>Nárok s ID uživatele</em></td>
+<td>nárok, který identifikuje člověka; <strong>pevný, jakmile se přes něj někdo přihlásí</strong></td>
+</tr>
+<tr>
+<td><em>Nový uživatel dostane</em></td>
+<td>výchozí roli při prvním přihlášení, nebo <em>Žádnou roli: uvidí „zatím nemáte přístup“</em></td>
+</tr>
+<tr>
+<td><em>Nároky, které mapuje na role</em></td>
+<td>mapování, jedno na řádek, <code>nárok -&gt; role</code></td>
+</tr>
+<tr>
+<td><em>Párovat podle e-mailu</em></td>
+<td>první přihlášení s ověřeným e-mailem existujícího uživatele se připojí k němu</td>
+</tr>
+</tbody>
+</table>
+<h3 id="31-mistni-ucty">3.1 Místní účty<a class="headerlink" href="#31-mistni-ucty" title="Permanent link">&para;</a></h3>
+<p>Instance <em>Místní účty</em> (implementace <em>LocalAccounts</em>) je přihlášení formulářem pro lidi bez
+knihovního účtu a cesta dovnitř pro prvního správce. Může existovat jen jedna.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Výchozí</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Povolit registraci</em></td>
+<td>vypnuto</td>
+<td>přepínač; zapnuto: kdokoli si na přihlašovací stránce může vytvořit účet (<em>Vytvořit účet</em>), ověřený e-mailem</td>
+</tr>
+<tr>
+<td><em>Minimální délka hesla</em></td>
+<td>12</td>
+<td>nejkratší heslo přijaté při registraci a změně hesla</td>
+</tr>
+<tr>
+<td><em>Poštovní kanál</em></td>
+<td><em>Poštovní server</em></td>
+<td>instance doručovacího kanálu, která posílá ověřovací e-maily a e-maily k heslu</td>
+</tr>
+</tbody>
+</table>
+<p>Dodaná instance má text tlačítka <em>Přihlásit se účtem VERA</em>, nárok s ID uživatele <code>username</code>,
+výchozí roli <em>Čtenář</em> a párování podle e-mailu vypnuté.</p>
+<p>Se zapnutou registrací:
+- člověk zadá jméno, e-mail, uživatelské jméno a heslo; účet vznikne neověřený, s výchozí rolí, a
+  přihlásit se lze až po otevření odkazu z e-mailu (platí 24 hodin);
+- neověřený účet se po 7 dnech smaže;
+- VERA omezuje registrace na 5 za hodinu z jedné adresy a 3 za den pro jeden e-mail;
+- odpovědi nikdy neprozradí, zda už k e-mailu účet existuje.</p>
+<p>Registraci nelze zapnout bez poštovního kanálu a ten musí být zapnutý, aby e-maily odcházely (viz
+<a href="#smtpmailer-dorucovaci-kanal">SmtpMailer</a>).</p>
+<h3 id="32-openid-connect-keycloak-google-azure-ad">3.2 OpenID Connect (Keycloak, Google, Azure AD…)<a class="headerlink" href="#32-openid-connect-keycloak-google-azure-ad" title="Permanent link">&para;</a></h3>
+<p>Implementace <em>OidcIdentity</em> přihlašuje přes libovolného poskytovatele OpenID Connect. Pro každého
+poskytovatele vytvořte jednu instanci.</p>
+<ol>
+<li><strong>U poskytovatele</strong> vytvořte důvěrného klienta (confidential client) s tokem autorizačního kódu
+   (authorization code flow). Adresu pro přesměrování mu doplníte v kroku 6: panel instance ji
+   ukazuje jako <em>URI přesměrování</em> (<code>&lt;adresa VERA&gt;/api/login/&lt;id instance&gt;/callback</code>) s tlačítkem
+   <em>Kopírovat</em>.</li>
+<li><strong>Ve VERA</strong> otevřete <em>Pluginy</em>, najděte <em>OidcIdentity</em> a zvolte <em>Nová instance…</em>.</li>
+<li>Vyplňte nastavení:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Příklad</th>
+<th>Poznámka</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Vydavatel identity</em></td>
+<td><code>https://sso.knihovna.example/realms/knihovna</code></td>
+<td>URL vydavatele (issuer)</td>
+</tr>
+<tr>
+<td><em>ID klienta</em></td>
+<td><code>vera</code></td>
+<td></td>
+</tr>
+<tr>
+<td><em>Tajný klíč klienta</em></td>
+<td></td>
+<td>tajné: po uložení se už nezobrazí</td>
+</tr>
+<tr>
+<td><em>Požadované rozsahy</em></td>
+<td><code>openid email profile</code></td>
+<td>výchozí <code>openid email profile</code></td>
+</tr>
+<tr>
+<td><em>Claim skupin</em></td>
+<td><code>groups</code></td>
+<td>výchozí <code>groups</code>; nárok se seznamem skupin člověka</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Vyplňte přihlašovací pole: <em>Tlačítko na přihlašovací stránce</em> (v obou jazycích), <em>Pořadí na
+   přihlašovací stránce</em>, <em>Nárok s ID uživatele</em>, <em>Nový uživatel dostane</em>, <em>Nároky, které mapuje
+   na role</em>, <em>Párovat podle e-mailu</em> (viz níže).</li>
+<li>Zvolte <em>Vytvořit instanci</em>. Nová instance je <strong>hned zapnutá</strong> a objeví se na přihlašovací
+   stránce.</li>
+<li>Z panelu instance zkopírujte <em>URI přesměrování</em> a zadejte ho u poskytovatele.</li>
+<li>Ověřte ji přihlášením v anonymním okně prohlížeče.</li>
+</ol>
+<p>Při každém přihlášení přes poskytovatele VERA převezme jméno a e-mail člověka, takže se změna u
+poskytovatele projeví při jeho příštím přihlášení.</p>
+<p><strong>Volba nároku s ID uživatele.</strong> Použijte nárok, který se pro člověka nikdy nemění: <code>sub</code>, nebo
+<code>preferred_username</code> jen tehdy, když se uživatelská jména nikdy nepoužívají znovu. Jakmile se přes
+instanci někdo přihlásí, nárok už změnit nelze, protože by se z každého stávajícího uživatele stal
+nový.</p>
+<p><strong>Párovat podle e-mailu.</strong> Zapněte jen tehdy, když poskytovatel e-mailové adresy ověřuje. Člověk,
+který už ve VERA záznam má (například místní účet), si ho tak při prvním přihlášení přes
+poskytovatele ponechá.</p>
+<h3 id="33-vychozi-role-a-mapovani">3.3 Výchozí role a mapování<a class="headerlink" href="#33-vychozi-role-a-mapovani" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Výchozí role</strong> (<em>Nový uživatel dostane</em>): role, kterou člověk dostane při prvním přihlášení přes
+  tuto instanci. Změna platí pro první přihlášení od té chvíle; kdo už ve VERA je, si role ponechá.
+  S volbou <em>Žádnou roli</em> uvidí noví lidé <em>Zatím nemáte přístup</em>, dokud jim roli nedáte.</li>
+<li><strong>Mapování</strong> (<em>Nároky, které mapuje na role</em>): jedno na řádek, ve tvaru
+  <code>group &lt;skupina u poskytovatele&gt; -&gt; &lt;role&gt;</code>, například:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>group knihovna-zamestnanci -&gt; staff
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>group knihovna-kuratori -&gt; curator
+</code></pre></div>
+<p>Mapování se uplatňuje při <strong>každém přihlášení</strong>: namapovaná role platí, dokud platí skupina, a
+  zmizí, když člověk ze skupiny u poskytovatele vystoupí. Mezi přihlášeními se nic nemění. Ručně
+  přidělených rolí se mapování nikdy nedotkne.</p>
+<h3 id="34-vypnuti-zpusobu-prihlaseni">3.4 Vypnutí způsobu přihlášení<a class="headerlink" href="#34-vypnuti-zpusobu-prihlaseni" title="Permanent link">&para;</a></h3>
+<p><em>Vypnout…</em> u instance identity nejdřív ukáže, kolik lidí se přes ni přihlašuje. Po vypnutí zmizí z
+přihlašovací stránky; její lidé si ponechají záznamy, ale tudy se nepřihlásí, a role, které
+namapovala, jim zůstanou do příštího přihlášení jinudy.</p>
+<p><strong>Poslední zapnutý způsob přihlášení nelze vypnout ani smazat</strong>, aby se nikdo nezamkl venku.
+Nejdřív zapněte jiný.</p>
+<hr />
+<h2 id="4-pluginy">4. Pluginy<a class="headerlink" href="#4-pluginy" title="Permanent link">&para;</a></h2>
+<p>Vše, co VERA potřebuje od okolního světa, je plugin: čtení katalogu, kontrola v Krameriovi,
+přihlašování, posílání pošty, zařazování návrhů, navrhování kategorií, sestavování seznamů.</p>
+<h3 id="41-druhy-implementace-a-instance">4.1 Druhy, implementace a instance<a class="headerlink" href="#41-druhy-implementace-a-instance" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Druh</strong> je práce, kterou plugin dělá (například <em>Katalogový adaptér</em>).</li>
+<li><strong>Implementace</strong> je kód, který ji dělá, ve verzích (například <em>AlephOaiCatalogAdapter</em>).</li>
+<li><strong>Instance</strong> je jedno nastavené použití implementace (například <em>MZK Aleph MZK01</em>) s nastavením,
+  tajnými údaji, spouštěči a vlastními nastaveními VERA. Více instancí jedné implementace může běžet
+  vedle sebe, například jedna pro každou katalogovou bázi.</li>
+</ul>
+<p>Nic neběží, dokud instance neexistuje a není zapnutá.</p>
+<table>
+<thead>
+<tr>
+<th>Druh</th>
+<th>Jeho práce</th>
+<th>Dodávaná implementace</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Identita</em></td>
+<td>způsob přihlášení</td>
+<td><em>LocalAccounts</em>, <em>OidcIdentity</em></td>
+</tr>
+<tr>
+<td><em>Vstup</em></td>
+<td>způsob zadávání položek v dialogu návrhu</td>
+<td><em>EntryLink</em> (odkaz z portálu)</td>
+</tr>
+<tr>
+<td><em>Identifikátor</em></td>
+<td>jeden typ identifikátoru</td>
+<td>—</td>
+</tr>
+<tr>
+<td><em>Sběrač</em></td>
+<td>nachází nové dokumenty a navrhuje je</td>
+<td>—</td>
+</tr>
+<tr>
+<td><em>Katalogový adaptér</em></td>
+<td>čte katalogové záznamy: počty stran, druh dokumentu, jednotky</td>
+<td><em>AlephOaiCatalogAdapter</em></td>
+</tr>
+<tr>
+<td><em>Zdroj vlastností</em></td>
+<td>dodá hodnotu, když ji katalog nemá</td>
+<td><em>ShelfMarkToSize</em></td>
+</tr>
+<tr>
+<td><em>Registr</em></td>
+<td>zjišťuje, zda už někde existuje digitalizát</td>
+<td><em>KrameriusRegistry</em>, <em>RDCZ</em></td>
+</tr>
+<tr>
+<td><em>Validace</em></td>
+<td>ověřuje, že je záznam dost úplný k digitalizaci</td>
+<td><em>MarcComparator</em></td>
+</tr>
+<tr>
+<td><em>Omezení</em></td>
+<td>zakazuje digitalizaci (autorské právo, embargo)</td>
+<td><em>JqRestriction</em></td>
+</tr>
+<tr>
+<td><em>Správa</em></td>
+<td>zařazuje návrhy do správ žádostí</td>
+<td><em>JqCustody</em></td>
+</tr>
+<tr>
+<td><em>Klasifikátor</em></td>
+<td>navrhuje kategorii, do které se návrh schválí</td>
+<td><em>MaterialType</em></td>
+</tr>
+<tr>
+<td><em>Generátor seznamů</em></td>
+<td>sestavuje digitalizační seznam pro záměr</td>
+<td><em>PriorityThenMix</em></td>
+</tr>
+<tr>
+<td><em>Odkaz</em></td>
+<td>převede vložený PID nebo adresu prohlížeče na kanonický odkaz</td>
+<td><em>KrameriusLink</em></td>
+</tr>
+<tr>
+<td><em>Detektor zveřejnění</em></td>
+<td>najde, kde byla digitalizovaná položka zveřejněna</td>
+<td><em>KrameriusPublicationDetector</em></td>
+</tr>
+<tr>
+<td><em>Zpráva</em></td>
+<td>kam <em>Napsat…</em> předá konverzaci</td>
+<td><em>MailtoMessage</em></td>
+</tr>
+<tr>
+<td><em>Doručovací kanál</em></td>
+<td>kam mohou hooky posílat: e-mail, chat, webhook, soubor</td>
+<td><em>SmtpMailer</em></td>
+</tr>
+<tr>
+<td><em>Exportní profil</em></td>
+<td>pojmenovaný výběr exportních polí a voleb formátu</td>
+<td><em>CsvExport</em>, <em>XlsxExport</em></td>
+</tr>
+</tbody>
+</table>
+<p>Druhy označené „—“ nemají v dodávaných pluginech implementaci.</p>
+<p>Instance běží na <strong>spouštěče</strong>: <em>při návrhu</em>, <em>při příjmu</em>, <em>při změně záznamu</em>, <em>podle plánu</em>, <em>na
+požádání</em>, <em>při přihlášení</em>, <em>při události</em>. Nová instance dostane všechny spouštěče, které její
+verze přijímá, kromě plánu, který přidáte v <em>Plánech spouštění</em>.</p>
+<h3 id="42-stranka-pluginy">4.2 Stránka Pluginy<a class="headerlink" href="#42-stranka-pluginy" title="Permanent link">&para;</a></h3>
+<p><em>Pluginy</em> uvádějí implementace podle druhu, v pořadí, v jakém na ně dokument narazí, a u každé její
+instance. Filtry: <em>Druh</em>, <em>Stav</em> (<em>Zapnuté</em>, <em>Vypnuté</em>). Výběrem implementace otevřete její panel
+(nainstalované verze, kontrakt, kdo ji podepsal, co deklaruje); výběrem instance panel instance:
+nastavení (tajné údaje jen jako nastavené), <em>Kdy běží</em>, plány, <em>Nedávné běhy</em> a akce instance.</p>
+<p><img alt="Stránka Pluginy s otevřeným panelem instance" src="../images/plugins-page.png" />
+<em>Pluginy: implementace seskupené podle druhu; panel instance Alephu se stavem zrcadla.</em></p>
+<h3 id="43-vytvoreni-a-nastaveni-instance">4.3 Vytvoření a nastavení instance<a class="headerlink" href="#43-vytvoreni-a-nastaveni-instance" title="Permanent link">&para;</a></h3>
+<ol>
+<li>V <em>Pluginech</em> najděte implementaci a zvolte <em>Nová instance…</em>.</li>
+<li>Vyplňte <em>Název</em> (v obou jazycích); pod ním se vypisují běhy instance.</li>
+<li>Vyplňte pole v části <em>Nastavení</em>. Povinná pole jsou označena, nepovinná mají poznámku
+   <em>nepovinné</em>. Nápověda pod polem uvádí příklad.</li>
+<li>Podle druhu vyplňte nastavení VERA:</li>
+<li><em>Katalogové báze</em> (zdroj vlastností, validace, omezení, klasifikátor, správa): báze, na které se
+     instance vztahuje, oddělené mezerami (<code>MZK01 MZK03</code>). Prázdné čte všechny záznamy. S vyplněnými
+     bázemi VERA instanci u záznamů jiných bází nevolá, takže výraz napsaný pro katalogizaci jedné
+     báze se nepoužije na jinou;</li>
+<li><em>Limit požadavků</em>: jak často smí volat vnější systém; prázdné ponechá výchozí limit VERA, 300
+     požadavků za 5 minut;</li>
+<li><em>Pořadí</em> (identita, zpráva, klasifikátor): pořadí na přihlašovací stránce, v dialogu
+     <em>Napsat…</em> nebo mezi klasifikátory (vyhrává první návrh);</li>
+<li><em>Úrovně toho, co dodává</em> (zdroj vlastností, katalogový adaptér): priorita jeho hodnot; vyhrává
+     nejvyšší úroveň s hodnotou a ručně zadaná hodnota (úroveň 100) má přednost před každým
+     pluginem;</li>
+<li><em>Počítá se jako existující digitalizát</em> (registr): které stavy v registru znamenají digitalizát;</li>
+<li><em>Zařazuje do</em> (správa): správa žádostí, do které zařazuje;</li>
+<li><em>Nabízet v</em> (exportní profil): stránky, jejichž nabídka <em>Exportovat…</em> ho nabízí;</li>
+<li>přihlašovací pole (identita), viz <a href="#3-prihlasovani">3</a>.</li>
+<li>Zvolte <em>Vytvořit instanci</em>. Nová instance je zapnutá a poběží od svého dalšího spouštěče.</li>
+</ol>
+<p>Instanci změníte tak, že ji otevřete, zvolíte <em>Upravit nastavení…</em> a pak <em>Uložit</em>. Změna platí od
+dalšího běhu instance.</p>
+<p><strong>Tajné údaje</strong> (hesla, tajné klíče klientů) se do prohlížeče nikdy neposílají. Při pozdější úpravě
+pole ukazuje <em>••• nastaveno: nechte prázdné, chcete-li ho ponechat</em>; necháte-li ho prázdné, uložená
+hodnota zůstane.</p>
+<p>Editor pole nabízí podle jejich druhu: přepínač ano/ne, výběr z pevných hodnot (například TLS u
+<em>SmtpMailer</em>), výběr instance (<em>Poštovní kanál</em>), tabulku (<em>Sloupce</em> exportu, mapovací tabulky) s
+výběrem exportních polí, a u výrazu jq seznam polí žádosti a dokumentu, která výraz může číst.
+<em>JqCustody</em> má navíc <em>Vyzkoušet</em>: zadejte <em>ID dokumentu k vyzkoušení</em> a VERA řekne, zda by pravidlo
+žádost zařadilo (<em>Odpovídá: žádost by byla zařazena do …</em>), nebo <em>Neodpovídá</em>.</p>
+<p>VERA nastavení kontroluje <strong>při uložení</strong> a uložení odmítne, když je povinné pole prázdné (hláška
+uvede jeho popisek), hodnota není platná (číslo, výběr, výraz jq), název už má jiná instance téže
+implementace nebo implementace další instanci nepovoluje.</p>
+<h3 id="44-zapnuti-vypnuti-smazani">4.4 Zapnutí, vypnutí, smazání<a class="headerlink" href="#44-zapnuti-vypnuti-smazani" title="Permanent link">&para;</a></h3>
+<ul>
+<li><em>Vypnout…</em> nejdřív vypíše, co se zastaví, podle druhu. Například: v katalogovém adaptéru už nepůjde
+  při navrhování hledat; návrhy pravidla správy se zařadí znovu; vypnutím posledního klasifikátoru
+  zmizí návrh kategorie; vypnutím poslední instance zprávy zmizí <em>Napsat…</em> všude; doručovací kanál
+  zastaví své hooky, jejichž doručení počkají, až se kanál znovu zapne. Instance si ponechá
+  nastavení i historii a její plány se přeskakují, nemažou.</li>
+<li><em>Zapnout</em> ji znovu zapne. Instanci, jejíž verze je postavená pro jiný kontrakt, zapnout nelze
+  (VERA 1.0.0 spouští kontrakt 1.x).</li>
+<li><em>Smazat…</em> instanci zastaví natrvalo. Její běhy zůstanou v <em>Úlohách</em>, dokud je neodstraní doba
+  uchování, a co zapsala, zůstává v historii každého záznamu; její plány se smažou. Chcete-li ji
+  zastavit jen na čas, raději ji vypněte.</li>
+</ul>
+<p>Poslední zapnutý způsob přihlášení nelze vypnout ani smazat.</p>
+<h3 id="45-spusteni-instance-a-reset-zrcadla">4.5 Spuštění instance a reset zrcadla<a class="headerlink" href="#45-spusteni-instance-a-reset-zrcadla" title="Permanent link">&para;</a></h3>
+<ul>
+<li><em>Spustit hned</em> spustí běh okamžitě, pokud je instance zapnutá a přijímá spouštěč <em>na požádání</em>.
+  Sledujte ho v <em>Úlohách</em>. Instance, které běží jen tehdy, když je někdo používá (vstupy,
+  generátory seznamů, zprávy), takto spustit nelze.</li>
+<li><em>Resetovat…</em> (katalogové adaptéry) vymaže kurzory instance, takže příští běh čte katalog od
+  začátku a znovu vytvoří zrcadlo. Na dokumentech ve VERA se nic nezmění. Použijte, když zrcadlu
+  nedůvěřujete nebo byl katalog znovu nahrán.</li>
+</ul>
+<h3 id="46-nove-verze-pluginu-a-podepsane-balicky">4.6 Nové verze pluginů a podepsané balíčky<a class="headerlink" href="#46-nove-verze-pluginu-a-podepsane-balicky" title="Permanent link">&para;</a></h3>
+<p>Plugin se dodává jako podepsaný balíček <code>.jar</code>.</p>
+<p><strong>Instalace nové implementace</strong>
+1. V <em>Pluginech</em> zvolte <em>Nahrát kód pluginu…</em>.
+2. Vyberte balíček a zvolte <em>Přečíst</em>. VERA přečte jeho popis ještě před instalací a ukáže druh,
+   co dodává a čím se nastavuje (<em>Nastaveno pomocí</em>).
+3. Zvolte <em>Nainstalovat</em>. Nic neběží, dokud nevytvoříte instanci.</p>
+<p><strong>Instalace nové verze implementace</strong>
+1. Otevřete panel implementace a zvolte <em>Nahrát novou verzi…</em>.
+2. <em>Přečíst</em>: VERA novou verzi porovná s používanou: pravidla, vlastnosti a pole, která přidává
+   nebo vyřazuje.
+3. Zvolte <em>Nainstalovat v…</em>. <strong>Žádná instance se s ní nepřesouvá.</strong>
+4. U každé instance ji otevřete a zvolte <em>Přesunout na v…</em>. VERA nejdřív vypíše, co se změní
+   (<em>Přidá pole …</em>, <em>Odebere pole … i jeho hodnotu</em>, <em>Vyřadí …</em>). Zvolte <em>Přesunout</em>. Instance
+   poběží na nové verzi od dalšího běhu.</p>
+<p>Vyřazení pravidla validace je podstatné: vady podle něj se už nehlásí, takže schválení, která se ho
+týkala, nic nepokrývají. Před přesunem si seznam přečtěte.</p>
+<p><strong>Podpisy a důvěra.</strong> VERA nainstaluje jen balíček, jehož každá položka je podepsaná jedním
+<strong>důvěryhodným</strong> podepisovatelem. Obrazy důvěřují certifikátu klíče, kterým jsou podepsány dodávané
+pluginy (klíči MZK). Další podepisovatele přidává nasazení (<code>VERA_PLUGIN_TRUSTED_CERTIFICATES</code>,
+v Helmu <code>trustedCertificates</code>), ne aplikace: viz <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#plugin-signing">INSTALLATION.md, Plugin signing</a>. Panel
+implementace ukazuje <em>podepsal …</em>. Testovací klíč z repozitáře se odmítá, pokud ho nasazení výslovně
+nepovolí, a to jen pro vyzkoušení VERA.</p>
+<p>Nahrání se odmítne, když soubor není <code>.jar</code>, nemá popis pluginu pro VERA, patří jinému pluginu, je
+to už nainstalovaná verze nebo ho nepodepsal důvěryhodný podepisovatel.</p>
+<h3 id="47-dodavane-pluginy-a-jejich-nastaveni">4.7 Dodávané pluginy a jejich nastavení<a class="headerlink" href="#47-dodavane-pluginy-a-jejich-nastaveni" title="Permanent link">&para;</a></h3>
+<p>Popisky polí odpovídají editoru instance. <em>Tajná</em> pole se po uložení nezobrazují.</p>
+<h4 id="alephoaicatalogadapter-katalogovy-adapter">AlephOaiCatalogAdapter — Katalogový adaptér<a class="headerlink" href="#alephoaicatalogadapter-katalogovy-adapter" title="Permanent link">&para;</a></h4>
+<p>Čte záznamy z báze Alephu přes OAI-PMH a udržuje <strong>zrcadlo</strong>, ve kterém VERA vyhledává. Dodává počet
+stran, druh dokumentu, signaturu, název a jednotku; rozpoznává ČNB, ISSN, ISBN a signatury; čte
+odkazy vložené z katalogu. Spouštěče: při návrhu, při příjmu, podle plánu, na požádání. Jedna
+instance na bázi.</p>
+<p><strong>Počet stran</strong> čte z pole <code>300 $a</code> tak, jak se katalogizuje: <code>245 s.</code>, <code>245 stran</code>, <code>[16] s.</code>
+(nečíslované) jako uvedený počet; listy (<code>24 l.</code>, <code>24 list.</code>, <code>24 listů</code>) a mapy (<code>1 mapa</code>) jako dvě
+strany za list; rozsah <code>s. 51-58</code> jako 8; části se sčítají (<code>114 s., [8] s. obr. příl.</code> = 122;
+<code>XII, 245 s.</code> = 257). Co je za <code>:</code> nebo <code>;</code> (ilustrace, rozměr), se nepočítá. Svazky (<code>3 sv.</code>) a
+nestránkované dokumenty počet stran nemají; doplní ho kurátor ve <em>Validaci</em>.</p>
+<p><strong>Hledání</strong> v zrcadle (dialog návrhu) potřebuje alespoň 3 znaky a vrací nejvýše 50 výsledků, přesnou
+shodu s ID záznamu vždy první.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>URL koncového bodu OAI-PMH</em></td>
+<td>ano</td>
+<td>například <code>https://aleph.knihovna.example/OAI</code></td>
+</tr>
+<tr>
+<td><em>Základ katalogu</em></td>
+<td>ano</td>
+<td>prefix identifikátorů, například <code>MZK01</code></td>
+</tr>
+<tr>
+<td><em>Sada OAI</em></td>
+<td>ne</td>
+<td>sada, která se zrcadlí; pro MZK <code>MZK01-VDK</code></td>
+</tr>
+<tr>
+<td><em>URL veřejného katalogu</em></td>
+<td>ne</td>
+<td>základ prohlížeče záznamů, aby VERA rozpoznala odkazy vložené z katalogu</td>
+</tr>
+<tr>
+<td><em>Časový limit požadavku</em></td>
+<td>ne</td>
+<td>například <code>30s</code></td>
+</tr>
+</tbody>
+</table>
+<p>Plán zrcadlení popisuje oddíl <a href="#51-katalog">5.1</a>.</p>
+<h4 id="krameriusregistry-registr">KrameriusRegistry — Registr<a class="headerlink" href="#krameriusregistry-registr" title="Permanent link">&para;</a></h4>
+<p>Zjišťuje, zda je dokument v Krameriovi už digitalizovaný. Spouštěče: při návrhu, při příjmu, podle
+plánu. Jedna instance na každý Kramerius.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>URL API</em></td>
+<td>ano</td>
+<td>API Krameria</td>
+</tr>
+<tr>
+<td><em>URL prohlížeče</em></td>
+<td>ano</td>
+<td>veřejný prohlížeč, pro odkazy</td>
+</tr>
+<tr>
+<td><em>Časový limit požadavku</em></td>
+<td>ne</td>
+<td>například <code>30s</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Mapování registru</em> určuje, které hlášené stavy se počítají jako existující digitalizát: ve výchozím
+stavu <em>published</em> ano, <em>(absent)</em> ne. Digitalizát nic neblokuje; je to informace pro toho, kdo
+rozhoduje.</p>
+<h4 id="rdcz-registr">RDCZ — Registr<a class="headerlink" href="#rdcz-registr" title="Permanent link">&para;</a></h4>
+<p>Vyhledává existující digitalizát v Registru digitalizace. Spouští se při návrhu, příjmu a podle plánu.
+Záznam registru je označen názvem instance; stavy se mapují podle stavů, které registr vrací.</p>
+<h4 id="marccomparator-validace">MarcComparator — Validace<a class="headerlink" href="#marccomparator-validace" title="Permanent link">&para;</a></h4>
+<p>Klient samostatné aplikace MARC comparator, která porovnává záznamy s jinými katalogy (SKC, ČNB).
+Deklaruje pravidla <em>Slabá shoda s jiným katalogem</em> a <em>Odkazy Krameria jsou platné</em>. Spouštěče: při
+příjmu, podle plánu, na požádání.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>URL API</em></td>
+<td>ano</td>
+<td>služba porovnávače</td>
+</tr>
+<tr>
+<td><em>E-mail účtu</em></td>
+<td>ano</td>
+<td>servisní účet</td>
+</tr>
+<tr>
+<td><em>Heslo účtu</em></td>
+<td>ano, tajné</td>
+<td></td>
+</tr>
+<tr>
+<td><em>Mapování základu katalogu</em></td>
+<td>ne</td>
+<td>kódy služby na katalogové báze, například <code>MZK01=BOA001</code></td>
+</tr>
+<tr>
+<td><em>Práh slabé shody</em></td>
+<td>ne</td>
+<td>skóre pod touto hodnotou je slabá shoda, například <code>0.7</code></td>
+</tr>
+<tr>
+<td><em>Čekání mezi požadavky</em></td>
+<td>ne</td>
+<td>například <code>1s</code></td>
+</tr>
+<tr>
+<td><em>Interval kontroly</em></td>
+<td>ne</td>
+<td>například <code>5s</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="jqrestriction-omezeni">JqRestriction — Omezení<a class="headerlink" href="#jqrestriction-omezeni" title="Permanent link">&para;</a></h4>
+<p>Pravidlo jq nad dokumentem může zakázat digitalizaci. Když podmínka vrátí <code>true</code>, VERA zobrazí
+text pro žadatele a interní důvod pro kurátory. Příklad omezení: záznam obsahuje hodnotu
+„nelze digi“.</p>
+<h4 id="jqcustody-sprava">JqCustody — Správa<a class="headerlink" href="#jqcustody-sprava" title="Permanent link">&para;</a></h4>
+<p>Jedna instance je jedno pravidlo: podmínka v jazyce jq nad návrhem a správa žádostí, do které
+vyhovující návrhy zařazuje (<em>Zařazuje do</em>, výběr ze správ ve <em>Správě uživatelů</em>). Spouštěče: při
+návrhu, při změně záznamu. Pravidlo vyzkoušíte na skutečném dokumentu tlačítkem <em>Vyzkoušet</em> (viz
+<a href="#43-vytvoreni-a-nastaveni-instance">4.3</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Výraz umístění</em></td>
+<td>ano</td>
+<td>výraz jq; návrh vyhovuje, když výraz vrátí <code>true</code></td>
+</tr>
+</tbody>
+</table>
+<p>Výraz čte <code>.request</code> (<code>projectName</code>, <code>reason</code>, <code>batchId</code>, <code>requesterId</code>, …) a <code>.document</code>
+(<code>catalogId</code>, <code>title</code>, <code>type</code>, <code>shelfMark</code>, <code>unit</code>, <code>properties</code>, <code>registryRecords</code>, …). Příklady:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>.request.projectName == "Kramerius pro školy"
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>.document.type == "periodical"
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>.document.catalogId | startswith("MZK03")
+</code></pre></div>
+<p><em>Katalogovými bázemi</em> omezte pravidlo na báze, pro které je napsané.</p>
+<h4 id="krameriuslink-odkaz">KrameriusLink — Odkaz<a class="headerlink" href="#krameriuslink-odkaz" title="Permanent link">&para;</a></h4>
+<p>Převede ID nebo adresu stránky prohlížeče Krameria na kanonický odkaz. Nastavení obsahuje
+<em>Adresa prohlížeče Krameria</em>.</p>
+<h4 id="krameriuspublicationdetector-detektor-zverejneni">KrameriusPublicationDetector — Detektor zveřejnění<a class="headerlink" href="#krameriuspublicationdetector-detektor-zverejneni" title="Permanent link">&para;</a></h4>
+<p>Při běhu podle plánu hledá zveřejněné dokumenty v Krameriovi a nastaví jejich odkaz. Nastavení
+obsahuje <em>URL API</em>, <em>URL prohlížeče</em> a nepovinný <em>Časový limit požadavku</em>.</p>
+<h4 id="materialtype-klasifikator">MaterialType — Klasifikátor<a class="headerlink" href="#materialtype-klasifikator" title="Permanent link">&para;</a></h4>
+<p>Navrhuje kategorii podle druhu dokumentu. Spouštěč: při návrhu.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Mapovací tabulka</em></td>
+<td>ano</td>
+<td>řádky <em>Typ dokumentu</em> → <em>Kategorie</em> (list vybraný ze stromu); VERA nabídne typy, které už dokumenty mají, například <code>BK</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nejdřív vytvořte kategorie. Je-li klasifikátorů více, rozhoduje <em>Pořadí</em>; vyhrává první návrh.</p>
+<h4 id="shelfmarktosize-zdroj-vlastnosti">ShelfMarkToSize — Zdroj vlastností<a class="headerlink" href="#shelfmarktosize-zdroj-vlastnosti" title="Permanent link">&para;</a></h4>
+<p>Doplňuje vlastnost <code>size</code> podle signatury. Nejdřív v <em>Vlastnostech</em> definujte vlastnost <code>size</code> jako
+<em>Jedna z hodnot</em> (například <code>A5, A4, A3, A2, folio</code>). Spouštěče: při příjmu, při změně záznamu,
+podle plánu.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Mapovací tabulka</em></td>
+<td>ne</td>
+<td>položky <code>prefix -&gt; velikost</code> oddělené čárkami, například <code>II -&gt; A3, III -&gt; A4</code>; vyhrává nejdelší shodný prefix</td>
+</tr>
+<tr>
+<td><em>Úroveň vlastnosti</em></td>
+<td>ne</td>
+<td>úroveň jeho hodnot, výchozí 50</td>
+</tr>
+</tbody>
+</table>
+<h4 id="prioritythenmix-generator-seznamu">PriorityThenMix — Generátor seznamů<a class="headerlink" href="#prioritythenmix-generator-seznamu" title="Permanent link">&para;</a></h4>
+<p>Plní digitalizační seznam pro záměr: podle priority, potom podle stáří žádosti, v rámci rozložení
+kategorií záměru. Stačí jedna instance. Spouštěč: na požádání (tlačítko <em>Vygenerovat</em> v
+<em>Digitalizačních seznamech</em>).</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Přeplnění</em></td>
+<td>ne</td>
+<td>kolik stran nad cílem podílu váží jako jedna chybějící strana: <code>1</code> vezme to, co je nejblíž, <code>0</code> cíl nikdy nepřekročí, <code>100</code> raději přeplní, než aby chybělo</td>
+</tr>
+</tbody>
+</table>
+<p>Není-li zapnutý žádný generátor seznamů, tlačítko <em>Vygenerovat</em> zmizí.</p>
+<h4 id="smtpmailer-dorucovaci-kanal">SmtpMailer — Doručovací kanál<a class="headerlink" href="#smtpmailer-dorucovaci-kanal" title="Permanent link">&para;</a></h4>
+<p>Posílá e-maily: ověřovací e-maily a e-maily k heslu, hooky, oznámení pohledů. Dodaná instance je
+<em>Poštovní server</em>, vypnutá, dokud ji nenastavíte. Spouštěč: při události.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>SMTP server</em></td>
+<td>ano</td>
+<td>například <code>mail.knihovna.example</code></td>
+</tr>
+<tr>
+<td><em>Port SMTP</em></td>
+<td>ne</td>
+<td>výchozí <code>587</code></td>
+</tr>
+<tr>
+<td><em>Adresa odesílatele</em></td>
+<td>ano</td>
+<td>adresa <em>Od</em></td>
+</tr>
+<tr>
+<td><em>Použít TLS</em></td>
+<td>ne</td>
+<td>výběr: <code>starttls</code> (výchozí, port 587), <code>tls</code> (port 465) nebo <code>none</code></td>
+</tr>
+<tr>
+<td><em>Uživatelské jméno SMTP</em></td>
+<td>ne</td>
+<td>když server vyžaduje přihlášení</td>
+</tr>
+<tr>
+<td><em>Heslo účtu</em></td>
+<td>ne, tajné</td>
+<td></td>
+</tr>
+<tr>
+<td><em>Časový limit požadavku</em></td>
+<td>ne</td>
+<td>výchozí <code>30s</code></td>
+</tr>
+<tr>
+<td><em>Adresa pro odpověď</em></td>
+<td>ne</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Otevřete <em>Poštovní server</em>, zvolte <em>Upravit nastavení…</em>, vyplňte pole a <em>Uložit</em>.</li>
+<li><em>Zapnout</em>.</li>
+<li>Vyzkoušejte ho: vytvořte hook a použijte <em>Vyzkoušet…</em> (viz <a href="#7-hooky-a-oznameni">7</a>), nebo
+   u místního účtu s e-mailem použijte <em>Zapomněli jste heslo?</em>.</li>
+</ol>
+<p>Panel instance ukazuje hooky, které přes ni posílají. <em>SmtpMailer</em> umí přikládat soubory: hook s
+připojeným exportním profilem pošle export jako přílohu (viz <a href="#72-vytvoreni-hooku">7.2</a>).</p>
+<h4 id="mailtomessage-zprava">MailtoMessage — Zpráva<a class="headerlink" href="#mailtomessage-zprava" title="Permanent link">&para;</a></h4>
+<p><em>Napsat…</em> u záznamu otevře vlastní poštovní program uživatele s připravenou zprávou žadatelům,
+vedoucímu projektu nebo autorovi seznamu. VERA si z konverzace nic neuchovává. Dodaná instance je
+<em>Pošta</em>, vypnutá. Spouštěč: na požádání.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Kopírovat odesílatele</em></td>
+<td>ano</td>
+<td>přepínač; zapnuto pošle kopii pisateli</td>
+</tr>
+</tbody>
+</table>
+<p>Zapněte ji, aby se <em>Napsat…</em> objevilo.</p>
+<h4 id="entrylink-vstup">EntryLink — Vstup<a class="headerlink" href="#entrylink-vstup" title="Permanent link">&para;</a></h4>
+<p>Umožní vnějšímu portálu (například online katalogu) odkázat do VERA a navrhnout dokument. Jedna
+instance na portál.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Povolené zdroje</em></td>
+<td>ano</td>
+<td>jeden zdroj (origin) na řádek, například <code>https://portal.knihovna.example</code></td>
+</tr>
+<tr>
+<td><em>Parametr záznamu</em></td>
+<td>ne</td>
+<td>parametr dotazu portálu, například <code>recordId</code></td>
+</tr>
+</tbody>
+</table>
+<h4 id="csvexport-xlsxexport-exportni-profil">CsvExport, XlsxExport — Exportní profil<a class="headerlink" href="#csvexport-xlsxexport-exportni-profil" title="Permanent link">&para;</a></h4>
+<p>Exportní profil je pojmenovaný výběr polí nabízený v <em>Exportovat…</em>. Dodané: <em>Pro skenování</em> (CSV,
+nabízený v <em>Digitalizačních seznamech</em>: signatura, čárový kód, název, svazek, strany,
+řazeno podle signatury) a <em>Přehled</em> (XLSX: název, kategorie, priorita, projekt, stav, strany, seznam). Spouštěč:
+na požádání.</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Povinné</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Sloupce</em></td>
+<td>ano</td>
+<td>tabulka: v každém řádku <em>Pole</em> (vybrané ze seznamu exportních polí, například <code>document.title</code>) a případný <em>Nadpis</em></td>
+</tr>
+<tr>
+<td><em>Řadit podle</em></td>
+<td>ne</td>
+<td>exportní pole, podle kterého se řádky seřadí, například <code>iteration.shelfMark</code></td>
+</tr>
+</tbody>
+</table>
+<p><em>Nabízet v</em> vybírá stránky: <em>Digitalizace</em>, <em>Žádosti</em>, <em>Validace</em>, <em>Úlohy</em>, <em>Digitalizační
+seznamy</em>. Export pro skenování patří do <em>Digitalizačních seznamů</em>, aby kurátoři nejdřív sestavili
+seznam. Počet řádků omezuje limit <em>Řádků v exportu</em> uživatele.</p>
+<hr />
+<h2 id="5-katalog-kategorie-a-vlastnosti">5. Katalog, kategorie a vlastnosti<a class="headerlink" href="#5-katalog-kategorie-a-vlastnosti" title="Permanent link">&para;</a></h2>
+<h3 id="51-katalog">5.1 Katalog<a class="headerlink" href="#51-katalog" title="Permanent link">&para;</a></h3>
+<p>VERA čte dokumenty z knihovního katalogu přes katalogový adaptér. Adaptér sám vyhledávat neumí: VERA
+hledá v <strong>zrcadle</strong> katalogu, které aktualizuje plán spouštění.</p>
+<ol>
+<li>Pro každou bázi Alephu vytvořte jednu instanci <em>AlephOaiCatalogAdapter</em> (viz
+   <a href="#alephoaicatalogadapter-katalogovy-adapter">4.7</a>).</li>
+<li>V <em>Plánech spouštění</em> zvolte <em>Nový plán</em>: instance, název například <em>MZK01 — zrcadlo katalogu</em>,
+   každou 1 hodinu a v <em>Pokud předchozí běh ještě běží</em> zvolte <em>Tento běh vynechat</em>.</li>
+<li>První běh sledujte v <em>Úlohách</em>. Přečte celou sadu; další běhy čtou jen změny. Než doběhne,
+   vyhledávání najde jen to, co už bylo přečteno, a je vhodné to všem oznámit
+   <a href="#75-systemove-oznameni">systémovým oznámením</a>.</li>
+</ol>
+<p><strong>Kolik to trvá a kolik místa zabere.</strong> Rychlost určuje Aleph, ne VERA: OAI-PMH vydává záznamy po
+stránkách jednu za druhou. V MZK se MZK01 (asi 1,7 milionu záznamů) načítal rychlostí 40–50
+záznamů za sekundu, tedy <strong>asi 10 hodin</strong>; MZK03 následuje. Zrcadlo zabere v databázi asi 2,3 kB na
+záznam, pro MZK01 <strong>asi 4 GB</strong>; s tím počítejte při volbě velikosti úložiště databáze. Další běhy
+každou hodinu trvají minuty.</p>
+<p>Panel instance ukazuje <em>Zrcadlo: N záznamů, synchronizováno …</em> nebo <em>Zrcadlo: zatím
+nesynchronizováno</em>.</p>
+<p>Instalační data pro MZK mohou dodat katalogové instance s pozastavenými plány. Důvod
+pozastavení se zobrazuje v řádku plánu; před obnovením ověřte, zda se první běh dokončil.</p>
+<p>Jiný knihovní systém potřebuje vlastní plugin katalogového adaptéru; jak ho napsat, popisuje rozhraní
+pluginů v repozitáři (<a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/plugin-api.md">rozhraní pluginů</a>).</p>
+<h3 id="52-kategorie">5.2 Kategorie<a class="headerlink" href="#52-kategorie" title="Permanent link">&para;</a></h3>
+<p>Kategorie jsou linie práce: strom, do kterého se třídí veškerá schválená práce a který dělí
+rozložení a plány.</p>
+<ul>
+<li><em>+ Kategorie nejvyšší úrovně</em> vytvoří kategorii na nejvyšší úrovni; <em>+ Podkategorie</em> pod vybranou
+  kategorií.</li>
+<li>Dokumenty jsou jen v <strong>listech</strong>. List s dokumenty nemůže mít podkategorii; použijte <em>Rozčlenit…</em>,
+  které vytvoří podkategorii a dokumenty do ní přesune.</li>
+<li><em>Upravit…</em> kategorii přejmenuje nebo přesune i se vším pod ní. Přesunutá kategorie začíná bez
+  podílu v jakémkoli rozložení; kde byla, zůstane její podíl nepřidělený.</li>
+<li><em>Smazat…</em> odstraní prázdný list, na který se nevztahuje žádný záměr.</li>
+<li><em>Přidělit správu…</em> přidělí správu kategorie (viz <a href="#26-sprava-kategorii">2.6</a>).</li>
+</ul>
+<p>Názvy kategorií se ukládají v obou jazycích. Kategorie pro nastavení pluginů (tabulka <em>MaterialType</em>)
+vybíráte přímo ze stromu.</p>
+<h3 id="53-vlastnosti">5.3 Vlastnosti<a class="headerlink" href="#53-vlastnosti" title="Permanent link">&para;</a></h3>
+<p><em>Vlastnosti</em> uvádějí údaje vedené o dokumentech a pokusech o digitalizaci. Počet stran, druh
+dokumentu, signatura a název jsou <strong>předdefinované</strong>: lze je upravit, nikdy ne smazat. Katalogové
+údaje se opravují v katalogu a znovu načítají volbou <em>Znovu zkontrolovat</em>; ručně se nezadávají
+(výjimkou je počet stran).</p>
+<p>Definice vlastnosti:
+1. <em>Vlastnosti</em> → <em>Nová vlastnost…</em>.
+2. Vyplňte:</p>
+<table>
+<thead>
+<tr>
+<th>Pole</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Klíč</em></td>
+<td>malá písmena, číslice a <code>_</code>, začíná písmenem; nikdy se nemění a nikdy se nepoužije znovu</td>
+</tr>
+<tr>
+<td><em>Název anglicky</em>, <em>Název česky</em></td>
+<td></td>
+</tr>
+<tr>
+<td><em>Čeho se týká</em></td>
+<td><em>Dokument</em> (platí, ať se dělá jakýkoli pokus, například rozměr) nebo <em>Jeden pokus</em> (například použitý skener)</td>
+</tr>
+<tr>
+<td><em>Typ</em></td>
+<td><em>Text</em>, <em>Číslo</em> (s <em>Jednotkou</em>), <em>Ano / ne</em>, <em>Datum</em> nebo <em>Jedna z hodnot</em> (s <em>Hodnotami</em> v obou jazycích)</td>
+</tr>
+<tr>
+<td><em>Seznam</em></td>
+<td>záznam může mít více hodnot</td>
+</tr>
+<tr>
+<td><em>Viditelnost</em></td>
+<td><em>Veřejná</em> (čte se všude, kde je její záznam, i v <em>Mých dokumentech</em>) nebo <em>Interní</em></td>
+</tr>
+<tr>
+<td><em>Lze zadat ručně</em></td>
+<td>a <em>Úroveň ruční hodnoty</em></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><em>Vytvořit vlastnost</em>. VERA vytvoří oprávnění <code>property.&lt;klíč&gt;.edit</code>.</li>
+<li>Ve <em>Správě uživatelů</em> přidejte toto oprávnění do rolí lidí, kteří ji budou zadávat.</li>
+</ol>
+<p>Smazání vlastnosti odstraní její hodnoty, její oprávnění ze všech rolí a podmínky na ni v pohledech
+a záměrech; VERA je nejdřív vypíše. Její klíč se už nikdy nepoužije.</p>
+<hr />
+<h2 id="6-validace-a-jejich-pravidla">6. Validace a jejich pravidla<a class="headerlink" href="#6-validace-a-jejich-pravidla" title="Permanent link">&para;</a></h2>
+<p>Než dokument půjde ke skenování, VERA ho zkontroluje. Kontroly jsou pluginy:</p>
+<table>
+<thead>
+<tr>
+<th>Druh</th>
+<th>Co dělá</th>
+<th>Dodávaný</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Validace</em></td>
+<td>hledá <strong>vady</strong>: záznam, který není dost úplný k digitalizaci. Kurátoři je přijímají nebo zamítají ve <em>Validaci</em>.</td>
+<td><em>MarcComparator</em></td>
+</tr>
+<tr>
+<td><em>Omezení</em></td>
+<td><strong>zakazuje</strong> digitalizaci podle pravidla. Zrušit ho může jen správce.</td>
+<td><em>JqRestriction</em></td>
+</tr>
+<tr>
+<td><em>Registr</em></td>
+<td>hlásí existující digitalizát; nic neblokuje</td>
+<td><em>KrameriusRegistry</em>, <em>RDCZ</em></td>
+</tr>
+</tbody>
+</table>
+<p>Pluginy validace a omezení vady hledají, nikdy je neopravují. Vada odkazuje na katalogový záznam,
+který se opraví v katalogu a znovu načte volbou <em>Znovu zkontrolovat</em> u dokumentu.</p>
+<p>Jako správce:
+- <strong>nastavujete instance</strong> (viz <a href="#marccomparator-validace">4.7</a>) a každou omezíte na <em>Katalogové
+  báze</em>, pro které jsou její pravidla napsaná;
+- <strong>čtete pravidla</strong>, která implementace deklaruje, v jejím panelu v části <em>Pravidla</em>. Kód pravidla
+  zůstává mezi verzemi stejný, takže schválení, která se ho týkají, zůstávají platná;
+- <strong>plánujete opakované kontroly</strong>: instance validace nebo registru s plánem spouštění znovu
+  zkontroluje dokumenty, které jsou ještě ve hře (s otevřenou žádostí nebo s nezveřejněným pokusem);
+- <strong>opatrně přesouváte instance na nové verze</strong>: vady vyřazeného pravidla se už nehlásí a schválení,
+  která se ho týkala, nic nepokrývají (viz <a href="#46-nove-verze-pluginu-a-podepsane-balicky">4.6</a>);
+- <strong>rušíte omezení</strong>, které na dokument nesedí: v <em>Digitalizaci</em> otevřete dokument, <em>Další</em> →
+  <em>Zrušit omezení…</em>, uveďte důvod a zvolte <em>Zrušit omezení</em>. Když opakovaná kontrola omezení už
+  nenajde, zmizí samo.</p>
+<p>Vypnutím validace přestanou její pravidla běžet při příjmu; vady, které už našla, zůstávají.
+Vypnutím omezení přestane zakazovat cokoli nového; co už zakázalo, zůstane zakázané, dokud to
+opakovaná kontrola nezruší nebo omezení nezrušíte vy.</p>
+<hr />
+<h2 id="7-hooky-a-oznameni">7. Hooky a oznámení<a class="headerlink" href="#7-hooky-a-oznameni" title="Permanent link">&para;</a></h2>
+<h3 id="71-co-je-hook">7.1 Co je hook<a class="headerlink" href="#71-co-je-hook" title="Permanent link">&para;</a></h3>
+<p><strong>Hook</strong> pošle zprávu na pevně dané místo, když se ve VERA něco stane: odebírá jednu nebo více
+<strong>událostí</strong>, volitelně zúžených podmínkou, a posílá přes jeden <strong>doručovací kanál</strong> (instanci pluginu
+druhu <em>Doručovací kanál</em>; ve verzi 1.0.0 <em>SmtpMailer</em>, e-mail) příjemci, s vlastním seskupováním a
+opakováním.</p>
+<p>Události, které lze odebírat:</p>
+<table>
+<thead>
+<tr>
+<th>Skupina</th>
+<th>Události</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Žádosti</em></td>
+<td><code>request.created</code>, <code>request.approved</code>, <code>request.declined</code>, <code>request.held</code></td>
+</tr>
+<tr>
+<td><em>Dokumenty</em></td>
+<td><code>iteration.ingested</code>, <code>iteration.ingest_failed</code>, <code>iteration.verdict_accepted</code>, <code>iteration.verdict_denied</code>, <code>iteration.verdict_revoked</code>, <code>iteration.restricted</code>, <code>iteration.reclassified</code>, <code>iteration.cancelled</code>, <code>iteration.not_digitizable</code>, <code>iteration.listed</code>, <code>iteration.digitized</code>, <code>iteration.published</code>, <code>iteration.link_added</code>, <code>iteration.link_changed</code>, <code>iteration.link_made_primary</code>, <code>iteration.link_removed</code></td>
+</tr>
+<tr>
+<td><em>Záznamy</em></td>
+<td><code>document.relinked</code>, <code>document.property_changed</code>, <code>iteration.property_changed</code>, <code>document.registry_changed</code></td>
+</tr>
+<tr>
+<td><em>Seznamy</em></td>
+<td><code>list.created</code>, <code>list.dates_moved</code>, <code>list.started_early</code>, <code>list.started</code>, <code>list.marked_done</code>, <code>list.deleted</code></td>
+</tr>
+<tr>
+<td><em>Úlohy</em></td>
+<td><code>run.finished</code>, <code>run.failed</code></td>
+</tr>
+</tbody>
+</table>
+<p>Změny nastavení, které dělají správci, nejsou událostmi pro hooky; zapisují se do auditní stopy
+(viz <a href="#9-auditni-stopa-a-pozorovatelnost">9</a>).</p>
+<h3 id="72-vytvoreni-hooku">7.2 Vytvoření hooku<a class="headerlink" href="#72-vytvoreni-hooku" title="Permanent link">&para;</a></h3>
+<p>Nejdřív potřebujete zapnutý doručovací kanál (<em>Poštovní server</em>).</p>
+<ol>
+<li><em>Hooky</em> → <em>Nový hook…</em>.</li>
+<li><em>Název</em>.</li>
+<li><em>Kdy</em>: vyberte události.</li>
+<li><em>Jen když</em> (nepovinné): podmínka zadaná filtry stránky, která uvádí předmět události, například
+   <em>kategorie pod Periodiky</em> u událostí dokumentů.</li>
+<li><em>Posílat přes</em>: doručovací kanál. Přijímá-li kanál soubory (<em>SmtpMailer</em> ano), můžete <em>Připojit
+   exportní profil</em>: hook pak ke zprávě přiloží export předmětu události, například u <code>list.started</code>
+   CSV <em>Pro skenování</em> se všemi dokumenty seznamu.</li>
+<li><em>E-mailová adresa nebo příjemce</em>: pevná adresa, kam hook posílá, například společná schránka
+   oddělení. Nebo zaškrtněte <em>Příjemce je uživatel VERA, který si tento e-mail může vypnout</em> (<em>Volba
+   příjemce</em>, jen u e-mailových kanálů): hook pak píše člověku, který podal žádost, jíž se událost
+   týká, a vy vyplníte <em>Název v předvolbách uživatele</em> (například <em>Dejte mi vědět, až se o mé žádosti
+   rozhodne</em>) a <em>Pro příjemce ve výchozím stavu zapnuto</em>. Každý příjemce si hook může vypnout ve
+   svých předvolbách. U událostí žádostí píše žadateli dané žádosti, u událostí dokumentů všem, kdo
+   o dokument žádají; každý dostane vlastní e-mail ve svém jazyce.</li>
+<li><em>Zpráva</em>: text s veřejnými zástupnými symboly, například <code>{title}</code>, <code>{decision}</code>,
+   <code>{public_text}</code> a <code>{link}</code>.</li>
+<li><em>Načasování</em>: <em>Posílat každou událost hned</em>, nebo <em>Počkat na další</em> s <em>Klidová pauza · min</em>,
+   <em>Nejdelší čekání · min</em> a <em>Spojovat podle</em> (<em>příjemce</em> nebo <em>všechny události</em>).</li>
+<li><em>Když doručení selže</em>: <em>Pokusy</em> (1–10) a <em>Čekání mezi pokusy</em>: <em>Pevně · 5 min</em> nebo <em>Rostoucí ·
+   1, 2, 4… min</em>.</li>
+<li><em>Náhled a odeslání zkoušky…</em> ukáže <em>Veřejný náhled</em> a <em>Odeslat zkoušku</em> pošle ukázku; zkouška
+    hook neuloží ani nepřidá do historie doručování.</li>
+<li><em>Vytvořit hook</em>.</li>
+</ol>
+<p><img alt="Editor hooku s událostmi, příjemcem, zprávou a opakováním" src="../images/hook-editor.png" />
+<em>Editor hooku: události, podmínka, kanál, volba příjemce, načasování a opakování.</em></p>
+<p>Hook posílá jen veřejné znění: interní důvody ani tajné údaje kanálu se nepřikládají.</p>
+<p><strong>Data zprávy.</strong> Každé doručení nese dokument JSON (<code>schema: vera.hook/1</code>) s událostmi; webhook nebo
+soubor ho dostanou celý, e-mail z něj vyplní šablonu. U události seznamu obsahuje seznam a <strong>každý
+jeho dokument</strong> (ID v katalogu, svazek, název, typ, signaturu, identifikátory, strany, vlastnosti,
+kategorii, prioritu, projekt), takže příjemce nemusí do VERA volat zpět. Popis je v repozitáři,
+<a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/hooks.md">popis hooků v repozitáři</a>.</p>
+<p><strong>Doručovací kanály.</strong> Verze 1.0.0 dodává jediný kanál, <em>SmtpMailer</em> (e-mail, i s přílohami). Druh
+pluginu <em>Doručovací kanál</em> je připraven i pro webhook (VERA u něj vyžaduje adresu <code>https://</code>), SFTP,
+sdílenou složku nebo chat; takový kanál je samostatný plugin podle rozhraní pluginů
+(<a href="https://github.com/moravianlibrary/vera/blob/main/docs/reference/integrations/plugin-api.md">rozhraní pluginů</a>). Jak se tím VERA připojí k digitalizační lince, popisuje
+dokument <em>VERA v digitalizační lince</em>.</p>
+<h3 id="73-pece-o-hooky">7.3 Péče o hooky<a class="headerlink" href="#73-pece-o-hooky" title="Permanent link">&para;</a></h3>
+<p><em>Hooky</em> uvádějí každý hook se sloupci <em>Spouští se při</em>, kanálem a stavem; filtrovat lze podle <em>Kanál</em>
+a <em>Stav</em> (<em>Aktivní</em>, <em>Pozastavené</em>, <em>Vyžaduje pozornost</em>). Podrobnosti hooku ukazují odběr, příjemce,
+načasování, opakování, veřejný náhled a <em>Doručování</em> s pokusy za posledních 7 dní.</p>
+<table>
+<thead>
+<tr>
+<th>Situace</th>
+<th>Co udělat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>doručení <strong>se vzdalo</strong> (vyčerpalo pokusy)</td>
+<td>odstraňte příčinu (adresu, poštovní server) a zvolte <em>Zopakovat</em> nebo <em>Zopakovat vše</em>; nebo <em>Zahodit…</em></td>
+</tr>
+<tr>
+<td>doručení <strong>čekají</strong> na seskupení</td>
+<td><em>Odeslat hned</em> je pošle okamžitě</td>
+</tr>
+<tr>
+<td>hook obtěžuje nebo je špatně</td>
+<td><em>Pozastavit…</em> s důvodem; události během pozastavení se později neodešlou. <em>Obnovit</em> začne další událostí</td>
+</tr>
+<tr>
+<td>hook už není potřeba</td>
+<td><em>Smazat…</em>; historie doručování zůstane po dobu uchování</td>
+</tr>
+<tr>
+<td>kanál je vypnutý</td>
+<td>doručení čekají; pokračují, až se kanál znovu zapne</td>
+</tr>
+</tbody>
+</table>
+<p>Historie doručování se uchovává 30 dní. Doručení, které se vzdalo, zůstává, dokud se nezopakuje nebo
+nezahodí.</p>
+<h3 id="74-nastaveni-oznameni">7.4 Nastavení oznámení<a class="headerlink" href="#74-nastaveni-oznameni" title="Permanent link">&para;</a></h3>
+<p>Co lidé dostávají, si zčásti volí sami:
+- <strong>E-maily z hooků</strong>: v <em>Předvolby → Oznámení</em> si každý zapne či vypne hooky adresované uživatelům,
+  jednotlivě nebo všechny najednou (<em>Bez e-mailů z hooků</em>); <em>Neposílat oznámení</em> potlačí vše. Každý
+  e-mail z hooku obsahuje odkaz na tyto volby.
+- <strong>Uložené pohledy</strong>: lidé si ukládají filtry jako pohledy a u každého volí, zda chtějí oznámení v
+  prohlížeči, nebo přes doručovací kanál. Jako správce spravujete <strong>systémové pohledy</strong> na stránce
+  <em>Systémové pohledy</em>: sdílené filtry a kdo je vidí; vytvářejí se z lišty filtrů dané stránky.
+- <strong>Oznámení v prohlížeči</strong> fungují, jen pokud má nasazení klíče VAPID (<a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#secrets">INSTALLATION.md, Secrets</a>).
+  Každý si je ověří v <em>Předvolby → Uložené pohledy</em> tlačítkem <em>Poslat zkušební oznámení</em>. Když se
+  klíče VAPID změní, prohlížeč se při příštím otevření VERA zaregistruje znovu.
+- <strong>Konec úloh</strong>: systémový pohled <em>Moje dokončené úlohy</em> upozorní každého na konec úlohy, kterou
+  spustil (například exportu), a oznámení nabídne stažení souboru. <em>Selhalo za 7 dní</em> a <em>Dokončené
+  ručně spuštěné</em> jsou pro správce.</p>
+<h3 id="75-systemove-oznameni">7.5 Systémové oznámení<a class="headerlink" href="#75-systemove-oznameni" title="Permanent link">&para;</a></h3>
+<p><em>Systémové oznámení</em> (položka v bočním panelu, oprávnění <code>announcement.manage</code>, které má role
+<em>Správce</em>) je jedno oznámení pro všechny: pruh nad obsahem každé stránky a na přihlašovací stránce.
+Hodí se pro plánovanou odstávku, poruchu nebo dobu, kdy se katalog teprve načítá.</p>
+<ol>
+<li>Otevřete <em>Systémové oznámení</em>.</li>
+<li>Vyplňte <em>Text oznámení</em> česky a doplňte angličtinu; je-li vyplněn jen jeden jazyk, ukáže se
+   všem.</li>
+<li>Zvolte <em>Závažnost</em>: <em>Informace</em>, <em>Varování</em> nebo <em>Odstávka</em>.</li>
+<li>Volitelně <em>Zobrazovat do</em> (datum a čas); po něm oznámení samo zmizí. Prázdné: do odebrání.</li>
+<li><em>Zveřejnit</em>. Stránka ukáže, jak oznámení vypadá; ostatním se objeví do několika minut.</li>
+</ol>
+<p>Nové zveřejnění nahradí předchozí oznámení; <em>Odebrat</em> ho ukončí hned. Lidé oznámení zavřít nemohou.
+Zveřejnění i odebrání se zapíše do auditní stopy.</p>
+<hr />
+<h2 id="8-ulohy-a-plany-spousteni">8. Úlohy a plány spouštění<a class="headerlink" href="#8-ulohy-a-plany-spousteni" title="Permanent link">&para;</a></h2>
+<h3 id="81-ulohy">8.1 Úlohy<a class="headerlink" href="#81-ulohy" title="Permanent link">&para;</a></h3>
+<p><em>Úlohy</em> uvádějí každý běh na pozadí: zrcadlení katalogu, opakované kontroly, generované seznamy,
+příjmy, zařazování do správ, běhy pluginů. Nahoře jsou běhy, které <em>Běží</em>, pod nimi <em>Dokončené</em>;
+filtrovat lze podle <em>Stav</em>, <em>Spouštěč</em>, <em>Plugin</em>, <em>Spustil(a)</em> (včetně <em>Já</em>) a <em>Spuštěno</em>. Kdo nemá <code>task.read</code>,
+vidí jen své běhy pod <em>Moje úlohy</em>.</p>
+<p>Běh se otevře v panelu: <em>Plugin</em>, <em>Spouštěč</em>, <em>Spuštěno</em>, <em>Trvalo</em>, <em>Položky</em> s chybami, <em>Co
+změnil</em>, <em>Záznam</em> (<em>Stáhnout záznam</em>) a <em>Výsledné soubory</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Akce</th>
+<th>Kdy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Zrušit…</em></td>
+<td>běžící běh; zastaví se po položce, na které právě je, a co už změnil, zůstává</td>
+</tr>
+<tr>
+<td><em>Spustit znovu</em></td>
+<td>neúspěšný nebo zrušený běh pluginu; vznikne nový běh, propojený se starým</td>
+</tr>
+</tbody>
+</table>
+<p>Stavy běhu: <em>Běží</em>, <em>Hotovo</em>, <em>Hotovo s chybami</em>, <em>Selhalo</em>, <em>Zrušeno</em>, <em>Přeskočeno</em>.</p>
+<p><strong>Doba uchování.</strong> Běhy se ve výchozím stavu uchovávají 90 dní, neúspěšné a zrušené 365 dní. Změníte
+ji volbou <em>Změnit…</em> pod seznamem (<em>Uchovávat běhy</em>: <em>Běhy, dny</em> a <em>Neúspěšné a zrušené, dny</em>);
+neúspěšné běhy se musí uchovávat alespoň stejně dlouho jako ostatní. Ručně běhy nikdo nemaže. Když
+běh vyprší, co změnil, zůstává v historii každého záznamu; zmizí jen záznam o běhu.</p>
+<h3 id="82-plany-spousteni">8.2 Plány spouštění<a class="headerlink" href="#82-plany-spousteni" title="Permanent link">&para;</a></h3>
+<p>Plán se nastavuje v <em>Plánech spouštění</em> a jen tam; panel instance ukazuje její plány a odkazuje sem.
+Jsou tu uvedena i opakování záměrů, ta se ale upravují v <em>Záměrech</em>.</p>
+<ol>
+<li><em>Plány spouštění</em> → <em>Nový plán</em>.</li>
+<li><em>Instance pluginu</em>: instance, kterou plán spouští (jen instance se spouštěčem <em>podle plánu</em>).</li>
+<li><em>Název</em>, v obou jazycích.</li>
+<li><em>Opakovat</em>: <em>Každých N minut</em>, <em>Každých N hodin</em>, <em>Denně</em>, <em>Týdně</em>, <em>Měsíčně</em>, s časem. Nejkratší
+   je každých 5 minut; cokoli rychlejšího je událost a na události jsou hooky.</li>
+<li><em>Pokud předchozí běh ještě běží</em>: <em>Tento běh vynechat</em> (další to dožene; vhodné pro obnovy, jako
+   je zrcadlo) nebo <em>Počkat a pak spustit</em> (nikdy žádný nevynechá; vhodné pro procházení).</li>
+<li><em>Další běhy</em> ukáže náhled časů. <em>Vytvořit plán</em>.</li>
+</ol>
+<p>V řádku plánu se zobrazuje <em>Poslední běh</em>. <em>Spustit hned</em> spustí běh ručně a zobrazí ho jako
+poslední běh; plán se nemění;
+- <em>Pozastavit…</em> s důvodem (<em>Proč</em>), který se zobrazí u plánu, aby ho nikdo neobnovil příliš brzy;
+  probíhající běh doběhne. <em>Obnovit</em> ho nechá zase běžet samo;
+- <em>Upravit</em>, v editoru pak <em>Smazat plán…</em>; instanci lze dál spouštět ručně a její běhy zůstávají.</p>
+<p>Časová osa nahoře ukazuje příštích 24 hodin, 7 dní nebo měsíc: jedna tečka je jeden běh.</p>
+<p><img alt="Plány spouštění s pozastaveným plánem zrcadla a jeho důvodem" src="../images/schedules.png" />
+<em>Plány spouštění: časová osa a pozastavený plán s tím, kdo ho pozastavil a proč.</em></p>
+<hr />
+<h2 id="9-auditni-stopa-a-pozorovatelnost">9. Auditní stopa a pozorovatelnost<a class="headerlink" href="#9-auditni-stopa-a-pozorovatelnost" title="Permanent link">&para;</a></h2>
+<p>VERA nemá vlastní stránku auditu. Každá změna, kterou správce udělá (role, uživatelé, skupiny, správy,
+instance pluginů, plány, hooky…), se zapíše do <strong>auditní stopy</strong>: kdo ji udělal, kdy a co se změnilo
+pole po poli (tajný údaj pluginu jen jako <em>změněný</em>, nikdy jeho hodnota). Auditní stopa se uchovává
+natrvalo.</p>
+<p>Auditní stopu, záznamy aplikace, trasování a chyby z prohlížeče čtete v <strong>HyperDX</strong>, které nasazení
+provozuje, je-li pozorovatelnost zapnutá. Zdroje v HyperDX:</p>
+<table>
+<thead>
+<tr>
+<th>Zdroj</th>
+<th>Co obsahuje</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Audit</em></td>
+<td>každá změna nastavení a každá událost z katalogu událostí; uchovává se natrvalo</td>
+</tr>
+<tr>
+<td><em>Access</em></td>
+<td>každý požadavek přes webový server: metoda, cesta (jen šablona, ne vyplněná adresa), stav, doba, velikost; nevzorkuje se</td>
+</tr>
+<tr>
+<td><em>Logs</em></td>
+<td>záznamy aplikace a workerů</td>
+</tr>
+<tr>
+<td><em>Traces</em></td>
+<td>trasování požadavků, úloh a volání pluginů; ve výchozím stavu se uchovává <strong>10 %</strong> (<code>observability.traceSampleRatio</code>), chyby, zobrazení stránek a úkony v prohlížeči vždy</td>
+</tr>
+<tr>
+<td><em>Client usage</em></td>
+<td>zobrazení stránek a zvolené úkony, pro přehled používání</td>
+</tr>
+<tr>
+<td><em>Metrics</em>, <em>Sessions</em></td>
+<td>metriky a relace prohlížeče</td>
+</tr>
+<tr>
+<td>přístupu, instance pluginů, projekty s jejich žádostmi), které se do HyperDX importují. Zprovoznění</td>
+<td></td>
+</tr>
+<tr>
+<td>HyperDX, jeho prvního uživatele a klíče pro příjem dat patří k nasazení: viz <a href="https://github.com/moravianlibrary/vera/blob/main/INSTALLATION.md#10-observability">INSTALLATION.md, kapitola 10</a>.</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Co se vám hodí:
+- když stránka ukáže <em>Něco se pokazilo</em>, <em>Zkopírovat podrobnosti</em> dá <em>Odkaz</em>; když ho vyhledáte v
+  HyperDX, najdete chybu i požadavek, který k ní vedl;
+- zdroj <em>Audit</em> odpoví na otázky „kdo změnil tuto roli“ nebo „kdo vypnul tuto instanci“;
+- lidé se zaznamenávají jen pod ID uživatele, čtenáři vůbec; jména, e-maily, důvody ani texty zpráv
+  se nezaznamenávají nikdy.</p>
+<hr />
+<h2 id="10-reseni-potizi">10. Řešení potíží<a class="headerlink" href="#10-reseni-potizi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Příznak</th>
+<th>Pravděpodobná příčina</th>
+<th>Co udělat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Člověk vidí <em>Zatím nemáte přístup</em></td>
+<td>nemá žádnou roli: výchozí role jeho přihlášení je žádná, nebo neodpovídalo mapování</td>
+<td><em>Správa uživatelů</em> → <em>Uživatelé</em>, vyberte ho, <em>Role…</em>; nebo nastavte výchozí roli v <em>Cestách dovnitř</em></td>
+</tr>
+<tr>
+<td>Člověk vidí <em>Stránku … nemůžete otevřít</em></td>
+<td>jeho role stránku nezahrnují</td>
+<td>zkontrolujte jeho role; porovnejte s <a href="#co-davaji-dodavane-role">tabulkou oprávnění</a></td>
+</tr>
+<tr>
+<td>Přihlášení odmítnuto: <em>Tento účet je pozastavený</em></td>
+<td>člověk je pozastavený</td>
+<td><em>Obnovit</em> v jeho záznamu</td>
+</tr>
+<tr>
+<td>Přihlášení odmítnuto: <em>Přihlášení bylo zrušeno nebo odmítnuto u poskytovatele</em></td>
+<td>špatný klient, tajný klíč nebo adresa pro přesměrování u poskytovatele, nebo to člověk odmítl</td>
+<td>zkontrolujte klienta u poskytovatele a adresu <code>&lt;adresa VERA&gt;/api/login/&lt;id instance&gt;/callback</code></td>
+</tr>
+<tr>
+<td>Člověk se přihlásí jako druhý, nový uživatel</td>
+<td>první přihlášení přes jiného poskytovatele bez <em>Párovat podle e-mailu</em>, nebo se u poskytovatele změnil nárok s ID</td>
+<td><em>Propojit identitu…</em> u původního záznamu pro další přihlášení; zvažte <em>Párovat podle e-mailu</em></td>
+</tr>
+<tr>
+<td>Role od poskytovatele se neobjeví</td>
+<td>mapování se uplatní jen při přihlášení; špatný název skupiny nebo <em>Claim skupin</em></td>
+<td>zkontrolujte <em>Nároky, které mapuje na role</em> a <em>Claim skupin</em>; ať se člověk přihlásí znovu</td>
+</tr>
+<tr>
+<td>Roli nelze uložit</td>
+<td>oprávnění chybí jiné, které potřebuje, nebo by nikdo nemohl spravovat přístup</td>
+<td>řiďte se hláškou editoru: udělte potřebné oprávnění, nebo ponechte <code>access.manage</code></td>
+</tr>
+<tr>
+<td>Způsob přihlášení nelze vypnout</td>
+<td>je to poslední zapnutý způsob</td>
+<td>nejdřív zapněte jiný</td>
+</tr>
+<tr>
+<td>Nechodí ověřovací e-mail ani e-mail k heslu</td>
+<td><em>Poštovní server</em> vypnutý nebo špatně nastavený; <em>Místní účty</em> uvádějí jiný <em>Poštovní kanál</em></td>
+<td>zkontrolujte a zapněte <em>Poštovní server</em>; v <em>Úlohách</em> hledejte neúspěšné běhy pošty</td>
+</tr>
+<tr>
+<td>Místní účet vytvořený správcem se nemůže přihlásit</td>
+<td>heslo ještě nenastavil, nebo mu odkaz po hodině vypršel</td>
+<td>člověk použije <em>Zapomněli jste heslo?</em> (účet musí mít e-mail)</td>
+</tr>
+<tr>
+<td>Hledání v katalogu nic nebo málo najde</td>
+<td>zrcadlo není synchronizované: plán pozastavený, první běh ještě běží nebo selhal</td>
+<td><em>Plány spouštění</em>: obnovit; <em>Úlohy</em>: sledovat nebo <em>Spustit znovu</em>; panel instance ukazuje stav zrcadla; během prvního načítání vyhlaste <em>Systémové oznámení</em></td>
+</tr>
+<tr>
+<td>Hledání v katalogu nic nehledá</td>
+<td>hledaný text má méně než 3 znaky</td>
+<td>napište alespoň 3 znaky</td>
+</tr>
+<tr>
+<td>Nechodí oznámení v prohlížeči</td>
+<td>prohlížeč nebo systém je blokuje, nebo nasazení nemá klíče VAPID</td>
+<td><em>Předvolby → Uložené pohledy</em> → <em>Poslat zkušební oznámení</em>; hláška řekne, kde je chyba</td>
+</tr>
+<tr>
+<td>Zrcadlo po změnách v katalogu nesedí</td>
+<td>zastaralé kurzory</td>
+<td><em>Resetovat…</em> u katalogového adaptéru, pak <em>Spustit hned</em></td>
+</tr>
+<tr>
+<td>Kurátor nevidí návrh</td>
+<td>žádné pravidlo správy ho nezařadilo do jeho správy, nebo jeho role nemá <code>request.read</code>/<code>request.decide</code> <em>ve správě</em></td>
+<td>zkontrolujte záznam správy a <em>Zařazuje do</em> u pravidla; podívejte se do záložní správy</td>
+</tr>
+<tr>
+<td>Návrhy se hromadí v záložní správě a nikdo je nevidí</td>
+<td>záložní správa nemá členy</td>
+<td>přidejte jí členy</td>
+</tr>
+<tr>
+<td>Pravidlo správy ukazuje v <em>Pluginech</em> varování</td>
+<td>jeho správa byla smazána</td>
+<td>upravte pravidlo a vyberte jinou správu</td>
+</tr>
+<tr>
+<td>Nepřijaté přírůstky (<em>Nepodařilo se přijmout</em>)</td>
+<td>příjem některých položek dávky selhal</td>
+<td><em>Digitalizace</em> → <em>Seskupit podle dávky</em> → <em>Zopakovat neúspěšné</em></td>
+</tr>
+<tr>
+<td>Dokument je zakázán omezením, které na něj nesedí</td>
+<td>pravidlo špatně čte záznam</td>
+<td>opravte katalog a <em>Znovu zkontrolovat</em>, nebo <em>Zrušit omezení…</em></td>
+</tr>
+<tr>
+<td>Doručení hooku <em>se vzdalo</em></td>
+<td>selhal kanál nebo cílová adresa</td>
+<td>odstraňte příčinu, pak <em>Zopakovat</em> / <em>Zopakovat vše</em> v <em>Hookách</em></td>
+</tr>
+<tr>
+<td>Doručení hooků <em>čekají</em></td>
+<td>kanál je vypnutý, nebo se seskupují</td>
+<td>zapněte kanál; <em>Odeslat hned</em></td>
+</tr>
+<tr>
+<td>Běh selhal</td>
+<td>vnější systém nebyl dostupný, nebo je špatné nastavení</td>
+<td>otevřete běh a přečtěte <em>Záznam</em>; opravte; <em>Spustit znovu</em></td>
+</tr>
+<tr>
+<td><em>Spustit hned</em> je odmítnuto</td>
+<td>instance je vypnutá, nebo neběží na požádání</td>
+<td>zapněte ji; u registrů použijte plán</td>
+</tr>
+<tr>
+<td>Instanci nelze zapnout</td>
+<td>její verze je postavená pro jiný kontrakt</td>
+<td>nahrajte verzi pro kontrakt 1.x</td>
+</tr>
+<tr>
+<td>Nahrání pluginu odmítnuto</td>
+<td>není to <code>.jar</code>, chybí popis, verze už je nainstalovaná, nebo nedůvěryhodný podepisovatel</td>
+<td>zkontrolujte balíček; nového podepisovatele přidejte v nasazení</td>
+</tr>
+<tr>
+<td>Zmizelo <em>Vygenerovat</em> nebo <em>Napsat…</em></td>
+<td>vypnul se poslední generátor seznamů nebo poslední instance zprávy</td>
+<td>některou zapněte</td>
+</tr>
+<tr>
+<td>Stránka ukáže <em>Něco se pokazilo</em></td>
+<td>chyba v klientu</td>
+<td><em>Zkopírovat podrobnosti</em>; <em>Odkaz</em> vyhledejte v HyperDX</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zpět na začátek
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

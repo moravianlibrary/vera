@@ -1,0 +1,2878 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User and operations guide for VERA">
+      
+      
+        <meta name="author" content="Moravian Library in Brno">
+      
+      
+        <link rel="canonical" href="https://moravianlibrary.github.io/vera/en/user-guide/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../admin-guide/">
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>User guide - VERA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vera-100-user-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../" title="VERA" class="md-header__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VERA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              User guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na tmavý režim"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Přepnout na tmavý režim" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na světlý režim"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Přepnout na světlý režim" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../user-guide/" hreflang="cs" class="md-select__link">
+              Česky
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="VERA" class="md-nav__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VERA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    User guide
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    User guide
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-vera-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      What VERA is
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-logging-in-and-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Logging in and out
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-finding-your-way-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Finding your way around
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Finding your way around">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sidebar" class="md-nav__link">
+    <span class="md-ellipsis">
+      The sidebar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-announcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      System announcement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-user-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      The user menu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lists-record-panes-and-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lists, record panes and filters
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-proposing-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Proposing documents
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Proposing documents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1: Items
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2: Details
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-submitted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3: Submitted
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposing-from-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposing from a link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposing-as-a-curator-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposing as a curator: Add…
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-following-your-requests-my-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Following your requests (My Documents)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Following your requests (My Documents)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#withdrawing-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      Withdrawing a request
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-life-of-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. The life of a document
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-documents-the-approved-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Documents: the approved work
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Documents: the approved work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#picking-several-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Picking several documents
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-deciding-proposals-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Deciding proposals (Requests)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Deciding proposals (Requests)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approving" class="md-nav__link">
+    <span class="md-ellipsis">
+      Approving
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declining" class="md-nav__link">
+    <span class="md-ellipsis">
+      Declining
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approving-a-whole-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      Approving a whole batch
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposals-from-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposals from projects
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-proposal-outside-your-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      A proposal outside your custody
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-validations-checks-of-catalog-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Validations: checks of catalog records
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Validations: checks of catalog records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-do-with-a-defect" class="md-nav__link">
+    <span class="md-ellipsis">
+      What you can do with a defect
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forbidden-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Forbidden items
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-looking-after-the-items-in-your-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Looking after the items in your custody
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Looking after the items in your custody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reclassify" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reclassify
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#put-on-hold-and-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      Put on hold and resume
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-add-the-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Publish: add the link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recheck-and-relink" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recheck and relink
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-that-could-not-be-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      Items that could not be added
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-categories-and-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Categories and custody
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Projects
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Projects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starting-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Starting a project
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#members" class="md-nav__link">
+    <span class="md-ellipsis">
+      Members
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deciding-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deciding a project
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      After approval
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-intentions-and-category-mixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Intentions and category mixes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Intentions and category mixes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-an-intention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating an intention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-from-an-intention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generating from an intention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-mixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Category mixes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-digitization-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Digitization lists
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Digitization lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      The pool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generating a draft
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Running a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marking-a-list-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      Marking a list Done
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deleting a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-and-handing-a-list-to-the-scanning-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exporting and handing a list to the scanning room
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-watchlists-and-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Watchlists and notifications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Watchlists and notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving-a-watchlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      Saving a watchlist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      What is new
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#being-told-preferences-watchlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Being told: Preferences → Watchlists
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferences-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preferences → Notifications
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-link-in-every-email" class="md-nav__link">
+    <span class="md-ellipsis">
+      The link in every email
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-writing-to-other-people" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Writing to other people
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Preferences
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-when-something-does-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. When something does not work
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Administration
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digitization-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Digitization line
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-vera-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      What VERA is
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#roles" class="md-nav__link">
+    <span class="md-ellipsis">
+      Roles
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-logging-in-and-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Logging in and out
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-finding-your-way-around" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Finding your way around
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Finding your way around">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sidebar" class="md-nav__link">
+    <span class="md-ellipsis">
+      The sidebar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#system-announcement" class="md-nav__link">
+    <span class="md-ellipsis">
+      System announcement
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-user-menu" class="md-nav__link">
+    <span class="md-ellipsis">
+      The user menu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lists-record-panes-and-filters" class="md-nav__link">
+    <span class="md-ellipsis">
+      Lists, record panes and filters
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-proposing-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Proposing documents
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Proposing documents">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#step-1-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 1: Items
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-2-details" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 2: Details
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#step-3-submitted" class="md-nav__link">
+    <span class="md-ellipsis">
+      Step 3: Submitted
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limits" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limits
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposing-from-a-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposing from a link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposing-as-a-curator-add" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposing as a curator: Add…
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-following-your-requests-my-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Following your requests (My Documents)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Following your requests (My Documents)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#withdrawing-a-request" class="md-nav__link">
+    <span class="md-ellipsis">
+      Withdrawing a request
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-life-of-a-document" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. The life of a document
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-documents-the-approved-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Documents: the approved work
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Documents: the approved work">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#picking-several-documents" class="md-nav__link">
+    <span class="md-ellipsis">
+      Picking several documents
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-deciding-proposals-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Deciding proposals (Requests)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Deciding proposals (Requests)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approving" class="md-nav__link">
+    <span class="md-ellipsis">
+      Approving
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#declining" class="md-nav__link">
+    <span class="md-ellipsis">
+      Declining
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approving-a-whole-batch" class="md-nav__link">
+    <span class="md-ellipsis">
+      Approving a whole batch
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#proposals-from-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      Proposals from projects
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-proposal-outside-your-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      A proposal outside your custody
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-validations-checks-of-catalog-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Validations: checks of catalog records
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Validations: checks of catalog records">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-you-can-do-with-a-defect" class="md-nav__link">
+    <span class="md-ellipsis">
+      What you can do with a defect
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#forbidden-items" class="md-nav__link">
+    <span class="md-ellipsis">
+      Forbidden items
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-looking-after-the-items-in-your-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Looking after the items in your custody
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Looking after the items in your custody">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reclassify" class="md-nav__link">
+    <span class="md-ellipsis">
+      Reclassify
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#put-on-hold-and-resume" class="md-nav__link">
+    <span class="md-ellipsis">
+      Put on hold and resume
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#publish-add-the-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Publish: add the link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recheck-and-relink" class="md-nav__link">
+    <span class="md-ellipsis">
+      Recheck and relink
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#items-that-could-not-be-added" class="md-nav__link">
+    <span class="md-ellipsis">
+      Items that could not be added
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-categories-and-custody" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Categories and custody
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-projects" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Projects
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Projects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#starting-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Starting a project
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#members" class="md-nav__link">
+    <span class="md-ellipsis">
+      Members
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deciding-a-project" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deciding a project
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#after-approval" class="md-nav__link">
+    <span class="md-ellipsis">
+      After approval
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-intentions-and-category-mixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Intentions and category mixes
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Intentions and category mixes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#creating-an-intention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Creating an intention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-from-an-intention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generating from an intention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#category-mixes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Category mixes
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-digitization-lists" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Digitization lists
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Digitization lists">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-pool" class="md-nav__link">
+    <span class="md-ellipsis">
+      The pool
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#building-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Building a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generating-a-draft" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generating a draft
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#running-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Running a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#marking-a-list-done" class="md-nav__link">
+    <span class="md-ellipsis">
+      Marking a list Done
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#deleting-a-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      Deleting a list
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#exporting-and-handing-a-list-to-the-scanning-room" class="md-nav__link">
+    <span class="md-ellipsis">
+      Exporting and handing a list to the scanning room
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-watchlists-and-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Watchlists and notifications
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Watchlists and notifications">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#saving-a-watchlist" class="md-nav__link">
+    <span class="md-ellipsis">
+      Saving a watchlist
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-is-new" class="md-nav__link">
+    <span class="md-ellipsis">
+      What is new
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#being-told-preferences-watchlists" class="md-nav__link">
+    <span class="md-ellipsis">
+      Being told: Preferences → Watchlists
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#preferences-notifications" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preferences → Notifications
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-link-in-every-email" class="md-nav__link">
+    <span class="md-ellipsis">
+      The link in every email
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-writing-to-other-people" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Writing to other people
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-preferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Preferences
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-when-something-does-not-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. When something does not work
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vera-100-user-guide">VERA 1.0.0 — User guide<a class="headerlink" href="#vera-100-user-guide" title="Permanent link">&para;</a></h1>
+<h2 id="what-vera-is">What VERA is<a class="headerlink" href="#what-vera-is" title="Permanent link">&para;</a></h2>
+<p>VERA decides what will be digitized next, and
+keeps track of why.</p>
+<ul>
+<li><strong>Readers, staff and projects propose</strong> documents from the library catalog.</li>
+<li><strong>Curators decide</strong> on the proposals and look after the approved work in their line.</li>
+<li><strong>Planners</strong> (digitization curators) shape the work by category and turn it into
+  <strong>digitization lists</strong> for the scanning room.</li>
+<li>VERA <strong>follows each document</strong> until it is published in Kramerius, and flags what stands in the
+  way: problems in the catalog record, a rule that forbids digitizing, or a copy that already
+  exists in a registry such as Kramerius or the Czech Register of Digitization (RDCZ).</li>
+</ul>
+<p>VERA does not edit catalog records. When a record has a problem, VERA points you to the catalog,
+and after the record is repaired there you ask VERA to read it again.</p>
+<p>This guide is for people who use VERA day to day. Installing and administering VERA is covered by
+the <a href="../admin-guide/">administrator guide</a>.</p>
+<h2 id="roles">Roles<a class="headerlink" href="#roles" title="Permanent link">&para;</a></h2>
+<p>What you see in VERA depends on your roles. An administrator gives them to you, or they come with
+your login (for example, all library staff get the staff role). You can hold several roles; you
+then have everything each of them gives. Your roles are listed in <strong>Preferences → Account</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Who it is for</th>
+<th>What you can do</th>
+<th>Sidebar entries</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reader</strong> (<code>reader</code>)</td>
+<td>researchers and patrons</td>
+<td>propose documents and follow your own requests; at most 10 items at once and 100 accepted items a day</td>
+<td>My Documents</td>
+</tr>
+<tr>
+<td><strong>Staff</strong> (<code>staff</code>)</td>
+<td>library staff</td>
+<td>the same as a reader, with a daily limit of 300</td>
+<td>My Documents</td>
+</tr>
+<tr>
+<td><strong>Project user</strong> (<code>project-user</code>)</td>
+<td>people running a funded project</td>
+<td>start projects and run those you manage; follow the documents and intentions of your projects; limits as staff</td>
+<td>My Documents, Projects, Intentions</td>
+</tr>
+<tr>
+<td><strong>Curator</strong> (<code>curator</code>)</td>
+<td>curators of a collection or line of work</td>
+<td>decide proposals in your request custody; validate, reclassify, put on hold and publish in your category custody; decide projects</td>
+<td>My Documents, Documents, Requests, Validations, Projects, Categories, My Tasks</td>
+</tr>
+<tr>
+<td><strong>Digitization curator</strong> (<code>dig-curator</code>)</td>
+<td>planners of the digitization</td>
+<td>plan the work: digitization lists (up to 500 items each), intentions, category mixes, every project; in your custody, everything a curator does</td>
+<td>as curator, plus Digitization Lists, Category mixes, Intentions</td>
+</tr>
+<tr>
+<td><strong>Admin</strong> (<code>admin</code>)</td>
+<td>administrators</td>
+<td>everything, everywhere; also overruling restrictions, users, plugins, hooks, the system announcement</td>
+<td>all entries</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Custody</strong> means what you are responsible for:
+- <strong>request custody</strong> decides which <em>proposals</em> you see and decide (for example <em>Periodicals</em>);
+- <strong>category custody</strong> decides which <em>approved work</em> you look after (a category of the tree and
+  everything below it).</p>
+<p>A role says what you may do; custody says what you may do it to. Administrators set request
+custodies; category custody is granted on the Categories page.</p>
+<hr />
+<h2 id="1-logging-in-and-out">1. Logging in and out<a class="headerlink" href="#1-logging-in-and-out" title="Permanent link">&para;</a></h2>
+<p><img alt="Login page" src="../images/login-page.png" />
+<em>Screenshot: the page "Log in to VERA" with the ways to log in and the Language choice.</em></p>
+<ol>
+<li>Open VERA in your browser. You see <strong>Log in to VERA</strong> with local sign-in. An OIDC login appears after an administrator sets it up; other ways to log in
+appear according to the enabled plugin instances.</li>
+<li>If you want the other language, pick it under <strong>Language</strong> before you log in. VERA remembers
+   the choice.</li>
+<li>Choose your way to log in and follow it. With a local account, fill in <strong>Username</strong> and
+   <strong>Password</strong> and press <strong>Log in</strong>.</li>
+<li>After logging in you land on the first page in your sidebar (for most people, <strong>My
+   Documents</strong>). If you were sent to log in from a link, you come back to that link.</li>
+</ol>
+<p>When a <strong>system announcement</strong> is out (a planned outage, say), it shows as a strip above the login
+form before you log in (see <a href="#system-announcement">System announcement</a>).</p>
+<p><strong>A local account.</strong> A fresh installation has local accounts enabled and sign-up off. If an
+administrator enables sign-up, the login form shows <strong>No account yet?</strong> and <strong>Create an account</strong>:
+1. Fill in <strong>Your name</strong>, <strong>Email</strong>, <strong>Username</strong> and <strong>Password</strong>, and press <strong>Create the
+   account</strong>.
+2. Open the email VERA sends you and click the link within 24 hours. Your email is verified and
+   you are logged in.
+3. If the email does not come, use <strong>Send the link again</strong>.</p>
+<p><strong>Forgotten password</strong> (local accounts only): on the login form press <strong>Forgot your password?</strong>,
+give your account's email and press <strong>Send the link</strong>. The link works for 1 hour. Setting a new
+password logs you out everywhere else.</p>
+<p><strong>No access yet.</strong> If you see <em>No access yet</em>, an administrator has not yet given your account a
+role. Ask the library to give you one.</p>
+<p><strong>Logging out:</strong> open the user menu at the foot of the sidebar (your name) and choose <strong>Sign
+out</strong>.</p>
+<h2 id="2-finding-your-way-around">2. Finding your way around<a class="headerlink" href="#2-finding-your-way-around" title="Permanent link">&para;</a></h2>
+<p><img alt="The VERA shell" src="../images/shell.png" />
+<em>Screenshot: the sidebar on the left with entries and a badge, a page with filter bar, list and
+record pane on the right, and the user menu at the foot of the sidebar.</em></p>
+<h3 id="the-sidebar">The sidebar<a class="headerlink" href="#the-sidebar" title="Permanent link">&para;</a></h3>
+<p>The sidebar lists the pages your roles let you open, always in the same order and without
+groups. A page you cannot use is not shown at all. On a laptop you can collapse the sidebar to a
+narrow rail of two-letter marks; hover it to open it for a moment.</p>
+<p>The only number in the sidebar is a <strong>badge</strong>: how many of that page's watchlists have something
+new for you (see <a href="#14-watchlists-and-notifications">Watchlists and notifications</a>).</p>
+<p>While a task of yours is running (for example an export), the foot of the sidebar shows <strong>Tasks
+running</strong>; click a run to see its details and result.</p>
+<h3 id="system-announcement">System announcement<a class="headerlink" href="#system-announcement" title="Permanent link">&para;</a></h3>
+<p>When an administrator announces something to everyone (<em>The catalog is still loading, search does
+not find everything yet</em>, or a planned outage), it shows as a strip above every page and on the
+login page. Its colour and icon give its severity: <strong>Information</strong>, <strong>Warning</strong> or <strong>Outage</strong>. An
+announcement with an end shows <strong>Until …</strong> and disappears by itself then. It cannot be closed: it
+stays until it ends or the administrator removes it. A new announcement appears within a few
+minutes without reloading the page.</p>
+<h3 id="the-user-menu">The user menu<a class="headerlink" href="#the-user-menu" title="Permanent link">&para;</a></h3>
+<p>At the foot of the sidebar, under your name:
+- <strong>Watchlists</strong>, <strong>Notifications</strong>, <strong>Display</strong> and <strong>Account</strong> open the tabs of Preferences;
+- <strong>Appearance</strong>: System, Light or Dark;
+- <strong>Sign out</strong>.</p>
+<h3 id="lists-record-panes-and-filters">Lists, record panes and filters<a class="headerlink" href="#lists-record-panes-and-filters" title="Permanent link">&para;</a></h3>
+<p>Most pages are a list with a <strong>record pane</strong>: click a row and its details open beside the list
+(on a phone, over it). Each record's actions are at the top of its pane; less common ones are
+under <strong>More</strong>. You only see the actions you are allowed to do.</p>
+<p>Above the list is the <strong>filter bar</strong>:
+- a <strong>search</strong> field (on Documents it finds title, catalog ID, volume, shelf mark and NBN);
+- a few filters right on the bar, such as <strong>Status</strong>;
+- <strong>Add filter</strong> for the rest; date and number filters take a range;
+- each filter value shows how many records it would find;
+- <strong>Clear all</strong> removes the filters;
+- some pages can <strong>group</strong> the list (for example <strong>Group by batch</strong>); grouping only changes how
+  the list is shown;
+- <strong>Documents</strong> and <strong>Requests</strong> can <strong>sort</strong> the list (<strong>Sort the list</strong>): Documents by <strong>Most
+  urgent</strong>, <strong>Newest request</strong>, <strong>Oldest request</strong>, <strong>Title</strong>, <strong>Shelf mark</strong>; Requests <strong>Oldest
+  first</strong> or <strong>Newest first</strong>;
+- staff pages (Requests, Validations, My Tasks, a digitization list) have <strong>Export…</strong> on
+  the bar, which exports what the filter shows; on Documents you export the selected rows (see
+  <a href="#exporting-and-handing-a-list-to-the-scanning-room">Export</a>).</p>
+<p>The address in your browser always includes the filter, grouping and selected record, so you can
+send a link that opens exactly what you see. The addresses <code>/documents/&lt;id&gt;</code>, <code>/requests/&lt;id&gt;</code>, <code>/lists/&lt;id&gt;</code> and
+<code>/tasks/&lt;id&gt;</code> open their page with that document, request, list or task selected.</p>
+<h2 id="3-proposing-documents">3. Proposing documents<a class="headerlink" href="#3-proposing-documents" title="Permanent link">&para;</a></h2>
+<p>Everyone who can propose does it the same way, from <strong>My Documents</strong> (or <strong>Documents</strong>) with
+<strong>Propose…</strong>. People who may also decide proposals see <strong>Add…</strong> instead (see
+<a href="#proposing-as-a-curator-add">Proposing as a curator</a>).</p>
+<p><img alt="Propose dialog, step Items" src="../images/propose-items.png" />
+<em>Screenshot: the Propose… dialog on the Items step, with the ways to add items as tabs and three
+items checked in the list below.</em></p>
+<h3 id="step-1-items">Step 1: Items<a class="headerlink" href="#step-1-items" title="Permanent link">&para;</a></h3>
+<p>A dialog’s explanation appears below its title. The dialog holds one list of items. You can fill it in any of these ways, and mix them:</p>
+<table>
+<thead>
+<tr>
+<th>Way</th>
+<th>What you do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identifier</strong></td>
+<td>choose the <strong>Identifier type</strong> (catalog ID, ČNB/NBN, ISBN, ISSN, barcode, shelf mark), type the value, optionally the <strong>Volume or issue</strong> and <strong>Why</strong>, and press <strong>Add</strong>. If the value is not a known identifier, change <strong>Identifier type</strong> or enter a new identifier; the dialog switches the selected type to the newly recognised type.</td>
+</tr>
+<tr>
+<td><strong>Catalog search</strong></td>
+<td>type at least 3 characters of a title or record ID and add a result; or paste a record's link or ID (<strong>Record link</strong> when the catalog cannot be searched). At most 50 results show, an exact record ID always first; when there are more, VERA says <em>Showing the first 50 results — narrow the search</em></td>
+</tr>
+<tr>
+<td><strong>Paste list</strong></td>
+<td>paste <strong>Items, one per line</strong>: <code>identifier ; volume or issue ; why</code>. Lines starting with <code>#</code> are skipped. Choose a type, or <strong>Detect the type</strong></td>
+</tr>
+<tr>
+<td><strong>File upload</strong></td>
+<td>a CSV or TXT file with the same columns</td>
+</tr>
+<tr>
+<td><strong>Barcode scan</strong></td>
+<td>press <strong>Start scanning</strong> and scan one book after another with a barcode reader; each code is added as it arrives.</td>
+</tr>
+</tbody>
+</table>
+<p>While searching, VERA shows <strong>Searching the catalog…</strong>; on failure it shows <strong>The search failed.</strong> and <strong>Try again</strong>. If no record is found, it shows the selected catalog name followed by <strong>reads no record in that. Paste the address of the record’s page, or its ID.</strong> and offers the <strong>Record link or ID</strong> field.</p>
+<p>As each item lands, VERA looks it up in the catalog and tells you what submitting will do:</p>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>New</strong></td>
+<td>nobody's work on it is moving; it becomes a new proposal</td>
+</tr>
+<tr>
+<td><strong>In VERA</strong></td>
+<td>someone else already asked for it and the work is moving; your ask <strong>joins</strong> it and you follow that work</td>
+</tr>
+<tr>
+<td><strong>Already yours</strong></td>
+<td>you already asked for it; it will be skipped</td>
+</tr>
+<tr>
+<td><strong>Which volume?</strong></td>
+<td>the record has several volumes or issues; choose one (or remove the item)</td>
+</tr>
+<tr>
+<td><strong>Which records?</strong></td>
+<td>the identifier matches several catalog records; pick one or more</td>
+</tr>
+<tr>
+<td><strong>Which type?</strong></td>
+<td>a pasted line could be several identifier types; pick one</td>
+</tr>
+<tr>
+<td><strong>Not in the catalog</strong> / <strong>Not a known identifier</strong></td>
+<td>it cannot be proposed as typed</td>
+</tr>
+<tr>
+<td><strong>Already available</strong></td>
+<td>a digital copy already exists, with a link: you may be able to read it straight away</td>
+</tr>
+</tbody>
+</table>
+<p>Checks of registries and restrictions that do not answer in time show <strong>Checked after you
+submit</strong>: VERA checks them after you send the proposal.</p>
+<p>When the list is ready, press <strong>Continue</strong>.</p>
+<h3 id="step-2-details">Step 2: Details<a class="headerlink" href="#step-2-details" title="Permanent link">&para;</a></h3>
+<p><img alt="Propose dialog, step Details" src="../images/propose-details.png" />
+<em>Screenshot: the Details step with Batch name, Why and Project.</em></p>
+<ul>
+<li><strong>Batch name</strong> (optional, when you send several items): a name for this submission, so curators
+  can see the items belong together.</li>
+<li><strong>Why</strong>: your reason. It is optional; a reason given on an item wins over this one. Only you and
+  the curator deciding read it.</li>
+<li><strong>Project</strong> (optional): if you are a member of a project, you can propose into it. In a
+  <em>proposed</em> project the items are approved together with the project; in an <em>approved</em> project
+  each is decided on its own.</li>
+</ul>
+<p>Press <strong>Submit</strong>.</p>
+<h3 id="step-3-submitted">Step 3: Submitted<a class="headerlink" href="#step-3-submitted" title="Permanent link">&para;</a></h3>
+<p>VERA reports what happened: how many items were proposed (<em>proposed — waiting for review</em>), how
+many joined work already in VERA, and which were skipped. The submission gets a batch number
+(<strong>Submitted as B-…</strong>). You can <strong>Download skipped</strong> to keep a list of what was not sent.</p>
+<h3 id="limits">Limits<a class="headerlink" href="#limits" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Items at once</th>
+<th>Accepted items per day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reader</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Staff, Project user</td>
+<td>10</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Curator, Digitization curator, Admin</td>
+<td>no limit</td>
+<td>no limit</td>
+</tr>
+</tbody>
+</table>
+<p>The dialog shows how many you have left today and warns you with <strong>Approaching daily limit</strong>.
+When the limit is reached you see <strong>Daily proposal limit reached</strong>; you can propose again the next
+day (the library's day, Prague time). If you add more items than you may send at once, the rest
+are not added; submit these and then propose the rest.</p>
+<h3 id="proposing-from-a-link">Proposing from a link<a class="headerlink" href="#proposing-from-a-link" title="Permanent link">&para;</a></h3>
+<p>A link from another library service can open <strong>Propose…</strong> with one item already filled in. The
+item is checked as usual, and nothing is sent until you press the submit button yourself. If you
+are not logged in, you log in first and come back to the same link.</p>
+<h3 id="proposing-as-a-curator-add">Proposing as a curator: Add…<a class="headerlink" href="#proposing-as-a-curator-add" title="Permanent link">&para;</a></h3>
+<p>If you may decide proposals, the button is <strong>Add…</strong>, and the Details step offers <strong>Approve now</strong>:
+- choose a <strong>Category</strong> (a category with no subcategories) and a <strong>Priority</strong>, the same for all
+  or <strong>Set for each item separately</strong>;
+- new items skip review: each is approved as soon as its checks answer, and goes to <strong>Documents</strong>;
+- an item with an existing copy still waits in <strong>Requests</strong> like any other, because a rescan needs
+  a reason.</p>
+<h2 id="4-following-your-requests-my-documents">4. Following your requests (My Documents)<a class="headerlink" href="#4-following-your-requests-my-documents" title="Permanent link">&para;</a></h2>
+<p><img alt="My Documents" src="../images/my-documents.png" />
+<em>Screenshot: My Documents with the Status column showing Waiting for review, Scheduled and
+Available, and one record open in the pane.</em></p>
+<p><strong>My Documents</strong> lists everything you asked for. If you hold the project user role, it also lists
+what other members asked for in your projects.</p>
+<p>Each row shows a simple <strong>status</strong> that tells you whether to wait:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waiting for review</strong></td>
+<td>a curator has not decided yet</td>
+</tr>
+<tr>
+<td><strong>Not accepted</strong></td>
+<td>the proposal was declined; open it to read why</td>
+</tr>
+<tr>
+<td><strong>Withdrawn</strong></td>
+<td>you withdrew it</td>
+</tr>
+<tr>
+<td><strong>Being added</strong></td>
+<td>it was approved and VERA is reading its record from the catalog</td>
+</tr>
+<tr>
+<td><strong>Being checked</strong></td>
+<td>VERA is checking the record, or something must be resolved first</td>
+</tr>
+<tr>
+<td><strong>Not available</strong></td>
+<td>a rule (for example copyright) does not allow it to be digitized</td>
+</tr>
+<tr>
+<td><strong>On hold</strong></td>
+<td>the work is stopped for now, or the item could not be digitized; open it to read why</td>
+</tr>
+<tr>
+<td><strong>Waiting to be scheduled</strong></td>
+<td>everything is in order; it waits to be put on a digitization list</td>
+</tr>
+<tr>
+<td><strong>Scheduled</strong></td>
+<td>it is on a digitization list</td>
+</tr>
+<tr>
+<td><strong>Available</strong></td>
+<td>it has been digitized; once a link is set, <strong>Read it</strong> opens it</td>
+</tr>
+</tbody>
+</table>
+<p>If somebody asked for the same document before you, your ask follows their work and shows its
+status.</p>
+<p>Open a row to see:
+- <strong>Status</strong>, <strong>Asked</strong> and <strong>Read it</strong> (the link, once the scan can be read);
+- <strong>Why I asked</strong> — your reason;
+- the public <strong>Properties</strong> of the document;
+- <strong>What has happened</strong> — the steps so far: accepted, not accepted, not available, on hold,
+  digitized, available to read. Staff names and internal notes are never shown here.</p>
+<p>Use the <strong>Status</strong> filter and the search (<strong>Search my documents…</strong>) to narrow the list. Above the
+list is the ready-made watchlist <strong>Available to read</strong>: it shows each of your documents as soon as
+you can read it, and can tell you about it (see <a href="#14-watchlists-and-notifications">Watchlists</a>).
+You can save more watchlists yourself.</p>
+<h3 id="withdrawing-a-request">Withdrawing a request<a class="headerlink" href="#withdrawing-a-request" title="Permanent link">&para;</a></h3>
+<p>While your request is still <strong>Waiting for review</strong>, you can withdraw it:
+1. Open it and choose <strong>Withdraw…</strong>.
+2. Confirm. (<strong>Keep it</strong> closes the dialog without withdrawing.)</p>
+<p>Nobody reviews it any more. Other people's requests for the same document stand. Withdrawing is
+final: if you ask again later, it is a new request.</p>
+<h2 id="5-the-life-of-a-document">5. The life of a document<a class="headerlink" href="#5-the-life-of-a-document" title="Permanent link">&para;</a></h2>
+<p>This is the path a document takes, and who moves it:</p>
+<ol>
+<li><strong>Proposed.</strong> Someone proposes it. VERA checks the catalog record, existing copies and
+   restriction rules. Rules set by the administrator place the proposal in one or more <strong>request
+   custodies</strong>; the curators of those custodies see it on <strong>Requests</strong>.</li>
+<li><strong>Decided.</strong> A curator approves it into a category at a priority, or declines it. One decision
+   covers everyone who asked. A proposal in a proposed project is decided with the project.</li>
+<li><strong>Being added.</strong> VERA reads the catalog record and runs the checks: validation rules on the
+   record, restriction rules, registries.</li>
+<li><strong>Validation.</strong> If the checks find a defect (for example a missing page count), the item waits
+   on <strong>Validations</strong> until a curator rules on it or the record is repaired.</li>
+<li><strong>Ready.</strong> When nothing stands in the way, the item is in the <strong>pool</strong> of items ready to be
+   listed.</li>
+<li><strong>On a list.</strong> A planner puts it on a digitization list. It is <strong>Planned</strong> until the list's
+   start date, then <strong>In progress</strong>.</li>
+<li><strong>Digitized.</strong> When the list is marked Done, its items are Digitized.</li>
+<li><strong>Published.</strong> A curator adds the link where the scan can be read (for example in
+   Kramerius). The askers see <strong>Available</strong> and can read it.</li>
+</ol>
+<p>Staff pages show a more detailed status. When several apply, the first one in this table is
+shown:</p>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Awaiting a decision</strong></td>
+<td>a proposal; nobody has decided yet</td>
+</tr>
+<tr>
+<td><strong>Being added</strong></td>
+<td>approved; VERA is reading the record</td>
+</tr>
+<tr>
+<td><strong>Declined</strong>, <strong>Withdrawn</strong></td>
+<td>no work on it; the latest request was declined or withdrawn</td>
+</tr>
+<tr>
+<td><strong>Cancelled</strong></td>
+<td>put on hold by a curator</td>
+</tr>
+<tr>
+<td><strong>Could not be digitized</strong></td>
+<td>marked so on its list</td>
+</tr>
+<tr>
+<td><strong>Digitized</strong>, <strong>Published</strong></td>
+<td>scanned; published once it has a link</td>
+</tr>
+<tr>
+<td><strong>Forbidden</strong></td>
+<td>a restriction rule does not allow it</td>
+</tr>
+<tr>
+<td><strong>Denied in review</strong></td>
+<td>a curator ruled its record's defects substantial</td>
+</tr>
+<tr>
+<td><strong>Review needed</strong></td>
+<td>its record has defects nobody has ruled on yet</td>
+</tr>
+<tr>
+<td><strong>Enqueued</strong>, <strong>Could not be added</strong>, <strong>Ready</strong>, <strong>Planned</strong>, <strong>In progress</strong></td>
+<td>its progress</td>
+</tr>
+</tbody>
+</table>
+<p>A defect found after the scan does not move the progress back; it shows beside the status as
+<em>review needed</em> or <em>denied in review</em>.</p>
+<h2 id="6-documents-the-approved-work">6. Documents: the approved work<a class="headerlink" href="#6-documents-the-approved-work" title="Permanent link">&para;</a></h2>
+<p><em>For curators, digitization curators and admins.</em></p>
+<p><img alt="Documents page" src="../images/documents.png" />
+<em>Screenshot: Documents with the Status, Decision and Progress filters, the list, and a record pane
+with the cards Asked by, Existing copies, Defects and History.</em></p>
+<p><strong>Documents</strong> shows approved work: every document with a digitization attempt, until it is
+published or put on hold. Undecided and declined requests are on <strong>Requests</strong>.</p>
+<p><strong>Filters</strong> on the bar: <strong>Status</strong>, <strong>Decision</strong>, <strong>Progress</strong>. Under <strong>Add filter</strong>: Validation,
+Forbidden, Cancelled, Category, Project, Priority, Existing copy, Asked by, Pages, Asked, and the
+document properties. You can <strong>Group by batch</strong> or <strong>Group by project</strong>.</p>
+<p>The record pane shows, in this order: <strong>Asked by</strong>; <strong>Existing copies</strong>; for the current attempt
+its <strong>Defects</strong>, <strong>Adding</strong> (reading the record from the catalog), <strong>Digitization</strong> (its list, dates and links) and earlier
+attempts; <strong>Catalog record</strong> (title, type, shelf mark and page count with where each comes from,
+and <strong>Open in the catalog</strong>); <strong>Properties</strong>; <strong>History</strong>.</p>
+<p>Two things are deliberately not done here:
+- deciding a proposal — use <strong>Decide in Requests</strong>;
+- ruling on a defect — use <strong>Resolve in Validations</strong>.</p>
+<h3 id="picking-several-documents">Picking several documents<a class="headerlink" href="#picking-several-documents" title="Permanent link">&para;</a></h3>
+<p>With <strong>Select</strong> you can tick rows, or <strong>Pick all N</strong> matching the filter. <strong>Actions</strong> then offers,
+depending on your roles:
+- <strong>New list from these</strong> and <strong>Add to list</strong> (digitization curators, see
+  <a href="#13-digitization-lists">Digitization lists</a>);
+- <strong>Enter a property</strong> (only for properties you may enter by hand);
+- <strong>Export…</strong> (a file, see <a href="#exporting-and-handing-a-list-to-the-scanning-room">Exporting</a>).</p>
+<p><strong>Stop selecting</strong> ends it.</p>
+<h2 id="7-deciding-proposals-requests">7. Deciding proposals (Requests)<a class="headerlink" href="#7-deciding-proposals-requests" title="Permanent link">&para;</a></h2>
+<p><em>For curators (in their request custody), digitization curators and admins.</em></p>
+<p><img alt="Requests with the Decide card" src="../images/requests-decide.png" />
+<em>Screenshot: Requests grouped by batch, one proposal open with the Decide card: Category with the
+suggestion, Priority, and the Approve and Decline buttons.</em></p>
+<p><strong>Requests</strong> lists the proposals within your reach: first those awaiting a decision, then the
+declined and withdrawn. Each row names the request custodies it is in. An approved request moves
+to <strong>Documents</strong>.</p>
+<p>Useful filters: <strong>Decision</strong>, <strong>Request custody</strong>, Material type, Project, Existing copy, Asked by,
+Batch, Askers, <strong>After the project's approval</strong>. Group by <strong>batch</strong> or <strong>requester</strong>.</p>
+<h3 id="approving">Approving<a class="headerlink" href="#approving" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Open the proposal. The pane shows the <strong>Decide</strong> card, <strong>Asked by</strong>, <strong>Placed in</strong> (the
+   custodies and why), <strong>Existing copies</strong>, the <strong>Catalog record</strong>, <strong>Properties</strong> and <strong>History</strong>.</li>
+<li>Choose the <strong>Category</strong>. It must be a category with no subcategories. If VERA has a suggestion,
+   it shows <strong>Suggested</strong>; press <strong>Use it</strong> to take it.</li>
+<li>Choose the <strong>Priority</strong>: Urgent, High, Normal or Low.</li>
+<li>Press <strong>Approve</strong>.</li>
+</ol>
+<p>Everyone who asked for the document is approved at once, and the document moves to
+<strong>Documents</strong>. You may approve into any category, even one outside your own category custody;
+its curators then look after it.</p>
+<p><strong>While checks are running</strong> (<em>Checks still running</em>), the proposal cannot be approved yet: wait
+until the checks answer. It can be declined at any time.</p>
+<p><strong>An existing copy.</strong> If a registry already has the document (for example <em>Kramerius already has
+it</em>), approving means scanning it again. The button becomes <strong>Approve as rescan</strong> and you must
+fill in <strong>Why scan it again</strong> (for example <em>the existing scan is 150 dpi greyscale</em>).</p>
+<h3 id="declining">Declining<a class="headerlink" href="#declining" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Press <strong>Decline</strong>.</li>
+<li>Fill in <strong>What they are told</strong>: about the document, never about anyone's motives. Every asker
+   reads it.</li>
+<li>Optionally add an <strong>Internal note</strong>, which only staff read.</li>
+<li>Confirm.</li>
+</ol>
+<p>A decision is final. If someone asks again later, it is a new request.</p>
+<h3 id="approving-a-whole-batch">Approving a whole batch<a class="headerlink" href="#approving-a-whole-batch" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Group by batch</strong>.</li>
+<li>On the batch's header press <strong>Approve N…</strong>.</li>
+<li>Choose one category and priority <strong>for all</strong>; untick any item you want to decide on its own.</li>
+<li>Press <strong>Approve</strong>.</li>
+</ol>
+<p>Rescans and items still being checked are never approved in bulk; they are left out and counted,
+and wait for you on Requests. There is no bulk decline: a decline carries a reason every asker
+reads.</p>
+<h3 id="proposals-from-projects">Proposals from projects<a class="headerlink" href="#proposals-from-projects" title="Permanent link">&para;</a></h3>
+<ul>
+<li>In a <strong>proposed</strong> project, proposals are marked <em>approving the project approves it too</em>. You can
+  still decide one on its own before the project is decided.</li>
+<li>When a project is <strong>approved</strong>, its pending proposals stay on Requests marked <strong>after the
+  project's approval</strong>, with the project's priority pre-filled. You only choose the category and
+  approve.</li>
+</ul>
+<h3 id="a-proposal-outside-your-custody">A proposal outside your custody<a class="headerlink" href="#a-proposal-outside-your-custody" title="Permanent link">&para;</a></h3>
+<p>If you open a link to a proposal in another request custody, VERA says it is not within your reach
+and offers no decision. Its own curators decide it.</p>
+<h2 id="8-validations-checks-of-catalog-records">8. Validations: checks of catalog records<a class="headerlink" href="#8-validations-checks-of-catalog-records" title="Permanent link">&para;</a></h2>
+<p><em>For curators (in their category custody), digitization curators and admins.</em></p>
+<p><img alt="Validations grouped by defect" src="../images/validations.png" />
+<em>Screenshot: Validations grouped by defect, one item open with its Defects card
+(Outstanding, Denied, Accepted), Recheck and Enter page count…</em></p>
+<p>After approval, VERA runs <strong>validation rules</strong> over each catalog record: is the page count there,
+are required fields filled in, and so on. A rule that finds a problem records a <strong>defect</strong>, and the
+item waits on <strong>Validations</strong> (<em>Review needed</em>). The page also lists items that a
+<strong>restriction</strong> rule forbids.</p>
+<p>VERA does not edit catalog records. A defect is repaired <strong>in the catalog</strong>; VERA then reads the
+record again. The only fact you enter in VERA is a page count you counted yourself.</p>
+<p>Filters: <strong>Review</strong>, <strong>Category</strong>, Forbidden, Defect, Priority, Project, Waiting since. Group by
+<strong>category</strong> or by <strong>defect</strong>.</p>
+<h3 id="what-you-can-do-with-a-defect">What you can do with a defect<a class="headerlink" href="#what-you-can-do-with-a-defect" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The record is wrong and can be fixed</td>
+<td>Repair it in the catalog (<strong>Open in the catalog ↗</strong>), then press <strong>Recheck</strong>. A defect the check no longer finds needs no verdict</td>
+</tr>
+<tr>
+<td>The page count is missing</td>
+<td><strong>Enter page count…</strong>, type <strong>Pages, counted</strong> and press <strong>Save and recheck</strong></td>
+</tr>
+<tr>
+<td>The defect does not matter for scanning</td>
+<td><strong>Accept</strong>: tick <strong>Which to accept</strong>, optionally add a <strong>Note</strong> (<em>why this is tolerable</em>)</td>
+</tr>
+<tr>
+<td>The defect is serious and the item should not be scanned like this</td>
+<td><strong>Deny…</strong>: tick <strong>Which are substantial</strong>, fill in <strong>What they are told</strong> (the askers read it) and optionally an <strong>Internal note</strong></td>
+</tr>
+<tr>
+<td>You accepted by mistake</td>
+<td><strong>Revoke</strong> puts the item back in review</td>
+</tr>
+</tbody>
+</table>
+<p>When every current defect is accepted, the item becomes Ready. A denial lasts until the defect is
+gone: repair the record in the catalog and press <strong>Recheck</strong>, and the denial lapses by itself.</p>
+<p>A defect accepted once stays accepted when later checks find the same defect again. Only a new
+defect needs a new verdict.</p>
+<h3 id="forbidden-items">Forbidden items<a class="headerlink" href="#forbidden-items" title="Permanent link">&para;</a></h3>
+<p>A restriction is set by a rule, never by a person (for example a copyright rule). You cannot rule
+on a forbidden item. If you think the rule does not fit:
+- press <strong>Ask to overrule…</strong> to write to the people who may overrule it (administrators);
+- if a recheck no longer finds the restriction, it disappears by itself.</p>
+<p>Its askers see <em>Not available</em>.</p>
+<p>From the item's <strong>More</strong> menu you can also <strong>Reclassify — category, priority…</strong> or <strong>Cancel…</strong>
+(see the next section).</p>
+<h2 id="9-looking-after-the-items-in-your-custody">9. Looking after the items in your custody<a class="headerlink" href="#9-looking-after-the-items-in-your-custody" title="Permanent link">&para;</a></h2>
+<p><em>For curators (in their category custody), digitization curators and admins. These actions are
+on the <strong>Documents</strong> page, in the record pane, most of them under <strong>More</strong>.</em></p>
+<h3 id="reclassify">Reclassify<a class="headerlink" href="#reclassify" title="Permanent link">&para;</a></h3>
+<p><strong>Reclassify — category, priority…</strong> changes the category and priority of the current attempt,
+until it is scanned. If you move it into a category outside your custody, it is handed over: it
+leaves your queues, its new curators take it, and you cannot bring it back.</p>
+<h3 id="put-on-hold-and-resume">Put on hold and resume<a class="headerlink" href="#put-on-hold-and-resume" title="Permanent link">&para;</a></h3>
+<p><strong>Cancel…</strong> holds the item where it is:
+1. Fill in <strong>Reason</strong> (every asker reads it, for example <em>Postponed — will be scheduled next
+   quarter</em>) and optionally an <strong>Internal note</strong>.
+2. Confirm with <strong>Cancel it</strong>.</p>
+<p>If the item is on a list, it comes off the list. Its askers see <em>On hold</em>. An item already scanned
+cannot be held.</p>
+<p><strong>Resume…</strong> lifts the hold. The item returns to the pool, not to its old list, and is Ready once
+nothing else stands in its way.</p>
+<h3 id="publish-add-the-link">Publish: add the link<a class="headerlink" href="#publish-add-the-link" title="Permanent link">&para;</a></h3>
+<p>When an item is Digitized, add where it can be read:
+1. <strong>Add link…</strong> (under <strong>More</strong>).
+2. Enter the scan's address or its PID (for example <code>uuid:…</code>).
+3. Press <strong>Save</strong>.</p>
+<p>The first link makes the item <strong>Published</strong>, and its askers see <em>Available</em>. An item can hold
+several links; the first is <strong>primary</strong>. For each link you can <strong>Replace link…</strong>, <strong>Make
+primary</strong> or <strong>Remove link…</strong> (the last link cannot be removed; replace it instead).</p>
+<h3 id="recheck-and-relink">Recheck and relink<a class="headerlink" href="#recheck-and-relink" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Recheck</strong> (on <strong>Validations</strong>) reads the catalog record again and reruns all
+  checks. Use it after the record was repaired in the catalog. Bulk <strong>Recheck…</strong> on <strong>Documents</strong> opens a confirmation dialog. Choose <strong>Start recheck</strong>; VERA starts a run and opens it. Choose
+<strong>Download items</strong> on the run; the <strong>Errors · N</strong> tab and downloaded file list every item and error,
+not only the six shown in the drawer.</li>
+<li>If the catalog replaced the record with another one, the document shows <em>Replaced in the
+  catalog</em> or <em>No longer in the catalog</em>. <strong>Relink…</strong> connects the document to the right record by
+  its catalog ID; its requests and history are kept.</li>
+</ul>
+<h3 id="items-that-could-not-be-added">Items that could not be added<a class="headerlink" href="#items-that-could-not-be-added" title="Permanent link">&para;</a></h3>
+<p>If reading an item from the catalog failed (<em>Could not be added</em>), group Documents <strong>by batch</strong>
+and press <strong>Retry failed</strong> on the batch.</p>
+<h2 id="10-categories-and-custody">10. Categories and custody<a class="headerlink" href="#10-categories-and-custody" title="Permanent link">&para;</a></h2>
+<p><em>For curators, digitization curators and admins.</em></p>
+<p><img alt="Categories tree" src="../images/categories.png" />
+<em>Screenshot: the Categories tree with a leaf selected, its figures, Documents here and Custody,
+and the actions + Child category, Refine…, Edit…, Grant custody….</em></p>
+<p>Categories are the <strong>lines of work</strong>, arranged in one tree. Documents are always classified on a
+<strong>leaf</strong>, a category with no subcategories. A category also decides <strong>custody</strong>: whoever holds
+custody of a category looks after everything below it.</p>
+<p>The tree starts at <strong>All categories</strong>. <strong>Show</strong> chooses the figure next to each category
+(documents, pages, ready, share in the mix…). Select a category to see its figures, the shares of
+its children in the selected mix, <strong>Documents here</strong> (on a leaf) and <strong>Custody</strong>. <strong>Needs
+attention</strong> lists sets of shares that do not add up and branches nobody looks after.</p>
+<p>You can change the tree only inside your own custody; only an administrator changes the top
+level.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+ Child category</strong></td>
+<td>a new category under the selected one. Not offered on a leaf that already holds documents: refine it instead</td>
+</tr>
+<tr>
+<td><strong>Refine…</strong></td>
+<td>splits a leaf that holds documents: creates its first child and moves every document into it (each move is logged); the child takes the leaf's whole share</td>
+</tr>
+<tr>
+<td><strong>Edit…</strong></td>
+<td>rename or move a category; it moves with everything below it and starts with no share in its new place</td>
+</tr>
+<tr>
+<td><strong>Delete…</strong></td>
+<td>only an empty leaf: no subcategories, no documents, no intention scoped to it</td>
+</tr>
+<tr>
+<td><strong>Grant custody…</strong></td>
+<td>choose the people (<strong>Add a person…</strong>) and groups (<strong>Add a group…</strong>) who look after this category, then <strong>Save custody</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A new or moved category has <strong>no share</strong> in any mix until a planner gives it one; until then its
+set is flagged under Needs attention.</p>
+<h2 id="11-projects">11. Projects<a class="headerlink" href="#11-projects" title="Permanent link">&para;</a></h2>
+<p><em>Project users, curators, digitization curators and admins open the Projects page. Any member of a
+project can propose into it.</em></p>
+<p><img alt="A project's page" src="../images/project-page.png" />
+<em>Screenshot: a project's own page with Against the target, About, Members, Proposals, Lists and
+What it funded, and the actions Approve…, Reject…, Edit.</em></p>
+<p>A <strong>project</strong> is money and a deadline: for example a grant to digitize regional periodicals.
+Members propose documents into it, and a curator decides whether it goes ahead.</p>
+<p><strong>Projects</strong> shows active and upcoming projects as cards, and ended and rejected ones in tables.
+Filters: Decision, Period, Pace, Project dates, Time elapsed, Delivered.</p>
+<h3 id="starting-a-project">Starting a project<a class="headerlink" href="#starting-a-project" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On <strong>Projects</strong>, press <strong>New project</strong>.</li>
+<li>Fill in <strong>Name</strong>, <strong>Description</strong> (what it is for), <strong>Starts</strong> and <strong>Ends</strong> (both required),
+   and optionally <strong>Target pages</strong>.</li>
+<li>Press <strong>Propose project</strong>.</li>
+</ol>
+<p>The project is <strong>Proposed</strong>, and you are its <strong>manager</strong> and only member.</p>
+<h3 id="members">Members<a class="headerlink" href="#members" title="Permanent link">&para;</a></h3>
+<p>On the project's page, in <strong>Members</strong>, press <strong>Edit</strong>:
+- choose the <strong>Manager</strong> (edits the project and its members; always a member);
+- <strong>Add a person…</strong> or <strong>Add a group…</strong> (everyone in the group is a member while they are in it);
+- <strong>Save members</strong>.</p>
+<p>Members can propose into the project while it is Proposed or Approved. Removing a member keeps
+what they proposed. A member without the project user role can propose into the project and see
+its documents on My Documents, but cannot open the project's page.</p>
+<h3 id="deciding-a-project">Deciding a project<a class="headerlink" href="#deciding-a-project" title="Permanent link">&para;</a></h3>
+<p><em>For curators, digitization curators and admins.</em></p>
+<ul>
+<li><strong>Approve…</strong> shows first what it approves and what it skips, then asks for a <strong>Priority</strong> (set
+  once for good). Pending proposals in it wait on Requests, marked <em>after the project's approval</em>,
+  for a curator to place each in a category. Proposals with an existing copy are decided one by
+  one as rescans.</li>
+<li><strong>Reject…</strong> needs a <strong>Reason</strong>, which every member reads. Its pending proposals are declined
+  with that reason. Rejected is final; to try again, start a new project.</li>
+</ul>
+<h3 id="after-approval">After approval<a class="headerlink" href="#after-approval" title="Permanent link">&para;</a></h3>
+<p>The manager can still <strong>Edit</strong> the dates and the target (a grant can be extended); the decision
+and priority stay. <strong>Delete…</strong> is possible only while nothing has been proposed into the project.</p>
+<p>The project's page shows its progress <strong>Against the target</strong> (on pace or behind pace), its
+<strong>Proposals</strong>, the <strong>Lists</strong> its items are on, and <strong>What it funded</strong>. <strong>Message manager…</strong> writes
+to its manager.</p>
+<h2 id="12-intentions-and-category-mixes">12. Intentions and category mixes<a class="headerlink" href="#12-intentions-and-category-mixes" title="Permanent link">&para;</a></h2>
+<p><em>Digitization curators and admins plan here; project users see the intentions of their projects.</em></p>
+<p><img alt="Intentions board" src="../images/intentions.png" />
+<em>Screenshot: the Intentions board with the columns Targets, Output and Repeats, and a card showing
+Planned, Delivered and the pace verdict.</em></p>
+<p>An <strong>intention</strong> says what the library aims to digitize in a period: a scope (which work, which
+categories) and optionally a page target and a <strong>mix</strong> (the proportions between categories).
+Nothing is attached to an intention: every item that matches its scope counts towards it.</p>
+<p>Each intention shows three figures in pages:</p>
+<table>
+<thead>
+<tr>
+<th>Figure</th>
+<th>What it counts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Planned</strong></td>
+<td>items in scope on a list that starts within the intention's period</td>
+</tr>
+<tr>
+<td><strong>Delivered</strong></td>
+<td>the planned items digitized within the period</td>
+</tr>
+<tr>
+<td><strong>Output</strong></td>
+<td>every item in scope digitized within the period</td>
+</tr>
+</tbody>
+</table>
+<p>With a target, the card reads <strong>On pace</strong> or <strong>Behind pace</strong> while it runs, <strong>Fully planned</strong>
+when the lists already cover the target, and <strong>Target met</strong> or <em>Ended — N pp short</em> at the end.
+<strong>Overall</strong> counts everything, with no target and no end; it cannot be archived or deleted.
+Each project has an intention of its own, listed once the project is decided.</p>
+<h3 id="creating-an-intention">Creating an intention<a class="headerlink" href="#creating-an-intention" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On <strong>Intentions</strong>, press <strong>New intention</strong>.</li>
+<li>Fill in the name and description, which work it counts (<strong>All work — with or without a
+   project</strong>, <strong>No project</strong>, or one project), the <strong>Categories</strong> (the whole tree or one subtree),
+   any conditions on document properties, <strong>Counts from</strong> (fixed once created), <strong>Ends</strong> (empty: no
+   end), <strong>Target pages</strong> and the <strong>Mix</strong> (Primary, a snapshot, or <strong>No mix — count output only</strong>).</li>
+<li>Press <strong>Create intention</strong>.</li>
+</ol>
+<p>To count from another day later, make a new intention from it (<strong>Count from another date — make
+a new intention from this one</strong>). <strong>Archive</strong> keeps an intention exactly as it was, read-only.
+<strong>Delete…</strong> removes it; lists generated with it keep its name.</p>
+<p>The <strong>Repeats</strong> column holds repeats: an administrator can set one (<strong>New repeat</strong>) to make a new
+intention every week, month or quarter automatically.</p>
+<h3 id="generating-from-an-intention">Generating from an intention<a class="headerlink" href="#generating-from-an-intention" title="Permanent link">&para;</a></h3>
+<p>On an intention behind pace, <strong>Generate catch-up — N pp</strong> opens list generation with the pages
+needed to catch up. <strong>Generate a list</strong> and <strong>Generate correcting list…</strong> are also offered on the
+card. See <a href="#generating-a-draft">Generating a draft</a>.</p>
+<h3 id="category-mixes">Category mixes<a class="headerlink" href="#category-mixes" title="Permanent link">&para;</a></h3>
+<p><strong>Category mixes</strong> holds the mixes: the percentages per set of sibling categories. Every save is
+a new revision; a revision can be named as a snapshot. One active mix is <strong>Primary</strong>, offered
+wherever a mix is needed. A set adds up to at most 100 %; what is left is <em>unallocated</em> and
+flagged; 0 % means deliberately excluded. The Categories tree can show any mix with its picker.</p>
+<h2 id="13-digitization-lists">13. Digitization lists<a class="headerlink" href="#13-digitization-lists" title="Permanent link">&para;</a></h2>
+<p><em>For digitization curators and admins.</em></p>
+<p><img alt="Digitization Lists with a list open" src="../images/lists.png" />
+<em>Screenshot: Digitization Lists with an overdue list flagged, one list open with its tiles, On this
+list, Counts towards and the actions Edit, Start now…, Mark Done…, Export….</em></p>
+<p>A <strong>digitization list</strong> is what the scanning room works through in a period. Each list has a
+number (for example <strong>L-2026-014</strong>), a name, dates and items.</p>
+<table>
+<thead>
+<tr>
+<th>List state</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Planned</strong></td>
+<td>its start date is still ahead; its items read <em>Planned</em></td>
+</tr>
+<tr>
+<td><strong>In progress</strong></td>
+<td>from its start date; its items read <em>In progress</em>. Nobody has to do anything on the day</td>
+</tr>
+<tr>
+<td><strong>Done</strong></td>
+<td>marked Done; its items are Digitized and the list is history</td>
+</tr>
+</tbody>
+</table>
+<p>Open lists (planned and in progress) come first, newest first, and done lists below them. The
+watchlist <strong>Current</strong> shows only planned and in-progress lists. Filters: <strong>State</strong>, <strong>Needs
+attention</strong> (Overdue, Blocked members, Empty, Late copy, Review needed), Runs. The page also shows
+how many items are <strong>ready to list</strong>.</p>
+<h3 id="the-pool">The pool<a class="headerlink" href="#the-pool" title="Permanent link">&para;</a></h3>
+<p>Only items in the <strong>pool</strong> can be listed: Ready, on no other list, with nothing standing in the
+way. An item still in review joins the pool once review lets it through. An item is never on two
+lists at once.</p>
+<h3 id="building-a-list">Building a list<a class="headerlink" href="#building-a-list" title="Permanent link">&para;</a></h3>
+<ol>
+<li>On <strong>Digitization Lists</strong>, press <strong>New list</strong>.</li>
+<li>Fill in <strong>Name</strong> (for example <em>Periodicals, October</em>), <strong>When it starts</strong> (<strong>Starts now</strong> or a
+   date), when it <strong>ends</strong>, and optionally <strong>Target pages</strong>.</li>
+<li>On the left, <strong>Ready to list</strong> shows the pool. Search it, narrow it by category or by
+   document properties (for example size A4), pick items and press <strong>Add</strong>.</li>
+<li>On the right, <strong>On this list</strong> shows the members; take any off with <strong>Take off</strong>.</li>
+<li><strong>Counts towards</strong> shows which intentions the list will count for, worked out from its items
+   and start date.</li>
+<li>Press <strong>Save</strong>.</li>
+</ol>
+<p>If someone else listed one of your items meanwhile, saving is refused for that item: it is no
+longer in the pool.</p>
+<p><strong>From Documents:</strong> filter Documents, <strong>Select</strong> rows, and in <strong>Actions</strong> choose <strong>New list from
+these</strong> or <strong>Add to list</strong>. VERA says how many it can take (<em>7 of 10</em>) and why not the rest (<em>Not
+Ready</em>, <em>On another list</em>, <em>Stopped by a gate</em>, <em>Already on this list</em>). The editor then opens
+with the pool filtered like Documents.</p>
+<p>A list holds at most 500 items for a digitization curator.</p>
+<h3 id="generating-a-draft">Generating a draft<a class="headerlink" href="#generating-a-draft" title="Permanent link">&para;</a></h3>
+<p>A fresh installation ships the <em>PriorityThenMix</em> implementation, but has no instance of it. Once
+an administrator creates and enables a list-generator instance, the editor offers <strong>Generate…</strong>:
+1. Choose the generator (<strong>Using</strong>), the intention to <strong>Shape by</strong> (Overall by default), the
+   <strong>Pages</strong> wanted and optionally the top <strong>Categories</strong> to keep to.
+2. Press <strong>Generate draft</strong>. The picks appear marked as generated, highest priority first, then
+   the oldest request, filling each category's share of the mix. A category that runs short is
+   reported with the reason.
+3. <strong>Use this draft</strong>, then adjust by hand and save. Nothing is saved until you save the list.</p>
+<p>Without a generator, lists are built by hand.</p>
+<h3 id="running-a-list">Running a list<a class="headerlink" href="#running-a-list" title="Permanent link">&para;</a></h3>
+<p>On the list's pane:
+- <strong>Start now…</strong> starts a Planned list today.
+- <strong>Edit</strong> opens the editor (dates, name, members) until the list is Done.
+- An item marked <em>⚠ Blocked since listing</em> was stopped by a check after it was listed (forbidden,
+  review needed, denied in review). It stays on the list until you take it off in the editor; it
+  then returns to Enqueued until the problem is cleared.
+- An item the scanning room could not scan: open its <strong>⋯</strong> menu and choose <strong>Could not be
+  digitized…</strong>, with a <strong>Message</strong> every asker reads (for example <em>Pages too tightly bound to open
+  safely; sent to conservation</em>). It stays on the list, marked, and Mark Done does not move it.
+- <strong>Cancel…</strong> on an item takes it off and holds it (see
+  <a href="#put-on-hold-and-resume">Put on hold</a>).
+- <strong>Message list author…</strong> (on an item in Documents) writes to whoever made the list.</p>
+<h3 id="marking-a-list-done">Marking a list Done<a class="headerlink" href="#marking-a-list-done" title="Permanent link">&para;</a></h3>
+<p>A list past its end date and not marked Done is <strong>overdue</strong>. When the scanning room is through:
+1. Mark first the items that could not be digitized.
+2. Press <strong>Mark Done…</strong>. VERA shows what will happen: how many items move to Digitized, how many
+   stay held, what is blocked.
+3. Confirm.</p>
+<p>Every open item on the list becomes <strong>Digitized</strong> that day. Done is final: the list stays as
+history and cannot be deleted.</p>
+<h3 id="deleting-a-list">Deleting a list<a class="headerlink" href="#deleting-a-list" title="Permanent link">&para;</a></h3>
+<p><strong>Delete…</strong> removes a list that is not Done; no reason is needed. Its items return to the pool
+(or to Enqueued if something now stops them), and each keeps the list's number in its history.</p>
+<h3 id="exporting-and-handing-a-list-to-the-scanning-room">Exporting and handing a list to the scanning room<a class="headerlink" href="#exporting-and-handing-a-list-to-the-scanning-room" title="Permanent link">&para;</a></h3>
+<p>On a list, <strong>Export…</strong> offers the export profiles, for example <strong>For scanning</strong> (CSV: shelf mark, barcode, title,
+volume and pages, sorted by shelf mark) and <strong>Overview</strong> (XLSX). The export runs as a
+task: follow it under <strong>Tasks running</strong> at the foot of the sidebar or on <strong>My Tasks</strong> (admins:
+<strong>Tasks</strong>). When it ends you are notified (watchlist <strong>My finished tasks</strong>) and download the file
+in one click from the notification or from the run's <strong>Result files</strong>. Requests, Documents
+Validations and My Tasks export by their filter, and Documents its selected rows, always within
+your role's row limit. Readers cannot export.</p>
+<p>A list can also reach the scanning room by itself: an administrator can set up a hook that sends
+the list's export (the <em>For scanning</em> CSV, say) by email or another way when the list starts (see
+the administrator guide, <em>Hooks</em>).</p>
+<h2 id="14-watchlists-and-notifications">14. Watchlists and notifications<a class="headerlink" href="#14-watchlists-and-notifications" title="Permanent link">&para;</a></h2>
+<p>A <strong>watchlist</strong> is a saved filter on one page. It shows every record that matches now, and tells
+you what is <strong>new</strong> since you last opened it.</p>
+<h3 id="saving-a-watchlist">Saving a watchlist<a class="headerlink" href="#saving-a-watchlist" title="Permanent link">&para;</a></h3>
+<p><img alt="Saving a watchlist" src="../images/watchlist-save.png" />
+<em>Screenshot: the tab Current search opened, with Save this filter as a watchlist, the name field
+and Save watchlist.</em></p>
+<ol>
+<li>Set the filters you want on a page (for example <strong>Status: Scheduled</strong> on My Documents).</li>
+<li>A tab <strong>Current search</strong> appears above the list. Open it.</li>
+<li>Under <strong>Save this filter as a watchlist</strong>, type the <strong>Watchlist name</strong> and press <strong>Save
+   watchlist</strong>.</li>
+</ol>
+<p>The watchlist appears as a tab above the list, beside <strong>All</strong>. To change it later, open its tab:
+<strong>Update watchlist</strong> saves the new filter, <strong>Save new watchlist</strong> makes another one.</p>
+<p>Besides your own (personal) watchlists, an administrator shares <strong>system watchlists</strong> with groups
+or roles. You see them as tabs too. <strong>Save a personal copy</strong> makes your own copy of one. A new
+VERA has them ready for each role:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>System watchlist</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>My Documents</td>
+<td><strong>Available to read</strong></td>
+<td>everyone</td>
+</tr>
+<tr>
+<td>Requests</td>
+<td><strong>Awaiting a decision</strong>, <strong>Several askers</strong></td>
+<td>curators, digitization curators</td>
+</tr>
+<tr>
+<td>Validations</td>
+<td><strong>Review needed</strong></td>
+<td>curators, digitization curators</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td><strong>Urgent, no copy</strong>, <strong>Could not be added</strong></td>
+<td>digitization curators</td>
+</tr>
+<tr>
+<td>Digitization Lists</td>
+<td><strong>Current</strong></td>
+<td>digitization curators</td>
+</tr>
+<tr>
+<td>Projects</td>
+<td><strong>Active</strong></td>
+<td>project users, digitization curators</td>
+</tr>
+<tr>
+<td>My Tasks (admins: Tasks)</td>
+<td><strong>My finished tasks</strong></td>
+<td>curators, digitization curators, admins</td>
+</tr>
+<tr>
+<td>Tasks</td>
+<td><strong>Failed in the last 7 days</strong>, <strong>Running</strong>, <strong>Finished, started by hand</strong></td>
+<td>admins</td>
+</tr>
+<tr>
+<td>Categories</td>
+<td><strong>Without custody</strong></td>
+<td>admins</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Running</strong> only catches long runs (a catalog load, say): a short export ends before it could show
+there. <strong>My finished tasks</strong> tells you when your own task ends.</p>
+<h3 id="what-is-new">What is new<a class="headerlink" href="#what-is-new" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A record is <strong>new</strong> in a watchlist when it starts to match, since you last opened that
+  watchlist. Its tab shows <strong>+N</strong>; opening it marks those entries as seen.</li>
+<li>The sidebar badge counts the page's watchlists with something new (not the records).</li>
+<li>Opening the watchlist marks its entries as seen. Receiving an email does not.</li>
+</ul>
+<h3 id="being-told-preferences-watchlists">Being told: Preferences → Watchlists<a class="headerlink" href="#being-told-preferences-watchlists" title="Permanent link">&para;</a></h3>
+<p><img alt="Preferences, Watchlists" src="../images/preferences-watchlists.png" />
+<em>Screenshot: Preferences → Watchlists with Allow notifications in this browser and the table Your
+watchlists with the Delivery switches.</em></p>
+<p>In <strong>Preferences → Watchlists</strong> (also in the user menu) you see <strong>Your watchlists</strong>: your
+personal ones and the system ones you can use. For each you choose, channel by channel, whether
+to be told:
+- <strong>Browser push</strong>: on for every watchlist, once you press <strong>Allow notifications in this
+  browser</strong> and allow it in the browser. Nothing is pushed before that.
+- <strong>Each delivery channel</strong> the library has set up (for example email through the library's mail
+  server, or a chat), shown by its name. These are <strong>off</strong> until you switch them on. If a channel
+  cannot reach you (no email on your account), it says so.</p>
+<p>You are told when a record <strong>enters</strong> the watchlist, not when one in it changes. What matched when
+you switched a channel on is not sent. Mails are collected: at most one email per 15 minutes,
+grouped by watchlist, with a subject and the records, leaving out what you opened meanwhile; they
+are written in your language. A push names the first three records and <em>+N more</em>; clicking it
+opens Preferences → Watchlists. A finished task's notification offers its file for download
+directly.</p>
+<p><strong>No browser notifications?</strong> On <strong>Preferences → Watchlists</strong> press <strong>Send a test notification</strong>.
+If VERA says the push service accepted it but nothing appears, allow notifications in the
+browser's and the operating system's settings (Do Not Disturb, say). <em>This browser blocks VERA's
+notifications</em> means the browser has blocked them for this site.</p>
+<p>Here you can also rename (<strong>Rename</strong>), reorder (<strong>Move up</strong>, <strong>Move down</strong>) and delete (<strong>Delete</strong>)
+your personal watchlists. Deleting a watchlist does not touch the records it matched.</p>
+<p>If an administrator changes the filter of a system watchlist you receive, its delivery pauses
+until you confirm with <strong>Review changed filter and resume</strong>.</p>
+<h3 id="preferences-notifications">Preferences → Notifications<a class="headerlink" href="#preferences-notifications" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Do not send notifications</strong> stops every notification, watchlist and automatic email alike.
+  Your individual choices are kept for when you clear it.</li>
+<li><strong>Turn off a channel everywhere</strong>: <strong>No</strong> <em>channel name</em> (for example browser push or email) for
+  every watchlist, and <strong>No Hook email</strong> for every automatic email, including future ones.</li>
+<li><strong>Hook emails</strong>: automatic emails an administrator has set up for you (for example when your request
+  is decided or a document you asked for is published). Switch each one on or off.</li>
+</ul>
+<h3 id="the-link-in-every-email">The link in every email<a class="headerlink" href="#the-link-in-every-email" title="Permanent link">&para;</a></h3>
+<p>Every notification VERA sends you ends with a link to manage notifications. It works for 30 days,
+<strong>without logging in</strong>, and opens a page <strong>Email notifications</strong> where you can:
+- set <strong>Do not send notifications</strong>;
+- turn a channel off everywhere, or <strong>No Hook email</strong>;
+- switch individual automatic emails off, or <strong>Turn off all current Hook emails</strong>;
+- from a watchlist's email, <strong>Stop notifications for "…"</strong> that watchlist.</p>
+<p>If you are logged in as yourself, the link opens your Preferences instead. If you are logged in as
+someone else, it says so and changes nothing.</p>
+<h2 id="15-writing-to-other-people">15. Writing to other people<a class="headerlink" href="#15-writing-to-other-people" title="Permanent link">&para;</a></h2>
+<p>VERA does not carry conversations: <strong>Message…</strong> actions open your own mail with the
+recipients and a link to the record filled in. You write and send it yourself; VERA keeps none of
+the text. The recipients come from the record, so you never type an address:</p>
+<table>
+<thead>
+<tr>
+<th>On</th>
+<th>Action</th>
+<th>Goes to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a proposal or an item in review</td>
+<td><strong>Message askers…</strong></td>
+<td>its askers</td>
+</tr>
+<tr>
+<td>a forbidden item</td>
+<td><strong>Ask to overrule…</strong></td>
+<td>the people who may overrule the restriction</td>
+</tr>
+<tr>
+<td>a project</td>
+<td><strong>Message manager…</strong></td>
+<td>its manager</td>
+</tr>
+<tr>
+<td>a listed item</td>
+<td><strong>Message list author…</strong></td>
+<td>whoever made the list</td>
+</tr>
+</tbody>
+</table>
+<p>The dialog shows who it will reach; people the channel cannot reach are left out and named.
+These actions appear only when an administrator enables the <em>Mail</em> plugin. A fresh installation
+has this instance disabled.</p>
+<h2 id="16-preferences">16. Preferences<a class="headerlink" href="#16-preferences" title="Permanent link">&para;</a></h2>
+<p>Open <strong>Preferences</strong> from the user menu. Your preferences follow you to any browser you log in
+from.</p>
+<table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Watchlists</strong></td>
+<td>your watchlists, how you are told about them, and <strong>Send a test notification</strong> (<a href="#14-watchlists-and-notifications">section 14</a>)</td>
+</tr>
+<tr>
+<td><strong>Notifications</strong></td>
+<td>Do not send notifications, channels off everywhere, Hook emails</td>
+</tr>
+<tr>
+<td><strong>Display</strong></td>
+<td><strong>Language</strong> (Czech or English), <strong>Appearance</strong> (System, Light, Dark), <strong>List density</strong> (Comfortable, Compact), <strong>Date format</strong> (ISO, Local), <strong>Opening tabs</strong> (which watchlist tab each page opens on, or the last used), and the sidebar on this device</td>
+</tr>
+<tr>
+<td><strong>Account</strong></td>
+<td>your name, email, <strong>Sign-in identities</strong>, <strong>Your roles</strong>, <strong>What you can do</strong> and <strong>Views you can open</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Changing the language:</strong> <strong>Preferences → Display → Language</strong>. The login page also offers the
+language; a choice made there becomes yours.</p>
+<h2 id="17-when-something-does-not-work">17. When something does not work<a class="headerlink" href="#17-when-something-does-not-work" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No access yet</strong></td>
+<td>your account has no role yet; ask the library</td>
+</tr>
+<tr>
+<td><strong>You cannot open …</strong></td>
+<td>your roles do not include that page; ask an administrator if you need it</td>
+</tr>
+<tr>
+<td><em>This document is not within your reach</em> / <em>This request is no longer within your reach</em></td>
+<td>the record is outside your custody or projects, or was decided meanwhile</td>
+</tr>
+<tr>
+<td><em>Someone has decided it meanwhile.</em></td>
+<td>another curator was quicker; the list refreshes</td>
+</tr>
+<tr>
+<td><strong>Daily proposal limit reached</strong></td>
+<td>try again tomorrow</td>
+</tr>
+<tr>
+<td><em>Type at least 3 characters.</em> (catalog search)</td>
+<td>the catalog is searched from three characters; type more</td>
+</tr>
+<tr>
+<td><em>Showing the first 50 results — narrow the search.</em></td>
+<td>there are more results; add a word of the title or search by record ID</td>
+</tr>
+<tr>
+<td>a strip at the top of the page</td>
+<td>a system announcement from the administrator; it goes when it ends</td>
+</tr>
+<tr>
+<td><strong>VERA is not available right now</strong></td>
+<td>the server did not answer; nothing you saved is lost; try again in a moment</td>
+</tr>
+<tr>
+<td><strong>Something went wrong</strong></td>
+<td><strong>Reload</strong> the page, or <strong>Copy details</strong> for whoever looks after VERA</td>
+</tr>
+</tbody>
+</table>
+<p>Every refusal tells you why in your language. If an action you expect is missing, you probably do
+not hold the role or custody for it: missing actions are hidden, not greyed out.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

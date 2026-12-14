@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/admin-guide/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/admin-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/admin-guide/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/digitization-line/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/digitization-line/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/digitization-line/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/install/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/install/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/install/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/user-guide/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/user-guide/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/user-guide/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/en/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/en/admin-guide/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/admin-guide/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/admin-guide/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/en/digitization-line/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/digitization-line/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/digitization-line/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/en/install/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/install/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/install/"/>
+    </url>
+    <url>
+        <loc>https://moravianlibrary.github.io/vera/en/user-guide/</loc>
+        <lastmod>2026-12-14</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://moravianlibrary.github.io/vera/en/user-guide/"/>
+        <xhtml:link rel="alternate" hreflang="cs" href="https://moravianlibrary.github.io/vera/user-guide/"/>
+    </url>
+</urlset>

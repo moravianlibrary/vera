@@ -1,0 +1,2895 @@
+
+<!doctype html>
+<html lang="cs" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="User and operations guide for VERA">
+      
+      
+        <meta name="author" content="Moravian Library in Brno">
+      
+      
+        <link rel="canonical" href="https://moravianlibrary.github.io/vera/user-guide/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../admin-guide/">
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Uživatelská příručka - VERA</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vera-100-uzivatelska-prirucka" class="md-skip">
+          Přeskočit obsah
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Záhlaví">
+    <a href=".." title="VERA" class="md-header__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            VERA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Uživatelská příručka
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na tmavý režim"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Přepnout na tmavý režim" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="Přepnout na světlý režim"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Přepnout na světlý režim" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Zvolte jazyk">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="cs" class="md-select__link">
+              Česky
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../en/user-guide/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Hledat" placeholder="Hledat" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Vyhledávání">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Vyčistit" aria-label="Vyčistit" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializace vyhledávání
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigace" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="VERA" class="md-nav__button md-logo" aria-label="VERA" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    VERA
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Úvod
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Uživatelská příručka
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Uživatelská příručka
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#co-je-vera" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co je VERA
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-prihlaseni-a-odhlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Přihlášení a odhlášení
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-jak-se-ve-vera-vyznat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Jak se ve VERA vyznat
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Jak se ve VERA vyznat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bocni-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Boční panel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemove-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Systémové oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nabidka-uzivatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nabídka uživatele
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seznamy-panely-zaznamu-a-filtry" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seznamy, panely záznamů a filtry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-navrhovani-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Navrhování dokumentů
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Navrhování dokumentů">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#krok-1-polozky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 1: Položky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krok-2-podrobnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 2: Podrobnosti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krok-3-odeslano" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 3: Odesláno
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrzeni-z-odkazu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navržení z odkazu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrhovani-jako-kurator-pridat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navrhování jako kurátor: Přidat…
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sledovani-vasich-zadosti-moje-dokumenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Sledování vašich žádostí (Moje dokumenty)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sledování vašich žádostí (Moje dokumenty)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stazeni-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stažení žádosti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cesta-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Cesta dokumentu
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-digitalizace-schvalena-prace" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Digitalizace: schválená práce
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Digitalizace: schválená práce">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vyber-vice-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Výběr více dokumentů
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rozhodovani-o-navrzich-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Rozhodování o návrzích (Žádosti)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Rozhodování o návrzích (Žádosti)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schvaleni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schválení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zamitnuti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zamítnutí
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schvaleni-cele-davky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schválení celé dávky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrhy-z-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Návrhy z projektů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrh-mimo-vasi-spravu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Návrh mimo vaši správu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-validace-kontroly-katalogizacnich-zaznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Validace: kontroly katalogizačních záznamů
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Validace: kontroly katalogizačních záznamů">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-muzete-s-vadou-udelat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co můžete s vadou udělat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zakazane-polozky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zakázané položky
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-pece-o-polozky-ve-vasi-sprave" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Péče o položky ve vaší správě
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Péče o položky ve vaší správě">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerazeni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Přeřazení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozastaveni-a-obnoveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pozastavení a obnovení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zverejneni-pridani-odkazu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zveřejnění: přidání odkazu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opakovana-kontrola-a-zmena-zaznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Opakovaná kontrola a změna záznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polozky-ktere-se-nepodarilo-prijmout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Položky, které se nepodařilo přijmout
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kategorie-a-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Kategorie a správa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-projekty" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Projekty
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Projekty">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zalozeni-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Založení projektu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clenove" class="md-nav__link">
+    <span class="md-ellipsis">
+      Členové
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozhodnuti-o-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozhodnutí o projektu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#po-schvaleni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Po schválení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-zamery-a-rozlozeni-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Záměry a rozložení kategorií
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Záměry a rozložení kategorií">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-zameru" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření záměru
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generovani-ze-zameru" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generování ze záměru
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozlozeni-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozložení kategorií
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-digitalizacni-seznamy" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Digitalizační seznamy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Digitalizační seznamy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zasobnik" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zásobník
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sestaveni-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sestavení seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vygenerovani-navrhu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vygenerování návrhu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prubeh-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Průběh seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oznaceni-seznamu-jako-hotoveho" class="md-nav__link">
+    <span class="md-ellipsis">
+      Označení seznamu jako hotového
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smazani-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smazání seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-a-predani-seznamu-skenovacimu-pracovisti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Export a předání seznamu skenovacímu pracovišti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ulozene-pohledy-a-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Uložené pohledy a oznámení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Uložené pohledy a oznámení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ulozeni-pohledu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Uložení pohledu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#co-je-nove" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co je nové
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upozorneni-predvolby-ulozene-pohledy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upozornění: Předvolby → Uložené pohledy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predvolby-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Předvolby → Oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odkaz-v-kazdem-e-mailu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Odkaz v každém e-mailu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-psani-ostatnim" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Psaní ostatním
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-predvolby" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Předvolby
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-kdyz-neco-nefunguje" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. Když něco nefunguje
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../admin-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Příručka správce
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../digitization-line/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    VERA v digitalizační lince
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Instalace
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Obsah">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Obsah
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#co-je-vera" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co je VERA
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      Role
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-prihlaseni-a-odhlaseni" class="md-nav__link">
+    <span class="md-ellipsis">
+      1. Přihlášení a odhlášení
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-jak-se-ve-vera-vyznat" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Jak se ve VERA vyznat
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Jak se ve VERA vyznat">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bocni-panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Boční panel
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#systemove-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Systémové oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nabidka-uzivatele" class="md-nav__link">
+    <span class="md-ellipsis">
+      Nabídka uživatele
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#seznamy-panely-zaznamu-a-filtry" class="md-nav__link">
+    <span class="md-ellipsis">
+      Seznamy, panely záznamů a filtry
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-navrhovani-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      3. Navrhování dokumentů
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Navrhování dokumentů">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#krok-1-polozky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 1: Položky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krok-2-podrobnosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 2: Podrobnosti
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#krok-3-odeslano" class="md-nav__link">
+    <span class="md-ellipsis">
+      Krok 3: Odesláno
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#limity" class="md-nav__link">
+    <span class="md-ellipsis">
+      Limity
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrzeni-z-odkazu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navržení z odkazu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrhovani-jako-kurator-pridat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Navrhování jako kurátor: Přidat…
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sledovani-vasich-zadosti-moje-dokumenty" class="md-nav__link">
+    <span class="md-ellipsis">
+      4. Sledování vašich žádostí (Moje dokumenty)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sledování vašich žádostí (Moje dokumenty)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#stazeni-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Stažení žádosti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-cesta-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      5. Cesta dokumentu
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-digitalizace-schvalena-prace" class="md-nav__link">
+    <span class="md-ellipsis">
+      6. Digitalizace: schválená práce
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Digitalizace: schválená práce">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vyber-vice-dokumentu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Výběr více dokumentů
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-rozhodovani-o-navrzich-zadosti" class="md-nav__link">
+    <span class="md-ellipsis">
+      7. Rozhodování o návrzích (Žádosti)
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Rozhodování o návrzích (Žádosti)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#schvaleni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schválení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zamitnuti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zamítnutí
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#schvaleni-cele-davky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Schválení celé dávky
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrhy-z-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Návrhy z projektů
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#navrh-mimo-vasi-spravu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Návrh mimo vaši správu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-validace-kontroly-katalogizacnich-zaznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      8. Validace: kontroly katalogizačních záznamů
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Validace: kontroly katalogizačních záznamů">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#co-muzete-s-vadou-udelat" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co můžete s vadou udělat
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zakazane-polozky" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zakázané položky
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-pece-o-polozky-ve-vasi-sprave" class="md-nav__link">
+    <span class="md-ellipsis">
+      9. Péče o položky ve vaší správě
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Péče o položky ve vaší správě">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prerazeni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Přeřazení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pozastaveni-a-obnoveni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Pozastavení a obnovení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#zverejneni-pridani-odkazu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zveřejnění: přidání odkazu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#opakovana-kontrola-a-zmena-zaznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Opakovaná kontrola a změna záznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#polozky-ktere-se-nepodarilo-prijmout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Položky, které se nepodařilo přijmout
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-kategorie-a-sprava" class="md-nav__link">
+    <span class="md-ellipsis">
+      10. Kategorie a správa
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-projekty" class="md-nav__link">
+    <span class="md-ellipsis">
+      11. Projekty
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Projekty">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zalozeni-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Založení projektu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#clenove" class="md-nav__link">
+    <span class="md-ellipsis">
+      Členové
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozhodnuti-o-projektu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozhodnutí o projektu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#po-schvaleni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Po schválení
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-zamery-a-rozlozeni-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      12. Záměry a rozložení kategorií
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="12. Záměry a rozložení kategorií">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vytvoreni-zameru" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vytvoření záměru
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generovani-ze-zameru" class="md-nav__link">
+    <span class="md-ellipsis">
+      Generování ze záměru
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rozlozeni-kategorii" class="md-nav__link">
+    <span class="md-ellipsis">
+      Rozložení kategorií
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-digitalizacni-seznamy" class="md-nav__link">
+    <span class="md-ellipsis">
+      13. Digitalizační seznamy
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="13. Digitalizační seznamy">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#zasobnik" class="md-nav__link">
+    <span class="md-ellipsis">
+      Zásobník
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sestaveni-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Sestavení seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vygenerovani-navrhu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Vygenerování návrhu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prubeh-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Průběh seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oznaceni-seznamu-jako-hotoveho" class="md-nav__link">
+    <span class="md-ellipsis">
+      Označení seznamu jako hotového
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smazani-seznamu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Smazání seznamu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#export-a-predani-seznamu-skenovacimu-pracovisti" class="md-nav__link">
+    <span class="md-ellipsis">
+      Export a předání seznamu skenovacímu pracovišti
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-ulozene-pohledy-a-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      14. Uložené pohledy a oznámení
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="14. Uložené pohledy a oznámení">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ulozeni-pohledu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Uložení pohledu
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#co-je-nove" class="md-nav__link">
+    <span class="md-ellipsis">
+      Co je nové
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#upozorneni-predvolby-ulozene-pohledy" class="md-nav__link">
+    <span class="md-ellipsis">
+      Upozornění: Předvolby → Uložené pohledy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#predvolby-oznameni" class="md-nav__link">
+    <span class="md-ellipsis">
+      Předvolby → Oznámení
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#odkaz-v-kazdem-e-mailu" class="md-nav__link">
+    <span class="md-ellipsis">
+      Odkaz v každém e-mailu
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-psani-ostatnim" class="md-nav__link">
+    <span class="md-ellipsis">
+      15. Psaní ostatním
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-predvolby" class="md-nav__link">
+    <span class="md-ellipsis">
+      16. Předvolby
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-kdyz-neco-nefunguje" class="md-nav__link">
+    <span class="md-ellipsis">
+      17. Když něco nefunguje
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vera-100-uzivatelska-prirucka">VERA 1.0.0 — Uživatelská příručka<a class="headerlink" href="#vera-100-uzivatelska-prirucka" title="Permanent link">&para;</a></h1>
+<h2 id="co-je-vera">Co je VERA<a class="headerlink" href="#co-je-vera" title="Permanent link">&para;</a></h2>
+<p>VERA rozhoduje o tom, co se bude digitalizovat příště, a
+uchovává, proč se tak rozhodlo.</p>
+<ul>
+<li><strong>Čtenáři, zaměstnanci a projekty navrhují</strong> dokumenty z knihovního katalogu.</li>
+<li><strong>Kurátoři rozhodují</strong> o návrzích a starají se o schválenou práci ve své oblasti.</li>
+<li><strong>Plánovači</strong> (digitalizační kurátoři) rozvrhují práci podle kategorií a sestavují z ní
+  <strong>digitalizační seznamy</strong> pro skenovací pracoviště.</li>
+<li>VERA <strong>sleduje každý dokument</strong>, dokud není zveřejněn v Krameriovi, a upozorňuje na to, co mu
+  stojí v cestě: problémy v katalogizačním záznamu, pravidlo, které digitalizaci zakazuje, nebo
+  digitalizát, který už existuje v registru, například v Krameriovi nebo Registru digitalizace (RDCZ).</li>
+</ul>
+<p>VERA katalogizační záznamy neupravuje. Když má záznam problém, VERA vás odkáže do katalogu, a
+jakmile je záznam opraven tam, požádáte VERA, aby si ho přečetla znovu.</p>
+<p>Příručka je určena těm, kdo s VERA pracují každý den. Instalaci a správu systému popisuje
+<a href="../admin-guide/">Příručka správce</a>.</p>
+<h2 id="role">Role<a class="headerlink" href="#role" title="Permanent link">&para;</a></h2>
+<p>To, co ve VERA vidíte, závisí na vašich rolích. Přiděluje je správce, nebo je dostanete s
+přihlášením (například všichni zaměstnanci knihovny dostanou roli Zaměstnanec). Rolí můžete mít
+víc; pak máte všechno, co dává každá z nich. Své role najdete v <strong>Předvolby → Účet</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Pro koho</th>
+<th>Co můžete dělat</th>
+<th>Položky v bočním panelu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Čtenář</strong> (<code>reader</code>)</td>
+<td>badatelé a čtenáři</td>
+<td>navrhovat dokumenty a sledovat své žádosti; nejvýše 10 položek najednou a 100 přijatých položek denně</td>
+<td>Moje dokumenty</td>
+</tr>
+<tr>
+<td><strong>Zaměstnanec</strong> (<code>staff</code>)</td>
+<td>zaměstnanci knihovny</td>
+<td>totéž co čtenář, s denním limitem 300</td>
+<td>Moje dokumenty</td>
+</tr>
+<tr>
+<td><strong>Projektový pracovník</strong> (<code>project-user</code>)</td>
+<td>ti, kdo vedou financovaný projekt</td>
+<td>zakládat projekty a vést ty, které spravujete; sledovat dokumenty a záměry svých projektů; limity jako zaměstnanec</td>
+<td>Moje dokumenty, Projekty, Záměry</td>
+</tr>
+<tr>
+<td><strong>Kurátor</strong> (<code>curator</code>)</td>
+<td>kurátoři fondu nebo linie práce</td>
+<td>rozhodovat o návrzích ve své správě žádostí; validovat, přeřazovat, pozastavovat a zveřejňovat ve své správě kategorií; rozhodovat o projektech</td>
+<td>Moje dokumenty, Digitalizace, Žádosti, Validace, Projekty, Kategorie, Moje úlohy</td>
+</tr>
+<tr>
+<td><strong>Digitalizační kurátor</strong> (<code>dig-curator</code>)</td>
+<td>plánovači digitalizace</td>
+<td>plánovat práci: digitalizační seznamy (každý nejvýše 500 položek), záměry, rozložení kategorií, všechny projekty; ve své správě vše, co kurátor</td>
+<td>jako kurátor, navíc Digitalizační seznamy, Rozložení kategorií, Záměry</td>
+</tr>
+<tr>
+<td><strong>Správce</strong> (<code>admin</code>)</td>
+<td>správci systému</td>
+<td>všechno a všude; navíc rušení omezení, uživatelé, pluginy, hooky, systémové oznámení</td>
+<td>všechny položky</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Správa</strong> znamená, za co odpovídáte:
+- <strong>správa žádostí</strong> určuje, které <em>návrhy</em> vidíte a o kterých rozhodujete (například
+  <em>Periodika</em>);
+- <strong>správa kategorií</strong> určuje, o kterou <em>schválenou práci</em> se staráte (kategorie stromu a vše pod
+  ní).</p>
+<p>Role říká, co smíte dělat; správa říká, na čem. Správy žádostí nastavuje správce systému; správu
+kategorií lze přidělit na stránce Kategorie.</p>
+<hr />
+<h2 id="1-prihlaseni-a-odhlaseni">1. Přihlášení a odhlášení<a class="headerlink" href="#1-prihlaseni-a-odhlaseni" title="Permanent link">&para;</a></h2>
+<p><img alt="Přihlašovací stránka" src="../images/login-page.png" />
+<em>Snímek: stránka „Přihlášení do systému VERA“ se způsoby přihlášení a volbou Jazyk.</em></p>
+<ol>
+<li>Otevřete VERA v prohlížeči. Uvidíte <strong>Přihlášení do systému VERA</strong> s místním přihlášením. OIDC přihlášení se objeví, až ho správce nastaví; další způsoby
+   přihlášení se ukážou podle zapnutých instancí pluginů.</li>
+<li>Chcete-li druhý jazyk, zvolte ho v poli <strong>Jazyk</strong> ještě před přihlášením. VERA si volbu
+   zapamatuje.</li>
+<li>Vyberte způsob přihlášení a postupujte podle něj. U místního účtu vyplňte <strong>Uživatelské
+   jméno</strong> a <strong>Heslo</strong> a stiskněte <strong>Přihlásit se</strong>.</li>
+<li>Po přihlášení se otevře první stránka z vašeho bočního panelu (u většiny lidí <strong>Moje
+   dokumenty</strong>). Pokud vás k přihlášení poslal odkaz, vrátíte se na tento odkaz.</li>
+</ol>
+<p>Je-li vyhlášeno <strong>systémové oznámení</strong> (například plánovaná odstávka), vidíte ho jako pruh nad
+přihlašovacím formulářem už před přihlášením (viz <a href="#systemove-oznameni">Systémové oznámení</a>).</p>
+<p><strong>Místní účet.</strong> Čerstvá instalace má místní účty zapnuté, ale registraci vypnutou. Pokud správce
+registraci povolí, přihlašovací formulář nabízí <strong>Ještě nemáte účet?</strong> a <strong>Vytvořit účet</strong>:
+1. Vyplňte <strong>Vaše jméno</strong>, <strong>E-mail</strong>, <strong>Uživatelské jméno</strong> a <strong>Heslo</strong> a stiskněte <strong>Vytvořit
+   účet</strong>.
+2. Otevřete e-mail od VERA a do 24 hodin klikněte na odkaz v něm. Váš e-mail se ověří a budete
+   přihlášeni.
+3. Pokud e-mail nepřišel, použijte <strong>Poslat odkaz znovu</strong>.</p>
+<p><strong>Zapomenuté heslo</strong> (jen u místních účtů): ve formuláři stiskněte <strong>Zapomněli jste heslo?</strong>,
+zadejte e-mail svého účtu a stiskněte <strong>Poslat odkaz</strong>. Odkaz platí 1 hodinu. Nastavením nového
+hesla se odhlásíte ze všech ostatních zařízení.</p>
+<p><strong>Zatím nemáte přístup.</strong> Tato zpráva znamená, že správce vašemu účtu zatím nepřidělil roli.
+Požádejte knihovnu o přidělení.</p>
+<p><strong>Odhlášení:</strong> otevřete nabídku uživatele dole v bočním panelu (vaše jméno) a zvolte <strong>Odhlásit
+se</strong>.</p>
+<h2 id="2-jak-se-ve-vera-vyznat">2. Jak se ve VERA vyznat<a class="headerlink" href="#2-jak-se-ve-vera-vyznat" title="Permanent link">&para;</a></h2>
+<p><img alt="Rozvržení VERA" src="../images/shell.png" />
+<em>Snímek: vlevo boční panel s položkami a odznakem, vpravo stránka s lištou filtrů, seznamem a
+panelem záznamu, dole v bočním panelu nabídka uživatele.</em></p>
+<h3 id="bocni-panel">Boční panel<a class="headerlink" href="#bocni-panel" title="Permanent link">&para;</a></h3>
+<p>Boční panel obsahuje stránky, které vám vaše role dovolují otevřít, vždy ve stejném pořadí a bez
+skupin. Stránka, kterou použít nemůžete, se vůbec nezobrazí. Na notebooku lze panel sbalit do
+úzkého pruhu s dvoupísmennými zkratkami; najetím myší se na chvíli rozbalí.</p>
+<p>Jediné číslo v bočním panelu je <strong>odznak</strong>: kolik uložených pohledů dané stránky pro vás má něco
+nového (viz <a href="#14-ulozene-pohledy-a-oznameni">Uložené pohledy a oznámení</a>).</p>
+<p>Když běží některá z vašich úloh (například export), ukazuje se dole v panelu <strong>Běžící úlohy</strong>;
+kliknutím na běh zobrazíte jeho podrobnosti a výsledek.</p>
+<h3 id="systemove-oznameni">Systémové oznámení<a class="headerlink" href="#systemove-oznameni" title="Permanent link">&para;</a></h3>
+<p>Když správce vyhlásí oznámení pro všechny (například <em>Katalog se právě načítá, hledání ještě
+nenajde vše</em> nebo plánovanou odstávku), objeví se jako pruh nad obsahem každé stránky a na
+přihlašovací stránce. Barva a ikona říkají jeho závažnost: <strong>Informace</strong>, <strong>Varování</strong> nebo
+<strong>Odstávka</strong>. Má-li oznámení konec, pruh ukazuje <strong>Do …</strong> a po té chvíli sám zmizí. Zavřít ho
+nelze: zůstává, dokud neskončí nebo ho správce neodebere. Nové oznámení se objeví do několika
+minut i bez obnovení stránky.</p>
+<h3 id="nabidka-uzivatele">Nabídka uživatele<a class="headerlink" href="#nabidka-uzivatele" title="Permanent link">&para;</a></h3>
+<p>Dole v bočním panelu, pod vaším jménem:
+- <strong>Uložené pohledy</strong>, <strong>Oznámení</strong>, <strong>Zobrazení</strong> a <strong>Účet</strong> otevírají záložky Předvoleb;
+- <strong>Vzhled</strong>: Podle systému, Světlý nebo Tmavý;
+- <strong>Odhlásit se</strong>.</p>
+<h3 id="seznamy-panely-zaznamu-a-filtry">Seznamy, panely záznamů a filtry<a class="headerlink" href="#seznamy-panely-zaznamu-a-filtry" title="Permanent link">&para;</a></h3>
+<p>Většina stránek je seznam s <strong>panelem záznamu</strong>: klikněte na řádek a jeho podrobnosti se otevřou
+vedle seznamu (na telefonu přes něj). Akce záznamu jsou nahoře v panelu; méně časté najdete pod
+<strong>Další</strong>. Vidíte jen akce, které smíte provést.</p>
+<p>Nad seznamem je <strong>lišta filtrů</strong>:
+- pole <strong>hledání</strong> (na stránce Digitalizace hledá název, ID v katalogu, svazek, signaturu a ČNB);
+- několik filtrů přímo na liště, například <strong>Stav</strong>;
+- <strong>Přidat filtr</strong> pro ostatní; filtry dat a čísel berou rozmezí;
+- u každé hodnoty filtru je vidět, kolik záznamů by našla;
+- <strong>Vymazat vše</strong> filtry zruší;
+- některé stránky umějí seznam <strong>seskupit</strong> (například <strong>Seskupit podle dávky</strong>); seskupení mění
+  jen zobrazení;
+- <strong>Digitalizace</strong> a <strong>Žádosti</strong> umějí seznam <strong>seřadit</strong> (<strong>Seřadit seznam</strong>): v Digitalizaci
+  <strong>Nejurgentnější</strong>, <strong>Nejnovější žádost</strong>, <strong>Nejstarší žádost</strong>, <strong>Název</strong>, <strong>Signatura</strong>; v
+  Žádostech <strong>Od nejstarší</strong> a <strong>Od nejnovější</strong>;
+- stránky pro zaměstnance (Žádosti, Validace, Moje úlohy, digitalizační seznam) mají v liště
+  <strong>Exportovat…</strong>, které vyexportuje, co filtr právě ukazuje; v Digitalizaci se exportují vybrané
+  řádky (viz <a href="#export-a-predani-seznamu-skenovacimu-pracovisti">Export</a>).</p>
+<p>Adresa v prohlížeči vždy obsahuje filtr, seskupení i vybraný záznam, takže můžete poslat odkaz,
+který otevře přesně to, co vidíte. Cesty <code>/documents/&lt;id&gt;</code>, <code>/requests/&lt;id&gt;</code>, <code>/lists/&lt;id&gt;</code> a
+<code>/tasks/&lt;id&gt;</code> otevřou příslušnou stránku s daným dokumentem, žádostí, seznamem nebo úlohou vybranou.</p>
+<h2 id="3-navrhovani-dokumentu">3. Navrhování dokumentů<a class="headerlink" href="#3-navrhovani-dokumentu" title="Permanent link">&para;</a></h2>
+<p>Všichni, kdo smějí navrhovat, to dělají stejně: na stránce <strong>Moje dokumenty</strong> (nebo
+<strong>Digitalizace</strong>) tlačítkem <strong>Navrhnout…</strong>. Kdo smí o návrzích i rozhodovat, vidí místo toho
+<strong>Přidat…</strong> (viz <a href="#navrhovani-jako-kurator-pridat">Navrhování jako kurátor</a>).</p>
+<p><img alt="Dialog Navrhnout, krok Položky" src="../images/propose-items.png" />
+<em>Snímek: dialog Navrhnout… v kroku Položky, se způsoby přidání jako záložkami a třemi ověřenými
+položkami v seznamu pod nimi.</em></p>
+<h3 id="krok-1-polozky">Krok 1: Položky<a class="headerlink" href="#krok-1-polozky" title="Permanent link">&para;</a></h3>
+<p>Vysvětlení dialogu se zobrazuje pod jeho názvem. Dialog obsahuje jeden seznam položek. Můžete ho plnit kterýmkoli z těchto způsobů a libovolně je
+kombinovat:</p>
+<table>
+<thead>
+<tr>
+<th>Způsob</th>
+<th>Co uděláte</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Identifikátor</strong></td>
+<td>zvolte <strong>Typ identifikátoru</strong> (ID v katalogu, ČNB, ISBN, ISSN, čárový kód, signatura), napište hodnotu, případně <strong>Svazek nebo číslo</strong> a <strong>Proč</strong>, a stiskněte <strong>Přidat</strong>. Pokud hodnota není známým identifikátorem, změňte <strong>Typ identifikátoru</strong> nebo zadejte nový identifikátor; dialog přepne vybraný typ na nově rozpoznaný typ.</td>
+</tr>
+<tr>
+<td><strong>Hledání v katalogu</strong></td>
+<td>napište alespoň 3 znaky názvu nebo ID záznamu a přidejte výsledek; nebo vložte odkaz či ID záznamu (<strong>Odkaz na záznam</strong>, když v katalogu hledat nelze). Zobrazí se nejvýše 50 výsledků, přesná shoda s ID záznamu vždy první; je-li jich víc, VERA napíše <em>Zobrazeno prvních 50 výsledků — upřesněte hledání</em></td>
+</tr>
+<tr>
+<td><strong>Vložit seznam</strong></td>
+<td>vložte <strong>Položky, jedna na řádek</strong>: <code>identifikátor ; svazek nebo číslo ; důvod</code>. Řádky začínající <code>#</code> se přeskočí. Zvolte typ, nebo <strong>Rozpoznat typ</strong></td>
+</tr>
+<tr>
+<td><strong>Nahrát soubor</strong></td>
+<td>soubor CSV nebo TXT se stejnými sloupci</td>
+</tr>
+<tr>
+<td><strong>Skenovat čárové kódy</strong></td>
+<td>stiskněte <strong>Začít skenovat</strong> a skenujte čtečkou jednu knihu za druhou; každý kód se přidá hned, jak přijde.</td>
+</tr>
+</tbody>
+</table>
+<p>Při hledání VERA ukáže <strong>Hledám v katalogu…</strong>; při chybě <strong>Hledání se nepodařilo.</strong> a tlačítko <strong>Zkusit znovu</strong>. Když záznam nenajde, zobrazí jméno vybraného katalogu a text <strong>v tom žádný záznam nenašel. Vložte adresu stránky záznamu, nebo jeho ID.</strong> a nabídne pole <strong>Odkaz nebo ID záznamu</strong>.</p>
+<p>Jakmile položka přibude, VERA ji vyhledá v katalogu a ukáže, co se po odeslání stane:</p>
+<table>
+<thead>
+<tr>
+<th>Co uvidíte</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Nový</strong></td>
+<td>práce na dokumentu neprobíhá; vznikne nový návrh</td>
+</tr>
+<tr>
+<td><strong>Ve VERA</strong></td>
+<td>o dokument už požádal někdo jiný a práce na něm běží; vaše žádost se k ní <strong>připojí</strong> a vy ji sledujete</td>
+</tr>
+<tr>
+<td><strong>Už je váš</strong></td>
+<td>o dokument už žádáte; přeskočí se</td>
+</tr>
+<tr>
+<td><strong>Který svazek?</strong></td>
+<td>záznam má víc svazků nebo čísel; vyberte jeden (nebo položku odeberte)</td>
+</tr>
+<tr>
+<td><strong>Které záznamy?</strong></td>
+<td>identifikátoru odpovídá víc katalogových záznamů; vyberte jeden nebo několik</td>
+</tr>
+<tr>
+<td><strong>Jaký typ?</strong></td>
+<td>vložený řádek může být víc typů identifikátoru; vyberte jeden</td>
+</tr>
+<tr>
+<td><strong>Není v katalogu</strong> / <strong>Neznámý identifikátor</strong></td>
+<td>takto navrhnout nelze</td>
+</tr>
+<tr>
+<td><strong>Již dostupné</strong></td>
+<td>digitalizát už existuje, i s odkazem: možná ho můžete rovnou číst</td>
+</tr>
+</tbody>
+</table>
+<p>Kontroly registrů a omezení, které neodpoví včas, ukazují <strong>Ověří se po odeslání</strong>: VERA je
+provede po odeslání návrhu.</p>
+<p>Až je seznam hotový, stiskněte <strong>Pokračovat</strong>.</p>
+<h3 id="krok-2-podrobnosti">Krok 2: Podrobnosti<a class="headerlink" href="#krok-2-podrobnosti" title="Permanent link">&para;</a></h3>
+<p><img alt="Dialog Navrhnout, krok Podrobnosti" src="../images/propose-details.png" />
+<em>Snímek: krok Podrobnosti s poli Název dávky, Proč a Projekt.</em></p>
+<ul>
+<li><strong>Název dávky</strong> (nepovinné, když posíláte víc položek): pojmenování tohoto odeslání, aby
+  kurátoři viděli, že položky patří k sobě.</li>
+<li><strong>Proč</strong>: váš důvod. Je nepovinný; důvod uvedený u položky má přednost. Čtete ho jen vy a
+  kurátor, který rozhoduje.</li>
+<li><strong>Projekt</strong> (nepovinné): pokud jste členem projektu, můžete navrhovat do něj. V <em>navrženém</em>
+  projektu se položky schválí spolu s projektem; ve <em>schváleném</em> se o každé rozhoduje samostatně.</li>
+</ul>
+<p>Stiskněte <strong>Odeslat</strong>.</p>
+<h3 id="krok-3-odeslano">Krok 3: Odesláno<a class="headerlink" href="#krok-3-odeslano" title="Permanent link">&para;</a></h3>
+<p>VERA ukáže, co se stalo: kolik položek bylo navrženo (<em>navrženo — čeká na posouzení</em>), kolik se
+připojilo k práci, která už ve VERA je, a které byly přeskočeny. Odeslání dostane číslo dávky
+(<strong>Odesláno jako B-…</strong>). Tlačítkem <strong>Stáhnout přeskočené</strong> si můžete uložit seznam toho, co se
+neodeslalo.</p>
+<h3 id="limity">Limity<a class="headerlink" href="#limity" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Role</th>
+<th>Položek najednou</th>
+<th>Přijatých položek denně</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Čtenář</td>
+<td>10</td>
+<td>100</td>
+</tr>
+<tr>
+<td>Zaměstnanec, Projektový pracovník</td>
+<td>10</td>
+<td>300</td>
+</tr>
+<tr>
+<td>Kurátor, Digitalizační kurátor, Správce</td>
+<td>bez limitu</td>
+<td>bez limitu</td>
+</tr>
+</tbody>
+</table>
+<p>Dialog ukazuje, kolik vám dnes zbývá, a upozorní vás hláškou <strong>Blíží se denní limit</strong>. Po
+vyčerpání limitu uvidíte <strong>Denní limit návrhů vyčerpán</strong>; navrhovat můžete znovu další den (podle
+pražského času). Přidáte-li víc položek, než smíte poslat najednou, zbytek se nepřidá; odešlete
+přidané a pak navrhněte zbytek.</p>
+<h3 id="navrzeni-z-odkazu">Navržení z odkazu<a class="headerlink" href="#navrzeni-z-odkazu" title="Permanent link">&para;</a></h3>
+<p>Odkaz z jiné služby knihovny může otevřít <strong>Navrhnout…</strong> s jednou položkou už vyplněnou. Položka
+se ověří jako každá jiná a nic se neodešle, dokud tlačítko pro odeslání nestisknete sami. Pokud
+nejste přihlášeni, nejdřív se přihlásíte a vrátíte se na stejný odkaz.</p>
+<h3 id="navrhovani-jako-kurator-pridat">Navrhování jako kurátor: Přidat…<a class="headerlink" href="#navrhovani-jako-kurator-pridat" title="Permanent link">&para;</a></h3>
+<p>Pokud smíte o návrzích rozhodovat, tlačítko se jmenuje <strong>Přidat…</strong> a krok Podrobnosti nabízí
+<strong>Schválit hned</strong>:
+- zvolte <strong>Kategorii</strong> (kategorii bez podkategorií) a <strong>Prioritu</strong>, stejně pro všechny, nebo
+  <strong>Nastavit pro každou položku zvlášť</strong>;
+- nové položky přeskočí posouzení: každá se schválí, jakmile odpoví její kontroly, a přejde do
+  <strong>Digitalizace</strong>;
+- položka s existujícím digitalizátem čeká v <strong>Žádostech</strong> jako ostatní, protože přeskenování
+  vyžaduje zdůvodnění.</p>
+<h2 id="4-sledovani-vasich-zadosti-moje-dokumenty">4. Sledování vašich žádostí (Moje dokumenty)<a class="headerlink" href="#4-sledovani-vasich-zadosti-moje-dokumenty" title="Permanent link">&para;</a></h2>
+<p><img alt="Moje dokumenty" src="../images/my-documents.png" />
+<em>Snímek: Moje dokumenty se sloupcem Stav (Čeká na posouzení, Zařazeno, Dostupné) a jedním
+otevřeným záznamem v panelu.</em></p>
+<p><strong>Moje dokumenty</strong> obsahují vše, o co jste požádali. S rolí Projektový pracovník tu vidíte i to,
+o co požádali ostatní členové vašich projektů.</p>
+<p>Každý řádek ukazuje jednoduchý <strong>stav</strong>, ze kterého poznáte, zda čekat:</p>
+<table>
+<thead>
+<tr>
+<th>Stav</th>
+<th>Co znamená</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Čeká na posouzení</strong></td>
+<td>kurátor zatím nerozhodl</td>
+</tr>
+<tr>
+<td><strong>Nepřijato</strong></td>
+<td>návrh byl zamítnut; po otevření si přečtete proč</td>
+</tr>
+<tr>
+<td><strong>Staženo</strong></td>
+<td>žádost jste stáhli</td>
+</tr>
+<tr>
+<td><strong>Přijímá se</strong></td>
+<td>návrh byl schválen a VERA čte jeho záznam z katalogu</td>
+</tr>
+<tr>
+<td><strong>Kontroluje se</strong></td>
+<td>VERA záznam kontroluje, nebo je nejdřív třeba něco vyřešit</td>
+</tr>
+<tr>
+<td><strong>Nedostupné</strong></td>
+<td>pravidlo (například autorskoprávní) digitalizaci nedovoluje</td>
+</tr>
+<tr>
+<td><strong>Pozastaveno</strong></td>
+<td>práce je zatím zastavena, nebo dokument nebylo možné digitalizovat; po otevření si přečtete proč</td>
+</tr>
+<tr>
+<td><strong>Čeká na zařazení</strong></td>
+<td>vše je v pořádku; čeká na zařazení do digitalizačního seznamu</td>
+</tr>
+<tr>
+<td><strong>Zařazeno</strong></td>
+<td>je v digitalizačním seznamu</td>
+</tr>
+<tr>
+<td><strong>Dostupné</strong></td>
+<td>je digitalizován; jakmile je zadán odkaz, otevřete ho tlačítkem <strong>Číst</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Pokud o stejný dokument požádal někdo před vámi, vaše žádost sleduje jeho práci a ukazuje její
+stav.</p>
+<p>Po otevření řádku uvidíte:
+- <strong>Stav</strong>, <strong>Podáno</strong> a <strong>Číst</strong> (odkaz, jakmile lze sken číst);
+- <strong>Proč jsem žádal(a)</strong> — váš důvod;
+- veřejné <strong>Vlastnosti</strong> dokumentu;
+- <strong>Co se stalo</strong> — dosavadní kroky: přijato, nepřijato, nedostupné, pozastaveno, digitalizováno,
+  dostupné ke čtení. Jména zaměstnanců ani interní poznámky se tu nikdy nezobrazují.</p>
+<p>Seznam zúžíte filtrem <strong>Stav</strong> a hledáním (<strong>Hledat v mých dokumentech…</strong>). Nad seznamem je
+připravený pohled <strong>Dostupné ke čtení</strong>: ukazuje každý váš dokument, jakmile ho můžete číst, a
+umí vás na něj upozornit (viz <a href="#14-ulozene-pohledy-a-oznameni">Uložené pohledy</a>). Další pohledy si
+můžete uložit sami.</p>
+<h3 id="stazeni-zadosti">Stažení žádosti<a class="headerlink" href="#stazeni-zadosti" title="Permanent link">&para;</a></h3>
+<p>Dokud je vaše žádost ve stavu <strong>Čeká na posouzení</strong>, můžete ji stáhnout:
+1. Otevřete ji a zvolte <strong>Stáhnout…</strong>.
+2. Potvrďte. (<strong>Ponechat</strong> dialog zavře bez stažení.)</p>
+<p>Žádost už nikdo nebude posuzovat. Žádosti ostatních o stejný dokument platí dál. Stažení je
+konečné: když požádáte znovu později, vznikne nová žádost.</p>
+<h2 id="5-cesta-dokumentu">5. Cesta dokumentu<a class="headerlink" href="#5-cesta-dokumentu" title="Permanent link">&para;</a></h2>
+<p>Takto prochází dokument VERA a kdo ho posouvá:</p>
+<ol>
+<li><strong>Návrh.</strong> Někdo dokument navrhne. VERA ověří katalogizační záznam, existující digitalizáty a
+   pravidla omezení. Pravidla nastavená správcem zařadí návrh do jedné či více <strong>správ žádostí</strong>;
+   kurátoři těchto správ ho uvidí v <strong>Žádostech</strong>.</li>
+<li><strong>Rozhodnutí.</strong> Kurátor návrh schválí do kategorie s prioritou, nebo ho zamítne. Jedno
+   rozhodnutí platí pro všechny, kdo o dokument žádali. O návrhu v navrženém projektu se rozhoduje
+   spolu s projektem.</li>
+<li><strong>Přijímá se.</strong> VERA přečte záznam z katalogu a spustí kontroly: validační pravidla nad
+   záznamem, pravidla omezení, registry.</li>
+<li><strong>Validace.</strong> Pokud kontroly najdou vadu (například chybějící počet stran), položka čeká ve
+   <strong>Validaci</strong>, dokud o ní kurátor nerozhodne nebo dokud se záznam neopraví.</li>
+<li><strong>Připraveno.</strong> Když nic nestojí v cestě, položka je v <strong>zásobníku</strong> připravených k zařazení.</li>
+<li><strong>V seznamu.</strong> Plánovač ji zařadí do digitalizačního seznamu. Do data zahájení seznamu je
+   <strong>Naplánováno</strong>, potom <strong>Probíhá</strong>.</li>
+<li><strong>Digitalizováno.</strong> Když je seznam označen jako hotový, jeho položky jsou digitalizované.</li>
+<li><strong>Zveřejněno.</strong> Kurátor přidá odkaz, kde lze sken číst (například v Krameriovi). Žadatelé
+   uvidí <strong>Dostupné</strong> a mohou dokument číst.</li>
+</ol>
+<p>Stránky pro zaměstnance ukazují podrobnější stav. Platí-li jich víc, zobrazí se první z této
+tabulky:</p>
+<table>
+<thead>
+<tr>
+<th>Stav</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Čeká na rozhodnutí</strong></td>
+<td>návrh, o kterém ještě nikdo nerozhodl</td>
+</tr>
+<tr>
+<td><strong>Přijímá se</strong></td>
+<td>schváleno; VERA čte záznam</td>
+</tr>
+<tr>
+<td><strong>Zamítnuto</strong>, <strong>Staženo</strong></td>
+<td>práce neprobíhá; poslední žádost byla zamítnuta nebo stažena</td>
+</tr>
+<tr>
+<td><strong>Pozastaveno</strong></td>
+<td>kurátor práci pozastavil</td>
+</tr>
+<tr>
+<td><strong>Nebylo možné digitalizovat</strong></td>
+<td>takto označeno v seznamu</td>
+</tr>
+<tr>
+<td><strong>Digitalizováno</strong>, <strong>Zveřejněno</strong></td>
+<td>naskenováno; zveřejněno, jakmile má odkaz</td>
+</tr>
+<tr>
+<td><strong>Zakázáno</strong></td>
+<td>pravidlo omezení digitalizaci nedovoluje</td>
+</tr>
+<tr>
+<td><strong>Zamítnuto při validaci</strong></td>
+<td>kurátor uznal vady záznamu za podstatné</td>
+</tr>
+<tr>
+<td><strong>Potřebuje validaci</strong></td>
+<td>záznam má vady, o kterých zatím nikdo nerozhodl</td>
+</tr>
+<tr>
+<td><strong>Ve frontě</strong>, <strong>Nepodařilo se přijmout</strong>, <strong>Připraveno</strong>, <strong>Naplánováno</strong>, <strong>Probíhá</strong></td>
+<td>průběh práce</td>
+</tr>
+</tbody>
+</table>
+<p>Vada nalezená až po naskenování průběh nevrací; ukáže se vedle stavu jako <em>potřebuje validaci</em>
+nebo <em>zamítnuto při validaci</em>.</p>
+<h2 id="6-digitalizace-schvalena-prace">6. Digitalizace: schválená práce<a class="headerlink" href="#6-digitalizace-schvalena-prace" title="Permanent link">&para;</a></h2>
+<p><em>Pro kurátory, digitalizační kurátory a správce.</em></p>
+<p><img alt="Stránka Digitalizace" src="../images/documents.png" />
+<em>Snímek: Digitalizace s filtry Stav, Rozhodnutí a Průběh, seznamem a panelem záznamu s kartami
+Existující digitalizáty, Vady a Historie.</em></p>
+<p>Stránka <strong>Digitalizace</strong> ukazuje schválenou práci: každý dokument s pokusem o digitalizaci, dokud
+není zveřejněn nebo pozastaven. Nerozhodnuté a zamítnuté žádosti jsou v <strong>Žádostech</strong>.</p>
+<p><strong>Filtry</strong> na liště: <strong>Stav</strong>, <strong>Rozhodnutí</strong>, <strong>Průběh</strong>. Pod <strong>Přidat filtr</strong>: Validace,
+Zakázáno, Pozastaveno, Kategorie, Projekt, Priorita, Existující digitalizát, Žadatel, Strany,
+Podáno a vlastnosti dokumentu. Seznam lze <strong>Seskupit podle dávky</strong> nebo <strong>Seskupit podle
+projektu</strong>.</p>
+<p>Panel záznamu ukazuje v tomto pořadí: kdo o dokument žádá; <strong>Existující digitalizáty</strong>; u
+aktuálního pokusu jeho <strong>Vady</strong>, příjem (<strong>Přijímá se</strong>), <strong>Digitalizaci</strong> (seznam, termíny a
+odkazy) a dřívější pokusy; <strong>Katalogový záznam</strong> (název, typ, signatura a počet stran, u každého
+odkud pochází, a <strong>Otevřít v katalogu ↗</strong>); <strong>Vlastnosti</strong>; <strong>Historii</strong>.</p>
+<p>Dvě věci se tu záměrně nedělají:
+- rozhodnutí o návrhu — použijte <strong>Rozhodnout v Žádostech</strong>;
+- rozhodnutí o vadě — použijte <strong>Vyřešit ve Validacích</strong>.</p>
+<h3 id="vyber-vice-dokumentu">Výběr více dokumentů<a class="headerlink" href="#vyber-vice-dokumentu" title="Permanent link">&para;</a></h3>
+<p>Tlačítkem <strong>Vybrat</strong> můžete zaškrtávat řádky, nebo <strong>Vybrat všech N</strong> odpovídajících filtru.
+Nabídka <strong>Akce</strong> pak podle vašich rolí nabízí:
+- <strong>Nový seznam z vybraných</strong> a <strong>Přidat do seznamu</strong>, kde seznam vyhledáte podle čísla nebo
+  názvu (digitalizační kurátoři, viz <a href="#13-digitalizacni-seznamy">Digitalizační seznamy</a>);
+- <strong>Zadat vlastnost</strong> (jen u vlastností, které smíte zadávat ručně);
+- <strong>Exportovat…</strong> (soubor, viz <a href="#export-a-predani-seznamu-skenovacimu-pracovisti">Export</a>).</p>
+<p><strong>Ukončit výběr</strong> výběr zruší.</p>
+<h2 id="7-rozhodovani-o-navrzich-zadosti">7. Rozhodování o návrzích (Žádosti)<a class="headerlink" href="#7-rozhodovani-o-navrzich-zadosti" title="Permanent link">&para;</a></h2>
+<p><em>Pro kurátory (v jejich správě žádostí), digitalizační kurátory a správce.</em></p>
+<p><img alt="Žádosti s kartou Rozhodnout" src="../images/requests-decide.png" />
+<em>Snímek: Žádosti seskupené podle dávky, jeden otevřený návrh s kartou Rozhodnout: Kategorie s
+návrhem, Priorita a tlačítka Schválit a Zamítnout.</em></p>
+<p><strong>Žádosti</strong> obsahují návrhy ve vašem dosahu: nejdřív ty, které čekají na rozhodnutí, potom
+zamítnuté a stažené. U každého řádku je vidět, ve kterých správách žádostí je. Schválená žádost
+přejde do <strong>Digitalizace</strong>.</p>
+<p>Užitečné filtry: <strong>Rozhodnutí</strong>, <strong>Správa žádostí</strong>, Druh dokumentu, Projekt, Existující
+digitalizát, Žadatel, Dávka, Žadatelé, <strong>Po schválení projektu</strong>. Seskupit lze podle <strong>dávky</strong>
+nebo <strong>žadatele</strong>.</p>
+<h3 id="schvaleni">Schválení<a class="headerlink" href="#schvaleni" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Otevřete návrh. Panel ukazuje kartu <strong>Rozhodnout</strong>, kdo žádá, <strong>Zařazeno do</strong> (správy a proč),
+   <strong>Existující digitalizáty</strong>, <strong>Katalogový záznam</strong>, <strong>Vlastnosti</strong> a <strong>Historii</strong>.</li>
+<li>Zvolte <strong>Kategorii</strong>. Musí to být kategorie bez podkategorií. Má-li VERA návrh, ukáže ho jako
+   <strong>Navrženo</strong>; tlačítkem <strong>Použít</strong> ho převezmete.</li>
+<li>Zvolte <strong>Prioritu</strong>: Naléhavá, Vysoká, Běžná nebo Nízká.</li>
+<li>Stiskněte <strong>Schválit</strong>.</li>
+</ol>
+<p>Schválí se všichni, kdo o dokument žádali, a dokument přejde do <strong>Digitalizace</strong>. Schválit můžete
+do kterékoli kategorie, i mimo vlastní správu kategorií; o dokument se pak postarají její
+kurátoři.</p>
+<p><strong>Dokud kontroly běží</strong> (<em>Kontroly ještě běží</em>), návrh schválit nelze: počkejte, až kontroly
+odpoví. Zamítnout ho lze kdykoli.</p>
+<p><strong>Existující digitalizát.</strong> Pokud dokument už některý registr má (například <em>Kramerius ho už
+má</em>), schválení znamená skenovat znovu. Tlačítko se změní na <strong>Schválit k přeskenování</strong> a musíte
+vyplnit <strong>Proč skenovat znovu</strong> (například <em>existující sken má 150 dpi v odstínech šedi</em>).</p>
+<h3 id="zamitnuti">Zamítnutí<a class="headerlink" href="#zamitnuti" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Stiskněte <strong>Zamítnout</strong>.</li>
+<li>Vyplňte <strong>Co se dozvědí</strong>: o dokumentu, nikdy o něčích pohnutkách. Přečte si to každý žadatel.</li>
+<li>Případně doplňte <strong>Interní poznámku</strong>, kterou čtou jen zaměstnanci.</li>
+<li>Potvrďte.</li>
+</ol>
+<p>Rozhodnutí je konečné. Požádá-li někdo později znovu, vznikne nová žádost.</p>
+<h3 id="schvaleni-cele-davky">Schválení celé dávky<a class="headerlink" href="#schvaleni-cele-davky" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Zvolte <strong>Seskupit podle dávky</strong>.</li>
+<li>V záhlaví dávky stiskněte <strong>Schválit N…</strong>.</li>
+<li>Zvolte jednu kategorii a prioritu <strong>pro všech N</strong>; odškrtněte položky, o kterých chcete
+   rozhodnout zvlášť.</li>
+<li>Stiskněte <strong>Schválit</strong>.</li>
+</ol>
+<p>Přeskenování a položky, které se ještě kontrolují, se hromadně nikdy neschvalují; vynechají se,
+spočítají a čekají na vás v Žádostech. Hromadné zamítnutí neexistuje: zamítnutí nese důvod, který
+čte každý žadatel.</p>
+<h3 id="navrhy-z-projektu">Návrhy z projektů<a class="headerlink" href="#navrhy-z-projektu" title="Permanent link">&para;</a></h3>
+<ul>
+<li>V <strong>navrženém</strong> projektu jsou návrhy označené <em>schválením projektu se schválí i ona</em>. O
+  jednotlivém návrhu můžete rozhodnout i dřív, než se rozhodne o projektu.</li>
+<li>Když je projekt <strong>schválen</strong>, jeho čekající návrhy zůstanou v Žádostech s označením <strong>po
+  schválení projektu</strong> a s předvyplněnou prioritou projektu. Zvolíte jen kategorii a schválíte.</li>
+</ul>
+<h3 id="navrh-mimo-vasi-spravu">Návrh mimo vaši správu<a class="headerlink" href="#navrh-mimo-vasi-spravu" title="Permanent link">&para;</a></h3>
+<p>Otevřete-li odkaz na návrh v jiné správě žádostí, VERA řekne, že není ve vašem dosahu, a
+rozhodnutí nenabídne. Rozhodují o něm jeho kurátoři.</p>
+<h2 id="8-validace-kontroly-katalogizacnich-zaznamu">8. Validace: kontroly katalogizačních záznamů<a class="headerlink" href="#8-validace-kontroly-katalogizacnich-zaznamu" title="Permanent link">&para;</a></h2>
+<p><em>Pro kurátory (v jejich správě kategorií), digitalizační kurátory a správce.</em></p>
+<p><img alt="Validace seskupené podle vady" src="../images/validations.png" />
+<em>Snímek: Validace seskupené podle vady, jedna otevřená položka s kartou Vady (Nevyřešené,
+Zamítnuté, Přijaté), Znovu zkontrolovat a Zadat počet stran….</em></p>
+<p>Po schválení spustí VERA nad každým katalogizačním záznamem <strong>validační pravidla</strong>: je uveden
+počet stran, jsou vyplněna povinná pole a podobně. Pravidlo, které najde problém, zaznamená
+<strong>vadu</strong> a položka čeká ve <strong>Validaci</strong> (<em>Potřebuje validaci</em>). Stránka ukazuje také položky,
+které zakazuje pravidlo <strong>omezení</strong>.</p>
+<p>VERA katalogizační záznamy neupravuje. Vada se opravuje <strong>v katalogu</strong>; VERA pak záznam přečte
+znovu. Jediný údaj, který zadáváte přímo ve VERA, je počet stran, který jste sami spočítali.</p>
+<p>Filtry: <strong>Validace</strong>, <strong>Kategorie</strong>, Zakázáno, Vada, Priorita, Projekt, Čeká od. Seskupit lze
+podle <strong>kategorie</strong> nebo podle <strong>vady</strong>.</p>
+<h3 id="co-muzete-s-vadou-udelat">Co můžete s vadou udělat<a class="headerlink" href="#co-muzete-s-vadou-udelat" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situace</th>
+<th>Co udělat</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Záznam je chybný a lze ho opravit</td>
+<td>Opravte ho v katalogu (<strong>Otevřít v katalogu ↗</strong>) a stiskněte <strong>Znovu zkontrolovat</strong>. Vada, kterou kontrola už nenajde, žádné rozhodnutí nepotřebuje</td>
+</tr>
+<tr>
+<td>Chybí počet stran</td>
+<td><strong>Zadat počet stran…</strong>, vyplňte <strong>Spočítané strany</strong> a stiskněte <strong>Uložit a znovu zkontrolovat</strong></td>
+</tr>
+<tr>
+<td>Vada nevadí skenování</td>
+<td><strong>Přijmout</strong>: zaškrtněte <strong>Co přijmout</strong>, případně doplňte <strong>Poznámku</strong> (<em>proč je to přijatelné</em>)</td>
+</tr>
+<tr>
+<td>Vada je vážná a takto se skenovat nemá</td>
+<td><strong>Zamítnout…</strong>: zaškrtněte <strong>Které jsou podstatné</strong>, vyplňte <strong>Co se dozvědí</strong> (čtou to žadatelé) a případně <strong>Interní poznámku</strong></td>
+</tr>
+<tr>
+<td>Přijali jste omylem</td>
+<td><strong>Odvolat</strong> vrátí položku zpět do validace</td>
+</tr>
+</tbody>
+</table>
+<p>Když jsou přijaty všechny současné vady, položka je Připravena. Zamítnutí platí, dokud vada
+nezmizí: opravte záznam v katalogu, stiskněte <strong>Znovu zkontrolovat</strong> a zamítnutí samo pomine.</p>
+<p>Jednou přijatá vada zůstává přijatá, i když ji pozdější kontroly najdou znovu. Nové rozhodnutí
+potřebuje jen nová vada.</p>
+<h3 id="zakazane-polozky">Zakázané položky<a class="headerlink" href="#zakazane-polozky" title="Permanent link">&para;</a></h3>
+<p>Omezení stanoví pravidlo, nikdy člověk (například autorskoprávní pravidlo). O zakázané položce
+rozhodovat nemůžete. Pokud si myslíte, že pravidlo na položku nesedí:
+- stiskněte <strong>Požádat o zrušení omezení…</strong> a napište těm, kdo smějí omezení zrušit (správcům);
+- když opakovaná kontrola omezení už nenajde, zmizí samo.</p>
+<p>Žadatelé vidí <em>Nedostupné</em>.</p>
+<p>V nabídce <strong>Další</strong> u položky najdete také <strong>Přeřadit — kategorie, priorita…</strong> a <strong>Pozastavit…</strong>
+(viz další kapitola).</p>
+<h2 id="9-pece-o-polozky-ve-vasi-sprave">9. Péče o položky ve vaší správě<a class="headerlink" href="#9-pece-o-polozky-ve-vasi-sprave" title="Permanent link">&para;</a></h2>
+<p><em>Pro kurátory (v jejich správě kategorií), digitalizační kurátory a správce. Tyto akce jsou na
+stránce <strong>Digitalizace</strong> v panelu záznamu, většinou pod <strong>Další</strong>.</em></p>
+<h3 id="prerazeni">Přeřazení<a class="headerlink" href="#prerazeni" title="Permanent link">&para;</a></h3>
+<p><strong>Přeřadit — kategorie, priorita…</strong> změní kategorii a prioritu aktuálního pokusu o digitalizaci,
+dokud není naskenován. Přeřadíte-li ho do kategorie mimo vaši správu, předá se: zmizí z vašich
+front, převezme ho ten, kdo danou kategorii spravuje, a vrátit ho nemůžete.</p>
+<h3 id="pozastaveni-a-obnoveni">Pozastavení a obnovení<a class="headerlink" href="#pozastaveni-a-obnoveni" title="Permanent link">&para;</a></h3>
+<p><strong>Pozastavit…</strong> zastaví položku tam, kde je:
+1. Vyplňte <strong>Důvod</strong> (čte ho každý žadatel, například <em>Odloženo — zařadí se příští čtvrtletí</em>) a
+   případně <strong>Interní poznámku</strong>.
+2. Potvrďte tlačítkem <strong>Pozastavit</strong>.</p>
+<p>Pokud je položka v seznamu, vypadne z něj. Žadatelé uvidí <em>Pozastaveno</em>. Už naskenovanou položku
+pozastavit nelze.</p>
+<p><strong>Obnovit…</strong> pozastavení zruší. Položka se vrátí do zásobníku, ne do svého dřívějšího seznamu, a
+bude Připravena, jakmile jí nic jiného nebrání.</p>
+<h3 id="zverejneni-pridani-odkazu">Zveřejnění: přidání odkazu<a class="headerlink" href="#zverejneni-pridani-odkazu" title="Permanent link">&para;</a></h3>
+<p>Když je položka Digitalizována, přidejte, kde ji lze číst:
+1. <strong>Přidat odkaz…</strong> (pod <strong>Další</strong>).
+2. Zadejte adresu skenu nebo jeho PID (například <code>uuid:…</code>).
+3. Stiskněte <strong>Uložit</strong>.</p>
+<p>První odkaz položku <strong>zveřejní</strong> a žadatelé uvidí <em>Dostupné</em>. Položka může mít víc odkazů; první
+je <strong>hlavní</strong>. U každého odkazu můžete zvolit <strong>Nahradit odkaz…</strong>, <strong>Nastavit jako hlavní</strong> nebo
+<strong>Odebrat odkaz…</strong> (poslední odkaz odebrat nelze; nahraďte ho).</p>
+<h3 id="opakovana-kontrola-a-zmena-zaznamu">Opakovaná kontrola a změna záznamu<a class="headerlink" href="#opakovana-kontrola-a-zmena-zaznamu" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Znovu zkontrolovat</strong> (ve <strong>Validaci</strong>) přečte katalogizační záznam znovu a spustí všechny
+  kontroly. Použijte ho po opravě záznamu v katalogu. Hromadné <strong>Znovu zkontrolovat…</strong> na stránce
+  <strong>Digitalizace</strong> otevře potvrzovací dialog. Potvrďte tlačítkem <strong>Spustit kontrolu</strong>; VERA spustí běh a otevře ho.
+  V něm zvolte <strong>Stáhnout položky</strong>; záložka <strong>Chyby · N</strong> i soubor obsahují všechny položky a chyby běhu, nejen šest
+  položek zobrazených v panelu.</li>
+<li>Pokud katalog záznam nahradil jiným, dokument ukazuje <em>V katalogu nahrazeno</em> nebo <em>V katalogu
+  už není</em>. <strong>Změnit záznam…</strong> připojí dokument ke správnému záznamu podle ID v katalogu; jeho
+  žádosti i historie zůstanou.</li>
+</ul>
+<h3 id="polozky-ktere-se-nepodarilo-prijmout">Položky, které se nepodařilo přijmout<a class="headerlink" href="#polozky-ktere-se-nepodarilo-prijmout" title="Permanent link">&para;</a></h3>
+<p>Pokud se čtení položky z katalogu nezdařilo (<em>Nepodařilo se přijmout</em>), seskupte Digitalizaci
+<strong>podle dávky</strong> a u dávky stiskněte <strong>Zopakovat neúspěšné</strong>.</p>
+<h2 id="10-kategorie-a-sprava">10. Kategorie a správa<a class="headerlink" href="#10-kategorie-a-sprava" title="Permanent link">&para;</a></h2>
+<p><em>Pro kurátory, digitalizační kurátory a správce.</em></p>
+<p><img alt="Strom kategorií" src="../images/categories.png" />
+<em>Snímek: strom Kategorie s vybraným listem, jeho čísly, Dokumenty zde a správou, s akcemi
++ Podkategorie, Rozčlenit…, Upravit…, Přidělit správu….</em></p>
+<p>Kategorie jsou <strong>linie práce</strong> uspořádané do jednoho stromu. Dokumenty se vždy zařazují do
+<strong>listu</strong>, tedy kategorie bez podkategorií. Kategorie určuje také <strong>správu</strong>: kdo spravuje
+kategorii, stará se o vše pod ní.</p>
+<p>Strom začíná položkou <strong>Všechny kategorie</strong>. Volba <strong>Zobrazit</strong> určuje, jaké číslo se u každé
+kategorie ukazuje (dokumenty, strany, připraveno, podíl v rozložení…). Po výběru kategorie
+uvidíte její čísla, podíly jejích podkategorií ve zvoleném rozložení, <strong>Dokumenty zde</strong> (u
+listu) a správu. <strong>Vyžaduje pozornost</strong> ukazuje sady podílů, které nedávají dohromady 100, a
+větve, které nikdo nespravuje.</p>
+<p>Strom můžete měnit jen uvnitř své správy; nejvyšší úroveň mění jen správce.</p>
+<table>
+<thead>
+<tr>
+<th>Akce</th>
+<th>Co dělá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>+ Podkategorie</strong></td>
+<td>nová kategorie pod vybranou. U listu, který už obsahuje dokumenty, se nenabízí: rozčleňte ho</td>
+</tr>
+<tr>
+<td><strong>Rozčlenit…</strong></td>
+<td>rozdělí list s dokumenty: vytvoří jeho první podkategorii a přesune do ní všechny dokumenty (každý přesun se zapíše); podkategorie převezme celý podíl listu</td>
+</tr>
+<tr>
+<td><strong>Upravit…</strong></td>
+<td>přejmenuje nebo přesune kategorii; přesouvá se se vším pod ní a na novém místě začíná bez podílu</td>
+</tr>
+<tr>
+<td><strong>Smazat…</strong></td>
+<td>jen prázdný list: bez podkategorií, bez dokumentů a bez záměru, který by se na něj zaměřoval</td>
+</tr>
+<tr>
+<td><strong>Přidělit správu…</strong></td>
+<td>vyberte lidi (<strong>Přidat člověka…</strong>) a skupiny (<strong>Přidat skupinu…</strong>), kteří se o kategorii starají, a stiskněte <strong>Uložit správu</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Nová nebo přesunutá kategorie nemá v žádném rozložení <strong>podíl</strong>, dokud jí ho plánovač nedá; do té
+doby je její sada označena ve Vyžaduje pozornost.</p>
+<h2 id="11-projekty">11. Projekty<a class="headerlink" href="#11-projekty" title="Permanent link">&para;</a></h2>
+<p><em>Stránku Projekty otevřou projektoví pracovníci, kurátoři, digitalizační kurátoři a správci. Do
+projektu může navrhovat každý jeho člen.</em></p>
+<p><img alt="Stránka projektu" src="../images/project-page.png" />
+<em>Snímek: stránka projektu s kartami Oproti cíli, O projektu, Členové, Návrhy, Seznamy a Co
+financoval a s akcemi Schválit…, Zamítnout…, Upravit.</em></p>
+<p><strong>Projekt</strong> jsou peníze a termín: například grant na digitalizaci regionálních periodik. Členové
+do něj navrhují dokumenty a kurátor rozhoduje, zda bude projekt pokračovat.</p>
+<p>Stránka <strong>Projekty</strong> ukazuje probíhající a nadcházející projekty jako karty, skončené a zamítnuté
+v tabulkách. Filtry: Rozhodnutí, Období, Tempo, Termíny projektu, Uplynulý čas, Dodáno.</p>
+<h3 id="zalozeni-projektu">Založení projektu<a class="headerlink" href="#zalozeni-projektu" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na stránce <strong>Projekty</strong> stiskněte <strong>Nový projekt</strong>.</li>
+<li>Vyplňte <strong>Název</strong>, <strong>Popis</strong> (k čemu je), <strong>Začíná</strong> a <strong>Končí</strong> (obojí povinné) a případně
+   <strong>Cílový počet stran</strong>.</li>
+<li>Stiskněte <strong>Navrhnout projekt</strong>.</li>
+</ol>
+<p>Projekt je <strong>navržený</strong> a vy jste jeho <strong>vedoucím</strong> a jediným členem.</p>
+<h3 id="clenove">Členové<a class="headerlink" href="#clenove" title="Permanent link">&para;</a></h3>
+<p>Na stránce projektu v kartě <strong>Členové</strong> stiskněte <strong>Upravit</strong>:
+- zvolte <strong>Vedoucího</strong> (upravuje projekt i jeho členy; vždy je členem);
+- <strong>Přidat člověka…</strong> nebo <strong>Přidat skupinu…</strong> (každý ve skupině je členem, dokud v ní je);
+- <strong>Uložit členy</strong>.</p>
+<p>Členové mohou do projektu navrhovat, dokud je navržený nebo schválený. Když člena odeberete, co
+navrhl, v projektu zůstane. Člen bez role Projektový pracovník může do projektu navrhovat a vidět
+jeho dokumenty v Mých dokumentech, ale stránku projektu otevřít nemůže.</p>
+<h3 id="rozhodnuti-o-projektu">Rozhodnutí o projektu<a class="headerlink" href="#rozhodnuti-o-projektu" title="Permanent link">&para;</a></h3>
+<p><em>Pro kurátory, digitalizační kurátory a správce.</em></p>
+<ul>
+<li><strong>Schválit…</strong> nejdřív ukáže, co schválí a co přeskočí, a pak se zeptá na <strong>Prioritu</strong> (nastaví
+  se jednou provždy). Čekající návrhy projektu zůstanou v Žádostech s označením <em>po schválení
+  projektu</em> a kurátor každý zařadí do kategorie. O návrzích s existujícím digitalizátem se
+  rozhoduje jednotlivě jako o přeskenování.</li>
+<li><strong>Zamítnout…</strong> vyžaduje <strong>Důvod</strong>, který čte každý člen. Čekající návrhy projektu se zamítnou
+  s tímto důvodem. Zamítnutí je konečné; chcete-li to zkusit znovu, založte nový projekt.</li>
+</ul>
+<h3 id="po-schvaleni">Po schválení<a class="headerlink" href="#po-schvaleni" title="Permanent link">&para;</a></h3>
+<p>Vedoucí může dál <strong>Upravit</strong> termíny a cíl (grant lze prodloužit); rozhodnutí a priorita zůstávají.
+<strong>Smazat…</strong> lze projekt jen tehdy, když do něj zatím nikdo nic nenavrhl.</p>
+<p>Stránka projektu ukazuje jeho postup <strong>Oproti cíli</strong> (podle plánu, nebo ve skluzu), jeho
+<strong>Návrhy</strong>, <strong>Seznamy</strong>, ve kterých jsou jeho položky, a <strong>Co financoval</strong>. <strong>Napsat
+vedoucímu…</strong> otevře zprávu jeho vedoucímu.</p>
+<h2 id="12-zamery-a-rozlozeni-kategorii">12. Záměry a rozložení kategorií<a class="headerlink" href="#12-zamery-a-rozlozeni-kategorii" title="Permanent link">&para;</a></h2>
+<p><em>Plánují tu digitalizační kurátoři a správci; projektoví pracovníci vidí záměry svých projektů.</em></p>
+<p><img alt="Tabule Záměry" src="../images/intentions.png" />
+<em>Snímek: tabule Záměry se sloupci Cíle, Výstup a Opakování a karta s čísly Naplánováno, Dodáno a
+hodnocením tempa.</em></p>
+<p><strong>Záměr</strong> říká, co chce knihovna v určitém období digitalizovat: rozsah (která práce, které
+kategorie) a případně cílový počet stran a <strong>rozložení</strong> (poměry mezi kategoriemi). K záměru se
+nic nepřipojuje: započítá se do něj každá položka, která odpovídá jeho rozsahu.</p>
+<p>Každý záměr ukazuje tři čísla ve stranách:</p>
+<table>
+<thead>
+<tr>
+<th>Číslo</th>
+<th>Co počítá</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Naplánováno</strong></td>
+<td>položky v rozsahu na seznamu, který začíná v období záměru</td>
+</tr>
+<tr>
+<td><strong>Dodáno</strong></td>
+<td>naplánované položky digitalizované v tomto období</td>
+</tr>
+<tr>
+<td><strong>Výstup</strong></td>
+<td>všechny položky v rozsahu digitalizované v tomto období</td>
+</tr>
+</tbody>
+</table>
+<p>S cílem karta ukazuje během období <strong>Podle plánu</strong> nebo <strong>Ve skluzu</strong>, <strong>Plně naplánováno</strong>,
+když seznamy už cíl pokrývají, a na konci <strong>Cíl splněn</strong> nebo <em>Skončil — chybí N s.</em> Záměr
+<strong>Celkem</strong> počítá vše, bez cíle a bez konce; nelze ho archivovat ani smazat. Každý projekt má
+vlastní záměr, který se ukáže, jakmile se o projektu rozhodne.</p>
+<h3 id="vytvoreni-zameru">Vytvoření záměru<a class="headerlink" href="#vytvoreni-zameru" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na stránce <strong>Záměry</strong> stiskněte <strong>Nový záměr</strong>.</li>
+<li>Vyplňte název a popis, jakou práci počítá (<strong>Veškerá práce — s projektem i bez</strong>, <strong>Bez
+   projektu</strong>, nebo jeden projekt), <strong>Kategorie</strong> (celý strom nebo jeden podstrom), případné
+   podmínky na vlastnosti dokumentů, <strong>Počítá od</strong> (po vytvoření pevné), <strong>Končí</strong> (prázdné: bez
+   konce), <strong>Cílový počet stran</strong> a <strong>Rozložení</strong> (hlavní, snímek, nebo <strong>Bez rozložení — počítat
+   jen výstup</strong>).</li>
+<li>Stiskněte <strong>Vytvořit záměr</strong>.</li>
+</ol>
+<p>Chcete-li později počítat od jiného dne, vytvořte z něj nový záměr (<strong>Počítat od jiného data —
+vytvořit z tohoto nový záměr</strong>). <strong>Archivovat</strong> uchová záměr přesně tak, jak byl, jen pro čtení.
+<strong>Smazat…</strong> ho odstraní; seznamy podle něj vygenerované si jeho název ponechají.</p>
+<p>Ve sloupci <strong>Opakování</strong> jsou opakování: správce může nastavit (<strong>Nové opakování</strong>), aby se každý
+týden, měsíc nebo čtvrtletí automaticky vytvořil nový záměr.</p>
+<h3 id="generovani-ze-zameru">Generování ze záměru<a class="headerlink" href="#generovani-ze-zameru" title="Permanent link">&para;</a></h3>
+<p>U záměru ve skluzu otevře <strong>Vygenerovat dohnání — N s.</strong> generování seznamu s počtem stran, který
+je k dohnání potřeba. Karta nabízí také <strong>Vygenerovat seznam</strong> a <strong>Vygenerovat vyrovnávací
+seznam…</strong>. Viz <a href="#vygenerovani-navrhu">Vygenerování návrhu</a>.</p>
+<h3 id="rozlozeni-kategorii">Rozložení kategorií<a class="headerlink" href="#rozlozeni-kategorii" title="Permanent link">&para;</a></h3>
+<p>Stránka <strong>Rozložení kategorií</strong> obsahuje rozložení: procenta pro každou sadu sourozeneckých
+kategorií. Každé uložení vytvoří novou revizi; revizi lze pojmenovat jako snímek. Jedno aktivní
+rozložení je <strong>Hlavní</strong> a nabízí se všude, kde je rozložení potřeba. Sada dává dohromady nejvýše
+100 %; zbytek je <em>nepřiděleno</em> a je označen; 0 % znamená záměrně vyloučeno. Strom Kategorie umí
+přepínačem zobrazit kterékoli rozložení.</p>
+<h2 id="13-digitalizacni-seznamy">13. Digitalizační seznamy<a class="headerlink" href="#13-digitalizacni-seznamy" title="Permanent link">&para;</a></h2>
+<p><em>Pro digitalizační kurátory a správce.</em></p>
+<p><img alt="Digitalizační seznamy s otevřeným seznamem" src="../images/lists.png" />
+<em>Snímek: Digitalizační seznamy s označeným seznamem po termínu, jeden otevřený seznam s čísly,
+Na tomto seznamu, Započítává se do a akcemi Upravit, Zahájit hned…, Označit jako hotový…,
+Exportovat….</em></p>
+<p><strong>Digitalizační seznam</strong> je to, co skenovací pracoviště v určitém období zpracuje. Každý seznam
+má číslo (například <strong>L-2026-014</strong>), název, termíny a položky.</p>
+<table>
+<thead>
+<tr>
+<th>Stav seznamu</th>
+<th>Význam</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Naplánovaný</strong></td>
+<td>datum zahájení je teprve před ním; jeho položky jsou <em>Naplánováno</em></td>
+</tr>
+<tr>
+<td><strong>Probíhá</strong></td>
+<td>od data zahájení; jeho položky jsou <em>Probíhá</em>. Ten den nikdo nemusí nic dělat</td>
+</tr>
+<tr>
+<td><strong>Hotový</strong></td>
+<td>označen jako hotový; jeho položky jsou digitalizované a seznam je historie</td>
+</tr>
+</tbody>
+</table>
+<p>Seznamy jsou seřazené tak, že nahoře jsou otevřené (naplánované a probíhající), nejnovější
+první, pod nimi hotové. Pohled <strong>Aktuální</strong> ukazuje jen naplánované a probíhající. Nové položky se počítají od chvíle,
+kdy jste pohled naposledy otevřeli; otevření je označí jako přečtené. Filtry:
+<strong>Stav</strong>, <strong>Vyžaduje pozornost</strong> (Po termínu, Blokované položky, Prázdný, Pozdě nalezený
+digitalizát, Potřebuje validaci), Běhy. Stránka ukazuje také, kolik položek je <strong>připraveno k
+zařazení</strong>.</p>
+<h3 id="zasobnik">Zásobník<a class="headerlink" href="#zasobnik" title="Permanent link">&para;</a></h3>
+<p>Do seznamu lze zařadit jen položky ze <strong>zásobníku</strong>: připravené, v žádném jiném seznamu a bez
+čehokoli, co by jim bránilo. Položka, která je ještě ve validaci, se do zásobníku dostane, až ji
+validace pustí. Položka nikdy není ve dvou seznamech najednou.</p>
+<h3 id="sestaveni-seznamu">Sestavení seznamu<a class="headerlink" href="#sestaveni-seznamu" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Na stránce <strong>Digitalizační seznamy</strong> stiskněte <strong>Nový seznam</strong>.</li>
+<li>Vyplňte <strong>Název</strong> (například <em>Periodika, říjen</em>), <strong>Kdy začíná</strong> (<strong>Začíná hned</strong> nebo datum),
+   kdy <strong>končí</strong> a případně <strong>Cílový počet stran</strong>.</li>
+<li>Vlevo <strong>Připraveno k zařazení</strong> ukazuje zásobník. Hledejte v něm, zužte ho podle kategorie nebo
+   vlastností dokumentů (například formát A4), vyberte položky a stiskněte <strong>Přidat</strong>.</li>
+<li>Vpravo <strong>Na tomto seznamu</strong> jsou členové; nechtěné odeberete tlačítkem <strong>Odebrat</strong>.</li>
+<li><strong>Započítává se do</strong> ukazuje, do kterých záměrů se seznam započítá; odvozuje se z jeho položek
+   a data zahájení.</li>
+<li>Stiskněte <strong>Uložit</strong>.</li>
+</ol>
+<p>Pokud mezitím některou z vašich položek zařadil do seznamu někdo jiný, uložení se u ní odmítne:
+v zásobníku už není.</p>
+<p><strong>Z Digitalizace:</strong> vyfiltrujte stránku Digitalizace, <strong>Vyberte</strong> řádky a v <strong>Akcích</strong> zvolte
+<strong>Nový seznam z vybraných</strong> nebo <strong>Přidat do seznamu</strong>. VERA řekne, kolik jich může zařadit (<em>7
+z 10</em>) a proč ne ostatní (<em>Není Připraveno</em>, <em>V jiném seznamu</em>, <em>Zastaveno kontrolou</em>, <em>Již v
+tomto seznamu</em>). Editor se pak otevře se zásobníkem vyfiltrovaným jako Digitalizace.</p>
+<p>Digitalizační kurátor může mít v jednom seznamu nejvýše 500 položek.</p>
+<h3 id="vygenerovani-navrhu">Vygenerování návrhu<a class="headerlink" href="#vygenerovani-navrhu" title="Permanent link">&para;</a></h3>
+<p>Čerstvá instalace dodává implementaci <em>PriorityThenMix</em>, ale nemá její instanci. Až správce vytvoří
+a zapne instanci generátoru seznamů, editor nabídne <strong>Vygenerovat…</strong>:
+1. Zvolte generátor (<strong>Pomocí</strong>), záměr, kterým se <strong>Řídit</strong> (výchozí je Celkem), požadované
+   <strong>Strany</strong> a případně <strong>Kategorie</strong> nejvyšší úrovně, kterých se držet.
+2. Stiskněte <strong>Vygenerovat návrh</strong>. Výběry se objeví označené jako vygenerované: nejdřív nejvyšší
+   priorita, potom nejstarší žádost, tak aby se naplnil podíl každé kategorie v rozložení.
+   Kategorie, které se nedostává, je ohlášena i s důvodem.
+3. <strong>Použít tento návrh</strong>, pak ho ručně upravte a uložte. Dokud seznam neuložíte, nic se
+   neukládá.</p>
+<p>Bez generátoru se seznamy sestavují ručně.</p>
+<h3 id="prubeh-seznamu">Průběh seznamu<a class="headerlink" href="#prubeh-seznamu" title="Permanent link">&para;</a></h3>
+<p>V panelu seznamu:
+- <strong>Zahájit hned…</strong> zahájí naplánovaný seznam ještě dnes.
+- <strong>Upravit</strong> otevře editor (termíny, název, položky), dokud seznam není hotový.
+- Položka označená <em>⚠ Blokováno od zařazení</em> byla po zařazení zastavena kontrolou (zakázáno,
+  potřebuje validaci, zamítnuto při validaci). Zůstává v seznamu, dokud ji v editoru neodeberete;
+  pak se vrátí do fronty, dokud se problém nevyřeší.
+- Položka, kterou skenovací pracoviště naskenovat nemohlo: otevřete její nabídku <strong>⋯</strong> a zvolte
+  <strong>Nebylo možné digitalizovat…</strong> se <strong>Zprávou</strong>, kterou čte každý žadatel (například <em>Vazba je
+  příliš těsná na bezpečné otevření; předáno do konzervace</em>). Položka zůstane v seznamu, označená,
+  a označení seznamu jako hotového ji nepřesune.
+- <strong>Pozastavit…</strong> u položky ji ze seznamu odebere a pozastaví (viz
+  <a href="#pozastaveni-a-obnoveni">Pozastavení</a>).
+- <strong>Napsat autorovi seznamu…</strong> (u položky v Digitalizaci) otevře zprávu tomu, kdo seznam
+  sestavil.</p>
+<h3 id="oznaceni-seznamu-jako-hotoveho">Označení seznamu jako hotového<a class="headerlink" href="#oznaceni-seznamu-jako-hotoveho" title="Permanent link">&para;</a></h3>
+<p>Seznam po datu konce, který není označen jako hotový, je <strong>po termínu</strong>. Když skenovací
+pracoviště skončí:
+1. Nejdřív označte položky, které nebylo možné digitalizovat.
+2. Stiskněte <strong>Označit jako hotový…</strong>. VERA ukáže, co se stane: kolik položek přejde do
+   Digitalizováno, kolik zůstane pozastaveno a co je blokováno.
+3. Potvrďte.</p>
+<p>Všechny otevřené položky seznamu se ten den stanou <strong>digitalizovanými</strong>. Hotovo je konečné:
+seznam zůstane jako historie a nelze ho smazat.</p>
+<h3 id="smazani-seznamu">Smazání seznamu<a class="headerlink" href="#smazani-seznamu" title="Permanent link">&para;</a></h3>
+<p><strong>Smazat…</strong> odstraní seznam, který není hotový; důvod se nežádá. Jeho položky se vrátí do
+zásobníku (nebo do fronty, pokud jim teď něco brání) a každá si v historii ponechá číslo seznamu.</p>
+<h3 id="export-a-predani-seznamu-skenovacimu-pracovisti">Export a předání seznamu skenovacímu pracovišti<a class="headerlink" href="#export-a-predani-seznamu-skenovacimu-pracovisti" title="Permanent link">&para;</a></h3>
+<p>U seznamu nabízí <strong>Exportovat…</strong> exportní profily, například <strong>Pro skenování</strong> (CSV: signatura, čárový kód, název,
+svazek a strany, seřazené podle signatury) a <strong>Přehled</strong> (XLSX). Export běží jako
+úloha: sledujte ho pod <strong>Běžící úlohy</strong> dole v bočním panelu nebo na stránce <strong>Moje úlohy</strong> (správce:
+<strong>Úlohy</strong>). Když
+doběhne, přijde vám oznámení (pohled <strong>Moje dokončené úlohy</strong>) a soubor stáhnete jedním kliknutím
+z oznámení nebo z <strong>Výsledných souborů</strong> daného běhu. Stejně lze exportovat Žádosti, Validace a
+Úlohy podle filtru a vybrané řádky v Digitalizaci, vždy v rámci limitu řádků vaší role. Čtenáři
+exportovat nemohou.</p>
+<p>Seznam může skenovacímu pracovišti dorazit i sám: správce může nastavit hook, který při zahájení
+seznamu pošle jeho export (například CSV <em>Pro skenování</em>) e-mailem nebo jinou cestou (viz
+příručka správce, <em>Hooky</em>).</p>
+<h2 id="14-ulozene-pohledy-a-oznameni">14. Uložené pohledy a oznámení<a class="headerlink" href="#14-ulozene-pohledy-a-oznameni" title="Permanent link">&para;</a></h2>
+<p><strong>Uložený pohled</strong> je uložený filtr na jedné stránce. Ukazuje všechny záznamy, které mu právě
+odpovídají, a říká vám, co je v něm <strong>nového</strong> od chvíle, kdy jste ho naposledy otevřeli.</p>
+<h3 id="ulozeni-pohledu">Uložení pohledu<a class="headerlink" href="#ulozeni-pohledu" title="Permanent link">&para;</a></h3>
+<p><img alt="Uložení pohledu" src="../images/watchlist-save.png" />
+<em>Snímek: otevřená záložka Aktuální hledání s nabídkou Uložit tento filtr jako pohled, polem pro
+název a tlačítkem Uložit pohled.</em></p>
+<ol>
+<li>Nastavte na stránce požadované filtry (například <strong>Stav: Zařazeno</strong> v Mých dokumentech).</li>
+<li>Nad seznamem se objeví záložka <strong>Aktuální hledání</strong>. Otevřete ji.</li>
+<li>V části <strong>Uložit tento filtr jako pohled</strong> napište <strong>Název pohledu</strong> a stiskněte <strong>Uložit
+   pohled</strong>.</li>
+</ol>
+<p>Pohled se objeví jako záložka nad seznamem vedle záložky <strong>Vše</strong>. Chcete-li ho později změnit,
+otevřete jeho záložku: <strong>Aktualizovat pohled</strong> uloží nový filtr, <strong>Uložit nový pohled</strong> vytvoří
+další.</p>
+<p>Kromě vlastních (osobních) pohledů sdílí správce <strong>systémové pohledy</strong> se skupinami nebo rolemi.
+I ty vidíte jako záložky. <strong>Uložit osobní kopii</strong> z nich vytvoří vaši vlastní kopii. Nová VERA
+je má připravené pro každou roli:</p>
+<table>
+<thead>
+<tr>
+<th>Stránka</th>
+<th>Systémový pohled</th>
+<th>Pro koho</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moje dokumenty</td>
+<td><strong>Dostupné ke čtení</strong></td>
+<td>každého</td>
+</tr>
+<tr>
+<td>Žádosti</td>
+<td><strong>Čeká na rozhodnutí</strong>, <strong>Více žadatelů</strong></td>
+<td>kurátory, digitalizační kurátory</td>
+</tr>
+<tr>
+<td>Validace</td>
+<td><strong>Vyžaduje kontrolu</strong></td>
+<td>kurátory, digitalizační kurátory</td>
+</tr>
+<tr>
+<td>Digitalizace</td>
+<td><strong>Urgentní, bez kopie</strong>, <strong>Nelze přidat</strong></td>
+<td>digitalizační kurátory</td>
+</tr>
+<tr>
+<td>Digitalizační seznamy</td>
+<td><strong>Aktuální</strong></td>
+<td>digitalizační kurátory</td>
+</tr>
+<tr>
+<td>Projekty</td>
+<td><strong>Aktivní</strong></td>
+<td>projektové pracovníky, digitalizační kurátory</td>
+</tr>
+<tr>
+<td>Moje úlohy (správce: Úlohy)</td>
+<td><strong>Moje dokončené úlohy</strong></td>
+<td>kurátory, digitalizační kurátory, správce</td>
+</tr>
+<tr>
+<td>Úlohy</td>
+<td><strong>Selhalo za 7 dní</strong>, <strong>Běžící</strong>, <strong>Dokončené ručně spuštěné</strong></td>
+<td>správce</td>
+</tr>
+<tr>
+<td>Kategorie</td>
+<td><strong>Bez správce</strong></td>
+<td>správce</td>
+</tr>
+</tbody>
+</table>
+<p>Pohled <strong>Běžící</strong> zachytí jen dlouhé běhy (například načítání katalogu): krátký export skončí
+dřív, než by se v něm objevil. Na konec vlastní úlohy upozorní <strong>Moje dokončené úlohy</strong>.</p>
+<h3 id="co-je-nove">Co je nové<a class="headerlink" href="#co-je-nove" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Záznam je v pohledu <strong>nový</strong>, když mu začne odpovídat od chvíle, kdy jste pohled naposledy
+  otevřeli. Jeho záložka ukazuje <strong>+N</strong>.</li>
+<li>Odznak v bočním panelu počítá pohledy dané stránky, v nichž je něco nového (ne záznamy).</li>
+<li>Otevřením pohledu označíte jeho položky jako viděné. Přijetí e-mailu je jako viděné neoznačí.</li>
+</ul>
+<h3 id="upozorneni-predvolby-ulozene-pohledy">Upozornění: Předvolby → Uložené pohledy<a class="headerlink" href="#upozorneni-predvolby-ulozene-pohledy" title="Permanent link">&para;</a></h3>
+<p><img alt="Předvolby, Uložené pohledy" src="../images/preferences-watchlists.png" />
+<em>Snímek: Předvolby → Uložené pohledy s tlačítkem Povolit oznámení v tomto prohlížeči a tabulkou
+Vaše pohledy s přepínači Doručování.</em></p>
+<p>V <strong>Předvolbách → Uložené pohledy</strong> (také v nabídce uživatele) najdete <strong>Vaše pohledy</strong>: osobní i
+systémové, které můžete používat. U každého volíte kanál po kanálu, zda chcete být upozorňováni:
+- <strong>Oznámení v prohlížeči</strong>: zapnuto u všech pohledů, jakmile stisknete <strong>Povolit oznámení v
+  tomto prohlížeči</strong> a povolíte je v prohlížeči. Dřív se nic neposílá.
+- <strong>Každý doručovací kanál</strong>, který knihovna nastavila (například e-mail přes poštovní server
+  knihovny nebo chat), uvedený svým názvem. Tyto kanály jsou <strong>vypnuté</strong>, dokud je nezapnete.
+  Pokud vás kanál nemůže zastihnout (váš účet nemá e-mail), řekne to.</p>
+<p>Upozornění přijde, když záznam do pohledu <strong>přibude</strong>, ne když se změní záznam, který v něm už je.
+Co odpovídalo v okamžiku zapnutí kanálu, se neposílá. E-maily se sbírají: nejvýše jeden za 15
+minut, seskupený podle pohledů, s předmětem a záznamy, bez toho, co jste mezitím otevřeli; píší
+se ve vašem jazyce. Oznámení v prohlížeči uvede první tři záznamy a <em>+N dalších</em>; kliknutím se
+otevřou Předvolby → Uložené pohledy. Oznámení o dokončené úloze nabízí rovnou stažení jejího
+souboru.</p>
+<p><strong>Nechodí oznámení v prohlížeči?</strong> V <strong>Předvolbách → Uložené pohledy</strong> stiskněte <strong>Poslat
+zkušební oznámení</strong>. Pokud VERA napíše, že je push služba přijala, ale nic se neukáže, povolte
+oznámení v nastavení prohlížeče a operačního systému (například režim Nerušit). <em>Tento prohlížeč
+oznámení VERA blokuje</em> znamená, že je zakázal prohlížeč pro tento web.</p>
+<p>Zde také své osobní pohledy přejmenujete (<strong>Přejmenovat</strong>), přeřadíte (<strong>Nahoru</strong>, <strong>Dolů</strong>) a
+smažete (<strong>Smazat</strong>). Smazání pohledu se záznamů, kterým odpovídal, nijak nedotkne.</p>
+<p>Pokud správce změní filtr systémového pohledu, který odebíráte, doručování se pozastaví, dokud
+změnu nepotvrdíte tlačítkem <strong>Zkontrolovat změněný filtr a pokračovat</strong>.</p>
+<h3 id="predvolby-oznameni">Předvolby → Oznámení<a class="headerlink" href="#predvolby-oznameni" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Neposílat oznámení</strong> zastaví všechna oznámení, z pohledů i automatické e-maily. Vaše
+  jednotlivé volby zůstanou uložené pro chvíli, kdy tuto volbu zrušíte.</li>
+<li><strong>Vypnout kanál všude</strong>: <strong>Bez</strong> <em>název kanálu</em> (například oznámení v prohlížeči nebo e-mail) u
+  všech pohledů a <strong>Bez e-mailů z hooků</strong> u všech automatických e-mailů, i budoucích.</li>
+<li><strong>E-maily z hooků</strong>: automatické e-maily, které správce nastaví (například když o
+  vaší žádosti někdo rozhodne nebo když je zveřejněn dokument, o který jste žádali). Každý zapnete
+  nebo vypnete zvlášť.</li>
+</ul>
+<h3 id="odkaz-v-kazdem-e-mailu">Odkaz v každém e-mailu<a class="headerlink" href="#odkaz-v-kazdem-e-mailu" title="Permanent link">&para;</a></h3>
+<p>Každé oznámení, které vám VERA pošle, končí odkazem na správu oznámení.
+Platí 30 dní, funguje <strong>bez přihlášení</strong> a otevře stránku <strong>E-mailová oznámení</strong>, kde můžete:
+- zapnout <strong>Neposílat oznámení</strong>;
+- vypnout kanál všude nebo zvolit <strong>Bez e-mailů z hooků</strong>;
+- vypnout jednotlivé automatické e-maily, nebo <strong>Vypnout všechny současné e-maily z hooků</strong>;
+- z e-mailu o pohledu zvolit <strong>Zastavit oznámení pro „…“</strong> daného pohledu.</p>
+<p>Pokud jste přihlášeni jako vy, odkaz místo toho otevře vaše Předvolby. Pokud jste přihlášeni jako
+někdo jiný, stránka to řekne a nic nezmění.</p>
+<h2 id="15-psani-ostatnim">15. Psaní ostatním<a class="headerlink" href="#15-psani-ostatnim" title="Permanent link">&para;</a></h2>
+<p>VERA nevede konverzace: akce <strong>Napsat…</strong> otevřou váš vlastní e-mail s vyplněnými
+příjemci a odkazem na záznam. Zprávu napíšete a odešlete sami; VERA si z textu nic neukládá.
+Příjemci se určí ze záznamu, adresu tedy nikdy nepíšete:</p>
+<table>
+<thead>
+<tr>
+<th>U čeho</th>
+<th>Akce</th>
+<th>Komu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>návrh nebo položka ve validaci</td>
+<td><strong>Napsat žadatelům…</strong></td>
+<td>žadatelům</td>
+</tr>
+<tr>
+<td>zakázaná položka</td>
+<td><strong>Požádat o zrušení omezení…</strong></td>
+<td>těm, kdo smějí omezení zrušit</td>
+</tr>
+<tr>
+<td>projekt</td>
+<td><strong>Napsat vedoucímu…</strong></td>
+<td>vedoucímu projektu</td>
+</tr>
+<tr>
+<td>položka v seznamu</td>
+<td><strong>Napsat autorovi seznamu…</strong></td>
+<td>tomu, kdo seznam sestavil</td>
+</tr>
+</tbody>
+</table>
+<p>Dialog ukáže, koho zpráva zastihne; kdo přes daný kanál dostupný není, je vynechán a jmenován.
+Tyto akce se zobrazují jen tehdy, když správce zapne plugin <em>Pošta</em>. Čerstvá instalace má tuto
+instanci vypnutou.</p>
+<h2 id="16-predvolby">16. Předvolby<a class="headerlink" href="#16-predvolby" title="Permanent link">&para;</a></h2>
+<p><strong>Předvolby</strong> otevřete z nabídky uživatele. Vaše předvolby vás následují do každého prohlížeče, ve
+kterém se přihlásíte.</p>
+<table>
+<thead>
+<tr>
+<th>Záložka</th>
+<th>Co tam je</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uložené pohledy</strong></td>
+<td>vaše pohledy, jak o nich chcete být upozorňováni, a <strong>Poslat zkušební oznámení</strong> (<a href="#14-ulozene-pohledy-a-oznameni">kapitola 14</a>)</td>
+</tr>
+<tr>
+<td><strong>Oznámení</strong></td>
+<td>Neposílat oznámení, vypnutí kanálu všude, E-maily z hooků</td>
+</tr>
+<tr>
+<td><strong>Zobrazení</strong></td>
+<td><strong>Jazyk</strong> (čeština nebo angličtina), <strong>Vzhled</strong> (Podle systému, Světlý, Tmavý), <strong>Hustota seznamů</strong> (Pohodlná, Kompaktní), <strong>Formát data</strong> (ISO, Místní), <strong>Úvodní záložky</strong> (na které záložce se každá stránka otevře, nebo na naposledy použité) a boční panel na tomto zařízení</td>
+</tr>
+<tr>
+<td><strong>Účet</strong></td>
+<td>jméno, e-mail, <strong>Identity pro přihlášení</strong>, <strong>Vaše role</strong>, <strong>Co smíte dělat</strong> a <strong>Pohledy, které můžete otevřít</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Změna jazyka:</strong> <strong>Předvolby → Zobrazení → Jazyk</strong>. Jazyk lze zvolit i na přihlašovací stránce;
+volba tam provedená se stane vaší.</p>
+<h2 id="17-kdyz-neco-nefunguje">17. Když něco nefunguje<a class="headerlink" href="#17-kdyz-neco-nefunguje" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Co vidíte</th>
+<th>Co to znamená</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Zatím nemáte přístup</strong></td>
+<td>váš účet zatím nemá roli; obraťte se na knihovnu</td>
+</tr>
+<tr>
+<td><strong>Stránku … nemůžete otevřít</strong></td>
+<td>vaše role tuto stránku nezahrnují; pokud ji potřebujete, obraťte se na správce</td>
+</tr>
+<tr>
+<td><em>Tento dokument není ve vašem dosahu</em> / <em>Tato žádost už není ve vašem dosahu</em></td>
+<td>záznam je mimo vaši správu nebo projekty, nebo se o něm mezitím rozhodlo</td>
+</tr>
+<tr>
+<td><em>Mezitím o ní rozhodl někdo jiný.</em></td>
+<td>jiný kurátor byl rychlejší; seznam se obnoví</td>
+</tr>
+<tr>
+<td><strong>Denní limit návrhů vyčerpán</strong></td>
+<td>zkuste to zítra</td>
+</tr>
+<tr>
+<td><em>Zadejte alespoň 3 znaky.</em> (hledání v katalogu)</td>
+<td>katalog se prohledává od tří znaků; napište víc</td>
+</tr>
+<tr>
+<td><em>Zobrazeno prvních 50 výsledků — upřesněte hledání.</em></td>
+<td>výsledků je víc; přidejte slovo z názvu nebo hledejte podle ID záznamu</td>
+</tr>
+<tr>
+<td>pruh nahoře na stránce</td>
+<td>systémové oznámení od správce; zmizí, až skončí</td>
+</tr>
+<tr>
+<td><strong>VERA teď není dostupná</strong></td>
+<td>server neodpověděl; nic uloženého se neztratilo; zkuste to za chvíli</td>
+</tr>
+<tr>
+<td><strong>Něco se pokazilo</strong></td>
+<td><strong>Načíst znovu</strong>, nebo <strong>Zkopírovat podrobnosti</strong> pro toho, kdo se o VERA stará</td>
+</tr>
+</tbody>
+</table>
+<p>Každé odmítnutí vám ve vašem jazyce řekne proč. Chybí-li akce, kterou čekáte, pravděpodobně pro ni
+nemáte roli nebo správu: nedostupné akce se skrývají, nezašedí se.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Zpět na začátek
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["navigation.tracking", "navigation.sections", "navigation.top", "toc.follow", "content.code.copy", "search.suggest", "search.highlight"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Zkop\u00edrov\u00e1no do schr\u00e1nky", "clipboard.copy": "Kop\u00edrovat do schr\u00e1nky", "search.result.more.one": "1 dal\u0161\u00ed na t\u00e9to str\u00e1nce", "search.result.more.other": "# v\u00edce na t\u00e9to str\u00e1nce", "search.result.none": "Nenalezeny \u017e\u00e1dn\u00e9 dokumenty", "search.result.one": "Nalezen\u00fd dokument: 1", "search.result.other": "Nalezen\u00e9 dokumenty: #", "search.result.placeholder": "Pi\u0161te co se m\u00e1 vyhledat", "search.result.term.missing": "Chyb\u011bj\u00edc\u00ed", "select.version": "Vyberte verzi"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
