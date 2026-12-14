@@ -51,6 +51,7 @@ public class InstallationSetup implements ApplicationRunner {
     private final ScheduleQueue queue;
     private final Clock clock;
     private final boolean enabled;
+    private final Path shippedSeeds;
     private final String role;
     private final Path seed;
     private final Path plugins;
@@ -64,6 +65,7 @@ public class InstallationSetup implements ApplicationRunner {
             @Value("${vera.role:${VERA_ROLE:all}}") String role,
             @Value("${vera.installation.seed:/app/installation.json}") String seed,
             @Value("${vera.installation.plugins:/app/plugins}") String plugins,
+            @Value("${vera.installation.shipped-seeds:/app}") String shippedSeeds,
             @Value("${VERA_FIRST_ADMIN_EMAIL:}") String email,
             @Value("${VERA_FIRST_ADMIN_PASSWORD:}") String password) {
         this.dsl = dsl;
@@ -78,6 +80,7 @@ public class InstallationSetup implements ApplicationRunner {
         this.queue = queue;
         this.clock = clock;
         this.enabled = enabled;
+        this.shippedSeeds = Path.of(shippedSeeds);
         this.role = role;
         this.seed = Path.of(seed);
         this.plugins = Path.of(plugins);
@@ -121,7 +124,8 @@ public class InstallationSetup implements ApplicationRunner {
     }
 
     // A library's seed extends the shipped one (seeds/installation-mzk.json extends installation.json):
-    // the parent is the file of that name beside it.
+    // the parent is the file of that name beside it, else the shipped one (a seed mounted elsewhere,
+    // as Helm's installationSeedFile or a Compose volume, has no shipped seed beside it).
     private JsonNode read(Path file, List<Path> chain) {
         if (chain.contains(file)) throw new IllegalStateException("Installation seed " + file + " extends itself");
         JsonNode data;
@@ -132,7 +136,9 @@ public class InstallationSetup implements ApplicationRunner {
         }
         if (!data.path("extends").isString()) return data;
         chain.add(file);
-        Path parent = file.resolveSibling(data.path("extends").asString() + ".json");
+        String parentName = data.path("extends").asString() + ".json";
+        Path parent = file.resolveSibling(parentName);
+        if (!Files.exists(parent)) parent = shippedSeeds.resolve(parentName);
         return SeedExtension.extend(read(parent, chain), data);
     }
 

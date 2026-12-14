@@ -60,10 +60,15 @@ class MzkInstallationTests {
     @Test
     void installsMzksCatalogsAndKrameriusPluginsWithTheirSchedulesPaused() throws Exception {
         Path root = Path.of("..").toAbsolutePath().normalize();
+        // Mounted away from the shipped seeds, as Helm's installationSeedFile is: its parent is found
+        // among the shipped seeds.
+        Path mounted = java.nio.file.Files.createTempDirectory("installation-seed").resolve("seed.json");
+        java.nio.file.Files.copy(root.resolve("../seeds/installation-mzk.json"), mounted);
         var setup = new InstallationSetup(dsl, jdbc, transactions, json, writer, packages, users,
                 localPasswords, passwords, queue, clock, true, "api",
-                root.resolve("../seeds/installation-mzk.json").toString(),
+                mounted.toString(),
                 root.resolve("plugins/build/packages").toString(),
+                root.resolve("../seeds").toString(),
                 "admin@example.org", "long-installation-password");
         setup.run(null);
 

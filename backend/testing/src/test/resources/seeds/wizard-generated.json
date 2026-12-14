@@ -1134,6 +1134,10 @@
       ]
     },
     {
+      "package": "rdcz-registry",
+      "instances": []
+    },
+    {
       "package": "marc-comparator",
       "instances": []
     },
@@ -1312,6 +1316,21 @@
         "kind": "text"
       },
       "isList": false,
+      "about": "document",
+      "handTier": null,
+      "isPredefined": true
+    },
+    {
+      "key": "holding_note",
+      "names": {
+        "en": "Holding note",
+        "cs": "Poznámka k jednotce"
+      },
+      "visibility": "staff",
+      "type": {
+        "kind": "text"
+      },
+      "isList": true,
       "about": "document",
       "handTier": null,
       "isPredefined": true

@@ -42,6 +42,7 @@ vera:
     enabled: ${VERA_INSTALLATION_ENABLED:true}
     seed: ${VERA_INSTALLATION_SEED:/app/installation.json}
     plugins: ${VERA_INSTALLATION_PLUGINS:/app/plugins}
+    shipped-seeds: ${VERA_INSTALLATION_SHIPPED_SEEDS:/app}
   plugins:
     # B6 Signed: the deployment's trusted signers, never a page in VERA.
     trusted-certificates: ${VERA_PLUGIN_TRUSTED_CERTIFICATES:}

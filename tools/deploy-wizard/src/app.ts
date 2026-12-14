@@ -63,8 +63,8 @@ const messages = {
       "2. Download vera.env, systemd units, nginx.conf and my-library.json. Fill secrets with openssl rand -base64 32; use a 12-character password.",
     "3. Place files in /etc/vera and /opt/vera; enable vera-migrate.service, vera-api.service and vera-worker.service.":
       "3. Place files in /etc/vera and /opt/vera; enable vera-migrate.service, vera-api.service and vera-worker.service.",
-    "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 5.":
-      "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 5.",
+    "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 6.":
+      "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 6.",
     "5. Open the public URL and sign in as the first administrator.":
       "5. Open the public URL and sign in as the first administrator.",
     "6. Set plugin secrets on Plugins, resume catalog mirrors after the first fetch, and set the observability ingestion key.":
@@ -76,8 +76,8 @@ const messages = {
     "3. Mount ./my-library.json:/app/seeds/my-library.json:ro and set VERA_INSTALLATION_SEED=/app/seeds/my-library.json.":
       "3. Mount ./my-library.json:/app/seeds/my-library.json:ro and set VERA_INSTALLATION_SEED=/app/seeds/my-library.json.",
     "4. Run docker compose up -d --wait.": "4. Run docker compose up -d --wait.",
-    "5. Check api logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.":
-      "5. Check api logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.",
+    "5. Check api logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.":
+      "5. Check api logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.",
     "6. Set plugin secrets on Plugins, resume catalog mirrors, and configure the observability ingestion key.":
       "6. Set plugin secrets on Plugins, resume catalog mirrors, and configure the observability ingestion key.",
     "1. Install Kubernetes, Helm and the CloudNativePG operator.":
@@ -88,8 +88,8 @@ const messages = {
       "3. Use --set-file vera.installationSeedFile=my-library.json to mount a custom seed.",
     "4. Run helm upgrade --install vera deploy/helm/vera -f values.yaml --namespace vera --create-namespace --wait.":
       "4. Run helm upgrade --install vera deploy/helm/vera -f values.yaml --namespace vera --create-namespace --wait.",
-    "5. Check API logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.":
-      "5. Check API logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.",
+    "5. Check API logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.":
+      "5. Check API logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.",
     "Build a seed and deployment files for your library. Secrets are never collected.":
       "Build a seed and deployment files for your library. Secrets are never collected.",
     "OpenID Connect: client is required": "OpenID Connect: client is required",
@@ -158,8 +158,8 @@ const messages = {
       "2. Stáhněte vera.env, jednotky systemd, nginx.conf a my-library.json. Tajemství vytvořte příkazem openssl rand -base64 32; použijte heslo o 12 znacích.",
     "3. Place files in /etc/vera and /opt/vera; enable vera-migrate.service, vera-api.service and vera-worker.service.":
       "3. Umístěte soubory do /etc/vera a /opt/vera; povolte vera-migrate.service, vera-api.service a vera-worker.service.",
-    "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 5.":
-      "4. Zkontrolujte protokoly služeb a stav API podle kapitoly 5 v INSTALLATION.md.",
+    "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 6.":
+      "4. Zkontrolujte protokoly služeb a stav API podle kapitoly 6 v INSTALLATION.md.",
     "5. Open the public URL and sign in as the first administrator.":
       "5. Otevřete veřejnou URL a přihlaste se jako první správce.",
     "6. Set plugin secrets on Plugins, resume catalog mirrors after the first fetch, and set the observability ingestion key.":
@@ -171,8 +171,8 @@ const messages = {
     "3. Mount ./my-library.json:/app/seeds/my-library.json:ro and set VERA_INSTALLATION_SEED=/app/seeds/my-library.json.":
       "3. Připojte ./my-library.json:/app/seeds/my-library.json:ro a nastavte VERA_INSTALLATION_SEED=/app/seeds/my-library.json.",
     "4. Run docker compose up -d --wait.": "4. Spusťte docker compose up -d --wait.",
-    "5. Check api logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.":
-      "5. Zkontrolujte protokol API a jeho stav podle kapitoly 5 v INSTALLATION.md; přihlaste se na veřejné URL.",
+    "5. Check api logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.":
+      "5. Zkontrolujte protokol API a jeho stav podle kapitoly 6 v INSTALLATION.md; přihlaste se na veřejné URL.",
     "6. Set plugin secrets on Plugins, resume catalog mirrors, and configure the observability ingestion key.":
       "6. Set plugin secrets on Plugins, resume catalog mirrors, and configure the observability ingestion key.",
     "1. Install Kubernetes, Helm and the CloudNativePG operator.":
@@ -183,8 +183,8 @@ const messages = {
       "3. Pro připojení vlastního seedu použijte --set-file vera.installationSeedFile=my-library.json.",
     "4. Run helm upgrade --install vera deploy/helm/vera -f values.yaml --namespace vera --create-namespace --wait.":
       "4. Spusťte helm upgrade --install vera deploy/helm/vera -f values.yaml --namespace vera --create-namespace --wait.",
-    "5. Check API logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.":
-      "5. Zkontrolujte protokol API a jeho stav podle kapitoly 5 v INSTALLATION.md; přihlaste se na veřejnou URL.",
+    "5. Check API logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.":
+      "5. Zkontrolujte protokol API a jeho stav podle kapitoly 6 v INSTALLATION.md; přihlaste se na veřejnou URL.",
     "Build a seed and deployment files for your library. Secrets are never collected.":
       "Vytvořte seed a instalační soubory pro svou knihovnu. Tajemství se nikdy neshromažďují.",
     "OpenID Connect: client is required": "OpenID Connect: je nutné vyplnit klienta",
@@ -336,7 +336,7 @@ function render() {
       "1. Install Java 25, PostgreSQL and nginx; create the vera system user.",
       "2. Download vera.env, systemd units, nginx.conf and my-library.json. Fill secrets with openssl rand -base64 32; use a 12-character password.",
       "3. Place files in /etc/vera and /opt/vera; enable vera-migrate.service, vera-api.service and vera-worker.service.",
-      "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 5.",
+      "4. Check service logs and the API health endpoint as in INSTALLATION.md chapter 6.",
       "5. Open the public URL and sign in as the first administrator.",
       "6. Set plugin secrets on Plugins, resume catalog mirrors after the first fetch, and set the observability ingestion key.",
     ],
@@ -345,14 +345,14 @@ function render() {
       "2. Download .env and my-library.json. Fill secrets with openssl rand -base64 32; use a 12-character password.",
       "3. Mount ./my-library.json:/app/seeds/my-library.json:ro and set VERA_INSTALLATION_SEED=/app/seeds/my-library.json.",
       "4. Run docker compose up -d --wait.",
-      "5. Check api logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.",
+      "5. Check api logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.",
     ],
     Helm: [
       "1. Install Kubernetes, Helm and the CloudNativePG operator.",
       "2. Download values.yaml and my-library.json; create the Kubernetes secret with the generated command.",
       "3. Use --set-file vera.installationSeedFile=my-library.json to mount a custom seed.",
       "4. Run helm upgrade --install vera deploy/helm/vera -f values.yaml --namespace vera --create-namespace --wait.",
-      "5. Check API logs and health as in INSTALLATION.md chapter 5; sign in at the public URL.",
+      "5. Check API logs and health as in INSTALLATION.md chapter 6; sign in at the public URL.",
     ],
   };
   document.querySelector("#steps")!.innerHTML = steps[active]

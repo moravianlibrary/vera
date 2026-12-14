@@ -172,11 +172,11 @@ export const blankProfile: Profile = {
 export function deploymentFiles(profile: Profile, seed: any) {
   return {
     "my-library.json": JSON.stringify(seed, null, 2),
-    "vera.env": `VERA_DB_URL=jdbc:postgresql://127.0.0.1:5432/vera\nVERA_DB_USER=vera\nVERA_DB_PASSWORD=\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/opt/vera/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\n`,
+    "vera.env": `VERA_DB_URL=jdbc:postgresql://127.0.0.1:5432/vera\nVERA_DB_USER=vera\nVERA_DB_PASSWORD=\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/opt/vera/seeds/my-library.json\nVERA_INSTALLATION_PLUGINS=/opt/vera/plugins\nVERA_CONTRACT_DIR=/opt/vera/contract\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\n`,
     ".env": `VERA_TAG=1.0.0\nVERA_PUBLIC_URL=${profile.publicUrl}\nVERA_INSTALLATION_SEED=/app/seeds/my-library.json\nVERA_FIRST_ADMIN_EMAIL=${profile.adminEmail}\nVERA_FIRST_ADMIN_PASSWORD=\nVERA_DB_PASSWORD=\n`,
     "values.yaml": `vera:\n  publicUrl: ${profile.publicUrl}\n  installationSeed: /app/installation.json\n  installationSeedFile: ""\n  existingSecret: vera-config\n  secret:\n    firstAdminEmail: ""\n    firstAdminPassword: ""\nobservability:\n  enabled: ${profile.observability}\n  traceSampleRatio: 0.1\n`,
     "kubectl-secret.sh": `kubectl create secret generic vera-config -n vera \\
   --from-literal=VERA_FIRST_ADMIN_EMAIL=${profile.adminEmail} \\
-  --from-literal=VERA_FIRST_ADMIN_PASSWORD= \\\n+  --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \\\n+  --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \\\n+  --from-literal=VERA_PUSH_SUBJECT= \\\n+  --from-literal=VERA_OTEL_KEY=`,
+  --from-literal=VERA_FIRST_ADMIN_PASSWORD= \\\n  --from-literal=VERA_PUSH_VAPID_PUBLIC_KEY= \\\n  --from-literal=VERA_PUSH_VAPID_PRIVATE_KEY= \\\n  --from-literal=VERA_PUSH_SUBJECT= \\\n  --from-literal=VERA_OTEL_KEY=`,
   };
 }

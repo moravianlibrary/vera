@@ -61,7 +61,6 @@ class DeploymentWizardSeedTests {
         JsonNode generated = json.readTree(Files.readString(generatedSeed));
         Path seed = directory.resolve("wizard-generated.json");
         Files.copy(generatedSeed, seed);
-        Files.copy(backend.resolve("../seeds/installation.json"), directory.resolve("installation.json"));
         clock.reset(java.time.Instant.parse("2026-06-25T08:40:00Z"), true);
         JsonNode local = instance(generated, "local-accounts");
         JsonNode oidc = instance(generated, "oidc-identity");
@@ -70,6 +69,8 @@ class DeploymentWizardSeedTests {
         var setup = new InstallationSetup(dsl, jdbc, transactions, json, writer, packages, users,
                 localPasswords, passwords, queue, clock, true, "api", seed.toString(),
                 backend.resolve("plugins/build/packages").toString(),
+                // As the wizard's seed is mounted: away from the shipped one it extends.
+                backend.resolve("../seeds").toString(),
                 "admin@example.org", "long-installation-password");
         setup.run(null);
 
