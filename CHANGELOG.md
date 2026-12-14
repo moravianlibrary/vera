@@ -4,6 +4,13 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc13] - 2026-12-14
+
+### Fixed
+
+- A recheck that finds more defects than before no longer fails with "Invalid event data for
+  iteration.rechecked"; its history counts the defects that went, not the difference in counts.
+
 ## [1.0.0-rc12] - 2026-12-14
 
 ### Added
