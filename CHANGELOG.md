@@ -4,6 +4,38 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [1.0.0-rc11] - 2026-12-14
+
+### Fixed
+
+- A recheck reads the catalog for a document without property sources, so migrated documents get
+  their catalog page count and holding notes.
+- Registry states are mapped from the states the registry plugin declares, so RDCZ's Czech states
+  are no longer *Unmapped*; RDCZ finds a monograph digitized from another library's copy.
+- A registry answer is named by its instance everywhere ("MZK Kramérius").
+- `/documents/<id>`, `/requests/<id>`, `/lists/<id>` and `/tasks/<id>` open the item, so links
+  already sent in task items, CSVs and hooks work.
+- A run's items CSV and its Errors tab list every item and error, not only the drawer's preview;
+  the run log names a document by its catalog ID.
+- A dialog's explanation shows under its title; the bulk recheck confirmation has its text again.
+- The proposal dialog switches an identifier entered as the wrong type to the type entered again,
+  and its catalog search shows that it is searching or failed.
+- A schedule shows a run started from it with *Run now* as its last run.
+- Czech screens show labels instead of codes (document types, defects, identifier types, property
+  types and units, watchlist filters); lists say whether filters hide everything; the users count
+  reads once; a drawer shows its title once; *Intentions* shows that it is loading; numbers are
+  grouped; dialog footers reach the edges.
+- An intention's funding and project must agree, and a schedule keeps only its cadence's fields;
+  both used to fail with a server error.
+
+### Changed
+
+- Re-reading the mirror and rechecking in bulk are much faster: indexed mirror reads in larger
+  batches, the jq restriction compiles each configuration once, and MarcComparator reads a record
+  before it fetches or processes it.
+- The navigation reads only what is new in watchlists, and watchlist counts are computed in one
+  query each, so pages no longer wait seconds for the sidebar.
+
 ## [1.0.0-rc10] - 2026-12-11
 
 ### Fixed
