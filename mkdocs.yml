@@ -1,6 +1,6 @@
 site_name: VERA
 site_description: User and operations guide for VERA
-site_author: Moravian Library
+site_author: Moravian Library in Brno
 site_url: https://moravianlibrary.github.io/vera/
 docs_dir: docs/guide
 strict: true

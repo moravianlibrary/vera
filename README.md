@@ -1,15 +1,15 @@
 # VERA
 
-VERA decides **what the Moravian Library digitizes next**, and keeps track of why. Readers, staff
-and projects propose documents from the library catalog. Curators decide on the proposals. Planners
+VERA helps a library decide **what to digitize next**, and keeps track of why. Readers, staff and
+projects propose documents from the library catalog. Curators decide on the proposals. Planners
 shape the work by category and turn it into lists for the scanners. VERA then follows each document
 until it is published in Kramerius. It reads the catalog, checks records and registries such as
 Kramerius, the Czech digitization registry (RDCZ) and the union catalog, and flags what stands in
 the way before a document goes to scanning.
 
-The catalog, logins, registries, checks and notifications are signed plugins on a versioned plugin
-API, so another library can connect its own. The interface is in Czech and English and works on a
-phone.
+Developed at the Moravian Library in Brno (MZK), which runs it. The catalog, logins, registries,
+checks and notifications are signed plugins on a versioned plugin API, so another library can
+connect its own. The interface is in Czech and English and works on a phone.
 
 **[User guide](https://moravianlibrary.github.io/vera/)** (Czech and English): using VERA,
 administering it, and its place in a digitization line.
@@ -57,7 +57,7 @@ every rule once, the [decisions](docs/decisions/README.md) explain the larger ch
 
 Code: GPL-3.0-or-later, see [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
-VERA — digitization planning for the Moravian Library\
+VERA — digitization planning for libraries\
 Copyright (C) 2026 Moravská zemská knihovna v Brně
 
 ## Acknowledgement
